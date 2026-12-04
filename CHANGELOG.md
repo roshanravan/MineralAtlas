@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Added offline alphabetical browsing, ranked search, autocomplete, typo tolerance and labels for contextual matches.
+- Added expandable mineral profiles, linked legacy varieties and an original-resolution private gallery with zoom and panning.
+- Added mineral of the day, featured specimens, favorites, recently viewed records, search history, list and grid layouts, and appearance settings.
+- Added MineralAtlas crystal-cluster adaptive, round, legacy and themed assets, a branded splash, a recent-apps icon and a notification silhouette.
+- Added signed standard APK and private-asset exclusion checks in CI.
+
 ## 0.1.0
 
 - Established the read-only legacy audit and versioned scientific SQLite migration.

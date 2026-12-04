@@ -1,72 +1,110 @@
 package com.roshanravan.mineralatlas
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
-import android.graphics.Bitmap
+import android.app.ActivityManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
+import androidx.navigation.navArgument
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 33) {
+            setTaskDescription(ActivityManager.TaskDescription.Builder()
+                .setLabel(getString(R.string.app_name)).setIcon(R.mipmap.ic_launcher).build())
+        }
         val repository = ScienceRepository(applicationContext)
+        val personal = PreferencesRepository(applicationContext)
         setContent {
-            val colors = if (isSystemInDarkTheme()) {
-                darkColorScheme(primary = Color(0xFF92D8C2), background = Color(0xFF101917),
-                    surface = Color(0xFF101917), primaryContainer = Color(0xFF174C40))
-            } else {
-                lightColorScheme(primary = Color(0xFF146B56), background = Color(0xFFF6FAF7),
-                    surface = Color(0xFFF6FAF7), primaryContainer = Color(0xFFB9EFDC))
+            val preferences by personal.state.collectAsState()
+            val dark = when (preferences.theme) {
+                AtlasTheme.System -> isSystemInDarkTheme()
+                AtlasTheme.Dark, AtlasTheme.Amoled -> true
+                AtlasTheme.Light -> false
             }
-            MaterialTheme(colorScheme = colors) { Atlas(repository) }
+            val colors = atlasColors(dark, preferences)
+            SideEffect {
+                val transparent = android.graphics.Color.TRANSPARENT
+                val style = if (dark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+            MaterialTheme(colorScheme = colors) { Atlas(repository, personal, preferences) }
         }
     }
 }
 
-private enum class Destination(val label: String, val icon: ImageVector) {
-    Discover("Discover", Icons.Filled.Home),
-    Explore("Explore", Icons.Filled.Search),
-    Identify("Identify", Icons.Filled.Info),
-    Tools("Tools", Icons.Filled.Build),
-    Collection("Collection", Icons.Filled.Favorite)
+@Composable
+private fun atlasColors(dark: Boolean, preferences: AtlasPreferences): ColorScheme {
+    val context = LocalContext.current
+    val dynamic = preferences.dynamicColors && Build.VERSION.SDK_INT >= 31
+    val colors = when {
+        dynamic && dark -> dynamicDarkColorScheme(context)
+        dynamic -> dynamicLightColorScheme(context)
+        dark -> darkColorScheme(primary = Color(0xFF98E5CB), onPrimary = Color(0xFF08251D),
+            primaryContainer = Color(0xFF164639), onPrimaryContainer = Color(0xFFBEF4DF),
+            background = Color(0xFF101519), surface = Color(0xFF101519),
+            surfaceContainer = Color(0xFF1A2227), onSurface = Color(0xFFE1EAE7))
+        else -> lightColorScheme(primary = Color(0xFF136B56), onPrimary = Color.White,
+            primaryContainer = Color(0xFFBCEEDC), onPrimaryContainer = Color(0xFF083A30),
+            background = Color(0xFFF6FAF7), surface = Color(0xFFF6FAF7),
+            surfaceContainer = Color(0xFFE9F2EE), onSurface = Color(0xFF202826))
+    }
+    return if (preferences.theme == AtlasTheme.Amoled) colors.copy(
+        background = Color.Black, surface = Color.Black, surfaceContainer = Color(0xFF121718),
+        surfaceContainerLow = Color(0xFF090C0D), surfaceContainerHigh = Color(0xFF1A2022)
+    ) else colors
 }
 
+private enum class Destination(val icon: ImageVector) {
+    Discover(Icons.Filled.Home), Explore(Icons.Filled.Search), Identify(Icons.Filled.Info),
+    Tools(Icons.Filled.Build), Collection(Icons.Filled.Favorite)
+}
+
+private const val PROFILE = "mineral/{id}"
+private const val VARIETY = "mineral/{id}/variety/{variety}"
+private const val VIEWER = "mineral/{id}/photos/{page}"
+private const val SETTINGS = "settings"
 private const val ABOUT = "about"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Atlas(repository: ScienceRepository) {
+private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository, preferences: AtlasPreferences) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: Destination.Discover.name
+    val root = Destination.entries.firstOrNull { it.name == route }
     fun goTo(destination: Destination) {
         nav.navigate(destination.name) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -74,70 +112,77 @@ private fun Atlas(repository: ScienceRepository) {
             restoreState = true
         }
     }
+    fun open(id: Long) {
+        personal.update { it.withViewed(id) }
+        nav.navigate("mineral/$id") { launchSingleTop = true }
+    }
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(if (route == ABOUT) "About" else "MineralAtlas") },
+            if (route != VIEWER) TopAppBar(
+                title = {
+                    Text(when (route) {
+                        PROFILE -> "Mineral profile"
+                        VARIETY -> "Variety"
+                        SETTINGS -> "Settings"
+                        ABOUT -> "About"
+                        else -> "MineralAtlas"
+                    })
+                },
                 navigationIcon = {
-                    if (route == ABOUT) TextButton(onClick = { nav.popBackStack() }) { Text("Back") }
+                    if (root == null) IconButton(onClick = { nav.popBackStack() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
                 },
                 actions = {
-                    if (route != ABOUT) IconButton(onClick = { nav.navigate(ABOUT) { launchSingleTop = true } }) {
-                        Icon(Icons.Filled.Info, contentDescription = "About MineralAtlas")
+                    if (root != null) IconButton(onClick = { nav.navigate(SETTINGS) { launchSingleTop = true } }) {
+                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
                     }
                 }
             )
         },
         bottomBar = {
-            if (route != ABOUT) NavigationBar {
+            if (root != null) NavigationBar {
                 Destination.entries.forEach { destination ->
-                    NavigationBarItem(
-                        selected = route == destination.name,
-                        onClick = { goTo(destination) },
+                    NavigationBarItem(selected = root == destination, onClick = { goTo(destination) },
                         icon = { Icon(destination.icon, contentDescription = null) },
-                        label = { Text(destination.label) }
-                    )
+                        label = { Text(destination.name) })
                 }
             }
         }
     ) { padding ->
         NavHost(nav, startDestination = Destination.Discover.name, modifier = Modifier.padding(padding)) {
-            composable(Destination.Discover.name) { Discover { goTo(Destination.Explore) } }
-            composable(Destination.Explore.name) { Explore(repository) }
+            composable(Destination.Discover.name) {
+                Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
+                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) })
+            }
+            composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
                 Milestone("Identify", "Property-based mineral identification is planned for v0.3.")
             }
             composable(Destination.Tools.name) {
                 Milestone("Scientific tools", "The periodic table, Mohs scale and scientific calculators are planned for v0.5.")
             }
-            composable(Destination.Collection.name) {
-                Milestone("Collection", "Personal specimen records and the field notebook are planned for v0.6.")
+            composable(Destination.Collection.name) { Collection(repository, preferences, ::open) }
+            composable(SETTINGS) { Settings(preferences, personal) { nav.navigate(ABOUT) { launchSingleTop = true } } }
+            composable(ABOUT) { About(repository) }
+            composable(PROFILE, arguments = listOf(navArgument("id") { type = NavType.LongType })) { screen ->
+                val id = screen.arguments?.getLong("id") ?: return@composable
+                ProfileScreen(repository, id, id in preferences.favorites,
+                    onFavorite = { personal.update { it.withFavorite(id) } },
+                    onPhoto = { page -> nav.navigate("mineral/$id/photos/$page") },
+                    onVariety = { variety -> nav.navigate("mineral/$id/variety/$variety") })
             }
-            composable(ABOUT) {
-                Milestone("Mineralogy & Gemology Reference",
-                    "MineralAtlas v0.1.0\n\nCreator and Scientific Direction\nFarshid Roshanravan, Gemologist\n\nMineralAtlas is the modern successor to Pocket Minerals, originally developed around 2009.")
+            composable(VARIETY, arguments = listOf(navArgument("id") { type = NavType.LongType },
+                navArgument("variety") { type = NavType.LongType })) { screen ->
+                val id = screen.arguments?.getLong("id") ?: return@composable
+                val variety = screen.arguments?.getLong("variety") ?: return@composable
+                VarietyScreen(repository, id, variety) { nav.popBackStack() }
             }
-        }
-    }
-}
-
-@Composable
-private fun Discover(onExplore: () -> Unit) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        item {
-            Card(
-                modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text("Discover. Identify. Understand.", style = MaterialTheme.typography.headlineLarge)
-                    Text("Mineralogy & Gemology Reference", style = MaterialTheme.typography.titleMedium)
-                    Button(onClick = onExplore) { Text("Explore minerals") }
-                }
+            composable(VIEWER, arguments = listOf(navArgument("id") { type = NavType.LongType },
+                navArgument("page") { type = NavType.IntType })) { screen ->
+                val id = screen.arguments?.getLong("id") ?: return@composable
+                val start = screen.arguments?.getInt("page") ?: 0
+                PhotoViewer(repository, id, start) { nav.popBackStack() }
             }
         }
     }
@@ -145,76 +190,87 @@ private fun Discover(onExplore: () -> Unit) {
 
 @Composable
 private fun Milestone(title: String, body: String) {
-    LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text(title, style = MaterialTheme.typography.headlineMedium) }
+    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Text(title, style = MaterialTheme.typography.headlineSmall) }
         item { Text(body, style = MaterialTheme.typography.bodyLarge) }
     }
 }
 
-private sealed interface ExploreState {
-    data object Loading : ExploreState
-    data object Unavailable : ExploreState
-    data object Failed : ExploreState
-    data class Results(val minerals: List<MineralSummary>) : ExploreState
-}
-
 @Composable
-private fun Explore(repository: ScienceRepository) {
-    var query by rememberSaveable { mutableStateOf("") }
-    var state by remember { mutableStateOf<ExploreState>(ExploreState.Loading) }
-    LaunchedEffect(query, repository) {
-        state = ExploreState.Loading
-        if (query.isNotBlank()) delay(180)
-        state = try {
-            repository.browse(query)?.let(ExploreState::Results) ?: ExploreState.Unavailable
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: Exception) {
-            ExploreState.Failed
+private fun Settings(preferences: AtlasPreferences, personal: PreferencesRepository, onAbout: () -> Unit) {
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { Text("Appearance", style = MaterialTheme.typography.titleMedium) }
+        AtlasTheme.entries.forEach { theme ->
+            item {
+                ListItem(headlineContent = { Text(theme.label) },
+                    modifier = Modifier.selectable(selected = preferences.theme == theme, role = Role.RadioButton,
+                        onClick = { personal.update { it.copy(theme = theme) } }),
+                    leadingContent = { RadioButton(selected = preferences.theme == theme, onClick = null) })
+            }
         }
-    }
-    LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Text("Explore minerals", style = MaterialTheme.typography.headlineMedium) }
-        if (state != ExploreState.Unavailable) item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                label = { Text("Name, formula or variety") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
+        if (Build.VERSION.SDK_INT >= 31) item {
+            ListItem(headlineContent = { Text("Dynamic colors") },
+                supportingContent = { Text("Use the device wallpaper palette") },
+                trailingContent = { Switch(checked = preferences.dynamicColors,
+                    onCheckedChange = { enabled -> personal.update { it.copy(dynamicColors = enabled) } }) })
         }
-        when (val current = state) {
-            ExploreState.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-            ExploreState.Unavailable -> item { Text("This build has no scientific database. A private build can include the local Pocket Minerals reference.") }
-            ExploreState.Failed -> item { Text("Unable to read the scientific database.") }
-            is ExploreState.Results -> {
-                if (current.minerals.isEmpty()) item { Text("No minerals found.") }
-                if (current.minerals.size == 100) item { Text("Showing the first 100 results. Search to narrow the list.") }
-                items(current.minerals, key = { it.id }) { mineral ->
-                    ListItem(
-                        headlineContent = { Text(mineral.name) },
-                        supportingContent = mineral.formula?.let { formula -> { Text(formula) } },
-                        leadingContent = { MineralThumbnail(repository, mineral) }
-                    )
+        item { Text("Explore layout", style = MaterialTheme.typography.titleMedium) }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BrowseLayout.entries.forEach { layout ->
+                    FilterChip(selected = preferences.layout == layout,
+                        onClick = { personal.update { it.copy(layout = layout) } }, label = { Text(layout.label) })
                 }
             }
         }
+        if (preferences.searches.isNotEmpty()) item {
+            TextButton(onClick = { personal.update { it.copy(searches = emptyList()) } }) { Text("Clear search history") }
+        }
+        item { TextButton(onClick = onAbout) { Text("About MineralAtlas") } }
     }
 }
 
 @Composable
-private fun MineralThumbnail(repository: ScienceRepository, mineral: MineralSummary) {
-    val id = mineral.thumbnailId
-    val bitmap by produceState<Bitmap?>(null, id, repository) {
-        value = id?.let { repository.thumbnail(it) }
+private fun About(repository: ScienceRepository) {
+    val context = LocalContext.current
+    val version by produceState<String?>(null, repository) {
+        value = try { repository.datasetVersion() } catch (_: android.database.sqlite.SQLiteException) { null }
     }
-    val photo = bitmap
-    if (photo != null) {
-        Image(photo.asImageBitmap(), contentDescription = "Photograph of ${mineral.name}",
-            modifier = Modifier.size(56.dp))
-    } else {
-        Icon(Icons.Filled.Info, contentDescription = "Photo unavailable",
-            modifier = Modifier.padding(16.dp).size(24.dp))
+    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Text("MineralAtlas", style = MaterialTheme.typography.headlineSmall)
+            Text("Mineralogy & Gemology Reference", style = MaterialTheme.typography.titleMedium)
+            Text("Discover. Identify. Understand.")
+        }
+        item {
+            Text("Application version 0.2.0")
+            Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
+        }
+        item {
+            Text("Creator · Farshid Roshanravan")
+            Text("Scientific Direction · Farshid Roshanravan, Gemologist")
+            Text("MineralAtlas is the modern successor to Pocket Minerals, originally developed around 2009 for Windows and Windows Mobile.")
+        }
+        item {
+            Text("Software and privacy", style = MaterialTheme.typography.titleMedium)
+            Text("MineralAtlas software is licensed under Apache 2.0. Search and reference data work offline. Favorites, viewing history and preferences are stored locally.")
+        }
+        item {
+            Text("Scientific sources and photographs", style = MaterialTheme.typography.titleMedium)
+            Text("Private builds use the historical Pocket Minerals database. Its documentation identifies material from the Natural History Museum of Los Angeles County. Individual photograph credits appear where recorded.")
+        }
+        item {
+            val links = mapOf("Software license" to "LICENSE", "Privacy policy" to "PRIVACY.md",
+                "Data licensing" to "DATA_LICENSE.md", "Attributions" to "ATTRIBUTIONS.md", "GitHub repository" to "")
+            links.forEach { (text, path) ->
+                val url = "https://github.com/roshanravan/MineralAtlas" + if (path.isBlank()) "" else "/blob/main/$path"
+                TextButton(onClick = {
+                    val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+                    try { context.startActivity(intent) } catch (_: android.content.ActivityNotFoundException) {
+                        android.widget.Toast.makeText(context, "No browser available", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }) { Text(text) }
+            }
+        }
     }
 }

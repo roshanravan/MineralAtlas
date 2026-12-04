@@ -6,7 +6,7 @@ Discover. Identify. Understand.
 
 MineralAtlas is the offline-first successor to Pocket Minerals, originally developed around 2009. Farshid Roshanravan, Gemologist, is the creator and leads scientific direction.
 
-v0.1.0 establishes the scientific data pipeline and Android foundation. It provides five Material 3 destinations, system light and dark themes, an About screen, and optional offline prefix search and thumbnails for private builds. Android 8.0 (API 26) or later is supported by the build configuration.
+v0.2.0 adds an offline encyclopedia with ranked search, expandable profiles, linked varieties, photographs and persistent preferences. Material 3 supports five destinations, list and grid browsing, and system, light, dark and AMOLED themes. Android 8.0 (API 26) or later is supported by the build configuration.
 
 ## Build and test
 
@@ -25,14 +25,17 @@ On Linux and macOS use `./gradlew`. The debug APK is written to `app/build/outpu
 Use Python 3.13 and the pinned Pillow dependency. The audited workspace has the legacy input files at the project root and JPEGs under `MINdata/`. Adjust the input paths if your copies are under `legacy/`. Use a fresh ignored directory below `.local/` for each import. Keep the report outside the asset directory.
 
 ```powershell
-python tools/science/pipeline.py minerals.sqlite --photos MINdata --text . --output .local/private/science.sqlite --report .local/audit.json
-python tools/science/private_photos.py .local/private MINdata
-.\gradlew.bat '-PprivateAssets=.local/private' assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/mineralatlas-private-debug.apk
+New-Item -ItemType Directory -Force .local/artifacts
+.\gradlew.bat assembleDebug
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.2.0-debug.apk
+python tools/science/pipeline.py minerals.sqlite --photos MINdata --text . --output .local/private-v02/science.sqlite --report .local/audit-v02.json
+python tools/science/private_photos.py .local/private-v02 MINdata --include-originals
+.\gradlew.bat '-PprivateAssets=.local/private-v02' assembleDebug
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.2.0-private-debug.apk
 .\gradlew.bat assembleDebug
 ```
 
-The private APK embeds the migrated database and thumbnails. Keep that APK local. The optional Gradle property includes the data in the debug variant only.
+The private APK embeds the migrated database, thumbnails and readable original-resolution photographs. Keep that APK local. The optional Gradle property includes the data in the debug variant only.
 
 - [Database architecture](docs/ARCHITECTURE.md)
 - [Legacy data audit](docs/DATABASE_AUDIT.md)

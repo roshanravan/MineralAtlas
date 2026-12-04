@@ -1,8 +1,20 @@
 # Development status
 
-Current milestone and app version are v0.1.0. The scientific schema and dataset revision are 1.
+Current development milestone and app version are v0.2.0. The scientific schema and dataset revision are 1.
 
-## Implemented
+## v0.2.0 offline encyclopedia
+
+- Added full alphabetical browsing, ranked searches, profile navigation, expandable scientific fields and links between minerals and their documented varieties. Private builds use all 4,144 named mineral records and 949 linked varieties.
+- Added original-resolution private photos, a full-screen zoomable viewer, and consistent missing-image handling. The legacy dataset has at most one photograph link per mineral, so swipe between multiple photographs requires a multi-photo fixture.
+- Added persistent favorites, recently viewed minerals, search history, system/light/dark/AMOLED themes, optional dynamic colors and list/grid layout. These preferences are stored separately from the scientific database.
+- Added adaptive, round, density-specific legacy and monochrome launcher artwork, a branded splash, a recent-apps task icon and a notification silhouette. Physical Android verification of the new branding is pending.
+- Search preserves the Margarite locality result for `corun` and ranks the Corundum name match first. Elements match by symbol in formulas that can be tokenized reliably.
+- API 36 offline smoke testing exercised the in-place update, alphabetical browsing, profile properties, the linked variety screen, search restoration, full-screen photo rendering, double-tap zoom, panning and persistence of favorites, history, grid layout and AMOLED mode.
+- Four Python migration tests and six Android JVM tests cover the migration, ranking, formula normalization, property ranges and personal preference behavior. The release candidate requires creator review on physical hardware.
+
+## v0.1.0 foundation and verification
+
+### Implemented
 
 - Read-only audit of six legacy SQLite tables, reference text reconciliation and strict JPEG verification.
 - Versioned scientific database, FTS4 search, indexed numeric ranges, raw record retention and private thumbnail generation.
@@ -10,7 +22,7 @@ Current milestone and app version are v0.1.0. The scientific schema and dataset 
 - Optional offline search and thumbnails in a private local build.
 - CI workflow for synthetic migration tests, Android unit tests, lint and an asset-free APK.
 
-## Verification
+### Verification
 
 - Four Python migration tests passed. They cover reproducibility, duplicate keys, formula formatting, raw values, invalid ranges, broken foreign keys, search and photo reconciliation.
 - The private migration passed SQLite integrity and foreign-key checks. The database and FTS index each contain 4,144 mineral rows. The photo audit found 34 missing links and nine decode failures. It produced 1,633 private WebP thumbnails.

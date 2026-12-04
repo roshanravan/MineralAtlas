@@ -1,0 +1,288 @@
+package com.roshanravan.mineralatlas
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+
+private sealed interface BrowseState {
+    data object Loading : BrowseState
+    data object Unavailable : BrowseState
+    data object Failed : BrowseState
+    data class Results(val matches: List<MineralMatch>, val query: String) : BrowseState
+}
+
+@Composable
+private fun rememberBrowse(repository: ScienceRepository, query: String = ""): BrowseState {
+    var state by remember(repository) { mutableStateOf<BrowseState>(BrowseState.Loading) }
+    LaunchedEffect(repository, query) {
+        if (query.isNotBlank()) delay(100)
+        state = try {
+            repository.search(query)?.let { BrowseState.Results(it, query) } ?: BrowseState.Unavailable
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            BrowseState.Failed
+        }
+    }
+    return state
+}
+
+@Composable
+internal fun Explore(
+    repository: ScienceRepository, personal: PreferencesRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var showSuggestions by rememberSaveable { mutableStateOf(false) }
+    val browsing = rememberBrowse(repository, query)
+    val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+
+    fun submit(search: String) {
+        query = search
+        showSuggestions = false
+        personal.update { it.withSearch(search) }
+        focus.clearFocus()
+        keyboard?.hide()
+    }
+
+    fun open(id: Long) {
+        submit(query)
+        onOpen(id)
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        if (browsing != BrowseState.Unavailable) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it.take(160); showSuggestions = true },
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                shape = RoundedCornerShape(24.dp), leadingIcon = { Icon(Icons.Filled.Search, null) },
+                placeholder = { Text("Minerals, formulas or varieties") },
+                label = { Text("Search encyclopedia") },
+                trailingIcon = if (query.isNotEmpty()) {
+                    { IconButton(onClick = { query = ""; showSuggestions = false }) {
+                        Icon(Icons.Filled.Close, "Clear search")
+                    } }
+                } else null,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { submit(query) })
+            )
+        }
+        when (browsing) {
+            BrowseState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            BrowseState.Unavailable -> InlineMessage(
+                "This build has no scientific database. A private build can include the local Pocket Minerals reference."
+            )
+            BrowseState.Failed -> InlineMessage("Unable to read the scientific database.")
+            is BrowseState.Results -> {
+                val results = browsing.matches
+                val suggestions = if (showSuggestions && query.isNotBlank() && query == browsing.query) {
+                    results.asSequence().filter { it.reason == null || it.reason.startsWith("Legacy variety") }
+                        .map { it.mineral.name }.filter { !it.equals(query, ignoreCase = true) }.distinct().take(3).toList()
+                } else emptyList()
+                if (suggestions.isNotEmpty()) {
+                    Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        suggestions.forEach { name ->
+                            SuggestionChip(onClick = { submit(name) }, label = {
+                                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }, modifier = Modifier.weight(1f, fill = false))
+                        }
+                    }
+                }
+                if (query.isBlank() && preferences.searches.isNotEmpty()) {
+                    Text("Recent searches", modifier = Modifier.padding(start = 16.dp),
+                        style = MaterialTheme.typography.labelMedium)
+                    Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        preferences.searches.take(3).forEach { search ->
+                            SuggestionChip(onClick = { submit(search) }, label = {
+                                Text(search, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }, modifier = Modifier.weight(1f, fill = false))
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (results.size == 1) "1 result" else "${results.size} results",
+                        style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    BrowseLayout.entries.forEach { layout ->
+                        FilterChip(selected = preferences.layout == layout,
+                            onClick = { personal.update { it.copy(layout = layout) } }, label = { Text(layout.label) })
+                    }
+                }
+                if (results.isEmpty()) {
+                    InlineMessage("No matching minerals.")
+                } else {
+                    if (preferences.layout == BrowseLayout.Grid) {
+                        LazyVerticalGrid(columns = GridCells.Adaptive(164.dp), state = gridState,
+                            contentPadding = PaddingValues(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(results, key = { it.mineral.id }) { match ->
+                                MineralTile(repository, match) { open(match.mineral.id) }
+                            }
+                        }
+                    } else LazyColumn(state = listState, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        items(results, key = { it.mineral.id }) { match ->
+                            MineralRow(repository, match) { open(match.mineral.id) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun Discover(
+    repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit,
+    onExplore: () -> Unit, onIdentify: () -> Unit, onTools: () -> Unit
+) {
+    val browsing = rememberBrowse(repository)
+    val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
+    val byId = remember(all) { all.associateBy(MineralSummary::id) }
+    val day = LocalDate.now().toEpochDay()
+    val specimens = remember(all) { all.filter { it.thumbnailId != null }.ifEmpty { all } }
+    val daily = if (specimens.isNotEmpty()) specimens[Math.floorMod(day, specimens.size.toLong()).toInt()] else null
+    val featured = if (specimens.size > 1) (1..minOf(3, specimens.lastIndex)).map { offset ->
+        specimens[Math.floorMod(day + offset * 173L, specimens.size.toLong()).toInt()]
+    }.filter { it != daily }.distinctBy(MineralSummary::id) else emptyList()
+    LazyVerticalGrid(columns = GridCells.Adaptive(190.dp), contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Discover. Identify. Understand.", style = MaterialTheme.typography.titleLarge)
+                Text("Mineralogy & Gemology Reference", style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onExplore, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Search, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Explore minerals")
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssistChip(onClick = onIdentify, label = { Text("Identify") })
+                    AssistChip(onClick = onTools, label = { Text("Scientific tools") })
+                }
+            }
+        }
+        if (daily != null) {
+            item(span = { GridItemSpan(maxLineSpan) }) { Text("Mineral of the day", style = MaterialTheme.typography.titleMedium) }
+            item(span = { GridItemSpan(maxLineSpan) }) { MineralRow(repository, MineralMatch(daily)) { onOpen(daily.id) } }
+        }
+        if (featured.isNotEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }) { Text("Featured specimens", style = MaterialTheme.typography.titleMedium) }
+            items(featured, key = { "featured-${it.id}" }) { mineral ->
+                MineralTile(repository, MineralMatch(mineral)) { onOpen(mineral.id) }
+            }
+        }
+        val groups = listOf("Recently viewed" to preferences.recent, "Favorites" to preferences.favorites)
+        for ((label, ids) in groups) {
+            val minerals = ids.mapNotNull(byId::get).take(5)
+            if (minerals.isEmpty()) continue
+            item(span = { GridItemSpan(maxLineSpan) }) { Text(label, style = MaterialTheme.typography.titleMedium) }
+            items(minerals, key = { "$label-${it.id}" }, span = { GridItemSpan(maxLineSpan) }) { mineral ->
+                MineralRow(repository, MineralMatch(mineral)) { onOpen(mineral.id) }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun Collection(repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit) {
+    val browsing = rememberBrowse(repository)
+    val byId = (browsing as? BrowseState.Results)?.matches?.associateBy { it.mineral.id }.orEmpty()
+    val favorites = preferences.favorites.mapNotNull(byId::get)
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { Text("Favorites", style = MaterialTheme.typography.titleLarge) }
+        when {
+            browsing == BrowseState.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+            favorites.isEmpty() -> item { Text("Favorite minerals from their profiles to keep them here.") }
+            else -> items(favorites, key = { it.mineral.id }) { match ->
+                MineralRow(repository, match) { onOpen(match.mineral.id) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MineralRow(repository: ScienceRepository, match: MineralMatch, onOpen: () -> Unit) {
+    val mineral = match.mineral
+    ListItem(modifier = Modifier.clickable(onClick = onOpen),
+        headlineContent = { Text(mineral.name) },
+        supportingContent = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                mineral.formula?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                match.reason?.let {
+                    Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
+                }
+            }
+        },
+        leadingContent = { Thumbnail(repository, mineral, Modifier.size(68.dp)) })
+}
+
+@Composable
+private fun MineralTile(repository: ScienceRepository, match: MineralMatch, onOpen: () -> Unit) {
+    val mineral = match.mineral
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Thumbnail(repository, mineral, Modifier.fillMaxWidth().height(124.dp))
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(mineral.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            mineral.formula?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            match.reason?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall) }
+        }
+    }
+}
+
+@Composable
+internal fun Thumbnail(repository: ScienceRepository, mineral: MineralSummary, modifier: Modifier = Modifier) {
+    val id = mineral.thumbnailId
+    val image by produceState<Bitmap?>(null, id, repository) {
+        value = id?.let { repository.thumbnail(it) }
+    }
+    Box(modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceContainer),
+        contentAlignment = Alignment.Center) {
+        val photo = image
+        if (photo != null) Image(photo.asImageBitmap(), contentDescription = "Photograph of ${mineral.name}",
+            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+        else Icon(Icons.Filled.Info, contentDescription = "Photo unavailable")
+    }
+}
+
+@Composable
+internal fun InlineMessage(text: String) {
+    Text(text, modifier = Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge)
+}
