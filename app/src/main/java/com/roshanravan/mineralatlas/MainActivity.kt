@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -74,10 +76,22 @@ private fun atlasColors(dark: Boolean, preferences: AtlasPreferences): ColorSche
         dynamic -> dynamicLightColorScheme(context)
         dark -> darkColorScheme(primary = Color(0xFF98E5CB), onPrimary = Color(0xFF08251D),
             primaryContainer = Color(0xFF164639), onPrimaryContainer = Color(0xFFBEF4DF),
+            secondary = Color(0xFF9BD6CE), onSecondary = Color(0xFF153630),
+            secondaryContainer = Color(0xFF234C46), onSecondaryContainer = Color(0xFFBCF0E7),
+            tertiary = Color(0xFF8DCECB), onTertiary = Color(0xFF103633),
+            tertiaryContainer = Color(0xFF214C49), onTertiaryContainer = Color(0xFFB5EEEA),
+            outline = Color(0xFF869E95), outlineVariant = Color(0xFF415750),
+            surfaceVariant = Color(0xFF31443E), onSurfaceVariant = Color(0xFFC1D0CA),
             background = Color(0xFF101519), surface = Color(0xFF101519),
             surfaceContainer = Color(0xFF1A2227), onSurface = Color(0xFFE1EAE7))
         else -> lightColorScheme(primary = Color(0xFF136B56), onPrimary = Color.White,
             primaryContainer = Color(0xFFBCEEDC), onPrimaryContainer = Color(0xFF083A30),
+            secondary = Color(0xFF31655D), onSecondary = Color.White,
+            secondaryContainer = Color(0xFFC6EBE4), onSecondaryContainer = Color(0xFF153C35),
+            tertiary = Color(0xFF216763), onTertiary = Color.White,
+            tertiaryContainer = Color(0xFFBCEDEA), onTertiaryContainer = Color(0xFF123C39),
+            outline = Color(0xFF697E75), outlineVariant = Color(0xFFBACBC3),
+            surfaceVariant = Color(0xFFDCE9E2), onSurfaceVariant = Color(0xFF3E544B),
             background = Color(0xFFF6FAF7), surface = Color(0xFFF6FAF7),
             surfaceContainer = Color(0xFFE9F2EE), onSurface = Color(0xFF202826))
     }
@@ -87,8 +101,8 @@ private fun atlasColors(dark: Boolean, preferences: AtlasPreferences): ColorSche
     ) else colors
 }
 
-private enum class Destination(val icon: ImageVector) {
-    Discover(Icons.Filled.Home), Explore(Icons.Filled.Search), Identify(Icons.Filled.Info),
+private enum class Destination(val icon: ImageVector? = null) {
+    Discover(Icons.Filled.Home), Explore(Icons.Filled.Search), Identify,
     Tools(Icons.Filled.Build), Collection(Icons.Filled.Favorite)
 }
 
@@ -104,6 +118,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: Destination.Discover.name
+    var profileTitle by remember(entry) { mutableStateOf<String?>(null) }
     val root = Destination.entries.firstOrNull { it.name == route }
     fun goTo(destination: Destination) {
         nav.navigate(destination.name) {
@@ -121,12 +136,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             if (route != VIEWER) TopAppBar(
                 title = {
                     Text(when (route) {
-                        PROFILE -> "Mineral profile"
+                        PROFILE -> profileTitle ?: "Mineral profile"
                         VARIETY -> "Variety"
                         SETTINGS -> "Settings"
                         ABOUT -> "About"
                         else -> "MineralAtlas"
-                    })
+                    }, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
                 navigationIcon = {
                     if (root == null) IconButton(onClick = { nav.popBackStack() }) {
@@ -144,7 +159,15 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             if (root != null) NavigationBar {
                 Destination.entries.forEach { destination ->
                     NavigationBarItem(selected = root == destination, onClick = { goTo(destination) },
-                        icon = { Icon(destination.icon, contentDescription = null) },
+                        icon = {
+                            val icon = destination.icon
+                            if (icon != null) Icon(icon, contentDescription = null)
+                            else Icon(painterResource(R.drawable.ic_identify), contentDescription = null)
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        ),
                         label = { Text(destination.name) })
                 }
             }
@@ -168,6 +191,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             composable(PROFILE, arguments = listOf(navArgument("id") { type = NavType.LongType })) { screen ->
                 val id = screen.arguments?.getLong("id") ?: return@composable
                 ProfileScreen(repository, id, id in preferences.favorites,
+                    onTitle = { profileTitle = it },
                     onFavorite = { personal.update { it.withFavorite(id) } },
                     onPhoto = { page -> nav.navigate("mineral/$id/photos/$page") },
                     onVariety = { variety -> nav.navigate("mineral/$id/variety/$variety") })
@@ -243,7 +267,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.2.0")
+            Text("Application version 0.2.1")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

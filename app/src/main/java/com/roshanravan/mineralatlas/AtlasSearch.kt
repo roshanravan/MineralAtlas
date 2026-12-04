@@ -4,7 +4,10 @@ import java.text.Normalizer
 import java.util.Locale
 
 internal data class MineralSummary(val id: Long, val name: String, val formula: String?, val thumbnailId: String?)
-internal data class MineralName(val id: Long, val name: String, val kind: String, val officialName: String?)
+internal data class MineralName(val id: Long, val name: String, val kind: String, val officialName: String?) {
+    val displayKind: String
+        get() = if (kind == "legacy variety") "Variety (historical source)" else kind.replaceFirstChar(Char::uppercase)
+}
 internal data class SearchEntry(
     val mineral: MineralSummary,
     val aliases: List<MineralName>,
@@ -12,10 +15,17 @@ internal data class SearchEntry(
     val group: String?,
     val classification: String?,
     val crystalSystem: String?,
-    val locality: String?
+    val locality: String?,
+    val description: String? = null
 )
 
-internal data class MineralMatch(val mineral: MineralSummary, val reason: String? = null)
+internal enum class MatchGroup(val heading: String?) {
+    Browse(null), Names("Name and variety matches"), Related("Other matches")
+}
+
+internal data class MineralMatch(
+    val mineral: MineralSummary, val reason: String? = null, val group: MatchGroup = MatchGroup.Browse
+)
 
 private val whitespace = Regex("\\s+")
 private val formulaSpace = Regex("[\\s·]")
@@ -70,7 +80,7 @@ internal class MineralSearch(entries: List<SearchEntry>) {
         if (matches.isNotEmpty()) return matches.sortedBy(RankedMatch::rank).map(RankedMatch::match)
         return records.mapNotNull { record ->
             typoDistance(query, record.name)?.let { distance ->
-                distance to MineralMatch(record.source.mineral, "Similar mineral name")
+                distance to MineralMatch(record.source.mineral, "Similar mineral name", MatchGroup.Names)
             }
         }.sortedBy { it.first }.map { it.second }
     }
@@ -89,23 +99,23 @@ private class IndexedMineral(val source: SearchEntry) {
     }
     private val context = listOf(
         "Mineral group" to source.group, "Classification" to source.classification,
-        "Crystal system" to source.crystalSystem, "Locality" to source.locality
+        "Crystal system" to source.crystalSystem, "Locality" to source.locality,
+        "Description" to source.description
     ).mapNotNull { (label, value) -> value?.let { Triple(label, value, normalizeQuery(value)) } }
 
     fun match(query: String, compactFormula: String, element: String?): RankedMatch? {
-        fun ranked(rank: Int, reason: String? = null) =
-            RankedMatch(rank, MineralMatch(source.mineral, reason))
+        fun ranked(rank: Int, reason: String, group: MatchGroup = MatchGroup.Related) =
+            RankedMatch(rank, MineralMatch(source.mineral, reason, group))
 
-        if (name == query) return ranked(0)
-        if (name.startsWith(query)) return ranked(1)
+        if (name == query) return ranked(0, "Exact mineral name", MatchGroup.Names)
+        if (name.startsWith(query)) return ranked(1, "Mineral name starts with query", MatchGroup.Names)
         val alias = names.firstOrNull { (_, normalized) -> normalized == query }
             ?: names.firstOrNull { (_, normalized) -> normalized.startsWith(query) }
         if (alias != null) {
             val (entry, normalized) = alias
-            val kind = entry.kind.replaceFirstChar(Char::uppercase)
-            return ranked(if (normalized == query) 2 else 3, "$kind · ${entry.name}")
+            return ranked(if (normalized == query) 2 else 3, "${entry.displayKind} · ${entry.name}", MatchGroup.Names)
         }
-        if (name.contains(query)) return ranked(4)
+        if (name.contains(query)) return ranked(4, "Mineral name contains query", MatchGroup.Names)
         if (formula == compactFormula && compactFormula.isNotEmpty()) return ranked(5, "Chemical formula")
         if (element != null && element in elements) return ranked(6, "Element in source formula · $element")
         if (compactFormula.length >= 2 && formula.contains(compactFormula)) return ranked(7, "Chemical formula")

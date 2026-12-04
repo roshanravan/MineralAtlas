@@ -18,7 +18,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -30,6 +29,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,6 +69,15 @@ internal fun Explore(
     val browsing = rememberBrowse(repository, query)
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
+    var positionedQuery by rememberSaveable { mutableStateOf("") }
+    val resultQuery = (browsing as? BrowseState.Results)?.query?.let(::normalizeQuery)
+    LaunchedEffect(resultQuery) {
+        if (resultQuery != null && resultQuery != positionedQuery) {
+            listState.requestScrollToItem(0)
+            gridState.requestScrollToItem(0)
+            positionedQuery = resultQuery
+        }
+    }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
@@ -112,8 +121,9 @@ internal fun Explore(
             BrowseState.Failed -> InlineMessage("Unable to read the scientific database.")
             is BrowseState.Results -> {
                 val results = browsing.matches
+                val groups = remember(results) { results.groupBy(MineralMatch::group) }
                 val suggestions = if (showSuggestions && query.isNotBlank() && query == browsing.query) {
-                    results.asSequence().filter { it.reason == null || it.reason.startsWith("Legacy variety") }
+                    results.asSequence().filter { it.group == MatchGroup.Names }
                         .map { it.mineral.name }.filter { !it.equals(query, ignoreCase = true) }.distinct().take(3).toList()
                 } else emptyList()
                 if (suggestions.isNotEmpty()) {
@@ -150,22 +160,36 @@ internal fun Explore(
                 } else {
                     if (preferences.layout == BrowseLayout.Grid) {
                         LazyVerticalGrid(columns = GridCells.Adaptive(164.dp), state = gridState,
-                            contentPadding = PaddingValues(12.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(results, key = { it.mineral.id }) { match ->
-                                MineralTile(repository, match) { open(match.mineral.id) }
+                            groups.forEach { (group, matches) ->
+                                group.heading?.let { title ->
+                                    item(key = group, span = { GridItemSpan(maxLineSpan) }) { ResultHeading(title) }
+                                }
+                                items(matches, key = { it.mineral.id }) { match ->
+                                    MineralTile(repository, match) { open(match.mineral.id) }
+                                }
                             }
                         }
                     } else LazyColumn(state = listState, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        items(results, key = { it.mineral.id }) { match ->
-                            MineralRow(repository, match) { open(match.mineral.id) }
+                        groups.forEach { (group, matches) ->
+                            group.heading?.let { title -> item(key = group) { ResultHeading(title) } }
+                            items(matches, key = { it.mineral.id }) { match ->
+                                MineralRow(repository, match) { open(match.mineral.id) }
+                            }
                         }
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun ResultHeading(title: String) {
+    Text(title, modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
 }
 
 @Composable
@@ -246,25 +270,36 @@ private fun MineralRow(repository: ScienceRepository, match: MineralMatch, onOpe
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 mineral.formula?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-                match.reason?.let {
-                    Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
-                }
+                MatchExplanation(match.reason)
             }
         },
-        leadingContent = { Thumbnail(repository, mineral, Modifier.size(68.dp)) })
+        leadingContent = { Thumbnail(repository, mineral, Modifier.size(56.dp)) })
 }
 
 @Composable
 private fun MineralTile(repository: ScienceRepository, match: MineralMatch, onOpen: () -> Unit) {
     val mineral = match.mineral
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Thumbnail(repository, mineral, Modifier.fillMaxWidth().height(124.dp))
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(mineral.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            mineral.formula?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-            match.reason?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall) }
+        Thumbnail(repository, mineral, Modifier.fillMaxWidth().height(104.dp))
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(mineral.name, style = MaterialTheme.typography.titleSmall,
+                minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(mineral.formula.orEmpty(), style = MaterialTheme.typography.bodySmall,
+                minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            MatchExplanation(match.reason, minLines = 2)
         }
     }
+}
+
+@Composable
+private fun MatchExplanation(reason: String?, minLines: Int = 1) {
+    if (reason != null) Text(reason, minLines = minLines, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+internal fun CrystalPlaceholder(modifier: Modifier = Modifier, contentDescription: String? = null) {
+    Image(painterResource(R.drawable.mineralatlas_crystal), contentDescription, modifier)
 }
 
 @Composable
@@ -278,7 +313,7 @@ internal fun Thumbnail(repository: ScienceRepository, mineral: MineralSummary, m
         val photo = image
         if (photo != null) Image(photo.asImageBitmap(), contentDescription = "Photograph of ${mineral.name}",
             modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-        else Icon(Icons.Filled.Info, contentDescription = "Photo unavailable")
+        else CrystalPlaceholder(Modifier.fillMaxHeight(.82f).aspectRatio(1f), "Photo unavailable")
     }
 }
 

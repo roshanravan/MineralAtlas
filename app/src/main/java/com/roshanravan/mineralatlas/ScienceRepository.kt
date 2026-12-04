@@ -72,20 +72,23 @@ internal class ScienceRepository(private val context: Context) {
             }
             val gemology = referenceFields(db,
                 "SELECT property,value FROM gemological_property WHERE mineral_id=? ORDER BY property", id)
+            val indexFields = listOfNotNull(
+                field("Refractive index (RIa)", sourceRange(normalized[14], normalized[15])),
+                field("Refractive index (RIb)", sourceRange(normalized[16], normalized[17])),
+                field("Refractive index (RIc)", sourceRange(normalized[18], normalized[19]))
+            )
+            val density = field("Density (source units unverified)", sourceRange(normalized[12], normalized[13]))
+            val hardness = field("Mohs hardness", sourceRange(normalized[10], normalized[11]))
             val keyProperties = listOfNotNull(
-                field("Mohs hardness", sourceRange(normalized[10], normalized[11])),
-                field("Density (legacy)", sourceRange(normalized[12], normalized[13])),
-                field("Crystal system", normalized[7]),
-                field("Refractive index α", sourceRange(normalized[14], normalized[15])),
-                field("Refractive index β", sourceRange(normalized[16], normalized[17])),
-                field("Refractive index γ", sourceRange(normalized[18], normalized[19]))
-            ) + gemology.filter { it.label.equals("Birefringence", true) || it.label.equals("Specific gravity", true) }
+                hardness, density, field("Crystal system", normalized[7])
+            ) + indexFields + gemology.filter { it.label.equals("Birefringence", true) || it.label.equals("Specific gravity", true) }
+            val uniaxial = raw.source("OpticalType").equals("Uniaxial", ignoreCase = true)
             val labels = listOf(
                 ScientificSection("General information", listOfNotNull(
                     field("Name origin", normalized[3]), field("Description", normalized[4])
                 )),
                 ScientificSection("Physical properties",
-                    keyProperties.filter { it.label == "Mohs hardness" || it.label == "Density (legacy)" } +
+                    listOfNotNull(hardness, density) +
                         raw.fields("Hardness relation" to "HardnessRel", "Luster" to "Luster", "Cleavage" to "Cleavage",
                             "Cleavage count" to "Cleavages", "Tenacity" to "Tenacity", "Streak" to "Streak",
                             "Color" to "Color", "Opacity" to "Opacity") +
@@ -93,19 +96,23 @@ internal class ScienceRepository(private val context: Context) {
                             field("Legacy hardness endpoints", raw.sourceRange("HardnessMin", "HardnessMax")),
                             field("Legacy density endpoints", raw.sourceRange("DensityMin", "DensityMax"))
                         )),
-                ScientificSection("Optical properties", keyProperties.filter { it.label.startsWith("Refractive") } +
+                ScientificSection("Optical properties", indexFields +
                     raw.fields("Optical type" to "OpticalType", "Optical sign" to "Sign",
-                        "Optic angle I (2V)" to "AngleI2V", "Optic angle II (2V)" to "AngleII2V") +
+                        "Reported 2V angle (field I)" to "AngleI2V", "Reported 2V angle (field II)" to "AngleII2V") +
                     listOfNotNull(
-                        field("Legacy index α endpoints", raw.sourceRange("RIa", "RIa2")),
-                        field("Legacy index β endpoints", raw.sourceRange("RIb", "RIb2")),
-                        field("Legacy index γ endpoints", raw.sourceRange("RIc", "RIc2"))
+                        field("Index notation", if (uniaxial && indexFields.isNotEmpty())
+                            "Uniaxial indices use ω and ε. The source does not verify which field represents each ray." else null),
+                        field("Source RIa endpoints", raw.sourceRange("RIa", "RIa2")),
+                        field("Source RIb endpoints", raw.sourceRange("RIb", "RIb2")),
+                        field("Source RIc endpoints", raw.sourceRange("RIc", "RIc2"))
                     )),
                 ScientificSection("Crystallography", listOfNotNull(
                     field("Crystal system", normalized[7]), field("Point group", normalized[8]),
                     field("Space group", raw.source("SpaceGroup") ?: normalized[9])
-                ) + raw.fields("Unit cell a" to "ALength", "Unit cell b" to "BLength", "Unit cell c" to "CLength",
-                    "Habit" to "Habit", "Twinning" to "Twinning")),
+                ) + raw.fields("Cell edge a (source)" to "ALength", "Cell edge b (source)" to "BLength",
+                    "Cell edge c (source)" to "CLength", "Habit" to "Habit", "Twinning" to "Twinning") +
+                    listOfNotNull(field("Cell edge units", if (listOf("ALength", "BLength", "CLength").any { raw.source(it) != null })
+                        "Units are unverified in the source." else null))),
                 ScientificSection("Chemistry and classification", listOfNotNull(
                     field("Chemical formula", displayFormula(normalized[1])),
                     field("Mineral group", normalized[2]),
@@ -153,7 +160,7 @@ internal class ScienceRepository(private val context: Context) {
             """SELECT m.id,m.name,m.formula_raw,m.group_name,m.classification_id,cls.description,c.system,
                (SELECT group_concat(description, ' ') FROM locality WHERE mineral_id=m.id),
                (SELECT p.id FROM photo p JOIN mineral_photo mp ON p.id=mp.photo_id
-                WHERE mp.mineral_id=m.id AND p.readable=1 ORDER BY p.id LIMIT 1)
+               WHERE mp.mineral_id=m.id AND p.readable=1 ORDER BY p.id LIMIT 1),m.description
                FROM mineral m LEFT JOIN classification cls ON cls.id=m.classification_id
                LEFT JOIN crystal_class c ON c.id=m.crystal_class_id WHERE m.name IS NOT NULL""", null
         ).use { cursor ->
@@ -162,7 +169,7 @@ internal class ScienceRepository(private val context: Context) {
                 val formula = getString(2)
                 val classification = listOfNotNull(getString(4), getString(5)).joinToString(" ").ifBlank { null }
                 SearchEntry(MineralSummary(id, getString(1), displayFormula(formula), getString(8)),
-                    aliases[id].orEmpty(), formula, getString(3), classification, getString(6), getString(7))
+                    aliases[id].orEmpty(), formula, getString(3), classification, getString(6), getString(7), getString(9))
             }
         }
         return MineralSearch(records)
