@@ -1,0 +1,51 @@
+name: Android and scientific data
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Scientific migration and validation
+        run: |
+          python -m pip install -r tools/science/requirements.txt
+          python -m unittest discover -s tools/science -v
+      - name: Android SDK
+        run: |
+          sdk="$RUNNER_TEMP/mineralatlas-android-sdk"
+          install_package() {
+            local archive="$1" checksum="$2" destination="$3"
+            local scratch
+            scratch="$(mktemp -d)"
+            curl --fail --location --retry 3 "https://dl.google.com/android/repository/$archive" -o "$scratch/package.zip"
+            printf '%s  %s\n' "$checksum" "$scratch/package.zip" | sha1sum --check
+            unzip -q "$scratch/package.zip" -d "$scratch/unpacked"
+            mkdir -p "$(dirname "$sdk/$destination")"
+            mv "$scratch/unpacked/"*/ "$sdk/$destination"
+          }
+          install_package platform-36_r02.zip 2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576 platforms/android-36
+          install_package build-tools_r35_linux.zip 2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc build-tools/35.0.0
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
+      - name: Build, test and lint
+        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug
+      - name: Upload synthetic-data-safe debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineralatlas-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
