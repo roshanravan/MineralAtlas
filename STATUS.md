@@ -2,6 +2,12 @@
 
 Current development milestone and app version are v0.4.1. The scientific schema and dataset revision are 1.
 
+## Gemology integration preview
+
+- Adds interactive educational lab tools and a workspace linking existing scientific tools. Adds four exact mass units to the existing converter.
+- Local preview verification passed 32 Android JVM tests, four Python migration tests and Android lint. Both signed APKs passed asset checks.
+- The supplied research archive remains local. No private staging data or database migration is included. [Integration audit and roadmap](docs/GEMOLOGY_INTEGRATION.md)
+
 ## v0.4.1 gemstone weight estimation
 
 - Adds a searchable registry of 138 gemstone and material entries, including 43 sourced SG entries. Provides 17 calculable options across published empirical, spherical and ellipsoidal methods.

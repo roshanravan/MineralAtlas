@@ -38,8 +38,9 @@ internal enum class Toolkit(val label: String, val description: String) {
 }
 
 @Composable
-internal fun ToolkitMenu(onTool: (Toolkit) -> Unit) {
+internal fun ToolkitMenu(onGemology: () -> Unit, onTool: (Toolkit) -> Unit) {
     ToolPage {
+        FilledTonalButton(onClick = onGemology, modifier = Modifier.fillMaxWidth()) { Text("Gemology workspace") }
         listOf("Calculators" to Toolkit.entries.take(5),
             "Identification and analysis" to Toolkit.entries.subList(5, 7),
             "Scientific references" to Toolkit.entries.drop(7)).forEach { (group, tools) ->
