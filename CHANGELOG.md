@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+- Classify identification by weighted agreement and comparable coverage. Keep low-evidence candidates available in their own results view.
+- Match measured points within tolerance against independent RI slots and distinguish partial overlap for observed ranges.
+- Add individually sourced crystal-system classifications and measured, sample-scoped birefringence. Preserve historical values and database revision 1.
+- Keep Find Matching Minerals visible, support clearing individual criteria, and open scientific explanations from a compact responsive grid.
+- Standardize formula presentation across encyclopedia and identification cards.
+
 ## 0.3.0
 
 - Add offline Quick and Advanced identification, optional criteria and measurement tolerances, Strict and Flexible matching, and explainable candidate results.

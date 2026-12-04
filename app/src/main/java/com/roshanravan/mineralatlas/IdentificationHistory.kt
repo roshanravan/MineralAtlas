@@ -60,8 +60,17 @@ internal class IdentificationHistory(context: Context) {
     }
 }
 
-internal fun Bundle.observations(): Map<Diagnostic, Observation> = Diagnostic.entries.mapNotNull { property ->
+internal fun Bundle.criterionText(property: Diagnostic): String {
     val text = getString(property.name).orEmpty()
+    return if (property == Diagnostic.CrystalSystem) when (text) {
+        "cubic / isometric" -> "cubic (isometric)"
+        "noncrystalline" -> "amorphous"
+        else -> text
+    } else text
+}
+
+internal fun Bundle.observations(): Map<Diagnostic, Observation> = Diagnostic.entries.mapNotNull { property ->
+    val text = criterionText(property)
     val value = if (property.limits != null) {
         parseReading(property, text, getString("${property.name}.high").orEmpty(),
             getString("${property.name}.tolerance").orEmpty())

@@ -41,7 +41,7 @@ class IdentificationEngineTest {
             identify(listOf(mineral), mapOf(Diagnostic.Hardness to observation), true).singleOrNull()?.evidence?.single()?.status
         assertEquals(MatchStatus.Exact, outcome(reading(7.1, 7.8)))
         assertEquals(MatchStatus.Partial, outcome(reading(6.9, 7.3)))
-        assertEquals(MatchStatus.Partial, outcome(reading(6.8, tolerance = .2)))
+        assertEquals(MatchStatus.Exact, outcome(reading(6.8, tolerance = .2)))
         assertNull(outcome(reading(6.7999, tolerance = .2)))
     }
 
@@ -75,12 +75,12 @@ class IdentificationEngineTest {
     }
 
     @Test fun multipleColorsAndCandidateSpecificSuggestions() {
-        val records = listOf(record(1, "A", Diagnostic.Color to term("red", "blue"), Diagnostic.Hardness to numeric(7.0)),
-            record(2, "B", Diagnostic.Color to term("blue"), Diagnostic.Hardness to numeric(4.0)))
+        val records = listOf(record(1, "A", Diagnostic.Color to term("red", "blue"), Diagnostic.RefractiveIndex to numeric(1.54)),
+            record(2, "B", Diagnostic.Color to term("blue"), Diagnostic.RefractiveIndex to numeric(1.76)))
         val input = mapOf(Diagnostic.Color to Observation.Terms(setOf("red", "blue")))
         val results = identify(records, input, true)
         assertEquals(listOf(MatchStatus.Exact, MatchStatus.Partial), results.map { it.evidence.single().status })
-        assertEquals(Diagnostic.Hardness, suggestedChecks(results, input.keys).single().property)
+        assertEquals(Diagnostic.RefractiveIndex, suggestedChecks(results, input.keys).single().property)
     }
 
     @Test fun inputsAndUninterpretableSourceDescriptionsAreRejected() {
@@ -96,4 +96,54 @@ class IdentificationEngineTest {
         assertTrue(isIdentificationGroup("Example supergroup", null))
         assertFalse(isIdentificationGroup("Orthoclase", null))
     }
+
+    @Test fun rubyPointReadingSupportsEitherRecordedSlot() {
+        // Controlled-case reproduction with a synthetic comparison catalog.
+        val readings = mapOf(
+            Diagnostic.Color to Observation.Terms(setOf("red")),
+            Diagnostic.Hardness to reading(9.0, tolerance = 0.1),
+            Diagnostic.Luster to Observation.Terms(setOf("vitreous")),
+            Diagnostic.Transparency to Observation.Terms(setOf("transparent")),
+            Diagnostic.RefractiveIndex to reading(1.765, tolerance = 0.005),
+            Diagnostic.OpticalCharacter to Observation.Terms(setOf("uniaxial")),
+            Diagnostic.OpticSign to Observation.Terms(setOf("negative"))
+        )
+        val ruby = record(1, "Corundum",
+            Diagnostic.Color to term("red"), Diagnostic.Hardness to numeric(9.0),
+            Diagnostic.Luster to term("vitreous"), Diagnostic.Transparency to term("transparent"),
+            Diagnostic.RefractiveIndex to RecordedProperty("RIa; RIb", "Unassigned test slots",
+                ranges = listOf(Interval(1.760, 1.760), Interval(1.768, 1.768))),
+            Diagnostic.OpticalCharacter to term("uniaxial"), Diagnostic.OpticSign to term("negative"))
+        val weak = record(2, "Color only", Diagnostic.Color to term("red"))
+        val conflicting = ruby.copy(mineral = MineralSummary(3, "Conflicting sign", null, null),
+            fields = ruby.fields + (Diagnostic.OpticSign to term("positive")))
+        for (strict in listOf(false, true)) {
+            val results = identify(listOf(weak, conflicting, ruby), readings, strict)
+            assertEquals("Corundum", results.first().record.mineral.name)
+            assertEquals(7, results.first().matches)
+            assertEquals(Agreement.Strong, results.first().agreement)
+            assertEquals(Agreement.Insufficient, results.last().agreement)
+            assertEquals(!strict, results.any { it.agreement == Agreement.Mixed })
+        }
+        val observedRange = readings + (Diagnostic.RefractiveIndex to reading(1.759, 1.761))
+        val compatibleRange = identify(listOf(ruby), observedRange, true).single()
+        assertEquals(1, compatibleRange.partial)
+        assertEquals(Agreement.Strong, compatibleRange.agreement)
+    }
+
+    @Test fun sampleReferenceDoesNotExcludeAndCrystalCorrectionsAreIndividual() {
+        assertEquals("Trigonal", verifiedCrystalClassification("Corundum")?.label)
+        assertEquals("Hexagonal", verifiedCrystalClassification("Beryl")?.label)
+        assertEquals("Amorphous", verifiedCrystalClassification("Opal")?.label)
+        assertNull(verifiedCrystalClassification("Unverified fixture"))
+        assertEquals(7, CrystalSystem.entries.size)
+        assertNull(parseReading(Diagnostic.Birefringence, "0.01", "0.001", ""))
+        assertNull(parseReading(Diagnostic.Birefringence, "Infinity", "", ""))
+        val mineral = record(1, "Corundum", Diagnostic.Birefringence to supplementalBirefringence("Corundum")!!)
+        fun compare(value: Double) =
+            identify(listOf(mineral), mapOf(Diagnostic.Birefringence to reading(value)), true).single()
+        assertEquals(MatchStatus.Exact, compare(0.009).evidence.single().status)
+        assertEquals(MatchStatus.Missing, compare(0.025).evidence.single().status)
+    }
+
 }

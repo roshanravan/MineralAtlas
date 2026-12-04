@@ -62,6 +62,9 @@ class AtlasSearchTest {
     }
 
     @Test fun formatsStoichiometryAndExplicitChargeWithoutGuessingUnknownText() {
+        assertEquals("(Pb,Ca)₃Sb₂O₈", displayFormula("(Pb,Ca)3Sb2O8"))
+        assertEquals("[Fe₀.₅Mg₀.₅]₂SiO₄·2H₂O", displayFormula("[Fe0.5Mg0.5]2SiO4·2H2O"))
+        assertEquals("Fe²⁺", displayFormula("Fe^2+"))
         assertEquals("SiO₂", displayFormula(" SiO2 "))
         assertEquals("CuSO₄ · 5H₂O", displayFormula("CuSO4 · 5H2O"))
         assertEquals("SO₄²⁻", displayFormula("SO4^{2-}"))

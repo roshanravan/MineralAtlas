@@ -1,8 +1,19 @@
 # Development status
 
-Current development milestone and app version are v0.3.0. The scientific schema and dataset revision are 1.
+Current development milestone and app version are v0.3.1. The scientific schema and dataset revision are 1.
+
+## v0.3.1 identification refinement
+
+- Adds weighted evidence classifications, a separate low-evidence view, an improved criteria editor and compact grid results.
+- Adds a verified crystal-system overlay and sampled birefringence with provenance. Historical fields remain intact. [Scientific review](docs/SCIENTIFIC_REVIEW.md)
+- Four Python migration tests and 16 Android JVM tests passed. Android lint reported no issues. Both debug APKs compile and share the v0.3.0 private APK's package ID and signing certificate.
+- The API 36 emulator verified the offline private upgrade, preservation of populated preferences and saved sessions, the ruby replay, the compact grid and its detail dialog, and the standard build's missing-catalog state. The full-catalog replay used the packaged Kotlin matcher and the read-only database.
+- Corundum ranked first in both modes with seven matches, no partial matches, no conflicts, no unavailable properties, and Strong agreement. Flexible retained 2,941 candidates (2,746 low-evidence) and Strict retained 36 (34 low-evidence).
+- Physical-device acceptance of v0.3.1 is pending. [Methodology and acceptance checklist](docs/IDENTIFICATION.md)
 
 ## v0.3.0 scientific identification
+
+- The creator confirmed the private app ran on a physical Android device. The controlled ruby case entered red, Mohs 9 ±0.1, vitreous, transparent, RI 1.765 ±0.005, uniaxial and negative. Corundum ranked first in Flexible (2,941 candidates) and Strict (36 candidates) with six matches, one partial RI match and no conflicts or unavailable properties. The result showed Partial agreement. The historical slots RIa 1.760 and RIb 1.768 are both within the reported uncertainty window.
 
 - Adds offline Quick and Advanced identification with optional criteria, explainable weighted matching, local sessions and links to profiles and favorites.
 - Uses read-only normalized property data without changing scientific records. [Matching methodology, property coverage and acceptance checklist](docs/IDENTIFICATION.md)
