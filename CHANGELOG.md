@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Add an offline Tools suite with five calculators, optical lookup, mineral comparison and five scientific reference screens.
+- Reuse the accepted identification engine. Add result thumbnails, separate evidence counts, clearer Strict wording and comparison links.
+- Add independently sourced specific-gravity and gemstone-cut references and element data with scopes and attribution.
+- Preserve the v0.3.1 update path, preferences, sessions, historical values and original catalog revision.
+
 ## 0.3.1
 
 - Classify identification by weighted agreement and comparable coverage. Keep low-evidence candidates available in their own results view.

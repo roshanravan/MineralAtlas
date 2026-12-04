@@ -22,6 +22,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import android.net.Uri
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -112,6 +114,7 @@ private const val VARIETY = "mineral/{id}/variety/{variety}"
 private const val VIEWER = "mineral/{id}/photos/{page}"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
+private const val TOOL = "tool/{name}?value={value}"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -121,6 +124,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: Destination.Discover.name
     var profileTitle by remember(entry) { mutableStateOf<String?>(null) }
+    var comparison by rememberSaveable { mutableStateOf(longArrayOf()) }
+    var transferredBirefringence by rememberSaveable { mutableStateOf<String?>(null) }
     val root = Destination.entries.firstOrNull { it.name == route }
     fun goTo(destination: Destination) {
         nav.navigate(destination.name) {
@@ -133,6 +138,16 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         personal.update { it.withViewed(id) }
         nav.navigate("mineral/$id") { launchSingleTop = true }
     }
+    fun openTool(tool: Toolkit, value: String = "") {
+        nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
+    }
+    fun addComparison(id: Long) {
+        if (id !in comparison && comparison.size < 4) comparison += id
+    }
+    fun compare(id: Long) {
+        addComparison(id)
+        openTool(Toolkit.Compare)
+    }
     Scaffold(
         topBar = {
             if (route != VIEWER) TopAppBar(
@@ -142,6 +157,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         VARIETY -> "Variety"
                         SETTINGS -> "Settings"
                         ABOUT -> "About"
+                        TOOL -> Toolkit.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.label ?: "Scientific tools"
                         else -> "MineralAtlas"
                     }, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
@@ -186,12 +202,35 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 IdentificationScreen(repository, identificationHistory, preferences,
                     onLayout = { layout -> personal.update { it.copy(layout = layout) } },
                     onFavorite = { id -> personal.update { it.withFavorite(id) } },
-                    onOpen = ::open)
+                    onOpen = ::open, onCompare = ::compare, transferredBirefringence = transferredBirefringence,
+                    onTransferHandled = { transferredBirefringence = null })
             }
             composable(Destination.Tools.name) {
-                Milestone("Scientific tools", "The periodic table, Mohs scale and scientific calculators are planned for v0.5.")
+                ToolkitMenu { openTool(it) }
             }
-            composable(Destination.Collection.name) { Collection(repository, preferences, ::open) }
+            composable(Destination.Collection.name) { Collection(repository, preferences, ::open, ::compare) }
+            composable(TOOL, arguments = listOf(navArgument("value") { defaultValue = "" })) { screen ->
+                val value = screen.arguments?.getString("value").orEmpty()
+                when (Toolkit.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
+                    Toolkit.Gravity -> GravityTool(repository, ::open)
+                    Toolkit.Birefringence -> BirefringenceTool(onTransfer = {
+                        transferredBirefringence = it.toString()
+                        goTo(Destination.Identify)
+                    }, onLookup = { openTool(Toolkit.Index, it.toString()) })
+                    Toolkit.Carats -> CaratTool()
+                    Toolkit.Formula -> FormulaTool(value)
+                    Toolkit.Units -> ConverterTool()
+                    Toolkit.Index -> OpticalLookup(repository, value, ::open)
+                    Toolkit.Compare -> ComparisonTool(repository, comparison, ::addComparison,
+                        { id -> comparison = comparison.filterNot { it == id }.toLongArray() }, ::open)
+                    Toolkit.Mohs -> MohsTool(repository, ::open)
+                    Toolkit.Elements -> PeriodicTool(repository, ::open)
+                    Toolkit.Crystals -> CrystalTool(repository, ::open)
+                    Toolkit.Optics -> TermReferenceTool(repository, true, ::open)
+                    Toolkit.Glossary -> TermReferenceTool(repository, false, ::open)
+                    null -> Unit
+                }
+            }
             composable(SETTINGS) { Settings(preferences, personal) { nav.navigate(ABOUT) { launchSingleTop = true } } }
             composable(ABOUT) { About(repository) }
             composable(PROFILE, arguments = listOf(navArgument("id") { type = NavType.LongType })) { screen ->
@@ -200,7 +239,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onTitle = { profileTitle = it },
                     onFavorite = { personal.update { it.withFavorite(id) } },
                     onPhoto = { page -> nav.navigate("mineral/$id/photos/$page") },
-                    onVariety = { variety -> nav.navigate("mineral/$id/variety/$variety") })
+                    onVariety = { variety -> nav.navigate("mineral/$id/variety/$variety") },
+                    onCompare = { compare(id) }, onFormula = { openTool(Toolkit.Formula, it) })
             }
             composable(VARIETY, arguments = listOf(navArgument("id") { type = NavType.LongType },
                 navArgument("variety") { type = NavType.LongType })) { screen ->
@@ -215,14 +255,6 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 PhotoViewer(repository, id, start) { nav.popBackStack() }
             }
         }
-    }
-}
-
-@Composable
-private fun Milestone(title: String, body: String) {
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Text(title, style = MaterialTheme.typography.headlineSmall) }
-        item { Text(body, style = MaterialTheme.typography.bodyLarge) }
     }
 }
 
@@ -273,7 +305,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.3.1")
+            Text("Application version 0.4.0")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

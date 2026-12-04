@@ -60,7 +60,8 @@ private fun rememberProfile(repository: ScienceRepository, id: Long): ProfileSta
 @Composable
 internal fun ProfileScreen(
     repository: ScienceRepository, id: Long, favorite: Boolean,
-    onTitle: (String) -> Unit, onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
+    onTitle: (String) -> Unit, onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
+    onCompare: () -> Unit, onFormula: (String) -> Unit
 ) {
     when (val state = rememberProfile(repository, id)) {
         ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -68,7 +69,7 @@ internal fun ProfileScreen(
         ProfileState.Failed -> InlineMessage("Unable to load the mineral profile.")
         is ProfileState.Ready -> {
             SideEffect { onTitle(state.value.mineral.name) }
-            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety)
+            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety, onCompare, onFormula)
         }
     }
 }
@@ -76,7 +77,8 @@ internal fun ProfileScreen(
 @Composable
 private fun ProfileContent(
     repository: ScienceRepository, profile: MineralProfile, favorite: Boolean,
-    onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
+    onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
+    onCompare: () -> Unit, onFormula: (String) -> Unit
 ) {
     val mineral = profile.mineral
     LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -90,6 +92,13 @@ private fun ProfileContent(
                     Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         if (favorite) "Remove from favorites" else "Add to favorites")
                 }
+            }
+        }
+        item {
+            TextButton(onClick = onCompare) { Text("Compare mineral") }
+            profile.sourceFormula?.takeIf(String::isNotBlank)?.let { formula ->
+                TextButton(onClick = { onFormula(formula) }) { Text("Open formula in calculator") }
+                CopyValue(formula, "Copy chemical formula")
             }
         }
         item {

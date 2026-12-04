@@ -1,6 +1,14 @@
 # Development status
 
-Current development milestone and app version are v0.3.1. The scientific schema and dataset revision are 1.
+Current development milestone and app version are v0.4.0. The scientific schema and dataset revision are 1.
+
+## v0.4.0 scientific toolkit
+
+- Adds 12 offline tools and references, version code 6, and a direct comparison workflow from profiles, favorites and identification results.
+- Reuses the accepted v0.3.1 scorer and database schema. [Toolkit methods, data attribution and acceptance checklist](docs/TOOLKIT.md)
+- Four Python migration tests and 23 Android JVM tests passed. Android lint reported no issues. Both APKs assembled, verified with the v0.3.1 signing certificate, and retained the app ID. The private catalog and original photographs passed the byte-for-byte package audit.
+- A read-only full-catalog replay kept Corundum first for ruby in Flexible (2,941 eligible) and Strict (36), and Beryl first for emerald in Flexible (2,949) and Strict (37). Both leading results achieved Strong agreement.
+- Physical-device acceptance of v0.4.0 is pending.
 
 ## v0.3.1 identification refinement
 
@@ -9,7 +17,7 @@ Current development milestone and app version are v0.3.1. The scientific schema 
 - Four Python migration tests and 16 Android JVM tests passed. Android lint reported no issues. Both debug APKs compile and share the v0.3.0 private APK's package ID and signing certificate.
 - The API 36 emulator verified the offline private upgrade, preservation of populated preferences and saved sessions, the ruby replay, the compact grid and its detail dialog, and the standard build's missing-catalog state. The full-catalog replay used the packaged Kotlin matcher and the read-only database.
 - Corundum ranked first in both modes with seven matches, no partial matches, no conflicts, no unavailable properties, and Strong agreement. Flexible retained 2,941 candidates (2,746 low-evidence) and Strict retained 36 (34 low-evidence).
-- Physical-device acceptance of v0.3.1 is pending. [Methodology and acceptance checklist](docs/IDENTIFICATION.md)
+- The creator reported that v0.3.1 passed all requested physical-device checks, including ruby and emerald, optical matching, compatibility modes, offline operation, session persistence and crystal-system normalization. [Methodology and acceptance checklist](docs/IDENTIFICATION.md)
 
 ## v0.3.0 scientific identification
 
