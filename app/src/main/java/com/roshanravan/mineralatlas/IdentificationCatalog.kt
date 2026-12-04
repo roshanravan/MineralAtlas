@@ -100,7 +100,7 @@ private fun Cursor.identificationRecord(): IdentificationRecord? {
     return IdentificationRecord(mineral, fields)
 }
 
-private val cleavagePattern = Regex("""(?:\([0-9 -]+\)|\{[0-9 -]+})\s+(perfect|good|fair|poor|distinct|indistinct)""")
+private val cleavagePattern = Regex("""(?:\([0-9 -]+\)|\{[0-9 -]+\})\s+(perfect|good|fair|poor|distinct|indistinct)""")
 
 private fun Cursor.interval(first: Int, second: Int, domain: ClosedFloatingPointRange<Double>): Interval? {
     if (isNull(first) || isNull(second)) return null
