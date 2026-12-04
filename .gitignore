@@ -33,3 +33,33 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Local legacy inputs, private derivatives and development tools
+/legacy/
+/MINdata/
+/.local/
+/CC.txt
+/Elements.txt
+/Luster.txt
+/GPSLOG.TXT
+/PREFS.txt
+/USER MANUAL PRO 1.1.txt
+/*Pocket Minerals*
+*.sqlite*
+*.db
+*.mdb
+*.zip
+*.jpg
+*.jpeg
+*.webp
+*.p12
+*.pfx
+*.pem
+*.key
+.env*
+/.aws/
+/.credentials/
+__pycache__/
+.venv/
+*.tmp
+gradle/gradle-daemon-jvm.properties
