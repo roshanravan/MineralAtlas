@@ -1,6 +1,6 @@
 # Gemology roadmap
 
-This proposal adds a dedicated Gemology workspace reached from Tools and Discover. Keep the five existing top-level destinations and existing back-stack behavior. Gemology is a workspace with its own home, search and saved inspection flow. Use the existing Material 3 controls, emerald/teal accents, and System, Light, Dark, AMOLED and dynamic color themes. Each section exposes offline availability and a source/revision link where relevant.
+The Gemology Foundation preview already provides a dedicated Gemology workspace reached from Tools and Discover. Keep the five existing top-level destinations and existing back-stack behavior. Gemology is a workspace with its own home, search and saved inspection flow. Use the existing Material 3 controls, emerald/teal accents, and System, Light, Dark, AMOLED and dynamic color themes. Each section exposes offline availability and a source/revision link where relevant.
 
 ## Navigation and reuse
 
@@ -19,15 +19,26 @@ This proposal adds a dedicated Gemology workspace reached from Tools and Discove
 
 A saved inspection links observations and outputs through explicit IDs. It records whether each result was measured, entered manually or calculated and includes the snapshot and model used. An inspection can reopen with its historical data even if the current reference pack changes. Keep screens in module-local navigation until cross-screen contracts are stable.
 
-## Recommended implementation sequence
+## Incremental implementation
 
-| Step | Deliverable | Review gate |
-| --- | --- | --- |
-| 1. Architecture review | Accept or revise these contracts. Inventory sources using references and rights decisions rather than importing production values. | Creator approves identities, source scope, target pilot and data distribution boundaries. |
-| 2. Synthetic pack proof | App-owned schema, deterministic builder, validation and immutable snapshot installer. Expose one synthetic property through the read adapter. | Reproducible clean build, malformed archive rejection, offline import, upgrade/rollback and private artifact isolation. |
-| 3. Legacy bridge | Resolve existing IDs; expose provenance and one read-only property search through the adapter. Prepare the Gemology landing page in parallel with synthetic data. | Compare current v0.4.1 behavior and user stores byte-for-byte where expected. Review data eligibility differences before enabling them. |
-| 4. Approved pilot | Choose a small, expressly authorized dataset. Start with original diamond measurement graphics and source navigation or a rights-cleared treatment-code lookup. Reuse the current estimator and Identify. | Verify values against source locators, test scoped results and all themes, and confirm the precise distribution audience. |
-| 5. Expand by domain | Add spectroscopy, colored gem lab, instruments and learning cases as sources are reviewed. Migrate remaining calculations through compatibility adapters. | Domain expert approves each evidence projection and release regression. |
+[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at `2cff43b` is the accepted definition of the preview scope. Physical-device acceptance of the build is pending. The app implementation resumes after the creator supplies those results.
+
+| Release | Build on the preview and existing tools |
+| --- | --- |
+| v0.5.0 Gemology Foundation | Complete the workspace and cross-links. Prove a reproducible resource build and validated offline import/rollback with synthetic data. Bridge legacy IDs, establish species and variety relationships, and add searchable source-aware evidence from a small rights-cleared pilot. |
+| v0.5.1 Advanced Identification | Extend the existing evidence engine with vetted contextual projections and compare against pinned Ruby and Emerald regressions. |
+| v0.5.2 Treatments and Inclusions | Add edition-aware treatment references and deepen the existing searchable notes and inclusion plot. |
+| v0.5.3 Optical Laboratory | Extend the spectrum simulator and optics links with vetted measured spectra and clearly labeled instrument exercises. |
+| v0.6.0 Diamond Laboratory | Build on the existing diamond proportion visualizer with reviewed cut-case comparisons and validated scope. |
+| v0.6.1 Professional Appraisal Tools | Extend the existing converter, weight estimator, and saved calculations with reviewed appraisal workflows. |
+| v0.7.0 Colored Gemstone Laboratory | Extend the HSL comparison exercise with reviewed observation and grading references. |
+| v0.7.1 Visual Mineralogy | Extend existing crystallography and comparison with original diagrams and rotatable models where practical. |
+| v0.8.0 Professional Workbench | Connect measurements, comparisons and calculations in a saved inspection workflow. |
+| v0.9.0 MineralAtlas Academy | Turn reviewed cases and existing simulations into exercises with explanations. |
+| v0.9.5 Public Release Candidate | Verify distribution rights, accessibility, performance, offline behavior and upgrade compatibility. |
+| v1.0.0 Public Release | Publish only with explicit creator approval and the approved distribution and signing plan. |
+
+Review each migration and evidence projection before enabling it. GIA, AGTA and comparable institutional references are authoritative within their published scope. Review exact source locators, extraction and normalization accuracy, material identity and redistribution rights. Keep verified production observations separate from demonstrations and synthetic fixtures.
 
 ## Blockers and risks
 

@@ -9,9 +9,25 @@
 | 0.3.1 | Refined evidence ranking, scientific provenance and identification UI. Creator physical-device acceptance passed. |
 | 0.4.0 | Offline gemological calculators, mineral comparison, and interactive scientific references |
 | 0.4.1 | Professional gemstone weight estimation, sourced SG registry, original diagrams and local history |
-| 0.5.0 | Expanded scientific references and educational workflows |
-| 0.6.0 | Personal collection, field notebook, backups and exports |
-| 0.7.0 | Verified nomenclature, scientific sources and updated reference data |
-| 0.8.0 | Education, visualization, widgets and optional image packs |
-| 0.9.0 | Release candidate, accessibility, performance, scientific and licensing review |
-| 1.0.0 | Authorized release, dedicated signing and distribution preparation |
+| 0.5.0 | Gemology Foundation |
+| 0.5.1 | Advanced Identification |
+| 0.5.2 | Treatments and Inclusions |
+| 0.5.3 | Optical Laboratory |
+| 0.6.0 | Diamond Laboratory |
+| 0.6.1 | Professional Appraisal Tools |
+| 0.7.0 | Colored Gemstone Laboratory |
+| 0.7.1 | Visual Mineralogy |
+| 0.8.0 | Professional Workbench |
+| 0.9.0 | MineralAtlas Academy |
+| 0.9.5 | Public Release Candidate |
+| 1.0.0 | Public Release |
+
+## Current acceptance gate
+
+[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b` is the initial Gemology Foundation preview. It uses the v0.4.1 build version. Further application changes await Farshid Roshanravan’s physical-device acceptance results. Pull request merges and public releases each require his approval.
+
+## v0.5.0 scope after acceptance
+
+Complete the existing workspace, navigation and search. Build the versioned scientific resource pipeline with a synthetic validation fixture, preserve existing record identities and relationships, and introduce a small, approved scientific dataset with source-level provenance. Keep published data and user records independently versioned. See the [Gemology development sequence](docs/GEMOLOGY_ROADMAP.md) and [preview implementation audit](docs/GEMOLOGY_INTEGRATION.md).
+
+Treat GIA, AGTA and comparable institutional publications as authoritative within their documented editions and material scope. Prioritize accurate extraction, normalization, integration and permission for the intended audience. Extend preview features in their scheduled releases. Preserve functionality, database identities, user records, application ID, signing and all themes, with professional interactive visuals as each module matures.

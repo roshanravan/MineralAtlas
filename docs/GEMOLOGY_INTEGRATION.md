@@ -1,6 +1,6 @@
 # Gemology integration preview
 
-The first implementation slice adds a Gemology workspace from Discover and Tools. The workspace links to existing Mineral profiles, Identify, comparison, crystallography, optical reference, weight estimation and scientific calculators. The five main destinations, app ID, signer, legacy schema and user stores remain intact. The preview builds retain the v0.4.1 version and use distinct local filenames.
+[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b` is the initial Gemology Foundation preview. It adds a Gemology workspace from Discover and Tools. The workspace links to existing Mineral profiles, Identify, comparison, crystallography, optical reference, weight estimation and scientific calculators. The five main destinations, app ID, signer, legacy schema and user stores remain intact. The preview builds retain the v0.4.1 version and use distinct local filenames.
 
 ## Private research intake
 
@@ -27,6 +27,8 @@ Inspected all 69 ZIP members using an ignored local extraction. Archive integrit
 - Treatment and disclosure topics use original notes that are searchable and expandable. Existing routes host optical observations, crystal diagrams, weight estimation and other professional calculations.
 
 ## Next integration gates
+
+Further application changes await creator physical-device acceptance. The [release roadmap](../ROADMAP.md) assigns enhancements to incremental milestones. v0.5.0 prioritizes resource integration, database relationships and identity, provenance, navigation, search and a reviewed initial dataset. The educational tools in this preview serve as starting points for their later domain releases.
 
 1. Approve the first private or redistributable dataset and the authorized audience. Resolve differences in editions, sample context and entity identity before entering production values.
 2. Implement versioned pack validation with synthetic fixtures and a read-only legacy adapter. Import an approved typed property projection, preserve existing IDs, diff old and new rankings, and prove rollback and user-store preservation. [Pack design](RESOURCE_PACK_SPECIFICATION.md)
