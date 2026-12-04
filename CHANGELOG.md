@@ -3,6 +3,7 @@
 ## 0.2.1
 
 - Separate name and variety matches from contextual matches and show explanations in list and grid modes.
+- Start new searches at the first result and retain the scroll position when returning from a profile.
 - Use branded photo placeholders and fit photographs to the viewing area while retaining pinch, double-tap and panning gestures.
 - Apply emerald and teal to non-dynamic controls, retain black AMOLED surfaces, and tighten card and profile spacing.
 - Keep the mineral name in the profile toolbar, add a scientific Identify icon, and clarify historical variety links.

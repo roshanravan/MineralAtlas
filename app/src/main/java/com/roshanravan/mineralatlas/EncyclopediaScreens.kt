@@ -69,6 +69,15 @@ internal fun Explore(
     val browsing = rememberBrowse(repository, query)
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
+    var positionedQuery by rememberSaveable { mutableStateOf("") }
+    val resultQuery = (browsing as? BrowseState.Results)?.query?.let(::normalizeQuery)
+    LaunchedEffect(resultQuery) {
+        if (resultQuery != null && resultQuery != positionedQuery) {
+            listState.requestScrollToItem(0)
+            gridState.requestScrollToItem(0)
+            positionedQuery = resultQuery
+        }
+    }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
 
