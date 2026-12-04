@@ -195,7 +195,7 @@ private fun ResultHeading(title: String) {
 @Composable
 internal fun Discover(
     repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit,
-    onExplore: () -> Unit, onIdentify: () -> Unit, onTools: () -> Unit
+    onExplore: () -> Unit, onIdentify: () -> Unit, onTools: () -> Unit, onGemology: () -> Unit
 ) {
     val browsing = rememberBrowse(repository)
     val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
@@ -217,6 +217,7 @@ internal fun Discover(
                     Spacer(Modifier.width(8.dp))
                     Text("Explore minerals")
                 }
+                FilledTonalButton(onClick = onGemology, modifier = Modifier.fillMaxWidth()) { Text("Gemology workspace") }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AssistChip(onClick = onIdentify, label = { Text("Identify") })
                     AssistChip(onClick = onTools, label = { Text("Scientific tools") })

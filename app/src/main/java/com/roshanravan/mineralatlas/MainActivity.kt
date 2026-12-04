@@ -114,6 +114,8 @@ private const val VARIETY = "mineral/{id}/variety/{variety}"
 private const val VIEWER = "mineral/{id}/photos/{page}"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
+private const val GEMOLOGY = "gemology"
+private const val LAB = "gemology/{name}"
 private const val TOOL = "tool/{name}?value={value}"
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -141,6 +143,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     fun openTool(tool: Toolkit, value: String = "") {
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
     }
+    fun openGemology() { nav.navigate(GEMOLOGY) { launchSingleTop = true } }
     fun addComparison(id: Long) {
         if (id !in comparison && comparison.size < 4) comparison += id
     }
@@ -157,6 +160,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         VARIETY -> "Variety"
                         SETTINGS -> "Settings"
                         ABOUT -> "About"
+                        GEMOLOGY -> "Gemology"
+                        LAB -> Lab.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.title ?: "Gemology"
                         TOOL -> Toolkit.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.label ?: "Scientific tools"
                         else -> "MineralAtlas"
                     }, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -195,7 +200,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
                 Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
-                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) })
+                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) }, ::openGemology)
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
@@ -206,9 +211,27 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onTransferHandled = { transferredBirefringence = null })
             }
             composable(Destination.Tools.name) {
-                ToolkitMenu { openTool(it) }
+                ToolkitMenu(::openGemology) { openTool(it) }
             }
             composable(Destination.Collection.name) { Collection(repository, preferences, ::open, ::compare) }
+            composable(GEMOLOGY) {
+                GemologyHome(
+                    openLab = { nav.navigate("gemology/${it.name}") { launchSingleTop = true } },
+                    openTool = { openTool(it) },
+                    identify = { goTo(Destination.Identify) },
+                    minerals = { goTo(Destination.Explore) }
+                )
+            }
+            composable(LAB) { screen ->
+                when (Lab.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
+                    Lab.Diamond -> DiamondLab()
+                    Lab.ColorLab -> ColorLab()
+                    Lab.Spectrum -> SpectrumLab()
+                    Lab.Inclusions -> InclusionLab()
+                    Lab.Treatment -> TreatmentLab()
+                    null -> Unit
+                }
+            }
             composable(TOOL, arguments = listOf(navArgument("value") { defaultValue = "" })) { screen ->
                 val value = screen.arguments?.getString("value").orEmpty()
                 when (Toolkit.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
