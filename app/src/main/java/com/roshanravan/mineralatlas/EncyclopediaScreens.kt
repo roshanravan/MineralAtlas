@@ -244,9 +244,11 @@ private fun MineralRow(repository: ScienceRepository, match: MineralMatch, onOpe
     ListItem(modifier = Modifier.clickable(onClick = onOpen),
         headlineContent = { Text(mineral.name) },
         supportingContent = {
-            mineral.formula?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-            match.reason?.let {
-                Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                mineral.formula?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                match.reason?.let {
+                    Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
+                }
             }
         },
         leadingContent = { Thumbnail(repository, mineral, Modifier.size(68.dp)) })
