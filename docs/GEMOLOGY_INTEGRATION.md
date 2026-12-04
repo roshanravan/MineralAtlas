@@ -28,7 +28,7 @@ Inspected all 69 ZIP members using an ignored local extraction. Archive integrit
 
 ## Next integration gates
 
-Further application changes await creator physical-device acceptance. The [release roadmap](../ROADMAP.md) assigns enhancements to incremental milestones. v0.5.0 prioritizes resource integration, database relationships and identity, provenance, navigation, search and a reviewed initial dataset. The educational tools in this preview serve as starting points for their later domain releases.
+The creator approved development through the full v0.5.0 candidate. [Release notes](RELEASE_0.5.0.md) describe the completed integration and acceptance gate. The [release roadmap](../ROADMAP.md) assigns enhancements to incremental milestones. v0.5.0 prioritizes resource integration, database relationships and identity, provenance, navigation, search and a reviewed initial dataset. The educational tools in this preview serve as starting points for their later domain releases.
 
 1. Approve the first private or redistributable dataset and the authorized audience. Resolve differences in editions, sample context and entity identity before entering production values.
 2. Implement versioned pack validation with synthetic fixtures and a read-only legacy adapter. Import an approved typed property projection, preserve existing IDs, diff old and new rankings, and prove rollback and user-store preservation. [Pack design](RESOURCE_PACK_SPECIFICATION.md)

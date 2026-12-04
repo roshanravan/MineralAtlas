@@ -25,6 +25,7 @@ jobs:
         run: |
           python -m pip install -r tools/science/requirements.txt
           python -m unittest discover -s tools/science -v
+          python tools/science/build_foundation.py --sqlite "$RUNNER_TEMP/foundation.sqlite"
       - name: Android SDK
         run: |
           sdk="$RUNNER_TEMP/mineralatlas-android-sdk"

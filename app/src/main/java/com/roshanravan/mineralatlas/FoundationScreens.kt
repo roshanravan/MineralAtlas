@@ -1,0 +1,90 @@
+package com.roshanravan.mineralatlas
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -> Unit,
+    onReference: (String) -> Unit, onLab: (Lab) -> Unit, onTool: (Toolkit) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val text = query.trim()
+    val minerals by produceState<List<MineralMatch>>(emptyList(), repository, text) {
+        value = emptyList()
+        if (text.isNotEmpty()) value = repository.search(text).orEmpty()
+    }
+    val catalog = repository.foundation
+    val references = catalog.search(text)
+    val labs = Lab.entries.filter { it.title.contains(text, true) }.takeIf { text.isNotEmpty() }.orEmpty()
+    val tools = Toolkit.entries.filter { it.label.contains(text, true) || it.description.contains(text, true) }
+        .takeIf { text.isNotEmpty() }.orEmpty()
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        item {
+            OutlinedTextField(query, { query = it }, singleLine = true,
+                label = { Text("Search minerals, properties and tools") }, modifier = Modifier.fillMaxWidth())
+        }
+        if (references.isNotEmpty()) item { Text("Scientific references", style = MaterialTheme.typography.titleMedium) }
+        items(references, key = { it.id }) {
+            TextButton(onClick = { onReference(it.id) }) { Text(it.name) }
+        }
+        if (labs.isNotEmpty() || tools.isNotEmpty()) item { Text("Labs and tools", style = MaterialTheme.typography.titleMedium) }
+        items(labs, key = { "lab-${it.name}" }) { TextButton(onClick = { onLab(it) }) { Text(it.title) } }
+        items(tools, key = { "tool-${it.name}" }) { TextButton(onClick = { onTool(it) }) { Text(it.label) } }
+        if (minerals.isNotEmpty()) item { Text("Mineral profiles", style = MaterialTheme.typography.titleMedium) }
+        items(minerals, key = { it.mineral.id }) {
+            TextButton(onClick = { onMineral(it.mineral.id) }) { Text(it.mineral.name) }
+        }
+        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && labs.isEmpty() && tools.isEmpty())
+            item { Text("No matching references or tools.") }
+    }
+}
+
+@Composable
+internal fun FoundationReference(repository: ScienceRepository, id: String,
+    onReference: (String) -> Unit, onMineral: (Long) -> Unit) {
+    val catalog = repository.foundation
+    val entity = catalog.entities[id]
+    val anchor = catalog.legacyAnchor(id)
+    val mineral by produceState<Long?>(null, repository, anchor) {
+        value = anchor?.let { repository.exactMineralId(it.name) }
+    }
+    ToolPage {
+        if (entity == null) {
+            Text("Scientific reference unavailable.")
+            return@ToolPage
+        }
+        Text(entity.name, style = MaterialTheme.typography.headlineSmall)
+        Text("${entity.kind.replaceFirstChar(Char::uppercase)} · ${catalog.revision}")
+        mineral?.let { key ->
+            TextButton(onClick = { onMineral(key) }) { Text("Open ${anchor?.name} mineral profile") }
+        }
+        for (row in catalog.forEntity(id)) {
+            val source = catalog.sources.getValue(row.source)
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(row.property, style = MaterialTheme.typography.titleMedium)
+                    SelectionContainerText(row.value)
+                    Text(row.context)
+                    Text("${source.issuer} · ${source.edition}", style = MaterialTheme.typography.labelLarge)
+                    Text(source.locator, style = MaterialTheme.typography.bodySmall)
+                    CopyValue(source.url, "Copy source link")
+                }
+            }
+        }
+        for (relation in catalog.related(id)) {
+            val other = catalog.entities.getValue(if (relation.subject == id) relation.target else relation.subject)
+            val label = when {
+                relation.kind == "reported_treatment_case" -> "Related published case"
+                relation.subject == id -> "Parent mineral"
+                else -> "Gem variety"
+            }
+            TextButton(onClick = { onReference(other.id) }) { Text("$label · ${other.name}") }
+        }
+    }
+}
