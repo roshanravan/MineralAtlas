@@ -246,7 +246,7 @@ internal fun Discover(
 }
 
 @Composable
-internal fun Collection(repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit) {
+internal fun Collection(repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit, onCompare: (Long) -> Unit) {
     val browsing = rememberBrowse(repository)
     val byId = (browsing as? BrowseState.Results)?.matches?.associateBy { it.mineral.id }.orEmpty()
     val favorites = preferences.favorites.mapNotNull(byId::get)
@@ -256,7 +256,10 @@ internal fun Collection(repository: ScienceRepository, preferences: AtlasPrefere
             browsing == BrowseState.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             favorites.isEmpty() -> item { Text("Favorite minerals from their profiles to keep them here.") }
             else -> items(favorites, key = { it.mineral.id }) { match ->
-                MineralRow(repository, match) { onOpen(match.mineral.id) }
+                Column {
+                    MineralRow(repository, match) { onOpen(match.mineral.id) }
+                    TextButton(onClick = { onCompare(match.mineral.id) }) { Text("Compare ${match.mineral.name}") }
+                }
             }
         }
     }

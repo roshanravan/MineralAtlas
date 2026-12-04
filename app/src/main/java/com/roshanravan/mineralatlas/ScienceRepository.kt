@@ -22,7 +22,8 @@ internal data class MineralProfile(
     val keyProperties: List<ScientificField>,
     val sections: List<ScientificSection>,
     val aliases: List<MineralName>,
-    val photos: List<MineralPhoto>
+    val photos: List<MineralPhoto>,
+    val sourceFormula: String? = null
 )
 
 internal class ScienceRepository(private val context: Context) {
@@ -100,7 +101,7 @@ internal class ScienceRepository(private val context: Context) {
                     listOfNotNull(hardness, density) +
                         raw.fields("Hardness relation" to "HardnessRel", "Luster" to "Luster", "Cleavage" to "Cleavage",
                             "Cleavage count" to "Cleavages", "Tenacity" to "Tenacity", "Streak" to "Streak",
-                            "Color" to "Color", "Opacity" to "Opacity") +
+                            "Color" to "Color", "Opacity" to "Opacity", "Fracture" to "Fracture") +
                         listOfNotNull(
                             field("Legacy hardness endpoints", raw.sourceRange("HardnessMin", "HardnessMax")),
                             field("Legacy density endpoints", raw.sourceRange("DensityMin", "DensityMax"))
@@ -108,7 +109,7 @@ internal class ScienceRepository(private val context: Context) {
                 ScientificSection("Optical properties", indexFields + listOfNotNull(
                     field("Birefringence (sample reference)", birefringence?.let { "${it.display} · ${it.source}" })
                 ) +
-                    raw.fields("Optical type" to "OpticalType", "Optical sign" to "Sign",
+                    raw.fields("Optical type" to "OpticalType", "Optical sign" to "Sign", "Fluorescence" to "Fluorescence",
                         "Reported 2V angle (field I)" to "AngleI2V", "Reported 2V angle (field II)" to "AngleII2V") +
                     listOfNotNull(
                         field("Index notation", if (uniaxial && indexFields.isNotEmpty())
@@ -141,8 +142,23 @@ internal class ScienceRepository(private val context: Context) {
             )
             MineralProfile(
                 MineralSummary(id, normalized[0] ?: "Mineral $id", displayFormula(normalized[1]), photoList.firstOrNull()?.id),
-                keyProperties, labels, readAliases(db, id)[id].orEmpty(), photoList
+                keyProperties, labels, readAliases(db, id)[id].orEmpty(), photoList, normalized[1]
             )
+        }
+    }
+
+    suspend fun mineralsContaining(symbol: String): List<MineralSummary>? = withContext(Dispatchers.IO) {
+        withDatabase { db ->
+            db.rawQuery("SELECT id,name,formula_raw FROM mineral WHERE name IS NOT NULL AND formula_raw IS NOT NULL ORDER BY name COLLATE NOCASE,id", null)
+                .use { cursor ->
+                    buildList {
+                        while (cursor.moveToNext()) {
+                            val formula = cursor.getString(2)
+                            val parsed = parseFormula(formula) as? FormulaResult.Parsed ?: continue
+                            if (symbol in parsed.atoms) add(MineralSummary(cursor.getLong(0), cursor.getString(1), displayFormula(formula), null))
+                        }
+                    }
+                }
         }
     }
 

@@ -42,7 +42,8 @@ private sealed interface CatalogState {
 @Composable
 internal fun IdentificationScreen(
     repository: ScienceRepository, history: IdentificationHistory, preferences: AtlasPreferences,
-    onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit
+    onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit,
+    onCompare: (Long) -> Unit, transferredBirefringence: String?, onTransferHandled: () -> Unit
 ) {
     var draft by rememberSaveable { mutableStateOf(Bundle()) }
     var submitted by rememberSaveable { mutableStateOf<Bundle?>(null) }
@@ -63,6 +64,20 @@ internal fun IdentificationScreen(
         } catch (_: Exception) {
             CatalogState.Failed
         }
+    }
+    LaunchedEffect(transferredBirefringence) {
+        val value = transferredBirefringence ?: return@LaunchedEffect
+        draft = Bundle(draft).apply {
+            putString(Diagnostic.Birefringence.name, value)
+            remove("${Diagnostic.Birefringence.name}.high")
+            remove("${Diagnostic.Birefringence.name}.tolerance")
+        }
+        advanced = true
+        submitted = null
+        sessionId = null
+        saved = false
+        showHistory = false
+        onTransferHandled()
     }
     fun change(key: String, value: String) {
         draft = Bundle(draft).apply { if (value.isBlank()) remove(key) else putString(key, value) }
@@ -151,7 +166,7 @@ internal fun IdentificationScreen(
         CandidateResults(repository, results, observations.keys, preferences, saved,
             onLayout = onLayout, onFavorite = onFavorite, onOpen = onOpen,
             onEdit = { submitted = null }, onSave = ::save,
-            onHistory = { showHistory = true })
+            onHistory = { showHistory = true }, onCompare = onCompare)
         return
     }
 
@@ -213,6 +228,7 @@ internal fun IdentificationScreen(
                     FilterChip(!strict, { strict = false; saved = false }, { Text("Flexible") })
                     FilterChip(strict, { strict = true; saved = false }, { Text("Strict") })
                 }
+                if (strict) Text("Strict tests compatibility with available evidence. Missing values stay unavailable.")
                 Row {
                     TextButton(onClick = {
                         draft = Bundle()
@@ -312,7 +328,7 @@ private fun CandidateResults(
     repository: ScienceRepository, results: List<IdentificationResult>?, used: Set<Diagnostic>,
     preferences: AtlasPreferences, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
     onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onEdit: () -> Unit, onSave: () -> Unit,
-    onHistory: () -> Unit
+    onHistory: () -> Unit, onCompare: (Long) -> Unit
 ) {
     var showLowEvidence by rememberSaveable { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -321,14 +337,17 @@ private fun CandidateResults(
     if (detail != null) AlertDialog(
         onDismissRequest = { detailId = null },
         title = { Text(detail.record.mineral.name) },
-        text = { LazyColumn { item { CandidateCard(repository, detail, preferences, onFavorite, onOpen) } } },
+        text = { LazyColumn { item { CandidateCard(repository, detail, preferences, onFavorite, onOpen, onCompare, showName = false) } } },
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
         confirmButton = { TextButton(onClick = { detailId = null }) { Text("Close") } }
     )
     val shown = if (showLowEvidence) lowEvidence else supported
     val checks = remember(results, used) { suggestedChecks(results.orEmpty(), used) }
     val header: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(results?.let { "${it.size} candidates" } ?: "Matching minerals", style = MaterialTheme.typography.titleLarge)
+            Text(results?.let { "${supported.size} supported candidates" } ?: "Matching minerals", style = MaterialTheme.typography.titleLarge)
+            if (results != null) Text("${lowEvidence.size} low-evidence candidates · ${results.size} total")
             Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
             Row {
                 TextButton(onClick = onEdit) { Text("Edit Search Criteria") }
@@ -368,20 +387,21 @@ private fun CandidateResults(
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item(span = { GridItemSpan(maxLineSpan) }) { header() }
             items(shown, key = { it.record.mineral.id }) { candidate ->
-                CompactCandidate(candidate) { detailId = candidate.record.mineral.id }
+                CompactCandidate(repository, candidate) { detailId = candidate.record.mineral.id }
             }
         }
     } else LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { header() }
-        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen) }
+        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen, onCompare) }
     }
 }
 
 @Composable
-private fun CompactCandidate(result: IdentificationResult, onDetails: () -> Unit) {
+private fun CompactCandidate(repository: ScienceRepository, result: IdentificationResult, onDetails: () -> Unit) {
     OutlinedCard(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(result.record.mineral.name, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            Thumbnail(repository, result.record.mineral, Modifier.size(48.dp))
+            Text(result.record.mineral.name, minLines = 2,
                 style = MaterialTheme.typography.titleSmall)
             Text(result.record.mineral.formula.orEmpty(), minLines = 1, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
@@ -395,7 +415,7 @@ private fun CompactCandidate(result: IdentificationResult, onDetails: () -> Unit
 @Composable
 private fun CandidateCard(
     repository: ScienceRepository, result: IdentificationResult, preferences: AtlasPreferences,
-    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit
+    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onCompare: (Long) -> Unit, showName: Boolean = true
 ) {
     val mineral = result.record.mineral
     val favorite = mineral.id in preferences.favorites
@@ -404,7 +424,7 @@ private fun CandidateCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Thumbnail(repository, mineral, Modifier.size(52.dp))
                 Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-                    Text(mineral.name, style = MaterialTheme.typography.titleMedium)
+                    if (showName) Text(mineral.name, style = MaterialTheme.typography.titleMedium)
                     mineral.formula?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 }
                 IconButton(onClick = { onFavorite(mineral.id) }) {
@@ -430,6 +450,7 @@ private fun CandidateCard(
                 }
             }
             TextButton(onClick = { onOpen(mineral.id) }) { Text("Open mineral profile") }
+            TextButton(onClick = { onCompare(mineral.id) }) { Text("Compare mineral") }
         }
     }
 }

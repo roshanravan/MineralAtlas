@@ -1,0 +1,302 @@
+package com.roshanravan.mineralatlas
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+internal enum class Toolkit(val label: String, val description: String) {
+    Gravity("Specific Gravity Calculator", "Calculate hydrostatic specific gravity"),
+    Birefringence("Birefringence Calculator", "Compare paired refractive-index readings"),
+    Carats("Gemstone Weight Estimator", "Estimate carats from dimensions and specific gravity"),
+    Formula("Molar Mass Calculator", "Calculate the composition and mass of a formula"),
+    Units("Unit Converter", "Convert mass, length, density and temperature"),
+    Index("Refractive Index Lookup", "Find candidates using optical measurements"),
+    Compare("Mineral Comparison", "Compare up to four mineral profiles"),
+    Mohs("Mohs Hardness Scale", "Explore the ten hardness standards"),
+    Elements("Periodic Table", "Browse all 118 elements and find minerals by composition"),
+    Crystals("Crystal Systems", "Compare unit cells and symmetry"),
+    Optics("Optical Properties", "Review optical properties and instruments"),
+    Glossary("Gemological Glossary", "Look up mineralogical and gemological terms")
+}
+
+@Composable
+internal fun ToolkitMenu(onTool: (Toolkit) -> Unit) {
+    ToolPage {
+        listOf("Calculators" to Toolkit.entries.take(5),
+            "Identification and analysis" to Toolkit.entries.subList(5, 7),
+            "Scientific references" to Toolkit.entries.drop(7)).forEach { (group, tools) ->
+            Text(group, style = MaterialTheme.typography.titleLarge)
+            tools.forEach { tool ->
+                OutlinedCard(onClick = { onTool(tool) }) {
+                    ListItem(headlineContent = { Text(tool.label) }, supportingContent = { Text(tool.description) },
+                        leadingContent = {
+                            Icon(when (tool) {
+                                in Toolkit.entries.take(5) -> Icons.Filled.Build
+                                Toolkit.Index, Toolkit.Compare -> Icons.Filled.Search
+                                else -> Icons.Filled.Info
+                            }, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ToolPage(content: @Composable ColumnScope.() -> Unit) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp)) {
+        item { Column(verticalArrangement = Arrangement.spacedBy(10.dp), content = content) }
+    }
+}
+
+@Composable
+internal fun CopyValue(value: String, label: String = "Copy result") {
+    val context = LocalContext.current
+    TextButton(onClick = {
+        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, value))
+    }) { Text(label) }
+}
+
+@Composable
+private fun Numeric(label: String, value: String, change: (String) -> Unit) {
+    OutlinedTextField(value, change, modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(label) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+}
+
+@Composable
+internal fun <T> ToolChoice(label: String, options: List<T>, selected: T, display: (T) -> String, change: (T) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { expanded = true }) { Text("$label · ${display(selected)}") }
+        DropdownMenu(expanded, { expanded = false }) {
+            options.forEach { option ->
+                DropdownMenuItem(text = { Text(display(option)) }, onClick = { change(option); expanded = false })
+            }
+        }
+    }
+}
+
+@Composable
+private fun Result(value: String?, invalid: Boolean, message: String) {
+    if (invalid) Text(message, color = MaterialTheme.colorScheme.error)
+    if (value != null) {
+        SelectionContainerText(value)
+        CopyValue(value)
+    }
+}
+
+@Composable
+internal fun SelectionContainerText(value: String) {
+    androidx.compose.foundation.text.selection.SelectionContainer {
+        Text(value, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit) = ToolPage {
+    var air by rememberSaveable { mutableStateOf("") }
+    var wet by rememberSaveable { mutableStateOf("") }
+    var liquid by rememberSaveable { mutableStateOf("1.000") }
+    var tolerance by rememberSaveable { mutableStateOf("0.05") }
+    var unit by rememberSaveable { mutableStateOf("g") }
+    val a = scientificNumber(air)
+    val w = scientificNumber(wet)
+    val l = scientificNumber(liquid)
+    val t = scientificNumber(tolerance)?.takeIf { it >= 0 }
+    val gravity = if (a != null && w != null && l != null) hydrostaticGravity(a, w, l) else null
+    var lookup by rememberSaveable { mutableStateOf(false) }
+    ToolChoice("Common unit", listOf("g", "ct", "mg", "oz t"), unit, { it }) { unit = it }
+    Numeric("Weight in air ($unit)", air) { air = it }
+    Numeric("Apparent weight in liquid ($unit)", wet) { wet = it }
+    Numeric("Liquid specific gravity", liquid) { liquid = it }
+    Numeric("Lookup tolerance (± SG)", tolerance) { tolerance = it }
+    Result(gravity?.let { "${decimal(it)} SG" }, air.isNotBlank() && wet.isNotBlank() && gravity == null,
+        "Enter positive weights with the immersed weight below the air weight and a positive liquid SG.")
+    if (t == null) Text("Enter a nonnegative lookup tolerance.", color = MaterialTheme.colorScheme.error)
+    Button(onClick = { lookup = true }, enabled = gravity != null && t != null) { Text("Find verified SG references") }
+    if (lookup && gravity != null && t != null) {
+        val matches = gravityMatches(gravity, t)
+        if (matches.isEmpty()) Text("No compatible values in the verified SG references.")
+        for (ref in matches) {
+            Text("${ref.mineral} · ${ref.range.display()} SG · ${ref.source}")
+            MineralReferenceLink(repository, ref.mineral, onOpen)
+        }
+    }
+    Text("SG is dimensionless. Density uses mass per volume. Mountings contribute their own weight and buoyancy. " +
+        "Trapped air, porosity, contact with the vessel, inconsistent liquid temperature and balance error can bias results.")
+}
+
+@Composable
+internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) -> Unit) = ToolPage {
+    var low by rememberSaveable { mutableStateOf("") }
+    var high by rememberSaveable { mutableStateOf("") }
+    Numeric("Lowest measured RI", low) { low = it }
+    Numeric("Highest measured RI", high) { high = it }
+    val a = scientificNumber(low)
+    val b = scientificNumber(high)
+    val result = if (a == null || b == null) null else birefringence(a, b)
+    Result(result?.let { String.format(Locale.ROOT, "%.4f", it) },
+        low.isNotBlank() && high.isNotBlank() && result == null, "Enter ordered readings between 1 and 5.")
+    if (result != null) {
+        Button(onClick = { onLookup(result) }) { Text("Find compatible minerals") }
+        OutlinedButton(onClick = { onTransfer(result) }) { Text("Send to Identify") }
+    }
+    Text("Use paired measurements from the same specimen. Orientation can reduce the observed difference below the maximum birefringence.")
+}
+
+@Composable
+internal fun CaratTool() = ToolPage {
+    var shape by rememberSaveable { mutableStateOf(GemShape.Round) }
+    var length by rememberSaveable { mutableStateOf("") }
+    var width by rememberSaveable { mutableStateOf("") }
+    var depth by rememberSaveable { mutableStateOf("") }
+    var sg by rememberSaveable { mutableStateOf("") }
+    var correction by rememberSaveable { mutableStateOf("0") }
+    var source by rememberSaveable { mutableStateOf("") }
+    ToolChoice("Shape", GemShape.entries, shape, { it.label + if (it.coefficient == null) " (unverified)" else "" }) { shape = it }
+    ToolChoice("SG reference", listOf("") + gravityReferences.map { it.mineral }, source, { it.ifEmpty { "Manual" } }) { name ->
+        source = name
+        gravityReferences.firstOrNull { it.mineral == name }?.let { sg = decimal(it.representative) }
+    }
+    gravityReferences.firstOrNull { it.mineral == source }?.let { Text("${it.range.display()} SG · ${it.source}. A range uses its midpoint as the estimate input.") }
+    Numeric("Length (mm)", length) { length = it }
+    Numeric("Width (mm)", width) { width = it }
+    Numeric("Depth (mm)", depth) { depth = it }
+    Numeric("Specific gravity", sg) { sg = it; source = "" }
+    Numeric("Profile correction (%)", correction) { correction = it }
+    val entered = listOf(length, width, depth, sg, correction)
+    val values = entered.mapNotNull(::scientificNumber)
+    val result = if (values.size == 5) estimateCarats(values[0], values[1], values[2], values[3], shape, values[4]) else null
+    Result(result?.let { "Estimated weight · ${decimal(it, 4)} ct" },
+        shape.coefficient != null && entered.take(4).all(String::isNotBlank) && result == null,
+        "Use positive dimensions and SG, and a correction between −25% and +40%.")
+    Text(shape.coefficient?.let { "Method · L × W × depth × SG × ${decimal(it)} × (1 + correction/100)." }
+        ?: "No verified coefficient for this shape. Estimation is unavailable.")
+    Text("Use a nonzero correction only when the actual profile differs from the reference cut. Girdle thickness, pavilion bulge and cabochon dome height affect the estimate.")
+}
+
+@Composable
+internal fun ConverterTool() = ToolPage {
+    var family by rememberSaveable { mutableStateOf(UnitFamily.Mass) }
+    var from by rememberSaveable { mutableIntStateOf(0) }
+    var to by rememberSaveable { mutableIntStateOf(1) }
+    var input by rememberSaveable { mutableStateOf("") }
+    ToolChoice("Quantity", UnitFamily.entries, family, { it.label }) { family = it; from = 0; to = 1 }
+    val indices = family.units.indices.toList()
+    ToolChoice("From", indices, from, { family.units[it].label }) { from = it }
+    ToolChoice("To", indices, to, { family.units[it].label }) { to = it }
+    TextButton(onClick = { val previous = from; from = to; to = previous }) { Text("Swap units") }
+    Numeric("Value", input) { input = it }
+    val unit = family.units[to]
+    val value = scientificNumber(input)?.let { convertUnit(it, family.units[from], unit, family) }
+    Result(value?.let { "${decimal(it, 9)} ${unit.label}" }, input.isNotBlank() && value == null,
+        "Enter a finite value in range. Temperatures must be at or above absolute zero.")
+}
+
+@Composable
+internal fun rememberElements(): List<ElementReference> {
+    val resources = LocalResources.current
+    return remember(resources) { resources.openRawResource(R.raw.element_reference).bufferedReader()
+        .use { readElements(it.lineSequence()) } }
+}
+
+@Composable
+internal fun FormulaTool(initial: String) = ToolPage {
+    var input by rememberSaveable(initial) { mutableStateOf(initial) }
+    val elements = rememberElements()
+    OutlinedTextField(input, { input = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Chemical formula") },
+        supportingText = { Text("Example · CuSO₄·5H₂O") })
+    val parsed = remember(input) { parseFormula(input) }
+    when (parsed) {
+        is FormulaResult.Invalid -> if (input.isNotBlank()) Text(parsed.reason, color = MaterialTheme.colorScheme.error)
+        is FormulaResult.Parsed -> {
+            val result = remember(parsed, elements) { molarMass(parsed, elements) }
+            if (result == null) Text("A standard atomic weight is unavailable for at least one element.")
+            else {
+                Result("${decimal(result.total, 4)} g/mol", false, "")
+                for (row in result.composition) Text("${row.symbol} · ${decimal(row.count)} atoms · ${decimal(100 * row.mass / result.total, 3)} mass %")
+                CopyValue(input, "Copy formula")
+            }
+        }
+    }
+}
+
+@Composable
+internal fun OpticalLookup(repository: ScienceRepository, initialBirefringence: String, onOpen: (Long) -> Unit) {
+    var low by rememberSaveable { mutableStateOf("") }
+    var high by rememberSaveable { mutableStateOf("") }
+    var tolerance by rememberSaveable { mutableStateOf("0.005") }
+    var biref by rememberSaveable(initialBirefringence) { mutableStateOf(initialBirefringence) }
+    var character by rememberSaveable { mutableStateOf("unknown") }
+    var sign by rememberSaveable { mutableStateOf("unknown") }
+    var strict by rememberSaveable { mutableStateOf(true) }
+    val catalog by produceState<List<IdentificationRecord>?>(null, repository) { value = repository.identificationCatalog().orEmpty() }
+    val index = parseReading(Diagnostic.RefractiveIndex, low, high, tolerance)
+    val birefReading = parseReading(Diagnostic.Birefringence, biref, "", "")
+    val input = remember(index, birefReading, character, sign) {
+        buildMap {
+            index?.let { put(Diagnostic.RefractiveIndex, it) }
+            birefReading?.let { put(Diagnostic.Birefringence, it) }
+            if (character != "unknown") put(Diagnostic.OpticalCharacter, Observation.Terms(setOf(character)))
+            if (sign != "unknown") put(Diagnostic.OpticSign, Observation.Terms(setOf(sign)))
+        }
+    }
+    val invalid = ((low.isNotBlank() || high.isNotBlank()) && index == null) || (biref.isNotBlank() && birefReading == null)
+    val results by produceState(emptyList<IdentificationResult>(), input, strict, catalog, invalid) {
+        value = if (invalid) emptyList() else withContext(Dispatchers.Default) { identify(catalog.orEmpty(), input, strict) }
+    }
+    var lowEvidence by rememberSaveable { mutableStateOf(false) }
+    val (supported, limited) = remember(results) { results.partition { !it.lowEvidence } }
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Numeric("RI reading or minimum", low) { low = it }
+            Numeric("RI maximum (optional)", high) { high = it }
+            Numeric("RI tolerance (±)", tolerance) { tolerance = it }
+            Numeric("Birefringence (optional)", biref) { biref = it }
+            ToolChoice("Optical character", listOf("unknown", "isotropic", "uniaxial", "biaxial"), character, { it }) { character = it }
+            ToolChoice("Optic sign", listOf("unknown", "positive", "negative"), sign, { it }) { sign = it }
+            FilterChip(strict, { strict = !strict }, { Text(if (strict) "Strict compatibility" else "Flexible compatibility") })
+            if (invalid) Text("Check the measurement range and tolerance.", color = MaterialTheme.colorScheme.error)
+            if (catalog?.isEmpty() == true) Text("The private scientific catalog is required.")
+            if (catalog == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+            Text("${supported.size} supported candidates · ${limited.size} low evidence")
+            if (limited.isNotEmpty()) TextButton(onClick = { lowEvidence = !lowEvidence }) {
+                Text(if (lowEvidence) "Show supported candidates" else "Show low-evidence candidates")
+            }
+        }
+        items(if (lowEvidence) limited else supported, key = { it.record.mineral.id }) { result ->
+            var expanded by rememberSaveable { mutableStateOf(false) }
+            OutlinedCard {
+                Column(Modifier.fillMaxWidth().padding(10.dp)) {
+                    Text(result.record.mineral.name, style = MaterialTheme.typography.titleMedium)
+                    Text("${result.quality} · ${result.comparable}/${result.evidence.size} comparable")
+                    TextButton(onClick = { expanded = !expanded }) { Text("Match explanation") }
+                    if (expanded) result.evidence.forEach {
+                        Text("${it.property.label} · ${it.status.label} · ${it.recorded?.display ?: "Unavailable"}")
+                        it.recorded?.source?.let { source -> Text(source, style = MaterialTheme.typography.bodySmall) }
+                    }
+                    TextButton(onClick = { onOpen(result.record.mineral.id) }) { Text("Open mineral profile") }
+                }
+            }
+        }
+    }
+}
