@@ -114,7 +114,7 @@ internal fun WeightProfileDiagram(cut: EstimatorCut, values: Map<WeightField, St
                 when {
                     cut.faceted -> {
                         val rim = .49f + crown
-                        val bottom = rim + .035f + girdle
+                        val bottom = rim + maxOf(.008f, .035f + girdle)
                         fun side(r: Float, b: Float, d: Float, tip: Float) = Path().apply {
                             moveTo(pt(.31f,.18f).x,pt(.31f,.18f).y)
                             lineTo(pt(.69f,.18f).x,pt(.69f,.18f).y)
