@@ -2,8 +2,8 @@
 
 | Version | Milestone |
 | --- | --- |
-| 0.1.0 | Legacy audit, validated migration, Android foundation and debug builds |
-| 0.2.0 | Offline encyclopedia, mineral profiles, galleries, favorites and theme controls |
+| 0.1.0 | Legacy audit, validated migration, Android foundation and debug builds. Verified in CI, emulator and creator physical-device tests. |
+| 0.2.0 | Offline encyclopedia, searchable profiles, galleries, favorites, themes and permanent Android branding. Physical-device review gates approval. |
 | 0.3.0 | Advanced filters and explainable property-based identification |
 | 0.4.0 | Professional gemology and side-by-side comparison |
 | 0.5.0 | Periodic table, Mohs scale, crystallography, glossary and calculators |

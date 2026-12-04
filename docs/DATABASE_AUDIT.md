@@ -31,6 +31,10 @@ The observed raw Mohs endpoints extend from 0 to 10. The audit flagged 1,427 zer
 
 Eight files were unrecognized by Pillow and one additional JPEG was truncated during full decode. File presence and decode validity were evaluated separately. The private report records individual IDs and checksums. Thumbnail generation verified file checksums against the audit before converting them.
 
+The local follow-up linked all 34 missing IDs to the corresponding mineral names. Eight damaged files had no recognizable JPEG start marker or matching prefix in another source photograph. The truncated image yielded a visually reviewed partial crop, kept as a separate PNG outside the asset folders. The source database and all source JPEGs matched their original audit checksums.
+
+The historical Margarite result for a `corun` query came from the locality field. The source links no Corundum name or variety to Margarite. v0.2.0 ranks the Corundum name match first and labels the Margarite locality match.
+
 ## Supporting references
 
 - `CC.txt` has 632 entries. All IDs agree with SQLite and one normalized system/class label differs.

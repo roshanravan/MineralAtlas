@@ -1,0 +1,280 @@
+package com.roshanravan.mineralatlas
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+
+private sealed interface ProfileState {
+    data object Loading : ProfileState
+    data object Missing : ProfileState
+    data object Failed : ProfileState
+    data class Ready(val value: MineralProfile) : ProfileState
+}
+
+@Composable
+private fun rememberProfile(repository: ScienceRepository, id: Long): ProfileState {
+    val state by produceState<ProfileState>(ProfileState.Loading, repository, id) {
+        value = try {
+            repository.profile(id)?.let(ProfileState::Ready) ?: ProfileState.Missing
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            ProfileState.Failed
+        }
+    }
+    return state
+}
+
+@Composable
+internal fun ProfileScreen(
+    repository: ScienceRepository, id: Long, favorite: Boolean,
+    onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
+) {
+    when (val state = rememberProfile(repository, id)) {
+        ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+        ProfileState.Missing -> InlineMessage("Mineral profile unavailable.")
+        ProfileState.Failed -> InlineMessage("Unable to load the mineral profile.")
+        is ProfileState.Ready -> ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety)
+    }
+}
+
+@Composable
+private fun ProfileContent(
+    repository: ScienceRepository, profile: MineralProfile, favorite: Boolean,
+    onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
+) {
+    val mineral = profile.mineral
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(mineral.name, style = MaterialTheme.typography.headlineSmall)
+                    mineral.formula?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+                }
+                IconButton(onClick = onFavorite) {
+                    Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        if (favorite) "Remove from favorites" else "Add to favorites")
+                }
+            }
+        }
+        item {
+            val primary = profile.photos.firstOrNull()
+            val image = rememberPhotograph(repository, primary?.id)
+            val open = if (primary != null) Modifier.clickable(onClickLabel = "Open full-screen photograph") { onPhoto(0) }
+                else Modifier
+            Box(Modifier.fillMaxWidth().height(228.dp).background(MaterialTheme.colorScheme.surfaceContainer)
+                .then(open), contentAlignment = Alignment.Center) {
+                if (image == null) PhotoPlaceholder()
+                else NativePhoto(image, mineral.name, Modifier.fillMaxSize())
+            }
+            primary?.attribution?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+        if (profile.photos.size > 1) item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                itemsIndexed(profile.photos, key = { _, photo -> photo.id }) { page, photo ->
+                    Thumbnail(repository, mineral.copy(thumbnailId = photo.id),
+                        Modifier.size(72.dp).clickable(onClickLabel = "Open photograph ${page + 1}") { onPhoto(page) })
+                }
+            }
+        }
+        if (profile.keyProperties.isNotEmpty()) item {
+            Text("Diagnostic properties", style = MaterialTheme.typography.titleMedium)
+            profile.keyProperties.forEach { Property(it) }
+        }
+        for (section in profile.sections) {
+            if (section.title == "Geological occurrence") item(key = "aliases") {
+                ExpandableSection("Varieties and synonyms") {
+                    if (profile.aliases.isEmpty()) Text("No entries in this dataset.")
+                    profile.aliases.forEach { alias ->
+                        ListItem(headlineContent = { Text(alias.name) },
+                            supportingContent = { Text(alias.kind.replaceFirstChar(Char::uppercase)) },
+                            modifier = Modifier.clickable { onVariety(alias.id) })
+                    }
+                }
+            }
+            item(key = section.title) {
+                ExpandableSection(section.title) {
+                    if (section.fields.isEmpty()) Text("No entries in this dataset.")
+                    section.fields.forEach { Property(it) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Property(field: ScientificField) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(field.label, modifier = Modifier.weight(.42f),
+            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(field.value, modifier = Modifier.weight(.58f), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun ExpandableSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+    var expanded by rememberSaveable(title) { mutableStateOf(false) }
+    Column {
+        ListItem(headlineContent = { Text(title, style = MaterialTheme.typography.titleSmall) },
+            trailingContent = { Text(if (expanded) "−" else "+", style = MaterialTheme.typography.titleMedium) },
+            modifier = Modifier.clickable(onClickLabel = if (expanded) "Collapse $title" else "Expand $title") {
+                expanded = !expanded
+            })
+        if (expanded) Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), content = content)
+        HorizontalDivider()
+    }
+}
+
+@Composable
+internal fun VarietyScreen(repository: ScienceRepository, id: Long, varietyId: Long, onMineral: () -> Unit) {
+    when (val state = rememberProfile(repository, id)) {
+        ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+        ProfileState.Failed, ProfileState.Missing -> InlineMessage("Variety unavailable.")
+        is ProfileState.Ready -> {
+            val alias = state.value.aliases.firstOrNull { it.id == varietyId }
+            if (alias == null) InlineMessage("Variety unavailable.")
+            else Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(alias.name, style = MaterialTheme.typography.headlineSmall)
+                Text(alias.kind.replaceFirstChar(Char::uppercase))
+                alias.officialName?.let { Text("Official name in the legacy record · $it") }
+                OutlinedButton(onClick = onMineral) { Text("View ${state.value.mineral.name}") }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun PhotoViewer(repository: ScienceRepository, id: Long, start: Int, onBack: () -> Unit) {
+    val state = rememberProfile(repository, id)
+    val profile = (state as? ProfileState.Ready)?.value
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        if (profile != null && profile.photos.isNotEmpty()) {
+            val photos = profile.photos
+            val pager = rememberPagerState(initialPage = start.coerceIn(photos.indices)) { photos.size }
+            var zoomedPage by remember { mutableIntStateOf(-1) }
+            HorizontalPager(state = pager, userScrollEnabled = zoomedPage != pager.currentPage,
+                modifier = Modifier.fillMaxSize()) { page ->
+                val image = rememberPhotograph(repository, photos[page].id)
+                if (image == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    PhotoPlaceholder(Color.White)
+                } else ZoomablePhoto(image, profile.mineral.name) { zoomed ->
+                    if (zoomed) zoomedPage = page else if (zoomedPage == page) zoomedPage = -1
+                }
+            }
+            val photo = photos[pager.currentPage]
+            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0xBC000000))
+                .padding(horizontal = 16.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("${pager.currentPage + 1} / ${photos.size}", color = Color.White)
+                Text(photo.attribution ?: "Photograph attribution unavailable",
+                    color = Color.White, style = MaterialTheme.typography.bodySmall)
+            }
+        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            if (state == ProfileState.Loading) CircularProgressIndicator(color = Color.White)
+            else PhotoPlaceholder(Color.White)
+        }
+        Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color(0xBC000000)),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White) }
+            Text(profile?.mineral?.name ?: "Photograph", color = Color.White, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+@Composable
+private fun rememberPhotograph(repository: ScienceRepository, id: String?): Bitmap? {
+    val image by produceState<Bitmap?>(null, id, repository) {
+        value = id?.let { repository.photograph(it) }
+    }
+    return image
+}
+
+@Composable
+private fun PhotoPlaceholder(color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(Icons.Filled.Info, contentDescription = null, tint = color)
+        Text("Photo unavailable", color = color)
+    }
+}
+
+@Composable
+private fun NativePhoto(image: Bitmap, name: String, modifier: Modifier) {
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val density = LocalDensity.current
+        val maxWidthPx = with(density) { maxWidth.toPx() }
+        val maxHeightPx = with(density) { maxHeight.toPx() }
+        val fit = minOf(1f, maxWidthPx / image.width, maxHeightPx / image.height)
+        Image(image.asImageBitmap(), "Photograph of $name", contentScale = ContentScale.Fit,
+            modifier = Modifier.size(with(density) { (image.width * fit).toDp() },
+                with(density) { (image.height * fit).toDp() }))
+    }
+}
+
+@Composable
+private fun ZoomablePhoto(image: Bitmap, name: String, onZoom: (Boolean) -> Unit) {
+    var scale by remember(image) { mutableFloatStateOf(1f) }
+    var offset by remember(image) { mutableStateOf(Offset.Zero) }
+    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds(), contentAlignment = Alignment.Center) {
+        val density = LocalDensity.current
+        val width = with(density) { maxWidth.toPx() }
+        val height = with(density) { maxHeight.toPx() }
+        val fit = minOf(1f, width / image.width, height / image.height)
+        val photoWidth = image.width * fit
+        val photoHeight = image.height * fit
+        val transform = rememberTransformableState { zoom, pan, _ ->
+            scale = (scale * zoom).coerceIn(1f, 4f)
+            val maxX = ((photoWidth * scale - width) / 2f).coerceAtLeast(0f)
+            val maxY = ((photoHeight * scale - height) / 2f).coerceAtLeast(0f)
+            offset = Offset((offset.x + pan.x).coerceIn(-maxX, maxX), (offset.y + pan.y).coerceIn(-maxY, maxY))
+            onZoom(scale > 1f)
+        }
+        Box(Modifier.fillMaxSize().transformable(state = transform, canPan = { scale > 1f })
+            .pointerInput(image) {
+                detectTapGestures(onDoubleTap = {
+                    scale = if (scale > 1f) 1f else 2.5f
+                    offset = Offset.Zero
+                    onZoom(scale > 1f)
+                })
+            }, contentAlignment = Alignment.Center) {
+            Image(image.asImageBitmap(), "Photograph of $name", contentScale = ContentScale.Fit,
+                modifier = Modifier.size(with(density) { photoWidth.toDp() }, with(density) { photoHeight.toDp() })
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = offset.x
+                        translationY = offset.y
+                    })
+        }
+    }
+}
