@@ -2,7 +2,7 @@
 
 Implement the current milestone in ROADMAP.md and record verified results in STATUS.md. MineralAtlas is credited to Farshid Roshanravan, Creator and Scientific Direction (Gemologist).
 
-Use the incremental schedule in [ROADMAP.md](ROADMAP.md). Treat PR #9 at commit `2cff43b` as the Gemology Foundation preview. Wait for creator physical-device acceptance before further application changes. Extend early functionality in its scheduled milestone. Merges and public releases require explicit creator approval.
+Use the incremental schedule in [ROADMAP.md](ROADMAP.md). Treat PR #9 at commit `2cff43b` as the Gemology Foundation preview. Continue through internal verification for each complete milestone candidate. Creator acceptance of the v0.5.0 candidate gates later release work. Extend early functionality in its scheduled milestone. Merges and public releases require explicit creator approval.
 
 Keep the GitHub repository private. Work on develop, preserve Git history and use a pull request for review. Inspect staged paths before committing. Keep all legacy inputs, derived scientific data, photographs, local configuration and credentials out of Git. Preserve original files and work with read-only inputs. Use synthetic fixtures in tests and CI. Use a dedicated signing key if release signing is authorized.
 

@@ -114,6 +114,8 @@ private const val VARIETY = "mineral/{id}/variety/{variety}"
 private const val VIEWER = "mineral/{id}/photos/{page}"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
+private const val FOUNDATION_SEARCH = "scientific-search"
+private const val FOUNDATION_REFERENCE = "scientific-reference/{id}"
 private const val GEMOLOGY = "gemology"
 private const val LAB = "gemology/{name}"
 private const val TOOL = "tool/{name}?value={value}"
@@ -143,6 +145,9 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     fun openTool(tool: Toolkit, value: String = "") {
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
     }
+    fun openReference(id: String) { nav.navigate("scientific-reference/${Uri.encode(id)}") { launchSingleTop = true } }
+    fun openLab(lab: Lab) { nav.navigate("gemology/${lab.name}") { launchSingleTop = true } }
+    fun openSearch() { nav.navigate(FOUNDATION_SEARCH) { launchSingleTop = true } }
     fun openGemology() { nav.navigate(GEMOLOGY) { launchSingleTop = true } }
     fun addComparison(id: Long) {
         if (id !in comparison && comparison.size < 4) comparison += id
@@ -160,6 +165,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         VARIETY -> "Variety"
                         SETTINGS -> "Settings"
                         ABOUT -> "About"
+                        FOUNDATION_SEARCH -> "Atlas search"
+                        FOUNDATION_REFERENCE -> "Scientific reference"
                         GEMOLOGY -> "Gemology"
                         LAB -> Lab.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.title ?: "Gemology"
                         TOOL -> Toolkit.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.label ?: "Scientific tools"
@@ -200,7 +207,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
                 Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
-                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) }, ::openGemology)
+                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) }, ::openGemology, ::openSearch)
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
@@ -216,11 +223,17 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             composable(Destination.Collection.name) { Collection(repository, preferences, ::open, ::compare) }
             composable(GEMOLOGY) {
                 GemologyHome(
-                    openLab = { nav.navigate("gemology/${it.name}") { launchSingleTop = true } },
+                    openLab = ::openLab, openSearch = ::openSearch,
                     openTool = { openTool(it) },
                     identify = { goTo(Destination.Identify) },
                     minerals = { goTo(Destination.Explore) }
                 )
+            }
+            composable(FOUNDATION_SEARCH) {
+                FoundationSearch(repository, ::open, ::openReference, ::openLab) { openTool(it) }
+            }
+            composable(FOUNDATION_REFERENCE) { screen ->
+                FoundationReference(repository, screen.arguments?.getString("id").orEmpty(), ::openReference, ::open)
             }
             composable(LAB) { screen ->
                 when (Lab.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
@@ -263,7 +276,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onFavorite = { personal.update { it.withFavorite(id) } },
                     onPhoto = { page -> nav.navigate("mineral/$id/photos/$page") },
                     onVariety = { variety -> nav.navigate("mineral/$id/variety/$variety") },
-                    onCompare = { compare(id) }, onFormula = { openTool(Toolkit.Formula, it) })
+                    onCompare = { compare(id) }, onFormula = { openTool(Toolkit.Formula, it) }, onReference = ::openReference)
             }
             composable(VARIETY, arguments = listOf(navArgument("id") { type = NavType.LongType },
                 navArgument("variety") { type = NavType.LongType })) { screen ->
@@ -328,7 +341,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.4.1")
+            Text("Application version 0.5.0")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

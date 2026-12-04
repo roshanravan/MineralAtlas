@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import kotlin.math.abs
 
 internal enum class Lab(val title: String) {
     Diamond("Diamond proportions"), ColorLab("Colored gemstone observation"),
@@ -30,7 +29,7 @@ internal enum class Lab(val title: String) {
 }
 
 @Composable
-internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit,
+internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit, openSearch: () -> Unit,
     identify: () -> Unit, minerals: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -40,6 +39,11 @@ internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit,
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Gemology workspace", style = MaterialTheme.typography.headlineSmall)
                     CutDrawing(EstimatorCut.Round, Modifier.fillMaxWidth().height(100.dp))
+                    Button(onClick = openSearch, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Search, null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Search the atlas")
+                    }
                     FilledTonalButton(onClick = identify, modifier = Modifier.fillMaxWidth()) { Text("Identify a gem") }
                     OutlinedButton(onClick = minerals, modifier = Modifier.fillMaxWidth()) { Text("Mineral profiles") }
                 }
@@ -115,7 +119,12 @@ internal fun DiamondLab() = ToolPage {
     }
     SelectionContainerText("Calculated depth · ${decimal(current.totalDepth, 1)}%")
     Text("Crown ${decimal(current.crownHeight, 1)}% · Pavilion ${decimal(current.pavilionDepth, 1)}%")
-    comparison?.let { Text("Dashed reference · ${decimal(it.totalDepth, 1)}% depth") }
+    comparison?.let {
+        val delta = current.totalDepth - it.totalDepth
+        Text("Dashed reference · ${decimal(it.totalDepth, 1)}% depth")
+        Text("Depth difference · ${if (delta > 0) "+" else ""}${decimal(delta, 1)} percentage points")
+        TextButton(onClick = { baseline = floatArrayOf() }) { Text("Clear comparison") }
+    }
     TextButton(onClick = { baseline = floatArrayOf(table, crown, pavilion, girdle) }) { Text("Pin profile for comparison") }
     LabControl("Table", table, 48f..72f, "%") { table = it }
     LabControl("Crown angle", crown, 22f..42f, "°") { crown = it }

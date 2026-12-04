@@ -1,0 +1,209 @@
+{
+  "entities": [
+    {
+      "aliases": [],
+      "id": "mineral.beryl",
+      "kind": "species",
+      "name": "Beryl"
+    },
+    {
+      "aliases": [],
+      "id": "mineral.spinel",
+      "kind": "species",
+      "name": "Spinel"
+    },
+    {
+      "aliases": [],
+      "id": "mineral.zoisite",
+      "kind": "species",
+      "name": "Zoisite"
+    },
+    {
+      "aliases": [
+        "aquamarine beryl"
+      ],
+      "id": "gem.aquamarine",
+      "kind": "variety",
+      "name": "Aquamarine"
+    },
+    {
+      "aliases": [
+        "gem zoisite"
+      ],
+      "id": "gem.tanzanite",
+      "kind": "variety",
+      "name": "Tanzanite"
+    },
+    {
+      "aliases": [
+        "coating",
+        "disclosure",
+        "treatment"
+      ],
+      "id": "topic.coating",
+      "kind": "topic",
+      "name": "Surface coating"
+    }
+  ],
+  "observations": [
+    {
+      "context": "Aquamarine samples from the Mexican locality studied.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "1.587",
+      "id": "obs.aqua.ri-o",
+      "low": "1.582",
+      "property": "RI · ordinary ray",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Aquamarine samples from the Mexican locality studied.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "1.580",
+      "id": "obs.aqua.ri-e",
+      "low": "1.575",
+      "property": "RI · extraordinary ray",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Aquamarine samples from the Mexican locality studied.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "0.007",
+      "id": "obs.aqua.biref",
+      "low": "0.007",
+      "property": "Birefringence",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Hydrostatic SG of aquamarine from the study.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "2.71",
+      "id": "obs.aqua.sg",
+      "low": "2.70",
+      "property": "Specific gravity",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "One dark pink-purple spinel with a spinel inclusion.",
+      "distribution": "public_fact",
+      "entity": "mineral.spinel",
+      "high": "1.719",
+      "id": "obs.spinel.ri",
+      "low": "1.719",
+      "property": "Refractive index",
+      "source": "gia.spinel-inclusion",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Hydrostatic measurement of the same included specimen.",
+      "distribution": "public_fact",
+      "entity": "mineral.spinel",
+      "high": "3.59",
+      "id": "obs.spinel.sg",
+      "low": "3.59",
+      "property": "Specific gravity",
+      "source": "gia.spinel-inclusion",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Five coated specimens in the study. A sample observation only.",
+      "distribution": "public_fact",
+      "entity": "gem.tanzanite",
+      "high": "1.700",
+      "id": "obs.tanzanite.ri",
+      "low": "1.689",
+      "property": "Refractive index",
+      "source": "gia.coated-tanzanite",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Hydrostatic SG reported for the study samples.",
+      "distribution": "public_fact",
+      "entity": "gem.tanzanite",
+      "high": "3.37",
+      "id": "obs.tanzanite.sg",
+      "low": "3.37",
+      "property": "Specific gravity",
+      "source": "gia.coated-tanzanite",
+      "status": "reviewed",
+      "unit": "1"
+    },
+    {
+      "context": "Original summary informed by the enhancement definition. Consult the cited edition for disclosure requirements.",
+      "distribution": "original_summary",
+      "entity": "topic.coating",
+      "id": "obs.coating.definition",
+      "property": "Disclosure context",
+      "source": "agta.manual-16",
+      "status": "reviewed",
+      "text": "Describe a reported coating separately from a gem’s identity. Surface layers can change appearance or add effects.",
+      "unit": "text"
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "variety_of",
+      "object": "mineral.beryl",
+      "source": "gia.aqua-mexico",
+      "subject": "gem.aquamarine"
+    },
+    {
+      "kind": "variety_of",
+      "object": "mineral.zoisite",
+      "source": "gia.coated-tanzanite",
+      "subject": "gem.tanzanite"
+    },
+    {
+      "kind": "reported_treatment_case",
+      "object": "topic.coating",
+      "source": "gia.coated-tanzanite",
+      "subject": "gem.tanzanite"
+    }
+  ],
+  "revision": "foundation-1",
+  "schema": 1,
+  "sources": [
+    {
+      "edition": "Fall 2016",
+      "id": "gia.aqua-mexico",
+      "issuer": "GIA · Gems & Gemology",
+      "locator": "Gemological testing paragraph",
+      "url": "https://www.gia.edu/gems-gemology/fall-2016-gemnews-aquamarine-new-primary-deposit-mexico"
+    },
+    {
+      "edition": "Winter 2014",
+      "id": "gia.spinel-inclusion",
+      "issuer": "GIA · Gems & Gemology",
+      "locator": "Standard gemological testing paragraph",
+      "url": "https://www.gia.edu/gems-gemology/winter-2014-labnotes-spinel-inclusion-in-spinel"
+    },
+    {
+      "edition": "Spring 2014",
+      "id": "gia.coated-tanzanite",
+      "issuer": "GIA · Gems & Gemology",
+      "locator": "Gemological properties and coating observations",
+      "url": "https://www.gia.edu/gems-gemology/spring-2014-labnotes-titanium-coated-tanzanite"
+    },
+    {
+      "edition": "16th edition",
+      "id": "agta.manual-16",
+      "issuer": "AGTA · Gemstone Information Manual",
+      "locator": "Enhancement definitions, PDF page 7",
+      "url": "https://agta.org/wp-content/uploads/2024/04/16thEditionGemstoneInformationManual.pdf#page=7"
+    }
+  ]
+}

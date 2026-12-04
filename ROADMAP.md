@@ -24,10 +24,10 @@
 
 ## Current acceptance gate
 
-[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b` is the initial Gemology Foundation preview. It uses the v0.4.1 build version. Further application changes await Farshid Roshanravan’s physical-device acceptance results. Pull request merges and public releases each require his approval.
+[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b` is the initial Gemology Foundation preview. It uses the v0.4.1 build version. The creator authorized completion of v0.5.0 from that preview. The completed candidate awaits physical-device acceptance before work on later releases. Pull request merges and public releases each require his approval.
 
-## v0.5.0 scope after acceptance
+## v0.5.0 release candidate
 
-Complete the existing workspace, navigation and search. Build the versioned scientific resource pipeline with a synthetic validation fixture, preserve existing record identities and relationships, and introduce a small, approved scientific dataset with source-level provenance. Keep published data and user records independently versioned. See the [Gemology development sequence](docs/GEMOLOGY_ROADMAP.md) and [preview implementation audit](docs/GEMOLOGY_INTEGRATION.md).
+Complete the existing workspace, navigation and search. Build the versioned scientific resource pipeline with a synthetic validation fixture, preserve existing record identities and relationships, and introduce a small, approved scientific dataset with source-level provenance. Keep published data and user records independently versioned. See the [v0.5.0 release notes](docs/RELEASE_0.5.0.md), [Gemology development sequence](docs/GEMOLOGY_ROADMAP.md) and [preview implementation audit](docs/GEMOLOGY_INTEGRATION.md).
 
 Treat GIA, AGTA and comparable institutional publications as authoritative within their documented editions and material scope. Prioritize accurate extraction, normalization, integration and permission for the intended audience. Extend preview features in their scheduled releases. Preserve functionality, database identities, user records, application ID, signing and all themes, with professional interactive visuals as each module matures.

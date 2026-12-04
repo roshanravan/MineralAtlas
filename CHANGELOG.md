@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — Gemology Foundation
+
+- Complete the Gemology workspace with Atlas search, source-aware evidence and cross-links to existing profiles, laboratory tools and calculators.
+- Add the first versioned Foundation reference snapshot and a deterministic SQLite builder with a validated Android projection.
+- Add diamond proportion comparison deltas. Preserve legacy IDs, databases, user records and APK signing compatibility.
+
 ## 0.4.1
 
 - Expand gemstone weight estimation with a searchable SG registry, visual cut picker, interactive measurement profiles and local calculation history.

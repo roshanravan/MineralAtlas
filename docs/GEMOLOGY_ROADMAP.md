@@ -21,11 +21,11 @@ A saved inspection links observations and outputs through explicit IDs. It recor
 
 ## Incremental implementation
 
-[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at `2cff43b` is the accepted definition of the preview scope. Physical-device acceptance of the build is pending. The app implementation resumes after the creator supplies those results.
+[PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at `2cff43b` is the accepted definition of the preview scope. The creator authorized development through the complete v0.5.0 candidate. Later milestones await acceptance of that candidate.
 
 | Release | Build on the preview and existing tools |
 | --- | --- |
-| v0.5.0 Gemology Foundation | Complete the workspace and cross-links. Prove a reproducible resource build and validated offline import/rollback with synthetic data. Bridge legacy IDs, establish species and variety relationships, and add searchable source-aware evidence from a small rights-cleared pilot. |
+| v0.5.0 Gemology Foundation | Complete the workspace, indexed cross-search and source-aware pilot. The candidate uses a deterministic build-time resource pipeline and read-only legacy bridge. External pack activation follows the Resource Pack design. |
 | v0.5.1 Advanced Identification | Extend the existing evidence engine with vetted contextual projections and compare against pinned Ruby and Emerald regressions. |
 | v0.5.2 Treatments and Inclusions | Add edition-aware treatment references and deepen the existing searchable notes and inclusion plot. |
 | v0.5.3 Optical Laboratory | Extend the spectrum simulator and optics links with vetted measured spectra and clearly labeled instrument exercises. |

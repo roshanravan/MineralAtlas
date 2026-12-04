@@ -23,10 +23,22 @@ internal data class MineralProfile(
     val sections: List<ScientificSection>,
     val aliases: List<MineralName>,
     val photos: List<MineralPhoto>,
-    val sourceFormula: String? = null
+    val sourceFormula: String? = null,
+    val referenceIds: List<String> = emptyList()
 )
 
 internal class ScienceRepository(private val context: Context) {
+    val foundation by lazy { FoundationCatalog.read(context) }
+
+    suspend fun exactMineralId(name: String): Long? = withContext(Dispatchers.IO) {
+        withDatabase { exactId(it, name) }
+    }
+
+    private fun exactId(db: SQLiteDatabase, name: String): Long? =
+        db.rawQuery("SELECT id FROM mineral WHERE name=? COLLATE BINARY LIMIT 2", arrayOf(name)).use { rows ->
+            if (!rows.moveToFirst()) null else rows.getLong(0).takeUnless { rows.moveToNext() }
+        }
+
     private val indexLock = Mutex()
     private val rawLock = Mutex()
     private val databaseLock = Mutex()
@@ -142,7 +154,11 @@ internal class ScienceRepository(private val context: Context) {
             )
             MineralProfile(
                 MineralSummary(id, normalized[0] ?: "Mineral $id", displayFormula(normalized[1]), photoList.firstOrNull()?.id),
-                keyProperties, labels, readAliases(db, id)[id].orEmpty(), photoList, normalized[1]
+                keyProperties, labels, readAliases(db, id)[id].orEmpty(), photoList, normalized[1],
+                normalized[0]?.let { name ->
+                    foundation.forMineral(name).takeIf { it.isNotEmpty() && exactId(db, name) == id }
+                        ?.map { it.id }
+                }.orEmpty()
             )
         }
     }

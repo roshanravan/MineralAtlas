@@ -61,7 +61,7 @@ private fun rememberProfile(repository: ScienceRepository, id: Long): ProfileSta
 internal fun ProfileScreen(
     repository: ScienceRepository, id: Long, favorite: Boolean,
     onTitle: (String) -> Unit, onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
-    onCompare: () -> Unit, onFormula: (String) -> Unit
+    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
 ) {
     when (val state = rememberProfile(repository, id)) {
         ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -69,7 +69,7 @@ internal fun ProfileScreen(
         ProfileState.Failed -> InlineMessage("Unable to load the mineral profile.")
         is ProfileState.Ready -> {
             SideEffect { onTitle(state.value.mineral.name) }
-            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety, onCompare, onFormula)
+            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety, onCompare, onFormula, onReference)
         }
     }
 }
@@ -78,7 +78,7 @@ internal fun ProfileScreen(
 private fun ProfileContent(
     repository: ScienceRepository, profile: MineralProfile, favorite: Boolean,
     onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
-    onCompare: () -> Unit, onFormula: (String) -> Unit
+    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
 ) {
     val mineral = profile.mineral
     LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -96,6 +96,10 @@ private fun ProfileContent(
         }
         item {
             TextButton(onClick = onCompare) { Text("Compare mineral") }
+            profile.referenceIds.forEach { reference ->
+                val entity = repository.foundation.entities.getValue(reference)
+                TextButton(onClick = { onReference(reference) }) { Text("${entity.name} · sourced evidence") }
+            }
             profile.sourceFormula?.takeIf(String::isNotBlank)?.let { formula ->
                 TextButton(onClick = { onFormula(formula) }) { Text("Open formula in calculator") }
                 CopyValue(formula, "Copy chemical formula")

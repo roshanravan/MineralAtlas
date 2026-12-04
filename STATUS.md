@@ -1,10 +1,16 @@
 # Development status
 
-The next scheduled milestone is v0.5.0 Gemology Foundation. The current preview uses app version v0.4.1. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
+The current candidate is v0.5.0 Gemology Foundation, version code 8. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
+
+## v0.5.0 Gemology Foundation
+
+- Adds offline Atlas cross-search and a versioned first reference snapshot with scoped published observations and evidence links to existing mineral profiles.
+- Adds a validated deterministic SQLite build, a generated Android projection and read-only identity checks. Existing user stores and legacy catalog are preserved.
+- Physical acceptance of the complete candidate is pending. [Release notes and acceptance checklist](docs/RELEASE_0.5.0.md)
 
 ## Gemology Foundation preview
 
-- Baseline is [PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b`. Further application changes await creator physical-device acceptance.
+- Baseline is [PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b`. The creator authorized completion of the milestone without a separate preview acceptance gate.
 
 - Adds interactive educational lab tools and a workspace linking existing scientific tools. Adds four exact mass units to the existing converter.
 - Local preview verification passed 32 Android JVM tests, four Python migration tests and Android lint. Both signed APKs passed asset checks.
