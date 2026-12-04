@@ -13,13 +13,16 @@ internal enum class Diagnostic(
     Cleavage("Cleavage quality", 2),
     Tenacity("Tenacity", 2),
     Habit("Crystal habit", 2),
-    RefractiveIndex("Refractive index (unitless)", 5, false, 1.0..5.0, 0.005),
+    RefractiveIndex("Refractive index (unitless)", 6, false, 1.0..5.0, 0.005),
+    Birefringence("Birefringence (unitless)", 6, false, 0.0..4.0, 0.001),
     OpticalCharacter("Optical character", 4),
     OpticSign("Optic sign", 3)
 }
 
 internal data class Interval(val low: Double, val high: Double) {
     fun intersects(other: Interval): Boolean = low <= other.high + 1e-9 && high + 1e-9 >= other.low
+    fun contains(other: Interval): Boolean = low <= other.low + 1e-9 && high + 1e-9 >= other.high
+    fun expanded(tolerance: Double) = Interval(low - tolerance, high + tolerance)
     fun display(): String = if (low == high) low.toString() else "$low–$high"
 }
 
@@ -45,7 +48,8 @@ internal fun parseReading(property: Diagnostic, lowText: String, highText: Strin
 }
 
 internal data class RecordedProperty(
-    val display: String, val source: String, val terms: Set<String> = emptySet(), val ranges: List<Interval> = emptyList()
+    val display: String, val source: String, val terms: Set<String> = emptySet(),
+    val ranges: List<Interval> = emptyList(), val canContradict: Boolean = true
 )
 
 internal data class IdentificationRecord(val mineral: MineralSummary, val fields: Map<Diagnostic, RecordedProperty>)
@@ -57,6 +61,11 @@ internal enum class MatchStatus(val label: String) {
 internal data class PropertyMatch(
     val property: Diagnostic, val observation: Observation, val recorded: RecordedProperty?, val status: MatchStatus
 )
+
+internal enum class Agreement(val label: String) {
+    Strong("Strong agreement"), Good("Good agreement"), Partial("Partial agreement"),
+    Mixed("Mixed evidence"), Insufficient("Insufficient evidence"), Incompatible("Incompatible")
+}
 
 internal data class IdentificationResult(val record: IdentificationRecord, val evidence: List<PropertyMatch>) {
     val matches = evidence.count { it.status == MatchStatus.Exact }
@@ -71,12 +80,30 @@ internal data class IdentificationResult(val record: IdentificationRecord, val e
             MatchStatus.Missing -> 0
         }
     }
-    val quality = when {
-        unavailable == evidence.size -> "No comparable data"
-        conflicts > 0 -> "Mixed evidence"
-        partial > 0 || unavailable > 0 -> "Partial agreement"
-        else -> "Agreement on all selected properties"
+    val comparable = evidence.size - unavailable
+    private val totalWeight = evidence.sumOf { it.property.weight }
+    private val availableWeight = evidence.filter { it.status != MatchStatus.Missing }.sumOf { it.property.weight }
+    private val supportedWeight = evidence.sumOf {
+        when (it.status) {
+            MatchStatus.Exact -> 2 * it.property.weight
+            MatchStatus.Partial -> it.property.weight
+            else -> 0
+        }
     }
+    val agreement = when {
+        conflicts > 0 && matches + partial == 0 -> Agreement.Incompatible
+        conflicts > 0 -> Agreement.Mixed
+        matches + partial == 0 || (evidence.size > 2 && matches + partial == 1) ||
+            supportedWeight * 5 < totalWeight * 3 -> Agreement.Insufficient
+        comparable >= 3 && matches >= 2 && availableWeight * 5 >= totalWeight * 4 &&
+            supportedWeight * 5 >= totalWeight * 8 -> Agreement.Strong
+        comparable >= 2 && availableWeight * 3 >= totalWeight * 2 &&
+            supportedWeight * 5 >= totalWeight * 6 -> Agreement.Good
+        else -> Agreement.Partial
+    }
+    val lowEvidence = agreement == Agreement.Insufficient ||
+        (agreement == Agreement.Mixed && (matches + partial < 2 || score <= 0))
+    val quality = agreement.label
 }
 
 internal fun identify(
@@ -88,39 +115,44 @@ internal fun identify(
             val recorded = record.fields[property]
             val status = if (recorded == null) MatchStatus.Missing else when (observation) {
                 is Observation.Terms -> when {
+                    observation.values.isEmpty() || recorded.terms.isEmpty() -> MatchStatus.Missing
                     recorded.terms.containsAll(observation.values) -> MatchStatus.Exact
                     recorded.terms.any { it in observation.values } -> MatchStatus.Partial
                     else -> MatchStatus.Conflict
                 }
                 is Observation.Reading -> when {
-                    recorded.ranges.any { observation.range.low >= it.low - 1e-9 &&
-                        observation.range.high <= it.high + 1e-9 } -> MatchStatus.Exact
-                    recorded.ranges.any { it.intersects(Interval(
-                        observation.range.low - observation.tolerance, observation.range.high + observation.tolerance
-                    )) } -> MatchStatus.Partial
+                    recorded.ranges.isEmpty() -> MatchStatus.Missing
+                    observation.range.low == observation.range.high &&
+                        recorded.ranges.any { it.intersects(observation.range.expanded(observation.tolerance)) } -> MatchStatus.Exact
+                    recorded.ranges.any { it.contains(observation.range) } -> MatchStatus.Exact
+                    recorded.ranges.any { it.intersects(observation.range.expanded(observation.tolerance)) } -> MatchStatus.Partial
                     else -> MatchStatus.Conflict
                 }
             }
-            PropertyMatch(property, observation, recorded, status)
+            PropertyMatch(property, observation, recorded,
+                if (status == MatchStatus.Conflict && recorded?.canContradict == false) MatchStatus.Missing else status)
         }
         val candidate = IdentificationResult(record, evidence)
-        if (candidate.conflicts > 0 && (strict || candidate.matches + candidate.partial == 0)) null else candidate
-    }.sortedWith(compareBy<IdentificationResult> { it.matches + it.partial == 0 }
-        .thenByDescending { it.score }.thenBy { it.conflicts }.thenByDescending { it.matches }
+        if ((strict && candidate.conflicts > 0) || candidate.agreement == Agreement.Incompatible) null else candidate
+    }.sortedWith(compareBy<IdentificationResult> { it.lowEvidence }.thenBy { it.agreement.ordinal }
+        .thenByDescending { it.score }.thenBy { it.conflicts }.thenByDescending { it.comparable }.thenByDescending { it.matches }
         .thenBy { normalizeQuery(it.record.mineral.name) }.thenBy { it.record.mineral.id })
 }
 
 internal data class DiagnosticDifference(val property: Diagnostic, val first: String, val second: String)
 
 internal fun suggestedChecks(results: List<IdentificationResult>, used: Set<Diagnostic>): List<DiagnosticDifference> {
-    val leading = results.filter { it.matches + it.partial > 0 }.take(2)
+    val leading = results.filterNot { it.lowEvidence }.take(2)
     if (leading.size != 2) return emptyList()
-    return Diagnostic.entries.sortedByDescending { it.weight }.mapNotNull { property ->
+    return listOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter,
+        Diagnostic.OpticSign, Diagnostic.CrystalSystem, Diagnostic.Transparency, Diagnostic.Habit,
+        Diagnostic.Luster, Diagnostic.Color).mapNotNull { property ->
         if (property in used) return@mapNotNull null
         val first = leading[0].record.fields[property] ?: return@mapNotNull null
         val second = leading[1].record.fields[property] ?: return@mapNotNull null
+        if (!first.canContradict || !second.canContradict) return@mapNotNull null
         val distinct = if (property.limits != null) first.ranges.none { a ->
-            second.ranges.any { b -> a.intersects(Interval(b.low - property.defaultTolerance, b.high + property.defaultTolerance)) }
+            second.ranges.any { b -> a.expanded(property.defaultTolerance).intersects(b.expanded(property.defaultTolerance)) }
         } else first.terms.intersect(second.terms).isEmpty()
         if (distinct) DiagnosticDifference(property, "${leading[0].record.mineral.name} · ${first.display}",
             "${leading[1].record.mineral.name} · ${second.display}") else null

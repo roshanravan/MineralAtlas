@@ -83,8 +83,13 @@ internal class ScienceRepository(private val context: Context) {
             )
             val density = field("Density (source units unverified)", sourceRange(normalized[12], normalized[13]))
             val hardness = field("Mohs hardness", sourceRange(normalized[10], normalized[11]))
+            val verifiedCrystal = verifiedCrystalClassification(normalized[0].orEmpty())
+            val crystal = field(if (verifiedCrystal?.label == "Amorphous") "Structural category" else "Crystal system",
+                verifiedCrystal?.label)
+            val legacyCrystal = field("Historical crystal classification (unverified)", normalized[7])
+            val birefringence = supplementalBirefringence(normalized[0].orEmpty())
             val keyProperties = listOfNotNull(
-                hardness, density, field("Crystal system", normalized[7])
+                hardness, density, crystal ?: legacyCrystal
             ) + indexFields + gemology.filter { it.label.equals("Birefringence", true) || it.label.equals("Specific gravity", true) }
             val uniaxial = raw.source("OpticalType").equals("Uniaxial", ignoreCase = true)
             val labels = listOf(
@@ -100,7 +105,9 @@ internal class ScienceRepository(private val context: Context) {
                             field("Legacy hardness endpoints", raw.sourceRange("HardnessMin", "HardnessMax")),
                             field("Legacy density endpoints", raw.sourceRange("DensityMin", "DensityMax"))
                         )),
-                ScientificSection("Optical properties", indexFields +
+                ScientificSection("Optical properties", indexFields + listOfNotNull(
+                    field("Birefringence (sample reference)", birefringence?.let { "${it.display} · ${it.source}" })
+                ) +
                     raw.fields("Optical type" to "OpticalType", "Optical sign" to "Sign",
                         "Reported 2V angle (field I)" to "AngleI2V", "Reported 2V angle (field II)" to "AngleII2V") +
                     listOfNotNull(
@@ -111,7 +118,8 @@ internal class ScienceRepository(private val context: Context) {
                         field("Source RIc endpoints", raw.sourceRange("RIc", "RIc2"))
                     )),
                 ScientificSection("Crystallography", listOfNotNull(
-                    field("Crystal system", normalized[7]), field("Point group", normalized[8]),
+                    crystal, legacyCrystal, field("Classification reference", verifiedCrystal?.source),
+                    field("Point group (source)", normalized[8]),
                     field("Space group", raw.source("SpaceGroup") ?: normalized[9])
                 ) + raw.fields("Cell edge a (source)" to "ALength", "Cell edge b (source)" to "BLength",
                     "Cell edge c (source)" to "CLength", "Habit" to "Habit", "Twinning" to "Twinning") +
@@ -173,7 +181,7 @@ internal class ScienceRepository(private val context: Context) {
                 val formula = getString(2)
                 val classification = listOfNotNull(getString(4), getString(5)).joinToString(" ").ifBlank { null }
                 SearchEntry(MineralSummary(id, getString(1), displayFormula(formula), getString(8)),
-                    aliases[id].orEmpty(), formula, getString(3), classification, getString(6), getString(7), getString(9))
+                    aliases[id].orEmpty(), formula, getString(3), classification, verifiedCrystalClassification(getString(1))?.label, getString(7), getString(9))
             }
         }
         return MineralSearch(records)

@@ -17,6 +17,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
@@ -27,7 +29,7 @@ import java.util.Date
 
 private val quickProperties = setOf(Diagnostic.Color, Diagnostic.Hardness, Diagnostic.Luster,
     Diagnostic.Transparency, Diagnostic.Streak, Diagnostic.CrystalSystem)
-private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.OpticalCharacter, Diagnostic.OpticSign)
+private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter, Diagnostic.OpticSign)
 private const val disclaimer = "Property matches suggest possible candidates. Laboratory testing is needed for definitive identification."
 
 private sealed interface CatalogState {
@@ -51,7 +53,7 @@ internal fun IdentificationScreen(
     var showHistory by rememberSaveable { mutableStateOf(false) }
     var confirmClear by rememberSaveable { mutableStateOf(false) }
     var attempted by rememberSaveable { mutableStateOf(false) }
-    var visibleLimit by rememberSaveable { mutableIntStateOf(30) }
+    val focus = LocalFocusManager.current
     val sessions by history.sessions.collectAsState()
     val catalog by produceState<CatalogState>(CatalogState.Loading, repository) {
         value = try {
@@ -146,9 +148,9 @@ internal fun IdentificationScreen(
         val results by produceState<List<IdentificationResult>?>(null, available, active, strict) {
             value = withContext(Dispatchers.Default) { identify(available.catalog, observations, strict) }
         }
-        CandidateResults(repository, results, observations.keys, preferences, visibleLimit, saved,
+        CandidateResults(repository, results, observations.keys, preferences, saved,
             onLayout = onLayout, onFavorite = onFavorite, onOpen = onOpen,
-            onEdit = { submitted = null }, onSave = ::save, onMore = { visibleLimit += 30 },
+            onEdit = { submitted = null }, onSave = ::save,
             onHistory = { showHistory = true })
         return
     }
@@ -158,75 +160,89 @@ internal fun IdentificationScreen(
         property.limits != null && listOf(property.name, "${property.name}.high", "${property.name}.tolerance")
             .any { !draft.getString(it).isNullOrBlank() } && property !in observations
     }
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item {
-            Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
-            Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(!advanced, { advanced = false; saved = false }, { Text("Quick") })
-                FilterChip(advanced, { advanced = true; saved = false }, { Text("Advanced") })
-            }
-            TextButton(onClick = { showHistory = true }) { Text("Identification history") }
-            Text("Use observations and existing measurements. Scratch and streak tests can damage specimens and polished gems.",
-                style = MaterialTheme.typography.bodySmall)
-            IdentificationSection("Catalog coverage", initiallyExpanded = false) {
-                Text("${available.catalog.size} eligible catalog records")
-                catalogOptions.filterValues { it.isNotEmpty() }.forEach { (property, records) ->
-                    Text("${property.label} · ${records.size} records")
+    Column(Modifier.fillMaxSize().imePadding()) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            item {
+                Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
+                Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(!advanced, { advanced = false; saved = false }, { Text("Quick") })
+                    FilterChip(advanced, { advanced = true; saved = false }, { Text("Advanced") })
                 }
-                Text("Specific gravity and density require verified source values and units.")
+                TextButton(onClick = { showHistory = true }) { Text("Identification history") }
+                Text("Use observations and existing measurements. Scratch and streak tests can damage specimens and polished gems.",
+                    style = MaterialTheme.typography.bodySmall)
+                IdentificationSection("Catalog coverage", initiallyExpanded = false) {
+                    Text("${available.catalog.size} eligible catalog records")
+                    catalogOptions.filterValues { it.isNotEmpty() }.forEach { (property, records) ->
+                        Text("${property.label} · ${records.size} records")
+                    }
+                    Text("Specific gravity and density require verified source values and units.")
+                }
             }
-        }
-        val visible = Diagnostic.entries.filter { catalogOptions.getValue(it).isNotEmpty() && (advanced || it in quickProperties) }
-        val categories = listOf(
-            "Physical observations" to visible.filter { it !in opticalProperties && it != Diagnostic.CrystalSystem },
-            "Crystallography" to visible.filter { it == Diagnostic.CrystalSystem },
-            "Optical measurements" to visible.filter { it in opticalProperties }
-        )
-        categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
-            item(key = heading) {
-                IdentificationSection(heading, initiallyExpanded = heading == "Physical observations") {
-                    properties.forEach { property ->
-                        CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
+            val visible = Diagnostic.entries.filter { (it == Diagnostic.Birefringence || it == Diagnostic.CrystalSystem || catalogOptions.getValue(it).isNotEmpty()) && (advanced || it in quickProperties) }
+            val categories = listOf(
+                "Physical observations" to visible.filter { it !in opticalProperties && it != Diagnostic.CrystalSystem },
+                "Crystallography" to visible.filter { it == Diagnostic.CrystalSystem },
+                "Optical measurements" to visible.filter { it in opticalProperties }
+            )
+            categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
+                item(key = heading) {
+                    IdentificationSection(heading, initiallyExpanded = heading == "Physical observations") {
+                        properties.forEach { property ->
+                            CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
+                        }
+                    }
+                }
+            }
+            item {
+                IdentificationSection("Review selected criteria", initiallyExpanded = false) {
+                    observations.forEach { (property, value) ->
+                        Text("${property.label} · ${value.display()}")
+                        TextButton(onClick = {
+                            draft = Bundle(draft).apply {
+                                remove(property.name)
+                                remove("${property.name}.high")
+                                remove("${property.name}.tolerance")
+                            }
+                            saved = false
+                        }) { Text("Clear ${property.label}") }
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(!strict, { strict = false; saved = false }, { Text("Flexible") })
+                    FilterChip(strict, { strict = true; saved = false }, { Text("Strict") })
+                }
+                Row {
+                    TextButton(onClick = {
+                        draft = Bundle()
+                        sessionId = null
+                        saved = false
+                        attempted = false
+                    }) { Text("Clear All") }
+                    TextButton(onClick = ::save, enabled = observations.isNotEmpty() && invalid.isEmpty() && !saved) {
+                        Text(if (saved) "Session saved" else "Save session")
                     }
                 }
             }
         }
-        item {
-            if (observations.isEmpty()) Text("Select at least one known property.")
-            else {
-                Text("${observations.size} selected properties", style = MaterialTheme.typography.titleSmall)
-                Text(observations.entries.joinToString(" · ") { "${it.key.label} ${it.value.display()}" },
-                    style = MaterialTheme.typography.bodySmall)
-            }
-            if (!advanced && observations.keys.any { it !in quickProperties }) {
-                Text("Advanced criteria remain active.", style = MaterialTheme.typography.bodySmall)
-            }
-            if (attempted && invalid.isNotEmpty()) Text("Check: ${invalid.joinToString { it.label }}.",
-                color = MaterialTheme.colorScheme.error)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(!strict, { strict = false; saved = false }, { Text("Flexible") })
-                FilterChip(strict, { strict = true; saved = false }, { Text("Strict") })
-            }
-            Text(if (strict) "Keeps candidates with no recorded conflicts." else "Keeps mixed evidence when a property agrees.",
-                style = MaterialTheme.typography.bodySmall)
-            Button(onClick = {
-                attempted = true
-                if (observations.isNotEmpty() && invalid.isEmpty()) {
-                    visibleLimit = 30
-                    submitted = Bundle(draft)
+        Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                val summary = observations.entries.joinToString(" · ") { "${it.key.label} ${it.value.display()}" }
+                Text(if (summary.isEmpty()) "Select at least one known property." else "${observations.size} selected · $summary",
+                    maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
+                if (!advanced && observations.keys.any { it !in quickProperties }) {
+                    Text("Advanced criteria remain active.", style = MaterialTheme.typography.bodySmall)
                 }
-            }, modifier = Modifier.fillMaxWidth()) { Text("Find Matching Minerals") }
-            Row {
-                TextButton(onClick = {
-                    draft = Bundle()
-                    sessionId = null
-                    saved = false
-                    attempted = false
-                }) { Text("Clear All") }
-                TextButton(onClick = ::save, enabled = observations.isNotEmpty() && invalid.isEmpty() && !saved) {
-                    Text(if (saved) "Session saved" else "Save session")
-                }
+                if (attempted && invalid.isNotEmpty()) Text("Check ${invalid.joinToString { it.label }}.",
+                    color = MaterialTheme.colorScheme.error)
+                Button(onClick = {
+                    attempted = true
+                    if (observations.isNotEmpty() && invalid.isEmpty()) {
+                        focus.clearFocus()
+                        submitted = Bundle(draft)
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Find Matching Minerals") }
             }
         }
     }
@@ -251,7 +267,7 @@ private fun CriteriaField(
     property: Diagnostic, draft: Bundle, records: List<RecordedProperty>, invalid: Boolean, onChange: (String, String) -> Unit
 ) {
     val name = property.name
-    val current = draft.getString(name).orEmpty()
+    val current = draft.criterionText(property)
     Text(property.label, style = MaterialTheme.typography.titleSmall)
     val domain = property.limits
     if (domain != null) {
@@ -271,7 +287,11 @@ private fun CriteriaField(
         Text("Range ${domain.start}–${domain.endInclusive}. Leave blank if untested.",
             style = MaterialTheme.typography.bodySmall)
     } else {
-        val choices = remember(records) { records.flatMap { it.terms }.distinct().sorted() }
+        val choices = remember(property, records) {
+            if (property == Diagnostic.CrystalSystem)
+                CrystalSystem.entries.map { normalizeQuery(it.label) } + "amorphous"
+            else records.flatMap { it.terms }.distinct().sorted()
+        }
         val selected = current.split(',').filter(String::isNotBlank)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FilterChip(selected.isEmpty(), { onChange(name, "") }, { Text("Unknown") })
@@ -280,7 +300,8 @@ private fun CriteriaField(
                     val values = if (option in selected) selected - option
                     else if (property == Diagnostic.Color) selected + option else listOf(option)
                     onChange(name, values.joinToString(","))
-                }, { Text(option.replaceFirstChar(Char::uppercase)) })
+                }, { Text(if (option == "amorphous") "Amorphous (structural category)"
+                    else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) })
             }
         }
     }
@@ -289,11 +310,21 @@ private fun CriteriaField(
 @Composable
 private fun CandidateResults(
     repository: ScienceRepository, results: List<IdentificationResult>?, used: Set<Diagnostic>,
-    preferences: AtlasPreferences, visibleLimit: Int, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
+    preferences: AtlasPreferences, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
     onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onEdit: () -> Unit, onSave: () -> Unit,
-    onMore: () -> Unit, onHistory: () -> Unit
+    onHistory: () -> Unit
 ) {
-    val shown = remember(results, visibleLimit) { results.orEmpty().take(visibleLimit) }
+    var showLowEvidence by rememberSaveable { mutableStateOf(false) }
+    var detailId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val (supported, lowEvidence) = remember(results) { results.orEmpty().partition { !it.lowEvidence } }
+    val detail = remember(results, detailId) { results?.find { it.record.mineral.id == detailId } }
+    if (detail != null) AlertDialog(
+        onDismissRequest = { detailId = null },
+        title = { Text(detail.record.mineral.name) },
+        text = { LazyColumn { item { CandidateCard(repository, detail, preferences, onFavorite, onOpen) } } },
+        confirmButton = { TextButton(onClick = { detailId = null }) { Text("Close") } }
+    )
+    val shown = if (showLowEvidence) lowEvidence else supported
     val checks = remember(results, used) { suggestedChecks(results.orEmpty(), used) }
     val header: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -311,35 +342,53 @@ private fun CandidateResults(
             }
             if (results == null) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (results?.isEmpty() == true) Text("No candidates met these criteria. Edit the criteria or use Flexible matching.")
-            if (results?.isNotEmpty() == true && results.none { it.matches + it.partial > 0 })
-                Text("The remaining records lack comparable data for the selected properties.")
-            if (checks.isNotEmpty()) IdentificationSection("Candidate differences to check", initiallyExpanded = false) {
+            if (results?.isNotEmpty() == true && supported.isEmpty())
+                Text("Expand low-evidence candidates to inspect their available data.")
+            if (lowEvidence.isNotEmpty()) {
+                TextButton(onClick = { showLowEvidence = !showLowEvidence }) {
+                    Text(if (showLowEvidence) "Back to supported candidates (${supported.size})"
+                        else "Show low-evidence candidates (${lowEvidence.size})")
+                }
+            }
+            if (showLowEvidence) Text("Low-evidence candidates", style = MaterialTheme.typography.titleSmall)
+            if (!showLowEvidence && checks.isNotEmpty()) IdentificationSection("Candidate differences to check", initiallyExpanded = false) {
                 checks.forEach { difference ->
                     Text(difference.property.label, style = MaterialTheme.typography.titleSmall)
                     Text(difference.first)
                     Text(difference.second)
+                    Text("The reference values do not overlap for these two candidates.", style = MaterialTheme.typography.bodySmall)
                 }
                 Text("Consult existing measurements where possible and avoid tests that can damage the specimen.",
                     style = MaterialTheme.typography.bodySmall)
             }
         }
     }
-    val more = results != null && shown.size < results.size
     if (preferences.layout == BrowseLayout.Grid) {
-        LazyVerticalGrid(GridCells.Adaptive(235.dp), contentPadding = PaddingValues(12.dp),
+        LazyVerticalGrid(GridCells.Adaptive(145.dp), contentPadding = PaddingValues(12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item(span = { GridItemSpan(maxLineSpan) }) { header() }
-            items(shown, key = { it.record.mineral.id }) { result ->
-                CandidateCard(repository, result, preferences, onFavorite, onOpen)
+            items(shown, key = { it.record.mineral.id }) { candidate ->
+                CompactCandidate(candidate) { detailId = candidate.record.mineral.id }
             }
-            if (more) item(span = { GridItemSpan(maxLineSpan) }) { TextButton(onClick = onMore) { Text("Show more candidates") } }
         }
     } else LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { header() }
-        items(shown, key = { it.record.mineral.id }) { result ->
-            CandidateCard(repository, result, preferences, onFavorite, onOpen)
+        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen) }
+    }
+}
+
+@Composable
+private fun CompactCandidate(result: IdentificationResult, onDetails: () -> Unit) {
+    OutlinedCard(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(result.record.mineral.name, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleSmall)
+            Text(result.record.mineral.formula.orEmpty(), minLines = 1, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
+            Text(result.quality, style = MaterialTheme.typography.bodySmall)
+            Text("${result.comparable}/${result.evidence.size} comparable", style = MaterialTheme.typography.bodySmall)
+            Text("Match details", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
         }
-        if (more) item { TextButton(onClick = onMore) { Text("Show more candidates") } }
     }
 }
 
@@ -364,6 +413,7 @@ private fun CandidateCard(
                 }
             }
             Text(result.quality, style = MaterialTheme.typography.titleSmall)
+            Text("${result.comparable} of ${result.evidence.size} properties comparable", style = MaterialTheme.typography.bodySmall)
             Text("${result.matches} matches · ${result.partial} partial · ${result.conflicts} conflicts · ${result.unavailable} unavailable",
                 style = MaterialTheme.typography.bodySmall)
             result.evidence.filter { it.status == MatchStatus.Exact || it.status == MatchStatus.Partial }

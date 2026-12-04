@@ -175,7 +175,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             }
         }
     ) { padding ->
-        NavHost(nav, startDestination = Destination.Discover.name, modifier = Modifier.padding(padding)) {
+        NavHost(nav, startDestination = Destination.Discover.name,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
                 Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
                     { goTo(Destination.Identify) }, { goTo(Destination.Tools) })
@@ -272,7 +273,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.3.0")
+            Text("Application version 0.3.1")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

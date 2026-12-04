@@ -45,10 +45,11 @@ internal fun displayFormula(raw: String?): String? {
     val source = raw?.trim()?.replace(whitespace, " ")?.takeIf(String::isNotEmpty) ?: return null
     val scripts = "₀₁₂₃₄₅₆₇₈₉"
     val raised = "⁰¹²³⁴⁵⁶⁷⁸⁹"
-    val explicitCharge = Regex("\\^\\{?([0-9]*)([+-])\\}?")
+    val explicitCharge = Regex("\\^(?:\\{([0-9]*)([+-])\\}|([0-9]*)([+-]))")
     val charged = explicitCharge.replace(source) { match ->
-        match.groupValues[1].map { raised[it - '0'] }.joinToString("") +
-            if (match.groupValues[2] == "+") "⁺" else "⁻"
+        val quantity = match.groups[1]?.value ?: match.groupValues[3]
+        val sign = match.groups[2]?.value ?: match.groupValues[4]
+        quantity.map { raised[it - '0'] }.joinToString("") + if (sign == "+") "⁺" else "⁻"
     }
     if ('\uFFFD' in source || Regex("\\d\\s*-\\s*\\d").containsMatchIn(source)) return charged
     val quantity = Regex("(?<=[A-Za-z)\\]}])\\d+(?:\\.\\d+)?(?![\\d.])")
