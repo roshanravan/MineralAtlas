@@ -1,8 +1,17 @@
 # Development status
 
-Current development milestone and app version are v0.2.1. The scientific schema and dataset revision are 1.
+Current development milestone and app version are v0.3.0. The scientific schema and dataset revision are 1.
+
+## v0.3.0 scientific identification
+
+- Adds offline Quick and Advanced identification with optional criteria, explainable weighted matching, local sessions and links to profiles and favorites.
+- Uses read-only normalized property data without changing scientific records. [Matching methodology, property coverage and acceptance checklist](docs/IDENTIFICATION.md)
+- The branch is stacked on the creator-approved v0.2.1 head. Previous reviews remain open in their established order.
+- Standard and private debug builds, four Python migration tests, fourteen Android JVM tests and Android lint passed locally.
 
 ## v0.2.1 refinement
+
+- The creator reported **30/30 physical Android acceptance checks passed**, with no reported issues, and approved v0.2.1. [v0.2.1 review](https://github.com/roshanravan/MineralAtlas/pull/3)
 
 - Divides search results into name and variety matches and contextual matches, with shared explanations in both layouts.
 - Uses the brand crystal for missing photographs, fits the original aspect ratio in the full-screen viewer, and keeps zoom and panning available.
