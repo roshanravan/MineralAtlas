@@ -1,8 +1,10 @@
 # Development status
 
-Current development milestone and app version are v0.4.1. The scientific schema and dataset revision are 1.
+The next scheduled milestone is v0.5.0 Gemology Foundation. The current preview uses app version v0.4.1. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
 
-## Gemology integration preview
+## Gemology Foundation preview
+
+- Baseline is [PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b`. Further application changes await creator physical-device acceptance.
 
 - Adds interactive educational lab tools and a workspace linking existing scientific tools. Adds four exact mass units to the existing converter.
 - Local preview verification passed 32 Android JVM tests, four Python migration tests and Android lint. Both signed APKs passed asset checks.
