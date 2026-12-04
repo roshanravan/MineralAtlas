@@ -175,7 +175,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             }
         }
     ) { padding ->
-        NavHost(nav, startDestination = Destination.Discover.name, modifier = Modifier.padding(padding)) {
+        NavHost(nav, startDestination = Destination.Discover.name,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
                 Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
                     { goTo(Destination.Identify) }, { goTo(Destination.Tools) })
