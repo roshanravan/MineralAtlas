@@ -15,23 +15,6 @@ internal fun hydrostaticGravity(air: Double, immersed: Double, liquid: Double): 
 internal fun birefringence(low: Double, high: Double): Double? =
     if (low in 1.0..5.0 && high in low..5.0) abs(high - low) else null
 
-internal enum class GemShape(val label: String, val coefficient: Double?) {
-    Round("Round brilliant", .00200), Oval("Oval brilliant", .00210),
-    Cushion("Cushion brilliant", .00235), Emerald("Rectangular emerald cut", .00270),
-    Radiant("Rectangular radiant", .00260), Princess("Rectangular princess with keel", .00290),
-    Asscher("Asscher", null), Pear("Pear", .00200), Marquise("Marquise", null),
-    Heart("Heart with medium cleft", .00195), Trillion("Trillion", null),
-    Baguette("Baguette", null), Cabochon("Round or oval cabochon", .00270)
-}
-
-internal fun estimateCarats(
-    length: Double, width: Double, depth: Double, sg: Double, shape: GemShape, correctionPercent: Double
-): Double? {
-    val coefficient = shape.coefficient ?: return null
-    if (!listOf(length, width, depth, sg).all(::positive) || correctionPercent !in -25.0..40.0) return null
-    return (length * width * depth * sg * coefficient * (1 + correctionPercent / 100)).takeIf(::positive)
-}
-
 internal data class GravityReference(val mineral: String, val range: Interval, val source: String) {
     val representative get() = (range.low + range.high) / 2
 }

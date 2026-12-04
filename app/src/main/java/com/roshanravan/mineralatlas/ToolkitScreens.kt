@@ -163,37 +163,6 @@ internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) 
 }
 
 @Composable
-internal fun CaratTool() = ToolPage {
-    var shape by rememberSaveable { mutableStateOf(GemShape.Round) }
-    var length by rememberSaveable { mutableStateOf("") }
-    var width by rememberSaveable { mutableStateOf("") }
-    var depth by rememberSaveable { mutableStateOf("") }
-    var sg by rememberSaveable { mutableStateOf("") }
-    var correction by rememberSaveable { mutableStateOf("0") }
-    var source by rememberSaveable { mutableStateOf("") }
-    ToolChoice("Shape", GemShape.entries, shape, { it.label + if (it.coefficient == null) " (unverified)" else "" }) { shape = it }
-    ToolChoice("SG reference", listOf("") + gravityReferences.map { it.mineral }, source, { it.ifEmpty { "Manual" } }) { name ->
-        source = name
-        gravityReferences.firstOrNull { it.mineral == name }?.let { sg = decimal(it.representative) }
-    }
-    gravityReferences.firstOrNull { it.mineral == source }?.let { Text("${it.range.display()} SG · ${it.source}. A range uses its midpoint as the estimate input.") }
-    Numeric("Length (mm)", length) { length = it }
-    Numeric("Width (mm)", width) { width = it }
-    Numeric("Depth (mm)", depth) { depth = it }
-    Numeric("Specific gravity", sg) { sg = it; source = "" }
-    Numeric("Profile correction (%)", correction) { correction = it }
-    val entered = listOf(length, width, depth, sg, correction)
-    val values = entered.mapNotNull(::scientificNumber)
-    val result = if (values.size == 5) estimateCarats(values[0], values[1], values[2], values[3], shape, values[4]) else null
-    Result(result?.let { "Estimated weight · ${decimal(it, 4)} ct" },
-        shape.coefficient != null && entered.take(4).all(String::isNotBlank) && result == null,
-        "Use positive dimensions and SG, and a correction between −25% and +40%.")
-    Text(shape.coefficient?.let { "Method · L × W × depth × SG × ${decimal(it)} × (1 + correction/100)." }
-        ?: "No verified coefficient for this shape. Estimation is unavailable.")
-    Text("Use a nonzero correction only when the actual profile differs from the reference cut. Girdle thickness, pavilion bulge and cabochon dome height affect the estimate.")
-}
-
-@Composable
 internal fun ConverterTool() = ToolPage {
     var family by rememberSaveable { mutableStateOf(UnitFamily.Mass) }
     var from by rememberSaveable { mutableIntStateOf(0) }

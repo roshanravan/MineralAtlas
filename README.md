@@ -6,7 +6,7 @@ Discover. Identify. Understand.
 
 MineralAtlas is the offline-first successor to Pocket Minerals, originally developed around 2009. Farshid Roshanravan, Gemologist, is the creator and leads scientific direction.
 
-v0.4.0 adds an offline scientific toolkit with 12 calculators, analysis tools and references. [Scientific toolkit and sources](docs/TOOLKIT.md) Android 8.0 (API 26) or later is supported by the build configuration.
+v0.4.1 adds a professional gemstone weight estimator to the offline scientific toolkit with 12 calculators, analysis tools and references. [Scientific toolkit](docs/TOOLKIT.md) · [Weight estimator and sources](docs/WEIGHT_ESTIMATOR.md) Android 8.0 (API 26) or later is supported by the build configuration.
 
 ## Build and test
 
@@ -27,11 +27,11 @@ Use Python 3.13 and the pinned Pillow dependency. The audited workspace has the 
 ```powershell
 New-Item -ItemType Directory -Force .local/artifacts
 .\gradlew.bat assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.4.0-debug.apk
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.4.1-debug.apk
 python tools/science/pipeline.py minerals.sqlite --photos MINdata --text . --output .local/private-v02/science.sqlite --report .local/audit-v02.json
 python tools/science/private_photos.py .local/private-v02 MINdata --include-originals
 .\gradlew.bat '-PprivateAssets=.local/private-v02' assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.4.0-private-debug.apk
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.4.1-private-debug.apk
 .\gradlew.bat assembleDebug
 ```
 

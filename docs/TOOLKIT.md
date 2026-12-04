@@ -1,5 +1,7 @@
 # Offline scientific and gemological toolkit
 
+The v0.4.1 estimator supersedes the v0.4.0 estimator described here. [Current estimator methods and checks](WEIGHT_ESTIMATOR.md)
+
 The Tools tab contains five calculators, two analysis tools and five scientific references. The toolkit uses the same private offline catalog and v0.3.1 matching rules. The Android app ID, debug signer, preferences format, database schema and dataset revision are unchanged.
 
 ## Calculations and provenance
