@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Expand gemstone weight estimation with a searchable SG registry, visual cut picker, interactive measurement profiles and local calculation history.
+- Add sourced SG ranges, round diameter pairs, bead and pearl geometry, formula and source details, and estimate sharing.
+- Preserve the v0.4.0 database, identification engine, user data and signing configuration.
+
 ## 0.4.0
 
 - Add an offline Tools suite with five calculators, optical lookup, mineral comparison and five scientific reference screens.

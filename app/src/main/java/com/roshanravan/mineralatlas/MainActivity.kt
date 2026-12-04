@@ -217,7 +217,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         transferredBirefringence = it.toString()
                         goTo(Destination.Identify)
                     }, onLookup = { openTool(Toolkit.Index, it.toString()) })
-                    Toolkit.Carats -> CaratTool()
+                    Toolkit.Carats -> ProfessionalWeightTool(repository, ::open)
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
@@ -305,7 +305,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.4.0")
+            Text("Application version 0.4.1")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

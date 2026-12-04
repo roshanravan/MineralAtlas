@@ -1,6 +1,13 @@
 # Development status
 
-Current development milestone and app version are v0.4.0. The scientific schema and dataset revision are 1.
+Current development milestone and app version are v0.4.1. The scientific schema and dataset revision are 1.
+
+## v0.4.1 gemstone weight estimation
+
+- Adds a searchable registry of 138 gemstone and material entries, including 43 sourced SG entries. Provides 17 calculable options across published empirical, spherical and ellipsoidal methods.
+- Adds original top and side schematics, editable calculation history and source-aware copying and sharing.
+- The local build passed 29 Android JVM tests, four migration tests and Android lint. Both APKs assembled and the private APK installed over v0.4.0 on an offline API 36 emulator with populated preference and identification-history files preserved.
+- The unchanged private-catalog replay returned 36 Ruby Strict candidates, including two supported and 34 low-evidence candidates. Corundum placed first with Strong agreement. Beryl placed first in Emerald Strict. Physical-device acceptance is pending. [Methodology and acceptance](docs/WEIGHT_ESTIMATOR.md)
 
 ## v0.4.0 scientific toolkit
 

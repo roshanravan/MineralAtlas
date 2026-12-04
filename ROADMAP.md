@@ -8,6 +8,7 @@
 | 0.3.0 | Advanced filters and explainable property-based identification |
 | 0.3.1 | Refined evidence ranking, scientific provenance and identification UI. Creator physical-device acceptance passed. |
 | 0.4.0 | Offline gemological calculators, mineral comparison, and interactive scientific references |
+| 0.4.1 | Professional gemstone weight estimation, sourced SG registry, original diagrams and local history |
 | 0.5.0 | Expanded scientific references and educational workflows |
 | 0.6.0 | Personal collection, field notebook, backups and exports |
 | 0.7.0 | Verified nomenclature, scientific sources and updated reference data |
