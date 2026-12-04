@@ -15,9 +15,9 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -59,13 +60,16 @@ private fun rememberProfile(repository: ScienceRepository, id: Long): ProfileSta
 @Composable
 internal fun ProfileScreen(
     repository: ScienceRepository, id: Long, favorite: Boolean,
-    onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
+    onTitle: (String) -> Unit, onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
 ) {
     when (val state = rememberProfile(repository, id)) {
         ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
         ProfileState.Missing -> InlineMessage("Mineral profile unavailable.")
         ProfileState.Failed -> InlineMessage("Unable to load the mineral profile.")
-        is ProfileState.Ready -> ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety)
+        is ProfileState.Ready -> {
+            SideEffect { onTitle(state.value.mineral.name) }
+            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety)
+        }
     }
 }
 
@@ -75,11 +79,11 @@ private fun ProfileContent(
     onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit
 ) {
     val mineral = profile.mineral
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(mineral.name, style = MaterialTheme.typography.headlineSmall)
+                Column(Modifier.weight(1f)) {
                     mineral.formula?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
                 }
                 IconButton(onClick = onFavorite) {
@@ -93,7 +97,7 @@ private fun ProfileContent(
             val image = rememberPhotograph(repository, primary?.id)
             val open = if (primary != null) Modifier.clickable(onClickLabel = "Open full-screen photograph") { onPhoto(0) }
                 else Modifier
-            Box(Modifier.fillMaxWidth().height(228.dp).background(MaterialTheme.colorScheme.surfaceContainer)
+            Box(Modifier.fillMaxWidth().height(192.dp).background(MaterialTheme.colorScheme.surfaceContainer)
                 .then(open), contentAlignment = Alignment.Center) {
                 if (image == null) PhotoPlaceholder()
                 else NativePhoto(image, mineral.name, Modifier.fillMaxSize())
@@ -118,8 +122,12 @@ private fun ProfileContent(
                     if (profile.aliases.isEmpty()) Text("No entries in this dataset.")
                     profile.aliases.forEach { alias ->
                         ListItem(headlineContent = { Text(alias.name) },
-                            supportingContent = { Text(alias.kind.replaceFirstChar(Char::uppercase)) },
-                            modifier = Modifier.clickable { onVariety(alias.id) })
+                            supportingContent = { Text(alias.displayKind) },
+                            trailingContent = {
+                                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            },
+                            modifier = Modifier.clickable(onClickLabel = "Open ${alias.name}") { onVariety(alias.id) })
                     }
                 }
             }
@@ -166,8 +174,8 @@ internal fun VarietyScreen(repository: ScienceRepository, id: Long, varietyId: L
             if (alias == null) InlineMessage("Variety unavailable.")
             else Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(alias.name, style = MaterialTheme.typography.headlineSmall)
-                Text(alias.kind.replaceFirstChar(Char::uppercase))
-                alias.officialName?.let { Text("Official name in the legacy record · $it") }
+                Text(alias.displayKind)
+                alias.officialName?.let { Text("Name recorded in the historical source · $it") }
                 OutlinedButton(onClick = onMineral) { Text("View ${state.value.mineral.name}") }
             }
         }
@@ -178,13 +186,18 @@ internal fun VarietyScreen(repository: ScienceRepository, id: Long, varietyId: L
 internal fun PhotoViewer(repository: ScienceRepository, id: Long, start: Int, onBack: () -> Unit) {
     val state = rememberProfile(repository, id)
     val profile = (state as? ProfileState.Ready)?.value
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Column(Modifier.fillMaxSize().background(Color.Black)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White) }
+            Text(profile?.mineral?.name ?: "Photograph", color = Color.White, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+        }
         if (profile != null && profile.photos.isNotEmpty()) {
             val photos = profile.photos
             val pager = rememberPagerState(initialPage = start.coerceIn(photos.indices)) { photos.size }
             var zoomedPage by remember { mutableIntStateOf(-1) }
             HorizontalPager(state = pager, userScrollEnabled = zoomedPage != pager.currentPage,
-                modifier = Modifier.fillMaxSize()) { page ->
+                modifier = Modifier.weight(1f).fillMaxWidth()) { page ->
                 val image = rememberPhotograph(repository, photos[page].id)
                 if (image == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     PhotoPlaceholder(Color.White)
@@ -193,21 +206,15 @@ internal fun PhotoViewer(repository: ScienceRepository, id: Long, start: Int, on
                 }
             }
             val photo = photos[pager.currentPage]
-            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0xBC000000))
-                .padding(horizontal = 16.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${pager.currentPage + 1} / ${photos.size}", color = Color.White)
                 Text(photo.attribution ?: "Photograph attribution unavailable",
                     color = Color.White, style = MaterialTheme.typography.bodySmall)
             }
-        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        } else Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             if (state == ProfileState.Loading) CircularProgressIndicator(color = Color.White)
             else PhotoPlaceholder(Color.White)
-        }
-        Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color(0xBC000000)),
-            verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White) }
-            Text(profile?.mineral?.name ?: "Photograph", color = Color.White, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -223,7 +230,7 @@ private fun rememberPhotograph(repository: ScienceRepository, id: String?): Bitm
 @Composable
 private fun PhotoPlaceholder(color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(Icons.Filled.Info, contentDescription = null, tint = color)
+        CrystalPlaceholder(Modifier.size(64.dp))
         Text("Photo unavailable", color = color)
     }
 }
@@ -249,7 +256,7 @@ private fun ZoomablePhoto(image: Bitmap, name: String, onZoom: (Boolean) -> Unit
         val density = LocalDensity.current
         val width = with(density) { maxWidth.toPx() }
         val height = with(density) { maxHeight.toPx() }
-        val fit = minOf(1f, width / image.width, height / image.height)
+        val fit = photoFitScale(width, height, image.width, image.height)
         val photoWidth = image.width * fit
         val photoHeight = image.height * fit
         val transform = rememberTransformableState { zoom, pan, _ ->
@@ -268,6 +275,7 @@ private fun ZoomablePhoto(image: Bitmap, name: String, onZoom: (Boolean) -> Unit
                 })
             }, contentAlignment = Alignment.Center) {
             Image(image.asImageBitmap(), "Photograph of $name", contentScale = ContentScale.Fit,
+                filterQuality = FilterQuality.Medium,
                 modifier = Modifier.size(with(density) { photoWidth.toDp() }, with(density) { photoHeight.toDp() })
                     .graphicsLayer {
                         scaleX = scale
@@ -278,3 +286,6 @@ private fun ZoomablePhoto(image: Bitmap, name: String, onZoom: (Boolean) -> Unit
         }
     }
 }
+
+internal fun photoFitScale(width: Float, height: Float, photoWidth: Int, photoHeight: Int): Float =
+    minOf(width / photoWidth, height / photoHeight)

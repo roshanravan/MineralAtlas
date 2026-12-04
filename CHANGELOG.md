@@ -1,6 +1,16 @@
 # Changelog
 
+## 0.2.1
+
+- Separate name and variety matches from contextual matches and show explanations in list and grid modes.
+- Use branded photo placeholders and fit photographs to the viewing area while retaining pinch, double-tap and panning gestures.
+- Apply emerald and teal to non-dynamic controls, retain black AMOLED surfaces, and tighten card and profile spacing.
+- Keep the mineral name in the profile toolbar, add a scientific Identify icon, and clarify historical variety links.
+- Display refractive indices by their source field keys and document unresolved scientific mappings and nomenclature.
+
 ## 0.2.0
+
+- The creator reported all 24 manual checks passed on a physical Android device.
 
 - Added offline alphabetical browsing, ranked search, autocomplete, typo tolerance and labels for contextual matches.
 - Added expandable mineral profiles, linked legacy varieties and an original-resolution private gallery with zoom and panning.

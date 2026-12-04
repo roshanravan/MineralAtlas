@@ -8,9 +8,10 @@ import org.junit.Test
 class AtlasSearchTest {
     private fun fixture(
         id: Long, name: String, formula: String? = null, alias: MineralName? = null,
-        locality: String? = null, classification: String? = null, system: String? = null
+        locality: String? = null, classification: String? = null, system: String? = null,
+        description: String? = null
     ) = SearchEntry(MineralSummary(id, name, formula, null), listOfNotNull(alias), formula,
-        null, classification, system, locality)
+        null, classification, system, locality, description)
 
     @Test fun exactNamesAndPrefixesRankAboveDocumentedSecondaryMatches() {
         val search = MineralSearch(listOf(
@@ -22,9 +23,26 @@ class AtlasSearchTest {
         val exact = search.search("  ALPHITE  ")
         assertEquals(listOf(3L, 2L, 4L, 1L), exact.map { it.mineral.id })
         assertTrue(exact.last().reason!!.startsWith("Locality"))
-        assertTrue(exact[2].reason!!.startsWith("Legacy variety"))
+        assertTrue(exact[2].reason!!.startsWith("Variety (historical source)"))
+        assertEquals(listOf(MatchGroup.Names, MatchGroup.Names, MatchGroup.Names, MatchGroup.Related),
+            exact.map { it.group })
+        assertEquals("Exact mineral name", exact.first().reason)
         assertEquals(listOf(3L, 2L, 4L, 1L), search.search("alph").map { it.mineral.id })
         assertEquals(3L, search.search("alphtie").first().mineral.id)
+    }
+
+    @Test fun descriptionsAreSecondaryAndBrowseHasNoExplanations() {
+        val search = MineralSearch(listOf(fixture(3, "Sample", description = "Commonly associated with Alphite"),
+            fixture(4, "Alphite")))
+        val results = search.search("alphite")
+        assertEquals(listOf(MatchGroup.Names, MatchGroup.Related), results.map { it.group })
+        assertTrue(results.last().reason!!.startsWith("Description"))
+        assertTrue(search.search("").all { it.group == MatchGroup.Browse && it.reason == null })
+    }
+
+    @Test fun photoFitUsesLimitingDimensionAndCanFillBeyondNativePixels() {
+        assertEquals(1.5f, photoFitScale(1200f, 1600f, 800, 600), 0.001f)
+        assertEquals(0.5f, photoFitScale(1200f, 400f, 600, 800), 0.001f)
     }
 
     @Test fun indexesFormulasElementsAliasesClassificationAndCrystalSystem() {
