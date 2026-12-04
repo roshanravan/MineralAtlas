@@ -195,7 +195,7 @@ private fun Explore(repository: ScienceRepository) {
                     ListItem(
                         headlineContent = { Text(mineral.name) },
                         supportingContent = mineral.formula?.let { formula -> { Text(formula) } },
-                        leadingContent = { MineralThumbnail(repository, mineral.thumbnailId) }
+                        leadingContent = { MineralThumbnail(repository, mineral) }
                     )
                 }
             }
@@ -204,13 +204,15 @@ private fun Explore(repository: ScienceRepository) {
 }
 
 @Composable
-private fun MineralThumbnail(repository: ScienceRepository, id: String?) {
+private fun MineralThumbnail(repository: ScienceRepository, mineral: MineralSummary) {
+    val id = mineral.thumbnailId
     val bitmap by produceState<Bitmap?>(null, id, repository) {
         value = id?.let { repository.thumbnail(it) }
     }
     val photo = bitmap
     if (photo != null) {
-        Image(photo.asImageBitmap(), contentDescription = null, modifier = Modifier.size(56.dp))
+        Image(photo.asImageBitmap(), contentDescription = "Photograph of ${mineral.name}",
+            modifier = Modifier.size(56.dp))
     } else {
         Icon(Icons.Filled.Info, contentDescription = "Photo unavailable",
             modifier = Modifier.padding(16.dp).size(24.dp))
