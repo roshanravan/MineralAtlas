@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add offline Quick and Advanced identification, optional criteria and measurement tolerances, Strict and Flexible matching, and explainable candidate results.
+- Add locally saved identification sessions and profile and favorite actions from results.
+- Document supported source properties, catalog coverage and known limitations.
+
 ## 0.2.1
 
 - Separate name and variety matches from contextual matches and show explanations in list and grid modes.

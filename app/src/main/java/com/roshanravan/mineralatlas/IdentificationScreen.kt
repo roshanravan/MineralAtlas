@@ -1,0 +1,385 @@
+package com.roshanravan.mineralatlas
+
+import android.os.Bundle
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.text.DateFormat
+import java.util.Date
+
+private val quickProperties = setOf(Diagnostic.Color, Diagnostic.Hardness, Diagnostic.Luster,
+    Diagnostic.Transparency, Diagnostic.Streak, Diagnostic.CrystalSystem)
+private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.OpticalCharacter, Diagnostic.OpticSign)
+private const val disclaimer = "Property matches suggest possible candidates. Laboratory testing is needed for definitive identification."
+
+private sealed interface CatalogState {
+    data object Loading : CatalogState
+    data object Unavailable : CatalogState
+    data object Failed : CatalogState
+    data class Ready(val catalog: List<IdentificationRecord>) : CatalogState
+}
+
+@Composable
+internal fun IdentificationScreen(
+    repository: ScienceRepository, history: IdentificationHistory, preferences: AtlasPreferences,
+    onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit
+) {
+    var draft by rememberSaveable { mutableStateOf(Bundle()) }
+    var submitted by rememberSaveable { mutableStateOf<Bundle?>(null) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
+    var strict by rememberSaveable { mutableStateOf(false) }
+    var sessionId by rememberSaveable { mutableStateOf<String?>(null) }
+    var saved by rememberSaveable { mutableStateOf(false) }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
+    var attempted by rememberSaveable { mutableStateOf(false) }
+    var visibleLimit by rememberSaveable { mutableIntStateOf(30) }
+    val sessions by history.sessions.collectAsState()
+    val catalog by produceState<CatalogState>(CatalogState.Loading, repository) {
+        value = try {
+            repository.identificationCatalog()?.let { CatalogState.Ready(it) } ?: CatalogState.Unavailable
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            CatalogState.Failed
+        }
+    }
+    fun change(key: String, value: String) {
+        draft = Bundle(draft).apply { if (value.isBlank()) remove(key) else putString(key, value) }
+        saved = false
+    }
+    fun save() {
+        sessionId = history.save(draft, advanced, strict, sessionId)
+        saved = true
+    }
+
+    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false },
+        title = { Text("Clear identification history?") },
+        text = { Text("All saved identification sessions on this device will be removed.") },
+        confirmButton = { TextButton(onClick = {
+            history.clear()
+            sessionId = null
+            saved = false
+            confirmClear = false
+        }) { Text("Clear history") } },
+        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Cancel") } })
+
+    if (showHistory) {
+        LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item {
+                Text("Identification history", style = MaterialTheme.typography.titleLarge)
+                TextButton(onClick = { showHistory = false }) { Text("Back to identification") }
+            }
+            if (sessions.isEmpty()) item { Text("No saved sessions.") }
+            items(sessions, key = { it.id }) { session ->
+                OutlinedCard {
+                    Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                        Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(session.timestamp)),
+                            style = MaterialTheme.typography.titleSmall)
+                        val values = session.draft().observations()
+                        Text(values.entries.joinToString(" · ") { "${it.key.label} ${it.value.display()}" })
+                        Row {
+                            TextButton(onClick = {
+                                draft = session.draft()
+                                advanced = session.advanced
+                                strict = session.strict
+                                sessionId = session.id
+                                saved = true
+                                attempted = false
+                                submitted = null
+                                showHistory = false
+                            }) { Text("Open session") }
+                            TextButton(onClick = {
+                                history.delete(session.id)
+                                if (sessionId == session.id) { sessionId = null; saved = false }
+                            }) { Text("Delete session") }
+                        }
+                    }
+                }
+            }
+            if (sessions.isNotEmpty()) item {
+                TextButton(onClick = { confirmClear = true }) { Text("Clear identification history") }
+            }
+        }
+        return
+    }
+
+    val available = catalog
+    if (available !is CatalogState.Ready) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (available) {
+                CatalogState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                CatalogState.Unavailable -> Text("Identification requires the scientific database in the private build.")
+                CatalogState.Failed -> Text("Unable to read identification properties.")
+                else -> Unit
+            }
+            TextButton(onClick = { showHistory = true }) { Text("Identification history") }
+        }
+        return
+    }
+    val catalogOptions = remember(available) {
+        Diagnostic.entries.associateWith { property ->
+            available.catalog.mapNotNull { it.fields[property] }
+        }
+    }
+    val active = submitted
+    if (active != null) {
+        val observations = remember(active) { active.observations() }
+        val results by produceState<List<IdentificationResult>?>(null, available, active, strict) {
+            value = withContext(Dispatchers.Default) { identify(available.catalog, observations, strict) }
+        }
+        CandidateResults(repository, results, observations.keys, preferences, visibleLimit, saved,
+            onLayout = onLayout, onFavorite = onFavorite, onOpen = onOpen,
+            onEdit = { submitted = null }, onSave = ::save, onMore = { visibleLimit += 30 },
+            onHistory = { showHistory = true })
+        return
+    }
+
+    val observations = remember(draft) { draft.observations() }
+    val invalid = Diagnostic.entries.filter { property ->
+        property.limits != null && listOf(property.name, "${property.name}.high", "${property.name}.tolerance")
+            .any { !draft.getString(it).isNullOrBlank() } && property !in observations
+    }
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
+            Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(!advanced, { advanced = false; saved = false }, { Text("Quick") })
+                FilterChip(advanced, { advanced = true; saved = false }, { Text("Advanced") })
+            }
+            TextButton(onClick = { showHistory = true }) { Text("Identification history") }
+            Text("Use observations and existing measurements. Scratch and streak tests can damage specimens and polished gems.",
+                style = MaterialTheme.typography.bodySmall)
+            IdentificationSection("Catalog coverage", initiallyExpanded = false) {
+                Text("${available.catalog.size} eligible catalog records")
+                catalogOptions.filterValues { it.isNotEmpty() }.forEach { (property, records) ->
+                    Text("${property.label} · ${records.size} records")
+                }
+                Text("Specific gravity and density require verified source values and units.")
+            }
+        }
+        val visible = Diagnostic.entries.filter { catalogOptions.getValue(it).isNotEmpty() && (advanced || it in quickProperties) }
+        val categories = listOf(
+            "Physical observations" to visible.filter { it !in opticalProperties && it != Diagnostic.CrystalSystem },
+            "Crystallography" to visible.filter { it == Diagnostic.CrystalSystem },
+            "Optical measurements" to visible.filter { it in opticalProperties }
+        )
+        categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
+            item(key = heading) {
+                IdentificationSection(heading, initiallyExpanded = heading == "Physical observations") {
+                    properties.forEach { property ->
+                        CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
+                    }
+                }
+            }
+        }
+        item {
+            if (observations.isEmpty()) Text("Select at least one known property.")
+            else {
+                Text("${observations.size} selected properties", style = MaterialTheme.typography.titleSmall)
+                Text(observations.entries.joinToString(" · ") { "${it.key.label} ${it.value.display()}" },
+                    style = MaterialTheme.typography.bodySmall)
+            }
+            if (!advanced && observations.keys.any { it !in quickProperties }) {
+                Text("Advanced criteria remain active.", style = MaterialTheme.typography.bodySmall)
+            }
+            if (attempted && invalid.isNotEmpty()) Text("Check: ${invalid.joinToString { it.label }}.",
+                color = MaterialTheme.colorScheme.error)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(!strict, { strict = false; saved = false }, { Text("Flexible") })
+                FilterChip(strict, { strict = true; saved = false }, { Text("Strict") })
+            }
+            Text(if (strict) "Keeps candidates with no recorded conflicts." else "Keeps mixed evidence when a property agrees.",
+                style = MaterialTheme.typography.bodySmall)
+            Button(onClick = {
+                attempted = true
+                if (observations.isNotEmpty() && invalid.isEmpty()) {
+                    visibleLimit = 30
+                    submitted = Bundle(draft)
+                }
+            }, modifier = Modifier.fillMaxWidth()) { Text("Find Matching Minerals") }
+            Row {
+                TextButton(onClick = {
+                    draft = Bundle()
+                    sessionId = null
+                    saved = false
+                    attempted = false
+                }) { Text("Clear All") }
+                TextButton(onClick = ::save, enabled = observations.isNotEmpty() && invalid.isEmpty() && !saved) {
+                    Text(if (saved) "Session saved" else "Save session")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IdentificationSection(heading: String, initiallyExpanded: Boolean, content: @Composable ColumnScope.() -> Unit) {
+    var expanded by rememberSaveable(heading) { mutableStateOf(initiallyExpanded) }
+    OutlinedCard {
+        Column(Modifier.padding(8.dp)) {
+            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (expanded) "$heading   −" else "$heading   +")
+            }
+            if (expanded) Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(7.dp), content = content)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CriteriaField(
+    property: Diagnostic, draft: Bundle, records: List<RecordedProperty>, invalid: Boolean, onChange: (String, String) -> Unit
+) {
+    val name = property.name
+    val current = draft.getString(name).orEmpty()
+    Text(property.label, style = MaterialTheme.typography.titleSmall)
+    val domain = property.limits
+    if (domain != null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(current, { onChange(name, it) }, modifier = Modifier.weight(1f),
+                label = { Text("Reading or min.") }, singleLine = true, isError = invalid,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            val upper = "$name.high"
+            OutlinedTextField(draft.getString(upper).orEmpty(), { onChange(upper, it) }, modifier = Modifier.weight(1f),
+                label = { Text("Max. (optional)") }, singleLine = true, isError = invalid,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+        }
+        val tolerance = "$name.tolerance"
+        OutlinedTextField(draft.getString(tolerance).orEmpty(), { onChange(tolerance, it) }, modifier = Modifier.fillMaxWidth(),
+            label = { Text("Tolerance ±") }, placeholder = { Text(property.defaultTolerance.toString()) },
+            singleLine = true, isError = invalid, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+        Text("Range ${domain.start}–${domain.endInclusive}. Leave blank if untested.",
+            style = MaterialTheme.typography.bodySmall)
+    } else {
+        val choices = remember(records) { records.flatMap { it.terms }.distinct().sorted() }
+        val selected = current.split(',').filter(String::isNotBlank)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            FilterChip(selected.isEmpty(), { onChange(name, "") }, { Text("Unknown") })
+            choices.forEach { option ->
+                FilterChip(option in selected, {
+                    val values = if (option in selected) selected - option
+                    else if (property == Diagnostic.Color) selected + option else listOf(option)
+                    onChange(name, values.joinToString(","))
+                }, { Text(option.replaceFirstChar(Char::uppercase)) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun CandidateResults(
+    repository: ScienceRepository, results: List<IdentificationResult>?, used: Set<Diagnostic>,
+    preferences: AtlasPreferences, visibleLimit: Int, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
+    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onEdit: () -> Unit, onSave: () -> Unit,
+    onMore: () -> Unit, onHistory: () -> Unit
+) {
+    val shown = remember(results, visibleLimit) { results.orEmpty().take(visibleLimit) }
+    val checks = remember(results, used) { suggestedChecks(results.orEmpty(), used) }
+    val header: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(results?.let { "${it.size} candidates" } ?: "Matching minerals", style = MaterialTheme.typography.titleLarge)
+            Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
+            Row {
+                TextButton(onClick = onEdit) { Text("Edit Search Criteria") }
+                TextButton(onClick = onSave, enabled = !saved) { Text(if (saved) "Session saved" else "Save session") }
+            }
+            TextButton(onClick = onHistory) { Text("Identification history") }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BrowseLayout.entries.forEach { layout ->
+                    FilterChip(layout == preferences.layout, { onLayout(layout) }, { Text(layout.label) })
+                }
+            }
+            if (results == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (results?.isEmpty() == true) Text("No candidates met these criteria. Edit the criteria or use Flexible matching.")
+            if (results?.isNotEmpty() == true && results.none { it.matches + it.partial > 0 })
+                Text("The remaining records lack comparable data for the selected properties.")
+            if (checks.isNotEmpty()) IdentificationSection("Candidate differences to check", initiallyExpanded = false) {
+                checks.forEach { difference ->
+                    Text(difference.property.label, style = MaterialTheme.typography.titleSmall)
+                    Text(difference.first)
+                    Text(difference.second)
+                }
+                Text("Consult existing measurements where possible and avoid tests that can damage the specimen.",
+                    style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    val more = results != null && shown.size < results.size
+    if (preferences.layout == BrowseLayout.Grid) {
+        LazyVerticalGrid(GridCells.Adaptive(235.dp), contentPadding = PaddingValues(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(span = { GridItemSpan(maxLineSpan) }) { header() }
+            items(shown, key = { it.record.mineral.id }) { result ->
+                CandidateCard(repository, result, preferences, onFavorite, onOpen)
+            }
+            if (more) item(span = { GridItemSpan(maxLineSpan) }) { TextButton(onClick = onMore) { Text("Show more candidates") } }
+        }
+    } else LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { header() }
+        items(shown, key = { it.record.mineral.id }) { result ->
+            CandidateCard(repository, result, preferences, onFavorite, onOpen)
+        }
+        if (more) item { TextButton(onClick = onMore) { Text("Show more candidates") } }
+    }
+}
+
+@Composable
+private fun CandidateCard(
+    repository: ScienceRepository, result: IdentificationResult, preferences: AtlasPreferences,
+    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit
+) {
+    val mineral = result.record.mineral
+    val favorite = mineral.id in preferences.favorites
+    OutlinedCard {
+        Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Thumbnail(repository, mineral, Modifier.size(52.dp))
+                Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+                    Text(mineral.name, style = MaterialTheme.typography.titleMedium)
+                    mineral.formula?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
+                IconButton(onClick = { onFavorite(mineral.id) }) {
+                    Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        if (favorite) "Remove ${mineral.name} from favorites" else "Add ${mineral.name} to favorites")
+                }
+            }
+            Text(result.quality, style = MaterialTheme.typography.titleSmall)
+            Text("${result.matches} matches · ${result.partial} partial · ${result.conflicts} conflicts · ${result.unavailable} unavailable",
+                style = MaterialTheme.typography.bodySmall)
+            result.evidence.filter { it.status == MatchStatus.Exact || it.status == MatchStatus.Partial }
+                .joinToString(", ") { it.property.label }.takeIf(String::isNotBlank)?.let {
+                    Text("Supporting properties: $it", style = MaterialTheme.typography.bodySmall)
+                }
+            IdentificationSection("Match explanation", initiallyExpanded = false) {
+                result.evidence.forEach { entry ->
+                    Text("${entry.property.label} · ${entry.status.label}", style = MaterialTheme.typography.titleSmall)
+                    Text("Observed ${entry.observation.display()}")
+                    if (entry.observation is Observation.Reading) Text("Tolerance ±${entry.observation.tolerance}")
+                    Text("Recorded ${entry.recorded?.display ?: "Unavailable"}")
+                    entry.recorded?.source?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
+            }
+            TextButton(onClick = { onOpen(mineral.id) }) { Text("Open mineral profile") }
+        }
+    }
+}

@@ -42,6 +42,10 @@ internal class ScienceRepository(private val context: Context) {
         withContext(Dispatchers.Default) { search?.search(query) }
     }
 
+    suspend fun identificationCatalog(): List<IdentificationRecord>? = withContext(Dispatchers.IO) {
+        withDatabase(::loadIdentificationCatalog)
+    }
+
     suspend fun profile(id: Long): MineralProfile? = withContext(Dispatchers.IO) {
         withDatabase { db ->
             val normalized = db.rawQuery(

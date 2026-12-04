@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
         }
         val repository = ScienceRepository(applicationContext)
         val personal = PreferencesRepository(applicationContext)
+        val identificationHistory = IdentificationHistory(applicationContext)
         setContent {
             val preferences by personal.state.collectAsState()
             val dark = when (preferences.theme) {
@@ -62,7 +63,7 @@ class MainActivity : ComponentActivity() {
                 val style = if (dark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            MaterialTheme(colorScheme = colors) { Atlas(repository, personal, preferences) }
+            MaterialTheme(colorScheme = colors) { Atlas(repository, personal, preferences, identificationHistory) }
         }
     }
 }
@@ -114,7 +115,8 @@ private const val ABOUT = "about"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository, preferences: AtlasPreferences) {
+private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository, preferences: AtlasPreferences,
+                  identificationHistory: IdentificationHistory) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: Destination.Discover.name
@@ -180,7 +182,10 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
-                Milestone("Identify", "Property-based mineral identification is planned for v0.3.")
+                IdentificationScreen(repository, identificationHistory, preferences,
+                    onLayout = { layout -> personal.update { it.copy(layout = layout) } },
+                    onFavorite = { id -> personal.update { it.withFavorite(id) } },
+                    onOpen = ::open)
             }
             composable(Destination.Tools.name) {
                 Milestone("Scientific tools", "The periodic table, Mohs scale and scientific calculators are planned for v0.5.")
@@ -267,7 +272,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.2.1")
+            Text("Application version 0.3.0")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

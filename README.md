@@ -6,7 +6,7 @@ Discover. Identify. Understand.
 
 MineralAtlas is the offline-first successor to Pocket Minerals, originally developed around 2009. Farshid Roshanravan, Gemologist, is the creator and leads scientific direction.
 
-v0.2.1 refines the offline encyclopedia with grouped search matches, clearer scientific labels, a fit-to-screen photograph viewer and consistent brand accents. Android 8.0 (API 26) or later is supported by the build configuration.
+v0.3.0 adds offline property-based identification to the encyclopedia, including Quick and Advanced criteria, explainable results and saved sessions. Android 8.0 (API 26) or later is supported by the build configuration.
 
 ## Build and test
 
@@ -27,11 +27,11 @@ Use Python 3.13 and the pinned Pillow dependency. The audited workspace has the 
 ```powershell
 New-Item -ItemType Directory -Force .local/artifacts
 .\gradlew.bat assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.2.1-debug.apk
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.3.0-debug.apk
 python tools/science/pipeline.py minerals.sqlite --photos MINdata --text . --output .local/private-v02/science.sqlite --report .local/audit-v02.json
 python tools/science/private_photos.py .local/private-v02 MINdata --include-originals
 .\gradlew.bat '-PprivateAssets=.local/private-v02' assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.2.1-private-debug.apk
+Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.3.0-private-debug.apk
 .\gradlew.bat assembleDebug
 ```
 
@@ -40,6 +40,7 @@ The private APK embeds the migrated database, thumbnails and readable original-r
 - [Database architecture](docs/ARCHITECTURE.md)
 - [Legacy data audit](docs/DATABASE_AUDIT.md)
 - [Scientific presentation review](docs/SCIENTIFIC_REVIEW.md)
+- [Identification methodology and acceptance checklist](docs/IDENTIFICATION.md)
 - [Development status](STATUS.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
