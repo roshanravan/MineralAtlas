@@ -141,7 +141,7 @@ jobs:
           python tools/science/verify_dictionary_coverage.py --serial emulator-5554 \
             --apk app/build/outputs/apk/debug/app-debug.apk --output "$RUNNER_TEMP/dictionary-coverage" \
             --baseline tools/science/dictionary_standard_baseline.json --require-pass
-          python tools/science/android_dictionary_acceptance.py --serial emulator-5554 --open --smoke \
+          python tools/science/android_dictionary_acceptance.py --adb "$ANDROID_HOME/platform-tools/adb" --serial emulator-5554 --open --smoke \
             --report "$RUNNER_TEMP/dictionary-coverage/ui-smoke.json"
       - name: Upload standard dictionary verification summary
         if: always()
