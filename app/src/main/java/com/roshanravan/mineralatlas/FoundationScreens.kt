@@ -18,6 +18,8 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         value = emptyList()
         if (text.isNotEmpty()) value = repository.search(text).orEmpty()
     }
+    val dictionary = remember(text) { if (text.isBlank()) emptyList() else gemDictionary.search(text).take(8) }
+    val dictionaryNavigation = LocalDictionaryNavigation.current
     val catalog = repository.foundation
     val references = catalog.search(text)
     val atlas = text.isNotEmpty() && ("Gem Property Atlas".contains(text, true) ||
@@ -36,6 +38,10 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         items(references, key = { it.id }) {
             TextButton(onClick = { onReference(it.id) }) { Text(it.name) }
         }
+        if (dictionary.isNotEmpty()) item { Text("Dictionary", style = MaterialTheme.typography.titleMedium) }
+        items(dictionary, key = { "dictionary-${it.id}" }) { entry ->
+            TextButton(onClick = { dictionaryNavigation(entry) }) { Text(entry.title) }
+        }
         if (atlas || tools.isNotEmpty()) item { Text("Labs and tools", style = MaterialTheme.typography.titleMedium) }
         if (atlas) item { TextButton(onClick = onAtlas) { Text("Gem Property Atlas") } }
         items(tools, key = { "tool-${it.name}" }) { TextButton(onClick = { onTool(it) }) { Text(it.label) } }
@@ -43,7 +49,7 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         items(minerals, key = { it.mineral.id }) {
             TextButton(onClick = { onMineral(it.mineral.id) }) { Text(it.mineral.name) }
         }
-        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && !atlas && tools.isEmpty())
+        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && dictionary.isEmpty() && !atlas && tools.isEmpty())
             item { Text("No matching references or tools.") }
     }
 }
@@ -72,6 +78,7 @@ internal fun FoundationReference(repository: ScienceRepository, id: String,
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(row.property, style = MaterialTheme.typography.titleMedium)
+                    DictionaryLink(row.property)
                     SelectionContainerText(row.value + if (row.wavelength == null) "" else " nm")
                     Text(row.context)
                     Text("${source.issuer} · ${source.edition}", style = MaterialTheme.typography.labelLarge)

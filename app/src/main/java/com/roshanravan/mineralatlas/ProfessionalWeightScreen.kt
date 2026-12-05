@@ -160,6 +160,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     }
     val result = remember(values, cut, gem) { weightInput(values, cut, gem) }
     ToolPage {
+        DictionaryLink("Carat")
         Button(onClick = { page = "gem" }) { Text("Gemstone · ${gem?.name ?: "Manual SG"}") }
         gem?.let { material ->
             Text(listOfNotNull(material.species, material.variety?.takeUnless { it == material.name },

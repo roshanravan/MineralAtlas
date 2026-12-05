@@ -181,6 +181,7 @@ internal fun IdentificationScreen(
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
                 Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
+                DictionaryLink("Refractive index")
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(!advanced, { advanced = false; saved = false }, { Text("Quick") })

@@ -214,6 +214,9 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             }
         }
     ) { padding ->
+        CompositionLocalProvider(LocalDictionaryNavigation provides { entry ->
+            nav.navigate("tool/${Toolkit.Glossary.name}?value=${Uri.encode(entry.title)}")
+        }) {
         NavHost(nav, startDestination = Destination.Discover.name,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
@@ -272,8 +275,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     Toolkit.Mohs -> MohsTool(repository, ::open)
                     Toolkit.Elements -> PeriodicTool(repository, ::open)
                     Toolkit.Crystals -> CrystalTool(repository, ::open)
-                    Toolkit.Optics -> TermReferenceTool(repository, true, ::open)
-                    Toolkit.Glossary -> TermReferenceTool(repository, false, ::open)
+                    Toolkit.Optics -> DictionaryScreen(repository, value, true, ::open)
+                    Toolkit.Glossary -> DictionaryScreen(repository, value, false, ::open)
                     null -> Unit
                 }
             }
@@ -300,6 +303,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 val start = screen.arguments?.getInt("page") ?: 0
                 PhotoViewer(repository, id, start) { nav.popBackStack() }
             }
+        }
         }
     }
 }
