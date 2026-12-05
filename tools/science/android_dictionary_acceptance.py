@@ -36,6 +36,42 @@ VARIANTS = [
     ("thermal treatment", "Heat treatment", "Intentional heating"),
 ]
 
+UI_COVERAGE = [
+    ("Hydrothermal", "Hydrothermal", "hot aqueous solutions"),
+    ("Hydrothermal synthesis", "Hydrothermal synthesis", "pressurized aqueous solution"),
+    ("Flux growth", "Flux growth", "molten solvent"),
+    ("HPHT", "High-pressure high-temperature", "pressure and high temperature"),
+    ("CVD", "Chemical vapor deposition", "gaseous reactants"),
+    ("Bort", "Bort", "low-grade diamond material"),
+    ("Carbonado", "Carbonado", "many small diamond grains"),
+    ("Ballas", "Ballas", "rounded polycrystalline diamond aggregate"),
+    ("Dichroism", "Dichroism", "two distinct"),
+    ("Trichroism", "Trichroism", "three distinct"),
+    ("Refraction", "Refraction", "propagation direction"),
+    ("Asterism", "Asterism", "star-shaped"),
+    ("Chatoyancy", "Chatoyancy", "narrow band"),
+    ("Adularescence", "Adularescence", "soft internal sheen"),
+    ("Labradorescence", "Labradorescence", "fine internal layers"),
+    ("Critical angle", "Critical angle", "higher-index medium"),
+    ("Total internal reflection", "Total internal reflection", "incidence angle"),
+    ("Isotropic", "Isotropic", "direction independent"),
+    ("Anisotropic", "Anisotropic", "depends on direction"),
+    ("Uniaxial", "Uniaxial", "one optic axis"),
+    ("Biaxial", "Biaxial", "two optic axes"),
+    ("Optic sign", "Optic sign", "acute bisectrix"),
+    ("ADR", "Anomalous double refraction", "nominally isotropic"),
+    ("Jardin", "Jardin", "garden-like appearance"),
+    ("Trapiche emerald", "Trapiche emerald", "radial pattern"),
+    ("Emerald cut", "Emerald cut", "truncated corners"),
+    ("Fracture filling", "Fracture filling", "surface-reaching fractures"),
+    ("Diffusion treatment", "Diffusion treatment", "elevated temperature"),
+    ("Irradiation", "Irradiation", "ionizing radiation"),
+    ("Doublet", "Doublet", "joining two pieces"),
+    ("Triplet", "Triplet", "joining three pieces"),
+    ("Balas ruby", "Balas ruby", "historical label"),
+    ("Oriental emerald", "Oriental emerald", "green sapphire"),
+]
+
 
 class Device:
     def __init__(self, adb, serial):
@@ -88,11 +124,25 @@ def main():
     parser.add_argument("--adb", required=True, type=Path)
     parser.add_argument("--serial", default="emulator-5580")
     parser.add_argument("--report", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--supplemental", action="store_true")
+    mode.add_argument("--smoke", action="store_true")
+    parser.add_argument("--open", action="store_true", help="Open the dictionary from the app dashboard")
     args = parser.parse_args()
     device = Device(args.adb, args.serial)
+    if args.open:
+        device.run("shell", "am", "force-stop", "com.roshanravan.mineralatlas")
+        device.run("shell", "am", "start", "-W", "-n", "com.roshanravan.mineralatlas/.MainActivity")
+        device.click(device.text("Gemology"))
+        device.click(device.text("Gem & Mineral Dictionary"))
     rows = []
-    for query, title, expected in [(q, "Synthetic gem" if q == "Synthetic gemstone" else q, defn)
-                                    for q, defn in CORE] + VARIANTS:
+    cases = UI_COVERAGE if args.supplemental else [(q, "Synthetic gem" if q == "Synthetic gemstone" else q, defn)
+                                                 for q, defn in CORE] + VARIANTS
+    if args.smoke:
+        cases = [("Diamond", "Diamond", "tetrahedral bonding"), ("Emerald", "Emerald", "Green gem beryl")] + [
+            case for case in UI_COVERAGE if case[0] in {"Ballas", "HPHT", "Flux growth", "Oriental emerald"}
+        ]
+    for query, title, expected in cases:
         try:
             device.definition(query, title, expected)
             rows.append({"query": query, "entry": title, "result": "pass"})

@@ -22,7 +22,7 @@ private fun dictionaryReferenceName(context: Context): String =
     else "dictionary-reference-public.sqlite"
 
 internal class DictionaryStore(private val context: Context) :
-    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 5) {
+    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 8) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
@@ -41,8 +41,17 @@ internal class DictionaryStore(private val context: Context) :
                 source = "https://iupac.org/what-we-do/periodic-table-of-elements/")
         }
         val curated = (reviewed + chemicalTerms + context.resources.openRawResource(R.raw.dictionary_fundamentals)
-            .bufferedReader().use { readDictionaryFundamentals(it.lineSequence()).toList() }).associateBy { it.id }.mapValues { (_, entry) -> entry.enrichPresentation() }.toMutableMap()
-        dictionaryMaterialForms.forEach { curated[it.id] = it }
+            .bufferedReader().use { readDictionaryFundamentals(it.lineSequence()).toList() })
+            .associateBy { it.id }
+            .mapValues { (_, entry) -> entry.enrichPresentation().withReviewedBibliography() }.toMutableMap()
+        (dictionaryMaterialForms + dictionaryCoverageEntries).forEach { entry ->
+            val prior = curated[entry.id]
+            curated[entry.id] = prior?.copy(
+                definition = entry.definition, aliases = (prior.aliases + entry.aliases).distinct(),
+                related = (prior.related + entry.related).distinct(),
+                citations = (prior.citations + entry.citations).distinct()
+            ) ?: entry
+        }
         val privateInput = try {
             context.assets.open("dictionary_local_facts.jsonl")
         } catch (_: java.io.FileNotFoundException) {
@@ -182,11 +191,17 @@ internal class DictionaryStore(private val context: Context) :
         if (count == 0 && words.size == 1 && key.length in 4..45) {
             val prefix = key.take(2)
             val other = clauses.drop(1).joinToString("") { " AND $it" }
-            val fuzzy = db.rawQuery("""SELECT t.id,t.title,t.category,t.status FROM term t
-                WHERE (t.id LIKE ? OR t.id IN (SELECT id FROM name WHERE name LIKE ?)) $other
-                ORDER BY t.id LIMIT 250""", (listOf("$prefix%", "$prefix%") + args.drop(1)).toTypedArray()).use { c ->
+            val fuzzy = db.rawQuery("""SELECT t.id,t.title,t.category,t.status,NULL,n.name FROM name n
+                JOIN term t ON t.id=n.id WHERE n.name>=? AND n.name<? $other
+                ORDER BY t.title COLLATE NOCASE,t.id""",
+                (listOf(prefix, "$prefix\uFFFF") + args.drop(1)).toTypedArray()).use { c ->
                 buildList {
-                    while (c.moveToNext()) if (oneEditApart(c.getString(0), key)) add(c.hit())
+                    val seen = mutableSetOf<String>()
+                    while (c.moveToNext()) {
+                        if (oneEditApart(c.getString(5), key) && seen.add(c.getString(0))) {
+                            add(c.hit().copy(match = "Similar spelling"))
+                        }
+                    }
                 }
             }
             return@withContext DictionaryPage(fuzzy.size, fuzzy.drop(offset).take(size))
