@@ -1,0 +1,108 @@
+"""Run the mandatory real-world dictionary suite on the current Android list screen.
+
+Open Gemology > Gem & Mineral Dictionary, clear filters, and disconnect networking first.
+The suite opens each hit and checks visible independently worded definition text.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+CORE = [
+    ("Diamond", "tetrahedral bonding"), ("Ruby", "Red gem corundum"), ("Sapphire", "corundum outside"),
+    ("Emerald", "Green gem beryl"), ("Corundum", "Aluminium oxide mineral"), ("Beryl", "beryllium aluminium silicate"),
+    ("Spinel", "magnesium aluminium oxide"), ("Garnet", "mineral supergroup"), ("Tourmaline", "complex borosilicate"),
+    ("Quartz", "Crystalline silicon dioxide"), ("Amethyst", "Purple quartz"), ("Alexandrite", "changes apparent color"),
+    ("Chrysoberyl", "beryllium aluminium oxide"), ("Tanzanite", "gem variety of zoisite"),
+    ("Opal", "noncrystalline silica"), ("Jadeite", "sodium aluminium pyroxene"), ("Nephrite", "amphibole fibers"),
+    ("Topaz", "perfect basal cleavage"), ("Zircon", "zirconium silicate"), ("Aquamarine", "gem beryl"),
+    ("Refractive index", "ratio of light speed"), ("Birefringence", "difference between two refractive indices"),
+    ("Specific gravity", "dimensionless ratio"), ("Dispersion", "refractive index with wavelength"),
+    ("Pleochroism", "absorption color"), ("Fluorescence", "Luminescence during excitation"),
+    ("Phosphorescence", "persists after excitation"), ("Hardness", "Resistance to scratching"),
+    ("Cleavage", "Preferential breakage"), ("Fracture", "broken surface"), ("Luster", "surface in reflected light"),
+    ("Crystal system", "seven symmetry classifications"), ("Carat", "0.200 grams"), ("Cabochon", "smoothly curved face"),
+    ("Facet", "cut or polished plane"), ("Table", "flat facet at the top"), ("Crown", "above its girdle"),
+    ("Pavilion", "below its girdle"), ("Girdle", "separating the crown from the pavilion"), ("Culet", "bottom of a faceted"),
+    ("Inclusion", "enclosed within a mineral"), ("Synthetic gemstone", "substantially the same composition"),
+    ("Simulant", "imitate another gem"), ("Heat treatment", "Intentional heating"),
+]
+VARIANTS = [
+    ("RI", "Refractive index", "ratio of light speed"), ("lustre", "Luster", "surface in reflected light"),
+    ("diam", "Diamond", "tetrahedral bonding"), ("aquamarne", "Aquamarine", "gem beryl"),
+    ("thermal treatment", "Heat treatment", "Intentional heating"),
+]
+
+
+class Device:
+    def __init__(self, adb, serial):
+        self.command = [str(adb.resolve()), "-s", serial]
+
+    def run(self, *args):
+        return subprocess.run(self.command + list(args), check=True, capture_output=True, text=True,
+                              encoding="utf-8", timeout=35).stdout
+
+    def nodes(self):
+        self.run("shell", "uiautomator", "dump", "/sdcard/mineralatlas-dictionary-suite.xml")
+        return list(ET.fromstring(self.run("shell", "cat", "/sdcard/mineralatlas-dictionary-suite.xml")).iter("node"))
+
+    def node(self, predicate):
+        visible = []
+        for _ in range(4):
+            visible = self.nodes()
+            for node in visible:
+                if predicate(node):
+                    return node
+        raise AssertionError([node.get("text") for node in visible if node.get("text")])
+
+    def click(self, node):
+        left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+        self.run("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+
+    def text(self, text):
+        return self.node(lambda n: n.get("text") == text and n.get("class") != "android.widget.EditText")
+
+    def enter(self, query):
+        nodes = self.nodes()
+        clear = next((n for n in nodes if n.get("text") == "Clear"), None)
+        if clear is not None:
+            self.click(clear)
+        field = next(n for n in nodes if n.get("class") == "android.widget.EditText")
+        self.click(field)
+        self.run("shell", "input", "text", query.replace(" ", "%s"))
+        time.sleep(.25)
+        if "mInputShown=true" in self.run("shell", "dumpsys", "input_method"):
+            self.run("shell", "input", "keyevent", "4")
+
+    def definition(self, query, title, expected):
+        self.enter(query)
+        self.click(self.text(title))
+        self.node(lambda n: expected.casefold() in n.get("text", "").casefold())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--adb", required=True, type=Path)
+    parser.add_argument("--serial", default="emulator-5580")
+    parser.add_argument("--report", required=True, type=Path)
+    args = parser.parse_args()
+    device = Device(args.adb, args.serial)
+    rows = []
+    for query, title, expected in [(q, "Synthetic gem" if q == "Synthetic gemstone" else q, defn)
+                                    for q, defn in CORE] + VARIANTS:
+        try:
+            device.definition(query, title, expected)
+            rows.append({"query": query, "entry": title, "result": "pass"})
+        except (AssertionError, subprocess.SubprocessError) as error:
+            rows.append({"query": query, "entry": title, "result": "fail", "screen": str(error)})
+        print(rows[-1], flush=True)
+        args.report.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    if any(row["result"] != "pass" for row in rows):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

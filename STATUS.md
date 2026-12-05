@@ -1,5 +1,10 @@
 # Development status
 
+## Dictionary acceptance correction
+
+The creator rejected build 10 after Diamond returned zero entries. The term was missing from the shipped dictionary. Build 11 adds the fundamentals batch, replaces the old reference index and adds the real-world Android acceptance suite. Physical-device acceptance remains open. [Acceptance correction](docs/DICTIONARY_ACCEPTANCE_BUILD11.md)
+
+
 ## Dictionary SQLite and recovery
 
 The application uses disk-backed SQLite FTS and bounded pages. The catalog now contains 210 distributable terms. The three-source extraction and research decisions remain separate. [Pipeline and verification](docs/DICTIONARY_PIPELINE.md)

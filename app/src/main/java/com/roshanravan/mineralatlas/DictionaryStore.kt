@@ -15,7 +15,7 @@ internal data class DictionaryPage(val total: Int, val rows: List<DictionaryHit>
 internal data class DictionaryQuery(val text: String = "", val category: DictionaryCategory? = null,
     val letter: Char? = null, val status: DictionaryStatus? = null, val bookmarks: Set<String>? = null)
 
-internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(context, "dictionary-reference.sqlite", null, 1) {
+internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(context, "dictionary-reference.sqlite", null, 3) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
@@ -32,27 +32,34 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
                 DictionaryCategory.Chemistry, abbreviations = listOf(element.symbol),
                 source = "https://iupac.org/what-we-do/periodic-table-of-elements/")
         }
-        for (entry in reviewed + chemicalTerms) {
-            val names = (entry.aliases + entry.abbreviations).map(::dictionaryKey).distinct()
-            val row = db.insertOrThrow("term", null, ContentValues().apply {
-                put("id", entry.id); put("title", entry.title); put("category", entry.category.name)
-                put("status", entry.status.name); put("initial", entry.id.take(1).uppercase())
-                put("detail", entry.encode().toString())
-            })
-            fun relation(table: String, column: String, values: Iterable<String>) {
-                for (value in values) db.insertOrThrow(table, null, ContentValues().apply {
-                    put(column, value); put("id", entry.id)
-                })
+        context.resources.openRawResource(R.raw.dictionary_fundamentals).bufferedReader().use { reader ->
+            val fundamentals = readDictionaryFundamentals(reader.lineSequence())
+            for (entry in (reviewed.asSequence() + chemicalTerms.asSequence() + fundamentals)) {
+                insertEntry(db, entry)
             }
-            relation("name", "name", names)
-            relation("category", "category", (entry.additionalCategories + entry.category).map { it.name })
-            relation("profile", "name", entry.profiles.map(::dictionaryKey).distinct())
-            db.insertOrThrow("lookup", null, ContentValues().apply {
-                put("rowid", row); put("headword", entry.id); put("aliases", names.joinToString(" "))
-                put("related", (entry.related + entry.profiles).joinToString(" "))
-                put("meaning", (listOf(entry.definition) + entry.senses.map { it.definition }).joinToString(" "))
+        }
+    }
+
+    private fun insertEntry(db: SQLiteDatabase, entry: DictionaryEntry) {
+        val names = (entry.aliases + entry.abbreviations).map(::dictionaryKey).distinct()
+        val row = db.insertOrThrow("term", null, ContentValues().apply {
+            put("id", entry.id); put("title", entry.title); put("category", entry.category.name)
+            put("status", entry.status.name); put("initial", entry.id.take(1).uppercase())
+            put("detail", entry.encode().toString())
+        })
+        fun relation(table: String, column: String, values: Iterable<String>) {
+            for (value in values) db.insertOrThrow(table, null, ContentValues().apply {
+                put(column, value); put("id", entry.id)
             })
         }
+        relation("name", "name", names)
+        relation("category", "category", (entry.additionalCategories + entry.category).map { it.name })
+        relation("profile", "name", entry.profiles.map(::dictionaryKey).distinct())
+        db.insertOrThrow("lookup", null, ContentValues().apply {
+            put("rowid", row); put("headword", entry.id); put("aliases", names.joinToString(" "))
+            put("related", (entry.related + entry.profiles).joinToString(" "))
+            put("meaning", (listOf(entry.definition) + entry.senses.map { it.definition }).joinToString(" "))
+        })
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -102,6 +109,21 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
         val filters = clauses.joinToString(" AND ", prefix = if (clauses.isEmpty()) "" else "WHERE ")
         val db = readableDatabase
         val count = db.rawQuery("SELECT count(*) $from $filters", args.toTypedArray()).use { it.moveToFirst(); it.getInt(0) }
+        if (count == 0 && words.isNotEmpty()) {
+            val exactFilters = clauses.drop(1).joinToString("") { " AND $it" }
+            val exact = db.rawQuery("""SELECT t.id,t.title,t.category,t.status FROM term t
+                WHERE (t.id=? OR t.id IN (SELECT id FROM name WHERE name=?)) $exactFilters
+                ORDER BY (t.id=?) DESC, t.id""", (listOf(key, key) + args.drop(1) + key).toTypedArray()).use { cursor ->
+                val total = cursor.count
+                val rows = buildList {
+                    if (cursor.moveToPosition(offset)) {
+                        do { add(cursor.hit()) } while (this.size < size && cursor.moveToNext())
+                    }
+                }
+                DictionaryPage(total, rows)
+            }
+            if (exact.total > 0) return@withContext exact
+        }
         if (count == 0 && words.size == 1 && key.length in 4..45) {
             val prefix = key.take(2)
             val other = clauses.drop(1).joinToString("") { " AND $it" }
