@@ -1,4 +1,6 @@
+from contextlib import closing
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -29,7 +31,8 @@ class DictionaryCoverageTest(unittest.TestCase):
                    dict(hits=[dict(id="copper", match="Definition or property match")], total=1)]
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
-            (output / "production.sqlite").touch()
+            with closing(sqlite3.connect(output / "production.sqlite")) as store:
+                store.execute("CREATE TABLE profile (id TEXT, name TEXT)")
             summary, rows = report(SimpleNamespace(output=output), terms, requests, [], answers)
             self.assertEqual(summary["verified_keywords"], 1)
             self.assertEqual(rows[1]["status"], "Incorrect search result")

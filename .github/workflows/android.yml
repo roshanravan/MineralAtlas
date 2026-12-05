@@ -114,8 +114,19 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug
       - name: Verify standard production dictionary through Android search
         run: |
-          "$ANDROID_HOME/emulator/emulator" -avd dictionary-ci -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/dictionary-emulator.log" 2>&1 &
-          adb -s emulator-5554 wait-for-device
+          emulator="$ANDROID_HOME/emulator/emulator"
+          emulator_log="$RUNNER_TEMP/dictionary-emulator.log"
+          acceleration=auto
+          if ! "$emulator" -accel-check; then acceleration=off; fi
+          "$emulator" -avd dictionary-ci -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot \
+            -accel "$acceleration" -gpu swiftshader_indirect > "$emulator_log" 2>&1 &
+          emulator_pid=$!
+          for attempt in $(seq 1 120); do
+            if adb -s emulator-5554 get-state 2>/dev/null | grep -q '^device$'; then break; fi
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then cat "$emulator_log"; exit 1; fi
+            sleep 2
+          done
+          adb -s emulator-5554 get-state | grep -q '^device$'
           for attempt in $(seq 1 120); do
             if adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; then break; fi
             sleep 2

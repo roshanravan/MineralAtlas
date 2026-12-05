@@ -4,6 +4,7 @@ Use --private-root only on the owner workstation. Outputs contain private resear
 """
 import argparse
 from collections import Counter, defaultdict
+from contextlib import closing
 import csv
 import hashlib
 import json
@@ -12,6 +13,7 @@ import re
 import sqlite3
 import subprocess
 import unicodedata
+from zipfile import ZipFile
 
 PROBES = """Diamond|Ruby|Emerald|Sapphire|Alexandrite|Hydrothermal|Hydrothermal synthesis|Flux growth|HPHT|CVD|Bort|Carbonado|Ballas|Birefringence|Pleochroism|Dichroism|Trichroism|Dispersion|Refraction|Refractive index|Specific gravity|Fluorescence|Phosphorescence|Asterism|Chatoyancy|Adularescence|Labradorescence|Critical angle|Total internal reflection|Isotropic|Anisotropic|Uniaxial|Biaxial|Optic sign|ADR|Jardin|Trapiche emerald|Emerald cut|Fracture filling|Diffusion treatment|Irradiation|Synthetic gemstone|Simulant|Doublet|Triplet|Balas ruby|Oriental emerald""".split("|")
 PROBE_TARGETS = {"HPHT": "high pressure high temperature", "CVD": "chemical vapor deposition",
@@ -53,7 +55,7 @@ def key(text):
 def db(path):
     conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
-    return conn
+    return closing(conn)
 
 
 def inventory(private, terms):
@@ -168,7 +170,7 @@ def variants(term):
 
 def run_queries(args, requests):
     serializable = lambda r: {k:v for k,v in r.items() if k not in {"mode", "expected"}}
-    with sqlite3.connect(args.output / "verification_checkpoint.sqlite") as cache:
+    with closing(sqlite3.connect(args.output / "verification_checkpoint.sqlite")) as cache:
         cache.execute("CREATE TABLE IF NOT EXISTS searches (build TEXT, query TEXT, result TEXT, PRIMARY KEY(build,query))")
         with args.apk.open('rb') as apk_file:
             namespace = hashlib.file_digest(apk_file, 'sha256').hexdigest()
@@ -290,12 +292,18 @@ def report(args, terms, inventory_rows, probes, answers):
     write_csv(out / "synonym_and_alias_audit.csv",
               [r for r in rows if r["classification"] in {"alternative name", "abbreviation", "historical terminology"}], fields)
     relations = []
+    with db(out / "production.sqlite") as conn:
+        profile_links = {(row["id"], row["name"]) for row in conn.execute("select id,name from profile")}
     for t in terms.values():
         for field in ("related", "profiles"):
             for name in t["info"][field]:
-                existence = bool(by_key.get(key(name)))
-                relations.append(dict(id=t["id"], title=t["title"], target=name, relation=field,
-                                      resolution="target spelling exists; scientific scope requires review" if existence else "unresolved"))
+                if field == "profiles":
+                    exists = (t["id"], key(name)) in profile_links
+                    resolution = "Bidirectional profile index link present" if exists else "Profile index link missing"
+                else:
+                    exists = bool(by_key.get(key(name)))
+                    resolution = "Target spelling exists. Scientific scope requires review." if exists else "Unresolved target spelling"
+                relations.append(dict(id=t["id"], title=t["title"], target=name, relation=field, resolution=resolution))
     write_csv(out / "scientific_relationship_audit.csv", relations, ["id", "title", "target", "relation", "resolution"])
     write_csv(out / "duplicate_and_invalid_entries.csv",
               [r for r in rows if r["duplicate"] or r["status"] == "Invalid extraction artifact"], fields)
@@ -344,7 +352,7 @@ def report(args, terms, inventory_rows, probes, answers):
         "Coverage uses independently accepted keywords with available local attribution. Unreviewed source senses and their rights restrictions remain in the row-level reports.",
         "Search visibility and a target spelling are structural evidence. They do not establish scientific equivalence.", "",
     ]
-    lines += [f"- {name.replace('_', ' ')}: {summary[name]}" for name in (
+    lines += [f"- {name.replace('_', ' ')} · {summary[name]}" for name in (
         "candidate_rows", "valid_keywords", "searchable_keywords", "verified_keywords", "coverage_percent", "independently_authored_entries",
         "searchable_mineral_profiles", "searchable_gemstone_varieties", "searchable_alternative_names",
         "missing_valid_keywords", "incomplete_definition_or_citation_findings", "incorrect_results",
@@ -367,6 +375,10 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--require-pass", action="store_true")
     args = parser.parse_args()
+    with ZipFile(args.apk) as apk:
+        private_assets = "assets/dictionary_local_facts.jsonl" in apk.namelist()
+    if private_assets != bool(args.private_root):
+        parser.error("Use --private-root for a private APK and omit it for the standard APK")
     if args.private_root and ".local" not in args.output.resolve().parts:
         parser.error("Private reports must be written under .local")
     if not args.serial.startswith("emulator-"):
@@ -387,6 +399,16 @@ def main():
     snapshot.write_bytes(android(args.adb, args.serial, "exec-out", "run-as", PACKAGE, "cat",
                                  f"databases/{database}", binary=True))
     terms = load_terms(snapshot)
+    if args.private_root:
+        with db(args.private_root / "research-integration-v010/gemology.sqlite") as conn:
+            tables = [row[0] for row in conn.execute("select name from sqlite_master where type='table' order by name")]
+            resource_tables = []
+            for table in tables:
+                sql_name = table.replace('"', '""')
+                row_count = conn.execute(f'SELECT count(*) FROM "{sql_name}"').fetchone()[0]
+                resource_tables.append(dict(dataset=table, rows=row_count, term_columns=SCIENCE_FIELDS.get(table, ""),
+                    scope="Selected term fields" if table in SCIENCE_FIELDS else "No dictionary term field selected"))
+        write_csv(args.output / "resource_table_inventory.csv", resource_tables, ["dataset", "rows", "term_columns", "scope"])
     inventory_rows = list(inventory(args.private_root, terms))
     probes = [p for term in terms.values() for p in variants(term)]
     by_initial = defaultdict(list)

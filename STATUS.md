@@ -1,5 +1,9 @@
 # Development status
 
+## Dictionary keyword verification
+
+Build 14 ran 56,251 distinct private searches against the actual offline Android dictionary. All 5,445 accepted keywords were searchable and 5,444 had local attribution. All 47 mandatory search probes, 33 Android UI probes and 473 protected baseline pairs passed. All 4,401 previous dictionary IDs and three populated preference stores survived the upgrade. The audit still lists 73,391 unresolved source rows for scientific and redistribution review. Physical-device acceptance remains open. [Verification procedure and limits](docs/DICTIONARY_KEYWORD_VERIFICATION.md)
+
 ## Supplemental dictionary acceptance
 
 Build 13 adds offline references, structured scientific properties and explicit search match labels. The signed private emulator upgrade preserved populated preferences and all 4,397 existing dictionary IDs. Offline checks passed for Diamond properties and citations, Bort and Carbonado, mineral profile navigation and standard-build asset isolation. The offline Android definition suite passed all 49 probes. Both variants built, 44 JVM tests and 15 Python tests passed, and lint reported no issues. Physical-device acceptance remains open. [Scientific presentation and acceptance checklist](docs/DICTIONARY_SCIENTIFIC_PRESENTATION.md)
