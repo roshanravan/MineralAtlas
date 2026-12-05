@@ -73,6 +73,7 @@ internal val dictionaryCoverageEntries = listOf(
 
 private val reviewedBibliography = mapOf(
     "anisotropic" to danai2009(228), "anomalous double refraction" to danai2009(48),
+    "beryl" to danai2009(91), "corundum" to danai2009(216),
     "biaxial negative" to danai2009(95, 625), "biaxial positive" to danai2009(95, 625),
     "conoscope observation" to danai2009(206), "crystal habit" to danai2009(230),
     "crystal system" to danai2009(232), "dichroism" to danai2009(271),

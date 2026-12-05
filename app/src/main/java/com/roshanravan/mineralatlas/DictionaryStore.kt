@@ -22,7 +22,7 @@ private fun dictionaryReferenceName(context: Context): String =
     else "dictionary-reference-public.sqlite"
 
 internal class DictionaryStore(private val context: Context) :
-    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 7) {
+    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 8) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
