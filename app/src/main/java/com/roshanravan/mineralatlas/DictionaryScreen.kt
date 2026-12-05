@@ -24,6 +24,11 @@ internal fun DictionaryLink(term: String) {
     val store = LocalDictionaryStore.current
     val match by produceState<DictionaryHit?>(null, store, term) { value = store.exact(term) }
     val entry = match ?: return
+    DictionaryEntryLink(entry)
+}
+
+@Composable
+internal fun DictionaryEntryLink(entry: DictionaryHit) {
     val open = LocalDictionaryNavigation.current
     TextButton(onClick = { open(entry) }) { Text("Define ${entry.title}") }
 }
@@ -32,14 +37,14 @@ internal fun DictionaryLink(term: String) {
 internal fun DictionaryScreen(repository: ScienceRepository, personal: PreferencesRepository, initial: String,
     optical: Boolean, onProfile: (Long) -> Unit) {
     val preferences by personal.state.collectAsState()
-    var query by rememberSaveable(initial) { mutableStateOf(initial) }
+    var query by rememberSaveable(initial) { mutableStateOf(initial.substringBefore('\n')) }
     var category by rememberSaveable(optical) { mutableStateOf(if (optical) DictionaryCategory.Optics else null) }
     var letter by rememberSaveable { mutableStateOf<Char?>(null) }
     var menu by remember { mutableStateOf(false) }
     var statusMenu by remember { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf<DictionaryStatus?>(null) }
     var savedOnly by rememberSaveable { mutableStateOf(false) }
-    var expanded by rememberSaveable(initial) { mutableStateOf(dictionaryKey(initial).ifBlank { null }) }
+    var expanded by rememberSaveable(initial) { mutableStateOf(initial.substringAfter('\n', dictionaryKey(initial)).ifBlank { null }) }
     var pageNumber by rememberSaveable(query, category, letter, status, savedOnly) { mutableIntStateOf(0) }
     val bookmarks = preferences.dictionaryBookmarks
     val filters = DictionaryQuery(query, category, letter, status, bookmarks.takeIf { savedOnly })

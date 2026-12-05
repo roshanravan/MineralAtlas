@@ -15,11 +15,12 @@ internal data class DictionaryPage(val total: Int, val rows: List<DictionaryHit>
 internal data class DictionaryQuery(val text: String = "", val category: DictionaryCategory? = null,
     val letter: Char? = null, val status: DictionaryStatus? = null, val bookmarks: Set<String>? = null)
 
-internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(context, "dictionary-reference.sqlite", null, 3) {
+internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(context, "dictionary-reference.sqlite", null, 4) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
         db.execSQL("CREATE TABLE name (name TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY(name,id)) WITHOUT ROWID")
+        db.execSQL("CREATE INDEX name_by_id ON name(id, name)")
         db.execSQL("CREATE TABLE category (category TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY(category,id)) WITHOUT ROWID")
         db.execSQL("CREATE TABLE profile (name TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY(name,id)) WITHOUT ROWID")
         db.execSQL("CREATE VIRTUAL TABLE lookup USING fts4(headword, aliases, related, meaning, tokenize=unicode61, prefix='2,3,4')")
@@ -32,19 +33,42 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
                 DictionaryCategory.Chemistry, abbreviations = listOf(element.symbol),
                 source = "https://iupac.org/what-we-do/periodic-table-of-elements/")
         }
-        context.resources.openRawResource(R.raw.dictionary_fundamentals).bufferedReader().use { reader ->
-            val fundamentals = readDictionaryFundamentals(reader.lineSequence())
-            for (entry in (reviewed.asSequence() + chemicalTerms.asSequence() + fundamentals)) {
-                insertEntry(db, entry)
+        val curated = (reviewed + chemicalTerms + context.resources.openRawResource(R.raw.dictionary_fundamentals)
+            .bufferedReader().use { readDictionaryFundamentals(it.lineSequence()).toList() }).associateBy { it.id }.toMutableMap()
+        val privateInput = try {
+            context.assets.open("dictionary_local_facts.jsonl")
+        } catch (_: java.io.FileNotFoundException) {
+            null
+        }
+        privateInput?.bufferedReader()?.useLines { lines ->
+            lines.forEach { line ->
+                val row = JSONObject(line)
+                val title = row.getString("title")
+                val candidate = curated[dictionaryKey(title)]
+                val legacyNames = row.strings("aliases")
+                val facts = row.strings("facts").joinToString(" ")
+                val note = "Source: local MineralAtlas legacy catalog profile ${row.getLong("id")}. Recorded values retain their source scope. Legacy names are search references and may have other meanings."
+                if (candidate != null && title in candidate.profiles) {
+                    curated[candidate.id] = candidate.copy(
+                        aliases = (candidate.aliases + legacyNames).distinct(),
+                        note = listOfNotNull(candidate.note, facts.takeIf(String::isNotEmpty), note).joinToString(" ")
+                    )
+                } else {
+                    insertEntry(db, DictionaryEntry(title,
+                        facts.ifEmpty { "Consult the linked local mineral profile for recorded properties." },
+                        DictionaryCategory.Mineralogy, aliases = legacyNames, profiles = listOf(title),
+                        note = note, stableId = "mineral-profile-${row.getLong("id")}"))
+                }
             }
         }
+        curated.values.forEach { insertEntry(db, it) }
     }
 
     private fun insertEntry(db: SQLiteDatabase, entry: DictionaryEntry) {
-        val names = (entry.aliases + entry.abbreviations).map(::dictionaryKey).distinct()
+        val names = (entry.aliases + entry.abbreviations + listOf(entry.title)).map(::dictionaryKey).distinct()
         val row = db.insertOrThrow("term", null, ContentValues().apply {
             put("id", entry.id); put("title", entry.title); put("category", entry.category.name)
-            put("status", entry.status.name); put("initial", entry.id.take(1).uppercase())
+            put("status", entry.status.name); put("initial", dictionaryKey(entry.title).take(1).uppercase())
             put("detail", entry.encode().toString())
         })
         fun relation(table: String, column: String, values: Iterable<String>) {
@@ -56,7 +80,7 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
         relation("category", "category", (entry.additionalCategories + entry.category).map { it.name })
         relation("profile", "name", entry.profiles.map(::dictionaryKey).distinct())
         db.insertOrThrow("lookup", null, ContentValues().apply {
-            put("rowid", row); put("headword", entry.id); put("aliases", names.joinToString(" "))
+            put("rowid", row); put("headword", dictionaryKey(entry.title)); put("aliases", names.joinToString(" "))
             put("related", (entry.related + entry.profiles).joinToString(" "))
             put("meaning", (listOf(entry.definition) + entry.senses.map { it.definition }).joinToString(" "))
         })
@@ -75,8 +99,13 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
         db.rawQuery("SELECT id,title,category,status FROM term WHERE id=?", arrayOf(key)).use {
             if (it.moveToFirst()) return@withContext it.hit()
         }
-        db.rawQuery("""SELECT t.id,t.title,t.category,t.status FROM name n JOIN term t ON t.id=n.id WHERE n.name=? LIMIT 2""",
-            arrayOf(key)).use { c -> if (c.moveToFirst()) c.hit().takeUnless { c.moveToNext() } else null }
+        db.rawQuery("""SELECT t.id,t.title,t.category,t.status FROM name n JOIN term t ON t.id=n.id WHERE n.name=? ORDER BY (t.title=? COLLATE NOCASE) DESC, t.id LIMIT 2""",
+            arrayOf(key, text.trim())).use { c ->
+            if (!c.moveToFirst()) null else {
+                val first = c.hit()
+                first.takeIf { first.title.equals(text.trim(), true) || !c.moveToNext() }
+            }
+        }
     }
 
     suspend fun detail(id: String): DictionaryEntry? = withContext(Dispatchers.IO) {
@@ -124,6 +153,22 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
             }
             if (exact.total > 0) return@withContext exact
         }
+        if (count == 0 && words.isNotEmpty() && words.all { it.length >= 3 }) {
+            val other = clauses.drop(1).joinToString("") { " AND $it" }
+            val parts = words.joinToString(" AND ") { "instr(n.name, ?) > 0" }
+            val candidates = """FROM term t WHERE EXISTS (
+                SELECT 1 FROM name n WHERE n.id=t.id AND $parts) $other"""
+            val values = (words + args.drop(1)).toTypedArray()
+            val total = db.rawQuery("SELECT count(*) $candidates", values).use { it.moveToFirst(); it.getInt(0) }
+            if (total > 0) {
+                val page = db.rawQuery("""SELECT t.id,t.title,t.category,t.status $candidates
+                    ORDER BY t.title COLLATE NOCASE,t.id LIMIT ? OFFSET ?""",
+                    values + arrayOf(size.toString(), offset.toString())).use { c ->
+                    buildList { while (c.moveToNext()) add(c.hit()) }
+                }
+                return@withContext DictionaryPage(total, page)
+            }
+        }
         if (count == 0 && words.size == 1 && key.length in 4..45) {
             val prefix = key.take(2)
             val other = clauses.drop(1).joinToString("") { " AND $it" }
@@ -136,10 +181,10 @@ internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(
             }
             return@withContext DictionaryPage(fuzzy.size, fuzzy.drop(offset).take(size))
         }
-        val order = if (words.isEmpty()) "t.id" else """CASE
-            WHEN t.id=? THEN 0
+        val order = if (words.isEmpty()) "t.title COLLATE NOCASE,t.id" else """CASE
+            WHEN lookup.headword=? THEN 0
             WHEN EXISTS(SELECT 1 FROM name WHERE name=? AND id=t.id) THEN 1
-            WHEN t.id LIKE ? THEN 2
+            WHEN lookup.headword LIKE ? THEN 2
             WHEN EXISTS(SELECT 1 FROM name WHERE name LIKE ? AND id=t.id) THEN 3
             WHEN lower(lookup.related) LIKE ? THEN 4
             ELSE 5 END, t.id"""

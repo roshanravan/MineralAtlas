@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 private mineral dictionary integration
+
+- Add a private, provenance-labeled search projection covering all 4,144 mineral profiles and 949 legacy names.
+- Preserve existing dictionary definitions and links, add interior-fragment fallback and advance Android version code to 12.
+
+
 ## v0.5.0 dictionary acceptance correction
 
 - Bump Android version code to 11 and migrate the dictionary reference index without modifying user stores.

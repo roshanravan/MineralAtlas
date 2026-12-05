@@ -31,9 +31,10 @@ internal data class DictionaryEntry(
     val pronunciation: String? = null, val note: String? = null,
     val abbreviations: List<String> = emptyList(),
     val additionalCategories: Set<DictionaryCategory> = emptySet(),
-    val senses: List<DictionarySense> = emptyList(), val citations: List<DictionaryCitation> = emptyList()
+    val senses: List<DictionarySense> = emptyList(), val citations: List<DictionaryCitation> = emptyList(),
+    val stableId: String? = null
 ) {
-    val id = dictionaryKey(title)
+    val id = stableId ?: dictionaryKey(title)
 }
 
 private val accents = Regex("""\p{M}+""")
