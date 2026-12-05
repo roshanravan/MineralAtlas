@@ -155,6 +155,42 @@ def triage(staging, names, checkpoint):
             for table in ("assessment","headword_status")}
 
 
+def numerical_candidates(staging, checkpoint):
+    """Record explicit labeled numerical readings for review without importing them as facts."""
+    reading = {
+        "Mohs hardness": (r"(?:Mohs\s+)?hardness", 1, 10, "Mohs scale; source context pending"),
+        "specific gravity": (r"specific\s+gravity|S\s*\.\s*G\s*\.", 0.1, 30, "dimensionless"),
+        "refractive index": (r"refractive\s+index|R\s*\.\s*I\s*\.", 1, 5, "dimensionless; wavelength pending"),
+    }
+    patterns = {kind: (re.compile(r"\b(?:"+label+r")\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)(?:\s*(?:–|—|-|to)\s*(\d+(?:\.\d+)?))?(?![\d.])", re.I),
+                      low, high, unit) for kind, (label,low,high,unit) in reading.items()}
+    with checkpoint:
+        checkpoint.executescript("""
+            CREATE TABLE IF NOT EXISTS numerical_review(edition TEXT, source_id INTEGER, page_start INTEGER,
+              property TEXT, begin_offset INTEGER, low REAL, high REAL, units TEXT, review_status TEXT,
+              PRIMARY KEY(edition,source_id,property,begin_offset));
+            DELETE FROM numerical_review;
+        """)
+        for edition,table in (("Shipley original","entries"),("Shipley fourth","edition4_candidates"),
+                              ("Manutchehr-Danai third","danai_entries")):
+            for row in staging.execute(f"SELECT id,page_start,source_text FROM {table} ORDER BY id"):
+                body=row["source_text"] or ""
+                for kind,(pattern,bottom,top,unit) in patterns.items():
+                    for match in pattern.finditer(body):
+                        lo=float(match[1])
+                        hi=float(match[2]) if match[2] else lo
+                        remainder=body[match.end():]
+                        if re.match(r"\s*[½¼¾/±]",remainder):
+                            status="fraction or tolerance omitted by parser; inspect original"
+                        elif not bottom <= lo <= hi <= top:
+                            status="reading outside bounds or reversed; inspect original"
+                        else:
+                            status="in-range source candidate; verify material, measurement and source layout"
+                        checkpoint.execute("INSERT INTO numerical_review VALUES(?,?,?,?,?,?,?,?,?)",
+                            (edition,row["id"],row["page_start"],kind,match.start(),lo,hi,unit,status))
+    return {k:v for k,v in checkpoint.execute("SELECT property,count(*) FROM numerical_review GROUP BY property")}
+
+
 def scientific_inventory(path, checkpoint):
     """Record row-addressable scientific evidence without publishing source-specific claims."""
     with read_only(path) as science, checkpoint:
@@ -186,8 +222,9 @@ def main():
     with read_only(a.minerals) as minerals, read_only(a.staging) as staging, sqlite3.connect(a.checkpoint) as checkpoint:
         names, facts, omitted, aliases = mineral_projection(minerals,a.projection)
         decisions = triage(staging,names,checkpoint)
+        readings = numerical_candidates(staging,checkpoint)
         science_counts = scientific_inventory(a.science,checkpoint) if a.science else {}
-        report=dict(scientific_resource_records=sum(science_counts.values()), scientific_resource_tables=science_counts,local_structured_facts=facts,untyped_or_out_of_bounds_fields_omitted=omitted,
+        report=dict(explicit_numerical_candidates=readings, scientific_resource_records=sum(science_counts.values()), scientific_resource_tables=science_counts,local_structured_facts=facts,untyped_or_out_of_bounds_fields_omitted=omitted,
                     alternative_name_rows=aliases,record_dispositions=decisions["assessment"],
                     headword_dispositions=decisions["headword_status"],
                     records_processed=sum(decisions["assessment"].values()),
