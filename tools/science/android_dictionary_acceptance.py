@@ -124,12 +124,24 @@ def main():
     parser.add_argument("--adb", required=True, type=Path)
     parser.add_argument("--serial", default="emulator-5580")
     parser.add_argument("--report", required=True, type=Path)
-    parser.add_argument("--supplemental", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--supplemental", action="store_true")
+    mode.add_argument("--smoke", action="store_true")
+    parser.add_argument("--open", action="store_true", help="Open the dictionary from the app dashboard")
     args = parser.parse_args()
     device = Device(args.adb, args.serial)
+    if args.open:
+        device.run("shell", "am", "force-stop", "com.roshanravan.mineralatlas")
+        device.run("shell", "am", "start", "-W", "-n", "com.roshanravan.mineralatlas/.MainActivity")
+        device.click(device.text("Gemology"))
+        device.click(device.text("Gem & Mineral Dictionary"))
     rows = []
     cases = UI_COVERAGE if args.supplemental else [(q, "Synthetic gem" if q == "Synthetic gemstone" else q, defn)
                                                  for q, defn in CORE] + VARIANTS
+    if args.smoke:
+        cases = [("Diamond", "Diamond", "tetrahedral bonding"), ("Emerald", "Emerald", "Green gem beryl")] + [
+            case for case in UI_COVERAGE if case[0] in {"Ballas", "HPHT", "Flux growth", "Oriental emerald"}
+        ]
     for query, title, expected in cases:
         try:
             device.definition(query, title, expected)
