@@ -12,6 +12,12 @@ Scientific fields are read on demand from the existing catalog and private GIA c
 
 The local pipeline reprocessed 33,258 extracted source records across 24,129 normalized headwords and indexed the factual projection of 4,144 private mineral profiles and 949 historical name rows. It inventoried 12,483 records from the separate scientific resource package. Of the 24,129 headwords, 728 matched local mineral search, 3 matched multiple local profiles, 3,287 require scientific evidence review and 20,109 require terminology or sense review. Two are extraction artifacts. These are processing outcomes. Publishing broader original definitions still requires evidence, editorial and redistribution review. Property-only entries show available catalog fields with their source. Some historical fields lack verified units, optical notation or edition metadata. Private texts and the research staging database are excluded from both APKs.
 
+## Verified build and coverage
+
+The private on-device SQLite index contains 4,401 entries and occupies 4,648,960 bytes. It includes 309 independently worded definitions, including 24 entries in the Gemstone varieties category, and 4,092 property-only entries. There are 4,177 links across the 4,144 existing mineral catalog profiles. The catalog profile total includes historical and other material records and should not be read as a count of accepted mineral species. SQLite integrity passed and all 4,397 existing IDs remained unchanged in the schema upgrade.
+
+Both APKs retain the v0.5.0 application ID and existing signing certificate. The offline API 36 emulator preserved three populated preference stores across in-place installation, verified both directions of profile navigation and confirmed that the standard build hides private terms. The offline Android definition suite passed all 44 fundamental terms and five alternative spellings, acronyms, fragments or variations. Local Android lint, 44 JVM tests, 15 Python tests and GitHub Actions run 29 passed on the APK source commit.
+
 ## Physical-device acceptance
 
 - Install the signed private APK as an update. Open the dictionary from Gemology and Tools in airplane mode.
