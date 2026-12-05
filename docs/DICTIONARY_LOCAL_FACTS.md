@@ -2,7 +2,7 @@
 
 Build 12 remains MineralAtlas v0.5.0. The private dictionary adds the 4,144 local mineral profile names and all 949 historical alternative-name records to the existing SQLite search. Existing authored definitions take priority where an exact curated identity was already linked. Other profile-linked entries use stable profile-derived identifiers and concise, provenance-labeled summaries of the existing catalog's recorded formula, crystal system, hardness and density. Density retains its units and is kept separate from specific gravity. Legacy variety records remain searchable labels for the source profile. They do not establish current nomenclature or equivalence among names.
 
-The dictionary and mineral catalog remain separate stores with shared profile relationships. The generated index contains a thin projection of the required fields and no original source prose, images or private staging rows. Original photographs and full mineral records are still loaded through the existing private profile flow. The standard APK excludes the private projection. No internet dependency or permission was added.
+The dictionary and mineral catalog remain separate stores with shared profile relationships. The generated index contains a thin projection of the required fields and no original source prose, images or private staging rows. Original photographs and full mineral records are still loaded through the existing private profile flow. The standard APK excludes the private projection and opens a separate reference cache when installed over the private build. Shared preferences and bookmarks keep their existing storage. No internet dependency or permission was added.
 
 ## Processing results and remaining evidence
 

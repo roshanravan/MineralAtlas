@@ -15,7 +15,13 @@ internal data class DictionaryPage(val total: Int, val rows: List<DictionaryHit>
 internal data class DictionaryQuery(val text: String = "", val category: DictionaryCategory? = null,
     val letter: Char? = null, val status: DictionaryStatus? = null, val bookmarks: Set<String>? = null)
 
-internal class DictionaryStore(private val context: Context) : SQLiteOpenHelper(context, "dictionary-reference.sqlite", null, 4) {
+private fun dictionaryReferenceName(context: Context): String =
+    if (context.assets.list("").orEmpty().contains("dictionary_local_facts.jsonl"))
+        "dictionary-reference-local.sqlite"
+    else "dictionary-reference-public.sqlite"
+
+internal class DictionaryStore(private val context: Context) :
+    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 4) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
