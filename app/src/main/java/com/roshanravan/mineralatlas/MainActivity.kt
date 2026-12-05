@@ -117,7 +117,7 @@ private const val FOUNDATION_SEARCH = "scientific-search"
 private const val FOUNDATION_REFERENCE = "scientific-reference/{id}"
 private const val GEMOLOGY = "gemology"
 private const val COLLECTION = "Collection"
-private const val LAB = "gemology/{name}"
+private const val PROPERTY_ATLAS = "gem-property-atlas"
 private const val TOOL = "tool/{name}?value={value}"
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -129,7 +129,13 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     val route = entry?.destination?.route ?: Destination.Discover.name
     var profileTitle by remember(entry) { mutableStateOf<String?>(null) }
     var comparison by rememberSaveable { mutableStateOf(longArrayOf()) }
-    var transferredBirefringence by rememberSaveable { mutableStateOf<String?>(null) }
+    var transferredReading by rememberSaveable { mutableStateOf<Bundle?>(null) }
+    fun transfer(property: Diagnostic, range: Interval) {
+        transferredReading = Bundle().apply {
+            putString(property.name, range.low.toString())
+            if (range.high != range.low) putString("${property.name}.high", range.high.toString())
+        }
+    }
     fun routeOf(destination: Destination) = if (destination == Destination.Gemology) GEMOLOGY else destination.name
     val root = Destination.entries.firstOrNull { routeOf(it) == route }
     fun goTo(destination: Destination) {
@@ -147,7 +153,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
     }
     fun openReference(id: String) { nav.navigate("scientific-reference/${Uri.encode(id)}") { launchSingleTop = true } }
-    fun openLab(lab: Lab) { nav.navigate("gemology/${lab.name}") { launchSingleTop = true } }
+    fun openAtlas() { nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true } }
     fun openSearch() { nav.navigate(FOUNDATION_SEARCH) { launchSingleTop = true } }
     fun addComparison(id: Long) {
         if (id !in comparison && comparison.size < 4) comparison += id
@@ -169,7 +175,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         FOUNDATION_REFERENCE -> "Scientific reference"
                         GEMOLOGY -> "Gemology"
                         COLLECTION -> "Collection"
-                        LAB -> Lab.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.title ?: "Gemology"
+                        PROPERTY_ATLAS -> "Gem Property Atlas"
                         TOOL -> Toolkit.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.label ?: "Scientific tools"
                         else -> "MineralAtlas"
                     }, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -219,8 +225,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 IdentificationScreen(repository, identificationHistory, preferences,
                     onLayout = { layout -> personal.update { it.copy(layout = layout) } },
                     onFavorite = { id -> personal.update { it.withFavorite(id) } },
-                    onOpen = ::open, onCompare = ::compare, transferredBirefringence = transferredBirefringence,
-                    onTransferHandled = { transferredBirefringence = null })
+                    onOpen = ::open, onCompare = ::compare, transferredReading = transferredReading,
+                    onTransferHandled = { transferredReading = null })
             }
             composable(Destination.Tools.name) {
                 ToolkitMenu { openTool(it) }
@@ -228,23 +234,25 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             composable(COLLECTION) { Collection(repository, preferences, ::open, ::compare) }
             composable(GEMOLOGY) {
                 GemologyHome(
-                    openLab = ::openLab, openTool = { openTool(it) }
+                    openAtlas = ::openAtlas, openIdentify = { goTo(Destination.Identify) }, openTool = { openTool(it) }
                 )
             }
             composable(FOUNDATION_SEARCH) {
-                FoundationSearch(repository, ::open, ::openReference, ::openLab) { openTool(it) }
+                FoundationSearch(repository, ::open, ::openReference, ::openAtlas) { openTool(it) }
             }
             composable(FOUNDATION_REFERENCE) { screen ->
                 FoundationReference(repository, screen.arguments?.getString("id").orEmpty(), ::openReference, ::open)
             }
-            composable(LAB) { screen ->
-                when (Lab.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
-                    Lab.Diamond -> DiamondLab()
-                    Lab.ColorLab -> ColorLab(repository, ::openReference)
-                    Lab.Spectrum -> SpectrumLab(repository, ::openReference) { goTo(Destination.Identify) }
-                    Lab.Inclusions -> InclusionLab()
-                    Lab.Treatment -> TreatmentLab { openReference("topic.coating") }
-                    null -> Unit
+            composable(PROPERTY_ATLAS) {
+                GemPropertyAtlas(repository, ::open) { property, range ->
+                    val diagnostic = when (property) {
+                        AtlasNumber.RI -> Diagnostic.RefractiveIndex
+                        AtlasNumber.Birefringence -> Diagnostic.Birefringence
+                        AtlasNumber.Hardness -> Diagnostic.Hardness
+                        AtlasNumber.SG -> return@GemPropertyAtlas
+                    }
+                    transfer(diagnostic, range)
+                    goTo(Destination.Identify)
                 }
             }
             composable(TOOL, arguments = listOf(navArgument("value") { defaultValue = "" })) { screen ->
@@ -252,7 +260,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 when (Toolkit.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
                     Toolkit.Gravity -> GravityTool(repository, ::open)
                     Toolkit.Birefringence -> BirefringenceTool(onTransfer = {
-                        transferredBirefringence = it.toString()
+                        transfer(Diagnostic.Birefringence, Interval(it, it))
                         goTo(Destination.Identify)
                     }, onLookup = { openTool(Toolkit.Index, it.toString()) })
                     Toolkit.Carats -> ProfessionalWeightTool(repository, ::open)

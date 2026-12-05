@@ -1,5 +1,8 @@
 # Scientific architecture proposal
 
+The v0.5.0 Gem Property Atlas uses a separate private projection keyed to chart rows and read-only mineral identity links. Its row provenance and missing-value rules are documented in [the Atlas integration report](GEM_PROPERTY_ATLAS.md).
+
+
 Creator and scientific direction — Farshid Roshanravan
 
 This is the review design for an offline reference layer. The baseline is v0.4.1, version code 7, private build, commit `a1290b8`. Local inspection confirmed the repository is private, the matching APK is available locally, and the GitHub Actions run passed at that commit. Existing records document 29 Android JVM tests, four Python migration tests, clean lint and an offline in-place upgrade. Physical-device acceptance for v0.4.1 remains pending in [STATUS](../STATUS.md). [Baseline PR](https://github.com/roshanravan/MineralAtlas/pull/7) · [Baseline checks](https://github.com/roshanravan/MineralAtlas/actions/runs/47403786265)

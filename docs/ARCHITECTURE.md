@@ -1,5 +1,8 @@
 # Scientific database and Android architecture
 
+The [Gem Property Atlas](GEM_PROPERTY_ATLAS.md) adds an offline private reference projection and reuses existing profile and Identify routes.
+
+
 The Python pipeline opens the legacy SQLite file in immutable read-only mode, inventories JPEGs using SHA-256 and strict decoding, checks keys and relationships, then writes the normalized database atomically. It emits a private JSON report with the source schema, observed storage types, missing values, duplicate keys and payloads, reconciliation findings and photo exceptions.
 
 | Tables | Responsibility |

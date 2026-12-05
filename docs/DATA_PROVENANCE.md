@@ -1,5 +1,8 @@
 # Data provenance and distribution
 
+The local GIA property-chart transcriptions and generated private projection remain outside Git. See [the Atlas integration report](GEM_PROPERTY_ATLAS.md) for chart coordinates, source verification and uncertainty policy.
+
+
 Every scientific feature should let the reader find the evidence behind an observation, formula, range or image. Scientific verification and permission to distribute are independent.
 
 ## Record and review contract

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0 corrected candidate
+
+- Add the offline private GIA Charts A and B Gem Property Atlas with searchable cards and configurable tables, numerical and categorical filters, source attribution, and links into existing profiles and Identify.
+- Keep all 127 chart rows scoped to the private projection. Keep restricted data outside Git and the standard APK.
+- Remove experimental Gemology routes from production navigation, preserve stable tools, and adopt the owner-approved scope and schedule.
+- Advance Android version code to 10 for in-place installation over the previous candidate.
+
 ## 0.5.0 — Gemology Foundation
 
 - Revise the release candidate after physical-device feedback. Add a dedicated Gemology tab, Discover shortcut for Collection, adaptive lab cards and original scientific icons.

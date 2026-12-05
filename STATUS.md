@@ -1,12 +1,13 @@
 # Development status
 
-The current candidate is v0.5.0 Gemology Foundation, version code 9. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
-
 ## v0.5.0 Gemology Foundation
 
-- Adds offline Atlas cross-search and a versioned first reference snapshot with scoped published observations and evidence links to existing mineral profiles.
-- Adds a validated deterministic SQLite build, a generated Android projection and read-only identity checks. Existing user stores and legacy catalog are preserved.
-- The creator rejected the first candidate after physical testing. The revised candidate adds the Gemology tab, compact illustrated dashboards, a published-band spectroscopy view and a faceted color lab. Physical acceptance of this revision is pending. [Release notes and acceptance checklist](docs/RELEASE_0.5.0.md)
+The creator rejected the previous v0.5.0 implementation on physical-device review. The corrected candidate is version code 10 and implements the approved scope revision. The next milestone awaits creator acceptance.
+
+- Gemology opens the offline private Gem Property Atlas. All 127 GIA chart material rows are represented and 84 resolve to unique existing profiles.
+- The five primary navigation destinations and the Discover Collection shortcut are preserved. Experimental laboratory routes are removed from production navigation.
+- The Atlas uses a separate source-scoped projection. Mineral identities, legacy assets, and personal data stay in their existing stores.
+- [Active roadmap](ROADMAP.md) · [Release notes](docs/RELEASE_0.5.0.md) · [Integration report](docs/GEM_PROPERTY_ATLAS.md)
 
 ## Gemology Foundation preview
 

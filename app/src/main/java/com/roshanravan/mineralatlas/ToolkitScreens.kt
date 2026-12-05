@@ -29,7 +29,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     Mohs("Mohs Hardness Scale", "Explore the ten hardness standards"),
     Elements("Periodic Table", "Browse all 118 elements and find minerals by composition"),
     Crystals("Crystal Systems", "Compare unit cells and symmetry"),
-    Optics("Optical Properties", "Review optical properties and instruments"),
+    Optics("Optical Properties", "Review optical properties and terminology"),
     Glossary("Gemological Glossary", "Look up mineralogical and gemological terms")
 }
 

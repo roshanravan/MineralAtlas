@@ -1,15 +1,13 @@
 package com.roshanravan.mineralatlas
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -32,39 +30,31 @@ internal enum class Lab(val title: String, val detail: String, val glyph: Scienc
 }
 
 @Composable
-internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit) {
-    LazyVerticalGrid(GridCells.Adaptive(142.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Text("Laboratory benches", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 2.dp))
+internal fun GemologyHome(openAtlas: () -> Unit, openIdentify: () -> Unit, openTool: (Toolkit) -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        ElevatedCard(onClick = openAtlas, modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+            ListItem(headlineContent = { Text("Gem Property Atlas", style = MaterialTheme.typography.titleLarge) },
+                supportingContent = { Text("GIA Charts A & B Â· Search and compare material properties") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(44.dp)) },
+                colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
         }
-        items(Lab.entries.filterNot { it == Lab.Treatment }, key = { it.name }) { lab ->
-            OutlinedCard(onClick = { openLab(lab) }, modifier = Modifier.fillMaxWidth().heightIn(min = 112.dp),
-                colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ScienceIcon(lab.glyph, Modifier.size(32.dp))
-                    Text(lab.title, style = MaterialTheme.typography.titleSmall)
-                    Text(lab.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
+        OutlinedCard(onClick = openIdentify, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Gemstone Identification") },
+                supportingContent = { Text("Match measured properties against the mineral catalog") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Lens, Modifier.size(30.dp)) })
         }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            val lab = Lab.Treatment
-            OutlinedCard(onClick = { openLab(lab) }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(lab.title) }, supportingContent = { Text(lab.detail) },
-                    leadingContent = { ScienceIcon(lab.glyph, Modifier.size(32.dp)) })
-            }
-        }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Text("References and calculators", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 6.dp))
-        }
-        items(listOf(Toolkit.Compare, Toolkit.Optics, Toolkit.Crystals, Toolkit.Carats, Toolkit.Gravity, Toolkit.Index, Toolkit.Units),
-            key = { it.name }) { tool ->
-            OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp)) {
-                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ScienceIcon(tool.glyph, Modifier.size(24.dp))
-                    Text(tool.label, style = MaterialTheme.typography.titleSmall)
-                }
+        listOf(
+            "Weight and dimensions" to Toolkit.Carats,
+            "Optical calculations" to Toolkit.Birefringence,
+            "Professional tools" to Toolkit.Gravity,
+            "Terminology" to Toolkit.Glossary
+        ).forEach { (category, tool) ->
+            Text(category, style = MaterialTheme.typography.titleSmall)
+            OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth()) {
+                ListItem(headlineContent = { Text(tool.label) }, supportingContent = { Text(tool.description) },
+                    leadingContent = { ScienceIcon(tool.glyph, Modifier.size(30.dp)) })
             }
         }
     }
@@ -73,7 +63,7 @@ internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit) {
 @Composable
 internal fun LabControl(label: String, value: Float, range: ClosedFloatingPointRange<Float>,
     suffix: String, change: (Float) -> Unit) {
-    Text("$label · ${decimal(value.toDouble(), 1)}$suffix", style = MaterialTheme.typography.labelLarge)
+    Text("$label Â· ${decimal(value.toDouble(), 1)}$suffix", style = MaterialTheme.typography.labelLarge)
     Slider(value = value, onValueChange = change, valueRange = range,
         modifier = Modifier.semantics { contentDescription = label })
 }
@@ -121,12 +111,12 @@ internal fun DiamondLab() = ToolPage {
         drawPath(path, ink.copy(alpha = .16f))
         drawPath(path, ink, style = Stroke(2.dp.toPx()))
     }
-    SelectionContainerText("Calculated depth · ${decimal(current.totalDepth, 1)}%")
-    Text("Crown ${decimal(current.crownHeight, 1)}% · Pavilion ${decimal(current.pavilionDepth, 1)}%")
+    SelectionContainerText("Calculated depth Â· ${decimal(current.totalDepth, 1)}%")
+    Text("Crown ${decimal(current.crownHeight, 1)}% Â· Pavilion ${decimal(current.pavilionDepth, 1)}%")
     comparison?.let {
         val delta = current.totalDepth - it.totalDepth
-        Text("Dashed reference · ${decimal(it.totalDepth, 1)}% depth")
-        Text("Depth difference · ${if (delta > 0) "+" else ""}${decimal(delta, 1)} percentage points")
+        Text("Dashed reference Â· ${decimal(it.totalDepth, 1)}% depth")
+        Text("Depth difference Â· ${if (delta > 0) "+" else ""}${decimal(delta, 1)} percentage points")
         TextButton(onClick = { baseline = floatArrayOf() }) { Text("Clear comparison") }
     }
     TextButton(onClick = { baseline = floatArrayOf(table, crown, pavilion, girdle) }) { Text("Pin profile for comparison") }
@@ -134,13 +124,13 @@ internal fun DiamondLab() = ToolPage {
     FilterChip(precise, { precise = !precise }, { Text("Precise values") })
     if (precise) {
         PreciseProportion("Table (%)",table,48f..72f) { table=it }
-        PreciseProportion("Crown angle (°)",crown,22f..42f) { crown=it }
-        PreciseProportion("Pavilion angle (°)",pavilion,35f..45f) { pavilion=it }
+        PreciseProportion("Crown angle (Â°)",crown,22f..42f) { crown=it }
+        PreciseProportion("Pavilion angle (Â°)",pavilion,35f..45f) { pavilion=it }
         PreciseProportion("Girdle (%)",girdle,0f..8f) { girdle=it }
     } else {
         LabControl("Table", table, 48f..72f, "%") { table = it }
-        LabControl("Crown angle", crown, 22f..42f, "°") { crown = it }
-        LabControl("Pavilion angle", pavilion, 35f..45f, "°") { pavilion = it }
+        LabControl("Crown angle", crown, 22f..42f, "Â°") { crown = it }
+        LabControl("Pavilion angle", pavilion, 35f..45f, "Â°") { pavilion = it }
         LabControl("Girdle", girdle, 0f..8f, "%") { girdle = it }
     }
     Text("Educational geometry for a symmetric section with a pointed culet. This tool does not estimate a GIA cut grade.")
@@ -178,7 +168,7 @@ internal fun InclusionLab() = ToolPage {
             onClick = { points += floatArrayOf(x,y) }) { Text("Add marker") }
         OutlinedButton(enabled = points.isNotEmpty(), onClick = { points = points.copyOf(points.size - 2) }) { Text("Undo") }
     }
-    Text("${points.size / 2} plotted features · coordinates in percent", style = MaterialTheme.typography.labelLarge)
+    Text("${points.size / 2} plotted features Â· coordinates in percent", style = MaterialTheme.typography.labelLarge)
     Text("Face-up sketch for recording observed locations. Marker position alone cannot establish origin or treatment.")
 }
 

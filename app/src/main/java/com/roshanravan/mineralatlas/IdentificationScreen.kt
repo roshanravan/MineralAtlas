@@ -43,7 +43,7 @@ private sealed interface CatalogState {
 internal fun IdentificationScreen(
     repository: ScienceRepository, history: IdentificationHistory, preferences: AtlasPreferences,
     onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit,
-    onCompare: (Long) -> Unit, transferredBirefringence: String?, onTransferHandled: () -> Unit
+    onCompare: (Long) -> Unit, transferredReading: Bundle?, onTransferHandled: () -> Unit
 ) {
     var draft by rememberSaveable { mutableStateOf(Bundle()) }
     var submitted by rememberSaveable { mutableStateOf<Bundle?>(null) }
@@ -65,12 +65,14 @@ internal fun IdentificationScreen(
             CatalogState.Failed
         }
     }
-    LaunchedEffect(transferredBirefringence) {
-        val value = transferredBirefringence ?: return@LaunchedEffect
+    LaunchedEffect(transferredReading) {
+        val reading = transferredReading ?: return@LaunchedEffect
         draft = Bundle(draft).apply {
-            putString(Diagnostic.Birefringence.name, value)
-            remove("${Diagnostic.Birefringence.name}.high")
-            remove("${Diagnostic.Birefringence.name}.tolerance")
+            Diagnostic.entries.filter { reading.containsKey(it.name) }.forEach { property ->
+                remove("${property.name}.high")
+                remove("${property.name}.tolerance")
+            }
+            putAll(reading)
         }
         advanced = true
         submitted = null

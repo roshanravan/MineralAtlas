@@ -1,5 +1,8 @@
 # Gemology integration preview
 
+The initial integration below is historical. The approved current Foundation scope and GIA chart projection are documented in [the Atlas integration report](GEM_PROPERTY_ATLAS.md) and [approved roadmap](GEMOLOGY_ROADMAP.md).
+
+
 [PR #9](https://github.com/roshanravan/MineralAtlas/pull/9) at commit `2cff43b` is the initial Gemology Foundation preview. It adds a Gemology workspace from Discover and Tools. The workspace links to existing Mineral profiles, Identify, comparison, crystallography, optical reference, weight estimation and scientific calculators. The five main destinations, app ID, signer, legacy schema and user stores remain intact. The preview builds retain the v0.4.1 version and use distinct local filenames.
 
 ## Private research intake
