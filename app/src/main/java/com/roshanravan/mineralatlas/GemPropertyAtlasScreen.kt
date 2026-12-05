@@ -1,5 +1,6 @@
 package com.roshanravan.mineralatlas
 
+import android.os.Bundle
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +20,7 @@ import kotlinx.coroutines.withContext
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -> Unit,
+    selectedId: String, reading: Bundle?, onTransferHandled: () -> Unit,
     onIdentify: (AtlasNumber, Interval) -> Unit) {
     val data by produceState<AtlasData?>(null, repository) {
         value = withContext(Dispatchers.IO) { repository.gemPropertyAtlas }
@@ -45,6 +47,27 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
     var columns by rememberSaveable { mutableStateOf(listOf("RI", "SG", "Hardness")) }
     var termValues by rememberSaveable { mutableStateOf(List(AtlasTerm.entries.size) { "" }) }
     var endpoints by rememberSaveable { mutableStateOf(List(AtlasNumber.entries.size * 2) { "" }) }
+    LaunchedEffect(state, selectedId, reading) {
+        if (selectedId.isNotBlank()) {
+            state.materials.firstOrNull { it.id == selectedId }?.let { material ->
+                query = material.name
+                chart = material.chart
+                expanded = material.id
+                endpoints = List(AtlasNumber.entries.size * 2) { "" }
+                termValues = List(AtlasTerm.entries.size) { "" }
+            }
+        }
+        if (reading != null) {
+            endpoints = AtlasNumber.entries.flatMap { property ->
+                listOf(reading.getString("${property.name}.low").orEmpty(), reading.getString("${property.name}.high").orEmpty())
+            }
+            query = ""
+            chart = ""
+            expanded = null
+            termValues = List(AtlasTerm.entries.size) { "" }
+        }
+        if (selectedId.isNotBlank() || reading != null) onTransferHandled()
+    }
     val activeRanges = AtlasNumber.entries.filter { p -> endpoints[p.ordinal * 2].isNotBlank() ||
         endpoints[p.ordinal * 2 + 1].isNotBlank() }
     val ranges = activeRanges.associateWith { p -> atlasRange(p, endpoints[p.ordinal * 2], endpoints[p.ordinal * 2 + 1]) }
@@ -72,6 +95,18 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                     { Text("Filters" + (activeRanges.size + terms.size).takeIf { it > 0 }?.let { " · $it" }.orEmpty()) })
                 if (table) FilterChip(showColumns, { showColumns = !showColumns }, { Text("Columns") })
             }
+            if (activeRanges.isNotEmpty() || terms.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                activeRanges.forEach { property ->
+                    val index = property.ordinal * 2
+                    InputChip(true, {
+                        endpoints = endpoints.toMutableList().apply { set(index, ""); set(index + 1, "") }
+                    }, label = { Text("${property.label} · ${endpoints[index].ifBlank { "…" }}–${endpoints[index + 1].ifBlank { "…" }}  ×") })
+                }
+                terms.forEach { (property, value) ->
+                    InputChip(true, { termValues = termValues.toMutableList().apply { set(property.ordinal, "") } },
+                        label = { Text("$value  ×") })
+                }
+            }
             if (table && showColumns) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AtlasNumber.entries.forEach { p ->
                     FilterChip(p.name in columns, {
@@ -89,6 +124,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                 Text("Numerical ranges overlap the stated chart values. A blank endpoint leaves that side open.",
                     style = MaterialTheme.typography.bodySmall)
                 AtlasNumber.entries.forEach { property ->
+                    Text(property.label, style = MaterialTheme.typography.labelMedium)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         repeat(2) { side ->
                             val index = property.ordinal * 2 + side
@@ -96,7 +132,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                                 endpoints = endpoints.toMutableList().apply { set(index, text) }.toList()
                             }, singleLine = true, modifier = Modifier.weight(1f),
                                 isError = property in ranges && ranges[property] == null,
-                                label = { Text("${property.label} ${if (side == 0) "min" else "max"}") },
+                                label = { Text(if (side == 0) "Minimum" else "Maximum") },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                         }
                     }
@@ -133,22 +169,26 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
         if (table && results.isNotEmpty()) {
             item {
                 Text("Swipe the table for more columns.", style = MaterialTheme.typography.bodySmall)
-                Row(Modifier.horizontalScroll(tableScroll).padding(vertical = 4.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     AtlasCell("Material", true, true)
-                    columns.forEach { key -> AtlasCell(
-                        AtlasNumber.entries.firstOrNull { it.name == key }?.label
-                            ?: AtlasTerm.entries.first { it.name == key }.label, false, true) }
+                    Row(Modifier.weight(1f).horizontalScroll(tableScroll)) {
+                        columns.forEach { key -> AtlasCell(
+                            AtlasNumber.entries.firstOrNull { it.name == key }?.label
+                                ?: AtlasTerm.entries.first { it.name == key }.label, false, true) }
+                    }
                 }
             }
             items(results, key = { it.id }) { material ->
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.small) {
-                    Row(Modifier.horizontalScroll(tableScroll), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = { expanded = if (expanded == material.id) null else material.id },
-                            modifier = Modifier.width(170.dp)) { Text(material.name) }
-                        columns.forEach { key ->
-                            val number = AtlasNumber.entries.firstOrNull { it.name == key }
-                            AtlasCell(if (number != null) material.numbers[number]?.display() ?: "—"
-                                else material.terms[AtlasTerm.valueOf(key)].orEmpty().joinToString().ifBlank { "—" }, false)
+                            modifier = Modifier.width(142.dp), contentPadding = PaddingValues(horizontal = 6.dp)) { Text(material.name) }
+                        Row(Modifier.weight(1f).horizontalScroll(tableScroll)) {
+                            columns.forEach { key ->
+                                val number = AtlasNumber.entries.firstOrNull { it.name == key }
+                                AtlasCell(if (number != null) material.numbers[number]?.display() ?: "—"
+                                    else material.terms[AtlasTerm.valueOf(key)].orEmpty().joinToString().ifBlank { "—" }, false)
+                            }
                         }
                     }
                 }
@@ -175,7 +215,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
 
 @Composable
 private fun AtlasCell(value: String, first: Boolean, header: Boolean = false) {
-    Text(value, Modifier.width(if (first) 170.dp else 125.dp).padding(horizontal = 8.dp, vertical = 6.dp),
+    Text(value, Modifier.width(if (first) 142.dp else 110.dp).padding(horizontal = 8.dp, vertical = 6.dp),
         style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodySmall)
 }
 
@@ -204,12 +244,12 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
         HorizontalDivider()
         DictionaryLink(material.name)
         Text("$source · Chart ${material.chart} · row ${material.row}", style = MaterialTheme.typography.labelMedium)
-        if (material.aliases.isNotEmpty()) Text("Also found as ${material.aliases.joinToString()}")
+        if (material.aliases.isNotEmpty()) Text("Chart search names · ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }
         material.terms.forEach { (property, terms) -> Text("${property.label}  ${terms.joinToString()}") }
         material.details.forEach { (property, detail) -> Text("$property  $detail", style = MaterialTheme.typography.bodySmall) }
         if (material.notes.isNotEmpty()) Text(material.notes.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-        val transferable = listOf(AtlasNumber.RI, AtlasNumber.Birefringence, AtlasNumber.Hardness)
+        val transferable = AtlasNumber.entries
             .filter(material.numbers::containsKey)
         if (transferable.isNotEmpty()) Text("Review chart values before using them as identification criteria.",
             style = MaterialTheme.typography.bodySmall)

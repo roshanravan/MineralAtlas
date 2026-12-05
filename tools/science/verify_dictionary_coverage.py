@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import sqlite3
 import subprocess
+import time
 import unicodedata
 from zipfile import ZipFile
 
@@ -384,15 +385,30 @@ def main():
     if not args.serial.startswith("emulator-"):
         parser.error("Use a dedicated emulator. This audit disables Wi-Fi and cellular networking.")
     args.output.mkdir(parents=True, exist_ok=True)
-    for command in (
-        ("shell", "cmd", "connectivity", "airplane-mode", "enable"), ("shell", "svc", "wifi", "disable"),
-        ("shell", "svc", "data", "disable"), ("install", "-r", str(args.apk.resolve())),
-        ("shell", "run-as", PACKAGE, "mkdir", "-p", "files"),
-    ):
-        android(args.adb, args.serial, *command)
-    network = android(args.adb, args.serial, "shell", "dumpsys", "connectivity")
-    if "Active default network: none" not in network:
-        raise RuntimeError("Emulator still has an active network")
+    offline_commands = (
+        ("cmd", "connectivity", "airplane-mode", "enable"),
+        ("svc", "wifi", "disable"),
+        ("svc", "data", "disable"),
+    )
+    for _ in range(15):
+        for command in offline_commands:
+            try:
+                android(args.adb, args.serial, "shell", *command)
+            except subprocess.CalledProcessError:
+                # Some emulator images have no initialized telephony service after boot.
+                pass
+        try:
+            airplane = android(args.adb, args.serial, "shell", "settings", "get", "global", "airplane_mode_on").strip()
+            network = android(args.adb, args.serial, "shell", "dumpsys", "connectivity")
+            if airplane == "1" and "Active default network: none" in network:
+                break
+        except subprocess.CalledProcessError:
+            pass
+        time.sleep(2)
+    else:
+        raise RuntimeError("Could not verify airplane mode and absence of an active default network")
+    android(args.adb, args.serial, "install", "-r", str(args.apk.resolve()))
+    android(args.adb, args.serial, "shell", "run-as", PACKAGE, "mkdir", "-p", "files")
     probe_device(args, [{"query": "Diamond"}])
     database = "dictionary-reference-local.sqlite" if args.private_root else "dictionary-reference-public.sqlite"
     snapshot = args.output / "production.sqlite"

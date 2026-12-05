@@ -29,7 +29,9 @@ import java.util.Date
 
 private val quickProperties = setOf(Diagnostic.Color, Diagnostic.Hardness, Diagnostic.Luster,
     Diagnostic.Transparency, Diagnostic.Streak, Diagnostic.CrystalSystem)
-private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter, Diagnostic.OpticSign)
+private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter,
+    Diagnostic.OpticSign, Diagnostic.Refraction, Diagnostic.Pleochroism, Diagnostic.Dispersion, Diagnostic.Doubling)
+private val laboratoryProperties = setOf(Diagnostic.Absorption, Diagnostic.Fluorescence, Diagnostic.Magnification)
 private const val disclaimer = "Property matches suggest possible candidates. Laboratory testing is needed for definitive identification."
 
 private sealed interface CatalogState {
@@ -43,7 +45,7 @@ private sealed interface CatalogState {
 internal fun IdentificationScreen(
     repository: ScienceRepository, history: IdentificationHistory, preferences: AtlasPreferences,
     onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit,
-    onCompare: (Long) -> Unit, transferredReading: Bundle?, onTransferHandled: () -> Unit
+    onCompare: (Long) -> Unit, onAtlas: (String) -> Unit, onAtlasMeasurements: (Map<AtlasNumber, Interval>) -> Unit, transferredReading: Bundle?, onTransferHandled: () -> Unit
 ) {
     var draft by rememberSaveable { mutableStateOf(Bundle()) }
     var submitted by rememberSaveable { mutableStateOf<Bundle?>(null) }
@@ -156,7 +158,7 @@ internal fun IdentificationScreen(
     }
     val catalogOptions = remember(available) {
         Diagnostic.entries.associateWith { property ->
-            available.catalog.mapNotNull { it.fields[property] }
+            available.catalog.flatMap { it.references(property) }
         }
     }
     val active = submitted
@@ -168,7 +170,16 @@ internal fun IdentificationScreen(
         CandidateResults(repository, results, observations.keys, preferences, saved,
             onLayout = onLayout, onFavorite = onFavorite, onOpen = onOpen,
             onEdit = { submitted = null }, onSave = ::save,
-            onHistory = { showHistory = true }, onCompare = onCompare)
+            onHistory = { showHistory = true }, onCompare = onCompare, onAtlas = onAtlas,
+            onAtlasMeasurements = {
+                val ranges = AtlasNumber.entries.mapNotNull { property ->
+                    val observation = observations[property.diagnostic] as? Observation.Reading ?: return@mapNotNull null
+                    val expandedRange = observation.range.expanded(observation.tolerance)
+                    property to Interval(expandedRange.low.coerceAtLeast(property.limits.start),
+                        expandedRange.high.coerceAtMost(property.limits.endInclusive))
+                }.toMap()
+                if (ranges.isNotEmpty()) onAtlasMeasurements(ranges)
+            }, hasAtlasMeasurements = observations.keys.any { diagnostic -> AtlasNumber.entries.any { it.diagnostic == diagnostic } })
         return
     }
 
@@ -195,14 +206,15 @@ internal fun IdentificationScreen(
                     catalogOptions.filterValues { it.isNotEmpty() }.forEach { (property, records) ->
                         Text("${property.label} · ${records.size} records")
                     }
-                    Text("Specific gravity and density require verified source values and units.")
+                    Text("Specific gravity uses its own source readings. Legacy density is not used as specific gravity.")
                 }
             }
             val visible = Diagnostic.entries.filter { (it == Diagnostic.Birefringence || it == Diagnostic.CrystalSystem || catalogOptions.getValue(it).isNotEmpty()) && (advanced || it in quickProperties) }
             val categories = listOf(
-                "Physical observations" to visible.filter { it !in opticalProperties && it != Diagnostic.CrystalSystem },
+                "Physical observations" to visible.filter { it !in opticalProperties && it !in laboratoryProperties && it != Diagnostic.CrystalSystem },
                 "Crystallography" to visible.filter { it == Diagnostic.CrystalSystem },
-                "Optical measurements" to visible.filter { it in opticalProperties }
+                "Optical measurements" to visible.filter { it in opticalProperties },
+                "Laboratory observations" to visible.filter { it in laboratoryProperties }
             )
             categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
                 item(key = heading) {
@@ -312,12 +324,18 @@ private fun CriteriaField(
             else records.flatMap { it.terms }.distinct().sorted()
         }
         val selected = current.split(',').filter(String::isNotBlank)
+        var filter by rememberSaveable(property.name) { mutableStateOf("") }
+        val displayed = if (choices.size <= 18) choices else {
+            OutlinedTextField(filter, { filter = it }, label = { Text("Filter observation choices") }, singleLine = true,
+                modifier = Modifier.fillMaxWidth())
+            (selected + choices.filter { it.contains(filter.trim(), ignoreCase = true) }.take(18)).distinct()
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FilterChip(selected.isEmpty(), { onChange(name, "") }, { Text("Unknown") })
-            choices.forEach { option ->
+            displayed.forEach { option ->
                 FilterChip(option in selected, {
                     val values = if (option in selected) selected - option
-                    else if (property == Diagnostic.Color) selected + option else listOf(option)
+                    else if (property == Diagnostic.Color || property in laboratoryProperties) selected + option else listOf(option)
                     onChange(name, values.joinToString(","))
                 }, { Text(if (option == "amorphous") "Amorphous (structural category)"
                     else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) })
@@ -331,7 +349,8 @@ private fun CandidateResults(
     repository: ScienceRepository, results: List<IdentificationResult>?, used: Set<Diagnostic>,
     preferences: AtlasPreferences, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
     onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onEdit: () -> Unit, onSave: () -> Unit,
-    onHistory: () -> Unit, onCompare: (Long) -> Unit
+    onHistory: () -> Unit, onCompare: (Long) -> Unit, onAtlas: (String) -> Unit,
+    onAtlasMeasurements: () -> Unit, hasAtlasMeasurements: Boolean
 ) {
     var showLowEvidence by rememberSaveable { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -340,7 +359,7 @@ private fun CandidateResults(
     if (detail != null) AlertDialog(
         onDismissRequest = { detailId = null },
         title = { Text(detail.record.mineral.name) },
-        text = { LazyColumn { item { CandidateCard(repository, detail, preferences, onFavorite, onOpen, onCompare, showName = false) } } },
+        text = { LazyColumn { item { CandidateCard(repository, detail, preferences, onFavorite, onOpen, onCompare, onAtlas, showName = false) } } },
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
         confirmButton = { TextButton(onClick = { detailId = null }) { Text("Close") } }
@@ -357,6 +376,7 @@ private fun CandidateResults(
                 TextButton(onClick = onSave, enabled = !saved) { Text(if (saved) "Session saved" else "Save session") }
             }
             TextButton(onClick = onHistory) { Text("Identification history") }
+            if (hasAtlasMeasurements) TextButton(onClick = onAtlasMeasurements) { Text("Compare measurements in Gem Property Atlas") }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BrowseLayout.entries.forEach { layout ->
                     FilterChip(layout == preferences.layout, { onLayout(layout) }, { Text(layout.label) })
@@ -395,7 +415,7 @@ private fun CandidateResults(
         }
     } else LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { header() }
-        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen, onCompare) }
+        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen, onCompare, onAtlas) }
     }
 }
 
@@ -418,10 +438,11 @@ private fun CompactCandidate(repository: ScienceRepository, result: Identificati
 @Composable
 private fun CandidateCard(
     repository: ScienceRepository, result: IdentificationResult, preferences: AtlasPreferences,
-    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onCompare: (Long) -> Unit, showName: Boolean = true
+    onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onCompare: (Long) -> Unit, onAtlas: (String) -> Unit, showName: Boolean = true
 ) {
     val mineral = result.record.mineral
-    val favorite = mineral.id in preferences.favorites
+    val profile = result.record.profileId
+    val favorite = profile != null && profile in preferences.favorites
     OutlinedCard {
         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -429,8 +450,9 @@ private fun CandidateCard(
                 Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                     if (showName) Text(mineral.name, style = MaterialTheme.typography.titleMedium)
                     mineral.formula?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    result.record.species?.let { Text("Species · $it", style = MaterialTheme.typography.bodySmall) }
                 }
-                IconButton(onClick = { onFavorite(mineral.id) }) {
+                if (profile != null) IconButton(onClick = { onFavorite(profile) }) {
                     Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         if (favorite) "Remove ${mineral.name} from favorites" else "Add ${mineral.name} to favorites")
                 }
@@ -448,12 +470,35 @@ private fun CandidateCard(
                     Text("${entry.property.label} · ${entry.status.label}", style = MaterialTheme.typography.titleSmall)
                     Text("Observed ${entry.observation.display()}")
                     if (entry.observation is Observation.Reading) Text("Tolerance ±${entry.observation.tolerance}")
-                    Text("Recorded ${entry.recorded?.display ?: "Unavailable"}")
-                    entry.recorded?.source?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    if (entry.references.isEmpty()) Text("No comparable local reference")
+                    entry.references.forEach { (reference, agreement) ->
+                        Text("${reference.display} · ${if (agreement == MatchStatus.Missing) "Inconclusive" else agreement.label}")
+                        Text(reference.source, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
-            TextButton(onClick = { onOpen(mineral.id) }) { Text("Open mineral profile") }
-            TextButton(onClick = { onCompare(mineral.id) }) { Text("Compare mineral") }
+            val used = result.evidence.map { it.property }.toSet()
+            val next = listOf(Diagnostic.RefractiveIndex, Diagnostic.SpecificGravity, Diagnostic.Refraction,
+                Diagnostic.Pleochroism, Diagnostic.Absorption, Diagnostic.Fluorescence, Diagnostic.Magnification)
+                .filter { it !in used && result.record.references(it).isNotEmpty() }.take(3)
+            if (next.isNotEmpty()) IdentificationSection("Recommended examinations", initiallyExpanded = false) {
+                next.forEach { property ->
+                    Text(property.label, style = MaterialTheme.typography.titleSmall)
+                    Text(result.record.references(property).map { it.display }.distinct().take(4).joinToString(" · "))
+                }
+            }
+            val references = result.evidence.flatMap { item -> item.references.map { it.first.source } }.distinct()
+            if (references.isNotEmpty()) IdentificationSection("Sources & References", initiallyExpanded = false) {
+                references.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+            }
+            if (profile != null) {
+                TextButton(onClick = { onOpen(profile) }) { Text("Open mineral profile") }
+                TextButton(onClick = { onCompare(profile) }) { Text("Compare mineral") }
+            }
+            DictionaryLink(mineral.name)
+            result.record.atlasIds.forEach { id ->
+                TextButton(onClick = { onAtlas(id) }) { Text("Open Gem Property Atlas · $id") }
+            }
         }
     }
 }

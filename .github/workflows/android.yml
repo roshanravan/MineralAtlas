@@ -55,7 +55,7 @@ jobs:
           python - <<'PY'
           from zipfile import ZipFile
           with ZipFile("app/build/outputs/apk/debug/app-debug.apk") as apk:
-              private_names = ("assets/science.sqlite", "assets/gem_property_atlas.json", "assets/dictionary_local_facts.jsonl", "assets/thumbnails/", "assets/photos/")
+              private_names = ("assets/science.sqlite", "assets/gem_property_atlas.json", "assets/dictionary_local_facts.jsonl", "assets/identification_evidence.jsonl", "assets/thumbnails/", "assets/photos/")
               names = apk.namelist()
               assert not any(name.startswith(private_names) for name in names)
               for icon in ("ic_launcher.xml", "ic_launcher_round.xml"):

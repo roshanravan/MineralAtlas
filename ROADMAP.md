@@ -16,6 +16,6 @@
 | 0.5.4 | Color and Terminology. Hue, tone and saturation references, original scales and searchable glossary. |
 | 0.6.0 | Professional Gemology Core. Integrate and accept the complete approved core scope. |
 
-The creator rejected both prior v0.5.0 candidates. The corrected Foundation is the current acceptance gate. Later development, merges and public release require creator approval.
+The creator reported 28 passing Build 14 checks, zero failures and five untested checks. The creator authorized v0.5.1 Advanced Identification while the remaining dictionary coverage review stays open. Merges, public release and later milestones require creator approval.
 
 See the [approved core and provisional schedule](docs/GEMOLOGY_ROADMAP.md), [source integration report](docs/GEM_PROPERTY_ATLAS.md) and [v0.5.0 release notes](docs/RELEASE_0.5.0.md).

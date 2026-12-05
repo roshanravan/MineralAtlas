@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.1 Advanced Gemstone Identification
+
+- Use source-scoped observations from the private GIA manual, GIA charts and Gemmo.eu in the existing matcher.
+- Show supporting and conflicting readings, local citations, follow-up observations and Atlas links.
+- Pin the Atlas material column, add removable filters and share measured ranges with Identify and the SG calculator.
+
 ## v0.5.0 dictionary keyword verification · Build 14
 
 - Add an offline Android dictionary verification pipeline and standard-build regression baseline.
