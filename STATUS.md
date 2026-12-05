@@ -5,6 +5,8 @@
 The existing glossary route now uses the shared dictionary catalog. The local staging audit covers all 3,982 candidates. The current implementation ships 80 reviewed entries across existing content and new authoring. The remaining 3,950 staging candidates await editorial review. [Integration and acceptance report](docs/DICTIONARY_INTEGRATION.md)
 
 
+Internal checks passed 41 JVM tests, 11 Python tests and Android lint. Both signed debug variants passed asset isolation. The offline emulator verified the install over the prior candidate, the Aquamarine citation and profile round trip, the misnomer from global search and RI abbreviation lookup in the standard build.
+
 ## v0.5.0 Gemology Foundation
 
 The creator rejected the previous v0.5.0 implementation on physical-device review. The corrected candidate is version code 10 and implements the approved scope revision. The next milestone awaits creator acceptance.

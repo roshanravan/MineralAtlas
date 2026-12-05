@@ -37,3 +37,7 @@ The private staging package and historical definition text stay outside Git and 
 3. Follow Aquamarine to Beryl, return to the definition, open the existing Beryl profile and use its Dictionary entries section to return.
 4. Check contextual definition links in Identify, the private chart Atlas and the existing calculators. Verify legacy preferences, history, signing compatibility and private chart separation.
 5. Check the dictionary in Light, Dark, AMOLED and dynamic colors, with large text and in landscape. The result list and alphabet should remain scrollable.
+
+## Internal verification
+
+41 JVM tests, 11 Python tests, Android lint and both signed debug builds passed. The existing private SQLite, original photography and chart resource were preserved. Both APKs omit all dictionary staging members. Installation on the offline API 36 emulator preserved the populated personal, identification and weight-estimate stores byte for byte. The emulator verified Aquamarine attribution, bidirectional Beryl links, related-term back navigation, a misleading term from global search and RI abbreviation lookup in the standard build. No dictionary-only APK was released.

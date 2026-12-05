@@ -49,7 +49,8 @@ internal fun DictionaryScreen(repository: ScienceRepository, initial: String, op
                     }
                 }
             }
-            Text("${results.size} entries", Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium)
+            Text(if (results.size == 1) "1 entry" else "${results.size} entries",
+                Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium)
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             item { FilterChip(letter == null, { letter = null }, { Text("A–Z") }) }
