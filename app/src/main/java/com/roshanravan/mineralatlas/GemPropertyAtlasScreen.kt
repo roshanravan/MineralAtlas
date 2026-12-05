@@ -85,6 +85,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                 }
             }
             if (showFilters) {
+                DictionaryLink("Refractive index")
                 Text("Numerical ranges overlap the stated chart values. A blank endpoint leaves that side open.",
                     style = MaterialTheme.typography.bodySmall)
                 AtlasNumber.entries.forEach { property ->
@@ -201,6 +202,7 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
     }
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         HorizontalDivider()
+        DictionaryLink(material.name)
         Text("$source · Chart ${material.chart} · row ${material.row}", style = MaterialTheme.typography.labelMedium)
         if (material.aliases.isNotEmpty()) Text("Also found as ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }

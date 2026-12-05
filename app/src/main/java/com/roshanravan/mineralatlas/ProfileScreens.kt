@@ -81,6 +81,7 @@ private fun ProfileContent(
     onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
 ) {
     val mineral = profile.mineral
+    val dictionaryLinks = remember(mineral.name) { gemDictionary.forProfile(mineral.name) }
     LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
@@ -95,6 +96,9 @@ private fun ProfileContent(
             }
         }
         item {
+            if (dictionaryLinks.isNotEmpty()) ExpandableSection("Dictionary entries") {
+                dictionaryLinks.forEach { DictionaryLink(it.title) }
+            }
             TextButton(onClick = onCompare) { Text("Compare mineral") }
             profile.referenceIds.forEach { reference ->
                 val entity = repository.foundation.entities.getValue(reference)
@@ -156,6 +160,7 @@ private fun ProfileContent(
 
 @Composable
 private fun Property(field: ScientificField) {
+    DictionaryLink(field.label)
     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(field.label, modifier = Modifier.weight(.42f),
             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

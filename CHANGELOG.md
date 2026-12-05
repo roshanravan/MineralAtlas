@@ -1,5 +1,11 @@
 # Changelog
 
+## Dictionary work for the next full candidate
+
+- Replace the glossary presentation with a compact offline dictionary, ranked search, alphabet and category filters, and curated source and profile links.
+- Keep the historical staging archive and raw text outside APKs and Git.
+
+
 ## v0.5.0 corrected candidate
 
 - Add the offline private GIA Charts A and B Gem Property Atlas with searchable cards and configurable tables, numerical and categorical filters, source attribution, and links into existing profiles and Identify.

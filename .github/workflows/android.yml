@@ -59,6 +59,11 @@ jobs:
               assert not any(name.startswith(private_names) for name in names)
               for icon in ("ic_launcher.xml", "ic_launcher_round.xml"):
                   assert any(name.startswith("res/mipmap-anydpi") and name.endswith("/" + icon) for name in names)
+              assert not any(name.rsplit("/", 1)[-1] in {
+                  "dictionary_private.sqlite", "candidate_index.csv", "source_pages.json",
+                  "stats.json", "unassigned_lines.json", "extract_reference.py",
+                  "MineralAtlas-Dictionary-Private-Staging-v0.1.zip",
+              } for name in names)
               assert apk.testzip() is None
           PY
       - name: Upload synthetic-data-safe debug APK

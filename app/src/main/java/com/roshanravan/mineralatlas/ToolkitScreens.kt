@@ -30,7 +30,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     Elements("Periodic Table", "Browse all 118 elements and find minerals by composition"),
     Crystals("Crystal Systems", "Compare unit cells and symmetry"),
     Optics("Optical Properties", "Review optical properties and terminology"),
-    Glossary("Gemological Glossary", "Look up mineralogical and gemological terms")
+    Glossary("Gem & Mineral Dictionary", "Look up mineralogical and gemological terms")
 }
 
 @Composable
@@ -102,6 +102,7 @@ internal fun SelectionContainerText(value: String) {
 
 @Composable
 internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit) = ToolPage {
+    DictionaryLink("Specific gravity")
     var air by rememberSaveable { mutableStateOf("") }
     var wet by rememberSaveable { mutableStateOf("") }
     var liquid by rememberSaveable { mutableStateOf("1.000") }
@@ -136,6 +137,7 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit) 
 
 @Composable
 internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) -> Unit) = ToolPage {
+    DictionaryLink("Birefringence")
     var low by rememberSaveable { mutableStateOf("") }
     var high by rememberSaveable { mutableStateOf("") }
     Numeric("Lowest measured RI", low) { low = it }

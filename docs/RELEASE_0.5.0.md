@@ -25,3 +25,7 @@ The private build contains the GIA projection, legacy SQLite and existing photog
 7. Confirm the standard APK does not display private chart records.
 
 The corrected release remains pending creator acceptance. Earlier PRs remain independent review checkpoints.
+
+## Dictionary acceptance addition
+
+The next full candidate integrates the Gem & Mineral Dictionary through the existing glossary route. See the [staging audit, scientific limitations and acceptance checks](DICTIONARY_INTEGRATION.md).
