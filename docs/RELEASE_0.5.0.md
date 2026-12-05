@@ -29,3 +29,5 @@ The corrected release remains pending creator acceptance. Earlier PRs remain ind
 ## Dictionary acceptance addition
 
 The next full candidate integrates the Gem & Mineral Dictionary through the existing glossary route. See the [staging audit, scientific limitations and acceptance checks](DICTIONARY_INTEGRATION.md).
+
+The [v0.3 dictionary audit and acceptance checks](DICTIONARY_V03.md) extend the dictionary integration for the next full candidate.

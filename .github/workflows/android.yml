@@ -62,6 +62,8 @@ jobs:
               assert not any(name.rsplit("/", 1)[-1] in {
                   "dictionary_private.sqlite", "candidate_index.csv", "source_pages.json",
                   "stats.json", "unassigned_lines.json", "extract_reference.py",
+                  "consolidated_index.csv", "appendix_index.csv", "extract_v03.py",
+                  "MineralAtlas-Dictionary-Private-Staging-v0.3.zip",
                   "MineralAtlas-Dictionary-Private-Staging-v0.1.zip",
               } for name in names)
               assert apk.testzip() is None

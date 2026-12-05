@@ -1,5 +1,10 @@
 # Development status
 
+## Dictionary v0.3
+
+The three-source staging inventory was structurally checked. The shared production dictionary now has 92 primary terms and 94 meanings. Local validation passed 44 JVM tests, 11 Python tests, Android lint and both internal builds. Comprehensive editorial validation remains open. [Audit and acceptance](docs/DICTIONARY_V03.md)
+
+
 ## Dictionary integration in progress
 
 The existing glossary route now uses the shared dictionary catalog. The local staging audit covers all 3,982 candidates. The current implementation ships 80 reviewed entries across existing content and new authoring. The remaining 3,950 staging candidates await editorial review. [Integration and acceptance report](docs/DICTIONARY_INTEGRATION.md)
