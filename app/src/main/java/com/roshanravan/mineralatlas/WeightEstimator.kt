@@ -8,8 +8,18 @@ internal const val CARMONA = "https://www.gia.edu/gems-gemology/fall-1998-estima
 internal enum class Outline { Round, Oval, Cushion, Rectangle, Square, Pear, Marquise, Heart, Triangle, Octagon, Hexagon, Kite, Shield, Custom }
 internal enum class CutStyle { Brilliant, Step, Mixed, Historic, Cabochon, Bead, Pearl, Other }
 internal enum class WeightMethod(val label: String) {
-    Published("Published empirical coefficient"), Sphere("Spherical volume approximation"),
-    Ellipsoid("Ellipsoidal volume approximation"), Unverified("Calculation method unverified")
+    Published("Carmona empirical coefficient"),
+    AppraisalCabochon("GIA appraisal cabochon coefficient"),
+    AppraisalDiamond("GIA appraisal diamond coefficient"), Sphere("Spherical volume approximation"),
+    Ellipsoid("Ellipsoidal volume approximation"), Unverified("Calculation method unverified");
+
+    val correctionRange: ClosedFloatingPointRange<Double>?
+        get() = when (this) {
+            Published -> -25.0..40.0
+            AppraisalCabochon -> 0.0..6.0
+            AppraisalDiamond -> 0.0..10.0
+            else -> null
+        }
 }
 
 internal enum class EstimatorCut(
@@ -52,7 +62,13 @@ internal enum class EstimatorCut(
     Bead("Spherical bead", Outline.Round, CutStyle.Bead, method = WeightMethod.Sphere),
     Pearl("Spherical pearl", Outline.Round, CutStyle.Pearl, method = WeightMethod.Sphere),
     OvalPearl("Oval pearl", Outline.Oval, CutStyle.Pearl, method = WeightMethod.Ellipsoid),
-    Custom("Other or custom shape", Outline.Custom, CutStyle.Other);
+    Custom("Other or custom shape", Outline.Custom, CutStyle.Other),
+    DiamondRound("Diamond round brilliant", Outline.Round, CutStyle.Brilliant, .0061, WeightMethod.AppraisalDiamond),
+    DiamondOval("Diamond oval brilliant", Outline.Oval, CutStyle.Brilliant, .0062, WeightMethod.AppraisalDiamond),
+    AppraisalRoundCab("Round cabochon · GIA appraisal", Outline.Round, CutStyle.Cabochon, .0026, WeightMethod.AppraisalCabochon),
+    AppraisalOvalCab("Oval cabochon · GIA appraisal", Outline.Oval, CutStyle.Cabochon, .0026, WeightMethod.AppraisalCabochon),
+    ShallowRoundCab("Shallow round cabochon · GIA appraisal", Outline.Round, CutStyle.Cabochon, .0029, WeightMethod.AppraisalCabochon),
+    ShallowOvalCab("Shallow oval cabochon · GIA appraisal", Outline.Oval, CutStyle.Cabochon, .0029, WeightMethod.AppraisalCabochon);
 
     val diameterBased get() = outline == Outline.Round
     val faceted get() = when (style) {
@@ -85,18 +101,24 @@ internal fun estimateWeight(cut: EstimatorCut, spec: WeightSpec): WeightResult {
         return invalid("The spherical model requires one diameter for all three axes.")
     if (cut.method == WeightMethod.Ellipsoid && depth > length)
         return invalid("Use the longest axis as length for the ellipsoidal model.")
-    if (cut.method == WeightMethod.Published && correction !in -25.0..40.0)
-        return invalid("The combined manual profile adjustment must be between −25% and +40%.")
-    if (cut.method != WeightMethod.Published && correction != 0.0)
-        return invalid("Profile adjustments apply only to published empirical estimates.")
+    val allowed = cut.method.correctionRange ?: (0.0..0.0)
+    if (correction !in allowed)
+        return invalid("The selected method permits a correction from ${allowed.start} to ${allowed.endInclusive}%.")
+    if (cut.method == WeightMethod.AppraisalDiamond && correction != 0.0 && correction !in 2.0..4.0 && correction !in 5.0..10.0)
+        return invalid("Enter 0%, 2–4% or 5–10%, as appropriate for the measured girdle.")
+    if (cut.method == WeightMethod.AppraisalCabochon && correction != 0.0 && correction !in 2.0..6.0)
+        return invalid("Enter 0% or a 2–6% correction for a bulging profile.")
     if (sgRange != null && (sgRange.low > sg || sgRange.high < sg || sgRange.low <= 0 || sgRange.high > 30 ||
             !sgRange.low.isFinite() || !sgRange.high.isFinite()))
         return invalid("The SG interval must be valid and contain the selected value.")
     val coefficient = cut.coefficient ?: (PI / 1200.0)
-    val base = length * width * depth * sg * coefficient
+    val diamondModel = cut.method == WeightMethod.AppraisalDiamond
+    val averageDiameter = (length + width) / 2
+    val base = if (diamondModel) averageDiameter * averageDiameter * depth * coefficient
+        else length * width * depth * sg * coefficient
     val final = base * (1 + correction / 100)
     if (!positive(final)) return invalid("The calculated weight is outside the supported range.")
-    val range = sgRange?.takeIf { it.low != it.high }?.let { Interval(final * (it.low / sg), final * (it.high / sg)) }
+    val range = sgRange?.takeIf { !diamondModel && it.low != it.high }?.let { Interval(final * (it.low / sg), final * (it.high / sg)) }
     return WeightResult.Valid(WeightEstimate(base, final, final * .2, range))
 }
 
@@ -146,6 +168,14 @@ internal val weightMethodSources = mapOf(
     WeightMethod.Published to GemSource("Estimating Weights of Mounted Colored Stones", "Charles I. Carmona",
         "Fall 1998", CARMONA, "Outline coefficients and profile-adjustment method", "Published empirical model",
         "Calibrated stones and specified outlines. Outline and profile departures require judgment."),
+    WeightMethod.AppraisalCabochon to GemSource("Gems and Jewelry Appraising · Weight Estimation Formulas, p. 176",
+        "GIA formula reproduced in the appraisal reference", "1988", "",
+        "Single domes. Separate normal and shallow coefficients.", "Published empirical model",
+        "Manual bulge correction is capped at 6%. Double domes and sugarloaf profiles are excluded."),
+    WeightMethod.AppraisalDiamond to GemSource("Gems and Jewelry Appraising · Weight Estimation Formulas, p. 176",
+        "GIA formula reproduced in the appraisal reference", "1988", "",
+        "Round and oval diamond. Diameter is averaged for ovals.", "Published empirical model",
+        "Baseline represents a thin-to-medium girdle. The supplied thicker-girdle bands are +2–4% and +5–10%."),
     WeightMethod.Sphere to GemSource("Sphere and ellipsoid volume", "OpenStax", "2016",
         "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
         "Sphere V = πD³/6. Uniform density and SG-to-density convention for mass.", "Approximate geometric model",
@@ -158,7 +188,9 @@ internal val weightMethodSources = mapOf(
 
 internal fun weightInput(fields: Map<WeightField, String>, cut: EstimatorCut, gem: EstimatorGem?): WeightResult {
     if (cut.method == WeightMethod.Unverified) return WeightResult.Invalid("Calculation method unverified for this cut.")
-    if (cut.method == WeightMethod.Published && gem?.species == "Diamond")
+    if (cut.method == WeightMethod.AppraisalDiamond && gem != null && gem.species != "Diamond")
+        return WeightResult.Invalid("Use the diamond appraisal formula only for diamond.")
+    if (cut.method in setOf(WeightMethod.Published, WeightMethod.AppraisalCabochon) && gem?.species == "Diamond")
         return WeightResult.Invalid("This published coefficient is for colored stones. A diamond-specific estimate is unavailable for the selected cut.")
     fun number(field: WeightField) = parseWeightNumber(fields[field].orEmpty())
     val length = number(WeightField.Length) ?: return WeightResult.Invalid("Enter the length or diameter in millimeters.")
@@ -171,12 +203,12 @@ internal fun weightInput(fields: Map<WeightField, String>, cut: EstimatorCut, ge
         return WeightResult.Invalid("Enter positive diameters up to 1,000 mm.")
     val depth = if (cut.method == WeightMethod.Sphere) average else number(WeightField.Depth)
         ?: return WeightResult.Invalid("Enter total depth in millimeters.")
-    val sg = number(WeightField.Sg) ?: return WeightResult.Invalid("Enter specific gravity or choose a sourced gemstone.")
-    val adjustment = if (cut.method == WeightMethod.Published && fields[WeightField.Advanced] == "true") {
+    val sg = if (cut.method == WeightMethod.AppraisalDiamond) 1.0 else number(WeightField.Sg) ?: return WeightResult.Invalid("Enter specific gravity or choose a sourced gemstone.")
+    val adjustment = if (cut.method.correctionRange != null && fields[WeightField.Advanced] == "true") {
         val field = fields[WeightField.Correction]
         if (field.isNullOrBlank()) 0.0 else parseWeightNumber(field)
             ?: return WeightResult.Invalid("Enter a valid signed percentage for the manual adjustment.")
     } else 0.0
     return estimateWeight(cut, WeightSpec(average, if (cut.diameterBased) average else width, depth, sg, adjustment,
-        gem?.sg?.takeUnless { fields[WeightField.SgOverride] == "true" }))
+        gem?.sg?.takeUnless { fields[WeightField.SgOverride] == "true" || cut.method == WeightMethod.AppraisalDiamond }))
 }

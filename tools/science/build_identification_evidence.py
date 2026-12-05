@@ -11,6 +11,19 @@ OPTICS = {"U": "uniaxial", "B": "biaxial"}
 SIGNS = {"+": "positive", "-": "negative"}
 LIMITS = {"RefractiveIndex": (1, 5), "SpecificGravity": (.1, 30), "Birefringence": (0, 4),
           "Hardness": (1, 10), "Dispersion": (0, 1)}
+# First data columns checked against the source PDF. A page guard prevents an
+# extraction revision from silently assigning an identity to a different row.
+REVIEWED_HEADINGS = {
+    31: (106, "Zoisite", "Tanzanite"), 46: (113, "Quartz", "Ametrine"),
+    60: (127, "Jadeite", "Lavender jadeite"), 68: (130, "Gilson imitation coral", ""),
+    69: (131, "Chalcedony", ""), 77: (135, "Opal", ""),
+    200: (230, "Azurmalachite", ""), 270: (290, "Nephrite", ""),
+    298: (318, "Grossular", ""), 302: (319, "Spodumene", ""),
+    307: (321, "Beryl", "Goshenite"), 317: (326, "Fluorite", ""),
+    320: (330, "Synthetic cubic zirconia", ""), 323: (331, "Nephrite", ""),
+    350: (353, "Sillimanite", "Cat’s-eye sillimanite"), 374: (371, "Jadeite", ""),
+    379: (373, "Horn", ""), 431: (419, "Andradite", "Iridescent andradite garnet"),
+}
 REACTIONS = {"SR": "single refraction", "DR": "double refraction", "AGG": "aggregate"}
 FEATURES = {
     "Absorption": ("absorption band", "absorption line"),
@@ -26,6 +39,12 @@ def numeric(value, prop):
     if value is None:
         return None
     text = str(value).strip()
+    domain = LIMITS[prop]
+    asymmetric = re.fullmatch(rf"({NUMBER})(?:\s+to\s+({NUMBER}))?\s*\(\+({NUMBER})\s*/\s*-({NUMBER})\)", text)
+    if asymmetric:
+        first, last, upper, lower = asymmetric.groups()
+        low, high = float(first) - float(lower), float(last or first) + float(upper)
+        return [round(low, 6), round(high, 6)] if domain[0] <= low <= high <= domain[1] else None
     match = re.fullmatch(rf"({NUMBER})(?:\s*(to|[-–]|\s*\(\+/-)\s*({NUMBER})\)?)?(?:\s*\([^()]*\))?", text)
     if not match:
         return None
@@ -151,7 +170,24 @@ def main():
                 evidence(fields, prop, terms=sorted(terms), support_only=True)
                 accepted = bool(terms)
             audit.append(("GIA field", field["rowid"], field["field"], "normalized" if accepted else "retained for source review"))
-        output("GIA manual", row["rowid"], row["species_raw"], row["variety_raw"], fields, citation, str(scope))
+        species, variety = row["species_raw"], row["variety_raw"]
+        heading = REVIEWED_HEADINGS.get(row["rowid"])
+        if heading:
+            assert heading[0] == scope[0] and not species
+            _, species, variety = heading
+            audit.append(("GIA heading review", row["rowid"], str(scope), "species or material confirmed against PDF"))
+        if (variety or "").strip().lower() in {"not required", "none", "not applicable"}:
+            variety = ""
+            audit.append(("GIA variety review", row["rowid"], str(scope), "source field has no variety designation"))
+        output("GIA manual", row["rowid"], species, variety, fields, citation, str(scope))
+        designation = {9: (92, "Ruby", "red"), 89: (149, "Sapphire", "blue")}.get(row["rowid"])
+        if designation:
+            page, name, hue = designation
+            assert scope[0] == page and species == "Corundum"
+            qualified = [dict(item, supportOnly=True) for item in fields]
+            evidence(qualified, "Color", terms=[hue], support_only=True)
+            output("GIA conditional variety", 30000 + row["rowid"], species, name, qualified,
+                   citation + f" · qualified {hue} corundum designation", str(scope))
     for row in source.execute("select rowid,field from gia_profile_fields order by rowid"):
         if row["rowid"] not in accounted:
             audit.append(("GIA field", row["rowid"], row["field"], "profile association unresolved"))

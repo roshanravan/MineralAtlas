@@ -65,7 +65,9 @@ internal data class IdentificationRecord(
     val additional: Map<Diagnostic, List<RecordedProperty>> = emptyMap(),
     val profileId: Long? = mineral.id.takeIf { it > 0 },
     val species: String? = null,
-    val atlasIds: Set<String> = emptySet()
+    val atlasIds: Set<String> = emptySet(),
+    val gemReference: Boolean = false,
+    val requiredGemHue: Set<String> = emptySet()
 ) {
     fun references(property: Diagnostic) = listOfNotNull(fields[property]) + additional[property].orEmpty()
 }
@@ -118,13 +120,18 @@ internal data class IdentificationResult(val record: IdentificationRecord, val e
             supportedWeight * 5 >= totalWeight * 6 -> Agreement.Good
         else -> Agreement.Partial
     }
+    val diagnosticSupport = evidence.count { it.property in varietyDiagnostics &&
+        (it.status == MatchStatus.Exact || it.status == MatchStatus.Partial) }
     val lowEvidence = agreement == Agreement.Insufficient ||
         (agreement == Agreement.Mixed && (matches + partial < 2 || score <= 0))
     val quality = agreement.label
 }
 
+private val varietyDiagnostics = setOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence,
+    Diagnostic.SpecificGravity, Diagnostic.OpticalCharacter, Diagnostic.Refraction, Diagnostic.Absorption, Diagnostic.OpticSign)
+
 internal fun identify(
-    records: List<IdentificationRecord>, observations: Map<Diagnostic, Observation>, strict: Boolean
+    records: List<IdentificationRecord>, observations: Map<Diagnostic, Observation>, strict: Boolean, mode: IdentifyMode = IdentifyMode.Quick
 ): List<IdentificationResult> {
     if (observations.isEmpty()) return emptyList()
     return records.mapNotNull { record ->
@@ -160,9 +167,15 @@ internal fun identify(
             PropertyMatch(property, observation, (support ?: conflicts ?: references.firstOrNull())?.first, status, references)
         }
         val candidate = IdentificationResult(record, evidence)
-        if ((strict && candidate.conflicts > 0) || candidate.agreement == Agreement.Incompatible) null else candidate
+        val selectedHue = (observations[Diagnostic.Color] as? Observation.Terms)?.values.orEmpty()
+        val conditionMet = record.requiredGemHue.isEmpty() || (selectedHue.isNotEmpty() &&
+            selectedHue.all { it in record.requiredGemHue } && candidate.diagnosticSupport >= 2 && candidate.conflicts == 0)
+        if ((strict && candidate.conflicts > 0) ||
+            (candidate.agreement == Agreement.Incompatible && mode != IdentifyMode.Gemology) ||
+            (mode == IdentifyMode.Gemology && !conditionMet)) null else candidate
     }.sortedWith(compareBy<IdentificationResult> { it.lowEvidence }.thenBy { it.agreement.ordinal }
         .thenByDescending { it.score }.thenBy { it.conflicts }.thenByDescending { it.comparable }.thenByDescending { it.matches }
+        .thenByDescending { mode == IdentifyMode.Gemology && it.record.gemReference }
         .thenBy { normalizeQuery(it.record.mineral.name) }.thenBy { it.record.mineral.id })
 }
 

@@ -225,7 +225,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             }
         }
     ) { padding ->
-        CompositionLocalProvider(LocalDictionaryStore provides repository.dictionary, LocalDictionaryNavigation provides { entry ->
+        CompositionLocalProvider(LocalDictionaryStore provides repository.dictionary,
+            LocalCutNavigation provides { id -> openTool(Toolkit.CutLibrary, id) }, LocalDictionaryNavigation provides { entry ->
             nav.navigate("tool/${Toolkit.Glossary.name}?value=${Uri.encode(entry.title + "\n" + entry.id)}")
         }) {
         NavHost(nav, startDestination = Destination.Discover.name,
@@ -237,6 +238,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
                 IdentificationScreen(repository, identificationHistory, preferences,
+                    onMode = { mode -> personal.update { it.copy(identifyMode = mode) } },
                     onLayout = { layout -> personal.update { it.copy(layout = layout) } },
                     onFavorite = { id -> personal.update { it.withFavorite(id) } },
                     onOpen = ::open, onCompare = ::compare, onAtlas = { id -> atlasSelection = id; openAtlas() },
@@ -244,12 +246,16 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onTransferHandled = { transferredReading = null })
             }
             composable(Destination.Tools.name) {
-                ToolkitMenu { openTool(it) }
+                ToolkitMenu(preferences.toolPins, { pins -> personal.update { it.copy(toolPins = pins) } }) { openTool(it) }
             }
             composable(COLLECTION) { Collection(repository, preferences, ::open, ::compare) }
             composable(GEMOLOGY) {
                 GemologyHome(
-                    openAtlas = ::openAtlas, openIdentify = { goTo(Destination.Identify) }, openTool = { openTool(it) }
+                    preferences.gemologyPins, { pins -> personal.update { it.copy(gemologyPins = pins) } },
+                    openAtlas = ::openAtlas, openIdentify = {
+                        personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
+                        goTo(Destination.Identify)
+                    }, openTool = { openTool(it) }
                 )
             }
             composable(FOUNDATION_SEARCH) {
@@ -280,8 +286,21 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     Toolkit.Birefringence -> BirefringenceTool(onTransfer = {
                         transfer(Diagnostic.Birefringence, Interval(it, it))
                         goTo(Destination.Identify)
-                    }, onLookup = { openTool(Toolkit.Index, it.toString()) })
-                    Toolkit.Carats -> ProfessionalWeightTool(repository, ::open)
+                    }, onLookup = { openTool(Toolkit.Index, it.toString()) },
+                        onAtlas = { filterAtlas(mapOf(AtlasNumber.Birefringence to Interval(it, it))) })
+                    Toolkit.Carats, Toolkit.Cabochon -> ProfessionalWeightTool(repository, ::open,
+                        cabochonOnly = screen.arguments?.getString("name") == Toolkit.Cabochon.name,
+                        onCutReference = { openTool(Toolkit.CutLibrary, it.name) })
+                    Toolkit.Calibrated -> CalibratedWeightTool()
+                    Toolkit.ReverseWeight -> ReverseWeightTool(repository, ::open)
+                    Toolkit.Parcel -> ParcelTool()
+                    Toolkit.CriticalAngle -> CriticalAngleTool({ index ->
+                        transfer(Diagnostic.RefractiveIndex, Interval(index, index))
+                        goTo(Destination.Identify)
+                    }, { filterAtlas(mapOf(AtlasNumber.RI to Interval(it, it))) })
+                    Toolkit.RingSize -> RingSizeTool()
+                    Toolkit.ColorReference -> ColorLab(repository, ::openReference)
+                    Toolkit.CutLibrary -> CutLibrary(value)
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

@@ -228,7 +228,7 @@ internal fun ColorLab(repository: ScienceRepository, onReference: (String) -> Un
     var selected by rememberSaveable { mutableStateOf("gem.aquamarine") }
     val catalog = repository.foundation
     val gems = listOf("gem.aquamarine","gem.ruby","gem.tanzanite")
-    val hueColors = remember { (0..12).map { Color.hsl((it * 30f) % 360f,.85f,.50f) } }
+
     val modifiers = listOf("Red","Orange","Yellow","Yellowish green","Green","Bluish green",
         "Greenish blue","Blue","Violet","Purplish violet","Purple","Purplish red")
     val description = modifiers[((hue + 15) / 30).toInt()%12]
@@ -247,9 +247,28 @@ internal fun ColorLab(repository: ScienceRepository, onReference: (String) -> Un
         TextButton(enabled=pins.size<9,onClick={ pins += floatArrayOf(hue,saturation,tone) }) { Text("Pin color") }
         if (pins.isNotEmpty()) TextButton(onClick={ pins=pins.copyOf(pins.size-3) }) { Text("Remove last pin") }
     }
-    GraphicScale("Hue",hue,359f,hueColors) { hue=it }
-    GraphicScale("Tone · dark to light",tone,1f,listOf(Color.Black,Color.hsl(hue,saturation,.5f),Color.White)) { tone=it }
-    GraphicScale("Saturation · weak to strong",saturation,1f,listOf(Color.hsl(hue,0f,tone),Color.hsl(hue,1f,tone))) { saturation=it }
+    ToolChoice("Hue family", modifiers.indices.toList(), ((hue + 15) / 30).toInt() % 12, { modifiers[it] }) { hue = it * 30f }
+    val tones = listOf("Very dark" to .18f, "Dark" to .31f, "Medium" to .48f, "Light" to .65f, "Very light" to .81f)
+    val strengths = listOf("Grayish" to .13f, "Weak" to .32f, "Moderate" to .49f, "Strong" to .65f, "Vivid" to .87f)
+    Text("Tone progression · lightness", style = MaterialTheme.typography.titleSmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        tones.forEach { (label, value) ->
+            FilterChip(tone == value, { tone = value }, { Text(label) }, leadingIcon = {
+                Box(Modifier.size(18.dp).background(Color.hsl(hue, saturation, value), MaterialTheme.shapes.small))
+            })
+        }
+    }
+    Text("Saturation progression · strength of hue", style = MaterialTheme.typography.titleSmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        strengths.forEach { (label, value) ->
+            FilterChip(saturation == value, { saturation = value }, { Text(label) }, leadingIcon = {
+                Box(Modifier.size(18.dp).background(Color.hsl(hue, value, tone), MaterialTheme.shapes.small))
+            })
+        }
+    }
+    DictionaryLink("Hue")
+    DictionaryLink("Tone")
+    DictionaryLink("Saturation")
     ToolChoice("Gemstone context",gems,selected,{ catalog.entities.getValue(it).name }) { selected=it }
     val context = when (selected) {
         "gem.ruby" -> "Ruby is red corundum. The reference includes specimen-dependent chromium absorption."
@@ -258,5 +277,5 @@ internal fun ColorLab(repository: ScienceRepository, onReference: (String) -> Un
     }
     Text(context,style=MaterialTheme.typography.bodySmall)
     TextButton(onClick={ onReference(selected) }) { Text("Open gemstone reference") }
-    Text("Screen-color model. Hue labels are illustrative, and tone and saturation are HSL controls. Display and lighting affect perception. No gemological grade is assigned.")
+    Text("Illustrative comparison swatches. Display calibration, illumination and viewing conditions affect appearance. The steps have no calibrated measurement or laboratory grade.")
 }

@@ -5,7 +5,7 @@ import androidx.core.content.edit
 import java.util.Base64
 
 internal enum class WeightField {
-    Gem, Cut, Length, Width, Depth, Sg, Correction, DiameterPair, Advanced, Girdle, Bulge, Crown, Culet, Dome, Base, Notes, SgOverride
+    Gem, Cut, Length, Width, Depth, Sg, Correction, DiameterPair, Advanced, Girdle, Bulge, Crown, Culet, Dome, Base, Notes, SgOverride, CalculationKind
 }
 
 internal data class SavedWeight(val id: Long, val time: Long, val fields: Map<WeightField, String>, val carats: Double)
