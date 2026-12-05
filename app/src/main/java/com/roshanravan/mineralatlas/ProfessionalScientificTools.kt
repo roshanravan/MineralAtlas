@@ -176,7 +176,7 @@ internal fun ParcelTool() {
 @Composable
 internal fun RingSizeTool() {
     val data = rememberProfessionalData()
-    var system by rememberSaveable { mutableStateOf(0) }
+    var system by rememberSaveable { mutableIntStateOf(0) }
     var value by rememberSaveable { mutableStateOf("") }
     val labels = listOf("US / Canada", "UK / Australia", "Switzerland", "Asia (source column)", "Diameter (mm)", "Circumference (mm)")
     val rows = data?.rings.orEmpty()

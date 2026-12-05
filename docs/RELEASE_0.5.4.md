@@ -13,7 +13,7 @@ The GIA manual projection now includes 454 source profiles and two conditional C
 ## Tools and source assumptions
 
 - Gemology and Tools each have a pinned section. Manage pins to add, remove, reorder or restore defaults. The two arrays use existing route IDs and separate preference keys.
-- The gemstone and cabochon estimators share the same calculator and history. The GIA appraisal methods includes its own normal and shallow dome methods and round or oval diamond methods. The original Carmona methods stay separately available. GIA diamond coefficients already encode the material and are not multiplied by SG.
+- The gemstone and cabochon estimators share the same calculator and history. The GIA appraisal methods include its own normal and shallow dome methods and round or oval diamond methods. The original Carmona methods stay separately available. GIA diamond coefficients already encode the material and are not multiplied by SG.
 - Reverse Weight solves total depth with the chosen colored-stone formula. Parcel totals Count × carats per stone for each group and saves to the existing weight history.
 - The private calibrated reference includes 504 numeric appraisal rows. They are reported table values with applicability limits. The private ring converter contains 43 source-chart rows. It preserves blanks, identifies the source row and uses nearest correspondence only for measured dimensions.
 - Critical Angle uses arcsin(n₂/n₁) measured from the normal. The SG, birefringence and RI tools transfer readings through the existing Atlas and Identify routes.

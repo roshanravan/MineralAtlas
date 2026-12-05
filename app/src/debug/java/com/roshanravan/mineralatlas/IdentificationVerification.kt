@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.ContextWrapper
 import android.os.Bundle
+import androidx.core.content.edit
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 
@@ -84,7 +85,7 @@ class IdentificationVerification : Instrumentation() {
                         super.getSharedPreferences("v054_instrumentation_$name", mode)
                 }
                 val prefs = preferencesContext.getSharedPreferences("atlas_personal", 0)
-                prefs.edit().clear().putString("dictionary_bookmarks", "[\"diamond\"]").putString("layout", "Grid").apply()
+                prefs.edit { clear(); putString("dictionary_bookmarks", "[\"diamond\"]"); putString("layout", "Grid") }
                 val profile = PreferencesRepository(preferencesContext)
                 check(profile.state.value.identifyMode == IdentifyMode.Quick)
                 check(profile.state.value.gemologyPins == PinSurface.Gemology.defaults)
@@ -95,7 +96,7 @@ class IdentificationVerification : Instrumentation() {
                 check(persisted.gemologyPins == listOf(Toolkit.RingSize, Toolkit.Gravity))
                 check(persisted.toolPins == listOf(Toolkit.Calibrated) && persisted.identifyMode == IdentifyMode.Mineralogy)
                 check(persisted.dictionaryBookmarks == setOf("diamond") && persisted.layout == BrowseLayout.Grid)
-                prefs.edit().clear().apply()
+                prefs.edit { clear() }
                 JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
                     .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
                     .put("quartzGemologyRank", quartzScope.indexOfFirst { it.record.mineral.name == "Quartz" } + 1)
