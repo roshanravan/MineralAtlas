@@ -2,7 +2,7 @@
 
 ## v0.5.4 Professional Gemology Laboratory
 
-The creator verified the Build 15 Corundum replay and authorized the combined Build 16 candidate. The approved laboratory modules share the existing offline engine, estimator and navigation. The offline replay ranked Corundum first, Ruby second with its species link, and Quartz first in the focused gemstone scope. Pin migration and an emulator process restart preserved the ordered layouts. Fifty JVM tests, 20 Python tests and Android lint passed. The scientific audit retains unresolved GIA and dictionary candidates, and the cut artwork manifest is ready for a validated graphics package. [Release notes and physical-device checklist](docs/RELEASE_0.5.4.md)
+The creator verified the Build 15 Corundum replay and authorized the combined Build 16 candidate. The approved laboratory modules share the existing offline engine, estimator and navigation. The offline replay ranked Corundum first, Ruby second with its species link, and Quartz third in the focused gemstone scope after same-name reconciliation. Pin migration and an emulator process restart preserved the ordered layouts. Fifty JVM tests, 20 Python tests and Android lint passed. The scientific audit retains unresolved GIA and dictionary candidates, and the cut artwork manifest is ready for a validated graphics package. [Release notes and physical-device checklist](docs/RELEASE_0.5.4.md)
 
 ## v0.5.1 Advanced Gemstone Identification
 
