@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 dictionary scientific presentation · Build 13
+
+- Replace the online source action with expandable offline bibliographic references and retain Copy, Share and Bookmark.
+- Read structured scientific properties directly from the existing mineral catalog and cite scoped GIA chart values separately.
+- Distinguish direct name, related-term and definition matches. Give Bort and Carbonado their own entries and preserve historical search names.
+
 ## v0.5.0 private mineral dictionary integration
 
 - Add a private, provenance-labeled search projection covering all 4,144 mineral profiles and 949 legacy names.

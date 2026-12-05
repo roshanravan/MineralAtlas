@@ -1,5 +1,9 @@
 # Development status
 
+## Supplemental dictionary acceptance
+
+Build 13 adds offline references, structured scientific properties and explicit search match labels. Physical-device acceptance remains open. [Scientific presentation and acceptance checklist](docs/DICTIONARY_SCIENTIFIC_PRESENTATION.md)
+
 ## Authorized local mineral dictionary
 
 Build 12 indexes all local private mineral profiles and legacy names. The new research checkpoint separates scientific eligibility from source expression. [Integration and scope](docs/DICTIONARY_LOCAL_FACTS.md)

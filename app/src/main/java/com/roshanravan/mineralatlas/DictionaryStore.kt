@@ -10,7 +10,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-internal data class DictionaryHit(val id: String, val title: String, val category: DictionaryCategory, val status: DictionaryStatus)
+internal data class DictionaryHit(val id: String, val title: String, val category: DictionaryCategory, val status: DictionaryStatus,
+    val match: String? = null)
 internal data class DictionaryPage(val total: Int, val rows: List<DictionaryHit>)
 internal data class DictionaryQuery(val text: String = "", val category: DictionaryCategory? = null,
     val letter: Char? = null, val status: DictionaryStatus? = null, val bookmarks: Set<String>? = null)
@@ -21,7 +22,7 @@ private fun dictionaryReferenceName(context: Context): String =
     else "dictionary-reference-public.sqlite"
 
 internal class DictionaryStore(private val context: Context) :
-    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 4) {
+    SQLiteOpenHelper(context, dictionaryReferenceName(context), null, 5) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE term (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, status TEXT NOT NULL, initial TEXT NOT NULL, detail TEXT NOT NULL)")
         db.execSQL("CREATE INDEX term_filter ON term(status, initial, id)")
@@ -40,7 +41,8 @@ internal class DictionaryStore(private val context: Context) :
                 source = "https://iupac.org/what-we-do/periodic-table-of-elements/")
         }
         val curated = (reviewed + chemicalTerms + context.resources.openRawResource(R.raw.dictionary_fundamentals)
-            .bufferedReader().use { readDictionaryFundamentals(it.lineSequence()).toList() }).associateBy { it.id }.toMutableMap()
+            .bufferedReader().use { readDictionaryFundamentals(it.lineSequence()).toList() }).associateBy { it.id }.mapValues { (_, entry) -> entry.enrichPresentation() }.toMutableMap()
+        dictionaryMaterialForms.forEach { curated[it.id] = it }
         val privateInput = try {
             context.assets.open("dictionary_local_facts.jsonl")
         } catch (_: java.io.FileNotFoundException) {
@@ -51,19 +53,21 @@ internal class DictionaryStore(private val context: Context) :
                 val row = JSONObject(line)
                 val title = row.getString("title")
                 val candidate = curated[dictionaryKey(title)]
-                val legacyNames = row.strings("aliases")
+                val historicalNames = row.strings("aliases").filterNot { name ->
+                    title.equals("Diamond", true) && dictionaryKey(name) in setOf("bort", "carbonado")
+                }
+                val citation = DictionaryCitation("Pocket Minerals", "Historical mineral catalog", emptyList())
                 val facts = row.strings("facts").joinToString(" ")
-                val note = "Source: local MineralAtlas legacy catalog profile ${row.getLong("id")}. Recorded values retain their source scope. Legacy names are search references and may have other meanings."
                 if (candidate != null && title in candidate.profiles) {
                     curated[candidate.id] = candidate.copy(
-                        aliases = (candidate.aliases + legacyNames).distinct(),
-                        note = listOfNotNull(candidate.note, facts.takeIf(String::isNotEmpty), note).joinToString(" ")
+                        historicalNames = historicalNames, indexText = facts,
+                        citations = (candidate.citations + citation).distinct()
                     )
                 } else {
                     insertEntry(db, DictionaryEntry(title,
-                        facts.ifEmpty { "Consult the linked local mineral profile for recorded properties." },
-                        DictionaryCategory.Mineralogy, aliases = legacyNames, profiles = listOf(title),
-                        note = note, stableId = "mineral-profile-${row.getLong("id")}"))
+                        "", DictionaryCategory.Mineralogy, profiles = listOf(title),
+                        citations = listOf(citation), stableId = "mineral-profile-${row.getLong("id")}",
+                        historicalNames = historicalNames, indexText = facts))
                 }
             }
         }
@@ -87,8 +91,8 @@ internal class DictionaryStore(private val context: Context) :
         relation("profile", "name", entry.profiles.map(::dictionaryKey).distinct())
         db.insertOrThrow("lookup", null, ContentValues().apply {
             put("rowid", row); put("headword", dictionaryKey(entry.title)); put("aliases", names.joinToString(" "))
-            put("related", (entry.related + entry.profiles).joinToString(" "))
-            put("meaning", (listOf(entry.definition) + entry.senses.map { it.definition }).joinToString(" "))
+            put("related", (entry.related + entry.historicalNames + entry.profiles).map(::dictionaryKey).joinToString(" "))
+            put("meaning", (listOf(entry.definition, entry.indexText) + entry.senses.map { it.definition }).joinToString(" "))
         })
     }
 
@@ -187,16 +191,17 @@ internal class DictionaryStore(private val context: Context) :
             }
             return@withContext DictionaryPage(fuzzy.size, fuzzy.drop(offset).take(size))
         }
-        val order = if (words.isEmpty()) "t.title COLLATE NOCASE,t.id" else """CASE
+        val rank = if (words.isEmpty()) "NULL" else """CASE
             WHEN lookup.headword=? THEN 0
             WHEN EXISTS(SELECT 1 FROM name WHERE name=? AND id=t.id) THEN 1
             WHEN lookup.headword LIKE ? THEN 2
             WHEN EXISTS(SELECT 1 FROM name WHERE name LIKE ? AND id=t.id) THEN 3
             WHEN lower(lookup.related) LIKE ? THEN 4
-            ELSE 5 END, t.id"""
+            ELSE 5 END"""
         val ranking = if (words.isEmpty()) emptyList() else listOf(key, key, "$key%", "$key%", "%$key%")
-        val rows = db.rawQuery("SELECT t.id,t.title,t.category,t.status $from $filters ORDER BY $order LIMIT ? OFFSET ?",
-            (args + ranking + listOf(size.toString(), offset.toString())).toTypedArray()).use { c ->
+        val rows = db.rawQuery("""SELECT t.id,t.title,t.category,t.status,$rank AS relevance $from $filters
+            ORDER BY relevance,t.title COLLATE NOCASE,t.id LIMIT ? OFFSET ?""",
+            (ranking + args + listOf(size.toString(), offset.toString())).toTypedArray()).use { c ->
             buildList { while (c.moveToNext()) add(c.hit()) }
         }
         DictionaryPage(count, rows)
@@ -204,7 +209,14 @@ internal class DictionaryStore(private val context: Context) :
 }
 
 private fun Cursor.hit() = DictionaryHit(getString(0), getString(1),
-    DictionaryCategory.valueOf(getString(2)), DictionaryStatus.valueOf(getString(3)))
+    DictionaryCategory.valueOf(getString(2)), DictionaryStatus.valueOf(getString(3)),
+    if (columnCount < 5 || isNull(4)) null else when (getInt(4)) {
+        0 -> "Exact term"
+        1 -> "Alternative name or abbreviation"
+        2, 3 -> "Name match"
+        4 -> "Related terminology"
+        else -> "Definition or property match"
+    })
 
 private fun DictionaryCitation.json() = JSONObject().put("author", author).put("edition", edition).put("pages", JSONArray(pages))
 private fun JSONObject.citation() = DictionaryCitation(getString("author"), getString("edition"), ints("pages"))
@@ -214,6 +226,7 @@ private fun DictionaryEntry.encode() = JSONObject()
     .put("definition", definition).put("aliases", JSONArray(aliases)).put("related", JSONArray(related))
     .put("profiles", JSONArray(profiles)).put("source", source).put("pages", JSONArray(pages))
     .put("pronunciation", pronunciation).put("note", note).put("abbreviations", JSONArray(abbreviations))
+    .put("historicalNames", JSONArray(historicalNames))
     .put("citations", JSONArray(citations.map { it.json() }))
     .put("senses", JSONArray(senses.map { JSONObject().put("label", it.label).put("definition", it.definition).put("citation", it.citation?.json()) }))
 
@@ -224,5 +237,6 @@ private fun JSONObject.entry(title: String, category: String, status: String) = 
     senses = getJSONArray("senses").let { a -> List(a.length()) {
         val s = a.getJSONObject(it)
         DictionarySense(s.getString("label"), s.getString("definition"), s.optJSONObject("citation")?.citation())
-    } }, citations = getJSONArray("citations").let { a -> List(a.length()) { a.getJSONObject(it).citation() } }
+    } }, citations = getJSONArray("citations").let { a -> List(a.length()) { a.getJSONObject(it).citation() } },
+    historicalNames = strings("historicalNames")
 )

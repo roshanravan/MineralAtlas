@@ -36,6 +36,50 @@ internal class ScienceRepository(private val context: Context) {
         withDatabase { exactId(it, name) }
     }
 
+    suspend fun dictionaryProperties(entry: DictionaryEntry): List<ScientificSection> = withContext(Dispatchers.IO) {
+        val name = entry.profiles.singleOrNull()?.takeIf { it == entry.title }
+        val catalog = name?.let { profile ->
+            withDatabase { db ->
+                db.rawQuery(
+                    """SELECT coalesce(nullif(m.formula_display,''),m.formula_raw), c.system,
+                        p.hardness_min,p.hardness_max,p.density_min,p.density_max,p.cleavage,p.luster,
+                        o.optical_type,o.optical_sign,o.ri_a_min,o.ri_a_max,o.ri_b_min,o.ri_b_max,o.ri_c_min,o.ri_c_max
+                        FROM mineral m LEFT JOIN crystal_class c ON c.id=m.crystal_class_id
+                        LEFT JOIN physical p ON p.mineral_id=m.id LEFT JOIN optical o ON o.mineral_id=m.id
+                        WHERE m.id=?""", arrayOf(exactId(db, profile)?.toString().orEmpty())
+                ).use { row ->
+                    if (!row.moveToFirst()) return@use emptyList()
+                    val verified = verifiedCrystalClassification(profile)?.label
+                    listOfNotNull(
+                        field("Chemical formula", row.getString(0)),
+                        field(if (verified == "Amorphous") "Structural category" else if (verified != null)
+                            "Crystal system" else "Crystal system (historical)", verified ?: row.getString(1)),
+                        field("Mohs hardness", sourceRange(row.getString(2), row.getString(3))),
+                        field("Density (source units unverified)", sourceRange(row.getString(4), row.getString(5))),
+                        field("Cleavage", row.getString(6)), field("Luster", row.getString(7)),
+                        field("Optical character", row.getString(8)), field("Optic sign", row.getString(9)),
+                        field("Refractive index · source field A", sourceRange(row.getString(10), row.getString(11))),
+                        field("Refractive index · source field B", sourceRange(row.getString(12), row.getString(13))),
+                        field("Refractive index · source field C", sourceRange(row.getString(14), row.getString(15)))
+                    )
+                }
+            }
+        }.orEmpty()
+        val atlas = (gemPropertyAtlas as? AtlasData.Ready)?.materials?.singleOrNull { it.name == entry.title }
+        val chart = atlas?.let { material ->
+            material.numbers.map { (property, value) ->
+                val label = if (property == AtlasNumber.RI) "Refractive index · chart value" else property.label
+                ScientificField(label, value.display())
+            }
+        }.orEmpty()
+        listOfNotNull(
+            catalog.takeIf { it.isNotEmpty() }?.let { ScientificSection("Pocket Minerals · ${entry.title}", it) },
+            chart.takeIf { it.isNotEmpty() }?.let {
+                ScientificSection("GIA Gem Property Charts A & B (1992) · Chart ${atlas?.chart}", it)
+            }
+        )
+    }
+
     private fun exactId(db: SQLiteDatabase, name: String): Long? =
         db.rawQuery("SELECT id FROM mineral WHERE name=? COLLATE BINARY LIMIT 2", arrayOf(name)).use { rows ->
             if (!rows.moveToFirst()) null else rows.getLong(0).takeUnless { rows.moveToNext() }
