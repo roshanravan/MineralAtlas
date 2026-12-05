@@ -1,5 +1,11 @@
 # Changelog
 
+## Dictionary v0.3 work for the next full candidate
+
+- Add reviewed terms, edition-specific citations, distinct meanings, status filtering and bookmarks. Add spelling tolerance and indexed matching.
+- Keep all v0.3 original materials, raw candidate records and appendix captions outside artifacts and Git.
+
+
 ## Dictionary work for the next full candidate
 
 - Replace the glossary presentation with a compact offline dictionary, ranked search, alphabet and category filters, and curated source and profile links.

@@ -275,8 +275,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     Toolkit.Mohs -> MohsTool(repository, ::open)
                     Toolkit.Elements -> PeriodicTool(repository, ::open)
                     Toolkit.Crystals -> CrystalTool(repository, ::open)
-                    Toolkit.Optics -> DictionaryScreen(repository, value, true, ::open)
-                    Toolkit.Glossary -> DictionaryScreen(repository, value, false, ::open)
+                    Toolkit.Optics -> DictionaryScreen(repository, personal, value, true, ::open)
+                    Toolkit.Glossary -> DictionaryScreen(repository, personal, value, false, ::open)
                     null -> Unit
                 }
             }

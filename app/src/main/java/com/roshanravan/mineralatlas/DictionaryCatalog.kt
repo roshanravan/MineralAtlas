@@ -5,6 +5,9 @@ import java.util.Locale
 
 internal enum class DictionaryCategory(val label: String) {
     Gemology("Gemology"), Mineralogy("Mineralogy"), Crystallography("Crystallography"),
+    Geology("Geology"), Physical("Physical properties"), Chemistry("Chemical terminology"),
+    Nomenclature("Gemstone nomenclature"), Diamond("Diamond terminology"), Color("Colored gemstones"),
+    Instruments("Gemological instruments"), Appraisal("Appraisal"),
     Optics("Optical properties"), Variety("Gemstone varieties"), Science("Scientific terminology"),
     Cutting("Lapidary and cutting"), Jewelry("Jewelry and appraisal"), Organic("Pearls and organic materials"),
     Treatment("Treatments and enhancements"), Synthetic("Synthetic and imitation materials"),
@@ -13,8 +16,12 @@ internal enum class DictionaryCategory(val label: String) {
 }
 
 internal enum class DictionaryStatus(val label: String) {
-    Current("Current"), Historical("Historical"), Misleading("Misleading")
+    Current("Current"), Historical("Historical"), Obsolete("Obsolete"), Misleading("Misleading"),
+    Commercial("Commercial"), Alternative("Alternative")
 }
+
+internal data class DictionaryCitation(val author: String, val edition: String, val pages: List<Int>)
+internal data class DictionarySense(val label: String, val definition: String, val citation: DictionaryCitation? = null)
 
 internal data class DictionaryEntry(
     val title: String, val definition: String, val category: DictionaryCategory,
@@ -22,7 +29,9 @@ internal data class DictionaryEntry(
     val profiles: List<String> = emptyList(), val status: DictionaryStatus = DictionaryStatus.Current,
     val source: String? = null, val pages: List<Int> = emptyList(),
     val pronunciation: String? = null, val note: String? = null,
-    val abbreviations: List<String> = emptyList()
+    val abbreviations: List<String> = emptyList(),
+    val additionalCategories: Set<DictionaryCategory> = emptySet(),
+    val senses: List<DictionarySense> = emptyList(), val citations: List<DictionaryCitation> = emptyList()
 ) {
     val id = dictionaryKey(title)
 }
@@ -35,13 +44,27 @@ internal fun dictionaryKey(text: String): String =
         .replace(accents, "").replace(punctuation, " ").trim()
 
 internal class DictionaryIndex(entries: List<DictionaryEntry>) {
-    private data class SearchRow(val entry: DictionaryEntry, val names: List<String>, val context: String)
+    private data class SearchRow(val entry: DictionaryEntry, val names: List<String>,
+        val related: String, val definition: String)
     val entries = entries.sortedBy { it.id }
-    private val indexed = this.entries.map { entry ->
+    private val rows = this.entries.map { entry ->
         SearchRow(entry, (entry.aliases + entry.abbreviations).map(::dictionaryKey),
-            dictionaryKey((entry.related + entry.profiles + entry.definition).joinToString(" ")))
+            dictionaryKey((entry.related + entry.profiles).joinToString(" ")),
+            dictionaryKey((listOf(entry.definition) + entry.senses.map { it.definition }).joinToString(" ")))
     }
     private val identities = this.entries.associateBy { it.id }
+    private val names = rows.flatMap { row -> row.names.map { it to row.entry } }
+        .groupBy({ it.first }, { it.second })
+    private val postings = buildMap<String, MutableList<Int>> {
+        rows.forEachIndexed { id, row ->
+            val searchable = (row.names + row.entry.id + row.related + row.definition).joinToString(" ")
+            (1..3).forEach { size ->
+                searchable.windowed(size).filterNot { ' ' in it }.toSet().forEach { part ->
+                    getOrPut(part) { mutableListOf() }.add(id)
+                }
+            }
+        }
+    }.mapValues { it.value.toIntArray() }
 
     init {
         require(identities.size == entries.size)
@@ -50,33 +73,59 @@ internal class DictionaryIndex(entries: List<DictionaryEntry>) {
 
     fun exact(term: String): DictionaryEntry? {
         val key = dictionaryKey(term)
-        return identities[key] ?: indexed.filter { key in it.names }.singleOrNull()?.entry
+        return identities[key] ?: names[key]?.distinct()?.singleOrNull()
     }
 
     fun forProfile(name: String): List<DictionaryEntry> =
         entries.filter { entry -> entry.profiles.any { it.equals(name, ignoreCase = true) } }
 
-    fun search(query: String, category: DictionaryCategory? = null, initial: Char? = null): List<DictionaryEntry> {
+    fun search(query: String, category: DictionaryCategory? = null, initial: Char? = null,
+        status: DictionaryStatus? = null, limit: Int = Int.MAX_VALUE): List<DictionaryEntry> {
         val key = dictionaryKey(query)
         val words = key.split(' ').filter(String::isNotEmpty)
-        return indexed.asSequence().filter { row ->
-            (category == null || row.entry.category == category) &&
-                (initial == null || row.entry.id.firstOrNull()?.uppercaseChar() == initial)
-        }.mapNotNull { row ->
+        val parts = words.flatMap { it.windowed(minOf(it.length, 3)) }.distinct()
+        val candidates = if (parts.isEmpty()) rows.indices.asSequence() else {
+            val lists = parts.map { postings[it] ?: intArrayOf() }.sortedBy { it.size }
+            lists.first().asSequence().filter { id -> lists.drop(1).all { it.binarySearch(id) >= 0 } }
+        }
+        fun filtered(ids: Sequence<Int>) = ids.map { rows[it] }.filter { row ->
+            (category == null || row.entry.category == category || category in row.entry.additionalCategories) &&
+                (initial == null || row.entry.id.firstOrNull()?.uppercaseChar() == initial) &&
+                (status == null || row.entry.status == status)
+        }
+        val ranked = Array(7) { mutableListOf<DictionaryEntry>() }
+        filtered(candidates).forEach { row ->
             val rank = when {
                 key.isEmpty() || row.entry.id == key -> 0
                 key in row.names -> 1
                 row.entry.id.startsWith(key) -> 2
                 row.names.any { it.startsWith(key) } -> 3
                 words.all { word -> (row.names + row.entry.id).any { word in it } } -> 4
-                words.all { it in row.context } -> 5
-                else -> return@mapNotNull null
+                words.all { it in row.related } -> 5
+                words.all { it in row.definition } -> 6
+                else -> return@forEach
             }
-            rank to row.entry
-        }.sortedWith(compareBy<Pair<Int, DictionaryEntry>> { it.first }.thenBy { it.second.id })
-            .map { it.second }.toList()
+            ranked[rank].add(row.entry)
+        }
+        if (ranked.all { it.isEmpty() } && key.length in 4..45 && words.size == 1) {
+            return filtered(rows.indices.asSequence()).filter { row ->
+                (row.names + row.entry.id).any { oneEditApart(key, it) }
+            }.take(limit).map { it.entry }.toList()
+        }
+        return ranked.asSequence().flatMap { it.asSequence() }.take(limit).toList()
     }
 }
+
+private fun oneEditApart(a: String, b: String): Boolean {
+    if (kotlin.math.abs(a.length - b.length) > 1) return false
+    if (a.length > b.length) return oneEditApart(b, a)
+    val first = a.indices.firstOrNull { a[it] != b[it] } ?: return true
+    if (a.length < b.length) return a.regionMatches(first, b, first + 1, a.length - first)
+    if (a.regionMatches(first + 1, b, first + 1, a.length - first - 1)) return true
+    return first + 1 < a.length && a[first] == b[first + 1] && a[first + 1] == b[first] &&
+        a.regionMatches(first + 2, b, first + 2, a.length - first - 2)
+}
+
 internal data class ReferenceTerm(val title: String, val definition: String, val related: String? = null)
 
 internal val opticalTerms = listOf(

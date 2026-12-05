@@ -20,8 +20,11 @@ internal data class AtlasPreferences(
     val layout: BrowseLayout = BrowseLayout.List,
     val favorites: List<Long> = emptyList(),
     val recent: List<Long> = emptyList(),
-    val searches: List<String> = emptyList()
+    val searches: List<String> = emptyList(),
+    val dictionaryBookmarks: Set<String> = emptySet()
 ) {
+    fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
+        if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
     fun withFavorite(id: Long) = copy(favorites = if (id in favorites) favorites - id else listOf(id) + favorites)
     fun withViewed(id: Long) = copy(recent = (listOf(id) + (recent - id)).take(20))
     fun withSearch(query: String): AtlasPreferences {
@@ -39,7 +42,8 @@ internal class PreferencesRepository(context: Context) {
         layout = BrowseLayout.entries.firstOrNull { it.name == storage.getString("layout", null) } ?: BrowseLayout.List,
         favorites = readArray("favorites") { array, i -> array.optLong(i, -1).takeIf { it >= 0 } },
         recent = readArray("recent") { array, i -> array.optLong(i, -1).takeIf { it >= 0 } },
-        searches = readArray("searches") { array, i -> array.optString(i).takeIf(String::isNotBlank) }
+        searches = readArray("searches") { array, i -> array.optString(i).takeIf(String::isNotBlank) },
+        dictionaryBookmarks = readArray("dictionary_bookmarks") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet()
     ))
     val state = mutable.asStateFlow()
 
@@ -54,6 +58,9 @@ internal class PreferencesRepository(context: Context) {
             putString("favorites", JSONArray(updated.favorites).toString())
             putString("recent", JSONArray(updated.recent).toString())
             putString("searches", JSONArray(updated.searches).toString())
+            if (updated.dictionaryBookmarks != mutable.value.dictionaryBookmarks) {
+                putString("dictionary_bookmarks", JSONArray(updated.dictionaryBookmarks.toList().sorted()).toString())
+            }
         }
         mutable.value = updated
     }
