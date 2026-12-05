@@ -62,20 +62,20 @@ def mineral_projection(minerals, output):
             facts = []
             formula = row["formula_display"] or row["formula_raw"]
             if formula and formula.strip():
-                facts.append(f"Recorded formula: {formula.strip()}.")
+                facts.append(f"Chemical formula: {formula.strip()}.")
                 totals["recorded_formula"] += 1
             if (row["system"] or "").strip().casefold() in {
                 "triclinic", "monoclinic", "orthorhombic", "tetragonal", "trigonal", "hexagonal", "cubic", "isometric"
             }:
-                facts.append(f"Recorded crystal system: {row['system'].strip().lower()}.")
+                facts.append(f"Crystal system: {row['system'].strip().lower()}.")
                 totals["recorded_crystal_system"] += 1
             for label, bounds, units in (
                 ("Mohs hardness", (row["hardness_min"], row["hardness_max"], 1, 10), ""),
-                ("Density", (row["density_min"], row["density_max"], 0.1, 30), " g/cm³"),
+                ("Density", (row["density_min"], row["density_max"], 0.1, 30), ""),
             ):
                 value = interval(*bounds)
                 if value:
-                    facts.append(f"Recorded {label.lower()}: {value}{units}.")
+                    facts.append(f"{label}: {value}{units}.")
                     totals[label] += 1
                 elif bounds[0] is not None or bounds[1] is not None:
                     omitted[label] += 1

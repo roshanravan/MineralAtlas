@@ -171,7 +171,7 @@ private fun Property(field: ScientificField) {
 }
 
 @Composable
-private fun ExpandableSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun ExpandableSection(title: String, content: @Composable ColumnScope.() -> Unit) {
     var expanded by rememberSaveable(title) { mutableStateOf(false) }
     Column {
         ListItem(headlineContent = { Text(title, style = MaterialTheme.typography.titleSmall) },

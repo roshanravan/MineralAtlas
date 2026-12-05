@@ -32,7 +32,8 @@ internal data class DictionaryEntry(
     val abbreviations: List<String> = emptyList(),
     val additionalCategories: Set<DictionaryCategory> = emptySet(),
     val senses: List<DictionarySense> = emptyList(), val citations: List<DictionaryCitation> = emptyList(),
-    val stableId: String? = null
+    val stableId: String? = null,
+    val historicalNames: List<String> = emptyList(), val indexText: String = ""
 ) {
     val id = stableId ?: dictionaryKey(title)
 }

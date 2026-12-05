@@ -11,7 +11,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
@@ -99,7 +98,7 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
             items(results, key = { it.id }) { entry ->
                 val visible = expanded == entry.id
                 ListItem(headlineContent = { Text(entry.title) },
-                    supportingContent = { Text(listOfNotNull(entry.category.label,
+                    supportingContent = { Text(listOfNotNull(entry.match, entry.category.label,
                         entry.status.label.takeIf { entry.status != DictionaryStatus.Current }).joinToString(" · ")) },
                     trailingContent = { Text(if (visible) "−" else "+",
                         color = MaterialTheme.colorScheme.primary) },
@@ -130,18 +129,24 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
 private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepository,
     onProfile: (Long) -> Unit, bookmarked: Boolean, toggle: () -> Unit) {
     val context = LocalContext.current
-    val uri = LocalUriHandler.current
+    val properties by produceState(emptyList<ScientificSection>(), repository, entry.id) {
+        value = repository.dictionaryProperties(entry)
+    }
+    val citations = entry.localReferences() + properties.mapNotNull { section ->
+        if (section.title.startsWith("GIA ")) DictionaryCitation("Gemological Institute of America",
+            section.title.removePrefix("GIA "), emptyList()) else null
+    }
+    val shareText = (listOf(entry.title, entry.definition).filter(String::isNotBlank) +
+        entry.senses.map { "${it.label}: ${it.definition}" } +
+        properties.flatMap { section -> listOf(section.title) + section.fields.map { "${it.label}: ${it.value}" } } +
+        citations.map { it.display() }).joinToString("\n")
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text(entry.definition)
+        if (entry.definition.isNotBlank()) Text(entry.definition)
         entry.senses.forEach { sense ->
             Text(sense.label, style = MaterialTheme.typography.titleSmall)
             Text(sense.definition)
-            sense.citation?.takeUnless { it in entry.citations }?.let { DictionaryCitationText(it) }
         }
-        val citations = (entry.citations + entry.senses.mapNotNull { it.citation }).distinct()
-        val shareText = (listOf(entry.title, entry.definition) + entry.senses.map { "${it.label}: ${it.definition}" } +
-            citations.map { "${it.author}, ${it.edition}, PDF pp. ${it.pages.joinToString()}" }).joinToString("\n")
         Row {
             CopyValue(shareText, "Copy")
             TextButton(onClick = {
@@ -152,26 +157,54 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
             }) { Text("Share") }
             TextButton(onClick = toggle) { Text(if (bookmarked) "Remove bookmark" else "Bookmark") }
         }
-        entry.citations.forEach { DictionaryCitationText(it) }
         entry.pronunciation?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        if (entry.aliases.isNotEmpty()) Text("Also called ${entry.aliases.joinToString()}", style = MaterialTheme.typography.bodySmall)
-        if (entry.abbreviations.isNotEmpty()) Text("Abbreviation ${entry.abbreviations.joinToString()}", style = MaterialTheme.typography.bodySmall)
-        entry.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        for (name in entry.related) {
-            val target by produceState<DictionaryHit?>(null, repository, name) { value = repository.dictionary.exact(name) }
-            val open = LocalDictionaryNavigation.current
-            target?.let { next -> TextButton(onClick = { open(next) }) { Text("See ${next.title}") } }
+        if (properties.isNotEmpty()) ExpandableSection("Scientific properties") {
+            properties.forEach { section ->
+                Text(section.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(vertical = 4.dp))
+                section.fields.forEach { field ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(field.label, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                        Text(field.value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
         }
         for (profile in entry.profiles) MineralReferenceLink(repository, profile, onProfile)
-        if (entry.pages.isNotEmpty()) Text(
-            "Historical reference · Robert M. Shipley, Dictionary of Gems and Gemology · PDF pp. ${entry.pages.joinToString()}",
-            style = MaterialTheme.typography.bodySmall)
-        entry.source?.let { source -> TextButton(onClick = { uri.openUri(source) }) { Text("Online source") } }
+        if ((entry.related + entry.aliases + entry.abbreviations).isNotEmpty()) ExpandableSection("Related terminology") {
+            if (entry.aliases.isNotEmpty()) Text("Alternative names · ${entry.aliases.joinToString()}")
+            if (entry.abbreviations.isNotEmpty()) Text("Abbreviations · ${entry.abbreviations.joinToString()}")
+            for (name in entry.related) {
+                val target by produceState<DictionaryHit?>(null, repository, name) { value = repository.dictionary.exact(name) }
+                val open = LocalDictionaryNavigation.current
+                val match = target
+                if (match == null) Text(name) else TextButton(onClick = { open(match) }) { Text(match.title) }
+            }
+        }
+        if (entry.historicalNames.isNotEmpty() || entry.note != null) ExpandableSection("Historical information") {
+            if (entry.historicalNames.isNotEmpty()) Text("Names in the historical catalog · ${entry.historicalNames.joinToString()}")
+            entry.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+        if (citations.isNotEmpty()) ExpandableSection("Sources & References") {
+            citations.forEach { Text(it.display(), Modifier.padding(vertical = 4.dp), style = MaterialTheme.typography.bodySmall) }
+        }
     }
 }
 
-@Composable
-private fun DictionaryCitationText(citation: DictionaryCitation) {
-    Text("${citation.author} · ${citation.edition} · PDF pp. ${citation.pages.joinToString()}",
-        style = MaterialTheme.typography.bodySmall)
+private fun DictionaryCitation.display(): String =
+    listOfNotNull(author, edition, pages.takeIf { it.isNotEmpty() }?.let { "PDF pp. ${it.joinToString()}" }).joinToString(" · ")
+
+private fun DictionaryEntry.localReferences(): List<DictionaryCitation> {
+    val reference = when {
+        source?.contains("gia.edu/gem-treatment") == true -> "Gemological Institute of America" to "An Introduction to Gem Treatments"
+        source?.contains("gia.edu/gia-about/4cs") == true -> "Gemological Institute of America" to "Diamond 4Cs · Carat Weight"
+        source?.contains("gia.edu/") == true -> "Gemological Institute of America" to "Gem Encyclopedia"
+        source?.contains("cnmnc.units.it") == true -> "International Mineralogical Association" to "Commission on New Minerals, Nomenclature and Classification"
+        source?.contains("iupac.org") == true -> "International Union of Pure and Applied Chemistry" to "Periodic Table of the Elements"
+        else -> null
+    }
+    return (citations + senses.mapNotNull { it.citation } +
+        listOfNotNull(reference?.let { DictionaryCitation(it.first, it.second, emptyList()) },
+            pages.takeIf { it.isNotEmpty() }?.let {
+                DictionaryCitation("Robert M. Shipley", "Dictionary of Gems and Gemology", it)
+            })).distinct()
 }
