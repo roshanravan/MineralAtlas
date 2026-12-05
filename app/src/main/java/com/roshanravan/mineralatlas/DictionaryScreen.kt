@@ -122,10 +122,11 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
         entry.senses.forEach { sense ->
             Text(sense.label, style = MaterialTheme.typography.titleSmall)
             Text(sense.definition)
-            sense.citation?.let { DictionaryCitationText(it) }
+            sense.citation?.takeUnless { it in entry.citations }?.let { DictionaryCitationText(it) }
         }
+        val citations = (entry.citations + entry.senses.mapNotNull { it.citation }).distinct()
         val shareText = (listOf(entry.title, entry.definition) + entry.senses.map { "${it.label}: ${it.definition}" } +
-            entry.citations.map { "${it.author}, ${it.edition}, PDF pp. ${it.pages.joinToString()}" }).joinToString("\n")
+            citations.map { "${it.author}, ${it.edition}, PDF pp. ${it.pages.joinToString()}" }).joinToString("\n")
         Row {
             CopyValue(shareText, "Copy")
             TextButton(onClick = {

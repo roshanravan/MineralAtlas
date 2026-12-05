@@ -41,6 +41,8 @@ The local appendix inventory contains all 80 indexed caption occurrences, PDF pa
 | New automatic mineral relationships | 0 |
 | Production headwords | 92 |
 | Production meanings | 94 |
+| Validated related-term links | 72 total, 21 added |
+| Curated mineral profile links | 24 preserved |
 
 Saturation has separate color and solution-chemistry meanings. Doublet preserves the assembled-gem definition and adds a spectroscopy meaning. The Critical angle entry avoids the illustration-contaminated duplicate. The existing Atlas and profile relationships are untouched. Production 2009 citations identify the author, edition and one-based PDF page. Unreviewed candidate definitions, source text, PDFs, caption files and the staging database remain private.
 
