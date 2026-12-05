@@ -30,15 +30,31 @@ internal enum class Toolkit(val label: String, val description: String) {
     Elements("Periodic Table", "Browse all 118 elements and find minerals by composition"),
     Crystals("Crystal Systems", "Compare unit cells and symmetry"),
     Optics("Optical Properties", "Review optical properties and terminology"),
-    Glossary("Gem & Mineral Dictionary", "Look up mineralogical and gemological terms")
+    Glossary("Gem & Mineral Dictionary", "Look up mineralogical and gemological terms"),
+    Cabochon("Cabochon Weight Estimator", "Estimate supported round and oval domes"),
+    Calibrated("Calibrated Size and Weight Reference", "Find reported dimensions and weights"),
+    ReverseWeight("Reverse Weight Calculator", "Solve total depth for a target carat weight"),
+    Parcel("Melee and Parcel Calculator", "Total weight by stone count and group"),
+    CriticalAngle("Critical Angle Calculator", "Calculate the angle for a boundary between two media"),
+    RingSize("International Ring Size Converter", "Look up regional sizes and inside dimensions"),
+    ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
+    CutLibrary("Diamond Shapes & Cutting Styles", "Browse and enlarge existing cut diagrams")
 }
 
+internal val laboratoryGroups = listOf(
+    "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
+    "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
+        Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),
+    "Identification and analysis" to listOf(Toolkit.Index, Toolkit.Compare),
+    "Scientific references" to listOf(Toolkit.ColorReference, Toolkit.CutLibrary, Toolkit.Glossary,
+        Toolkit.Mohs, Toolkit.Elements, Toolkit.Crystals, Toolkit.Optics)
+)
+
 @Composable
-internal fun ToolkitMenu(onTool: (Toolkit) -> Unit) {
+internal fun ToolkitMenu(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit, onTool: (Toolkit) -> Unit) {
     ToolPage {
-        listOf("Calculators" to Toolkit.entries.take(5),
-            "Identification and analysis" to Toolkit.entries.subList(5, 7),
-            "Scientific references" to Toolkit.entries.drop(7)).forEach { (group, tools) ->
+        PinnedTools(PinSurface.Tools, pins, onPins, onTool)
+        laboratoryGroups.forEach { (group, tools) ->
             Text(group, style = MaterialTheme.typography.titleLarge)
             tools.forEach { tool ->
                 OutlinedCard(onClick = { onTool(tool) }, modifier = Modifier.fillMaxWidth()) {
@@ -141,7 +157,7 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
 }
 
 @Composable
-internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) -> Unit) = ToolPage {
+internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) -> Unit, onAtlas: (Double) -> Unit) = ToolPage {
     DictionaryLink("Birefringence")
     var low by rememberSaveable { mutableStateOf("") }
     var high by rememberSaveable { mutableStateOf("") }
@@ -155,6 +171,7 @@ internal fun BirefringenceTool(onTransfer: (Double) -> Unit, onLookup: (Double) 
     if (result != null) {
         Button(onClick = { onLookup(result) }) { Text("Find compatible minerals") }
         OutlinedButton(onClick = { onTransfer(result) }) { Text("Send to Identify") }
+        TextButton(onClick = { onAtlas(result) }) { Text("Filter Atlas by birefringence") }
     }
     Text("Use paired measurements from the same specimen. Orientation can reduce the observed difference below the maximum birefringence.")
 }

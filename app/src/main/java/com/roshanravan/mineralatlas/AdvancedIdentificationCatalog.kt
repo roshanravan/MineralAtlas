@@ -58,23 +58,37 @@ internal fun loadAdvancedIdentification(
         }
     }
     val byProfile = catalog.associateBy { it.mineral.id }
+    val knownParents = evidence.filter { it.species != null }.groupBy { dictionaryKey(it.name) }
+        .mapValues { (_, sameName) -> sameName.mapNotNull { it.species?.let(::dictionaryKey) }.distinct().singleOrNull() }
     val byIdentity = evidence.groupBy { row ->
         val profile = byProfile[row.profileId]
         if (profile != null && normalizeQuery(profile.mineral.name) == normalizeQuery(row.name))
             profile.mineral.id.toString()
-        else "material:${normalizeQuery(row.name)}|${normalizeQuery(row.species.orEmpty())}"
+        else {
+            val name = dictionaryKey(row.name)
+            val species = row.species?.let(::dictionaryKey) ?: knownParents[name].orEmpty()
+            "material:$name|$species"
+        }
     }
     fun integrate(base: IdentificationRecord, sources: List<ScopedEvidence>): IdentificationRecord {
         val fields = sources.flatMap { it.fields }.groupBy({ it.first }, { it.second })
         return base.copy(additional = fields.mapValues { (_, values) -> values.distinct() },
-            atlasIds = sources.mapNotNull { it.atlasId }.toSet())
+            atlasIds = sources.mapNotNull { it.atlasId }.toSet(),
+            gemReference = sources.any { row -> row.atlasId != null || row.fields.any { it.second.source.startsWith("GIA Gem Identification") } })
     }
     return catalog.map { integrate(it, byIdentity[it.mineral.id.toString()].orEmpty()) } +
         byIdentity.filterKeys { it.startsWith("material:") }.values.map { sources ->
-            val first = sources.first()
+            val first = sources.firstOrNull { it.species != null } ?: sources.first()
             val profileId = sources.mapNotNull { it.profileId }.distinct().singleOrNull()
+            val hue = when (dictionaryKey(first.name)) {
+                "ruby" -> setOf("red")
+                "sapphire", "aquamarine" -> setOf("blue")
+                "emerald" -> setOf("green")
+                "amethyst" -> setOf("purple", "violet")
+                else -> emptySet()
+            }
             integrate(IdentificationRecord(MineralSummary(first.identity, first.name, null, null),
-                emptyMap(), profileId = profileId, species = first.species), sources)
+                emptyMap(), profileId = profileId, species = first.species, requiredGemHue = hue), sources)
         }
 }
 

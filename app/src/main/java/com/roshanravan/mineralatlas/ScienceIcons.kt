@@ -18,7 +18,11 @@ internal enum class ScienceGlyph {
 internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.Gravity -> ScienceGlyph.Gravity
     Toolkit.Birefringence -> ScienceGlyph.Rays
-    Toolkit.Carats -> ScienceGlyph.Scale
+    Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel -> ScienceGlyph.Scale
+    Toolkit.CriticalAngle -> ScienceGlyph.Rays
+    Toolkit.RingSize -> ScienceGlyph.Convert
+    Toolkit.ColorReference -> ScienceGlyph.Color
+    Toolkit.CutLibrary -> ScienceGlyph.Diamond
     Toolkit.Formula -> ScienceGlyph.Molecule
     Toolkit.Units -> ScienceGlyph.Convert
     Toolkit.Index -> ScienceGlyph.Lens

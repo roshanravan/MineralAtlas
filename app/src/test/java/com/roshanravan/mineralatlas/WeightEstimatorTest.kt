@@ -67,7 +67,8 @@ class WeightEstimatorTest {
         assertEquals("Beryl",rows.first { it.name == "Emerald" }.species)
         assertNull(rows.first { it.name == "Glass" }.sg)
         rows.filter { it.sg != null }.forEach { assertTrue(it.source!!.url.startsWith("https://")) }
-        assertEquals(3,weightMethodSources.size)
+        assertEquals(setOf(WeightMethod.Published, WeightMethod.AppraisalCabochon, WeightMethod.AppraisalDiamond,
+            WeightMethod.Sphere, WeightMethod.Ellipsoid), weightMethodSources.keys)
         val diamond = rows.first { it.name == "Diamond" }
         assertTrue(weightInput(emptyMap(),EstimatorCut.Round,diamond) is WeightResult.Invalid)
     }

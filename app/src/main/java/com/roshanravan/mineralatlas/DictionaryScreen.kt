@@ -170,6 +170,7 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
             }
         }
         for (profile in entry.profiles) MineralReferenceLink(repository, profile, onProfile)
+        if (entry.category == DictionaryCategory.Cutting) CutReferenceLink(entry.title)
         if ((entry.related + entry.aliases + entry.abbreviations).isNotEmpty()) ExpandableSection("Related terminology") {
             if (entry.aliases.isNotEmpty()) Text("Alternative names · ${entry.aliases.joinToString()}")
             if (entry.abbreviations.isNotEmpty()) Text("Abbreviations · ${entry.abbreviations.joinToString()}")

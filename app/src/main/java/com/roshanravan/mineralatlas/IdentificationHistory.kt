@@ -11,7 +11,8 @@ import org.json.JSONObject
 import java.util.UUID
 
 internal data class IdentificationSession(
-    val id: String, val timestamp: Long, val advanced: Boolean, val strict: Boolean, val criteria: Map<String, String>
+    val id: String, val timestamp: Long, val advanced: Boolean, val strict: Boolean, val criteria: Map<String, String>,
+    val mode: IdentifyMode = IdentifyMode.fromSession("", advanced)
 ) {
     fun draft() = Bundle().also { bundle -> criteria.forEach { (key, value) -> bundle.putString(key, value) } }
 }
@@ -22,10 +23,10 @@ internal class IdentificationHistory(context: Context) {
     val sessions = items.asStateFlow()
 
     @Synchronized
-    fun save(draft: Bundle, advanced: Boolean, strict: Boolean, id: String? = null): String {
+    fun save(draft: Bundle, advanced: Boolean, strict: Boolean, id: String? = null, mode: IdentifyMode = IdentifyMode.fromSession("", advanced)): String {
         val key = id ?: UUID.randomUUID().toString()
         val criteria = draft.keySet().associateWith { draft.getString(it).orEmpty() }.filterValues { it.isNotBlank() }
-        val session = IdentificationSession(key, System.currentTimeMillis(), advanced, strict, criteria)
+        val session = IdentificationSession(key, System.currentTimeMillis(), advanced, strict, criteria, mode)
         replace(listOf(session) + items.value.filterNot { it.id == key })
         return key
     }
@@ -40,7 +41,7 @@ internal class IdentificationHistory(context: Context) {
         val array = JSONArray()
         value.forEach { session ->
             array.put(JSONObject().put("id", session.id).put("timestamp", session.timestamp).put("advanced", session.advanced)
-                .put("strict", session.strict).put("criteria", JSONObject(session.criteria)))
+                .put("mode", session.mode.name).put("strict", session.strict).put("criteria", JSONObject(session.criteria)))
         }
         storage.edit { putString("sessions_v1", array.toString()) }
         items.value = value
@@ -53,7 +54,8 @@ internal class IdentificationHistory(context: Context) {
             val criteria = item.optJSONObject("criteria") ?: return@mapNotNull null
             val id = item.optString("id").takeIf(String::isNotBlank) ?: return@mapNotNull null
             IdentificationSession(id, item.optLong("timestamp"), item.optBoolean("advanced"),
-                item.optBoolean("strict"), criteria.keys().asSequence().associateWith { criteria.optString(it) })
+                item.optBoolean("strict"), criteria.keys().asSequence().associateWith { criteria.optString(it) },
+                IdentifyMode.fromSession(item.optString("mode"), item.optBoolean("advanced")))
         }
     } catch (_: JSONException) {
         emptyList()

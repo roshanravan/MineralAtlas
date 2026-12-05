@@ -2,6 +2,8 @@ package com.roshanravan.mineralatlas
 
 import android.os.Bundle
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -27,10 +29,6 @@ import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 
-private val quickProperties = setOf(Diagnostic.Color, Diagnostic.Hardness, Diagnostic.Luster,
-    Diagnostic.Transparency, Diagnostic.Streak, Diagnostic.CrystalSystem)
-private val opticalProperties = setOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter,
-    Diagnostic.OpticSign, Diagnostic.Refraction, Diagnostic.Pleochroism, Diagnostic.Dispersion, Diagnostic.Doubling)
 private val laboratoryProperties = setOf(Diagnostic.Absorption, Diagnostic.Fluorescence, Diagnostic.Magnification)
 private const val disclaimer = "Property matches suggest possible candidates. Laboratory testing is needed for definitive identification."
 
@@ -44,12 +42,12 @@ private sealed interface CatalogState {
 @Composable
 internal fun IdentificationScreen(
     repository: ScienceRepository, history: IdentificationHistory, preferences: AtlasPreferences,
-    onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit,
+    onMode: (IdentifyMode) -> Unit, onLayout: (BrowseLayout) -> Unit, onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit,
     onCompare: (Long) -> Unit, onAtlas: (String) -> Unit, onAtlasMeasurements: (Map<AtlasNumber, Interval>) -> Unit, transferredReading: Bundle?, onTransferHandled: () -> Unit
 ) {
     var draft by rememberSaveable { mutableStateOf(Bundle()) }
     var submitted by rememberSaveable { mutableStateOf<Bundle?>(null) }
-    var advanced by rememberSaveable { mutableStateOf(false) }
+    val mode = preferences.identifyMode
     var strict by rememberSaveable { mutableStateOf(false) }
     var sessionId by rememberSaveable { mutableStateOf<String?>(null) }
     var saved by rememberSaveable { mutableStateOf(false) }
@@ -76,7 +74,7 @@ internal fun IdentificationScreen(
             }
             putAll(reading)
         }
-        advanced = true
+        onMode(IdentifyMode.Gemology)
         submitted = null
         sessionId = null
         saved = false
@@ -88,7 +86,7 @@ internal fun IdentificationScreen(
         saved = false
     }
     fun save() {
-        sessionId = history.save(draft, advanced, strict, sessionId)
+        sessionId = history.save(draft, mode != IdentifyMode.Quick, strict, sessionId, mode)
         saved = true
     }
 
@@ -120,7 +118,7 @@ internal fun IdentificationScreen(
                         Row {
                             TextButton(onClick = {
                                 draft = session.draft()
-                                advanced = session.advanced
+                                onMode(session.mode)
                                 strict = session.strict
                                 sessionId = session.id
                                 saved = true
@@ -164,10 +162,10 @@ internal fun IdentificationScreen(
     val active = submitted
     if (active != null) {
         val observations = remember(active) { active.observations() }
-        val results by produceState<List<IdentificationResult>?>(null, available, active, strict) {
-            value = withContext(Dispatchers.Default) { identify(available.catalog, observations, strict) }
+        val results by produceState<List<IdentificationResult>?>(null, available, active, strict, mode) {
+            value = withContext(Dispatchers.Default) { identify(available.catalog, observations, strict, mode) }
         }
-        CandidateResults(repository, results, observations.keys, preferences, saved,
+        CandidateResults(repository, results, observations.keys, preferences, saved, mode,
             onLayout = onLayout, onFavorite = onFavorite, onOpen = onOpen,
             onEdit = { submitted = null }, onSave = ::save,
             onHistory = { showHistory = true }, onCompare = onCompare, onAtlas = onAtlas,
@@ -195,8 +193,9 @@ internal fun IdentificationScreen(
                 DictionaryLink("Refractive index")
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(!advanced, { advanced = false; saved = false }, { Text("Quick") })
-                    FilterChip(advanced, { advanced = true; saved = false }, { Text("Advanced") })
+                    IdentifyMode.entries.forEach { option ->
+                        FilterChip(mode == option, { onMode(option); saved = false }, { Text(option.name) })
+                    }
                 }
                 TextButton(onClick = { showHistory = true }) { Text("Identification history") }
                 Text("Use observations and existing measurements. Scratch and streak tests can damage specimens and polished gems.",
@@ -209,16 +208,12 @@ internal fun IdentificationScreen(
                     Text("Specific gravity uses its own source readings. Legacy density is not used as specific gravity.")
                 }
             }
-            val visible = Diagnostic.entries.filter { (it == Diagnostic.Birefringence || it == Diagnostic.CrystalSystem || catalogOptions.getValue(it).isNotEmpty()) && (advanced || it in quickProperties) }
-            val categories = listOf(
-                "Physical observations" to visible.filter { it !in opticalProperties && it !in laboratoryProperties && it != Diagnostic.CrystalSystem },
-                "Crystallography" to visible.filter { it == Diagnostic.CrystalSystem },
-                "Optical measurements" to visible.filter { it in opticalProperties },
-                "Laboratory observations" to visible.filter { it in laboratoryProperties }
-            )
+            val categories = identifySections(mode).map { (name, properties) -> name to properties.filter {
+                it.limits != null || catalogOptions.getValue(it).isNotEmpty() || it == Diagnostic.CrystalSystem
+            } }
             categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
                 item(key = heading) {
-                    IdentificationSection(heading, initiallyExpanded = heading == "Physical observations") {
+                    IdentificationSection(heading, initiallyExpanded = heading == categories.first().first) {
                         properties.forEach { property ->
                             CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
                         }
@@ -262,8 +257,8 @@ internal fun IdentificationScreen(
                 val summary = observations.entries.joinToString(" · ") { "${it.key.label} ${it.value.display()}" }
                 Text(if (summary.isEmpty()) "Select at least one known property." else "${observations.size} selected · $summary",
                     maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
-                if (!advanced && observations.keys.any { it !in quickProperties }) {
-                    Text("Advanced criteria remain active.", style = MaterialTheme.typography.bodySmall)
+                if (observations.keys.any { property -> identifySections(mode).none { property in it.second } }) {
+                    Text("Criteria from other modes remain active.", style = MaterialTheme.typography.bodySmall)
                 }
                 if (attempted && invalid.isNotEmpty()) Text("Check ${invalid.joinToString { it.label }}.",
                     color = MaterialTheme.colorScheme.error)
@@ -347,14 +342,19 @@ private fun CriteriaField(
 @Composable
 private fun CandidateResults(
     repository: ScienceRepository, results: List<IdentificationResult>?, used: Set<Diagnostic>,
-    preferences: AtlasPreferences, saved: Boolean, onLayout: (BrowseLayout) -> Unit,
+    preferences: AtlasPreferences, saved: Boolean, mode: IdentifyMode, onLayout: (BrowseLayout) -> Unit,
     onFavorite: (Long) -> Unit, onOpen: (Long) -> Unit, onEdit: () -> Unit, onSave: () -> Unit,
     onHistory: () -> Unit, onCompare: (Long) -> Unit, onAtlas: (String) -> Unit,
     onAtlasMeasurements: () -> Unit, hasAtlasMeasurements: Boolean
 ) {
-    var showLowEvidence by rememberSaveable { mutableStateOf(false) }
+    var selection by rememberSaveable { mutableStateOf(ResultBand.Strong.name) }
+    var fullScope by rememberSaveable { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<Long?>(null) }
-    val (supported, lowEvidence) = remember(results) { results.orEmpty().partition { !it.lowEvidence } }
+    val groups = remember(results, mode, fullScope) {
+        results.orEmpty().filter { mode != IdentifyMode.Gemology || fullScope || it.record.gemReference }.groupBy { it.band() }
+    }
+    val band = ResultBand.valueOf(selection).takeIf { it in groups } ?: ResultBand.entries.firstOrNull { it in groups } ?: ResultBand.Strong
+    val supported = groups[ResultBand.Strong].orEmpty() + groups[ResultBand.Partial].orEmpty()
     val detail = remember(results, detailId) { results?.find { it.record.mineral.id == detailId } }
     if (detail != null) AlertDialog(
         onDismissRequest = { detailId = null },
@@ -364,13 +364,12 @@ private fun CandidateResults(
         tonalElevation = 0.dp,
         confirmButton = { TextButton(onClick = { detailId = null }) { Text("Close") } }
     )
-    val shown = if (showLowEvidence) lowEvidence else supported
+    val shown = groups[band].orEmpty()
     val checks = remember(results, used) { suggestedChecks(results.orEmpty(), used) }
     val header: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(results?.let { "${supported.size} supported candidates" } ?: "Matching minerals", style = MaterialTheme.typography.titleLarge)
-            if (results != null) Text("${lowEvidence.size} low-evidence candidates · ${results.size} total")
-            Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
+            Text(disclaimer, style = MaterialTheme.typography.bodySmall)
             Row {
                 TextButton(onClick = onEdit) { Text("Edit Search Criteria") }
                 TextButton(onClick = onSave, enabled = !saved) { Text(if (saved) "Session saved" else "Save session") }
@@ -384,16 +383,15 @@ private fun CandidateResults(
             }
             if (results == null) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (results?.isEmpty() == true) Text("No candidates met these criteria. Edit the criteria or use Flexible matching.")
-            if (results?.isNotEmpty() == true && supported.isEmpty())
-                Text("Expand low-evidence candidates to inspect their available data.")
-            if (lowEvidence.isNotEmpty()) {
-                TextButton(onClick = { showLowEvidence = !showLowEvidence }) {
-                    Text(if (showLowEvidence) "Back to supported candidates (${supported.size})"
-                        else "Show low-evidence candidates (${lowEvidence.size})")
+            if (mode == IdentifyMode.Gemology) FilterChip(fullScope, { fullScope = !fullScope }, { Text("Include full mineral catalog") })
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                ResultBand.entries.forEach { option ->
+                    val count = groups[option]?.size ?: 0
+                    FilterChip(band == option, { selection = option.name }, { Text("${option.label} · $count") },
+                        enabled = count > 0)
                 }
             }
-            if (showLowEvidence) Text("Low-evidence candidates", style = MaterialTheme.typography.titleSmall)
-            if (!showLowEvidence && checks.isNotEmpty()) IdentificationSection("Candidate differences to check", initiallyExpanded = false) {
+            if (band == ResultBand.Strong && checks.isNotEmpty()) IdentificationSection("Candidate differences to check", initiallyExpanded = false) {
                 checks.forEach { difference ->
                     Text(difference.property.label, style = MaterialTheme.typography.titleSmall)
                     Text(difference.first)
@@ -415,22 +413,24 @@ private fun CandidateResults(
         }
     } else LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { header() }
-        items(shown, key = { it.record.mineral.id }) { CandidateCard(repository, it, preferences, onFavorite, onOpen, onCompare, onAtlas) }
+        items(shown, key = { it.record.mineral.id }) { candidate ->
+            CompactCandidate(repository, candidate) { detailId = candidate.record.mineral.id }
+        }
     }
 }
 
 @Composable
 private fun CompactCandidate(repository: ScienceRepository, result: IdentificationResult, onDetails: () -> Unit) {
     OutlinedCard(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Thumbnail(repository, result.record.mineral, Modifier.size(48.dp))
-            Text(result.record.mineral.name, minLines = 2,
-                style = MaterialTheme.typography.titleSmall)
-            Text(result.record.mineral.formula.orEmpty(), minLines = 1, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
-            Text(result.quality, style = MaterialTheme.typography.bodySmall)
-            Text("${result.comparable}/${result.evidence.size} comparable", style = MaterialTheme.typography.bodySmall)
-            Text("Match details", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+        Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Thumbnail(repository, result.record.mineral, Modifier.size(34.dp))
+            Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(result.record.mineral.name, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.titleSmall)
+                result.record.species?.let { Text(it, maxLines = 1, style = MaterialTheme.typography.labelSmall) }
+                Text("${result.quality} · ${result.comparable}/${result.evidence.size}",
+                    maxLines = 2, style = MaterialTheme.typography.labelSmall)
+            }
         }
     }
 }

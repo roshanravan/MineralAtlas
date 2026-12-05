@@ -32,7 +32,8 @@ private fun estimateDigits(value: Double) = java.math.BigDecimal.valueOf(value)
 private fun WeightEstimate.label() = "${estimateDigits(carats)} ct · ${estimateDigits(grams)} g"
 
 private fun formulaLabel(cut: EstimatorCut) = when (cut.method) {
-    WeightMethod.Published -> "L × W × total depth × SG × ${cut.coefficient} × (1 + adjustment/100)"
+    WeightMethod.Published, WeightMethod.AppraisalCabochon -> "L × W × total depth × SG × ${cut.coefficient} × (1 + adjustment/100)"
+    WeightMethod.AppraisalDiamond -> "Average diameter² × total depth × ${cut.coefficient} × (1 + adjustment/100)"
     WeightMethod.Sphere -> "π × diameter³ ÷ 6 × SG ÷ 200"
     WeightMethod.Ellipsoid -> "π × length × width × depth ÷ 6 × SG ÷ 200"
     WeightMethod.Unverified -> "Unavailable"
@@ -47,11 +48,11 @@ private fun summary(fields: Map<WeightField, String>, cut: EstimatorCut, gem: Es
             else if (cut.diameterBased) "Diameter: ${fields[WeightField.Length]} mm"
             else "Length / width: ${fields[WeightField.Length]} / ${fields[WeightField.Width]} mm")
         if (cut.method != WeightMethod.Sphere) appendLine("Total depth: ${fields[WeightField.Depth]} mm")
-        appendLine("SG: ${fields[WeightField.Sg]}")
-        if (fields[WeightField.SgOverride] != "true") gem?.source?.let { appendLine("SG reference: ${it.title} · ${it.url}") }
+        if (cut.method != WeightMethod.AppraisalDiamond) appendLine("SG: ${fields[WeightField.Sg]}")
+        if (cut.method != WeightMethod.AppraisalDiamond && fields[WeightField.SgOverride] != "true") gem?.source?.let { appendLine("SG reference: ${it.title} · ${it.url}") }
         appendLine("Model: ${formulaLabel(cut)}")
         appendLine("Base: ${estimateDigits(estimate.base)} ct")
-        val correction = if (cut.method == WeightMethod.Published && fields[WeightField.Advanced] == "true")
+        val correction = if (cut.method.correctionRange != null && fields[WeightField.Advanced] == "true")
             parseWeightNumber(fields[WeightField.Correction].orEmpty()) ?: 0.0 else 0.0
         appendLine("Combined manual adjustment: ${decimal(correction)}%")
         appendLine("Final: ${estimate.label()}")
@@ -63,7 +64,8 @@ private fun summary(fields: Map<WeightField, String>, cut: EstimatorCut, gem: Es
     }
 
 @Composable
-internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long) -> Unit) {
+internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
+    cabochonOnly: Boolean = false, onCutReference: (EstimatorCut) -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val catalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
@@ -78,7 +80,8 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     var active by remember { mutableStateOf<WeightField?>(null) }
     val values = remember(draft) { draft.weightValues() }
     val gem = catalog.find { it.name == values[WeightField.Gem] }
-    val cut = EstimatorCut.entries.find { it.name == values[WeightField.Cut] } ?: EstimatorCut.Round
+    val cut = EstimatorCut.entries.find { it.name == values[WeightField.Cut] && (!cabochonOnly || it.style == CutStyle.Cabochon) }
+        ?: if (cabochonOnly) EstimatorCut.OvalCab else EstimatorCut.Round
     val advanced = values[WeightField.Advanced] == "true"
     fun set(key: WeightField, value: String) { draft = Bundle(draft).apply { putString(key.name, value) } }
     fun share(text: String) {
@@ -113,7 +116,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
             return
         }
         "cut" -> {
-            WeightCutPicker(cut, { page = "" }) {
+            WeightCutPicker(cut, cabochonOnly, { page = "" }) {
                 set(WeightField.Cut, it.name)
                 active = null
                 page = ""
@@ -132,17 +135,19 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
                     val material = catalog.find { it.name == item.fields[WeightField.Gem] }
                     OutlinedCard {
                         Column(Modifier.padding(10.dp)) {
-                            Text("${material?.name ?: "Manual SG"} · ${model.label}")
+                            val parcel = item.fields[WeightField.CalculationKind] == "parcel"
+                            Text(if (parcel) "Melee and parcel" else "${material?.name ?: "Manual SG"} · ${model.label}")
                             Text("${DateFormat.getDateTimeInstance().format(Date(item.time))} · ${decimal(item.carats, 3)} ct")
                             item.fields[WeightField.Notes]?.takeIf(String::isNotBlank)?.let { Text(it) }
-                            Row {
+                            if (!parcel && (!cabochonOnly || model.style == CutStyle.Cabochon)) Row {
                                 TextButton(onClick = { draft = item.fields.weightBundle(); recordId = item.id; page = "" }) { Text("Open or edit") }
                                 TextButton(onClick = { draft = item.fields.weightBundle(); recordId = null; page = "" }) { Text("Duplicate") }
                             }
                             Row {
                                 TextButton(onClick = {
                                     val estimate = (weightInput(item.fields, model, material) as? WeightResult.Valid)?.estimate
-                                    if (estimate != null) share(summary(item.fields, model, material, estimate))
+                                    if (parcel) share("${item.fields[WeightField.Notes]} · ${decimal(item.carats, 3)} ct")
+                                    else if (estimate != null) share(summary(item.fields, model, material, estimate))
                                     else share("${material?.name ?: "Manual SG"} · ${model.label} · ${decimal(item.carats,3)} ct")
                                 }) { Text("Share") }
                                 TextButton(onClick = {
@@ -170,6 +175,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
         }
         OutlinedButton(onClick = { page = "cut" }) { Text("Cut · ${cut.label}") }
         Text(cut.method.label, style = MaterialTheme.typography.labelLarge)
+        if (cut.faceted) TextButton(onClick = { onCutReference(cut) }) { Text("Open cut illustration") }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(!advanced, { set(WeightField.Advanced, "false") }, { Text("Basic") })
             FilterChip(advanced, { set(WeightField.Advanced, "true") }, { Text("Advanced") })
@@ -189,7 +195,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
         if (cut == EstimatorCut.TaperedBaguette) Text("The end widths differ. A verified tapered-baguette model is unavailable.")
         if (cut.method != WeightMethod.Sphere)
             WeightInput(WeightField.Depth, "Total depth (mm)", values, ::set) { active = it }
-        WeightInput(WeightField.Sg, "Specific gravity", values, { _, value ->
+        if (cut.method != WeightMethod.AppraisalDiamond) WeightInput(WeightField.Sg, "Specific gravity", values, { _, value ->
             draft = Bundle(draft).apply {
                 putString(WeightField.Sg.name, value)
                 putString(WeightField.SgOverride.name, "true")
@@ -215,7 +221,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
                     }
                 }) { Text("Reset profile") }
             }
-            if (cut.method == WeightMethod.Published) {
+            if (cut.method.correctionRange != null) {
                 WeightInput(WeightField.Correction, "Combined manual adjustment (%)", values, ::set) { active = it }
                 TextButton(onClick = {
                     val raw = values[WeightField.Correction].orEmpty().trim()
@@ -242,7 +248,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
                     TextButton(onClick = {
                         val now = System.currentTimeMillis()
                         val id = recordId ?: maxOf(now, (history.maxOfOrNull { it.id } ?: 0) + 1)
-                        save(SavedWeight(id, now, values, estimate.carats))
+                        save(SavedWeight(id, now, values + (WeightField.Cut to cut.name), estimate.carats))
                         recordId = id
                         page = "history"
                     }) { Text("Save estimate") }
@@ -301,19 +307,19 @@ private fun GemWeightPicker(catalog: List<EstimatorGem>, favorites: Set<String>,
 }
 
 @Composable
-private fun WeightCutPicker(selected: EstimatorCut, back: () -> Unit, choose: (EstimatorCut) -> Unit) {
+private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back: () -> Unit, choose: (EstimatorCut) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf("All") }
     var visual by rememberSaveable { mutableStateOf(true) }
     val visible = EstimatorCut.entries.filter {
-        it.label.contains(query.trim(), true) && (filter == "All" || it.style.name == filter)
+        (!cabochonOnly || it.style == CutStyle.Cabochon) && it.label.contains(query.trim(), true) && (filter == "All" || it.style.name == filter)
     }
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 14.dp)) {
         TextButton(onClick = back) { Text("Back to estimate") }
         OutlinedTextField(query,{ query = it }, label = { Text("Search outlines and cuts") }, singleLine = true,
             modifier = Modifier.fillMaxWidth())
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ToolChoice("Style",listOf("All") + CutStyle.entries.map { it.name }, filter, { it }) { filter = it }
+            if (!cabochonOnly) ToolChoice("Style",listOf("All") + CutStyle.entries.map { it.name }, filter, { it }) { filter = it }
             FilterChip(visual, { visual = !visual }, { Text("Diagrams") })
         }
         if (visible.isEmpty()) Text("No cuts match your search.")

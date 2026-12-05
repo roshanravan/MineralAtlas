@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.4 Professional Gemology Laboratory
+
+- Add Quick, Gemology and Mineralogy modes, compact evidence views, conditional gemstone varieties and independent pinned tools.
+- Add shared cabochon, appraisal, reverse weight, parcel, critical angle and ring-size workflows.
+- Add an illustrative hue, tone and saturation reference and a reusable cut graphics manifest.
+
 ## v0.5.1 Advanced Gemstone Identification
 
 - Use source-scoped observations from the private GIA manual, GIA charts and Gemmo.eu in the existing matcher.

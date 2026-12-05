@@ -30,9 +30,11 @@ internal enum class Lab(val title: String, val detail: String, val glyph: Scienc
 }
 
 @Composable
-internal fun GemologyHome(openAtlas: () -> Unit, openIdentify: () -> Unit, openTool: (Toolkit) -> Unit) {
+internal fun GemologyHome(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit,
+    openAtlas: () -> Unit, openIdentify: () -> Unit, openTool: (Toolkit) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        PinnedTools(PinSurface.Gemology, pins, onPins, openTool)
         ElevatedCard(onClick = openAtlas, modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
             ListItem(headlineContent = { Text("Gem Property Atlas", style = MaterialTheme.typography.titleLarge) },
@@ -45,17 +47,19 @@ internal fun GemologyHome(openAtlas: () -> Unit, openIdentify: () -> Unit, openT
                 supportingContent = { Text("Match measured properties against the mineral catalog") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Lens, Modifier.size(30.dp)) })
         }
-        listOf(
-            "Weight and dimensions" to Toolkit.Carats,
-            "Optical calculations" to Toolkit.Birefringence,
-            "Professional tools" to Toolkit.Gravity,
-            "Terminology" to Toolkit.Glossary
-        ).forEach { (category, tool) ->
+        OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
+                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
+        }
+        laboratoryGroups.filterNot { it.first == "Identification and analysis" }.forEach { (category, tools) ->
             Text(category, style = MaterialTheme.typography.titleSmall)
-            OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(tool.label) }, supportingContent = { Text(tool.description) },
-                    leadingContent = { ScienceIcon(tool.glyph, Modifier.size(30.dp)) })
-            }
+            tools.filterNot { it in setOf(Toolkit.Mohs, Toolkit.Elements, Toolkit.Crystals, Toolkit.Formula, Toolkit.Units, Toolkit.Glossary) }
+                .forEach { tool ->
+                    OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth()) {
+                        ListItem(headlineContent = { Text(tool.label) },
+                            leadingContent = { ScienceIcon(tool.glyph, Modifier.size(24.dp)) })
+                    }
+                }
         }
     }
 }

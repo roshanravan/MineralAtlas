@@ -102,7 +102,7 @@ class Device:
         return self.node(lambda n: n.get("text") == text and n.get("class") != "android.widget.EditText")
 
     def open_shortcut(self, label):
-        for _ in range(5):
+        for _ in range(10):
             nodes = self.nodes()
             visible = next((node for node in nodes if node.get("text") == label), None)
             if visible is not None:
@@ -110,13 +110,19 @@ class Device:
                 return
             containers = [tuple(map(int, re.findall(r"\d+", n.get("bounds"))))
                           for n in nodes if n.get("scrollable") == "true"]
-            if not containers:
-                raise AssertionError(f"No scrolling container for {label}")
+            # During the navigation transition the new page may have no scroll
+            # semantics yet. Some device sizes also omit the scrollable flag.
+            dashboard_ready = any(n.get("text") in {"Pinned Tools", "Gem Property Atlas"} for n in nodes)
+            if not containers and dashboard_ready:
+                containers = [tuple(map(int, re.findall(r"\d+", n.get("bounds")))) for n in nodes[:1]]
+            if not containers or len(containers[0]) != 4:
+                time.sleep(.35)
+                continue
             left, top, right, bottom = max(containers, key=lambda area: area[3] - area[1])
             x = (left + right) // 2
             height = bottom - top
-            self.run("shell", "input", "swipe", str(x), str(top + height * 4 // 5),
-                     str(x), str(top + height // 4), "300")
+            self.run("shell", "input", "swipe", str(x), str(top + height * 3 // 4),
+                     str(x), str(top + height // 3), "300")
         raise AssertionError(f"Could not open {label}")
 
     def enter(self, query):

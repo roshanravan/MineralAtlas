@@ -2,7 +2,9 @@ package com.roshanravan.mineralatlas
 
 import android.app.Activity
 import android.app.Instrumentation
+import android.content.ContextWrapper
 import android.os.Bundle
+import androidx.core.content.edit
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 
@@ -60,7 +62,47 @@ class IdentificationVerification : Instrumentation() {
                 check(identify(records, mapOf(Diagnostic.SpecificGravity to reading(3.52, tolerance = 0.20)), false)
                     .count { !it.lowEvidence } > 1)
                 check(identify(records, emptyMap(), false).isEmpty())
-                JSONObject().put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
+                val rubyObservations = mapOf(
+                    Diagnostic.Color to terms("red"),
+                    Diagnostic.RefractiveIndex to reading(1.762, 1.770, .004),
+                    Diagnostic.Birefringence to reading(.008, .010, .001),
+                    Diagnostic.OpticalCharacter to terms("uniaxial"),
+                    Diagnostic.OpticSign to terms("negative")
+                )
+                val gemology = identify(records, rubyObservations, false, IdentifyMode.Gemology)
+                val ruby = gemology.firstOrNull { it.record.mineral.name == "Ruby" }
+                check(ruby != null && ruby.record.species == "Corundum" && ruby.conflicts == 0)
+                check(gemology.any { it.record.mineral.name == "Corundum" && it.conflicts == 0 })
+                check(identify(records, mapOf(Diagnostic.Color to terms("red")), false, IdentifyMode.Gemology)
+                    .none { it.record.mineral.name == "Ruby" && it.record.species == "Corundum" })
+                val quartz = identify(records, mapOf(Diagnostic.RefractiveIndex to reading(1.544, 1.553, .003),
+                    Diagnostic.SpecificGravity to reading(2.65, tolerance = .03), Diagnostic.Hardness to reading(7.0)),
+                    false, IdentifyMode.Gemology)
+                val quartzScope = quartz.filter { it.record.gemReference }
+                check(quartzScope.any { it.record.mineral.name == "Quartz" })
+                val preferencesContext = object : ContextWrapper(targetContext) {
+                    override fun getSharedPreferences(name: String, mode: Int) =
+                        super.getSharedPreferences("v054_instrumentation_$name", mode)
+                }
+                val prefs = preferencesContext.getSharedPreferences("atlas_personal", 0)
+                prefs.edit { clear(); putString("dictionary_bookmarks", "[\"diamond\"]"); putString("layout", "Grid") }
+                val profile = PreferencesRepository(preferencesContext)
+                check(profile.state.value.identifyMode == IdentifyMode.Quick)
+                check(profile.state.value.gemologyPins == PinSurface.Gemology.defaults)
+                check(profile.state.value.toolPins == PinSurface.Tools.defaults)
+                profile.update { it.copy(gemologyPins = listOf(Toolkit.RingSize, Toolkit.Gravity),
+                    toolPins = listOf(Toolkit.Calibrated), identifyMode = IdentifyMode.Mineralogy) }
+                val persisted = PreferencesRepository(preferencesContext).state.value
+                check(persisted.gemologyPins == listOf(Toolkit.RingSize, Toolkit.Gravity))
+                check(persisted.toolPins == listOf(Toolkit.Calibrated) && persisted.identifyMode == IdentifyMode.Mineralogy)
+                check(persisted.dictionaryBookmarks == setOf("diamond") && persisted.layout == BrowseLayout.Grid)
+                prefs.edit { clear() }
+                JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
+                    .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
+                    .put("quartzGemologyRank", quartzScope.indexOfFirst { it.record.mineral.name == "Quartz" } + 1)
+                    .put("quartzAlternatives", org.json.JSONArray(quartzScope.take(10).map { it.record.mineral.name }))
+                    .put("pinPreferenceMigrationAndPersistence", true)
+                    .put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
                     .put("legacyCandidates", records.count { it.mineral.id > 0 })
                     .put("representativeCases", observations).put("conflictAndStrictPass", true)
                     .put("ambiguousAndEmptyPass", true)
