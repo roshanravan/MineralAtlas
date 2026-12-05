@@ -16,7 +16,15 @@ internal enum class Diagnostic(
     RefractiveIndex("Refractive index (unitless)", 6, false, 1.0..5.0, 0.005),
     Birefringence("Birefringence (unitless)", 6, false, 0.0..4.0, 0.001),
     OpticalCharacter("Optical character", 4),
-    OpticSign("Optic sign", 3)
+    OpticSign("Optic sign", 3),
+    SpecificGravity("Specific gravity (unitless)", 5, limits = 0.1..30.0, defaultTolerance = 0.05),
+    Refraction("Refraction behavior", 4),
+    Pleochroism("Pleochroism", 3),
+    Dispersion("Dispersion (unitless)", 3, limits = 0.0..1.0, defaultTolerance = 0.003),
+    Absorption("Absorption spectrum", 4),
+    Fluorescence("UV fluorescence", 3),
+    Magnification("Magnification", 3),
+    Doubling("Facet doubling", 3)
 }
 
 internal data class Interval(val low: Double, val high: Double) {
@@ -52,14 +60,23 @@ internal data class RecordedProperty(
     val ranges: List<Interval> = emptyList(), val canContradict: Boolean = true
 )
 
-internal data class IdentificationRecord(val mineral: MineralSummary, val fields: Map<Diagnostic, RecordedProperty>)
+internal data class IdentificationRecord(
+    val mineral: MineralSummary, val fields: Map<Diagnostic, RecordedProperty>,
+    val additional: Map<Diagnostic, List<RecordedProperty>> = emptyMap(),
+    val profileId: Long? = mineral.id.takeIf { it > 0 },
+    val species: String? = null,
+    val atlasIds: Set<String> = emptySet()
+) {
+    fun references(property: Diagnostic) = listOfNotNull(fields[property]) + additional[property].orEmpty()
+}
 
 internal enum class MatchStatus(val label: String) {
     Exact("Match"), Partial("Partial match"), Conflict("Conflict"), Missing("Unavailable")
 }
 
 internal data class PropertyMatch(
-    val property: Diagnostic, val observation: Observation, val recorded: RecordedProperty?, val status: MatchStatus
+    val property: Diagnostic, val observation: Observation, val recorded: RecordedProperty?, val status: MatchStatus,
+    val references: List<Pair<RecordedProperty, MatchStatus>> = emptyList()
 )
 
 internal enum class Agreement(val label: String) {
@@ -112,8 +129,8 @@ internal fun identify(
     if (observations.isEmpty()) return emptyList()
     return records.mapNotNull { record ->
         val evidence = observations.entries.sortedBy { it.key.ordinal }.map { (property, observation) ->
-            val recorded = record.fields[property]
-            val status = if (recorded == null) MatchStatus.Missing else when (observation) {
+            val references = record.references(property).map { recorded ->
+                val comparison = when (observation) {
                 is Observation.Terms -> when {
                     observation.values.isEmpty() || recorded.terms.isEmpty() -> MatchStatus.Missing
                     recorded.terms.containsAll(observation.values) -> MatchStatus.Exact
@@ -128,9 +145,19 @@ internal fun identify(
                     recorded.ranges.any { it.intersects(observation.range.expanded(observation.tolerance)) } -> MatchStatus.Partial
                     else -> MatchStatus.Conflict
                 }
+                }
+                recorded to if (comparison == MatchStatus.Conflict && !recorded.canContradict) MatchStatus.Missing else comparison
             }
-            PropertyMatch(property, observation, recorded,
-                if (status == MatchStatus.Conflict && recorded?.canContradict == false) MatchStatus.Missing else status)
+            val support = references.firstOrNull { it.second == MatchStatus.Exact }
+                ?: references.firstOrNull { it.second == MatchStatus.Partial }
+            val conflicts = references.firstOrNull { it.second == MatchStatus.Conflict }
+            val status = when {
+                support != null && conflicts != null -> MatchStatus.Partial
+                support != null -> support.second
+                conflicts != null -> MatchStatus.Conflict
+                else -> MatchStatus.Missing
+            }
+            PropertyMatch(property, observation, (support ?: conflicts ?: references.firstOrNull())?.first, status, references)
         }
         val candidate = IdentificationResult(record, evidence)
         if ((strict && candidate.conflicts > 0) || candidate.agreement == Agreement.Incompatible) null else candidate
@@ -145,11 +172,11 @@ internal fun suggestedChecks(results: List<IdentificationResult>, used: Set<Diag
     val leading = results.filterNot { it.lowEvidence }.take(2)
     if (leading.size != 2) return emptyList()
     return listOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.OpticalCharacter,
-        Diagnostic.OpticSign, Diagnostic.CrystalSystem, Diagnostic.Transparency, Diagnostic.Habit,
+        Diagnostic.OpticSign, Diagnostic.SpecificGravity, Diagnostic.Refraction, Diagnostic.CrystalSystem, Diagnostic.Transparency, Diagnostic.Habit,
         Diagnostic.Luster, Diagnostic.Color).mapNotNull { property ->
         if (property in used) return@mapNotNull null
-        val first = leading[0].record.fields[property] ?: return@mapNotNull null
-        val second = leading[1].record.fields[property] ?: return@mapNotNull null
+        val first = leading[0].record.references(property).singleOrNull() ?: return@mapNotNull null
+        val second = leading[1].record.references(property).singleOrNull() ?: return@mapNotNull null
         if (!first.canContradict || !second.canContradict) return@mapNotNull null
         val distinct = if (property.limits != null) first.ranges.none { a ->
             second.ranges.any { b -> a.expanded(property.defaultTolerance).intersects(b.expanded(property.defaultTolerance)) }

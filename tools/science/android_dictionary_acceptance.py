@@ -101,6 +101,24 @@ class Device:
     def text(self, text):
         return self.node(lambda n: n.get("text") == text and n.get("class") != "android.widget.EditText")
 
+    def open_shortcut(self, label):
+        for _ in range(5):
+            nodes = self.nodes()
+            visible = next((node for node in nodes if node.get("text") == label), None)
+            if visible is not None:
+                self.click(visible)
+                return
+            containers = [tuple(map(int, re.findall(r"\d+", n.get("bounds"))))
+                          for n in nodes if n.get("scrollable") == "true"]
+            if not containers:
+                raise AssertionError(f"No scrolling container for {label}")
+            left, top, right, bottom = max(containers, key=lambda area: area[3] - area[1])
+            x = (left + right) // 2
+            height = bottom - top
+            self.run("shell", "input", "swipe", str(x), str(top + height * 4 // 5),
+                     str(x), str(top + height // 4), "300")
+        raise AssertionError(f"Could not open {label}")
+
     def enter(self, query):
         nodes = self.nodes()
         clear = next((n for n in nodes if n.get("text") == "Clear"), None)
@@ -134,7 +152,7 @@ def main():
         device.run("shell", "am", "force-stop", "com.roshanravan.mineralatlas")
         device.run("shell", "am", "start", "-W", "-n", "com.roshanravan.mineralatlas/.MainActivity")
         device.click(device.text("Gemology"))
-        device.click(device.text("Gem & Mineral Dictionary"))
+        device.open_shortcut("Gem & Mineral Dictionary")
     rows = []
     cases = UI_COVERAGE if args.supplemental else [(q, "Synthetic gem" if q == "Synthetic gemstone" else q, defn)
                                                  for q, defn in CORE] + VARIANTS

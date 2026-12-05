@@ -102,7 +102,7 @@ internal class ScienceRepository(private val context: Context) {
     }
 
     suspend fun identificationCatalog(): List<IdentificationRecord>? = withContext(Dispatchers.IO) {
-        withDatabase(::loadIdentificationCatalog)
+        withDatabase { db -> loadAdvancedIdentification(context, loadIdentificationCatalog(db), gemPropertyAtlas) }
     }
 
     suspend fun profile(id: Long): MineralProfile? = withContext(Dispatchers.IO) {

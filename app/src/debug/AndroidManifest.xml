@@ -2,4 +2,6 @@
     <instrumentation
         android:name=".DictionaryVerification"
         android:targetPackage="com.roshanravan.mineralatlas" />
+    <instrumentation android:name=".IdentificationVerification"
+        android:targetPackage="com.roshanravan.mineralatlas" />
 </manifest>

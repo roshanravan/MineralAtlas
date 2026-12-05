@@ -153,7 +153,18 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
     }
     fun openReference(id: String) { nav.navigate("scientific-reference/${Uri.encode(id)}") { launchSingleTop = true } }
+    var atlasSelection by rememberSaveable { mutableStateOf("") }
+    var atlasReading by rememberSaveable { mutableStateOf<Bundle?>(null) }
     fun openAtlas() { nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true } }
+    fun filterAtlas(ranges: Map<AtlasNumber, Interval>) {
+        atlasReading = Bundle().apply {
+            ranges.forEach { (property, range) ->
+                putString("${property.name}.low", range.low.toString())
+                putString("${property.name}.high", range.high.toString())
+            }
+        }
+        openAtlas()
+    }
     fun openSearch() { nav.navigate(FOUNDATION_SEARCH) { launchSingleTop = true } }
     fun addComparison(id: Long) {
         if (id !in comparison && comparison.size < 4) comparison += id
@@ -228,7 +239,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 IdentificationScreen(repository, identificationHistory, preferences,
                     onLayout = { layout -> personal.update { it.copy(layout = layout) } },
                     onFavorite = { id -> personal.update { it.withFavorite(id) } },
-                    onOpen = ::open, onCompare = ::compare, transferredReading = transferredReading,
+                    onOpen = ::open, onCompare = ::compare, onAtlas = { id -> atlasSelection = id; openAtlas() },
+                    onAtlasMeasurements = ::filterAtlas, transferredReading = transferredReading,
                     onTransferHandled = { transferredReading = null })
             }
             composable(Destination.Tools.name) {
@@ -247,21 +259,24 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 FoundationReference(repository, screen.arguments?.getString("id").orEmpty(), ::openReference, ::open)
             }
             composable(PROPERTY_ATLAS) {
-                GemPropertyAtlas(repository, ::open) { property, range ->
-                    val diagnostic = when (property) {
-                        AtlasNumber.RI -> Diagnostic.RefractiveIndex
-                        AtlasNumber.Birefringence -> Diagnostic.Birefringence
-                        AtlasNumber.Hardness -> Diagnostic.Hardness
-                        AtlasNumber.SG -> return@GemPropertyAtlas
-                    }
-                    transfer(diagnostic, range)
+                GemPropertyAtlas(repository, ::open, atlasSelection, atlasReading,
+                    onTransferHandled = { atlasSelection = ""; atlasReading = null }) { property, range ->
+                    transfer(property.diagnostic, range)
                     goTo(Destination.Identify)
                 }
             }
             composable(TOOL, arguments = listOf(navArgument("value") { defaultValue = "" })) { screen ->
                 val value = screen.arguments?.getString("value").orEmpty()
                 when (Toolkit.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
-                    Toolkit.Gravity -> GravityTool(repository, ::open)
+                    Toolkit.Gravity -> GravityTool(repository, ::open,
+                        onIdentify = { reading, tolerance ->
+                            transfer(Diagnostic.SpecificGravity, Interval(reading, reading))
+                            transferredReading?.putString("SpecificGravity.tolerance", tolerance.toString())
+                            goTo(Destination.Identify)
+                        }, onAtlas = { reading, tolerance ->
+                            filterAtlas(mapOf(AtlasNumber.SG to Interval(
+                                (reading - tolerance).coerceAtLeast(0.1), (reading + tolerance).coerceAtMost(30.0))))
+                        })
                     Toolkit.Birefringence -> BirefringenceTool(onTransfer = {
                         transfer(Diagnostic.Birefringence, Interval(it, it))
                         goTo(Destination.Identify)

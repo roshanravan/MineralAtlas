@@ -101,7 +101,8 @@ internal fun SelectionContainerText(value: String) {
 }
 
 @Composable
-internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit) = ToolPage {
+internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
+    onIdentify: (Double, Double) -> Unit, onAtlas: (Double, Double) -> Unit) = ToolPage {
     DictionaryLink("Specific gravity")
     var air by rememberSaveable { mutableStateOf("") }
     var wet by rememberSaveable { mutableStateOf("") }
@@ -123,6 +124,10 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit) 
         "Enter positive weights with the immersed weight below the air weight and a positive liquid SG.")
     if (t == null) Text("Enter a nonnegative lookup tolerance.", color = MaterialTheme.colorScheme.error)
     Button(onClick = { lookup = true }, enabled = gravity != null && t != null) { Text("Find verified SG references") }
+    if (gravity != null && t != null && gravity in AtlasNumber.SG.limits && t <= 29.9) {
+        OutlinedButton(onClick = { onIdentify(gravity, t) }) { Text("Send SG to Identify") }
+        OutlinedButton(onClick = { onAtlas(gravity, t) }) { Text("Filter Gem Property Atlas by SG") }
+    }
     if (lookup && gravity != null && t != null) {
         val matches = gravityMatches(gravity, t)
         if (matches.isEmpty()) Text("No compatible values in the verified SG references.")
