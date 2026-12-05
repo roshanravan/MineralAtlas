@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 dictionary keyword verification · Build 14
+
+- Add an offline Android dictionary verification pipeline and standard-build regression baseline.
+- Add missing foundational scientific terminology and reviewed local references.
+- Correct similar-spelling search for mineral profiles and aliases with stable IDs.
+
 ## v0.5.0 dictionary scientific presentation · Build 13
 
 - Replace the online source action with expandable offline bibliographic references and retain Copy, Share and Bookmark.
