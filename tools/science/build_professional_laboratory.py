@@ -32,7 +32,7 @@ def project(source, output):
             except (ValueError,TypeError):
                 counts["excluded"].append(["calibrated",index,"unresolved numeric transcription"])
                 continue
-            if row["table_name"] not in ("standard cabochon","caliber-cut"):
+            if row["table_name"] not in ("standard cabochon","opal cabochon","caliber-cut"):
                 counts["excluded"].append(["calibrated",index,"table scope unresolved"])
                 continue
             calibrated.append([row["table_name"],row["material_group"],row["shape"],length,width,ct,
