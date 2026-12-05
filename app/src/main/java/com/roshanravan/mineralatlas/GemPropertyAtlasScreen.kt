@@ -131,6 +131,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
         if (results.isEmpty()) item { Text("No chart materials match these criteria.") }
         if (table && results.isNotEmpty()) {
             item {
+                Text("Swipe the table for more columns.", style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.horizontalScroll(tableScroll).padding(vertical = 4.dp)) {
                     AtlasCell("Material", true, true)
                     columns.forEach { key -> AtlasCell(
@@ -206,9 +207,13 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
         material.terms.forEach { (property, terms) -> Text("${property.label}  ${terms.joinToString()}") }
         material.details.forEach { (property, detail) -> Text("$property  $detail", style = MaterialTheme.typography.bodySmall) }
         if (material.notes.isNotEmpty()) Text(material.notes.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+        val transferable = listOf(AtlasNumber.RI, AtlasNumber.Birefringence, AtlasNumber.Hardness)
+            .filter(material.numbers::containsKey)
+        if (transferable.isNotEmpty()) Text("Review chart values before using them as identification criteria.",
+            style = MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             mineral?.let { id -> TextButton(onClick = { onProfile(id) }) { Text("Open ${material.profileName} profile") } }
-            listOf(AtlasNumber.RI, AtlasNumber.Birefringence, AtlasNumber.Hardness).forEach { property ->
+            transferable.forEach { property ->
                 material.numbers[property]?.let { range ->
                     TextButton(onClick = { onIdentify(property, range) }) { Text("Use ${property.label} in Identify") }
                 }

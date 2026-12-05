@@ -36,7 +36,7 @@ internal fun GemologyHome(openAtlas: () -> Unit, openIdentify: () -> Unit, openT
         ElevatedCard(onClick = openAtlas, modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
             ListItem(headlineContent = { Text("Gem Property Atlas", style = MaterialTheme.typography.titleLarge) },
-                supportingContent = { Text("GIA Charts A & B Â· Search and compare material properties") },
+                supportingContent = { Text("GIA Charts A & B · Search and compare material properties") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(44.dp)) },
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
         }
@@ -63,7 +63,7 @@ internal fun GemologyHome(openAtlas: () -> Unit, openIdentify: () -> Unit, openT
 @Composable
 internal fun LabControl(label: String, value: Float, range: ClosedFloatingPointRange<Float>,
     suffix: String, change: (Float) -> Unit) {
-    Text("$label Â· ${decimal(value.toDouble(), 1)}$suffix", style = MaterialTheme.typography.labelLarge)
+    Text("$label · ${decimal(value.toDouble(), 1)}$suffix", style = MaterialTheme.typography.labelLarge)
     Slider(value = value, onValueChange = change, valueRange = range,
         modifier = Modifier.semantics { contentDescription = label })
 }
@@ -111,12 +111,12 @@ internal fun DiamondLab() = ToolPage {
         drawPath(path, ink.copy(alpha = .16f))
         drawPath(path, ink, style = Stroke(2.dp.toPx()))
     }
-    SelectionContainerText("Calculated depth Â· ${decimal(current.totalDepth, 1)}%")
-    Text("Crown ${decimal(current.crownHeight, 1)}% Â· Pavilion ${decimal(current.pavilionDepth, 1)}%")
+    SelectionContainerText("Calculated depth · ${decimal(current.totalDepth, 1)}%")
+    Text("Crown ${decimal(current.crownHeight, 1)}% · Pavilion ${decimal(current.pavilionDepth, 1)}%")
     comparison?.let {
         val delta = current.totalDepth - it.totalDepth
-        Text("Dashed reference Â· ${decimal(it.totalDepth, 1)}% depth")
-        Text("Depth difference Â· ${if (delta > 0) "+" else ""}${decimal(delta, 1)} percentage points")
+        Text("Dashed reference · ${decimal(it.totalDepth, 1)}% depth")
+        Text("Depth difference · ${if (delta > 0) "+" else ""}${decimal(delta, 1)} percentage points")
         TextButton(onClick = { baseline = floatArrayOf() }) { Text("Clear comparison") }
     }
     TextButton(onClick = { baseline = floatArrayOf(table, crown, pavilion, girdle) }) { Text("Pin profile for comparison") }
@@ -124,13 +124,13 @@ internal fun DiamondLab() = ToolPage {
     FilterChip(precise, { precise = !precise }, { Text("Precise values") })
     if (precise) {
         PreciseProportion("Table (%)",table,48f..72f) { table=it }
-        PreciseProportion("Crown angle (Â°)",crown,22f..42f) { crown=it }
-        PreciseProportion("Pavilion angle (Â°)",pavilion,35f..45f) { pavilion=it }
+        PreciseProportion("Crown angle (°)",crown,22f..42f) { crown=it }
+        PreciseProportion("Pavilion angle (°)",pavilion,35f..45f) { pavilion=it }
         PreciseProportion("Girdle (%)",girdle,0f..8f) { girdle=it }
     } else {
         LabControl("Table", table, 48f..72f, "%") { table = it }
-        LabControl("Crown angle", crown, 22f..42f, "Â°") { crown = it }
-        LabControl("Pavilion angle", pavilion, 35f..45f, "Â°") { pavilion = it }
+        LabControl("Crown angle", crown, 22f..42f, "°") { crown = it }
+        LabControl("Pavilion angle", pavilion, 35f..45f, "°") { pavilion = it }
         LabControl("Girdle", girdle, 0f..8f, "%") { girdle = it }
     }
     Text("Educational geometry for a symmetric section with a pointed culet. This tool does not estimate a GIA cut grade.")
@@ -168,7 +168,7 @@ internal fun InclusionLab() = ToolPage {
             onClick = { points += floatArrayOf(x,y) }) { Text("Add marker") }
         OutlinedButton(enabled = points.isNotEmpty(), onClick = { points = points.copyOf(points.size - 2) }) { Text("Undo") }
     }
-    Text("${points.size / 2} plotted features Â· coordinates in percent", style = MaterialTheme.typography.labelLarge)
+    Text("${points.size / 2} plotted features · coordinates in percent", style = MaterialTheme.typography.labelLarge)
     Text("Face-up sketch for recording observed locations. Marker position alone cannot establish origin or treatment.")
 }
 
