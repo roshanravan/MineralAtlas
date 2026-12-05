@@ -110,4 +110,4 @@ private fun existingEntry(term: ReferenceTerm): DictionaryEntry {
         }, pages = if (title == "Birefringence") listOf(27) else emptyList())
 }
 
-internal val gemDictionary by lazy { DictionaryIndex((glossaryTerms.map(::existingEntry) + additions).map(::enrichDictionaryV03) + dictionaryV03Additions) }
+internal fun reviewedDictionaryEntries() = (glossaryTerms.map(::existingEntry) + additions).map(::enrichDictionaryV03) + dictionaryV03Additions

@@ -18,7 +18,9 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         value = emptyList()
         if (text.isNotEmpty()) value = repository.search(text).orEmpty()
     }
-    val dictionary = remember(text) { if (text.isBlank()) emptyList() else gemDictionary.search(text, limit = 8) }
+    val dictionary by produceState(emptyList<DictionaryHit>(), repository, text) {
+        value = if (text.isBlank()) emptyList() else repository.dictionary.page(DictionaryQuery(text), size = 8).rows
+    }
     val dictionaryNavigation = LocalDictionaryNavigation.current
     val catalog = repository.foundation
     val references = catalog.search(text)

@@ -1,5 +1,10 @@
 # Development status
 
+## Dictionary SQLite and recovery
+
+The application uses disk-backed SQLite FTS and bounded pages. The catalog now contains 210 distributable terms. The three-source extraction and research decisions remain separate. [Pipeline and verification](docs/DICTIONARY_PIPELINE.md)
+
+
 ## Dictionary v0.3
 
 The three-source staging inventory was structurally checked. The shared production dictionary now has 92 primary terms and 94 meanings. Local validation passed 44 JVM tests, 11 Python tests, Android lint and both internal builds. Comprehensive editorial validation remains open. [Audit and acceptance](docs/DICTIONARY_V03.md)

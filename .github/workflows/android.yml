@@ -66,6 +66,8 @@ jobs:
                   "MineralAtlas-Dictionary-Private-Staging-v0.3.zip",
                   "MineralAtlas-Dictionary-Private-Staging-v0.1.zip",
               } for name in names)
+              assert not any(name.rsplit("/", 1)[-1].startswith(("dictionary-scale-", "dictionary-recovery-"))
+                             for name in names)
               assert apk.testzip() is None
           PY
       - name: Upload synthetic-data-safe debug APK

@@ -81,7 +81,9 @@ private fun ProfileContent(
     onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
 ) {
     val mineral = profile.mineral
-    val dictionaryLinks = remember(mineral.name) { gemDictionary.forProfile(mineral.name) }
+    val dictionaryLinks by produceState(emptyList<DictionaryHit>(), repository, mineral.name) {
+        value = repository.dictionary.forProfile(mineral.name)
+    }
     LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {

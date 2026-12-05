@@ -28,6 +28,7 @@ internal data class MineralProfile(
 )
 
 internal class ScienceRepository(private val context: Context) {
+    val dictionary by lazy { DictionaryStore(context) }
     val foundation by lazy { FoundationCatalog.read(context) }
     val gemPropertyAtlas by lazy { AtlasData.read(context) }
 
