@@ -1,5 +1,9 @@
 # Development status
 
+## v0.5.1 Advanced Gemstone Identification
+
+The creator reported 28 passing, zero failed and five untested Build 14 checks and authorized advanced identification. Build 15 uses 436 GIA manual profiles, 473 Gemmo.eu rows and all 127 private chart records as scoped evidence without replacing the existing mineral catalog. Offline candidate replays covered Diamond, Corundum, Quartz, inconsistent measurements and incomplete evidence. The emulator verified the Atlas, Identify and SG calculator handoffs. Private data and the unresolved source audit remain local. Physical-device acceptance is open. [Release notes and physical-device checklist](docs/RELEASE_0.5.1.md)
+
 ## Dictionary keyword verification
 
 Build 14 ran 56,251 distinct private searches against the actual offline Android dictionary. All 5,445 accepted keywords were searchable and 5,444 had local attribution. All 47 mandatory search probes, 33 Android UI probes and 473 protected baseline pairs passed. All 4,401 previous dictionary IDs and three populated preference stores survived the upgrade. The audit still lists 73,391 unresolved source rows for scientific and redistribution review. Physical-device acceptance remains open. [Verification procedure and limits](docs/DICTIONARY_KEYWORD_VERIFICATION.md)

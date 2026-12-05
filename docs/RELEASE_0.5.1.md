@@ -12,6 +12,8 @@ python tools/science/build_identification_evidence.py .local/research-integratio
 
 The v0.5.1 projection includes 436 of 458 GIA manual candidates and 473 Gemmo.eu rows. The pipeline assessed 5,724 extracted manual field rows and retains the unresolved decisions locally. Fifty-one compound or conditional variety labels remain under species-level, support-only evidence with a qualification. The projection includes independently normalized intervals and controlled qualitative tokens. Free-form source prose and uncertain laboratory conditions remain in the local source material. A match to a sample-dependent reading cannot establish origin, growth method or treatment.
 
+The app evaluates 4,463 private candidates. Three group records remain available in the mineral catalog and retain their existing exclusion from specimen identification. The GIA manual contributes 2,113 normalized evidence items and the Gemmo.eu projection contributes 2,831. Manual observations retain the page and relevant sample section when available. An unknown or out-of-range instrument notation remains unresolved.
+
 All 127 chart rows are available in the same Atlas screen and as evidence. The material column remains fixed while scrolling the measurement columns. Filter chips show and remove active filters. Atlas, Identify and the specific gravity calculator can transfer measurements through the existing navigation.
 
 ## Physical-device checklist

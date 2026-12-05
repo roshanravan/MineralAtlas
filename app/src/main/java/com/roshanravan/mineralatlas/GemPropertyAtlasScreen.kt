@@ -244,7 +244,7 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
         HorizontalDivider()
         DictionaryLink(material.name)
         Text("$source · Chart ${material.chart} · row ${material.row}", style = MaterialTheme.typography.labelMedium)
-        if (material.aliases.isNotEmpty()) Text("Also found as ${material.aliases.joinToString()}")
+        if (material.aliases.isNotEmpty()) Text("Chart search names · ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }
         material.terms.forEach { (property, terms) -> Text("${property.label}  ${terms.joinToString()}") }
         material.details.forEach { (property, detail) -> Text("$property  $detail", style = MaterialTheme.typography.bodySmall) }

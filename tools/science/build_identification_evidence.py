@@ -92,10 +92,13 @@ def main():
     for row in source.execute("select rowid,* from gia_profile_index order by rowid"):
         scope = (row["pdf_page"], row["column_x"])
         citation = f"GIA Gem Identification Lab Manual · PDF p. {scope[0]} · printed p. {row['printed_page']}"
+        sections = {field["section"].lower().removeprefix("separating ") for field in by_profile[scope] if field["section"]}
+        if len(sections) == 1:
+            citation += f" · {sections.pop()}"
         fields = []
         for col, prop in (("ri_raw", "RefractiveIndex"), ("sg_raw", "SpecificGravity")):
             bounds = numeric(row[col], prop)
-            evidence(fields, prop, bounds=bounds)
+            evidence(fields, prop, bounds=bounds, support_only=True)
             if row[col] and not bounds:
                 audit.append(("GIA reading", row["rowid"], col, "unparsed, contextual or outside domain"))
         reaction = re.match(r"^(SR|DR|AGG)\b", row["reaction_raw"] or "")
@@ -132,13 +135,13 @@ def main():
             elif prop in FEATURES:
                 # Recognized positive observations are possible supporting evidence only.
                 # A mismatch cannot exclude a material described by a sample profile.
-                sentences = [line for line in re.split(r"[.;\n]", text)
+                sentences = [line for line in re.split(r"\.(?=\s|$)|[;\n]", text)
                              if not re.search(r"\b(?:not|no|without|rarely|absent|lack|inert)\b", line)]
                 terms = {term for term in FEATURES[prop] for line in sentences
                          if re.search(rf"\b{term}s?\b", line)}
                 if prop == "Absorption":
                     terms.update(f"{nm} nm" for line in sentences
-                                 for nm in re.findall(r"\b([4-6][0-9]{2}|7[0-8][0-9])\s*nm\b", line))
+                                 for nm in re.findall(r"\b((?:[4-6][0-9]{2}|7[0-8][0-9])(?:\.[0-9]+)?)\s*nm\b", line))
                 if prop == "Fluorescence":
                     terms = {f"{wave} {term}" for line in sentences for term in FEATURES[prop]
                              for wave, marker in (("longwave", r"\b(?:lw|long.wave)\b"), ("shortwave", r"\b(?:sw|short.wave)\b"))

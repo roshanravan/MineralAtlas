@@ -43,7 +43,7 @@ internal fun loadAdvancedIdentification(
                             else -> null
                         }
                     }.toSet()
-                    val normalized = values.map(::normalizeQuery).filter {
+                    val normalized = values.map { chartObservation(diagnostic, it) }.filter {
                         diagnostic != Diagnostic.OpticalCharacter || it in setOf("uniaxial", "biaxial", "isotropic")
                     }.toSet()
                     if (normalized.isNotEmpty()) add(diagnostic to RecordedProperty(values.joinToString(), citation, normalized,
@@ -103,3 +103,9 @@ internal val AtlasNumber.diagnostic: Diagnostic
         AtlasNumber.Birefringence -> Diagnostic.Birefringence
         AtlasNumber.Hardness -> Diagnostic.Hardness
     }
+
+
+internal fun chartObservation(property: Diagnostic, text: String): String {
+    val value = normalizeQuery(text)
+    return if (property == Diagnostic.CrystalSystem && value in setOf("cubic", "isometric")) "cubic (isometric)" else value
+}
