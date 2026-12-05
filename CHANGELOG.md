@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 dictionary acceptance correction
+
+- Bump Android version code to 11 and migrate the dictionary reference index without modifying user stores.
+- Add 95 independently worded fundamental terms and a real-world Android dictionary acceptance suite.
+
+
 ## Dictionary production architecture
 
 - Use disk-backed SQLite FTS for paged search results and load details on demand.

@@ -100,7 +100,7 @@ private fun existingEntry(term: ReferenceTerm): DictionaryEntry {
         aliases = when (title) {
             "Hardness" -> listOf("Mohs hardness")
             "Treatment" -> listOf("Enhancement")
-            "Synthetic gem" -> listOf("Laboratory-grown gem", "Lab-grown gem")
+            "Synthetic gem" -> listOf("Synthetic gemstone", "Laboratory-grown gem", "Lab-grown gem", "Laboratory-grown gemstone")
             else -> emptyList()
         },
         abbreviations = when (title) {
