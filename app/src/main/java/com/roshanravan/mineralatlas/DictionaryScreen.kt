@@ -13,15 +13,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.ui.unit.dp
 
-internal val LocalDictionaryNavigation = staticCompositionLocalOf<(DictionaryEntry) -> Unit> { {} }
+internal val LocalDictionaryNavigation = staticCompositionLocalOf<(DictionaryHit) -> Unit> { {} }
+
+internal val LocalDictionaryStore = staticCompositionLocalOf<DictionaryStore> { error("Dictionary store unavailable") }
 
 @Composable
 internal fun DictionaryLink(term: String) {
-    val entry = gemDictionary.exact(term) ?: return
+    val store = LocalDictionaryStore.current
+    val match by produceState<DictionaryHit?>(null, store, term) { value = store.exact(term) }
+    val entry = match ?: return
     val open = LocalDictionaryNavigation.current
     TextButton(onClick = { open(entry) }) { Text("Define ${entry.title}") }
 }
@@ -37,18 +39,18 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
     var statusMenu by remember { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf<DictionaryStatus?>(null) }
     var savedOnly by rememberSaveable { mutableStateOf(false) }
-    var expanded by rememberSaveable(initial) { mutableStateOf(gemDictionary.exact(initial)?.id) }
-    var shown by rememberSaveable(query, category, letter, status, savedOnly) { mutableIntStateOf(60) }
+    var expanded by rememberSaveable(initial) { mutableStateOf(dictionaryKey(initial).ifBlank { null }) }
+    var pageNumber by rememberSaveable(query, category, letter, status, savedOnly) { mutableIntStateOf(0) }
     val bookmarks = preferences.dictionaryBookmarks
-    val matches by produceState<List<DictionaryEntry>?>(null, query, category, letter, status) {
-        value = withContext(Dispatchers.Default) { gemDictionary.search(query, category, letter, status) }
+    val filters = DictionaryQuery(query, category, letter, status, bookmarks.takeIf { savedOnly })
+    val matches by produceState<DictionaryPage?>(null, filters, pageNumber) {
+        value = null
+        value = repository.dictionary.page(filters, offset = pageNumber * 60)
     }
-    val results = remember(matches, savedOnly, bookmarks) {
-        matches.orEmpty().filter { !savedOnly || it.id in bookmarks }
-    }
+    val results = matches?.rows.orEmpty()
+    val total = matches?.total ?: 0
     val list = rememberLazyListState()
-    LaunchedEffect(query, category, letter, status, savedOnly) { list.scrollToItem(0) }
-    val open = LocalDictionaryNavigation.current
+    LaunchedEffect(query, category, letter, status, savedOnly, pageNumber) { list.scrollToItem(0) }
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp)) {
         OutlinedTextField(query, { query = it; letter = null }, singleLine = true,
             label = { Text("Search dictionary") }, modifier = Modifier.fillMaxWidth(),
@@ -60,12 +62,12 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
                 TextButton(onClick = { menu = true }) { Text(category?.label ?: "All categories") }
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(text = { Text("All categories") }, onClick = { category = null; menu = false })
-                    gemDictionary.entries.flatMap { it.additionalCategories + it.category }.distinct().sortedBy { it.label }.forEach { selected ->
+                    DictionaryCategory.entries.sortedBy { it.label }.forEach { selected ->
                         DropdownMenuItem(text = { Text(selected.label) }, onClick = { category = selected; menu = false })
                     }
                 }
             }
-            Text(if (results.size == 1) "1 entry" else "${results.size} entries",
+            Text(if (total == 1) "1 entry" else "$total entries",
                 Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -89,7 +91,7 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
         HorizontalDivider()
         LazyColumn(state = list) {
             if (matches != null && results.isEmpty()) item { Text("No matching entries.", Modifier.padding(vertical = 12.dp)) }
-            items(results.take(shown), key = { it.id }) { entry ->
+            items(results, key = { it.id }) { entry ->
                 val visible = expanded == entry.id
                 ListItem(headlineContent = { Text(entry.title) },
                     supportingContent = { Text(listOfNotNull(entry.category.label,
@@ -99,13 +101,21 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
                     modifier = Modifier.clickable(onClickLabel = if (visible) "Collapse definition" else "Expand definition") {
                         expanded = if (visible) null else entry.id
                     })
-                if (visible) DictionaryDefinition(entry, repository, open, onProfile, entry.id in bookmarks) {
-                    personal.update { it.withDictionaryBookmark(entry.id) }
+                if (visible) {
+                    val details by produceState<DictionaryEntry?>(null, entry.id) {
+                        value = repository.dictionary.detail(entry.id)
+                    }
+                    details?.let { definition -> DictionaryDefinition(definition, repository, onProfile, entry.id in bookmarks) {
+                        personal.update { it.withDictionaryBookmark(entry.id) }
+                    } }
                 }
                 HorizontalDivider()
             }
-            if (shown < results.size) item {
-                TextButton(onClick = { shown += 60 }) { Text("Load more") }
+            if (pageNumber > 0 || (pageNumber + 1) * 60 < total) item {
+                Row {
+                    TextButton(onClick = { pageNumber-- }, enabled = pageNumber > 0) { Text("Previous page") }
+                    TextButton(onClick = { pageNumber++ }, enabled = (pageNumber + 1) * 60 < total) { Text("Next page") }
+                }
             }
         }
     }
@@ -113,7 +123,7 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
 
 @Composable
 private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepository,
-    onEntry: (DictionaryEntry) -> Unit, onProfile: (Long) -> Unit, bookmarked: Boolean, toggle: () -> Unit) {
+    onProfile: (Long) -> Unit, bookmarked: Boolean, toggle: () -> Unit) {
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
@@ -143,15 +153,15 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
         if (entry.abbreviations.isNotEmpty()) Text("Abbreviation ${entry.abbreviations.joinToString()}", style = MaterialTheme.typography.bodySmall)
         entry.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         for (name in entry.related) {
-            gemDictionary.exact(name)?.let { next ->
-                TextButton(onClick = { onEntry(next) }) { Text("See ${next.title}") }
-            }
+            val target by produceState<DictionaryHit?>(null, repository, name) { value = repository.dictionary.exact(name) }
+            val open = LocalDictionaryNavigation.current
+            target?.let { next -> TextButton(onClick = { open(next) }) { Text("See ${next.title}") } }
         }
         for (profile in entry.profiles) MineralReferenceLink(repository, profile, onProfile)
         if (entry.pages.isNotEmpty()) Text(
             "Historical reference · Robert M. Shipley, Dictionary of Gems and Gemology · PDF pp. ${entry.pages.joinToString()}",
             style = MaterialTheme.typography.bodySmall)
-        entry.source?.let { source -> TextButton(onClick = { uri.openUri(source) }) { Text("GIA reference · online") } }
+        entry.source?.let { source -> TextButton(onClick = { uri.openUri(source) }) { Text("Online source") } }
     }
 }
 

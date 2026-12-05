@@ -1,5 +1,12 @@
 # Changelog
 
+## Dictionary production architecture
+
+- Use disk-backed SQLite FTS for paged search results and load details on demand.
+- Add 118 independently worded chemical element facts from the existing distributable periodic-table data.
+- Checkpoint private PDF extraction, cross-edition staging decisions and tentative relationships. Keep scale fixtures and research sources out of releases.
+
+
 ## Dictionary v0.3 work for the next full candidate
 
 - Add reviewed terms, edition-specific citations, distinct meanings, status filtering and bookmarks. Add spelling tolerance and indexed matching.
