@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -> Unit,
-    onReference: (String) -> Unit, onLab: (Lab) -> Unit, onTool: (Toolkit) -> Unit) {
+    onReference: (String) -> Unit, onAtlas: () -> Unit, onTool: (Toolkit) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val text = query.trim()
     val minerals by produceState<List<MineralMatch>>(emptyList(), repository, text) {
@@ -20,7 +20,10 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
     }
     val catalog = repository.foundation
     val references = catalog.search(text)
-    val labs = Lab.entries.filter { it.title.contains(text, true) }.takeIf { text.isNotEmpty() }.orEmpty()
+    val atlas = text.isNotEmpty() && ("Gem Property Atlas".contains(text, true) ||
+        (repository.gemPropertyAtlas as? AtlasData.Ready)?.materials?.any {
+            it.matchesWords(text.lowercase().split(' ').filter(String::isNotBlank))
+        } == true)
     val tools = Toolkit.entries.filter { it.label.contains(text, true) || it.description.contains(text, true) }
         .takeIf { text.isNotEmpty() }.orEmpty()
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp),
@@ -33,14 +36,14 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         items(references, key = { it.id }) {
             TextButton(onClick = { onReference(it.id) }) { Text(it.name) }
         }
-        if (labs.isNotEmpty() || tools.isNotEmpty()) item { Text("Labs and tools", style = MaterialTheme.typography.titleMedium) }
-        items(labs, key = { "lab-${it.name}" }) { TextButton(onClick = { onLab(it) }) { Text(it.title) } }
+        if (atlas || tools.isNotEmpty()) item { Text("Labs and tools", style = MaterialTheme.typography.titleMedium) }
+        if (atlas) item { TextButton(onClick = onAtlas) { Text("Gem Property Atlas") } }
         items(tools, key = { "tool-${it.name}" }) { TextButton(onClick = { onTool(it) }) { Text(it.label) } }
         if (minerals.isNotEmpty()) item { Text("Mineral profiles", style = MaterialTheme.typography.titleMedium) }
         items(minerals, key = { it.mineral.id }) {
             TextButton(onClick = { onMineral(it.mineral.id) }) { Text(it.mineral.name) }
         }
-        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && labs.isEmpty() && tools.isEmpty())
+        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && !atlas && tools.isEmpty())
             item { Text("No matching references or tools.") }
     }
 }
@@ -69,7 +72,7 @@ internal fun FoundationReference(repository: ScienceRepository, id: String,
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(row.property, style = MaterialTheme.typography.titleMedium)
-                    SelectionContainerText(row.value)
+                    SelectionContainerText(row.value + if (row.wavelength == null) "" else " nm")
                     Text(row.context)
                     Text("${source.issuer} · ${source.edition}", style = MaterialTheme.typography.labelLarge)
                     Text(source.locator, style = MaterialTheme.typography.bodySmall)

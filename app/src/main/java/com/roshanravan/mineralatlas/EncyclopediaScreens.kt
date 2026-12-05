@@ -195,7 +195,7 @@ private fun ResultHeading(title: String) {
 @Composable
 internal fun Discover(
     repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit,
-    onExplore: () -> Unit, onIdentify: () -> Unit, onTools: () -> Unit, onGemology: () -> Unit, onAtlasSearch: () -> Unit
+    onAtlasSearch: () -> Unit, onCollection: () -> Unit
 ) {
     val browsing = rememberBrowse(repository)
     val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
@@ -209,19 +209,15 @@ internal fun Discover(
     LazyVerticalGrid(columns = GridCells.Adaptive(190.dp), contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Discover. Identify. Understand.", style = MaterialTheme.typography.titleLarge)
-                Text("Mineralogy & Gemology Reference", style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = onExplore, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Filled.Search, null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Explore minerals")
-                }
-                TextButton(onClick = onAtlasSearch) { Text("Search the atlas") }
-                FilledTonalButton(onClick = onGemology, modifier = Modifier.fillMaxWidth()) { Text("Gemology workspace") }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AssistChip(onClick = onIdentify, label = { Text("Identify") })
-                    AssistChip(onClick = onTools, label = { Text("Scientific tools") })
+            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Discover. Identify. Understand.", style = MaterialTheme.typography.titleLarge)
+                    Button(onClick = onAtlasSearch, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Search, null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Search the atlas")
+                    }
+                    TextButton(onClick = onCollection) { Text("Collection") }
                 }
             }
         }

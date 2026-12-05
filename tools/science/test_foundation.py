@@ -53,6 +53,18 @@ class FoundationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(data)
 
+    def test_spectral_properties_reject_bad_wavelengths_and_units(self):
+        data = example()
+        row = data["observations"][0]
+        row.update(property="UV–Vis absorption band", unit="nm", low="405", high="410")
+        self.assertIs(data, validate(data))
+        row["high"] = "3000"
+        with self.assertRaises(ValueError):
+            validate(data)
+        row.update(high="410",property="Specific gravity")
+        with self.assertRaises(ValueError):
+            validate(data)
+
     def test_bundled_projection_is_valid_and_canonical(self):
         text = ANDROID.read_text(encoding="utf8")
         self.assertEqual(text.encode("utf8"), canonical(validate(json.loads(text))))

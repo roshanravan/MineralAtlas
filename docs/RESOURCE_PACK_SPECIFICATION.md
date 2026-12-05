@@ -1,5 +1,8 @@
 # MineralAtlas Scientific Resource Pack specification
 
+The v0.5.0 Gem Property Atlas uses the existing local private build asset path. It has a versioned JSON projection whose source inputs and audit report remain local. See [the Atlas implementation](GEM_PROPERTY_ATLAS.md).
+
+
 Review proposal, format major 1. A Resource Pack is a versioned scientific snapshot installed independently of the Android app and user records. The proposed bundle carries data and inert media.
 
 ## Bundle contract

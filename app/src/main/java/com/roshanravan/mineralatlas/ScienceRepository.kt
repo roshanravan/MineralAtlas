@@ -29,6 +29,7 @@ internal data class MineralProfile(
 
 internal class ScienceRepository(private val context: Context) {
     val foundation by lazy { FoundationCatalog.read(context) }
+    val gemPropertyAtlas by lazy { AtlasData.read(context) }
 
     suspend fun exactMineralId(name: String): Long? = withContext(Dispatchers.IO) {
         withDatabase { exactId(it, name) }

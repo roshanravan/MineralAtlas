@@ -16,3 +16,7 @@ internal fun teachingTransmission(wavelength: Float, center: Float, intensity: F
     val absorbance = intensity * exp(-.5f * ((wavelength - center) / 24f).pow(2))
     return 10f.pow(-absorbance)
 }
+
+internal fun spectrumGraphValue(wavelength: Float, center: Float, peak: Float, absorption: Boolean): Float =
+    if (absorption) peak / 2f * exp(-.5f * ((wavelength - center) / 24f).pow(2))
+    else teachingTransmission(wavelength, center, peak)

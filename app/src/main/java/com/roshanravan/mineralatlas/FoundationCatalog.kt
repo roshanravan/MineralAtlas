@@ -7,7 +7,7 @@ internal data class FoundationSource(val issuer: String, val edition: String, va
 internal data class FoundationEntity(val id: String, val name: String, val kind: String, val aliases: List<String>)
 internal data class FoundationRelation(val subject: String, val kind: String, val target: String, val source: String)
 internal data class FoundationObservation(val entity: String, val property: String, val value: String,
-    val context: String, val source: String)
+    val context: String, val source: String, val wavelength: Interval? = null)
 
 internal data class FoundationCatalog(
     val revision: String,
@@ -64,7 +64,9 @@ internal data class FoundationCatalog(
                     if (low == high) low else "$low–$high"
                 }
                 FoundationObservation(row.getString("entity"), row.getString("property"), value,
-                    row.getString("context"), row.getString("source"))
+                    row.getString("context"), row.getString("source"),
+                    if (row.getString("unit") == "nm") Interval(row.getString("low").toDouble(),
+                        row.getString("high").toDouble()) else null)
             }
             return FoundationCatalog(json.getString("revision"), sources, entities, relations, observations)
         }
