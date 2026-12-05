@@ -7,10 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -38,23 +34,16 @@ internal enum class Toolkit(val label: String, val description: String) {
 }
 
 @Composable
-internal fun ToolkitMenu(onGemology: () -> Unit, onTool: (Toolkit) -> Unit) {
+internal fun ToolkitMenu(onTool: (Toolkit) -> Unit) {
     ToolPage {
-        FilledTonalButton(onClick = onGemology, modifier = Modifier.fillMaxWidth()) { Text("Gemology workspace") }
         listOf("Calculators" to Toolkit.entries.take(5),
             "Identification and analysis" to Toolkit.entries.subList(5, 7),
             "Scientific references" to Toolkit.entries.drop(7)).forEach { (group, tools) ->
             Text(group, style = MaterialTheme.typography.titleLarge)
             tools.forEach { tool ->
-                OutlinedCard(onClick = { onTool(tool) }) {
+                OutlinedCard(onClick = { onTool(tool) }, modifier = Modifier.fillMaxWidth()) {
                     ListItem(headlineContent = { Text(tool.label) }, supportingContent = { Text(tool.description) },
-                        leadingContent = {
-                            Icon(when (tool) {
-                                in Toolkit.entries.take(5) -> Icons.Filled.Build
-                                Toolkit.Index, Toolkit.Compare -> Icons.Filled.Search
-                                else -> Icons.Filled.Info
-                            }, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        })
+                        leadingContent = { ScienceIcon(tool.glyph, Modifier.size(30.dp)) })
                 }
             }
         }

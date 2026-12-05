@@ -1,12 +1,12 @@
 # Development status
 
-The current candidate is v0.5.0 Gemology Foundation, version code 8. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
+The current candidate is v0.5.0 Gemology Foundation, version code 9. Scientific schema and dataset revision remain 1. [Release roadmap](ROADMAP.md)
 
 ## v0.5.0 Gemology Foundation
 
 - Adds offline Atlas cross-search and a versioned first reference snapshot with scoped published observations and evidence links to existing mineral profiles.
 - Adds a validated deterministic SQLite build, a generated Android projection and read-only identity checks. Existing user stores and legacy catalog are preserved.
-- Physical acceptance of the complete candidate is pending. [Release notes and acceptance checklist](docs/RELEASE_0.5.0.md)
+- The creator rejected the first candidate after physical testing. The revised candidate adds the Gemology tab, compact illustrated dashboards, a published-band spectroscopy view and a faceted color lab. Physical acceptance of this revision is pending. [Release notes and acceptance checklist](docs/RELEASE_0.5.0.md)
 
 ## Gemology Foundation preview
 

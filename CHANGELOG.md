@@ -2,6 +2,9 @@
 
 ## 0.5.0 — Gemology Foundation
 
+- Revise the release candidate after physical-device feedback. Add a dedicated Gemology tab, Discover shortcut for Collection, adaptive lab cards and original scientific icons.
+- Add scoped published band overlays, precise wavelength entry, separate absorbance and transmission simulations, faceted color comparison and precise diamond controls.
+
 - Complete the Gemology workspace with Atlas search, source-aware evidence and cross-links to existing profiles, laboratory tools and calculators.
 - Add the first versioned Foundation reference snapshot and a deterministic SQLite builder with a validated Android projection.
 - Add diamond proportion comparison deltas. Preserve legacy IDs, databases, user records and APK signing compatibility.

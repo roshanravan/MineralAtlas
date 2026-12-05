@@ -43,6 +43,20 @@
       "id": "topic.coating",
       "kind": "topic",
       "name": "Surface coating"
+    },
+    {
+      "aliases": [],
+      "id": "mineral.corundum",
+      "kind": "species",
+      "name": "Corundum"
+    },
+    {
+      "aliases": [
+        "red corundum"
+      ],
+      "id": "gem.ruby",
+      "kind": "variety",
+      "name": "Ruby"
     }
   ],
   "observations": [
@@ -152,6 +166,102 @@
       "status": "reviewed",
       "text": "Describe a reported coating separately from a gem’s identity. Surface layers can change appearance or add effects.",
       "unit": "text"
+    },
+    {
+      "context": "A weak, narrow feature assigned to iron in the Mexican aquamarine study.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "428",
+      "id": "obs.aqua.band-428",
+      "low": "428",
+      "property": "UV–Vis absorption band",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "A second weak, narrow iron-related feature in the studied aquamarine.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "452",
+      "id": "obs.aqua.band-452",
+      "low": "452",
+      "property": "UV–Vis absorption band",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "A broad iron-related band. The article connects this band to the blue appearance.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "575",
+      "id": "obs.aqua.band-575",
+      "low": "575",
+      "property": "UV–Vis absorption band",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "A weaker iron-related feature in the same study.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "630",
+      "id": "obs.aqua.band-630",
+      "low": "630",
+      "property": "UV–Vis absorption band",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "Broad near-infrared absorption outside the visible plot. Reported for the studied Mexican material.",
+      "distribution": "public_fact",
+      "entity": "gem.aquamarine",
+      "high": "815",
+      "id": "obs.aqua.band-805",
+      "low": "805",
+      "property": "UV–Vis absorption band",
+      "source": "gia.aqua-mexico",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "Chromium-related violet absorption reported for ruby.",
+      "distribution": "public_fact",
+      "entity": "gem.ruby",
+      "high": "410",
+      "id": "obs.ruby.band-405",
+      "low": "405",
+      "property": "UV–Vis absorption band",
+      "source": "gia.ruby-uvvis",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "Chromium-related broad absorption in the green region.",
+      "distribution": "public_fact",
+      "entity": "gem.ruby",
+      "high": "560",
+      "id": "obs.ruby.band-560",
+      "low": "560",
+      "property": "UV–Vis absorption band",
+      "source": "gia.ruby-uvvis",
+      "status": "reviewed",
+      "unit": "nm"
+    },
+    {
+      "context": "Chromium-related doublet in the reported absorption spectrum. Emission measurements are a separate modality.",
+      "distribution": "public_fact",
+      "entity": "gem.ruby",
+      "high": "694",
+      "id": "obs.ruby.band-694",
+      "low": "694",
+      "property": "UV–Vis absorption band",
+      "source": "gia.ruby-uvvis",
+      "status": "reviewed",
+      "unit": "nm"
     }
   ],
   "relationships": [
@@ -172,9 +282,15 @@
       "object": "topic.coating",
       "source": "gia.coated-tanzanite",
       "subject": "gem.tanzanite"
+    },
+    {
+      "kind": "variety_of",
+      "object": "mineral.corundum",
+      "source": "gia.ruby-uvvis",
+      "subject": "gem.ruby"
     }
   ],
-  "revision": "foundation-1",
+  "revision": "foundation-2",
   "schema": 1,
   "sources": [
     {
@@ -204,6 +320,13 @@
       "issuer": "AGTA · Gemstone Information Manual",
       "locator": "Enhancement definitions, PDF page 7",
       "url": "https://agta.org/wp-content/uploads/2024/04/16thEditionGemstoneInformationManual.pdf#page=7"
+    },
+    {
+      "edition": "Winter 2019",
+      "id": "gia.ruby-uvvis",
+      "issuer": "GIA · Gems & Gemology",
+      "locator": "Figure 4 and accompanying ruby absorption discussion",
+      "url": "https://www.gia.edu/gems-gemology/winter-2019-analytical-methods-geographic-origin-determination-gemstones"
     }
   ]
 }

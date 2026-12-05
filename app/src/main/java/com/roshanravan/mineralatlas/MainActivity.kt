@@ -15,7 +15,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
@@ -106,7 +105,7 @@ private fun atlasColors(dark: Boolean, preferences: AtlasPreferences): ColorSche
 
 private enum class Destination(val icon: ImageVector? = null) {
     Discover(Icons.Filled.Home), Explore(Icons.Filled.Search), Identify,
-    Tools(Icons.Filled.Build), Collection(Icons.Filled.Favorite)
+    Gemology, Tools(Icons.Filled.Build)
 }
 
 private const val PROFILE = "mineral/{id}"
@@ -117,6 +116,7 @@ private const val ABOUT = "about"
 private const val FOUNDATION_SEARCH = "scientific-search"
 private const val FOUNDATION_REFERENCE = "scientific-reference/{id}"
 private const val GEMOLOGY = "gemology"
+private const val COLLECTION = "Collection"
 private const val LAB = "gemology/{name}"
 private const val TOOL = "tool/{name}?value={value}"
 
@@ -130,9 +130,10 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     var profileTitle by remember(entry) { mutableStateOf<String?>(null) }
     var comparison by rememberSaveable { mutableStateOf(longArrayOf()) }
     var transferredBirefringence by rememberSaveable { mutableStateOf<String?>(null) }
-    val root = Destination.entries.firstOrNull { it.name == route }
+    fun routeOf(destination: Destination) = if (destination == Destination.Gemology) GEMOLOGY else destination.name
+    val root = Destination.entries.firstOrNull { routeOf(it) == route }
     fun goTo(destination: Destination) {
-        nav.navigate(destination.name) {
+        nav.navigate(routeOf(destination)) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
             restoreState = true
@@ -148,7 +149,6 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
     fun openReference(id: String) { nav.navigate("scientific-reference/${Uri.encode(id)}") { launchSingleTop = true } }
     fun openLab(lab: Lab) { nav.navigate("gemology/${lab.name}") { launchSingleTop = true } }
     fun openSearch() { nav.navigate(FOUNDATION_SEARCH) { launchSingleTop = true } }
-    fun openGemology() { nav.navigate(GEMOLOGY) { launchSingleTop = true } }
     fun addComparison(id: Long) {
         if (id !in comparison && comparison.size < 4) comparison += id
     }
@@ -168,6 +168,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         FOUNDATION_SEARCH -> "Atlas search"
                         FOUNDATION_REFERENCE -> "Scientific reference"
                         GEMOLOGY -> "Gemology"
+                        COLLECTION -> "Collection"
                         LAB -> Lab.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.title ?: "Gemology"
                         TOOL -> Toolkit.entries.firstOrNull { it.name == entry?.arguments?.getString("name") }?.label ?: "Scientific tools"
                         else -> "MineralAtlas"
@@ -179,6 +180,9 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     }
                 },
                 actions = {
+                    if (root != null && root != Destination.Discover) IconButton(onClick = ::openSearch) {
+                        Icon(Icons.Filled.Search, contentDescription = "Search the atlas")
+                    }
                     if (root != null) IconButton(onClick = { nav.navigate(SETTINGS) { launchSingleTop = true } }) {
                         Icon(Icons.Filled.Settings, contentDescription = "Settings")
                     }
@@ -191,7 +195,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     NavigationBarItem(selected = root == destination, onClick = { goTo(destination) },
                         icon = {
                             val icon = destination.icon
-                            if (icon != null) Icon(icon, contentDescription = null)
+                            if (destination == Destination.Gemology) ScienceIcon(ScienceGlyph.Diamond, Modifier.size(24.dp))
+                            else if (icon != null) Icon(icon, contentDescription = null)
                             else Icon(painterResource(R.drawable.ic_identify), contentDescription = null)
                         },
                         colors = NavigationBarItemDefaults.colors(
@@ -206,8 +211,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         NavHost(nav, startDestination = Destination.Discover.name,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
-                Discover(repository, preferences, ::open, { goTo(Destination.Explore) },
-                    { goTo(Destination.Identify) }, { goTo(Destination.Tools) }, ::openGemology, ::openSearch)
+                Discover(repository, preferences, ::open, ::openSearch,
+                    { nav.navigate(COLLECTION) { launchSingleTop = true } })
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
@@ -218,15 +223,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onTransferHandled = { transferredBirefringence = null })
             }
             composable(Destination.Tools.name) {
-                ToolkitMenu(::openGemology) { openTool(it) }
+                ToolkitMenu { openTool(it) }
             }
-            composable(Destination.Collection.name) { Collection(repository, preferences, ::open, ::compare) }
+            composable(COLLECTION) { Collection(repository, preferences, ::open, ::compare) }
             composable(GEMOLOGY) {
                 GemologyHome(
-                    openLab = ::openLab, openSearch = ::openSearch,
-                    openTool = { openTool(it) },
-                    identify = { goTo(Destination.Identify) },
-                    minerals = { goTo(Destination.Explore) }
+                    openLab = ::openLab, openTool = { openTool(it) }
                 )
             }
             composable(FOUNDATION_SEARCH) {
@@ -238,10 +240,10 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
             composable(LAB) { screen ->
                 when (Lab.entries.firstOrNull { it.name == screen.arguments?.getString("name") }) {
                     Lab.Diamond -> DiamondLab()
-                    Lab.ColorLab -> ColorLab()
-                    Lab.Spectrum -> SpectrumLab()
+                    Lab.ColorLab -> ColorLab(repository, ::openReference)
+                    Lab.Spectrum -> SpectrumLab(repository, ::openReference) { goTo(Destination.Identify) }
                     Lab.Inclusions -> InclusionLab()
-                    Lab.Treatment -> TreatmentLab()
+                    Lab.Treatment -> TreatmentLab { openReference("topic.coating") }
                     null -> Unit
                 }
             }

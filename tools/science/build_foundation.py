@@ -64,9 +64,12 @@ def validate(data):
         if row["unit"] == "text":
             require(row["distribution"] == "original_summary" and row["text"].strip() and "low" not in row and "high" not in row, "Invalid text observation")
         else:
-            require(row["unit"] == "1" and row["distribution"] == "public_fact" and "text" not in row, "Invalid numeric observation")
+            require(row["unit"] in {"1", "nm"} and row["distribution"] == "public_fact" and "text" not in row, "Invalid numeric observation")
             a, b = (Decimal(row[k]) for k in ("low","high"))
             require(a.is_finite() and b.is_finite() and 0 < a <= b, "Invalid value bounds")
+            if row["unit"] == "nm":
+                require(row["property"] == "UV–Vis absorption band" and 200 <= a <= b <= 2500,
+                        "Invalid spectral marker")
     return data
 
 def canonical(data):

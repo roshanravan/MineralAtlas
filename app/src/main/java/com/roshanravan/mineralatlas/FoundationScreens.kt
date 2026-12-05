@@ -69,7 +69,7 @@ internal fun FoundationReference(repository: ScienceRepository, id: String,
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(row.property, style = MaterialTheme.typography.titleMedium)
-                    SelectionContainerText(row.value)
+                    SelectionContainerText(row.value + if (row.wavelength == null) "" else " nm")
                     Text(row.context)
                     Text("${source.issuer} · ${source.edition}", style = MaterialTheme.typography.labelLarge)
                     Text(source.locator, style = MaterialTheme.typography.bodySmall)

@@ -4,18 +4,18 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -23,67 +23,71 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-internal enum class Lab(val title: String) {
-    Diamond("Diamond proportions"), ColorLab("Colored gemstone observation"),
-    Spectrum("Spectroscopy simulator"), Inclusions("Inclusion plotting"), Treatment("Treatments and disclosure")
+internal enum class Lab(val title: String, val detail: String, val glyph: ScienceGlyph) {
+    Diamond("Diamond proportions", "Round-brilliant geometry", ScienceGlyph.Diamond),
+    ColorLab("Colored gemstones", "Hue, tone and saturation", ScienceGlyph.Color),
+    Spectrum("Spectroscopy", "Absorption and transmission", ScienceGlyph.Spectrum),
+    Inclusions("Inclusion plotting", "Map observed features", ScienceGlyph.Inclusion),
+    Treatment("Treatments and disclosure", "Search evidence and reporting notes", ScienceGlyph.Treatment)
 }
 
 @Composable
-internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit, openSearch: () -> Unit,
-    identify: () -> Unit, minerals: () -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item {
-            Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Gemology workspace", style = MaterialTheme.typography.headlineSmall)
-                    CutDrawing(EstimatorCut.Round, Modifier.fillMaxWidth().height(100.dp))
-                    Button(onClick = openSearch, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Filled.Search, null)
-                        Spacer(Modifier.width(8.dp))
-                        Text("Search the atlas")
-                    }
-                    FilledTonalButton(onClick = identify, modifier = Modifier.fillMaxWidth()) { Text("Identify a gem") }
-                    OutlinedButton(onClick = minerals, modifier = Modifier.fillMaxWidth()) { Text("Mineral profiles") }
+internal fun GemologyHome(openLab: (Lab) -> Unit, openTool: (Toolkit) -> Unit) {
+    LazyVerticalGrid(GridCells.Adaptive(142.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Text("Laboratory benches", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 2.dp))
+        }
+        items(Lab.entries.filterNot { it == Lab.Treatment }, key = { it.name }) { lab ->
+            OutlinedCard(onClick = { openLab(lab) }, modifier = Modifier.fillMaxWidth().heightIn(min = 112.dp),
+                colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ScienceIcon(lab.glyph, Modifier.size(32.dp))
+                    Text(lab.title, style = MaterialTheme.typography.titleSmall)
+                    Text(lab.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
-        item { Text("Laboratory", style = MaterialTheme.typography.titleLarge) }
-        items(Lab.entries) { lab ->
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            val lab = Lab.Treatment
             OutlinedCard(onClick = { openLab(lab) }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(lab.title) }, leadingContent = {
-                    Icon(Icons.Filled.Build, null, tint = MaterialTheme.colorScheme.primary)
-                })
+                ListItem(headlineContent = { Text(lab.title) }, supportingContent = { Text(lab.detail) },
+                    leadingContent = { ScienceIcon(lab.glyph, Modifier.size(32.dp)) })
             }
         }
-        item { Text("References and calculators", style = MaterialTheme.typography.titleLarge) }
-        items(listOf(
-            "Visual mineral comparison" to Toolkit.Compare,
-            "Optical properties, instruments and fluorescence" to Toolkit.Optics,
-            "Crystallography" to Toolkit.Crystals,
-            "Cut illustrations and weight estimates" to Toolkit.Carats,
-            "Specific gravity" to Toolkit.Gravity,
-            "RI and optical property search" to Toolkit.Index,
-            "Bench unit converter" to Toolkit.Units
-        )) { (label, tool) ->
-            OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(label) }, leadingContent = {
-                    Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary)
-                })
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Text("References and calculators", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 6.dp))
+        }
+        items(listOf(Toolkit.Compare, Toolkit.Optics, Toolkit.Crystals, Toolkit.Carats, Toolkit.Gravity, Toolkit.Index, Toolkit.Units),
+            key = { it.name }) { tool ->
+            OutlinedCard(onClick = { openTool(tool) }, modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp)) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ScienceIcon(tool.glyph, Modifier.size(24.dp))
+                    Text(tool.label, style = MaterialTheme.typography.titleSmall)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun LabControl(label: String, value: Float, range: ClosedFloatingPointRange<Float>,
+internal fun LabControl(label: String, value: Float, range: ClosedFloatingPointRange<Float>,
     suffix: String, change: (Float) -> Unit) {
     Text("$label · ${decimal(value.toDouble(), 1)}$suffix", style = MaterialTheme.typography.labelLarge)
     Slider(value = value, onValueChange = change, valueRange = range,
         modifier = Modifier.semantics { contentDescription = label })
 }
 
+@Composable
+private fun PreciseProportion(label: String, value: Float, range: ClosedFloatingPointRange<Float>, change: (Float) -> Unit) {
+    var text by rememberSaveable { mutableStateOf(decimal(value.toDouble(), 1)) }
+    OutlinedTextField(text, {
+        text = it
+        parseWeightNumber(it)?.toFloat()?.takeIf { number -> number in range }?.let(change)
+    }, singleLine = true, label = { Text(label) }, modifier = Modifier.fillMaxWidth(),
+        isError = text.isNotBlank() && parseWeightNumber(text)?.toFloat()?.let { it in range } != true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+}
 @Composable
 internal fun DiamondLab() = ToolPage {
     var table by rememberSaveable { mutableFloatStateOf(57f) }
@@ -126,50 +130,20 @@ internal fun DiamondLab() = ToolPage {
         TextButton(onClick = { baseline = floatArrayOf() }) { Text("Clear comparison") }
     }
     TextButton(onClick = { baseline = floatArrayOf(table, crown, pavilion, girdle) }) { Text("Pin profile for comparison") }
-    LabControl("Table", table, 48f..72f, "%") { table = it }
-    LabControl("Crown angle", crown, 22f..42f, "°") { crown = it }
-    LabControl("Pavilion angle", pavilion, 35f..45f, "°") { pavilion = it }
-    LabControl("Girdle", girdle, 0f..8f, "%") { girdle = it }
+    var precise by rememberSaveable { mutableStateOf(false) }
+    FilterChip(precise, { precise = !precise }, { Text("Precise values") })
+    if (precise) {
+        PreciseProportion("Table (%)",table,48f..72f) { table=it }
+        PreciseProportion("Crown angle (°)",crown,22f..42f) { crown=it }
+        PreciseProportion("Pavilion angle (°)",pavilion,35f..45f) { pavilion=it }
+        PreciseProportion("Girdle (%)",girdle,0f..8f) { girdle=it }
+    } else {
+        LabControl("Table", table, 48f..72f, "%") { table = it }
+        LabControl("Crown angle", crown, 22f..42f, "°") { crown = it }
+        LabControl("Pavilion angle", pavilion, 35f..45f, "°") { pavilion = it }
+        LabControl("Girdle", girdle, 0f..8f, "%") { girdle = it }
+    }
     Text("Educational geometry for a symmetric section with a pointed culet. This tool does not estimate a GIA cut grade.")
-}
-
-@Composable
-internal fun SpectrumLab() = ToolPage {
-    var marker by rememberSaveable { mutableFloatStateOf(550f) }
-    var center by rememberSaveable { mutableFloatStateOf(550f) }
-    var strength by rememberSaveable { mutableFloatStateOf(.65f) }
-    val curve = MaterialTheme.colorScheme.primary
-    val axis = MaterialTheme.colorScheme.onSurfaceVariant
-    val markerColor = MaterialTheme.colorScheme.tertiary
-    val transmission = teachingTransmission(marker, center, strength)
-    Text("Simulated transmission", style = MaterialTheme.typography.titleLarge)
-    Text("100% transmission", style = MaterialTheme.typography.labelSmall)
-    Canvas(Modifier.fillMaxWidth().height(158.dp).pointerInput(Unit) {
-        detectTapGestures { marker = (380 + it.x / size.width * 400).coerceIn(380f, 780f) }
-    }.semantics {
-        contentDescription = "Synthetic spectrum from 380 to 780 nanometers. Marker at ${marker.toInt()} nanometers."
-    }) {
-        val bottom = size.height * .9f
-        val path = Path()
-        for (nm in 380..780 step 2) {
-            val x = (nm - 380) / 400f * size.width
-            val y = bottom * (1 - teachingTransmission(nm.toFloat(), center, strength))
-            if (nm == 380) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        val x = (marker - 380) / 400 * size.width
-        drawLine(axis, Offset(0f, bottom), Offset(size.width, bottom), 1.dp.toPx())
-        drawPath(path, curve, style = Stroke(2.dp.toPx()))
-        drawLine(markerColor, Offset(x, 0f), Offset(x, bottom), 1.dp.toPx())
-        drawCircle(markerColor, 4.dp.toPx(), Offset(x, bottom * (1 - transmission)))
-    }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text("380 nm"); Text("0% transmission"); Text("780 nm")
-    }
-    Text("Marker transmission · ${decimal(transmission * 100.0, 1)}%")
-    LabControl("Wavelength marker", marker, 380f..780f, " nm") { marker = it }
-    LabControl("Simulated band center", center, 400f..750f, " nm") { center = it }
-    LabControl("Simulated peak absorbance", strength, 0f..2f, "") { strength = it }
-    Text("Educational instrument simulation using a synthetic absorption band. No specimen was measured.")
 }
 
 @Composable
@@ -204,27 +178,8 @@ internal fun InclusionLab() = ToolPage {
             onClick = { points += floatArrayOf(x,y) }) { Text("Add marker") }
         OutlinedButton(enabled = points.isNotEmpty(), onClick = { points = points.copyOf(points.size - 2) }) { Text("Undo") }
     }
+    Text("${points.size / 2} plotted features · coordinates in percent", style = MaterialTheme.typography.labelLarge)
     Text("Face-up sketch for recording observed locations. Marker position alone cannot establish origin or treatment.")
-}
-
-@Composable
-internal fun ColorLab() = ToolPage {
-    var hue by rememberSaveable { mutableFloatStateOf(145f) }
-    var saturation by rememberSaveable { mutableFloatStateOf(.65f) }
-    var tone by rememberSaveable { mutableFloatStateOf(.48f) }
-    var reference by rememberSaveable { mutableStateOf(floatArrayOf()) }
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.weight(1f).height(120.dp).background(Color.hsl(hue, saturation, tone), MaterialTheme.shapes.large)
-            .semantics { contentDescription = "Current simulated color swatch" })
-        if (reference.size == 3) Box(Modifier.weight(1f).height(120.dp)
-            .background(Color.hsl(reference[0],reference[1],reference[2]), MaterialTheme.shapes.large)
-            .semantics { contentDescription = "Pinned simulated color swatch" })
-    }
-    TextButton(onClick = { reference = floatArrayOf(hue,saturation,tone) }) { Text("Pin comparison swatch") }
-    LabControl("Hue", hue, 0f..359f, "°") { hue = it }
-    LabControl("Saturation", saturation, 0f..1f, "") { saturation = it }
-    LabControl("Lightness", tone, 0f..1f, "") { tone = it }
-    Text("Screen-color exercise using HSL. Lighting, display calibration and viewing conditions affect perceived color. No gemstone grade is assigned.")
 }
 
 private val treatmentTopics = listOf(
@@ -236,7 +191,7 @@ private val treatmentTopics = listOf(
 )
 
 @Composable
-internal fun TreatmentLab() = ToolPage {
+internal fun TreatmentLab(onSource: () -> Unit) = ToolPage {
     var query by rememberSaveable { mutableStateOf("") }
     OutlinedTextField(query, { query = it }, singleLine = true, label = { Text("Search treatment topics") },
         modifier = Modifier.fillMaxWidth())
@@ -253,5 +208,5 @@ internal fun TreatmentLab() = ToolPage {
             }
         }
     }
-    Text("Reference notes. Issuer codes and edition-specific tables require reviewed distribution permission.")
+    TextButton(onClick = onSource) { Text("Open cited coating reference") }
 }
