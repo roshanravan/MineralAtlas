@@ -99,7 +99,7 @@ private fun ProfileContent(
         }
         item {
             if (dictionaryLinks.isNotEmpty()) ExpandableSection("Dictionary entries") {
-                dictionaryLinks.forEach { DictionaryLink(it.title) }
+                dictionaryLinks.forEach { DictionaryEntryLink(it) }
             }
             TextButton(onClick = onCompare) { Text("Compare mineral") }
             profile.referenceIds.forEach { reference ->

@@ -215,7 +215,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         }
     ) { padding ->
         CompositionLocalProvider(LocalDictionaryStore provides repository.dictionary, LocalDictionaryNavigation provides { entry ->
-            nav.navigate("tool/${Toolkit.Glossary.name}?value=${Uri.encode(entry.title)}")
+            nav.navigate("tool/${Toolkit.Glossary.name}?value=${Uri.encode(entry.title + "\n" + entry.id)}")
         }) {
         NavHost(nav, startDestination = Destination.Discover.name,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
