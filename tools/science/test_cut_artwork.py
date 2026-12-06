@@ -186,7 +186,69 @@ class CutArtworkPipelineTest(unittest.TestCase):
             ("Custom", "Specialty cuts", "Other"),
         )
         self.assertEqual(len(cut_art.EXCLUDED_COMPOSITE_EPS_IDS), 4)
-        self.assertEqual(len(cut_art.COMMON_WMF_SHAPES), 18)
+        self.assertEqual(len(cut_art.COMMON_WMF_SHAPES), 27)
+        self.assertIn("asset_468d1570130999f593237fe989c01f38894e6c1ea77051e9f4c8bb893ab65789", cut_art.COMMON_WMF_SHAPES)
+        self.assertEqual(
+            cut_art.COMMON_WMF_SHAPES["asset_468d1570130999f593237fe989c01f38894e6c1ea77051e9f4c8bb893ab65789"][1],
+            "Old Mine Cut",
+        )
+
+    def test_verified_historical_and_unresolved_cut_semantics(self):
+        # Old Mine Cut verified strictly from Old Cuts/Mine folder
+        omc = cut_art.classify_cut_semantics(
+            [{"source_family": "Old Cuts", "source_subgroup": "Mine", "source_name": "Mine1", "family_label": "Old Cuts"}],
+            "Combined", "Custom", "Old Cuts", "Historic", None, None,
+        )
+        self.assertEqual(omc["cutting_style"], "Old Mine Cut")
+        self.assertEqual(omc["family"], "Cushion")
+        self.assertEqual(omc["browse_category"], "historic")
+        self.assertEqual(omc["classification_status"], "verified")
+        self.assertIn("OMC", omc["extra_aliases"])
+        self.assertNotIn("Old European", omc["extra_aliases"])
+
+        # Single Cut, Swiss Cut, Table Cut promoted out of generic Round/Step folders
+        single = cut_art.classify_cut_semantics(
+            [{"source_family": "Round", "source_subgroup": "", "source_name": "Single", "family_label": "Round"}],
+            "Combined", "Round", "Round", "Other", None, None,
+        )
+        self.assertEqual(single["cutting_style"], "Single Cut")
+        self.assertEqual(single["style"], "Historic")
+        self.assertEqual(single["browse_category"], "historic")
+
+        swiss = cut_art.classify_cut_semantics(
+            [{"source_family": "Round", "source_subgroup": "", "source_name": "Swiss", "family_label": "Round"}],
+            "Combined", "Round", "Round", "Other", None, None,
+        )
+        self.assertEqual(swiss["cutting_style"], "Swiss Cut")
+        self.assertEqual(swiss["browse_category"], "historic")
+
+        table_cut = cut_art.classify_cut_semantics(
+            [{"source_family": "Step", "source_subgroup": "", "source_name": "Table1", "family_label": "Step cuts"}],
+            "Combined", "Custom", "Step cuts", "Step", None, None,
+        )
+        self.assertEqual(table_cut["cutting_style"], "Table Cut")
+        self.assertEqual(table_cut["family"], "Square")
+        self.assertEqual(table_cut["browse_category"], "historic")
+
+        # Generic numbered Cushion / Round catalog drawings remain unresolved (never guessed as Cushion Brilliant / Round Brilliant)
+        cush60 = cut_art.classify_cut_semantics(
+            [{"source_family": "Cushion", "source_subgroup": "", "source_name": "Cush60", "family_label": "Cushion"}],
+            "Combined", "Cushion", "Cushion", "Other", None, None,
+        )
+        self.assertIsNone(cush60["cutting_style"])
+        self.assertEqual(cush60["classification_status"], "unresolved")
+
+        # Multi-folder shared crown template stays shared_geometry without double-counting
+        shared = cut_art.classify_cut_semantics(
+            [
+                {"source_family": "Old Cuts", "source_subgroup": "Transition", "source_name": "Tran54", "family_label": "Old Cuts"},
+                {"source_family": "RdBrill", "source_subgroup": "", "source_name": "RB54", "family_label": "Round brilliant"},
+                {"source_family": "Round", "source_subgroup": "", "source_name": "Lovemark54Crn", "family_label": "Round"},
+            ],
+            "Crown", "Round", "Round · Old Cuts", "Historic", 54, "Transitional Round",
+        )
+        self.assertIsNone(shared["cutting_style"])
+        self.assertEqual(shared["classification_status"], "shared_geometry")
         self.assertEqual(
             cut_art.classify_family_and_group([
                 {"source_family": "Old Cuts", "family_label": "Old Cuts"},

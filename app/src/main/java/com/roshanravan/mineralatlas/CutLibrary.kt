@@ -50,9 +50,12 @@ internal enum class CutView(val label: String) {
     Unknown("Unclassified view"),
 }
 
-internal enum class CutBrowseTier(val label: String) {
-    Common("Common Shapes"),
-    Advanced("All Cutting Styles"),
+internal enum class CutBrowseCategory(val label: String) {
+    All("All Cuts"),
+    Common("Common Cuts"),
+    Historic("Antique & Historic"),
+    Specialty("Specialty Cuts"),
+    Favorites("Favorites"),
 }
 
 internal enum class CutRenderStyle(val key: String, val label: String) {
@@ -152,17 +155,23 @@ internal data class CutReference(
     val relatedQuery: String? = null,
     val hasVector: Boolean = false,
     val originalFilename: String? = null,
+    val cuttingStyle: String? = null,
+    val classificationStatus: String = "unresolved",
+    val browseCategory: String = "standard",
 ) {
     val isCommonTier: Boolean get() = tier == "common"
     val isPrimaryCommon: Boolean get() = tier == "common"
+    val isHistoricCategory: Boolean get() = browseCategory == "historic" || style == CutStyle.Historic
+    val isSpecialtyCategory: Boolean get() = browseCategory == "specialty"
     val cleanTitle: String get() = if (isCommonTier && !commonLabel.isNullOrBlank()) commonLabel else displayName
 
     fun matches(query: String): Boolean {
-        val tokens = query.trim().lowercase().split(Regex("""\s+""")).filter(String::isNotBlank)
+        val normalized = resolveCutSearchQuery(query)
+        val tokens = normalized.trim().lowercase().split(Regex("""\s+""")).filter(String::isNotBlank)
         if (tokens.isEmpty()) return true
         val viewText = illustrations.joinToString(" ") { "${it.view.label} ${it.view.name}" }
         val tableText = tablePercent?.let { "$it% table $it table $it%" } ?: ""
-        val hay = "$displayName ${commonLabel.orEmpty()} $name $group ${family.name} ${style.name} ${series.orEmpty()} $viewText $tableText ${aliases.joinToString(" ")}".lowercase()
+        val hay = "$displayName ${commonLabel.orEmpty()} ${cuttingStyle.orEmpty()} $name $group ${family.name} ${style.name} ${series.orEmpty()} $viewText $tableText ${aliases.joinToString(" ")}".lowercase()
         return tokens.all { hay.contains(it) }
     }
 
@@ -172,6 +181,8 @@ internal data class CutReference(
             artworkId = id,
             technicalFilename = originalFilename,
             applicabilityNotes = buildList {
+                cuttingStyle?.let { add("Verified cutting style: $it") }
+                if (classificationStatus == "shared_geometry") add("Shared template geometry across multiple archive series")
                 if (illustration.view != CutView.Unknown) add(illustration.view.label)
                 tablePercent?.let { add("Verified table percentage: $it%") }
                 add("Original facet geometry preserved without alteration.")
@@ -269,21 +280,91 @@ internal object CutVectorStore {
 }
 
 internal fun resolveCutSearchQuery(term: String): String = when (term.trim().lowercase()) {
-    "round", "diamondround", "round brilliant", "classic round" -> "Round"
-    "oval", "diamondoval", "oval brilliant" -> "Oval"
-    "emerald", "emerald cut", "octagon", "octagonal", "asscher" -> "Emerald"
-    "pear", "pear brilliant", "pear (tear)" -> "Pear"
-    "marquise", "marquise brilliant" -> "Marquise"
-    "heart", "heart brilliant" -> "Heart"
-    "cushion", "cushion (old mine)" -> "Cushion"
-    "princess", "square", "square brilliant" -> "Square"
-    "radiant", "rectangle", "rectangular", "rectangular brilliant" -> "Rectangle"
-    "triangle", "trilliant", "trillion" -> "Triangle"
-    "shield" -> "Shield"
-    "baguette", "tapered baguette", "step cut", "step cuts" -> "Step"
-    "bead", "briolette" -> "Bead"
-    "oldeuropean", "old european", "old mine", "rose cut" -> "Old Cuts"
+    "round", "diamondround" -> "Round"
+    "round brilliant", "classic round" -> "Round Brilliant"
+    "oval", "diamondoval" -> "Oval"
+    "oval brilliant" -> "Oval Brilliant"
+    "emerald" -> "Emerald"
+    "emerald cut" -> "Emerald Cut"
+    "asscher", "asscher cut", "square emerald", "square emerald cut" -> "Square Emerald (Asscher-Style)"
+    "octagon", "octagonal" -> "Octagon"
+    "pear", "pear (tear)" -> "Pear"
+    "pear brilliant" -> "Pear Brilliant"
+    "marquise" -> "Marquise"
+    "marquise brilliant" -> "Marquise Brilliant"
+    "heart" -> "Heart"
+    "heart brilliant" -> "Heart Brilliant"
+    "cushion" -> "Cushion"
+    "cushion brilliant" -> "Cushion Brilliant"
+    "antique cushion", "old cushion" -> "Antique Cushion"
+    "princess", "princess cut" -> "Princess Cut"
+    "square", "square brilliant" -> "Square"
+    "radiant", "radiant cut" -> "Radiant Cut"
+    "rectangle", "rectangular", "rectangular brilliant" -> "Rectangle"
+    "triangle" -> "Triangle"
+    "trilliant", "trillion" -> "Trilliant"
+    "shield", "shield cut" -> "Shield"
+    "baguette", "straight baguette" -> "Straight Baguette"
+    "tapered baguette" -> "Tapered Baguette"
+    "step cut", "step cuts" -> "Step"
+    "bead" -> "Bead"
+    "briolette", "briolette cut" -> "Briolette"
+    "old mine", "old mine cut", "omc", "mine cut", "cushion (old mine)" -> "Old Mine Cut"
+    "old european", "old european cut", "oec", "oldeuropean" -> "Old European Cut"
+    "transitional", "transitional cut", "transitional round" -> "Transitional Cut"
+    "rose", "rose cut" -> "Rose Cut"
+    "double rose", "double rose cut" -> "Double Rose Cut"
+    "single cut", "8/8", "8/8 cut" -> "Single Cut"
+    "swiss", "swiss cut", "16/16", "16/16 cut" -> "Swiss Cut"
+    "table cut" -> "Table Cut"
+    "mazarin", "mazarin cut" -> "Mazarin Cut"
+    "peruzzi", "peruzzi cut", "perruzi" -> "Peruzzi Cut"
+    "lisbon", "lisbon cut" -> "Lisbon Cut"
+    "pendeloque", "pendeloque cut", "pendlog" -> "Pendeloque Cut"
+    "french", "french cut", "french square" -> "French Cut"
+    "carre", "carré", "carre cut", "carré cut" -> "Carré Cut"
     else -> term.trim()
+}
+
+internal fun verifiedStyleVariations(references: List<CutReference>, cuttingStyle: String?): List<CutReference> {
+    if (cuttingStyle.isNullOrBlank()) return emptyList()
+    return references.filter { it.cuttingStyle == cuttingStyle }
+}
+
+internal fun outlineFamilyReferences(references: List<CutReference>, outline: Outline): List<CutReference> {
+    if (outline == Outline.Custom) return emptyList()
+    return references.filter { it.family == outline }
+}
+
+internal fun rankCutSearchResults(results: List<CutReference>, query: String): List<CutReference> {
+    val q = resolveCutSearchQuery(query).trim().lowercase()
+    if (q.isBlank()) return results
+    return results.sortedWith(
+        compareBy<CutReference>(
+            { cut ->
+                val cs = cut.cuttingStyle?.lowercase().orEmpty()
+                val title = cut.cleanTitle.lowercase()
+                when {
+                    cs == q || title == q -> 0
+                    cs.startsWith(q) || title.startsWith(q) -> 1
+                    cut.isCommonTier && (cs.contains(q) || title.contains(q)) -> 2
+                    cs.contains(q) || title.contains(q) -> 3
+                    cut.isCommonTier -> 4
+                    else -> 5
+                }
+            },
+            { cut ->
+                when (cut.illustrations.firstOrNull()?.view) {
+                    CutView.Combined -> 0
+                    CutView.Crown -> 1
+                    CutView.Pavilion -> 2
+                    else -> 3
+                }
+            },
+            { it.commonRank },
+            { it.displayName.lowercase() },
+        )
+    )
 }
 
 internal fun cutStemKey(name: String): String =
@@ -325,7 +406,13 @@ internal fun sortCutGroupNames(groups: Collection<String>): List<String> = group
 internal fun matchingCutReferences(references: List<CutReference>, term: String): List<CutReference> {
     val resolved = resolveCutSearchQuery(term)
     if (resolved.isBlank()) return emptyList()
-    return references.filter { it.matches(resolved) }
+    val exactStyleMatches = references.filter { cut ->
+        val cs = cut.cuttingStyle ?: return@filter false
+        cs.equals(resolved, ignoreCase = true) ||
+            (resolved.equals("Rose Cut", ignoreCase = true) && cs.equals("Double Rose Cut", ignoreCase = true))
+    }
+    if (exactStyleMatches.isNotEmpty()) return rankCutSearchResults(exactStyleMatches, resolved)
+    return rankCutSearchResults(references.filter { it.matches(resolved) }, resolved)
 }
 
 private val CUT_ID = Regex("""^[A-Za-z0-9_-]{1,90}$""")
@@ -345,6 +432,9 @@ internal data class RawCutEntry(
     val tier: String = "advanced", val commonRank: Int = Int.MAX_VALUE, val commonLabel: String? = null,
     val relatedQuery: String? = null, val hasVector: Boolean = false,
     val originalFilename: String? = null,
+    val cuttingStyle: String? = null,
+    val classificationStatus: String = "unresolved",
+    val browseCategory: String = "standard",
 )
 
 internal fun validateCutManifest(schema: Int, entries: List<RawCutEntry>): List<CutReference> {
@@ -385,6 +475,9 @@ internal fun validateCutManifest(schema: Int, entries: List<RawCutEntry>): List<
             relatedQuery = item.relatedQuery?.takeIf(String::isNotBlank),
             hasVector = item.hasVector,
             originalFilename = item.originalFilename?.takeIf(String::isNotBlank),
+            cuttingStyle = item.cuttingStyle?.takeIf(String::isNotBlank),
+            classificationStatus = item.classificationStatus.ifBlank { "unresolved" },
+            browseCategory = item.browseCategory.ifBlank { "standard" },
         )
     }
 }
@@ -423,6 +516,9 @@ internal fun readCutManifest(text: String): List<CutReference> {
             relatedQuery = item.optString("relatedQuery").ifBlank { null },
             hasVector = item.optBoolean("hasVector", false),
             originalFilename = item.optString("originalFilename").ifBlank { null },
+            cuttingStyle = item.optString("cuttingStyle").ifBlank { null },
+            classificationStatus = item.optString("classificationStatus").ifBlank { "unresolved" },
+            browseCategory = item.optString("browseCategory").ifBlank { "standard" },
         )
     }
     return validateCutManifest(root.getInt("schema"), entries)
@@ -631,8 +727,8 @@ internal fun CutLibrary(initial: String) {
         value = withContext(Dispatchers.IO) { loadCutManifest(context) }
     }
     val initialQuery = remember(initial) { resolveCutSearchQuery(initial) }
-    var browseTier by rememberSaveable(initial) {
-        mutableStateOf(if (initialQuery.isNotBlank()) CutBrowseTier.Advanced else CutBrowseTier.Common)
+    var browseCategory by rememberSaveable(initial) {
+        mutableStateOf(if (initialQuery.isNotBlank()) CutBrowseCategory.All else CutBrowseCategory.Common)
     }
     var query by rememberSaveable(initial) { mutableStateOf(initialQuery) }
     var selected by rememberSaveable(initial) { mutableStateOf<String?>(null) }
@@ -647,10 +743,10 @@ internal fun CutLibrary(initial: String) {
 
     val favoritesFile = remember(context) { context.getSharedPreferences("cut_artwork_favorites", Context.MODE_PRIVATE) }
     var favorites by remember(context) { mutableStateOf(favoritesFile.getStringSet("ids", emptySet()).orEmpty().toSet()) }
-    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var viewFilter by rememberSaveable { mutableStateOf<CutView?>(null) }
     var familyFilter by rememberSaveable { mutableStateOf<Outline?>(null) }
     var styleFilter by rememberSaveable { mutableStateOf<CutStyle?>(null) }
+    var cuttingStyleFilter by rememberSaveable(initial) { mutableStateOf<String?>(null) }
     var tableOnly by rememberSaveable { mutableStateOf(false) }
     var tableRange by rememberSaveable { mutableStateOf<CutTableRange?>(null) }
     var sortOrder by rememberSaveable { mutableStateOf(CutSortOrder.Name) }
@@ -658,53 +754,95 @@ internal fun CutLibrary(initial: String) {
     var selectedGroup by rememberSaveable(initial) { mutableStateOf<String?>(null) }
 
     val allRefs = references.orEmpty()
-    val commonRefs = remember(allRefs, query, favorites, favoritesOnly) {
-        allRefs.filter { cut ->
-            cut.isCommonTier &&
-                (!favoritesOnly || cut.id in favorites) &&
-                cut.matches(query)
-        }.sortedWith(compareBy<CutReference>({ it.commonRank }, { it.cleanTitle.lowercase() }))
+    val isSearchingGlobally = query.isNotBlank()
+
+    val styleCountsByName = remember(allRefs) {
+        allRefs.mapNotNull { it.cuttingStyle }.groupingBy { it }.eachCount()
+    }
+    val outlineCountsByFamily = remember(allRefs) {
+        allRefs.filter { it.family != Outline.Custom }.groupingBy { it.family }.eachCount()
     }
 
-    val advancedRefs = allRefs
-    val availableViews = remember(advancedRefs) {
-        advancedRefs.flatMap { it.illustrations }.map { it.view }.filter { it != CutView.Unknown }.distinct().sortedBy { it.ordinal }
+    val commonRefs = remember(allRefs) {
+        allRefs.filter { it.isCommonTier }
+            .sortedWith(compareBy<CutReference>({ it.commonRank }, { it.cleanTitle.lowercase() }))
     }
-    val availableFamilies = remember(advancedRefs) {
-        advancedRefs.map { it.family }.filter { it != Outline.Custom }.distinct().sortedBy { it.name }
-    }
-    val availableStyles = remember(advancedRefs) {
-        advancedRefs.map { it.style }.filter { it != CutStyle.Other }.distinct().sortedBy { it.name }
-    }
-    val hasAnyTablePercent = remember(advancedRefs) { advancedRefs.any { it.tablePercent != null } }
 
-    val filteredAdvanced = remember(
-        advancedRefs, query, favorites, favoritesOnly, viewFilter, familyFilter,
-        styleFilter, selectedGroup, tableOnly, tableRange, sortOrder,
+    val availableViews = remember(allRefs) {
+        allRefs.flatMap { it.illustrations }.map { it.view }.filter { it != CutView.Unknown }.distinct().sortedBy { it.ordinal }
+    }
+    val availableFamilies = remember(allRefs) {
+        allRefs.map { it.family }.filter { it != Outline.Custom }.distinct().sortedBy { it.name }
+    }
+    val availableStyles = remember(allRefs) {
+        allRefs.map { it.style }.filter { it != CutStyle.Other }.distinct().sortedBy { it.name }
+    }
+    val hasAnyTablePercent = remember(allRefs) { allRefs.any { it.tablePercent != null } }
+
+    // Global search ALWAYS spans the complete artwork library; category filtering applies when browsing without an active query.
+    val categoryScopedRefs = remember(allRefs, browseCategory, favorites, isSearchingGlobally) {
+        if (isSearchingGlobally) allRefs
+        else when (browseCategory) {
+            CutBrowseCategory.All -> allRefs
+            CutBrowseCategory.Common -> commonRefs
+            CutBrowseCategory.Historic -> allRefs.filter { it.isHistoricCategory }
+            CutBrowseCategory.Specialty -> allRefs.filter { it.isSpecialtyCategory }
+            CutBrowseCategory.Favorites -> allRefs.filter { it.id in favorites }
+        }
+    }
+
+    val filteredRefs = remember(
+        categoryScopedRefs, query, isSearchingGlobally, viewFilter, familyFilter,
+        styleFilter, cuttingStyleFilter, selectedGroup, tableOnly, tableRange, sortOrder,
     ) {
-        val base = advancedRefs.filter { cut ->
-            (!favoritesOnly || cut.id in favorites) &&
-                (viewFilter == null || cut.illustrations.any { it.view == viewFilter }) &&
+        val base = if (isSearchingGlobally) {
+            matchingCutReferences(categoryScopedRefs, query)
+        } else {
+            categoryScopedRefs
+        }.filter { cut ->
+            (viewFilter == null || cut.illustrations.any { it.view == viewFilter }) &&
                 (familyFilter == null || cut.family == familyFilter) &&
                 (styleFilter == null || cut.style == styleFilter) &&
-                (selectedGroup == null || cut.group == selectedGroup) &&
+                (cuttingStyleFilter == null || cut.cuttingStyle == cuttingStyleFilter) &&
+                (selectedGroup == null || cut.group == selectedGroup || cut.cuttingStyle == selectedGroup) &&
                 (!tableOnly || cut.tablePercent != null) &&
-                (tableRange == null || (cut.tablePercent != null && cut.tablePercent in tableRange!!.min..tableRange!!.max)) &&
-                cut.matches(query)
+                (tableRange == null || (cut.tablePercent != null && cut.tablePercent in tableRange!!.min..tableRange!!.max))
         }
-        when (sortOrder) {
-            CutSortOrder.Name -> base.sortedBy { it.displayName.lowercase() }
-            CutSortOrder.TableAsc -> base.sortedWith(compareBy<CutReference>({ it.tablePercent == null }, { it.tablePercent ?: 999 }, { it.displayName.lowercase() }))
-            CutSortOrder.TableDesc -> base.sortedWith(compareBy<CutReference>({ it.tablePercent == null }, { -(it.tablePercent ?: -1) }, { it.displayName.lowercase() }))
+        when {
+            sortOrder == CutSortOrder.TableAsc -> base.sortedWith(compareBy<CutReference>({ it.tablePercent == null }, { it.tablePercent ?: 999 }, { it.displayName.lowercase() }))
+            sortOrder == CutSortOrder.TableDesc -> base.sortedWith(compareBy<CutReference>({ it.tablePercent == null }, { -(it.tablePercent ?: -1) }, { it.displayName.lowercase() }))
+            isSearchingGlobally -> base // Preserve relevance ranking from matchingCutReferences
+            else -> base.sortedBy { it.displayName.lowercase() }
         }
     }
 
-    val showGroups = browseTier == CutBrowseTier.Advanced && groupedMode && selectedGroup == null &&
-        query.isBlank() && !favoritesOnly && viewFilter == null && familyFilter == null &&
-        styleFilter == null && !tableOnly && tableRange == null && sortOrder == CutSortOrder.Name
-    val groups = remember(filteredAdvanced) {
-        val byGroup = filteredAdvanced.groupBy { it.group }
-        sortCutGroupNames(byGroup.keys).map { name -> name to byGroup.getValue(name) }
+    val showCommonCards = !isSearchingGlobally && browseCategory == CutBrowseCategory.Common &&
+        viewFilter == null && familyFilter == null && styleFilter == null && cuttingStyleFilter == null &&
+        !tableOnly && tableRange == null && sortOrder == CutSortOrder.Name
+
+    val showGroups = !isSearchingGlobally && !showCommonCards &&
+        browseCategory in setOf(CutBrowseCategory.All, CutBrowseCategory.Historic, CutBrowseCategory.Specialty) &&
+        groupedMode && selectedGroup == null && cuttingStyleFilter == null &&
+        viewFilter == null && familyFilter == null && styleFilter == null &&
+        !tableOnly && tableRange == null && sortOrder == CutSortOrder.Name
+
+    val groups = remember(filteredRefs, browseCategory) {
+        if (browseCategory == CutBrowseCategory.Historic) {
+            val byStyle = filteredRefs.groupBy { it.cuttingStyle ?: "Shared Historical Geometry" }
+            val historicOrder = listOf(
+                "Old Mine Cut", "Old European Cut", "Transitional Cut", "Antique Cushion",
+                "Rose Cut", "Double Rose Cut", "Single Cut", "Swiss Cut", "Table Cut",
+                "Mazarin Cut", "Peruzzi Cut", "Lisbon Cut", "Pendeloque Cut", "Antique Marquise",
+                "Early Brilliant", "20th-Century Cut", "English Round", "Half Brilliant",
+                "French Cut", "Carré Cut",
+            )
+            byStyle.keys.sortedWith(
+                compareBy<String>({ historicOrder.indexOf(it).let { idx -> if (idx >= 0) idx else 999 } }, { it.lowercase() })
+            ).map { name -> name to byStyle.getValue(name) }
+        } else {
+            val byGroup = filteredRefs.groupBy { it.group }
+            sortCutGroupNames(byGroup.keys).map { name -> name to byGroup.getValue(name) }
+        }
     }
 
     val selectedCut = allRefs.firstOrNull { it.id == selected }
@@ -724,13 +862,27 @@ internal fun CutLibrary(initial: String) {
                 favorites = if (selectedCut.id in favorites) favorites - selectedCut.id else favorites + selectedCut.id
                 favoritesFile.edit().putStringSet("ids", favorites).apply()
             },
-            onOpenVariations = { relatedQ ->
+            onOpenCuttingStyle = { styleName ->
                 selected = null
                 compareWith = null
-                browseTier = CutBrowseTier.Advanced
-                query = relatedQ
-                groupedMode = false
+                browseCategory = CutBrowseCategory.All
+                query = ""
+                cuttingStyleFilter = styleName
+                familyFilter = null
+                styleFilter = null
                 selectedGroup = null
+                groupedMode = false
+            },
+            onOpenOutlineFamily = { outline ->
+                selected = null
+                compareWith = null
+                browseCategory = CutBrowseCategory.All
+                query = ""
+                cuttingStyleFilter = null
+                familyFilter = outline
+                styleFilter = null
+                selectedGroup = null
+                groupedMode = false
             },
             onDismiss = { selected = null; compareWith = null },
         )
@@ -741,21 +893,43 @@ internal fun CutLibrary(initial: String) {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // Primary Mode Switcher: Common Diamond Shapes vs Advanced Diamond Shapes & Cutting Styles
+        // Primary Browsing Categories: All Cuts · Common Cuts · Antique & Historic · Specialty Cuts · Favorites
         if (allRefs.isNotEmpty()) {
             item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilterChip(
-                        selected = browseTier == CutBrowseTier.Common,
-                        onClick = { browseTier = CutBrowseTier.Common; selectedGroup = null },
-                        label = { Text(CutBrowseTier.Common.label) },
-                    )
-                    FilterChip(
-                        selected = browseTier == CutBrowseTier.Advanced,
-                        onClick = { browseTier = CutBrowseTier.Advanced },
-                        label = { Text(CutBrowseTier.Advanced.label) },
-                    )
-                    Spacer(Modifier.weight(1f))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        CutBrowseCategory.entries.forEach { cat ->
+                            val isSelected = !isSearchingGlobally && browseCategory == cat
+                            val chipLabel = when (cat) {
+                                CutBrowseCategory.Favorites -> if (favorites.isNotEmpty()) "${cat.label} (${favorites.size})" else cat.label
+                                else -> cat.label
+                            }
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = {
+                                    browseCategory = cat
+                                    query = ""
+                                    selectedGroup = null
+                                    cuttingStyleFilter = null
+                                    familyFilter = null
+                                    styleFilter = null
+                                    viewFilter = null
+                                    tableOnly = false
+                                    tableRange = null
+                                    sortOrder = CutSortOrder.Name
+                                    groupedMode = cat in setOf(CutBrowseCategory.All, CutBrowseCategory.Historic, CutBrowseCategory.Specialty)
+                                },
+                                label = { Text(chipLabel) },
+                            )
+                        }
+                    }
                     TextButton(onClick = { showStyleControls = !showStyleControls }) {
                         Text(if (showStyleControls) "Hide style" else "Style")
                     }
@@ -773,38 +947,36 @@ internal fun CutLibrary(initial: String) {
             }
         }
 
+        // Global search across the entire artwork library (never silently restricted to Common Cuts)
         item {
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it; if (it.isNotBlank()) selectedGroup = null },
+                onValueChange = {
+                    query = it
+                    if (it.isNotBlank()) {
+                        selectedGroup = null
+                        cuttingStyleFilter = null
+                    }
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 label = {
                     Text(
-                        if (browseTier == CutBrowseTier.Common) "Search common diamond shapes"
-                        else "Search shape, view, style or table % (e.g. Oval 67%)"
+                        if (allRefs.isNotEmpty()) "Search all ${allRefs.size} cuts (e.g. Old Mine, Rose Cut, Oval 67%)"
+                        else "Search diamond shapes, styles or table %"
                     )
                 },
+                trailingIcon = if (query.isNotBlank()) {
+                    {
+                        TextButton(onClick = { query = "" }) { Text("Clear") }
+                    }
+                } else null,
             )
         }
 
-        if (browseTier == CutBrowseTier.Common && allRefs.isNotEmpty()) {
+        if (showCommonCards && allRefs.isNotEmpty()) {
             item {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = !favoritesOnly,
-                        onClick = { favoritesOnly = false },
-                        label = { Text("All common (${allRefs.count { it.isCommonTier }})") },
-                    )
-                    FilterChip(
-                        selected = favoritesOnly,
-                        onClick = { favoritesOnly = !favoritesOnly },
-                        label = { Text("Favorites") },
-                    )
-                }
-            }
-            item {
-                val shapeCountLabel = if (commonRefs.size == 1) "1 common diamond shape" else "${commonRefs.size} common diamond shapes"
+                val shapeCountLabel = if (commonRefs.size == 1) "1 common cut" else "${commonRefs.size} common & classic cuts · ${allRefs.size} total drawings in library"
                 Text(
                     shapeCountLabel,
                     style = MaterialTheme.typography.bodySmall,
@@ -813,11 +985,10 @@ internal fun CutLibrary(initial: String) {
             }
             items(commonRefs, key = CutReference::id) { cut ->
                 val illustration = cut.illustrations.first()
-                val relatedCount = remember(advancedRefs, cut.relatedQuery) {
-                    val q = cut.relatedQuery ?: cut.family.name
-                    matchingCutReferences(advancedRefs, q).size
-                }
+                val verifiedStyleCount = cut.cuttingStyle?.let { styleCountsByName[it] ?: 0 } ?: 0
+                val outlineCount = if (cut.family != Outline.Custom) outlineCountsByFamily[cut.family] ?: 0 else 0
                 val subtitle = buildList {
+                    if (cut.family != Outline.Custom) add("${cut.family.name} outline")
                     if (cut.style != CutStyle.Other) add(cut.style.name)
                     if (illustration.view != CutView.Unknown) add(illustration.view.label)
                     cut.tablePercent?.let { add("Table $it%") }
@@ -834,17 +1005,38 @@ internal fun CutLibrary(initial: String) {
                             if (subtitle.isNotBlank()) {
                                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            if (relatedCount > 1) {
-                                TextButton(
-                                    onClick = {
-                                        browseTier = CutBrowseTier.Advanced
-                                        query = cut.relatedQuery ?: cut.family.name
-                                        groupedMode = false
-                                        selectedGroup = null
-                                    },
-                                    contentPadding = PaddingValues(0.dp),
-                                ) {
-                                    Text("View all variations ($relatedCount)", style = MaterialTheme.typography.labelMedium)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                if (cut.cuttingStyle != null && verifiedStyleCount > 1) {
+                                    TextButton(
+                                        onClick = {
+                                            browseCategory = CutBrowseCategory.All
+                                            query = ""
+                                            cuttingStyleFilter = cut.cuttingStyle
+                                            familyFilter = null
+                                            styleFilter = null
+                                            selectedGroup = null
+                                            groupedMode = false
+                                        },
+                                        contentPadding = PaddingValues(0.dp),
+                                    ) {
+                                        Text("${cut.cuttingStyle} variations ($verifiedStyleCount)", style = MaterialTheme.typography.labelMedium)
+                                    }
+                                }
+                                if (cut.family != Outline.Custom && outlineCount > verifiedStyleCount && outlineCount > 1) {
+                                    TextButton(
+                                        onClick = {
+                                            browseCategory = CutBrowseCategory.All
+                                            query = ""
+                                            cuttingStyleFilter = null
+                                            familyFilter = cut.family
+                                            styleFilter = null
+                                            selectedGroup = null
+                                            groupedMode = false
+                                        },
+                                        contentPadding = PaddingValues(0.dp),
+                                    ) {
+                                        Text("Explore related ${cut.family.name.lowercase()} cuts ($outlineCount)", style = MaterialTheme.typography.labelMedium)
+                                    }
                                 }
                             }
                         }
@@ -855,91 +1047,122 @@ internal fun CutLibrary(initial: String) {
                 item {
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Explore table percentages and specialty cutting styles", style = MaterialTheme.typography.titleSmall)
+                            Text("Explore historical, specialty and table-percentage cuts", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                "Browse all ${advancedRefs.size} diamond drawings across Crown, Pavilion and Combined views.",
+                                "Browse all ${allRefs.size} verified diamond drawings across Crown, Pavilion and Combined views.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
-                            TextButton(onClick = { browseTier = CutBrowseTier.Advanced }) {
-                                Text("Browse all cutting styles (${advancedRefs.size})")
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { browseCategory = CutBrowseCategory.Historic; groupedMode = true }) {
+                                    Text("Antique & Historic (${allRefs.count { it.isHistoricCategory }})")
+                                }
+                                TextButton(onClick = { browseCategory = CutBrowseCategory.All; groupedMode = true }) {
+                                    Text("Browse all cuts (${allRefs.size})")
+                                }
                             }
                         }
                     }
                 }
             }
-        } else if (browseTier == CutBrowseTier.Advanced) {
-            item {
-                if (advancedRefs.isNotEmpty()) {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(groupedMode && selectedGroup == null, { groupedMode = true; selectedGroup = null },
-                            label = { Text("Grouped") })
-                        FilterChip(!groupedMode || selectedGroup != null, { groupedMode = false },
-                            label = { Text("Drawings") })
-                        FilterChip(favoritesOnly, { favoritesOnly = !favoritesOnly; if (favoritesOnly) groupedMode = false },
-                            label = { Text("Favorites") })
-                        if (selectedGroup != null) {
-                            InputChip(true, { selectedGroup = null; groupedMode = true },
-                                label = { Text("$selectedGroup  ×") })
+        } else {
+            // Advanced graphical filters preserved for All Cuts, Antique & Historic, Specialty Cuts, Favorites, and Global Search
+            if (allRefs.isNotEmpty()) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (!isSearchingGlobally && browseCategory in setOf(CutBrowseCategory.All, CutBrowseCategory.Historic, CutBrowseCategory.Specialty)) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(
+                                    selected = groupedMode && selectedGroup == null && cuttingStyleFilter == null,
+                                    onClick = { groupedMode = true; selectedGroup = null; cuttingStyleFilter = null },
+                                    label = { Text("Grouped") },
+                                )
+                                FilterChip(
+                                    selected = !groupedMode || selectedGroup != null || cuttingStyleFilter != null,
+                                    onClick = { groupedMode = false },
+                                    label = { Text("Drawings") },
+                                )
+                                if (cuttingStyleFilter != null) {
+                                    InputChip(true, { cuttingStyleFilter = null }, label = { Text("$cuttingStyleFilter  ×") })
+                                }
+                                if (selectedGroup != null) {
+                                    InputChip(true, { selectedGroup = null; groupedMode = true }, label = { Text("$selectedGroup  ×") })
+                                }
+                            }
+                        } else if (cuttingStyleFilter != null || selectedGroup != null) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (cuttingStyleFilter != null) {
+                                    InputChip(true, { cuttingStyleFilter = null }, label = { Text("$cuttingStyleFilter  ×") })
+                                }
+                                if (selectedGroup != null) {
+                                    InputChip(true, { selectedGroup = null }, label = { Text("$selectedGroup  ×") })
+                                }
+                            }
                         }
-                    }
-                }
-                if (availableViews.isNotEmpty()) {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(viewFilter == null, { viewFilter = null }, label = { Text("All views") })
-                        availableViews.forEach { view ->
-                            FilterChip(viewFilter == view, { viewFilter = view; groupedMode = false },
-                                label = { Text(view.label) })
+                        if (availableViews.isNotEmpty()) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(viewFilter == null, { viewFilter = null }, label = { Text("All views") })
+                                availableViews.forEach { view ->
+                                    FilterChip(viewFilter == view, { viewFilter = view; groupedMode = false },
+                                        label = { Text(view.label) })
+                                }
+                            }
                         }
-                    }
-                }
-                if (availableFamilies.isNotEmpty()) {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(familyFilter == null, { familyFilter = null }, label = { Text("All shapes") })
-                        availableFamilies.forEach { family ->
-                            FilterChip(familyFilter == family, { familyFilter = family; groupedMode = false },
-                                label = { Text(family.name) })
+                        if (availableFamilies.isNotEmpty()) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(familyFilter == null, { familyFilter = null }, label = { Text("All outlines") })
+                                availableFamilies.forEach { family ->
+                                    FilterChip(familyFilter == family, { familyFilter = family; groupedMode = false },
+                                        label = { Text(family.name) })
+                                }
+                            }
                         }
-                    }
-                }
-                if (availableStyles.isNotEmpty()) {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(styleFilter == null, { styleFilter = null }, label = { Text("All styles") })
-                        availableStyles.forEach { st ->
-                            FilterChip(styleFilter == st, { styleFilter = st; groupedMode = false },
-                                label = { Text(st.name) })
+                        if (availableStyles.isNotEmpty() && browseCategory != CutBrowseCategory.Historic) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(styleFilter == null, { styleFilter = null }, label = { Text("All styles") })
+                                availableStyles.forEach { st ->
+                                    FilterChip(styleFilter == st, { styleFilter = st; groupedMode = false },
+                                        label = { Text(st.name) })
+                                }
+                            }
                         }
-                    }
-                }
-                if (hasAnyTablePercent) {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(tableOnly && tableRange == null, {
-                            tableOnly = !tableOnly; if (!tableOnly) tableRange = null; if (tableOnly) groupedMode = false
-                        }, label = { Text("Has table %") })
-                        CutTableRange.entries.forEach { r ->
-                            FilterChip(tableRange == r, {
-                                tableRange = if (tableRange == r) null else r
-                                if (tableRange != null) { tableOnly = true; groupedMode = false }
-                            }, label = { Text("Table ${r.label}") })
-                        }
-                        CutSortOrder.entries.forEach { ord ->
-                            FilterChip(sortOrder == ord, {
-                                sortOrder = ord
-                                if (ord != CutSortOrder.Name) { tableOnly = true; groupedMode = false }
-                            }, label = { Text("Sort: ${ord.label}") })
+                        if (hasAnyTablePercent) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(tableOnly && tableRange == null, {
+                                    tableOnly = !tableOnly; if (!tableOnly) tableRange = null; if (tableOnly) groupedMode = false
+                                }, label = { Text("Has table %") })
+                                CutTableRange.entries.forEach { r ->
+                                    FilterChip(tableRange == r, {
+                                        tableRange = if (tableRange == r) null else r
+                                        if (tableRange != null) { tableOnly = true; groupedMode = false }
+                                    }, label = { Text("Table ${r.label}") })
+                                }
+                                CutSortOrder.entries.forEach { ord ->
+                                    FilterChip(sortOrder == ord, {
+                                        sortOrder = ord
+                                        if (ord != CutSortOrder.Name) { tableOnly = true; groupedMode = false }
+                                    }, label = { Text("Sort: ${ord.label}") })
+                                }
+                            }
                         }
                     }
                 }
             }
 
             item {
-                val drawingWord = if (filteredAdvanced.size == 1) "drawing" else "drawings"
-                val groupWord = if (groups.size == 1) "shape group" else "shape groups"
+                val drawingWord = if (filteredRefs.size == 1) "drawing" else "drawings"
+                val groupWord = if (browseCategory == CutBrowseCategory.Historic) {
+                    if (groups.size == 1) "historical cutting style" else "historical cutting styles"
+                } else {
+                    if (groups.size == 1) "cut group" else "cut groups"
+                }
                 Text(
                     when {
                         references == null -> "Loading diamond cut library…"
-                        advancedRefs.isEmpty() -> "Diamond cut diagrams are available in the Private Scientific Edition."
-                        showGroups -> "${groups.size} $groupWord · ${filteredAdvanced.size} $drawingWord"
-                        else -> "${filteredAdvanced.size} $drawingWord"
+                        allRefs.isEmpty() -> "Diamond cut diagrams are available in the Private Scientific Edition."
+                        isSearchingGlobally -> "Searching all ${allRefs.size} cuts · ${filteredRefs.size} $drawingWord"
+                        browseCategory == CutBrowseCategory.Favorites && filteredRefs.isEmpty() -> "No favorite diamond drawings saved yet."
+                        showGroups -> "${groups.size} $groupWord · ${filteredRefs.size} $drawingWord"
+                        else -> "${filteredRefs.size} $drawingWord"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -952,7 +1175,7 @@ internal fun CutLibrary(initial: String) {
                     val stylesLabel = members.map { it.style }.filter { it != CutStyle.Other }.map { it.name }.distinct().take(2).joinToString(" / ")
                     val tableCount = members.count { it.tablePercent != null }
                     val supporting = buildList {
-                        add(if (members.size == 1) "1 drawing" else "${members.size} drawings")
+                        add(if (members.size == 1) "1 verified drawing" else "${members.size} drawings")
                         if (stylesLabel.isNotBlank()) add(stylesLabel)
                         if (tableCount > 0) add("$tableCount with table %")
                     }.joinToString(" · ")
@@ -967,11 +1190,12 @@ internal fun CutLibrary(initial: String) {
                     }
                 }
             } else {
-                items(filteredAdvanced, key = CutReference::id) { cut ->
+                items(filteredRefs, key = CutReference::id) { cut ->
                     val illustration = cut.illustrations.firstOrNull { viewFilter == null || it.view == viewFilter }
                         ?: cut.illustrations.first()
                     val meta = buildList {
-                        add(cut.group)
+                        cut.cuttingStyle?.let { add(it) } ?: add(cut.group)
+                        if (cut.family != Outline.Custom) add("${cut.family.name} outline")
                         if (cut.style != CutStyle.Other) add(cut.style.name)
                         if (illustration.view != CutView.Unknown) add(illustration.view.label)
                         cut.tablePercent?.let { add("Table $it%") }
@@ -1004,7 +1228,8 @@ private fun CutDetailDialog(
     onSelectCut: (String) -> Unit,
     onSetCompare: (String?) -> Unit,
     onToggleFavorite: () -> Unit,
-    onOpenVariations: (String) -> Unit,
+    onOpenCuttingStyle: (String) -> Unit,
+    onOpenOutlineFamily: (Outline) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val illustration = cut.illustrations.first()
@@ -1012,6 +1237,12 @@ private fun CutDetailDialog(
     var pan by remember(cut.id, compareCut?.id) { mutableStateOf(Offset.Zero) }
     val siblings = remember(allRefs, cut) { relatedCutViews(allRefs, cut) }
     val tablePeers = remember(allRefs, cut) { relatedTableVariations(allRefs, cut) }
+    val verifiedStyleCount = remember(allRefs, cut.cuttingStyle) {
+        verifiedStyleVariations(allRefs, cut.cuttingStyle).size
+    }
+    val outlineCount = remember(allRefs, cut.family) {
+        outlineFamilyReferences(allRefs, cut.family).size
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1027,7 +1258,8 @@ private fun CutDetailDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val subtitle = buildList {
-                    add(cut.group)
+                    cut.cuttingStyle?.let { add(it) } ?: add(cut.group)
+                    if (cut.family != Outline.Custom) add("${cut.family.name} outline")
                     if (cut.style != CutStyle.Other) add(cut.style.name)
                     if (illustration.view != CutView.Unknown) add(illustration.view.label)
                     cut.tablePercent?.let { add("Table $it%") }
@@ -1142,9 +1374,14 @@ private fun CutDetailDialog(
                     }
                 }
 
-                if (cut.isCommonTier && cut.relatedQuery != null) {
-                    TextButton(onClick = { onOpenVariations(cut.relatedQuery) }) {
-                        Text("View all ${cut.cleanTitle} variations")
+                if (cut.cuttingStyle != null && verifiedStyleCount > 1) {
+                    TextButton(onClick = { onOpenCuttingStyle(cut.cuttingStyle) }) {
+                        Text("View ${cut.cuttingStyle} variations ($verifiedStyleCount)")
+                    }
+                }
+                if (cut.family != Outline.Custom && outlineCount > verifiedStyleCount && outlineCount > 1) {
+                    TextButton(onClick = { onOpenOutlineFamily(cut.family) }) {
+                        Text("Explore related ${cut.family.name.lowercase()} cuts ($outlineCount)")
                     }
                 }
 

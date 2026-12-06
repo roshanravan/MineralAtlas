@@ -109,7 +109,18 @@ class IdentificationVerification : Instrumentation() {
                 val cuts = loadCutManifest(targetContext)
                 val commonCuts = cuts.filter { it.isCommonTier }
                 check(cuts.size == 2297) { "Expected 2297 individual diamond drawings (zero composite EPS sheets), got ${cuts.size}" }
-                check(commonCuts.size == 18) { "Expected 18 curated common diamond shapes, got ${commonCuts.size}" }
+                check(commonCuts.size == 27) { "Expected 27 curated common diamond cuts, got ${commonCuts.size}" }
+                check(cuts.count { it.browseCategory == "historic" } == 164)
+                check(verifiedStyleVariations(cuts, "Old Mine Cut").size == 9)
+                check(verifiedStyleVariations(cuts, "Old European Cut").size == 26)
+                check(verifiedStyleVariations(cuts, "Transitional Cut").size == 23)
+                check(verifiedStyleVariations(cuts, "Rose Cut").size == 39)
+                check(verifiedStyleVariations(cuts, "Single Cut").size == 6)
+                check(verifiedStyleVariations(cuts, "Swiss Cut").size == 3)
+                check(verifiedStyleVariations(cuts, "Table Cut").size == 6)
+                check(matchingCutReferences(cuts, "Old Mine").size == 9)
+                check(matchingCutReferences(cuts, "OMC").size == 9)
+                check(matchingCutReferences(cuts, "old").any { it.cuttingStyle == "Old Mine Cut" })
                 check(cuts.none { it.id.startsWith("eps_common_") || it.group.contains("EPS", true) || it.displayName.contains("Plate I", true) || it.displayName.contains("Technical Chart", true) })
                 check(cuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" || it.group == "Other cuts" })
                 check(cuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
@@ -166,7 +177,7 @@ class IdentificationVerification : Instrumentation() {
                 check(portraitBmp != null && portraitBmp.width == 480 && portraitBmp.height == 586)
                 check(fullBmp != null && fullBmp.width == 666 && fullBmp.height == 666)
                 val buildInfo = readInstalledBuildInfo(targetContext, true, repository.datasetVersion())
-                check(buildInfo.versionName == "0.6.1" && buildInfo.versionCode == 22L && buildInfo.status == "Closed Beta")
+                check(buildInfo.versionName == "0.6.1" && buildInfo.versionCode == 23L && buildInfo.status == "Closed Beta")
                 val calCatalog = requireNotNull(loadCalibratedCatalog(targetContext)) { "calibrated_catalog.json missing" }
                 check(calCatalog.gemstones.size == 38) { "Expected 38 calibrated gemstones, got ${calCatalog.gemstones.size}" }
                 check(calCatalog.records.size == 1301) { "Expected 1301 calibrated records, got ${calCatalog.records.size}" }

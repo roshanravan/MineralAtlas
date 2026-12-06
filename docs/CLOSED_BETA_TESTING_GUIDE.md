@@ -76,15 +76,17 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
    - Test the general Hue/Tone/Saturation selector and the optional local gemstone color library (`Common gemstones` filter vs. `All`).
    - Verify **Optical Spectrum** absorption/transmission display and wavelength entry.
 10. **Diamond Shapes & Cuts**
-    - Confirm **Common Shapes** opens with `18` curated individual vector diamond drawings (and **zero** composite EPS sheets, Plate I/II, or Technical Chart 1/2 anywhere in browsing, search, counts, or favorites).
-    - Switch to **All Cutting Styles** (`2,297` individual drawings across `25` groups): verify clean shape/view/table-% display names (zero `WMF`, `EPS`, `lossless vector rendering`, `Other cuts`, or raw archive filenames in normal UI), **Table %** filtering/sorting/search (`Oval 67%`), side-by-side comparison, vector styles/thickness, and preference persistence across restart.
+    - Confirm all five browsing categories work cleanly: **All Cuts** (`2,297`), **Common Cuts** (`27` curated individual vector drawings including Old Mine Cut, Old European Cut, Transitional Cut, Antique Cushion, Rose Cut, Double Rose Cut, Single Cut, Swiss Cut, Table Cut, Square Emerald / Asscher-Style, Briolette), **Antique & Historic** (`164` drawings across `20` verified historical cutting styles), **Specialty Cuts** (`754`), and **Favorites** — with **zero** composite EPS sheets (Plate I/II, Technical Chart 1/2) anywhere in browsing, search, counts, or favorites.
+    - Test global search from **any** tab (including Common Cuts): search `"old"`, `"Old Mine"`, `"OMC"`, `"Old European"`, `"OEC"`, `"Transitional"`, `"Rose Cut"`, `"Double Rose"`, `"Single Cut"`, `"Swiss Cut"`, `"Table Cut"`, `"Antique Cushion"`, `"Mazarin"`, `"Peruzzi"`, `"Oval 67%"`. Verify search spans all `2,297` drawings, `"old"` returns Old Mine Cut alongside Old European, Transitional, Rose, and other historical cuts, and distinct historical styles do not conflate.
+    - Verify accurate style-specific variation counts (`Old Mine Cut variations (9)`, `Old European Cut variations (26)`, `Transitional Cut variations (23)`, `Round Brilliant variations (103)`, `Oval Brilliant variations (132)`, `Princess Cut (Square) variations (73)`, `Emerald Cut variations (62)`) are clearly distinguished from broader outline links (`Explore related round cuts (585)`, `Explore related cushion cuts (79)`).
+    - Verify clean labels (zero `WMF`, `EPS`, `lossless vector rendering`, `Other cuts`, or raw archive filenames in normal UI), Crown/Pavilion/Combined/Outline/Style/Table-% filters, side-by-side comparison, cyan/blue/monochrome line styles & thickness presets, and contextual `ⓘ` provenance dialogs.
 11. **Gem & Mineral Dictionary**
     - Search fundamental terms (`Diamond`, `Ruby`, `Emerald`, `Refractive index`, `Birefringence`, `Specific gravity`, `HPHT`, `CVD`, `Flux growth`, `Ballas`, `Oriental emerald`, `type locality`), spelling variants (`RI`, `lustre`, `aquamarne`), bookmarks, and mineral profile links.
 12. **Contextual Provenance Info Icons (`ⓘ`)**
     - Confirm normal screens contain **no** visible `"Source: ..."` lines, `"Sources & References"` sections, raw filenames, or inline page citations.
     - Tap the small contextual `ⓘ` icon across **Calibrated Size & Weight**, **Dictionary**, **Mineral Profiles**, **Atlas**, **Identify**, **Calculators**, **ColorLab**, and **Diamond Shapes & Cuts** to verify the compact offline **Reference Information** dialog displays complete provenance cleanly.
 13. **About Hub, Creator Profile & Research Portfolio**
-    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.0`), build number, `Closed Beta`, edition label, and compact navigation rows for all 14 sections.
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.1`), build number (`Build 23`), `Closed Beta`, edition label, and compact navigation rows for all 14 sections.
     - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
     - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
     - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
@@ -105,7 +107,7 @@ You can copy this pre-filled template directly inside **Settings → About Miner
 
 ```text
 === MineralAtlas Closed Beta Bug Report ===
-Application version: 0.6.1 (Build 22)
+Application version: 0.6.1 (Build 23)
 Application edition: <Private Scientific Edition / Standard Edition>
 Device: <Manufacturer Model>
 Android version: <Version> (API <SDK>)

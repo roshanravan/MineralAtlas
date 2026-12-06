@@ -42,29 +42,38 @@ TABLE_PERCENT_RULES = [
     ({"Round"}, re.compile(r"^129Cut(\d{2})(?:Crn)?$", re.I), 55, 73, "129-Facet Round"),
 ]
 
-# Canonical individual WMF-derived drawings curated for the Common Diamond Shapes view.
+# Canonical individual WMF-derived drawings curated for the Common Cuts category.
 # The four composite EPS reference sheets are intentionally excluded from user-facing assets
 # while preserved untouched in the local development archive.
-# Map: asset_id -> (common_rank, clean_common_label, related_search_query)
+# Map: asset_id -> (common_rank, clean_common_label, verified_cutting_style)
 COMMON_WMF_SHAPES = {
-    "asset_ae7beaaa51b1889566cca671fdf577a8020d290f5b59acddbd93e32252456ecb": (1, "Round Brilliant", "Round brilliant"),
-    "asset_eb13ec0eea146c1d669c5c4348ffda6b9996d8ab28fdfae927ddf05a32fb716d": (2, "Oval Brilliant", "Oval"),
-    "asset_9228b99b963532faf109d786695d8c7586426beb37f282507e2ae99b85036857": (3, "Princess (Square)", "Square brilliant"),
-    "asset_98e192fb12292a8e46672cdf21e8bfeea3117760f9f853ac190bfbfc33df51c8": (4, "Emerald Cut", "Emerald"),
-    "asset_72be080cbbc4b9bc2f370f07c7f5107624871a29add554cd0b52b35ef2df3629": (5, "Cushion", "Cushion"),
-    "asset_ccdc56a00fe473e4b1ad7578225c548671971e71de894ddd33541314d54ddb9b": (6, "Pear Brilliant", "Pear"),
-    "asset_13231017966504f133e1ffe2898831c6971775ef88341153edc79e071e480f29": (7, "Marquise Brilliant", "Marquise"),
-    "asset_4160f240c6d6f14362fe074e23dee3205c4db3cb699aca99882c60e44fb7882a": (8, "Heart Brilliant", "Heart"),
-    "asset_315d7e33559e5903ffb3855252ab2ae698ef580543bcaad5923318338cbd3259": (9, "Princess (Rectangular)", "Rectangular brilliant"),
-    "asset_d869aa072e6e70b001b91d93d4944c442e502ccdbc1a13d5f1db289becd92b44": (10, "Radiant (Rectangular)", "Rectangular brilliant"),
-    "asset_1350715f660e45fff2701700a1e067efc222283dff4a902a81668ae809f52f35": (11, "Trilliant", "Trilliant"),
-    "asset_393c7d938591eb21840f697fb61e6f4135a0db83f21ebd5c7fb84e3307e8381a": (12, "Triangle", "Triangle"),
-    "asset_e568f510bad1ecefc901335b549f08f9e0c3770689859ee50f3ed0af01394d44": (13, "Straight Baguette", "Step cuts"),
-    "asset_25f2eaad3b81ec3c7aaae45a4550b07587e95808bc3f578e19f0ff8a333e9509": (14, "Tapered Baguette", "Step cuts"),
-    "asset_6f5416af3dec75a9e3de50eec5197fd58cd2be961d0b98a828472372dab524e8": (15, "French Square", "Square"),
-    "asset_3864858ec2d5c3a39372be50abd5207162c207217781275ca12190a0c5ed3e87": (16, "Shield", "Shield"),
-    "asset_489b1c6f3a1bfbfd04ac358d6dd326a300fce3746b24e462598839a3e6168692": (17, "Old European", "Old Cuts"),
-    "asset_fdf54b18c9b094ab41fc29a9955af5dcfcb8bdebb83ad9ce82ffc32621fa2f36": (18, "Transitional Round", "Old Cuts"),
+    "asset_ae7beaaa51b1889566cca671fdf577a8020d290f5b59acddbd93e32252456ecb": (1, "Round Brilliant", "Round Brilliant"),
+    "asset_eb13ec0eea146c1d669c5c4348ffda6b9996d8ab28fdfae927ddf05a32fb716d": (2, "Oval Brilliant", "Oval Brilliant"),
+    "asset_9228b99b963532faf109d786695d8c7586426beb37f282507e2ae99b85036857": (3, "Princess Cut (Square)", "Princess Cut (Square)"),
+    "asset_98e192fb12292a8e46672cdf21e8bfeea3117760f9f853ac190bfbfc33df51c8": (4, "Emerald Cut", "Emerald Cut"),
+    "asset_36323410a940c3450a29487f21671dec7ddebd0d7c202565e0b1647c7cd81493": (5, "Square Emerald (Asscher-Style)", "Square Emerald (Asscher-Style)"),
+    "asset_73cbe87229ac8be9639e347ef1cc68b09417fd88a6f4e9d96d71c93c9712c5ed": (6, "Cushion Brilliant", "Cushion Brilliant"),
+    "asset_ccdc56a00fe473e4b1ad7578225c548671971e71de894ddd33541314d54ddb9b": (7, "Pear Brilliant", "Pear Brilliant"),
+    "asset_13231017966504f133e1ffe2898831c6971775ef88341153edc79e071e480f29": (8, "Marquise Brilliant", "Marquise Brilliant"),
+    "asset_4160f240c6d6f14362fe074e23dee3205c4db3cb699aca99882c60e44fb7882a": (9, "Heart Brilliant", "Heart Brilliant"),
+    "asset_315d7e33559e5903ffb3855252ab2ae698ef580543bcaad5923318338cbd3259": (10, "Princess Cut (Rectangular)", "Princess Cut (Rectangular)"),
+    "asset_d869aa072e6e70b001b91d93d4944c442e502ccdbc1a13d5f1db289becd92b44": (11, "Radiant Cut", "Radiant Cut"),
+    "asset_1350715f660e45fff2701700a1e067efc222283dff4a902a81668ae809f52f35": (12, "Trilliant", "Trilliant"),
+    "asset_393c7d938591eb21840f697fb61e6f4135a0db83f21ebd5c7fb84e3307e8381a": (13, "Triangle Cut", "Triangle Cut"),
+    "asset_e568f510bad1ecefc901335b549f08f9e0c3770689859ee50f3ed0af01394d44": (14, "Straight Baguette", "Straight Baguette"),
+    "asset_25f2eaad3b81ec3c7aaae45a4550b07587e95808bc3f578e19f0ff8a333e9509": (15, "Tapered Baguette", "Tapered Baguette"),
+    "asset_6f5416af3dec75a9e3de50eec5197fd58cd2be961d0b98a828472372dab524e8": (16, "French Cut", "French Cut"),
+    "asset_3864858ec2d5c3a39372be50abd5207162c207217781275ca12190a0c5ed3e87": (17, "Shield Cut", "Shield Cut"),
+    "asset_468d1570130999f593237fe989c01f38894e6c1ea77051e9f4c8bb893ab65789": (18, "Old Mine Cut", "Old Mine Cut"),
+    "asset_489b1c6f3a1bfbfd04ac358d6dd326a300fce3746b24e462598839a3e6168692": (19, "Old European Cut", "Old European Cut"),
+    "asset_fdf54b18c9b094ab41fc29a9955af5dcfcb8bdebb83ad9ce82ffc32621fa2f36": (20, "Transitional Cut", "Transitional Cut"),
+    "asset_84dd343655b5c6808b5da106a3aa1dee0d4aa894be8b7a0713af37f85aeeb690": (21, "Antique Cushion", "Antique Cushion"),
+    "asset_cb8296ffed56e9f14c53328b5c82265351bbd9618d04ee986a5b1b0be7811b61": (22, "Rose Cut", "Rose Cut"),
+    "asset_a6e2619d1cd40877e9d78fa1aa8612bb37c3f3ac2c826710347290197438bac9": (23, "Double Rose Cut", "Double Rose Cut"),
+    "asset_da2285e00b7c7430c79062cce0c3be5466e5f05f38ba639cb20aede0dce99458": (24, "Single Cut", "Single Cut"),
+    "asset_68681df7e03eb6dae2d8bc650218c2b08c78f186c6da2e17b528b4e17c5b7fa5": (25, "Swiss Cut", "Swiss Cut"),
+    "asset_6a7f7082233d0a6c252d2f56661a44a66b1b1200c2f908454649dd0832516090": (26, "Table Cut", "Table Cut"),
+    "asset_8a1ef0ffa49eb72c91ac0eaba9c8d502493391920f8fb156c746372ccfc1920c": (27, "Briolette", "Briolette"),
 }
 
 EXCLUDED_COMPOSITE_EPS_IDS = {
@@ -158,7 +167,636 @@ def extract_table_percent(refs, view, is_eps=False):
     return None, None
 
 
-def format_cut_display_name(source_name, view, table_percent, series_label, is_eps=False, eps_title=None, group_label=None, subgroup=None, variant_index=None):
+def classify_cut_semantics(refs, view, family, group, style, table_pct, series_label, is_eps=False):
+    """Separate outline shape, cut style, verified cutting style, classification status, and browse category.
+
+    Rules:
+    - Never infer a historical cutting style solely from outline shape or table percentage.
+    - Only assign cuttingStyle when backed by original archive folder/filename evidence.
+    - Leave generic numbered catalog/patent drawings with cuttingStyle=None and classificationStatus='unresolved'.
+    - Preserve shared-geometry multi-folder assets explicitly as classificationStatus='shared_geometry'.
+    """
+    if is_eps:
+        return dict(
+            family="Custom", style="Other", cutting_style=None,
+            classification_status="unresolved", browse_category="specialty",
+            clean_base="Excluded Composite Sheet", extra_aliases=set(),
+        )
+
+    source_families = {r["source_family"] for r in refs}
+    subgroups = {(r.get("source_subgroup") or "").strip() for r in refs if (r.get("source_subgroup") or "").strip()}
+    stems = [re.sub(r"\.(?:wmf|eps|png|webp)$", "", r.get("source_name") or "", flags=re.I).strip() for r in refs]
+    low_stems = [s.lower() for s in stems]
+    stem0 = low_stems[0] if low_stems else ""
+
+    # 1. Explicit multi-folder / shared-geometry handling
+    if source_families == {"Cushion", "Old Cuts"}:
+        return dict(
+            family="Cushion", style="Historic", cutting_style="Antique Cushion",
+            classification_status="verified", browse_category="historic",
+            clean_base="Antique Cushion",
+            extra_aliases={"Antique Cushion", "Old Cushion", "Old Cut", "Antique", "Historic"},
+        )
+    if source_families == {"Shield", "Step"} and any(s.startswith("calfhd") for s in low_stems):
+        return dict(
+            family="Shield", style="Step", cutting_style="Calf's Head Cut",
+            classification_status="verified", browse_category="specialty",
+            clean_base="Calf's Head Cut",
+            extra_aliases={"Calf's Head", "Calf Head", "Shield Cut", "Step Cut"},
+        )
+    if "Old Cuts" in source_families and len(source_families) > 1:
+        if any(s.startswith("tran") for s in low_stems):
+            # Shared 2D crown geometry across Transitional, Round Brilliant, and Lovemark series
+            return dict(
+                family="Round", style="Historic", cutting_style=None,
+                classification_status="shared_geometry", browse_category="standard",
+                clean_base="Round Brilliant / Transitional Crown",
+                extra_aliases={
+                    "Round Brilliant", "Transitional", "Transitional Cut", "Transitional Round",
+                    "Lovemark Round", "Old Cut", "Shared Crown Geometry",
+                },
+            )
+        if any(s.startswith("rose") for s in low_stems) and any(s.startswith("halfbrl") for s in low_stems):
+            return dict(
+                family="Round", style="Historic", cutting_style=None,
+                classification_status="shared_geometry", browse_category="historic",
+                clean_base="Flat Round Base (Rose / Half Brilliant)",
+                extra_aliases={"Rose Cut", "Half Brilliant", "Old Cut", "Antique", "Historic"},
+            )
+    if source_families == {"RdBrill", "Round"}:
+        if any(s.startswith("moon1") for s in low_stems):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="Moon Cut",
+                classification_status="verified", browse_category="specialty",
+                clean_base="Moon Cut", extra_aliases={"Moon Cut", "Round"},
+            )
+        return dict(
+            family="Round", style="Brilliant", cutting_style=None,
+            classification_status="shared_geometry", browse_category="standard",
+            clean_base="Round Brilliant / Jubilant Pavilion",
+            extra_aliases={"Round Brilliant", "Jubilant Cut", "Round"},
+        )
+    if len(source_families) > 1:
+        return dict(
+            family=family, style=style, cutting_style=None,
+            classification_status="unresolved", browse_category="specialty",
+            clean_base=group, extra_aliases=set(),
+        )
+
+    sf = next(iter(source_families))
+
+    # 2. Historical & Antique Cuts (Old Cuts folder)
+    if sf == "Old Cuts":
+        sub = next(iter(subgroups), "")
+        if sub == "Mine":
+            is_brazil = any(s.startswith("brazil") for s in low_stems)
+            extra = {"Old Mine", "Old Mine Cut", "OMC", "Old Cut", "Antique", "Historic"}
+            if is_brazil:
+                extra |= {"Brazilian Old Mine", "Brazilian Cut"}
+            return dict(
+                family="Cushion", style="Historic", cutting_style="Old Mine Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Brazilian Old Mine Cut" if is_brazil else "Old Mine Cut",
+                extra_aliases=extra,
+            )
+        if sub == "European":
+            return dict(
+                family="Round", style="Historic", cutting_style="Old European Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Old European Cut",
+                extra_aliases={"Old European", "Old European Cut", "OEC", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Transition":
+            return dict(
+                family="Round", style="Historic", cutting_style="Transitional Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Transitional Cut",
+                extra_aliases={"Transitional", "Transitional Cut", "Transitional Round", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Cushion":
+            return dict(
+                family="Cushion", style="Historic", cutting_style="Antique Cushion",
+                classification_status="verified", browse_category="historic",
+                clean_base="Antique Cushion",
+                extra_aliases={"Antique Cushion", "Old Cushion", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Rose":
+            if any(s.startswith("rosdbl") for s in low_stems) and any(s.startswith("roshol") for s in low_stems):
+                return dict(
+                    family="Round", style="Historic", cutting_style="Rose Cut",
+                    classification_status="shared_geometry", browse_category="historic",
+                    clean_base="Dutch / Double Rose Cut",
+                    extra_aliases={"Rose Cut", "Double Rose", "Double Rose Cut", "Dutch Rose", "Holland Rose", "Old Cut", "Antique", "Historic"},
+                )
+            if stem0.startswith("rosdbl"):
+                return dict(
+                    family="Round", style="Historic", cutting_style="Double Rose Cut",
+                    classification_status="verified", browse_category="historic",
+                    clean_base="Double Rose Cut",
+                    extra_aliases={"Double Rose", "Double Rose Cut", "Rose Cut", "Old Cut", "Antique", "Historic"},
+                )
+            rose_map = [
+                ("roshol", "Dutch Rose Cut", "Round", {"Dutch Rose", "Holland Rose"}),
+                ("roshaf", "Half-Dutch Rose Cut", "Hexagon", {"Half-Dutch Rose", "Half Dutch Rose"}),
+                ("roscross", "Cross Rose Cut", "Octagon", {"Cross Rose"}),
+                ("roseant", "Antwerp Rose Cut", "Hexagon", {"Antwerp Rose", "Brabant Rose"}),
+                ("rose12", "12-Facet Rose Cut", "Round", {"12-Facet Rose"}),
+                ("rose6", "6-Facet Rose Cut", "Round", {"6-Facet Rose"}),
+                ("rose3", "3-Facet Rose Cut", "Round", {"3-Facet Rose"}),
+                ("rosech", "Shield Rose Cut", "Triangle", {"Shield Rose"}),
+                ("rosmod", "Modified Rose Cut", "Hexagon", {"Modified Rose"}),
+                ("rosnavt", "Navette Rose Cut", "Marquise", {"Navette Rose", "Marquise Rose"}),
+                ("rospear", "Pear Rose Cut", "Pear", {"Pear Rose"}),
+            ]
+            for prefix, rlabel, rfam, ralias in rose_map:
+                if stem0.startswith(prefix):
+                    return dict(
+                        family=rfam, style="Historic", cutting_style="Rose Cut",
+                        classification_status="verified", browse_category="historic",
+                        clean_base=rlabel,
+                        extra_aliases={"Rose Cut", "Antique Rose", "Old Cut", "Antique", "Historic"} | ralias,
+                    )
+            return dict(
+                family="Custom", style="Historic", cutting_style="Rose Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Rose Cut",
+                extra_aliases={"Rose Cut", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Odd":
+            if stem0.startswith("mazarin"):
+                return dict(
+                    family="Cushion", style="Historic", cutting_style="Mazarin Cut",
+                    classification_status="verified", browse_category="historic",
+                    clean_base="Mazarin Cut",
+                    extra_aliases={"Mazarin", "Mazarin Cut", "Double-Cut Brilliant", "Old Cut", "Antique", "Historic"},
+                )
+            if stem0.startswith("perruzi"):
+                return dict(
+                    family="Cushion", style="Historic", cutting_style="Peruzzi Cut",
+                    classification_status="verified", browse_category="historic",
+                    clean_base="Peruzzi Cut",
+                    extra_aliases={"Peruzzi", "Peruzzi Cut", "Perruzi", "Triple-Cut Brilliant", "Old Cut", "Antique", "Historic"},
+                )
+            if stem0.startswith("lisbon"):
+                return dict(
+                    family="Cushion", style="Historic", cutting_style="Lisbon Cut",
+                    classification_status="verified", browse_category="historic",
+                    clean_base="Lisbon Cut",
+                    extra_aliases={"Lisbon", "Lisbon Cut", "Old Cut", "Antique", "Historic"},
+                )
+        if sub == "Pear" and stem0.startswith("pendlog"):
+            return dict(
+                family="Pear", style="Historic", cutting_style="Pendeloque Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Pendeloque (Antique Pear)",
+                extra_aliases={"Pendeloque", "Pendeloque Cut", "Antique Pear", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Marquise" and stem0.startswith("odmq"):
+            return dict(
+                family="Marquise", style="Historic", cutting_style="Antique Marquise",
+                classification_status="verified", browse_category="historic",
+                clean_base="Antique Marquise Cut",
+                extra_aliases={"Antique Marquise", "Old Marquise", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Early":
+            return dict(
+                family="Round", style="Historic", cutting_style="Early Brilliant",
+                classification_status="verified", browse_category="historic",
+                clean_base="Early Brilliant Cut",
+                extra_aliases={"Early Brilliant", "Historical Brilliant", "Old Cut", "Antique", "Historic"},
+            )
+        if sub == "Round" and stem0.startswith("twenty"):
+            return dict(
+                family="Round", style="Historic", cutting_style="20th-Century Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="20th-Century Cut",
+                extra_aliases={"20th-Century Cut", "Twentieth Century Cut", "Historical Brilliant", "Old Cut", "Historic"},
+            )
+        return dict(
+            family=family, style="Historic", cutting_style=None,
+            classification_status="unresolved", browse_category="historic",
+            clean_base="Historical Cut", extra_aliases={"Old Cut", "Antique", "Historic"},
+        )
+
+    # 3. Verified historical cuts originally filed under Round / Step / Square
+    if sf == "Round":
+        if stem0.startswith(("single", "rdsingl")):
+            return dict(
+                family="Round", style="Historic", cutting_style="Single Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Single Cut",
+                extra_aliases={"Single Cut", "8/8 Cut", "Eight-Cut", "Old Cut", "Antique", "Historic"},
+            )
+        if stem0.startswith("swiss"):
+            return dict(
+                family="Round", style="Historic", cutting_style="Swiss Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Swiss Cut",
+                extra_aliases={"Swiss Cut", "16/16 Cut", "Old Cut", "Antique", "Historic"},
+            )
+        if stem0.startswith("firerose"):
+            return dict(
+                family="Hexagon", style="Historic", cutting_style="Rose Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Fire Rose Cut",
+                extra_aliases={"Fire Rose", "Fire Rose Cut", "Rose Cut", "Old Cut", "Antique", "Historic"},
+            )
+        if stem0.startswith(("engrd", "engstar")):
+            is_star = stem0.startswith("engstar")
+            return dict(
+                family="Round", style="Historic", cutting_style="English Round",
+                classification_status="verified", browse_category="historic",
+                clean_base="English Star Cut" if is_star else "English Round Cut",
+                extra_aliases={"English Round", "English Round Cut", "English Star", "Historical Brilliant", "Antique", "Historic"},
+            )
+        if stem0.startswith("halfbrl"):
+            return dict(
+                family="Round", style="Historic", cutting_style="Half Brilliant",
+                classification_status="verified", browse_category="historic",
+                clean_base="Half Brilliant Cut",
+                extra_aliases={"Half Brilliant", "Historical Brilliant", "Antique", "Historic"},
+            )
+        if stem0.startswith(("rb46", "stndbr", "rbprofile")):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="Round Brilliant",
+                classification_status="verified", browse_category="standard",
+                clean_base="Round Brilliant", extra_aliases={"Round Brilliant", "Standard Round Brilliant"},
+            )
+        if re.match(r"^leo\d", stem0):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="Leo Round",
+                classification_status="verified", browse_category="specialty",
+                clean_base="Leo Round", extra_aliases={"Leo Round", "Leo Cut"},
+            )
+        if re.match(r"^(?:copy of )?lovemark\d", stem0):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="Lovemark Round",
+                classification_status="verified", browse_category="specialty",
+                clean_base="Lovemark Round", extra_aliases={"Lovemark Round", "Lovemark Cut"},
+            )
+        if re.match(r"^129cut\d", stem0):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="129-Facet Round",
+                classification_status="verified", browse_category="specialty",
+                clean_base="129-Facet Round", extra_aliases={"129-Facet Round", "129 Cut"},
+            )
+        if stem0.startswith("rdmix"):
+            return dict(
+                family="Round", style="Mixed", cutting_style="Round Mixed Cut",
+                classification_status="verified", browse_category="specialty",
+                clean_base="Round Mixed Cut", extra_aliases={"Round Mixed Cut"},
+            )
+        round_named = [
+            ("eighternity", "Eighternity Cut"), ("eightrb", "Eight-Facet Round"), ("eight", "Eight-Facet Cut"),
+            ("king", "King Cut"), ("magna", "Magna Cut"), ("zinnia", "Zinnia Cut"),
+            ("jubilant", "Jubilant Cut"), ("honycmb", "Honeycomb Cut"), ("highlite", "Highlite Cut"),
+            ("crownlight", "Crown of Light Cut"), ("perfect10", "Perfect 10 Cut"), ("royal144", "Royal 144 Cut"),
+            ("solasferard", "Solasfera Round"), ("centurycut", "Century Cut"), ("88facet", "88-Facet Round"),
+            ("80cut", "80-Facet Round"), ("amber", "Amber Round"), ("cairo", "Cairo Star Cut"),
+            ("moon", "Moon Cut"), ("gabrd", "Gabrielle Round"), ("spiral", "Spiral Cut"),
+            ("splitbrl", "Split Brilliant"), ("splitstr", "Split Star Cut"), ("rbdbl", "Double-Cut Round"),
+            ("rdmdbrl", "Modified Round Brilliant"), ("zircon", "Zircon-Style Round"),
+        ]
+        for pref, rlabel in round_named:
+            if stem0.startswith(pref):
+                return dict(
+                    family="Round", style="Brilliant", cutting_style=rlabel,
+                    classification_status="verified", browse_category="specialty",
+                    clean_base=rlabel, extra_aliases={rlabel},
+                )
+        # Generic Round66..99, USD*, shape1 -> unresolved cutting style!
+        return dict(
+            family="Round", style="Other", cutting_style=None,
+            classification_status="unresolved",
+            browse_category="specialty" if stem0.startswith("usd") else "standard",
+            clean_base="Round Cut", extra_aliases=set(),
+        )
+
+    if sf == "RdBrill":
+        if stem0.startswith("moon"):
+            return dict(
+                family="Round", style="Brilliant", cutting_style="Moon Cut",
+                classification_status="verified", browse_category="specialty",
+                clean_base="Moon Cut", extra_aliases={"Moon Cut"},
+            )
+        return dict(
+            family="Round", style="Brilliant", cutting_style="Round Brilliant",
+            classification_status="verified", browse_category="standard",
+            clean_base="Round Brilliant", extra_aliases={"Round Brilliant", "Standard Round Brilliant"},
+        )
+
+    if sf == "Square":
+        if stem0.startswith("french"):
+            return dict(
+                family="Square", style="Historic", cutting_style="French Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="French Cut",
+                extra_aliases={"French Cut", "French Square", "Historical Step Cut", "Antique", "Historic"},
+            )
+        return dict(
+            family="Square", style="Other", cutting_style=None,
+            classification_status="unresolved", browse_category="standard",
+            clean_base="Square Cut", extra_aliases=set(),
+        )
+
+    if sf == "Step":
+        if stem0.startswith("table1"):
+            return dict(
+                family="Square", style="Historic", cutting_style="Table Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Table Cut (Square)",
+                extra_aliases={"Table Cut", "Square Table Cut", "Historical Step Cut", "Antique", "Historic", "Old Cut"},
+            )
+        if stem0.startswith("table2"):
+            return dict(
+                family="Rectangle", style="Historic", cutting_style="Table Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Table Cut (Rectangular)",
+                extra_aliases={"Table Cut", "Rectangular Table Cut", "Historical Step Cut", "Antique", "Historic", "Old Cut"},
+            )
+        if stem0.startswith("carree"):
+            return dict(
+                family="Square", style="Historic", cutting_style="Carré Cut",
+                classification_status="verified", browse_category="historic",
+                clean_base="Carré Cut",
+                extra_aliases={"Carre Cut", "Carré Cut", "Square Step Cut", "Historical Step Cut", "Antique", "Historic"},
+            )
+        step_named = [
+            ("baguet", "Straight Baguette", "Rectangle", "standard", {"Baguette", "Straight Baguette"}),
+            ("bagtap", "Tapered Baguette", "Rectangle", "standard", {"Tapered Baguette", "Baguette"}),
+            ("bevel", "Bevel Cut", "Square", "specialty", {"Bevel Cut", "Historical Step Cut"}),
+            ("bullet", "Bullet Cut", "Shield", "specialty", {"Bullet Cut"}),
+            ("calfhd", "Calf's Head Cut", "Shield", "specialty", {"Calf's Head", "Shield Cut"}),
+            ("cutkite", "Cut-Corner Kite", "Kite", "specialty", {"Kite Cut"}),
+            ("epaulet", "Epaulette Cut", "Shield", "specialty", {"Epaulette Cut", "Epaulet"}),
+            ("fan", "Fan Cut", "Custom", "specialty", {"Fan Cut"}),
+            ("hexagon", "Hexagon Step Cut", "Hexagon", "specialty", {"Hexagon", "Hexagon Cut"}),
+            ("longhex", "Elongated Hexagon Step", "Hexagon", "specialty", {"Hexagon", "Long Hexagon"}),
+            ("keystone", "Keystone Cut", "Shield", "specialty", {"Keystone Cut"}),
+            ("kite", "Kite Cut", "Kite", "specialty", {"Kite Cut"}),
+            ("lozng", "Lozenge Cut", "Kite", "specialty", {"Lozenge", "Lozenge Cut"}),
+            ("lucere", "Lucere Cut", "Square", "specialty", {"Lucere Cut"}),
+            ("marigold", "Marigold Step Cut", "Octagon", "specialty", {"Marigold Cut"}),
+            ("octagon", "Octagon Step Cut", "Octagon", "specialty", {"Octagon", "Octagon Cut"}),
+            ("longoct", "Elongated Octagon Step", "Octagon", "specialty", {"Octagon", "Long Octagon"}),
+            ("penta", "Pentagon Step Cut", "Custom", "specialty", {"Pentagon Cut"}),
+            ("tappent", "Tapered Pentagon Cut", "Custom", "specialty", {"Pentagon Cut", "Tapered Pentagon"}),
+            ("rhombd", "Rhomboid Cut", "Kite", "specialty", {"Rhomboid", "Lozenge"}),
+            ("shield", "Shield Cut", "Shield", "specialty", {"Shield Cut"}),
+            ("square", "Square Step Cut", "Square", "specialty", {"Square Step Cut"}),
+            ("trapbrl", "Trap Brilliant Cut", "Round", "specialty", {"Trap Cut"}),
+            ("trapez", "Trapezoid Cut", "Rectangle", "specialty", {"Trapezoid", "Trapezoid Cut"}),
+            ("trap", "Trap Cut", "Round", "specialty", {"Trap Cut"}),
+            ("whistl", "Whistle Cut", "Custom", "specialty", {"Whistle Cut"}),
+            ("windw", "Window Step Cut", "Rectangle", "specialty", {"Window Cut"}),
+        ]
+        for pref, slabel, sfam, scat, salias in step_named:
+            if stem0.startswith(pref):
+                return dict(
+                    family=sfam, style="Step", cutting_style=slabel,
+                    classification_status="verified", browse_category=scat,
+                    clean_base=slabel, extra_aliases=salias | {"Step Cut"},
+                )
+        return dict(
+            family="Custom", style="Step", cutting_style=None,
+            classification_status="unresolved", browse_category="specialty",
+            clean_base="Step Cut", extra_aliases={"Step Cut"},
+        )
+
+    if sf == "Emerald":
+        if stem0.startswith("sqemrld"):
+            return dict(
+                family="Octagon", style="Step", cutting_style="Square Emerald (Asscher-Style)",
+                classification_status="verified", browse_category="standard",
+                clean_base="Square Emerald (Asscher-Style)",
+                extra_aliases={"Asscher", "Asscher-Style", "Square Emerald", "Square Emerald Cut"},
+            )
+        if re.match(r"^(?:em\d|emerald)", stem0):
+            return dict(
+                family="Octagon", style="Step", cutting_style="Emerald Cut",
+                classification_status="verified", browse_category="standard",
+                clean_base="Emerald Cut", extra_aliases={"Emerald Cut", "Emerald"},
+            )
+        return dict(
+            family="Octagon", style="Step", cutting_style=None,
+            classification_status="unresolved", browse_category="specialty",
+            clean_base="Octagonal Step Cut", extra_aliases={"Emerald", "Step Cut"},
+        )
+
+    if sf == "OvalBrill":
+        return dict(
+            family="Oval", style="Brilliant", cutting_style="Oval Brilliant",
+            classification_status="verified", browse_category="standard",
+            clean_base="Oval Brilliant", extra_aliases={"Oval Brilliant"},
+        )
+
+    if sf == "Oval":
+        if stem0.startswith("dahlia"):
+            return dict(family="Oval", style="Brilliant", cutting_style="Dahlia Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Dahlia Cut", extra_aliases={"Dahlia", "Dahlia Cut"})
+        if stem0.startswith("ovlstep"):
+            return dict(family="Oval", style="Step", cutting_style="Oval Step Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Oval Step Cut", extra_aliases={"Oval Step Cut"})
+        if stem0.startswith("ovalmix"):
+            return dict(family="Oval", style="Mixed", cutting_style="Oval Mixed Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Oval Mixed Cut", extra_aliases={"Oval Mixed Cut"})
+        if stem0.startswith("ovlwed"):
+            return dict(family="Oval", style="Other", cutting_style="Oval Wedge Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Oval Wedge Cut", extra_aliases={"Oval Wedge Cut"})
+        return dict(family="Oval", style="Other", cutting_style=None,
+                    classification_status="unresolved", browse_category="standard",
+                    clean_base="Oval Cut", extra_aliases=set())
+
+    if sf == "Cushion":
+        if stem0.startswith("cushbril"):
+            return dict(family="Cushion", style="Brilliant", cutting_style="Cushion Brilliant",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Cushion Brilliant", extra_aliases={"Cushion Brilliant"})
+        if stem0.startswith("cushett"):
+            return dict(family="Cushion", style="Brilliant", cutting_style="Cushionette Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Cushionette Cut", extra_aliases={"Cushionette"})
+        if stem0.startswith("ceylon"):
+            return dict(family="Cushion", style="Mixed", cutting_style="Ceylon Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Ceylon Cut", extra_aliases={"Ceylon Cut"})
+        if stem0.startswith("jubile"):
+            return dict(family="Cushion", style="Brilliant", cutting_style="Jubilee Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Jubilee Cut", extra_aliases={"Jubilee Cut"})
+        if stem0.startswith("tiana"):
+            return dict(family="Cushion", style="Brilliant", cutting_style="Tiana Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Tiana Cut", extra_aliases={"Tiana Cut"})
+        return dict(family="Cushion", style="Other", cutting_style=None,
+                    classification_status="unresolved", browse_category="standard",
+                    clean_base="Cushion Cut", extra_aliases=set())
+
+    if sf == "SqBrill":
+        if re.match(r"^prin(?:c|\d)", stem0):
+            return dict(family="Square", style="Brilliant", cutting_style="Princess Cut (Square)",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Princess Cut (Square)", extra_aliases={"Princess", "Princess Cut", "Square Princess"})
+        sq_named = [
+            ("barion", "Barion Cut"), ("quad", "Quadrillion Cut"), ("echo", "Echo Cut"),
+            ("gabsq", "Gabrielle Square"), ("leosqbrill", "Leo Square Brilliant"),
+            ("solasferasq", "Solasfera Square"), ("sunflr", "Sunflower Cut"),
+        ]
+        for pref, slabel in sq_named:
+            if stem0.startswith(pref):
+                return dict(family="Square", style="Brilliant", cutting_style=slabel,
+                            classification_status="verified", browse_category="specialty",
+                            clean_base=slabel, extra_aliases={slabel})
+        return dict(family="Square", style="Brilliant", cutting_style=None,
+                    classification_status="unresolved",
+                    browse_category="specialty" if stem0.startswith("usd") else "standard",
+                    clean_base="Square Brilliant", extra_aliases=set())
+
+    if sf == "RectBrill":
+        if stem0.startswith(("prinrect", "rectprn")):
+            return dict(family="Rectangle", style="Brilliant", cutting_style="Princess Cut (Rectangular)",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Princess Cut (Rectangular)", extra_aliases={"Princess", "Rectangular Princess"})
+        if stem0.startswith("radiant"):
+            return dict(family="Rectangle", style="Brilliant", cutting_style="Radiant Cut",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Radiant Cut", extra_aliases={"Radiant", "Radiant Cut", "Radiant Rectangular"})
+        if stem0.startswith("scissor"):
+            return dict(family="Rectangle", style="Step", cutting_style="Scissor Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Scissor Cut", extra_aliases={"Scissor Cut"})
+        rect_named = [
+            ("gabrect", "Gabrielle Rectangular"), ("leorect", "Leo Rectangular"),
+            ("starbrst", "Starburst Cut"), ("sunflr2", "Sunflower Rectangular"),
+        ]
+        for pref, slabel in rect_named:
+            if stem0.startswith(pref):
+                return dict(family="Rectangle", style="Brilliant", cutting_style=slabel,
+                            classification_status="verified", browse_category="specialty",
+                            clean_base=slabel, extra_aliases={slabel})
+        return dict(family="Rectangle", style="Brilliant", cutting_style=None,
+                    classification_status="unresolved", browse_category="standard",
+                    clean_base="Rectangular Brilliant", extra_aliases=set())
+
+    if sf == "PearBrill":
+        return dict(family="Pear", style="Brilliant", cutting_style="Pear Brilliant",
+                    classification_status="verified", browse_category="standard",
+                    clean_base="Pear Brilliant", extra_aliases={"Pear Brilliant"})
+    if sf == "Pear":
+        if stem0.startswith("pearmix"):
+            return dict(family="Pear", style="Mixed", cutting_style="Pear Mixed Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Pear Mixed Cut", extra_aliases={"Pear Mixed Cut"})
+        if stem0.startswith("pdream"):
+            return dict(family="Pear", style="Brilliant", cutting_style="Pear Dream Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Pear Dream Cut", extra_aliases={"Pear Dream Cut"})
+        return dict(family="Pear", style="Other", cutting_style=None,
+                    classification_status="unresolved", browse_category="standard",
+                    clean_base="Pear Cut", extra_aliases=set())
+
+    if sf == "MqBrill":
+        return dict(family="Marquise", style="Brilliant", cutting_style="Marquise Brilliant",
+                    classification_status="verified", browse_category="standard",
+                    clean_base="Marquise Brilliant", extra_aliases={"Marquise Brilliant"})
+    if sf == "Marquise":
+        if stem0.startswith("brillmq"):
+            return dict(family="Marquise", style="Brilliant", cutting_style="Marquise Brilliant",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Marquise Brilliant", extra_aliases={"Marquise Brilliant"})
+        if stem0.startswith("leomq"):
+            return dict(family="Marquise", style="Brilliant", cutting_style="Leo Marquise",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Leo Marquise", extra_aliases={"Leo Marquise"})
+        if stem0.startswith("mdream"):
+            return dict(family="Marquise", style="Brilliant", cutting_style="Marquise Dream Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Marquise Dream Cut", extra_aliases={"Marquise Dream Cut"})
+        return dict(family="Marquise", style="Other", cutting_style=None,
+                    classification_status="unresolved", browse_category="standard",
+                    clean_base="Marquise Cut", extra_aliases=set())
+
+    if sf == "HrtBrill":
+        return dict(family="Heart", style="Brilliant", cutting_style="Heart Brilliant",
+                    classification_status="verified", browse_category="standard",
+                    clean_base="Heart Brilliant", extra_aliases={"Heart Brilliant"})
+    if sf == "Heart":
+        return dict(family="Heart", style="Other", cutting_style=None,
+                    classification_status="unresolved",
+                    browse_category="specialty" if stem0.startswith("usd") else "standard",
+                    clean_base="Heart Cut", extra_aliases=set())
+
+    if sf == "Trilliant":
+        return dict(family="Triangle", style="Brilliant", cutting_style="Trilliant",
+                    classification_status="verified", browse_category="standard",
+                    clean_base="Trilliant", extra_aliases={"Trilliant", "Trillion"})
+    if sf == "Triangle":
+        if stem0.startswith("triangl"):
+            return dict(family="Triangle", style="Brilliant", cutting_style="Triangle Cut",
+                        classification_status="verified", browse_category="standard",
+                        clean_base="Triangle Cut", extra_aliases={"Triangle Cut"})
+        if stem0.startswith("trioda"):
+            return dict(family="Triangle", style="Brilliant", cutting_style="Trioda Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Trioda Cut", extra_aliases={"Trioda Cut"})
+        return dict(family="Triangle", style="Other", cutting_style=None,
+                    classification_status="unresolved",
+                    browse_category="specialty" if stem0.startswith("usd") else "standard",
+                    clean_base="Triangle Cut", extra_aliases=set())
+
+    if sf == "Shield":
+        if stem0.startswith("kite"):
+            return dict(family="Kite", style="Other", cutting_style="Kite Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Kite Cut", extra_aliases={"Kite Cut"})
+        if stem0.startswith("calfhd"):
+            return dict(family="Shield", style="Step", cutting_style="Calf's Head Cut",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Calf's Head Cut", extra_aliases={"Calf's Head", "Shield Cut"})
+        return dict(family="Shield", style="Other", cutting_style="Shield Cut",
+                    classification_status="verified", browse_category="specialty",
+                    clean_base="Shield Cut", extra_aliases={"Shield Cut"})
+
+    if sf == "Bead":
+        if stem0.startswith("briolet"):
+            return dict(family="Custom", style="Bead", cutting_style="Briolette",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Briolette", extra_aliases={"Briolette", "Briolette Cut", "Bead"})
+        if stem0.startswith("rondell"):
+            return dict(family="Round", style="Bead", cutting_style="Rondelle",
+                        classification_status="verified", browse_category="specialty",
+                        clean_base="Rondelle", extra_aliases={"Rondelle", "Bead"})
+        return dict(family="Custom", style="Bead", cutting_style="Faceted Bead",
+                    classification_status="verified", browse_category="specialty",
+                    clean_base="Faceted Bead", extra_aliases={"Faceted Bead", "Bead"})
+
+    if sf == "Others":
+        others_named = [
+            ("caressa", "Caressa Cut"), ("cupio", "Cupio Cut"), ("dblbrill", "Double Brilliant"),
+            ("engsqbr", "English Square Cut"), ("flunder", "Flanders Cut"), ("odream", "Dream Cut"),
+            ("semnavt", "Half-Navette Cut"), ("star", "Star Cut"),
+        ]
+        for pref, olabel in others_named:
+            if stem0.startswith(pref):
+                return dict(family="Custom", style="Other", cutting_style=olabel,
+                            classification_status="verified", browse_category="specialty",
+                            clean_base=olabel, extra_aliases={olabel})
+        return dict(family="Custom", style="Other", cutting_style=None,
+                    classification_status="unresolved", browse_category="specialty",
+                    clean_base="Specialty Cut", extra_aliases=set())
+
+    return dict(
+        family=family, style=style, cutting_style=None,
+        classification_status="unresolved", browse_category="specialty",
+        clean_base=group, extra_aliases=set(),
+    )
+
+
+def format_cut_display_name(source_name, view, table_percent, series_label, is_eps=False, eps_title=None, group_label=None, subgroup=None, variant_index=None, clean_base=None):
     """Build a clean human-readable display label using verified shape, view & technical metadata (no raw filenames)."""
     if is_eps and eps_title:
         return eps_title
@@ -184,17 +822,23 @@ def format_cut_display_name(source_name, view, table_percent, series_label, is_e
                 suffix = " (Keel Pavilion)"
             elif code.startswith("K") and len(code) > 1:
                 suffix = f" (Pavilion {code})"
-        base = f"{series_label}{suffix}"
+        base_series = clean_base if clean_base and "Shared" in clean_base or (clean_base and "/" in clean_base) else series_label
+        base = f"{base_series}{suffix}"
         return f"{base} — {view_nice} · Table {table_percent}%" if view_nice else f"{base} · Table {table_percent}%"
 
-    # For non-table-% WMF drawings, use clean shape/group + optional verified folder subgroup + view (no raw technical filenames!)
-    base_group = (group_label or "Diamond Cut").strip()
-    if base_group.lower() == "other cuts":
-        base_group = "Specialty Cut"
-    elif base_group.lower() == "old cuts":
-        base_group = "Old Cut"
-    if subgroup and subgroup.strip() and subgroup.strip().lower() not in ("both", "single") and subgroup.strip().lower() not in base_group.lower():
-        base_group = f"{base_group} ({subgroup.strip()})"
+    # For non-table-% WMF drawings, use verified clean_base when available, else clean shape/group + optional subgroup + view
+    if clean_base:
+        base_group = clean_base.strip()
+        if subgroup and subgroup.strip().lower() in ("bezel", "french", "bezel tip", "french tip"):
+            base_group = f"{base_group} ({subgroup.strip()})"
+    else:
+        base_group = (group_label or "Diamond Cut").strip()
+        if base_group.lower() == "other cuts":
+            base_group = "Specialty Cut"
+        elif base_group.lower() == "old cuts":
+            base_group = "Old Cut"
+        if subgroup and subgroup.strip() and subgroup.strip().lower() not in ("both", "single") and subgroup.strip().lower() not in base_group.lower():
+            base_group = f"{base_group} ({subgroup.strip()})"
     parts = [base_group]
     if view_nice:
         parts.append(view_nice)
@@ -431,6 +1075,7 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
 
     entries = []
     table_audit_rows = []
+    classification_audit_rows = []
     # First pass to count duplicate clean non-table labels so multi-variation groups get clean "Variation 1..N" suffixes
     prelim = []
     label_counts = Counter()
@@ -438,24 +1083,41 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
         row = refs[0]
         is_eps = False
         view = classify_view(refs, is_eps)
-        family, group, style = classify_family_and_group(refs, is_eps)
+        raw_family, group, raw_style = classify_family_and_group(refs, is_eps)
         table_pct, series_label = extract_table_percent(refs, view, is_eps)
         subgroup = next((r.get("source_subgroup") for r in refs if (r.get("source_subgroup") or "").strip()), None)
+        sem = classify_cut_semantics(refs, view, raw_family, group, raw_style, table_pct, series_label, is_eps)
+        family = sem["family"]
+        style = sem["style"]
+        cutting_style = sem["cutting_style"]
+        classification_status = sem["classification_status"]
+        browse_category = sem["browse_category"]
+        clean_base = sem["clean_base"]
+        extra_aliases = sem["extra_aliases"]
         base_display = format_cut_display_name(
             row["source_name"], view, table_pct, series_label, False, None,
-            group_label=group, subgroup=subgroup,
+            group_label=group, subgroup=subgroup, clean_base=clean_base,
         )
         label_counts[base_display] += 1
-        prelim.append((asset, refs, view, family, group, style, table_pct, series_label, subgroup, base_display))
+        prelim.append((
+            asset, refs, view, family, group, style, table_pct, series_label,
+            subgroup, base_display, cutting_style, classification_status,
+            browse_category, clean_base, extra_aliases,
+        ))
 
     label_seen = Counter()
-    for asset, refs, view, family, group, style, table_pct, series_label, subgroup, base_display in prelim:
+    for (
+        asset, refs, view, family, group, style, table_pct, series_label,
+        subgroup, base_display, cutting_style, classification_status,
+        browse_category, clean_base, extra_aliases,
+    ) in prelim:
         row = refs[0]
         if label_counts[base_display] > 1 and table_pct is None:
             label_seen[base_display] += 1
             display_name = format_cut_display_name(
                 row["source_name"], view, table_pct, series_label, False, None,
                 group_label=group, subgroup=subgroup, variant_index=label_seen[base_display],
+                clean_base=clean_base,
             )
         else:
             display_name = base_display
@@ -473,14 +1135,17 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
             | {r["source_path"] for r in refs}
             | {r["id"] for r in refs}
             | {group}
+            | extra_aliases
         )
+        if cutting_style:
+            aliases.add(cutting_style)
         for r in refs:
             if r.get("source_subgroup"):
                 aliases.add(r["source_subgroup"])
         if table_pct is not None:
             aliases |= {f"{table_pct}%", f"table {table_pct}", f"table {table_pct}%", series_label}
         if common_meta is not None:
-            aliases |= {common_meta[1], common_meta[2], "Common diamond shapes"}
+            aliases |= {common_meta[1], common_meta[2], "Common cuts"}
         orig_paths = " · ".join(r["source_path"] for r in refs)
         entry = dict(
             id=asset,
@@ -489,6 +1154,8 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
             family=family,
             group=group,
             style=style,
+            classificationStatus=classification_status,
+            browseCategory=browse_category,
             tier="common" if common_meta is not None else "advanced",
             hasVector=asset in vector_ids,
             originalFilename=orig_paths,
@@ -501,6 +1168,8 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
                 thumbnail=f"thumb_{asset}.webp",
             )],
         )
+        if cutting_style:
+            entry["cuttingStyle"] = cutting_style
         if common_meta is not None:
             entry["commonRank"] = common_meta[0]
             entry["commonLabel"] = common_meta[1]
@@ -510,6 +1179,13 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
             if series_label:
                 entry["series"] = series_label
         entries.append(entry)
+
+        classification_audit_rows.append((
+            asset, row["source_name"], family, style,
+            cutting_style or "", classification_status, browse_category,
+            view, "" if table_pct is None else str(table_pct),
+            display_name, orig_paths,
+        ))
 
         # Audit every numeric filename for conservative table-% verification
         if re.search(r"\d", row["source_name"]):
@@ -523,6 +1199,14 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
     (output / "manifest.json").write_text(
         json.dumps(dict(schema=1, cuts=entries), ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    with (work / "classification-audit.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow((
+            "asset_id", "source_name", "outline", "style", "cutting_style",
+            "classification_status", "browse_category", "view", "table_percent",
+            "display_name", "source_paths",
+        ))
+        writer.writerows(classification_audit_rows)
     with (work / "table-percent-audit.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("asset_id", "source_name", "source_family", "view", "table_percent", "classification", "source_paths"))
@@ -543,10 +1227,11 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
                              row["source_view"],
                              "excluded_composite_sheet" if excluded else statuses[row["asset_id"]][0],
                              "Excluded composite EPS sheet (original preserved in archive)" if excluded
-                             else "Source metadata retained; verified table-% series annotated conservatively"))
+                             else "Source metadata retained; verified cutting-style and table-% metadata annotated conservatively"))
 
     with_table = [e for e in entries if "tablePercent" in e]
     common_entries = [e for e in entries if e["tier"] == "common"]
+    historic_entries = [e for e in entries if e.get("browseCategory") == "historic"]
     summary = dict(
         source_records=len(illustrations),
         distinct_assets=len(assets),
@@ -558,12 +1243,17 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
         failed_or_held=len(assets) - len(entries) - len(excluded_eps_assets),
         vector_assets=len(vector_ids),
         common_wmf_shapes=len(common_entries),
+        historic_assets=len(historic_entries),
+        classification_status_counts=Counter(e.get("classificationStatus") for e in entries),
+        browse_category_counts=Counter(e.get("browseCategory") for e in entries),
+        historic_cutting_style_counts=Counter(e.get("cuttingStyle") or "Shared / Unresolved" for e in historic_entries),
+        verified_cutting_style_counts=Counter(e["cuttingStyle"] for e in entries if e.get("cuttingStyle")),
         table_percent_annotated=len(with_table),
         table_percent_series_counts=Counter(e.get("series") for e in with_table),
         view_counts=Counter(r["illustrations"][0]["view"] for r in entries),
         family_counts=Counter(r["group"] for r in entries),
         outline_counts=Counter(r["family"] for r in entries),
-        name_semantics="Individual verified diamond drawings only; four composite EPS sheets excluded from app packaging and preserved in local archive",
+        name_semantics="Individual verified diamond drawings only; four composite EPS sheets excluded from app packaging and preserved in local archive; verified cutting styles separated from outline families and unresolved catalog items",
     )
     (work / "artwork-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary))
