@@ -234,7 +234,7 @@ private fun ReverseWeightTool(
         material?.let { picked ->
             val rep = picked.sg?.let { decimal((it.low + it.high) / 2) }
             Text(picked.source?.let {
-                "Documented SG range: ${picked.sg?.display()} · Representative value: $rep (${formatCleanSourceLabel(it.title)})"
+                "Documented SG: ${picked.sg?.display()} · Representative: $rep"
             } ?: "Verified SG unavailable for ${picked.name}. Enter a measured SG.",
                 style = MaterialTheme.typography.bodySmall)
         }
@@ -377,7 +377,7 @@ private fun ReverseWeightTool(
             weightMethodSources[cut.method]?.toReferenceDetail()?.let(::add)
             material?.source?.toReferenceDetail()?.let(::add)
         }
-        SourceReferencesSection(refDetails)
+        SourceAttributionLine(refDetails)
 
         when (result) {
             is ReverseWeightResult.Valid -> {
@@ -544,8 +544,6 @@ internal fun RingSizeTool() {
                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("${row.diameter} mm inside diameter · ${row.circumference} mm circumference")
                     row.codes.forEachIndexed { i, code -> Text("${labels[i]} · ${code.ifBlank { "No value supplied" }}") }
-                    Text("International Ring Size Reference Chart", style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -565,7 +563,7 @@ internal fun RingSizeTool() {
                 ))
             }
         }
-        SourceReferencesSection(ringRefs)
+        SourceAttributionLine(ringRefs)
         Text("Physical measurements return the nearest chart row. Regional labels and fit can vary by maker and band width.")
     }
 }
@@ -599,21 +597,8 @@ private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
                 }
             }
         }
-        rows.drop(page * 20).take(20).forEach { row ->
-            Column {
-                Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)
-                Text("${row.length} × ${row.width} mm · ${row.carats} ct")
-                Text("${row.table} · Gems & Jewelry Appraising (1988), p. ${row.printedPage}",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.padding(top = 4.dp))
-            }
-        }
-        Row {
-            TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
-            TextButton(enabled = (page + 1) * 20 < rows.size, onClick = { page++ }) { Text("Next") }
-        }
         if (data != null) {
-            SourceReferencesSection(listOf(
+            SourceAttributionLine(listOf(
                 SourceReferenceDetail(
                     title = "Gems & Jewelry Appraising",
                     authorOrInstitution = "Anna M. Miller",
@@ -622,6 +607,19 @@ private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
                     applicabilityNotes = "Values apply to the stated table conditions. The caliber-cut heart table assumes 60% depth and no bulge.",
                 )
             ))
+        }
+        rows.drop(page * 20).take(20).forEach { row ->
+            Column {
+                Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)
+                Text("${row.length} × ${row.width} mm · ${row.carats} ct")
+                Text("${row.table} · p. ${row.printedPage}",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HorizontalDivider(Modifier.padding(top = 4.dp))
+            }
+        }
+        Row {
+            TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
+            TextButton(enabled = (page + 1) * 20 < rows.size, onClick = { page++ }) { Text("Next") }
         }
         Text("Estimates are source-specific. Physical weighing is preferred when possible.", style = MaterialTheme.typography.bodySmall)
     }

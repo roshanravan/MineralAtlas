@@ -532,8 +532,6 @@ private fun CandidateCard(
                     if (entry.references.isEmpty()) Text("No comparable local reference")
                     entry.references.forEach { (reference, agreement) ->
                         Text("${reference.display} · ${if (agreement == MatchStatus.Missing) "Inconclusive" else agreement.label}")
-                        Text(formatCleanSourceLabel(reference.source), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -549,7 +547,7 @@ private fun CandidateCard(
             }
             val references = result.evidence.flatMap { item -> item.references.map { it.first.source } }.distinct()
             if (references.isNotEmpty()) {
-                SourceReferencesSection(references.map(::parseSourceReference))
+                SourceAttributionLine(references.map(::parseSourceReference))
             }
             if (profile != null) {
                 TextButton(onClick = { onOpen(profile) }) { Text("Open mineral profile") }

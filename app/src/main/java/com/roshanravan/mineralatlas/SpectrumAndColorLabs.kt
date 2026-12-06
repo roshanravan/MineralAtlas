@@ -159,8 +159,15 @@ internal fun SpectrumLab(repository: ScienceRepository, onReference: (String) ->
         TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Hide band explanations" else "Explain absorption bands") }
         if (expanded) for (row in bands + otherBands) {
             val source = catalog.sources.getValue(row.source)
-            Text("${name(row.entity)} · ${row.value} nm · ${source.edition}", style = MaterialTheme.typography.titleSmall)
+            Text("${name(row.entity)} · ${row.value} nm", style = MaterialTheme.typography.titleSmall)
             Text(row.context, style = MaterialTheme.typography.bodySmall)
+            SourceAttributionLine(listOf(
+                SourceReferenceDetail(
+                    title = formatCleanSourceLabel(source.edition),
+                    authorOrInstitution = source.issuer,
+                    pageOrChart = source.locator.takeIf(String::isNotBlank),
+                )
+            ))
             val midpoint = row.wavelength?.let { ((it.low + it.high) / 2).toFloat() }
             if (midpoint != null && midpoint in visibleWavelengths) {
                 TextButton(onClick = { move(midpoint) }) { Text("Move marker to ${row.value} nm") }
@@ -295,7 +302,7 @@ internal fun buildGemColorContexts(
         val sources = mutableSetOf<String>()
         records.forEach { rec ->
             rec.references(Diagnostic.Absorption).forEach { prop ->
-                absorption += "${prop.display} (${formatCleanSourceLabel(prop.source)})"
+                absorption += prop.display
                 sources += prop.source
             }
             rec.references(Diagnostic.Pleochroism).forEach { prop ->
@@ -561,7 +568,7 @@ internal fun ColorLab(
                     Text(note, style = MaterialTheme.typography.bodySmall)
                 }
                 if (active.sources.isNotEmpty()) {
-                    SourceReferencesSection(active.sources.map(::parseSourceReference))
+                    SourceAttributionLine(active.sources.map(::parseSourceReference))
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     active.atlasId?.let { id ->

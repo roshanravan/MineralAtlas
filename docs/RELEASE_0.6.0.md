@@ -1,6 +1,6 @@
-# MineralAtlas v0.6.0 · Professional Gemology Core (Build 19)
+# MineralAtlas v0.6.0 · Professional Gemology Core (Build 20)
 
-Build 19 (`versionCode = 19`, `versionName = "0.6.0"`) is the final comprehensive v0.6.0 acceptance candidate incorporating all original 16-section requirements plus all supplementary owner requirements on stacked branch `ag/professional-core-v060` (descended from verified Build 16 commit `2ad117b`). Prior Build 17 and Build 18 APKs remain preserved untouched under `.local/artifacts/`. Merges, public release, and post-v0.6.0 deferred milestones remain gated on explicit owner approval.
+Build 20 (`versionCode = 20`, `versionName = "0.6.0"`) is the final comprehensive v0.6.0 acceptance candidate incorporating all original 16-section requirements, supplementary owner requirements, and the compact source-attribution UX standard on stacked branch `ag/professional-core-v060` (descended from verified Build 16 commit `2ad117b`). Prior Builds 17, 18, and 19 APKs remain preserved untouched under `.local/artifacts/`. Merges, public release, and post-v0.6.0 deferred milestones remain gated on explicit owner approval.
 
 ## Summary of Build 19 Supplementary Owner Refinements (cumulative with Builds 17–18)
 
@@ -25,32 +25,35 @@ Build 19 (`versionCode = 19`, `versionName = "0.6.0"`) is the final comprehensiv
   - **Original** toggle to restore classic monochrome-on-white Fine presentation.
   - Full persistence across restarts & upgrades in `cut_artwork_prefs` `SharedPreferences`.
 
-### 4. Application-Wide Source Attribution Standard (`SourceAttribution.kt`)
-- Implemented shared formatting (`formatCleanSourceLabel`, `parseSourceReference`) and consistent expandable UI (`SourceReferencesSection`, `SourceInfoButton`) across all modules: Mineral Profiles, Gem Property Atlas, Advanced Identification, Gem & Mineral Dictionary, Hue/Tone/Saturation, Diamond Shapes & Cutting Styles, Forward/Reverse/Cabochon/Calibrated Weight, International Ring Size, Specific Gravity, and Optical Reference.
-- Removed raw filenames, file extensions (`.pdf`, `.wmf`, `.eps`, `.sqlite`, `.json`, `.csv`, `.webp`), directory paths, `PDF p.`, `worksheet row`, and internal IDs from ordinary UI labels while preserving full internal scientific provenance (title, author/institution, year, page/chart, applicability notes, archive record/ID) inside expandable **Sources & References** sections.
+### 4. Compact Application-Wide Source Attribution Standard (`SourceAttribution.kt`)
+- Removed all dedicated expandable `"Sources & References"` sections from the normal mobile UI and replaced them globally with a single unobtrusive line (`SourceAttributionLine`):
+  - Single publication: `Source: Dictionary of Gems and Gemology ⓘ`
+  - Multiple distinct publications: `Sources (3) ⓘ`
+- Tapping the line or `ⓘ` icon opens a compact offline **Source Information** dialog displaying full bibliographic provenance (title, author/institution, publisher, edition, year, page/chart references, applicability notes, and internal archive record/ID where technically useful) across Mineral Profiles, Gem Property Atlas, Advanced Identification, Gem & Mineral Dictionary, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cutting Styles, Forward/Reverse/Cabochon/Calibrated Weight, International Ring Size, Specific Gravity, Foundation References, and Optical Reference.
+- Eliminated raw filenames, file extensions (`.pdf`, `.wmf`, `.eps`, `.sqlite`, `.json`, `.csv`, `.webp`), directory paths, database IDs, and repeated inline citations from normal UI; non-table-% WMF drawings in `CutLibrary` now display clean shape, subgroup, view, and variation names while retaining original filenames in search aliases and inside the `ⓘ` dialog.
 
 ### 5. Prior Verified v0.6.0 Core (Builds 17–18, Preserved & Re-Verified)
 - Shared private-build Atlas SG enrichment (`43 → 117 / 138` materials), diamond-safe coefficients, Reverse Weight dimension/target locks + 4 pinned comparisons, `243` clean ColorLab contexts (`31` common gemstones), `Identify` color/streak swatches & active lab diagnostic criteria scoring, and `100.0%` verified dictionary coverage (`0` incomplete definitions, `DictionaryStore` v9).
 
-## Build 19 Verification Summary
+## Build 20 Verification Summary
 
 | Suite | Result | Details |
 | --- | --- | --- |
-| Python unit tests | **27 / 27 passed** | Includes conservative table-% extraction & `MAV1` WMF vector bundle tests (`test_cut_artwork.py`) |
-| Android JVM tests | **61 / 61 passed** | Includes table-% variations, `MAV1` vector decoding, theme-aware defaults, clean `SourceAttribution`, worked-example calculators, active lab scoring, SG enrichment & ColorLab noise filtering |
+| Python unit tests | **27 / 27 passed** | Includes conservative table-% extraction, clean cut display names & `MAV1` WMF vector bundle tests (`test_cut_artwork.py`) |
+| Android JVM tests | **61 / 61 passed** | Includes compact `Source: <Title>` / `Sources (N)` summaries, `danai2009` publisher/edition/year parsing, table-% variations, `MAV1` vector decoding, theme-aware defaults, worked-example calculators, active lab scoring, SG enrichment & ColorLab noise filtering |
 | Android `lintDebug` | **Passed (0 errors)** | Report at `app/build/reports/lint-results-debug.html` |
-| Signing certificate continuity | **Verified** | SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–18 |
-| Asset isolation & offline check | **Verified** | Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` private assets in Standard Build 19 (`12,005,154` bytes) and `app-debug.apk`; `7,975` private assets (`4,704` under `assets/cuts/` including `vectors.bin` and 50 EPS cells/thumbs) in Private Build 19 (`185,131,832` bytes) |
-| Upgrade & persistence (API 36 emulator, airplane mode) | **Verified** | Build 18 → Build 19 in-place install preserved `atlas_personal`, `weight_estimator`, `cut_artwork_favorites`, and `cut_artwork_prefs` across process restart |
+| Signing certificate continuity | **Verified** | SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–19 |
+| Asset isolation & offline check | **Verified** | Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` private assets in Standard Build 20 (`12,005,158` bytes) and `app-debug.apk`; `7,975` private assets (`4,704` under `assets/cuts/` including `vectors.bin` and 50 EPS cells/thumbs) in Private Build 20 (`185,145,048` bytes) |
+| Upgrade & persistence (API 36 emulator, airplane mode) | **Verified** | Build 19 → Build 20 in-place install preserved `atlas_personal`, `weight_estimator`, `cut_artwork_favorites`, and `cut_artwork_prefs` across process restart |
 | On-device `IdentificationVerification` | **Passed** | `2,351` total cuts (`2,301` archive + `50` EPS common/classic, `20` primary common), `810` table-% entries, `2,297` vector entries (`Oval67Crn` verified), `24` `Unknown` views, `26` groups, `cutPresentationPrefsVerified`, `117` enriched SGs, `243` color contexts, `127` Atlas rows, `4,422` candidates |
 | Dictionary regression (Private & Standard) | **100.0% verified · 47 / 47 mandatory + 6 / 6 UI smoke** | Private `5,445 / 5,445` (`0` incomplete), Standard `318 / 318` (`0` incomplete, `0` private profiles), `0` baseline losses |
 
-## Build 19 APK Checksums (Local under `.local/artifacts/`)
+## Build 20 APK Checksums (Local under `.local/artifacts/`)
 
-- **Private Build 19 APK:** `.local/artifacts/mineralatlas-0.6.0-build19-professional-core-private-debug.apk` (`185,131,832` bytes, SHA-256 `c0fce5f28474601f458d6749825ef3dabdd0098d9e1bc07f38a9333c618b452a`)
-- **Standard Build 19 APK:** `.local/artifacts/mineralatlas-0.6.0-build19-professional-core-debug.apk` (`12,005,154` bytes, SHA-256 `0a66a8a9df1941d7c4ae593bfeee28a77b59732a49eebea5959d02d4f7eba5e8`)
-- **Default Gradle Output APK:** `app/build/outputs/apk/debug/app-debug.apk` (byte-identical clean Standard Build 19: `12,005,154` bytes, SHA-256 `0a66a8a9df1941d7c4ae593bfeee28a77b59732a49eebea5959d02d4f7eba5e8`)
-- **Preserved Build 17 & Build 18 APKs:** Untouched under `.local/artifacts/`.
+- **Private Build 20 APK:** `.local/artifacts/mineralatlas-0.6.0-build20-professional-core-private-debug.apk` (`185,145,048` bytes, SHA-256 `8c133876fd220a69af34958fbeae37b12932fa646c89f8230baf3306525e37f8`)
+- **Standard Build 20 APK:** `.local/artifacts/mineralatlas-0.6.0-build20-professional-core-debug.apk` (`12,005,158` bytes, SHA-256 `0a998af2b68608a5111abf16448ab249cfb48e6a169c1cf7d80e8a2eed8f0575`)
+- **Default Gradle Output APK:** `app/build/outputs/apk/debug/app-debug.apk` (byte-identical clean Standard Build 20: `12,005,158` bytes, SHA-256 `0a998af2b68608a5111abf16448ab249cfb48e6a169c1cf7d80e8a2eed8f0575`)
+- **Preserved Builds 17, 18 & 19 APKs:** Untouched under `.local/artifacts/`.
 
 ## Explicit Remaining Limitations
 
@@ -62,10 +65,10 @@ Build 19 (`versionCode = 19`, `versionName = "0.6.0"`) is the final comprehensiv
 
 ## Physical-Device Acceptance Checklist
 
-1. Install signed Private Build 19 APK (`mineralatlas-0.6.0-build19-professional-core-private-debug.apk`) in-place over Build 16/17/18 in airplane mode; verify favorites, dictionary bookmarks, weight history, cut favorites, `cut_artwork_prefs`, identification sessions, theme, and independent Gemology & Tools pins persist across app restart.
+1. Install signed Private Build 20 APK (`mineralatlas-0.6.0-build20-professional-core-private-debug.apk`) in-place over Build 16/17/18/19 in airplane mode; verify favorites, dictionary bookmarks, weight history, cut favorites, `cut_artwork_prefs`, identification sessions, theme, and independent Gemology & Tools pins persist across app restart.
 2. Open **Gemology → Diamond Shapes & Cutting Styles**:
    - Confirm **Common Shapes** opens by default with `Primary common (20)` and `All classic & specialty (50)` high-res multi-view EPS shapes and working `Technical variations (N)` links.
-   - Switch to **Advanced Archive**: confirm theme-appropriate vector defaults (**Bright cyan** on dark neutral in AMOLED/Dark; **Professional blue** on soft neutral in Light), toggle **Style** (`Monochrome` / `Professional blue` / `Bright cyan`), **Line thickness** (`Fine` / `Standard` / `Bold`), and **Original**, restart the app, and confirm preferences persist.
-   - Filter by **Has table %** / range / **Sort: Table % ↑**, search `"Oval 67%"`, open `Oval Brilliant — Crown View · Table 67%`, test pinch-to-zoom & panning, tap **Compare with Table 53%** to inspect side-by-side table-% differences, and verify **Sources & References** hides raw `.wmf` paths until expanded.
-3. Verify clean, extension-free source attribution and expandable **Sources & References** across **Calibrated Size and Weight Reference** (no `PDF p.`), **Ring Size Converter** (no `worksheet row`), **Reverse & Forward Weight Calculators**, **Hue, Tone & Saturation**, **Advanced Identification** (no raw Atlas IDs on buttons), **Gem Property Atlas**, **Dictionary** (`type locality`, `Diamond`), **Mineral Profiles**, and **SG / Optical** tools.
+   - Switch to **Advanced Archive**: confirm clean shape/view/technical metadata display names (no raw archive filenames), theme-appropriate vector defaults (**Bright cyan** on dark neutral in AMOLED/Dark; **Professional blue** on soft neutral in Light), toggle **Style** / **Line thickness** / **Original**, restart the app, and confirm preferences persist.
+   - Filter by **Has table %** / range / **Sort: Table % ↑**, search `"Oval 67%"`, open `Oval Brilliant — Crown View · Table 67%`, test pinch-to-zoom & panning, tap **Compare with Table 53%**, and tap compact `Source: Diamond Cut Technical Archive ⓘ` to verify the offline **Source Information** dialog.
+3. Verify compact `Source: <Title> ⓘ` / `Sources (N) ⓘ` attribution lines (with zero expandable `"Sources & References"` sections and clean bibliographic dialogs) across **Calibrated Size and Weight Reference**, **Ring Size Converter**, **Reverse & Forward Weight Calculators**, **Hue, Tone & Saturation**, **Advanced Identification**, **Gem Property Atlas**, **Dictionary** (`Diamond`, `type locality`), **Mineral Profiles**, **Foundation References**, and **SG / Optical** tools.
 4. Confirm offline operation, Reverse Weight (`117/138` enriched SGs, diamond round-trip, comparison pins), ColorLab (`Common gemstones (31)` vs `All (243)`), Identify color swatches & Corundum/Ruby replay, and **Settings → About** (`0.6.0`).

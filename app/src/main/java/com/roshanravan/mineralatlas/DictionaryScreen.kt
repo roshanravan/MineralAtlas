@@ -186,15 +186,8 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
             entry.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
         if (citations.isNotEmpty()) {
-            SourceReferencesSection(
-                references = citations.map { c ->
-                    SourceReferenceDetail(
-                        title = formatCleanSourceLabel(c.edition),
-                        authorOrInstitution = c.author?.takeIf(String::isNotBlank),
-                        pageOrChart = c.pages.takeIf { it.isNotEmpty() }?.let { "pp. ${it.joinToString()}" },
-                    )
-                },
-                heading = "Sources & References",
+            SourceAttributionLine(
+                references = citations.map(DictionaryCitation::toReferenceDetail),
             )
         }
     }

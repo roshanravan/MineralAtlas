@@ -1140,11 +1140,8 @@ private fun CutDetailDialog(
                     }
                 }
 
-                // Clean expandable Sources & References (never shows raw .wmf/.eps paths in main body!)
-                SourceReferencesSection(
-                    references = cut.referenceDetails(illustration),
-                    heading = "Sources & References",
-                )
+                // Compact unobtrusive source attribution line (tapping ⓘ opens full provenance dialog)
+                SourceAttributionLine(references = cut.referenceDetails(illustration))
 
                 TextButton(onClick = onToggleFavorite) {
                     Text(if (isFavorite) "Remove favorite" else "Add to favorites")

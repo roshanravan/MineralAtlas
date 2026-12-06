@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 Professional Gemology Core · Build 20
+
+- Replace all dedicated expandable `"Sources & References"` sections across MineralAtlas with a single compact, unobtrusive source attribution line (`Source: <Clean Title> ⓘ` for a single publication; `Sources (N) ⓘ` for multiple distinct publications) backed by a compact offline **Source Information** bibliographic dialog (author/institution, publisher, edition, year, page/chart references, applicability notes, and internal provenance).
+- Remove repeated inline bibliographic citations from Calibrated Size rows, Ring Size cards, Reverse/Forward Weight SG headers, ColorLab absorption bullets, Optical Spectrum rows, SG matches, Identification match explanations, and Foundation reference cards while preserving complete internal provenance and license attributions.
+- Replace raw non-table-% WMF technical filenames in `CutLibrary` display headers with clean shape, subgroup, view, and variation labels while keeping all original archive filenames and asset IDs searchable and accessible inside the `ⓘ` Source Information dialog.
+
 ## v0.6.0 Professional Gemology Core · Build 19
 
 - Add conservative, geometrically verified diamond table-percentage extraction (`810` Crown/Combined drawings across 12 verified series in `build_cut_artwork.py`), leaving catalog/patent/sequential IDs and `Pavilion`/`Unknown` views unannotated; add table-% display, range filters, sorting, search, and side-by-side table-% variation comparison in `CutLibrary`.

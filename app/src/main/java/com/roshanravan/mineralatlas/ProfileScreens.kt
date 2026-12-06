@@ -180,7 +180,7 @@ private fun ProfileContent(
                 }
             }
             Box(Modifier.padding(top = 8.dp)) {
-                SourceReferencesSection(profileRefs)
+                SourceAttributionLine(profileRefs)
             }
         }
     }

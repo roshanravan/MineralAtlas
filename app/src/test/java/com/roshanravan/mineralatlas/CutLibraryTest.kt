@@ -247,16 +247,38 @@ class CutLibraryTest {
         assertEquals(1f, decoded.polylines[0].points[2], 1e-4f)
     }
 
-    @Test fun cleanSourceAttributionRemovesRawFilenamesAndPreservesProvenance() {
+    @Test fun cleanSourceAttributionRemovesRawFilenamesAndFormatsCompactSummaries() {
         assertEquals("GIA Gem Identification Lab Manual", formatCleanSourceLabel("GI_LabManual.pdf"))
-        assertEquals("GIA Gem Property Charts A & B · (1992)", formatCleanSourceLabel("Gem Property Chart A&B.pdf"))
+        assertEquals("GIA Gem Property Charts A & B", formatCleanSourceLabel("Gem Property Chart A&B.pdf"))
         assertEquals("Dictionary of Gems and Gemology", formatCleanSourceLabel("Dictionary Of Gems And Gemology.pdf"))
-        assertEquals("GIA Gem Identification Lab Manual · p. 97",
+        assertEquals("GIA Gem Identification Lab Manual",
             formatCleanSourceLabel("GIA Gem Identification Lab Manual · PDF p. 101 · printed p. 97 · transparent red gems"))
         val detail = parseSourceReference("GIA Gem Identification Lab Manual · PDF p. 101 · printed p. 97 · transparent red gems")
         assertEquals("Gemological Institute of America", detail.authorOrInstitution)
         assertEquals("p. 97", detail.pageOrChart)
         assertEquals("transparent red gems", detail.applicabilityNotes)
+
+        // Compact single-source vs multi-source summaries
+        val dictRef = danai2009(75, 76).toReferenceDetail()
+        assertEquals("Dictionary of Gems and Gemology", dictRef.title)
+        assertEquals("Mohsen Manutchehr-Danai", dictRef.authorOrInstitution)
+        assertEquals("Springer", dictRef.publisher)
+        assertEquals("3rd ed.", dictRef.edition)
+        assertEquals("2009", dictRef.year)
+        assertEquals("pp. 75, 76", dictRef.pageOrChart)
+        assertEquals("Source: Dictionary of Gems and Gemology", formatCompactSourceSummary(listOf(dictRef)))
+        // Multiple pages from the same publication still collapse to one clean "Source: <Title>"
+        assertEquals("Source: Dictionary of Gems and Gemology", formatCompactSourceSummary(listOf(dictRef, danai2009(255).toReferenceDetail())))
+        // Three distinct publications show "Sources (3)"
+        assertEquals(
+            "Sources (3)",
+            formatCompactSourceSummary(listOf(
+                dictRef,
+                parseSourceReference("GI_LabManual.pdf"),
+                parseSourceReference("Gem Property Chart A&B.pdf"),
+            ))
+        )
+
         // Strip technical file extensions cleanly
         assertFalse(formatCleanSourceLabel("OvalBrill/Crown/Oval67Crn.wmf").contains(".wmf"))
         assertFalse(formatCleanSourceLabel("Pocket Minerals SQLite").contains("SQLite"))

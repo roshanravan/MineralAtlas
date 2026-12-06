@@ -148,11 +148,11 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
         val matches = gravityMatches(gravity, t)
         if (matches.isEmpty()) Text("No compatible values in the verified SG references.")
         for (ref in matches) {
-            Text("${ref.mineral} · ${ref.range.display()} SG · ${formatCleanSourceLabel(ref.source)}")
+            Text("${ref.mineral} · ${ref.range.display()} SG")
             MineralReferenceLink(repository, ref.mineral, onOpen)
         }
         if (matches.isNotEmpty()) {
-            SourceReferencesSection(matches.map { parseSourceReference(it.source) })
+            SourceAttributionLine(matches.map { parseSourceReference(it.source) })
         }
     }
     Text("SG is dimensionless. Density uses mass per volume. Mountings contribute their own weight and buoyancy. " +
@@ -279,8 +279,7 @@ internal fun OpticalLookup(repository: ScienceRepository, initialBirefringence: 
                     if (expanded) result.evidence.forEach {
                         Text("${it.property.label} · ${it.status.label} · ${it.recorded?.display ?: "Unavailable"}")
                         it.recorded?.source?.let { source ->
-                    Text(formatCleanSourceLabel(source), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    SourceAttributionLine(listOf(parseSourceReference(source)))
                 }
                     }
                     TextButton(onClick = { onOpen(result.record.mineral.id) }) { Text("Open mineral profile") }

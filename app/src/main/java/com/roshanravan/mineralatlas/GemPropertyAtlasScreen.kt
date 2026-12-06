@@ -210,7 +210,7 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
             }
         }
         item {
-            SourceReferencesSection(listOf(
+            SourceAttributionLine(listOf(
                 parseSourceReference(
                     state.source,
                     applicabilityNotes = "127 documented gemstone property chart rows (Charts A & B).",
@@ -250,7 +250,7 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         HorizontalDivider()
         DictionaryLink(material.name)
-        Text("${formatCleanSourceLabel(source)} · Chart ${material.chart}", style = MaterialTheme.typography.labelMedium,
+        Text("Chart ${material.chart} · Entry ${material.row}", style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (material.aliases.isNotEmpty()) Text("Chart search names · ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }
@@ -261,7 +261,7 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
             .filter(material.numbers::containsKey)
         if (transferable.isNotEmpty()) Text("Review chart values before using them as identification criteria.",
             style = MaterialTheme.typography.bodySmall)
-        SourceReferencesSection(listOf(
+        SourceAttributionLine(listOf(
             parseSourceReference(
                 source,
                 applicabilityNotes = "Chart ${material.chart}, entry ${material.row}",

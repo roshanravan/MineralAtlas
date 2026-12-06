@@ -186,8 +186,8 @@ def extract_table_percent(refs, view, is_eps=False):
     return None, None
 
 
-def format_cut_display_name(source_name, view, table_percent, series_label, is_eps=False, eps_title=None):
-    """Build a clean human-readable display label without raw file extensions."""
+def format_cut_display_name(source_name, view, table_percent, series_label, is_eps=False, eps_title=None, group_label=None, subgroup=None, variant_index=None):
+    """Build a clean human-readable display label using verified shape, view & technical metadata (no raw filenames)."""
     if is_eps and eps_title:
         return eps_title
     clean = re.sub(r"\.(?:wmf|eps|png|webp)$", "", source_name or "", flags=re.I).strip()
@@ -199,7 +199,6 @@ def format_cut_display_name(source_name, view, table_percent, series_label, is_e
         "FaceUp": "Face-Up View",
     }.get(view, "")
     if table_percent is not None and series_label:
-        # Preserve distinguishing pavilion/culet suffix if present in Combined drawings (e.g., K1, S, L, M, P)
         suffix = ""
         m_suf = re.search(r"(?:K\d+|[LMPSKS])$", clean)
         if view == "Combined" and m_suf:
@@ -212,10 +211,25 @@ def format_cut_display_name(source_name, view, table_percent, series_label, is_e
             elif code == "K" and series_label == "Emerald":
                 suffix = " (Keel Pavilion)"
             elif code.startswith("K") and len(code) > 1:
-                suffix = f" (Variant {code})"
+                suffix = f" (Pavilion {code})"
         base = f"{series_label}{suffix}"
         return f"{base} — {view_nice} · Table {table_percent}%" if view_nice else f"{base} · Table {table_percent}%"
-    return clean
+
+    # For non-table-% WMF drawings, use clean shape/group + optional verified folder subgroup + view (no raw technical filenames!)
+    base_group = (group_label or "Diamond Cut").strip()
+    if base_group.lower() == "other cuts":
+        base_group = "Specialty Cut"
+    elif base_group.lower() == "old cuts":
+        base_group = "Old Cut"
+    if subgroup and subgroup.strip() and subgroup.strip().lower() not in ("both", "single") and subgroup.strip().lower() not in base_group.lower():
+        base_group = f"{base_group} ({subgroup.strip()})"
+    parts = [base_group]
+    if view_nice:
+        parts.append(view_nice)
+    title = " — ".join(parts)
+    if variant_index is not None:
+        title = f"{title} · Variation {variant_index}"
+    return title
 
 
 def parse_wmf_vectors(wmf_path: Path):
@@ -588,6 +602,9 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
 
     entries = []
     table_audit_rows = []
+    # First pass to count duplicate clean non-table labels so multi-variation groups get clean "Variation 1..N" suffixes
+    prelim = []
+    label_counts = Counter()
     for asset, refs in sorted(grouped.items()):
         row = refs[0]
         is_eps = asset_formats.get(asset) == "eps"
@@ -595,7 +612,25 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
         family, group, style = classify_family_and_group(refs, is_eps)
         table_pct, series_label = extract_table_percent(refs, view, is_eps)
         eps_title = EPS_SHEET_TITLES.get(asset)
-        display_name = format_cut_display_name(row["source_name"], view, table_pct, series_label, is_eps, eps_title)
+        subgroup = next((r.get("source_subgroup") for r in refs if (r.get("source_subgroup") or "").strip()), None)
+        base_display = format_cut_display_name(
+            row["source_name"], view, table_pct, series_label, is_eps, eps_title,
+            group_label=group, subgroup=subgroup,
+        )
+        label_counts[base_display] += 1
+        prelim.append((asset, refs, is_eps, view, family, group, style, table_pct, series_label, eps_title, subgroup, base_display))
+
+    label_seen = Counter()
+    for asset, refs, is_eps, view, family, group, style, table_pct, series_label, eps_title, subgroup, base_display in prelim:
+        row = refs[0]
+        if label_counts[base_display] > 1 and table_pct is None and not is_eps:
+            label_seen[base_display] += 1
+            display_name = format_cut_display_name(
+                row["source_name"], view, table_pct, series_label, is_eps, eps_title,
+                group_label=group, subgroup=subgroup, variant_index=label_seen[base_display],
+            )
+        else:
+            display_name = base_display
         variant = "Multi-cut reference sheet" if is_eps else (f"Table {table_pct}% technical drawing" if table_pct else "Technical drawing")
         aliases = (
             {row["source_name"], display_name}
@@ -613,7 +648,7 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
         if is_eps:
             aliases |= {"Diamond shapes collection", "Reference sheet", "EPS"}
         orig_paths = " · ".join(r["source_path"] for r in refs)
-        source_clean = eps_title if is_eps and eps_title else f"Diamond Cut Technical Archive · {group}"
+        source_clean = eps_title if is_eps and eps_title else "Diamond Cut Technical Archive"
         entry = dict(
             id=asset,
             name=row["source_name"],
