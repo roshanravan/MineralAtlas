@@ -174,7 +174,9 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         personal.update { it.withViewed(id) }
         nav.navigate("mineral/$id") { launchSingleTop = true }
     }
+    val appContext = LocalContext.current.applicationContext
     fun openTool(tool: Toolkit, value: String = "") {
+        UniversalSearchStore.recordToolkitLaunch(appContext, tool)
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
     }
     fun openReference(id: String) { nav.navigate("scientific-reference/${Uri.encode(id)}") { launchSingleTop = true } }
@@ -210,7 +212,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         ABOUT_DETAIL -> AboutSection.entries.firstOrNull {
                             it.name == entry?.arguments?.getString("section")
                         }?.title ?: "About"
-                        FOUNDATION_SEARCH -> "Atlas search"
+                        FOUNDATION_SEARCH -> "Universal Tool Finder"
                         FOUNDATION_REFERENCE -> "Scientific reference"
                         GEMOLOGY -> "Gemology"
                         COLLECTION -> "Collection"
@@ -274,20 +276,51 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onTransferHandled = { transferredReading = null })
             }
             composable(Destination.Tools.name) {
-                ToolkitMenu(preferences.toolPins, { pins -> personal.update { it.copy(toolPins = pins) } }) { openTool(it) }
+                ToolkitMenu(
+                    pins = preferences.toolPins,
+                    onPins = { pins -> personal.update { it.copy(toolPins = pins) } },
+                    onTool = { openTool(it) },
+                    onSearch = ::openSearch,
+                )
             }
             composable(COLLECTION) { Collection(repository, preferences, ::open, ::compare) }
             composable(GEMOLOGY) {
                 GemologyHome(
-                    preferences.gemologyPins, { pins -> personal.update { it.copy(gemologyPins = pins) } },
-                    openAtlas = ::openAtlas, openIdentify = {
+                    pins = preferences.gemologyPins,
+                    onPins = { pins -> personal.update { it.copy(gemologyPins = pins) } },
+                    openAtlas = ::openAtlas,
+                    openIdentify = {
                         personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
                         goTo(Destination.Identify)
-                    }, openTool = { openTool(it) }
+                    },
+                    openTool = { openTool(it) },
+                    onSearch = ::openSearch,
                 )
             }
             composable(FOUNDATION_SEARCH) {
-                FoundationSearch(repository, ::open, ::openReference, ::openAtlas) { tool, query -> openTool(tool, query) }
+                val combinedPins = remember(preferences.gemologyPins, preferences.toolPins) {
+                    (preferences.gemologyPins + preferences.toolPins).distinct()
+                }
+                UniversalSearchScreen(
+                    repository = repository,
+                    pinnedTools = combinedPins,
+                    onMineral = ::open,
+                    onReference = ::openReference,
+                    onAtlas = ::openAtlas,
+                    onTool = { tool, query -> openTool(tool, query) },
+                    onIdentify = { mode, prefillColor ->
+                        personal.update { it.copy(identifyMode = mode) }
+                        if (!prefillColor.isNullOrBlank()) {
+                            transferredReading = Bundle().apply {
+                                putString(Diagnostic.Color.name, prefillColor)
+                            }
+                        }
+                        goTo(Destination.Identify)
+                    },
+                    onAboutSection = { section ->
+                        nav.navigate("about/${section.name}") { launchSingleTop = true }
+                    },
+                )
             }
             composable(FOUNDATION_REFERENCE) { screen ->
                 FoundationReference(repository, screen.arguments?.getString("id").orEmpty(), ::openReference, ::open)
@@ -324,7 +357,8 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         },
                         cabochonOnly = screen.arguments?.getString("name") == Toolkit.Cabochon.name,
                         onCutReference = { openTool(Toolkit.CutLibrary, it.name) },
-                        onOpenParcel = { ct -> openTool(Toolkit.Parcel, formatCarats(ct)) })
+                        onOpenParcel = { ct -> openTool(Toolkit.Parcel, formatCarats(ct)) },
+                        initialQuery = value)
                     Toolkit.Parcel -> ParcelTool(value)
                     Toolkit.CriticalAngle -> CriticalAngleTool({ index ->
                         transfer(Diagnostic.RefractiveIndex, Interval(index, index))
@@ -336,8 +370,13 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     Toolkit.FancyDiamondLab -> FancyDiamondLabScreen(
                         initialQuery = value,
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
+                        onOpenColorLab = { openTool(Toolkit.ColorReference) },
                     )
-                    Toolkit.PearlLab -> PearlLabScreen(initialQuery = value)
+                    Toolkit.PearlLab -> PearlLabScreen(
+                        initialQuery = value,
+                        onOpenColorLab = { openTool(Toolkit.ColorReference) },
+                        onOpenUnitConverter = { openTool(Toolkit.Units) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
@@ -351,7 +390,14 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     null -> Unit
                 }
             }
-            composable(SETTINGS) { Settings(preferences, personal) { nav.navigate(ABOUT) { launchSingleTop = true } } }
+            composable(SETTINGS) {
+                Settings(
+                    preferences = preferences,
+                    personal = personal,
+                    onAbout = { nav.navigate(ABOUT) { launchSingleTop = true } },
+                    onBetaFeedback = { nav.navigate("about/${AboutSection.BetaFeedback.name}") { launchSingleTop = true } },
+                )
+            }
             composable(ABOUT) {
                 AboutHub(
                     repository = repository,
@@ -391,7 +437,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
 }
 
 @Composable
-private fun Settings(preferences: AtlasPreferences, personal: PreferencesRepository, onAbout: () -> Unit) {
+private fun Settings(
+    preferences: AtlasPreferences,
+    personal: PreferencesRepository,
+    onAbout: () -> Unit,
+    onBetaFeedback: () -> Unit,
+) {
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { Text("Appearance", style = MaterialTheme.typography.titleMedium) }
         AtlasTheme.entries.forEach { theme ->
@@ -419,6 +470,15 @@ private fun Settings(preferences: AtlasPreferences, personal: PreferencesReposit
         }
         if (preferences.searches.isNotEmpty()) item {
             TextButton(onClick = { personal.update { it.copy(searches = emptyList()) } }) { Text("Clear search history") }
+        }
+        item {
+            OutlinedCard(onClick = onBetaFeedback, modifier = Modifier.fillMaxWidth()) {
+                ListItem(
+                    headlineContent = { Text("Beta Testing & Feedback") },
+                    supportingContent = { Text("Report bugs, scientific corrections, UX issues or suggestions") },
+                    leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
+                )
+            }
         }
         item {
             OutlinedCard(onClick = onAbout, modifier = Modifier.fillMaxWidth()) {

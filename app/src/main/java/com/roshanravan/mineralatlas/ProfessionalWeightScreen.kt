@@ -71,6 +71,7 @@ internal fun ProfessionalWeightTool(
     header: @Composable ColumnScope.() -> Unit,
     incomingTransfer: CalibratedTransfer? = null,
     onTransferHandled: () -> Unit = {},
+    initialGemQuery: String = "",
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -104,6 +105,17 @@ internal fun ProfessionalWeightTool(
     fun save(item: SavedWeight) {
         history = listOf(item) + history.filterNot { it.id == item.id }
         storage.write(history)
+    }
+    LaunchedEffect(initialGemQuery, catalog) {
+        val q = initialGemQuery.trim()
+        if (q.isEmpty() || values[WeightField.Gem]?.isNotBlank() == true) return@LaunchedEffect
+        val matched = catalog.firstOrNull { it.name.equals(q, true) }
+            ?: catalog.firstOrNull { it.name.contains(q, true) }
+            ?: return@LaunchedEffect
+        draft = Bundle(draft).apply {
+            putString(WeightField.Gem.name, matched.name)
+            matched.sg?.let { putString(WeightField.Sg.name, decimal((it.low + it.high) / 2)) }
+        }
     }
     LaunchedEffect(incomingTransfer, catalog) {
         val tr = incomingTransfer ?: return@LaunchedEffect

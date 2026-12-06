@@ -4,13 +4,24 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.7.1` Pearl Laboratory — **Closed Beta (Build 26**, `versionCode = 26`, `versionName = "0.7.1"`)
-- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review of both Fancy Color Diamond Lab & Pearl Lab, external Standard Closed Beta distribution, and handback to Codex or continued cooperative work)
-- **Current branch:** `ag/pearl-lab-v071` (stacked on preserved v0.7.0 Build 25 checkpoint `8596693` on `ag/fancy-diamond-lab-v070`, Draft PRs #21–#24 untouched)
-- **Previous stacked bases:** `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
+- **Current milestone:** `v0.7.2` Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure — **Closed & Community Beta (Build 27**, `versionCode = 27`, `versionName = "0.7.2"`)
+- **Active development agent:** Google Antigravity (ready for concurrent physical-device testing by the owner and invited professional beta testers, or handback to Codex)
+- **Current branch:** `ag/universal-finder-v072` (stacked on preserved v0.7.1 Build 26 checkpoint `ce48aa2` on `ag/pearl-lab-v071`, Draft PRs #21–#25 untouched)
+- **Previous stacked bases:** `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 - **Pre-handoff checkpoint (local only, ignored):** `.local/checkpoints/codex-v060-pre-handoff/`
 
-## Completed tasks (v0.7.1 — Build 26 Pearl Laboratory)
+## Completed tasks (v0.7.2 — Build 27 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure)
+
+- **Universal Tool Finder & Centralized Feature Registry (`UniversalSearchEngine.kt`, `UniversalSearchStore.kt`, `UniversalSearchScreen.kt`, `UniversalSearchEngineTest.kt`):**
+  - Implemented KMP-ready pure Kotlin `FeatureRegistry` (`34` implemented features/subtools with `isImplemented` and `EditionAvailability` guardrails) and offline `UniversalSearchEngine` (natural-language intent matching, diacritic folding, synonyms, abbreviations, professional terms, Damerau-Levenshtein typo tolerance, and local launch-frequency tie-breaks).
+  - Replaced ad-hoc `FoundationSearch` with unified `UniversalSearchScreen` and consistent search bars across **Discover**, **Gemology**, and **Tools**, with Recent Searches, Frequently Used Tools, Pinned Tools, Quick Intent Suggestions, 7 Category Filters, Result-Type Badges, direct subtool deep-linking, and Related Tools chips.
+- **Laboratory Integration, Beta Feedback UI & Community Beta Release Tools (`BetaFeedbackScreen.kt`, `tools/release/`):**
+  - Wired direct `subtool:*` & prefill deep-links into `FancyDiamondLabScreen`, `PearlLabScreen`, `WeightWorkflow`/`CalibratedSizeAndWeightScreen`/`ProfessionalWeightTool`, and `IdentificationScreen`; fixed `CreatorPortfolio.kt` dynamic edition/version reporting via `BuildConfig.EDITION_CHANNEL` with hard Gradle private-asset blocker for Community Beta Edition.
+  - Added offline `BetaFeedbackScreen.kt` (Technical Bug / Scientific Inaccuracy / Usability Issue / Feature Suggestion), `tools/release/prepare_release_package.py`, `telegram_publish.py` (env-var credentials only, dry-run default, hard private-asset blocker), `test_release_tools.py`, `docs/TELEGRAM_BETA_DISTRIBUTION.md`, `docs/BETA_FEEDBACK_TRIAGE.md`, and `docs/RELEASE_0.7.2.md`.
+- **Concurrent Preparatory Expansion Databases (`tools/science/build_expansion_databases.py`, `test_expansion_databases.py`):**
+  - Built and verified `.local/expansion-staging-v073/{knowledge_maps,jewelry_history,trade_color_terms}.sqlite` (`12` maps / `748` nodes; `39` Western & global periods / `107` traits / `8` houses; `13` trade color terms) ready for `v0.7.3`–`v0.7.5`.
+
+## Prior completed tasks (v0.7.1 — Build 26 Pearl Laboratory)
 
 - **Enriched `pearls.sqlite` (Schema v3, `tools/science/build_laboratories_db.py`, `test_laboratories_db.py`):**
   - Expanded `pearls.sqlite` (`294,912` bytes, packaged to `.local/private-v02/laboratories/pearls.sqlite` alongside `diamonds.sqlite` `331,776` bytes for Private Build 26): `7` sources (GIA Pearls 2011, GIA Manual 2000, CIBJO 2020/2021, GIA 2021, GIA Summer 2025 5-Tier Nacre Update, SSEF 2017 Phase-Contrast/Darkfield X-Ray), `25` pearl hues (`19` hues + `3` neutrals + `3` near-neutrals), `34` value factors (Classic 2011 + Summer 2025 5-Tier Nacre side by side), `15` mollusk species (adding Pipi, Quahog, Pen Shell, Giant Clam), `13` pearl shapes/modifiers (`7` official GIA shapes + `6` documented modifiers/forms), `9` overtones, `9` treatments/X-ray/CIBJO records, `8` strand/mass standards, `14` terminology entries, `2` studies / `10` series, and `127` FTS4 references.
@@ -69,20 +80,24 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Owner physical-device acceptance of **v0.7.1 Build 26** (containing both Fancy Color Diamond Laboratory & Pearl Laboratory: `mineralatlas-0.7.1-build26-pearl-lab-private-debug.apk` for owner internal testing; `mineralatlas-0.7.1-build26-pearl-lab-debug.apk` suitable for authorized external Closed Beta testers) alongside v0.7.0 Build 25 per [RELEASE_0.7.1.md](docs/RELEASE_0.7.1.md) and [CLOSED_BETA_TESTING_GUIDE.md](docs/CLOSED_BETA_TESTING_GUIDE.md).
-- Address physical-device testing findings and cross-laboratory integration in **v0.7.2 — Laboratory Integration, Corrections and Scientific Refinement** once authorized by the owner.
+- Concurrent physical-device & professional beta testing of **v0.7.2 Build 27** (`mineralatlas-0.7.2-build27-universal-finder-private-debug.apk` for owner internal testing; `mineralatlas-0.7.2-build27-community-beta-debug.apk` redistribution-cleared for invited professional beta testers) per [RELEASE_0.7.2.md](RELEASE_0.7.2.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
+- Owner confirmation of Telegram Beta channel URL (`ProjectContactConfig.telegramChannelUrl`) and live publish authorization when ready to distribute via `tools/release/telegram_publish.py`.
+- Implement **v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution** on top of the prepared `.local/expansion-staging-v073/jewelry_history.sqlite` once authorized by the owner.
 - Re-run local API 36 emulator screenshots once Windows host WHPX access (`hr=80070005`) is restored.
-- Explicit owner approval before merging stacked PRs (#1 through Draft PR #24 & v0.7.1 Draft PR), publishing publicly, or advancing beyond `v0.7.1`.
+- Explicit owner approval before merging stacked PRs (#1 through Draft PR #25 & v0.7.2 Draft PR), publishing externally, or starting `v0.7.3`.
 
-## Verified test results (`ag/pearl-lab-v071`, Build 26)
+## Verified test results (`ag/universal-finder-v072`, Build 27)
 
-- **Python unit tests (`python -m unittest discover -s tools/science -v`):** `37 / 37` passed (including `test_scientific_library_index.py`, `test_laboratories_db.py`, `test_calibrated_catalog.py`, and `test_cut_artwork.py`).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `85 / 85` passed (including `PearlEngineTest` `5 / 5`, `FancyDiamondEngineTest`, `CreatorPortfolioTest`, `CalibratedCatalogTest`, `ProfessionalLaboratoryTest`, and `CutLibraryTest`; **122 / 122** total automated tests passed).
+- **Python unit tests (`tools/science` + `tools/release`):** `42 / 42` passed (`39` science incl. `test_expansion_databases.py` + `3` release).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `89 / 89` passed (`UniversalSearchEngineTest` `4 / 4` + updated `CreatorPortfolioTest` + all existing suites; **131 / 131** combined automated tests passed).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–25 across Standard Build 26 (`13,018,252` bytes), Private Build 26 (`183,638,006` bytes), and default `app/build/outputs/apk/debug/app-debug.apk`.
-- **Zero-EPS & Asset isolation:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 26 (`SHA-256 a2343da79c1d1e12b1b473ede582bc86e98528ab7545f415d320f14caf18589e`) and byte-identical `app-debug.apk`; `7,873` assets (`diamonds.sqlite = 331,776 B`, `pearls.sqlite = 294,912 B`, `science.sqlite = 13,664,256 B`, `eps = 0`) in Private Build 26 (`SHA-256 fad6241e409cde203647e3a86bbf0241af09fe06a41cf3862e34280db98d74b5`).
-- **Built v0.7.1 APKs:** `.local/artifacts/mineralatlas-0.7.1-build26-pearl-lab-{debug,private-debug}.apk` (preserving Builds 17–25 untouched).
-- **Permanent Scientific Resource Index (shared Codex + Antigravity):** `.local/scientific-resources/scientific_library_index.sqlite` (`32,307` files indexed read-only across `D:\BACKUP\E-Books\GIA` & `D:\BACKUP\E-Books\Gemology`; see [SCIENTIFIC_RESOURCE_INDEX.md](SCIENTIFIC_RESOURCE_INDEX.md)).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–26 across all 3 Build 27 APKs.
+- **Asset Isolation & Local Release Package (`.local/releases/v0.7.2-build27/`):**
+  - Private Scientific Edition: `183,785,466 B` (`SHA-256 fe01595b87f61d30c42b29a8dd89cdd59155fab0b6fb470ecb2b72110ed6aea4`, `7,873` assets, `diamonds.sqlite = 331,776 B`, `pearls.sqlite = 294,912 B`, `science.sqlite = 13,664,256 B`, `eps = 0`, `net = 0`).
+  - Standard Edition (byte-identical to `app-debug.apk`): `13,165,708 B` (`SHA-256 70825633a731124a7dff8acdbcf0a2f857a0255ac431ea5bc1cfab55c90870c0`, `4` public assets, `0` private, `0` eps, `0` net).
+  - Community Beta Edition (redistribution-cleared): `13,165,708 B` (`SHA-256 6e01f0ff4ede8dd302f4382ab8004e326d5f583962ead59d52c1950071731131`, `4` public assets, `0` private, `0` eps, `0` net, Telegram dry-run passed).
+- **Preserved Checkpoints:** Builds 17–26 APKs untouched in `.local/artifacts/`.
+- **Preparatory Expansion DBs (`.local/expansion-staging-v073/`):** `knowledge_maps.sqlite` (`237,568 B`), `jewelry_history.sqlite` (`118,784 B`), `trade_color_terms.sqlite` (`86,016 B`).
 
 ## Scientific resource dependencies and local environment
 

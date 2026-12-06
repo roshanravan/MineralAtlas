@@ -12,8 +12,11 @@ android {
         applicationId = "com.roshanravan.mineralatlas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "0.7.1"
+        versionCode = 27
+        versionName = "0.7.2"
+        val channel = providers.gradleProperty("editionChannel").orNull?.trim().orEmpty()
+            .ifBlank { if (providers.gradleProperty("privateAssets").isPresent) "private" else "standard" }
+        buildConfigField("String", "EDITION_CHANNEL", "\"$channel\"")
     }
 
     compileOptions {
@@ -21,10 +24,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildFeatures.compose = true
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     val privateAssets = providers.gradleProperty("privateAssets")
     if (privateAssets.isPresent) {
+        require(providers.gradleProperty("editionChannel").orNull != "community-beta") {
+            "Community Beta Edition must NEVER bundle privateAssets."
+        }
         val assetsPath = rootProject.file(privateAssets.get()).canonicalFile
         val localPath = rootProject.file(".local").canonicalFile
         require(assetsPath.toPath().startsWith(localPath.toPath()) && assetsPath.isDirectory) {

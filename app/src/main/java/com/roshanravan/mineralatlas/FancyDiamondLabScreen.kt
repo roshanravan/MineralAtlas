@@ -63,12 +63,16 @@ private fun parseSwatchColor(hex: String): Color =
 internal fun FancyDiamondLabScreen(
     initialQuery: String = "",
     onOpenCutLibrary: (String) -> Unit = {},
+    onOpenColorLab: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val dataset = remember(context) { FancyDiamondStore.loadDataset(context) }
 
     var activeTab by rememberSaveable { mutableStateOf(FancyDiamondTab.Explorer) }
     var selectedHueName by rememberSaveable { mutableStateOf("Blue") }
+    var openInterpreterSignal by rememberSaveable { mutableStateOf(false) }
+    var prefillDescriptionSignal by rememberSaveable { mutableStateOf("") }
+    var cleanedFilter by rememberSaveable { mutableStateOf("") }
     var savedItems by remember { mutableStateOf(FancyDiamondStore.loadSavedDescriptions(context)) }
     var favoriteIds by remember { mutableStateOf(FancyDiamondStore.loadFavorites(context)) }
 
@@ -76,28 +80,68 @@ internal fun FancyDiamondLabScreen(
     var leftSpecimen by remember { mutableStateOf(FancyDiamondEngine.COMPARISON_PRESETS.first().second.first) }
     var rightSpecimen by remember { mutableStateOf(FancyDiamondEngine.COMPARISON_PRESETS.first().second.second) }
 
-    // Support deep-link query from Atlas Search
+    // Support direct subtool & natural-language deep-links from Universal Tool Finder
     LaunchedEffect(initialQuery) {
-        val q = initialQuery.trim()
-        if (q.isNotEmpty()) {
-            dataset.findHue(q)?.let {
-                selectedHueName = it.name
+        val raw = initialQuery.trim()
+        if (raw.isEmpty()) return@LaunchedEffect
+        val parts = raw.split('|', limit = 2)
+        val first = parts[0].trim()
+        val tail = parts.getOrNull(1)?.trim().orEmpty()
+        cleanedFilter = tail
+        when (first.lowercase()) {
+            "subtool:explorer", "subtool:builder" -> {
                 activeTab = FancyDiamondTab.Explorer
+                openInterpreterSignal = false
+                if (tail.isNotEmpty()) prefillDescriptionSignal = tail
                 return@LaunchedEffect
             }
-            if (dataset.notableDiamonds.any { it.name.contains(q, ignoreCase = true) } ||
-                dataset.studies.any { it.title.contains(q, ignoreCase = true) || it.hueFocus.contains(q, ignoreCase = true) }
-            ) {
+            "subtool:interpreter" -> {
+                activeTab = FancyDiamondTab.Explorer
+                openInterpreterSignal = true
+                if (tail.isNotEmpty()) prefillDescriptionSignal = tail
+                return@LaunchedEffect
+            }
+            "subtool:compare" -> {
+                activeTab = FancyDiamondTab.Compare
+                return@LaunchedEffect
+            }
+            "subtool:science" -> {
+                activeTab = FancyDiamondTab.Science
+                return@LaunchedEffect
+            }
+            "subtool:studies" -> {
                 activeTab = FancyDiamondTab.Studies
                 return@LaunchedEffect
             }
-            if (dataset.colorCauses.any { it.name.contains(q, true) || it.defectCode.contains(q, true) } ||
-                dataset.diamondTypes.any { it.typeCode.contains(q, true) } ||
-                dataset.treatmentsScreening.any { it.processName.contains(q, true) } ||
-                dataset.terminology.any { it.term.contains(q, true) }
-            ) {
-                activeTab = FancyDiamondTab.Science
-            }
+        }
+        val q = tail.ifEmpty { raw }
+        cleanedFilter = q
+        dataset.findHue(q)?.let {
+            selectedHueName = it.name
+            activeTab = FancyDiamondTab.Explorer
+            return@LaunchedEffect
+        }
+        val matchedHue = dataset.hues
+            .sortedByDescending { it.name.length }
+            .firstOrNull { q.contains(it.name, ignoreCase = true) }
+        if (matchedHue != null && (q.contains("fancy", true) || q.contains("faint", true) || q.contains("light", true))) {
+            selectedHueName = matchedHue.name
+            prefillDescriptionSignal = q
+            activeTab = FancyDiamondTab.Explorer
+            return@LaunchedEffect
+        }
+        if (dataset.notableDiamonds.any { it.name.contains(q, ignoreCase = true) } ||
+            dataset.studies.any { it.title.contains(q, ignoreCase = true) || it.hueFocus.contains(q, ignoreCase = true) }
+        ) {
+            activeTab = FancyDiamondTab.Studies
+            return@LaunchedEffect
+        }
+        if (dataset.colorCauses.any { it.name.contains(q, true) || it.defectCode.contains(q, true) } ||
+            dataset.diamondTypes.any { it.typeCode.contains(q, true) } ||
+            dataset.treatmentsScreening.any { it.processName.contains(q, true) } ||
+            dataset.terminology.any { it.term.contains(q, true) }
+        ) {
+            activeTab = FancyDiamondTab.Science
         }
     }
 
@@ -128,6 +172,9 @@ internal fun FancyDiamondLabScreen(
                     leftSpecimen = specimen
                     activeTab = FancyDiamondTab.Compare
                 },
+                initialOpenInterpreter = openInterpreterSignal,
+                prefillDescription = prefillDescriptionSignal,
+                onOpenColorLab = onOpenColorLab,
             )
             FancyDiamondTab.Compare -> CompareTab(
                 dataset = dataset,
@@ -138,7 +185,7 @@ internal fun FancyDiamondLabScreen(
             )
             FancyDiamondTab.Science -> ScienceAndScreeningTab(
                 dataset = dataset,
-                initialFilter = initialQuery,
+                initialFilter = cleanedFilter,
             )
             FancyDiamondTab.Studies -> StudiesAndIconsTab(
                 dataset = dataset,
@@ -179,6 +226,9 @@ private fun ExplorerAndBuilderTab(
     onSave: (SavedDiamondDescription) -> Unit,
     onDeleteSaved: (String) -> Unit,
     onSendToCompare: (ColorComparisonSpecimen) -> Unit,
+    initialOpenInterpreter: Boolean = false,
+    prefillDescription: String = "",
+    onOpenColorLab: () -> Unit = {},
 ) {
     val selectedHue = dataset.findHue(selectedHueName) ?: dataset.hues.first()
     var selectedGrade by rememberSaveable { mutableStateOf("Fancy") }
@@ -189,9 +239,25 @@ private fun ExplorerAndBuilderTab(
     var selectedDiamondType by rememberSaveable { mutableStateOf(UNKNOWN_STATE) }
     var examNotes by rememberSaveable { mutableStateOf("") }
 
-    var showInterpreter by rememberSaveable { mutableStateOf(false) }
+    var showInterpreter by rememberSaveable { mutableStateOf(initialOpenInterpreter) }
     var interpreterMode by rememberSaveable { mutableStateOf(NomenclatureSystem.GiaDiamond) }
     var interpreterInput by rememberSaveable { mutableStateOf("Fancy Deep grayish blue") }
+
+    LaunchedEffect(initialOpenInterpreter, prefillDescription) {
+        if (initialOpenInterpreter) showInterpreter = true
+        if (prefillDescription.isNotBlank()) {
+            interpreterInput = prefillDescription
+            if (listOf("slpp", "stpr", "gy/yg", "gemewizard").any { prefillDescription.contains(it, true) }) {
+                interpreterMode = NomenclatureSystem.GemewizardShorthand
+                showInterpreter = true
+            } else {
+                val matchedGrade = selectedHue.validGrades
+                    .sortedByDescending { it.length }
+                    .firstOrNull { prefillDescription.contains(it, ignoreCase = true) }
+                if (matchedGrade != null) selectedGrade = matchedGrade
+            }
+        }
+    }
 
     // Keep grade sensible when switching to Red / White / Black (Fancy only) or Yellow (Fancy Light+)
     LaunchedEffect(selectedHue.name) {

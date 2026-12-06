@@ -97,6 +97,7 @@ internal fun WeightWorkflow(
     cabochonOnly: Boolean,
     onCutReference: (EstimatorCut) -> Unit,
     onOpenParcel: (Double) -> Unit = {},
+    initialQuery: String = "",
 ) {
     var mode by rememberSaveable(initial) { mutableStateOf(initial) }
     var pendingTransfer by remember { mutableStateOf<CalibratedTransfer?>(null) }
@@ -113,6 +114,7 @@ internal fun WeightWorkflow(
             header = header,
             incomingTransfer = pendingTransfer,
             onTransferHandled = { pendingTransfer = null },
+            initialGemQuery = initialQuery,
         )
         WeightMode.Reverse -> ReverseWeightTool(
             repository = repository,
@@ -125,6 +127,7 @@ internal fun WeightWorkflow(
         WeightMode.Calibrated -> CalibratedSizeAndWeightScreen(
             historicalRows = profData?.calibrated.orEmpty(),
             header = header,
+            initialQuery = initialQuery,
             onSendToForwardWeight = { transfer ->
                 pendingTransfer = transfer
                 mode = WeightMode.Forward

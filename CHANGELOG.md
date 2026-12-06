@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7.2 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure · Build 27
+
+- **Universal Tool Finder & Centralized Feature Registry (`UniversalSearchEngine.kt`, `UniversalSearchStore.kt`, `UniversalSearchScreen.kt`):**
+  - Add KMP-ready pure Kotlin `FeatureRegistry` (`34` implemented tools, labs, subtools, references, publications & Beta Feedback with strict `isImplemented` and edition-availability gating) and offline `UniversalSearchEngine` supporting natural-language intent detection (`"8x6 oval sapphire"`, `"How many pearls in a necklace"`, `"Calculate sapphire weight"`, `"Identify a blue stone"`, `"Fancy Vivid Pink"`, `"Old Mine"`, `"Calculate density"`, `"Convert ring size"`), diacritic folding, abbreviations, professional terminology, and bounded Damerau-Levenshtein typo tolerance.
+  - Upgrade global Atlas Search into one unified `UniversalSearchScreen` with consistent access bars across **Discover**, **Gemology**, and **Tools** (5 bottom tabs preserved), adding Recent Searches (clearable), Frequently Used Tools, Pinned Tools, Quick Intent Suggestions, 7 Category Filter Chips, Result-Type Badges, direct subtool deep-linking, and Related Tools chips.
+- **Fancy Color Diamond & Pearl Laboratory Integration & Bug Fixes:**
+  - Wire direct `subtool:*` and prefilled query deep-linking into `FancyDiamondLabScreen`, `PearlLabScreen`, `WeightWorkflow` (`CalibratedSizeAndWeightScreen`, `ProfessionalWeightTool`), and `IdentificationScreen`, plus cross-lab links to ColorLab, CutLibrary, and Unit Converter.
+  - Enable `BuildConfig.EDITION_CHANNEL` (`private` / `standard` / `community-beta` with hard Gradle guard forbidding `privateAssets` in Community Beta), fix stale fallback version string in `CreatorPortfolio.kt`, and update About Hub `VersionHistory` through `v0.7.2`.
+- **Beta Testing & Feedback UI + Telegram Community Beta Distribution Infrastructure:**
+  - Add offline `BetaFeedbackScreen.kt` (Settings, About Hub & Universal Tool Finder) distinguishing Technical Bug (`[BUG]`), Scientific Inaccuracy (`[SCIENCE]`), Usability Issue (`[UX]`), and Feature Suggestion (`[FEATURE]`), with Edition/Redistribution notice, copy/email (`roshanravan@gmail.com`), and optional external Telegram link (zero `INTERNET` permission).
+  - Add `tools/release/prepare_release_package.py`, `telegram_publish.py` (env-var credentials only, safe dry-run default, hard private/EPS/network-permission blocker), `test_release_tools.py`, `docs/TELEGRAM_BETA_DISTRIBUTION.md`, `docs/BETA_FEEDBACK_TRIAGE.md`, and `docs/RELEASE_0.7.2.md`.
+- **Concurrent Preparatory Expansion Databases (`tools/science/build_expansion_databases.py`, `test_expansion_databases.py`):**
+  - Build and verify preparatory SQLite databases under `.local/expansion-staging-v073/` (`knowledge_maps.sqlite` `12` maps / `748` nodes, `jewelry_history.sqlite` `39` Western & global periods / `107` traits / `8` houses, `trade_color_terms.sqlite` `13` terms) ready for `v0.7.3`–`v0.7.5` without bloating Build 27 APKs.
+
 ## v0.7.1 Pearl Laboratory (Closed Beta) · Build 26
 
 - **Pearl Laboratory (`PearlEngine.kt`, `PearlStore.kt`, `PearlLabScreen.kt`):**

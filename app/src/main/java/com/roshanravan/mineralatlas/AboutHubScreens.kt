@@ -59,13 +59,14 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ProjectHistory("Project History", "2009 Pocket Minerals · 2026 MineralAtlas · Future"),
     MissionPhilosophy("Mission & Philosophy", "Independent scientific rigor & practical accessibility"),
     ContactSupport("Contact & Support", "Closed Beta feedback, bug report template & inquiries"),
+    BetaFeedback("Beta Testing & Feedback", "Structured bug, scientific accuracy, UX & feature reports"),
     ScientificCorrections("Scientific Corrections & Contributions", "How to report data or scientific refinements"),
     OpenSource("Open-Source Project", "Apache 2.0 software & future public release plan"),
     ScientificAcknowledgments("Scientific Acknowledgments", "Distinction of software, publications & references"),
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.6.1"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.2"),
 }
 
 @Composable
@@ -767,6 +768,8 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             }
         }
 
+        AboutSection.BetaFeedback -> BetaFeedbackScreen(buildInfo = buildInfo)
+
         AboutSection.OpenSource -> ToolPage {
             Text("Open-Source Project", style = MaterialTheme.typography.headlineSmall)
             Text(
@@ -923,6 +926,9 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v0.7.2 (Closed & Community Beta)" to "Universal Tool Finder & Centralized Feature Registry across Discover, Gemology & Tools with offline natural-language intent matching, typo tolerance, subtool deep-linking, recent/frequent tools, cross-laboratory refinements, structured Beta Testing & Feedback interface, and Community Beta Edition readiness.",
+                "v0.7.1 (Closed Beta)" to "Pearl Laboratory: GIA 7 Value Factors examiner (Classic 2011 + GIA Summer 2025 5-Tier Nacre), 19-hue color wheel & orb, 13 pearl shapes/diagrams, shape-specific Weight Estimator (g/ct/grains/momme/kan), Uniform & Graduated Strand Calculator with graphical preview, side-by-side comparison (zero composite score), 15 mollusk species, X-radiography/micro-CT/SSEF imaging & CIBJO disclosure.",
+                "v0.7.0 (Closed Beta)" to "Fancy Color Diamond Laboratory: interactive 27-hue GIA wheel + 5 special categories, hue-specific grade rules, GIA Description Builder & strictly separated Gemewizard Shorthand Interpreter, side-by-side comparison, 13 causes of color, 6 diamond types (IaA–IIb), screening references, published G&G research statistics & 22 historic colored diamond profiles.",
                 "v0.6.1 (Closed Beta)" to "Professional Calibrated Gemstone Reference & Interface Refinement: 3-mode Calibrated Size & Weight across 38 gemstones with natural-language search, tolerances, conflict flags & tool integrations; preserved 2,297-drawing diamond cut archive with restored Old Mine & historical cuts, 5 browsing categories, global search & style-specific variation counts; visual-first Gemology identification workflow & streamlined interface; unobtrusive contextual reference info icons.",
                 "v0.6.0 (Closed Beta)" to "Professional Gemology Core: Reverse Weight & Dimensions, Atlas SG enrichment (117/138), Diamond Shapes & Cutting Styles with verified table-% metadata & side-by-side comparison, branded startup, creator profile & research portfolio.",
                 "v0.5.4" to "Professional Gemology Laboratory: Quick/Gemology/Mineralogy modes, independent pinned tools, cabochon/calibrated/reverse/parcel/critical-angle/ring-size workflows, color reference & cut manifest.",
