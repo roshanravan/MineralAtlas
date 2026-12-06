@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 Professional Gemology Core · Build 18
+
+- Resolve evidence-backed diamond cut artwork anomalies (`build_cut_artwork.py --manifest-only`): classify 4 multi-cut EPS sheets (`Reference sheets (EPS)` / `Combined`), 3 `Bead/Both` paired drawings (`Combined`), and 34 multi-source duplicates into verified shape families (`25 Round`, `6 Cushion`, `3 Shield`), reducing `Unknown` views from 31 → 24, `Multiple source groups` from 34 → 0, and `Unclassified EPS` from 4 → 0 without re-converting any WebP assets.
+- Upgrade `CutLibrary` browsing with a default primary-shape-first **Grouped** view (26 source groups), sibling-view navigation inside the detail dialog, white rounded image frames for AMOLED/dark/light legibility, and `FlowRow` shape-labeled `CutReferenceLink` controls in `CalibratedWeightTool`.
+- Enrich shared gemstone weight estimator materials from the local private Gem Property Atlas (`enrichEstimatorGemsFromAtlas`), increasing sourced SG coverage from 43 → 117 of 138 entries in private builds while keeping standard builds asset-free; add mode descriptions, cabochon-only toggle propagation, unverified-cut labels, and up to 4 pinned reverse material comparisons.
+- Filter low-value `Pleochroism = none`-only noise records from `ColorLab` (243 clean local contexts), add `Common gemstones (31)` quick filter and clear section separation, remove the permanent top link on `Identify`, add color/streak swatches to `Identify` chips, and add an IMA CNMNC local bibliographic citation for `type locality` (`DictionaryStore` v9 → 100.0% verified coverage, 0 incomplete definitions).
+- Add worked-example calculator tests, active laboratory diagnostic scoring tests, SG enrichment/cut-grouping/color-filter JVM tests, and anomaly-classification Python tests (59 Kotlin + 25 Python = 84 tests).
+
 ## v0.6.0 Professional Gemology Core · Build 17
 
 - Consolidate forward estimation, reverse dimensions, and calibrated lookup under `WeightWorkflow`, expanding Reverse Weight to solve overall dimensions (`L × W × D`) or individual missing axes with target-weight and dimension locks, editable L:W ratio and depth percentage, reset proportions, profile corrections, diamond-safe SG handling, and forward-consistency verification.

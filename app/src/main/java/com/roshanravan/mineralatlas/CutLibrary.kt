@@ -46,23 +46,60 @@ internal data class CutReference(
 }
 
 internal fun resolveCutSearchQuery(term: String): String {
-    val cut = EstimatorCut.entries.firstOrNull { it.name == term } ?: return term.trim()
-    return when (cut) {
-        EstimatorCut.Round, EstimatorCut.DiamondRound -> "Round"
-        EstimatorCut.Oval, EstimatorCut.DiamondOval -> "Oval"
-        EstimatorCut.Cushion, EstimatorCut.SquareCushion, EstimatorCut.ElongatedCushion -> "Cushion"
-        EstimatorCut.Emerald -> "Emerald"
-        EstimatorCut.Pear -> "Pear"
-        EstimatorCut.Marquise -> "Marquise"
-        EstimatorCut.Heart -> "Heart"
-        EstimatorCut.Trillion, EstimatorCut.Trilliant -> "Triangle"
-        EstimatorCut.Shield -> "Shield"
-        EstimatorCut.SquareStep -> "Square"
-        EstimatorCut.Princess, EstimatorCut.Baguette, EstimatorCut.TaperedBaguette, EstimatorCut.RectangleStep -> "Rectangle"
-        EstimatorCut.OldEuropean, EstimatorCut.OldMine, EstimatorCut.Transitional -> "Old Cuts"
-        else -> cut.outline.name
+    val cut = EstimatorCut.entries.firstOrNull { it.name == term }
+    if (cut != null) {
+        return when (cut) {
+            EstimatorCut.Round, EstimatorCut.DiamondRound -> "Round"
+            EstimatorCut.Oval, EstimatorCut.DiamondOval -> "Oval"
+            EstimatorCut.Cushion, EstimatorCut.SquareCushion, EstimatorCut.ElongatedCushion -> "Cushion"
+            EstimatorCut.Emerald -> "Emerald"
+            EstimatorCut.Pear -> "Pear"
+            EstimatorCut.Marquise -> "Marquise"
+            EstimatorCut.Heart -> "Heart"
+            EstimatorCut.Trillion, EstimatorCut.Trilliant -> "Triangle"
+            EstimatorCut.Shield -> "Shield"
+            EstimatorCut.SquareStep -> "Square"
+            EstimatorCut.Princess, EstimatorCut.Baguette, EstimatorCut.TaperedBaguette, EstimatorCut.RectangleStep -> "Rectangle"
+            EstimatorCut.OldEuropean, EstimatorCut.OldMine, EstimatorCut.Transitional -> "Old Cuts"
+            else -> cut.outline.name
+        }
+    }
+    return when (dictionaryKey(term)) {
+        "emerald cut" -> "Emerald"
+        "step cut" -> "Step"
+        "rectangular", "rectangle" -> "Rectangle"
+        else -> term.trim()
     }
 }
+
+internal fun cutStemKey(name: String): String =
+    name.trim().lowercase()
+        .removeSuffix("crn")
+        .removeSuffix("pav")
+        .trimEnd('_', '-', ' ')
+
+internal fun relatedCutViews(references: List<CutReference>, target: CutReference): List<CutReference> {
+    val stem = cutStemKey(target.name)
+    if (stem.length < 3) return emptyList()
+    return references.filter { other ->
+        other.id != target.id &&
+            other.family == target.family &&
+            other.group == target.group &&
+            cutStemKey(other.name) == stem
+    }.sortedBy { it.illustrations.firstOrNull()?.view?.ordinal ?: 99 }
+}
+
+private val cutGroupOrder = listOf(
+    "Round brilliant", "Round", "Oval brilliant", "Oval", "Cushion", "Emerald",
+    "Marquise brilliant", "Marquise", "Pear brilliant", "Pear",
+    "Square brilliant", "Square", "Rectangular brilliant",
+    "Heart brilliant", "Heart", "Trilliant", "Triangle", "Shield",
+    "Old Cuts", "Round · Old Cuts", "Old Cuts · Cushion",
+    "Step cuts", "Shield · Step", "Reference sheets (EPS)", "Other cuts", "Bead"
+)
+
+internal fun sortCutGroupNames(groups: Collection<String>): List<String> =
+    groups.sortedWith(compareBy({ cutGroupOrder.indexOf(it).let { idx -> if (idx >= 0) idx else 999 } }, { it }))
 
 internal fun matchingCutReferences(references: List<CutReference>, term: String): List<CutReference> {
     val resolved = resolveCutSearchQuery(term)
@@ -181,17 +218,27 @@ private fun ReferenceIllustration(cut: CutReference, illustration: CutIllustrati
             } catch (_: FileNotFoundException) { null }
         }
     }
-    when {
-        bitmap != null -> Image(requireNotNull(bitmap).asImageBitmap(),
-            "${cut.name}, ${illustration.view.label}, ${illustration.variant}", modifier, contentScale = ContentScale.Fit)
-        else -> Box(modifier) { Text("Illustration unavailable") }
+    Surface(
+        modifier = modifier,
+        color = androidx.compose.ui.graphics.Color.White,
+        shape = MaterialTheme.shapes.small,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        when {
+            bitmap != null -> Image(requireNotNull(bitmap).asImageBitmap(),
+                "${cut.name}, ${illustration.view.label}, ${illustration.variant}",
+                Modifier.fillMaxSize().padding(2.dp), contentScale = ContentScale.Fit)
+            else -> Box(Modifier.fillMaxSize().padding(4.dp)) {
+                Text("Unavailable", color = androidx.compose.ui.graphics.Color.DarkGray, style = MaterialTheme.typography.labelSmall)
+            }
+        }
     }
 }
 
 internal val LocalCutNavigation = staticCompositionLocalOf<(String) -> Unit> { {} }
 
 @Composable
-internal fun CutReferenceLink(term: String, onOpen: ((String) -> Unit)? = null) {
+internal fun CutReferenceLink(term: String, label: String? = null, onOpen: ((String) -> Unit)? = null) {
     val context = LocalContext.current
     val resolved = remember(term) { resolveCutSearchQuery(term) }
     val matchCount by produceState(0, context, resolved) {
@@ -202,10 +249,11 @@ internal fun CutReferenceLink(term: String, onOpen: ((String) -> Unit)? = null) 
     if (matchCount <= 0) return
     val open = LocalCutNavigation.current
     TextButton(onClick = { (onOpen ?: open)(resolved) }) {
-        Text("Browse related source drawings ($matchCount)")
+        Text(if (label != null) "$label ($matchCount)" else "Browse related source drawings ($matchCount)")
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CutLibrary(initial: String) {
     val context = LocalContext.current
@@ -221,6 +269,9 @@ internal fun CutLibrary(initial: String) {
     var viewFilter by rememberSaveable { mutableStateOf<CutView?>(null) }
     var familyFilter by rememberSaveable { mutableStateOf<Outline?>(null) }
     var styleFilter by rememberSaveable { mutableStateOf<CutStyle?>(null) }
+    var selectedGroup by rememberSaveable(initial) { mutableStateOf<String?>(null) }
+    var groupedMode by rememberSaveable(initial) { mutableStateOf(initial.isBlank()) }
+
     val availableViews = remember(references) {
         references.orEmpty().flatMap { it.illustrations }.map { it.view }.distinct().sortedBy { it.ordinal }
     }
@@ -230,62 +281,109 @@ internal fun CutLibrary(initial: String) {
     val availableStyles = remember(references) {
         references.orEmpty().map { it.style }.distinct().sortedBy { it.name }
     }
-    val filtered = remember(references, query, favorites, favoritesOnly, viewFilter, familyFilter, styleFilter) {
+    val filtered = remember(references, query, favorites, favoritesOnly, viewFilter, familyFilter, styleFilter, selectedGroup) {
         references.orEmpty().filter { cut ->
             (!favoritesOnly || cut.id in favorites) &&
+                (selectedGroup == null || cut.group == selectedGroup) &&
                 (familyFilter == null || cut.family == familyFilter) &&
                 (styleFilter == null || cut.style == styleFilter) &&
                 (viewFilter == null || cut.illustrations.any { it.view == viewFilter }) &&
                 cut.matches(query)
-        }.sortedWith(compareBy({ it.group }, { it.name }, { it.id }))
+        }.sortedWith(compareBy(
+            { cutGroupOrder.indexOf(it.group).let { idx -> if (idx >= 0) idx else 999 } },
+            { it.group },
+            { it.name },
+            { it.id }
+        ))
+    }
+    val showGroups = groupedMode && query.isBlank() && !favoritesOnly && selectedGroup == null &&
+        viewFilter == null && familyFilter == null && styleFilter == null
+    val groupSummaries = remember(filtered, showGroups) {
+        if (!showGroups) emptyList()
+        else {
+            val byGroup = filtered.groupBy { it.group }
+            sortCutGroupNames(byGroup.keys).map { groupName ->
+                val members = byGroup.getValue(groupName)
+                val rep = members.firstOrNull { it.illustrations.first().view == CutView.Combined } ?: members.first()
+                Triple(groupName, members.size, rep)
+            }
+        }
     }
     val selectedCut = references.orEmpty().firstOrNull { it.id == selected }
-    if (selectedCut != null) AlertDialog(onDismissRequest = { selected = null }, title = { Text(selectedCut.name) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("${selectedCut.group} · ${selectedCut.family.name} · ${selectedCut.style.name}")
-                var illustrationIndex by rememberSaveable(selected) { mutableIntStateOf(0) }
-                val illustration = selectedCut.illustrations[illustrationIndex]
-                if (selectedCut.illustrations.size > 1) {
-                    ToolChoice("Illustration", selectedCut.illustrations.indices.toList(), illustrationIndex,
-                        { index -> selectedCut.illustrations[index].let { "${it.view.label} · ${it.variant}" } }) {
-                        illustrationIndex = it
+    if (selectedCut != null) {
+        val siblings = remember(references, selectedCut) { relatedCutViews(references.orEmpty(), selectedCut) }
+        AlertDialog(onDismissRequest = { selected = null }, title = { Text(selectedCut.name) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("${selectedCut.group} · ${selectedCut.family.name} · ${selectedCut.style.name}")
+                    var illustrationIndex by rememberSaveable(selected) { mutableIntStateOf(0) }
+                    val illustration = selectedCut.illustrations[illustrationIndex]
+                    if (selectedCut.illustrations.size > 1) {
+                        ToolChoice("Illustration", selectedCut.illustrations.indices.toList(), illustrationIndex,
+                            { index -> selectedCut.illustrations[index].let { "${it.view.label} · ${it.variant}" } }) {
+                            illustrationIndex = it
+                        }
+                    } else Text("${illustration.view.label} · ${illustration.variant}", style = MaterialTheme.typography.labelLarge)
+                    Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                        ReferenceIllustration(selectedCut, illustration, Modifier.width((240 * zoom).dp).height((200 * zoom).dp))
                     }
-                } else Text("${illustration.view.label} · ${illustration.variant}", style = MaterialTheme.typography.labelLarge)
-                Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                    ReferenceIllustration(selectedCut, illustration, Modifier.width((240 * zoom).dp).height((200 * zoom).dp))
+                    Row {
+                        TextButton(enabled = zoom > 1f, onClick = { zoom -= .25f }) { Text("Zoom out") }
+                        TextButton(enabled = zoom < 2.5f, onClick = { zoom += .25f }) { Text("Zoom in") }
+                    }
+                    if (siblings.isNotEmpty()) {
+                        Text("Related views in ${selectedCut.group}", style = MaterialTheme.typography.labelMedium)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            siblings.forEach { sibling ->
+                                val sibView = sibling.illustrations.firstOrNull()?.view?.label ?: "View"
+                                AssistChip(onClick = { selected = sibling.id; zoom = 1f },
+                                    label = { Text("${sibling.name} · $sibView") })
+                            }
+                        }
+                    }
+                    Text("Source · ${illustration.source}", style = MaterialTheme.typography.bodySmall)
+                    Text("Source geometry and archive label retained without invented cut names or views.",
+                        style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = {
+                        favorites = if (selectedCut.id in favorites) favorites - selectedCut.id else favorites + selectedCut.id
+                        favoritesFile.edit().putStringSet("ids", favorites).apply()
+                    }) {
+                        Text(if (selectedCut.id in favorites) "Remove favorite" else "Add to favorites")
+                    }
                 }
-                Row {
-                    TextButton(enabled = zoom > 1f, onClick = { zoom -= .25f }) { Text("Zoom out") }
-                    TextButton(enabled = zoom < 2.5f, onClick = { zoom += .25f }) { Text("Zoom in") }
-                }
-                Text("Source · ${illustration.source}", style = MaterialTheme.typography.bodySmall)
-                Text("Source geometry and archive label retained without invented cut names or views.",
-                    style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = {
-                    favorites = if (selectedCut.id in favorites) favorites - selectedCut.id else favorites + selectedCut.id
-                    favoritesFile.edit().putStringSet("ids", favorites).apply()
-                }) {
-                    Text(if (selectedCut.id in favorites) "Remove favorite" else "Add to favorites")
-                }
-            }
-        }, confirmButton = { TextButton(onClick = { selected = null }) { Text("Close") } })
+            }, confirmButton = { TextButton(onClick = { selected = null }) { Text("Close") } })
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
-            OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            OutlinedTextField(query, { query = it; if (it.isNotBlank()) selectedGroup = null }, singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
                 label = { Text("Search source names, shape families or cutting styles") })
         }
         item {
+            if (references.orEmpty().isNotEmpty()) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(groupedMode && selectedGroup == null, { groupedMode = true; selectedGroup = null },
+                        label = { Text("Grouped") })
+                    FilterChip(!groupedMode || selectedGroup != null, { groupedMode = false },
+                        label = { Text("Drawings") })
+                    FilterChip(favoritesOnly, { favoritesOnly = !favoritesOnly; if (favoritesOnly) groupedMode = false },
+                        label = { Text("Favorites") })
+                    if (selectedGroup != null) {
+                        InputChip(true, { selectedGroup = null; groupedMode = true },
+                            label = { Text("$selectedGroup  ×") })
+                    }
+                }
+            }
             if (availableViews.isNotEmpty()) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(favoritesOnly, { favoritesOnly = !favoritesOnly }, label = { Text("Favorites") })
                     FilterChip(viewFilter == null, { viewFilter = null }, label = { Text("All views") })
                     availableViews.forEach { view ->
-                        FilterChip(viewFilter == view, { viewFilter = view }, label = { Text(view.label) })
+                        FilterChip(viewFilter == view, { viewFilter = view; groupedMode = false },
+                            label = { Text(view.label) })
                     }
                 }
             }
@@ -293,7 +391,8 @@ internal fun CutLibrary(initial: String) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(familyFilter == null, { familyFilter = null }, label = { Text("All shapes") })
                     availableFamilies.forEach { family ->
-                        FilterChip(familyFilter == family, { familyFilter = family }, label = { Text(family.name) })
+                        FilterChip(familyFilter == family, { familyFilter = family; groupedMode = false },
+                            label = { Text(family.name) })
                     }
                 }
             }
@@ -301,22 +400,36 @@ internal fun CutLibrary(initial: String) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(styleFilter == null, { styleFilter = null }, label = { Text("All styles") })
                     availableStyles.forEach { style ->
-                        FilterChip(styleFilter == style, { styleFilter = style }, label = { Text(style.name) })
+                        FilterChip(styleFilter == style, { styleFilter = style; groupedMode = false },
+                            label = { Text(style.name) })
                     }
                 }
             }
             Text(when {
                 references == null -> "Loading source artwork"
                 references.orEmpty().isEmpty() -> "Source cut artwork is available in the private build. Standard builds use outline measurement schematics in the weight estimator."
+                showGroups -> "${groupSummaries.size} source groups · ${filtered.size} unique drawings (tap a group to browse; source archive labels retained)"
                 else -> "${filtered.size} drawings · source archive labels retained (not individually verified cut names)"
             }, style = MaterialTheme.typography.bodySmall)
         }
-        items(filtered, key = CutReference::id) { cut ->
-            val illustration = cut.illustrations.first()
-            OutlinedCard(onClick = { selected = cut.id }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(cut.name) },
-                    leadingContent = { ReferenceIllustration(cut, illustration, Modifier.size(54.dp), thumbnail = true) },
-                    supportingContent = { Text("${cut.group} · ${cut.style.name} · ${illustration.view.label}") })
+        if (showGroups) {
+            items(groupSummaries, key = { it.first }) { (groupName, count, rep) ->
+                OutlinedCard(onClick = { selectedGroup = groupName; groupedMode = false }, modifier = Modifier.fillMaxWidth()) {
+                    ListItem(
+                        headlineContent = { Text(groupName) },
+                        leadingContent = { ReferenceIllustration(rep, rep.illustrations.first(), Modifier.size(54.dp), thumbnail = true) },
+                        supportingContent = { Text("$count unique drawings · ${rep.family.name} · ${rep.style.name}") }
+                    )
+                }
+            }
+        } else {
+            items(filtered, key = CutReference::id) { cut ->
+                val illustration = cut.illustrations.first()
+                OutlinedCard(onClick = { selected = cut.id }, modifier = Modifier.fillMaxWidth()) {
+                    ListItem(headlineContent = { Text(cut.name) },
+                        leadingContent = { ReferenceIllustration(cut, illustration, Modifier.size(54.dp), thumbnail = true) },
+                        supportingContent = { Text("${cut.group} · ${cut.style.name} · ${illustration.view.label}") })
+                }
             }
         }
     }

@@ -2,6 +2,10 @@ package com.roshanravan.mineralatlas
 
 import android.os.Bundle
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -193,7 +197,6 @@ internal fun IdentificationScreen(
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
                 Text(mode.heading, style = MaterialTheme.typography.titleLarge)
-                DictionaryLink("Refractive index")
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     IdentifyMode.entries.forEach { option ->
@@ -353,15 +356,46 @@ private fun CriteriaField(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FilterChip(selected.isEmpty(), { onChange(name, "") }, { Text("Unknown") })
             displayed.forEach { option ->
-                FilterChip(option in selected, {
-                    val values = if (option in selected) selected - option
-                    else if (property == Diagnostic.Color || property in laboratoryProperties) selected + option else listOf(option)
-                    onChange(name, values.joinToString(","))
-                }, { Text(if (option == "amorphous") "Amorphous (structural category)"
-                    else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) })
+                val swatch = if (property == Diagnostic.Color || property == Diagnostic.Streak) identificationColorSwatch(option) else null
+                FilterChip(
+                    selected = option in selected,
+                    onClick = {
+                        val values = if (option in selected) selected - option
+                        else if (property == Diagnostic.Color || property in laboratoryProperties) selected + option else listOf(option)
+                        onChange(name, values.joinToString(","))
+                    },
+                    label = { Text(if (option == "amorphous") "Amorphous (structural category)"
+                        else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) },
+                    leadingIcon = swatch?.let { color ->
+                        {
+                            Box(
+                                Modifier.size(14.dp)
+                                    .background(color, CircleShape)
+                                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                            )
+                        }
+                    }
+                )
             }
         }
     }
+}
+
+private fun identificationColorSwatch(name: String): Color? = when (normalizeQuery(name)) {
+    "black" -> Color(0xFF1A1A1A)
+    "blue" -> Color(0xFF2B6CB0)
+    "brown" -> Color(0xFF8B5A2B)
+    "colorless" -> Color(0xFFF5F8FA)
+    "gray", "grey" -> Color(0xFF8A949E)
+    "green" -> Color(0xFF2F855A)
+    "orange" -> Color(0xFFDD6B20)
+    "pink" -> Color(0xFFED64A6)
+    "purple" -> Color(0xFF805AD5)
+    "red" -> Color(0xFFC53030)
+    "violet" -> Color(0xFF6B46C1)
+    "white" -> Color(0xFFFFFFFF)
+    "yellow" -> Color(0xFFECC94B)
+    else -> null
 }
 
 @Composable

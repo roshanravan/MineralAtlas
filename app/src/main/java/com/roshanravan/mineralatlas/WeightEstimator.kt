@@ -289,6 +289,37 @@ internal fun readEstimatorGems(lines: Sequence<String>): List<EstimatorGem> = li
     require(entries.map { normalizeQuery(it.name) }.distinct().size == entries.size)
 }
 
+internal fun enrichEstimatorGemsFromAtlas(gems: List<EstimatorGem>, atlas: AtlasData): List<EstimatorGem> {
+    val ready = atlas as? AtlasData.Ready ?: return gems
+    val byKey = mutableMapOf<String, MutableList<AtlasMaterial>>()
+    ready.materials.forEach { material ->
+        if (AtlasNumber.SG !in material.numbers) return@forEach
+        val keys = (listOfNotNull(material.name, material.profileName) + material.aliases)
+            .map(::normalizeQuery).filter(String::isNotBlank).distinct()
+        keys.forEach { key -> byKey.getOrPut(key) { mutableListOf() }.add(material) }
+    }
+    return gems.map { gem ->
+        if (gem.sg != null) return@map gem
+        val candidates = (listOf(gem.name) + gem.aliases + listOfNotNull(gem.species))
+            .map(::normalizeQuery)
+            .firstNotNullOfOrNull { key -> byKey[key]?.firstOrNull() }
+            ?: return@map gem
+        val sg = candidates.numbers[AtlasNumber.SG] ?: return@map gem
+        gem.copy(
+            sg = sg,
+            source = GemSource(
+                title = "${ready.source} · Chart ${candidates.chart}, row ${candidates.row}",
+                author = "Gemological Institute of America",
+                date = "1992",
+                url = "",
+                applies = "Specific gravity (${candidates.name})",
+                verification = "Local private GIA Chart reference",
+                limitations = "Documented chart SG range for ${candidates.name}; midpoint is used as the representative starting value."
+            )
+        )
+    }
+}
+
 internal val weightMethodSources = mapOf(
     WeightMethod.Published to GemSource("Estimating Weights of Mounted Colored Stones", "Charles I. Carmona",
         "Fall 1998", CARMONA, "Outline coefficients and profile-adjustment method", "Published empirical model",

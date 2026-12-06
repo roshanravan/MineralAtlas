@@ -95,24 +95,41 @@ internal fun WeightWorkflow(repository: ScienceRepository, open: (Long) -> Unit,
     var mode by rememberSaveable(initial) { mutableStateOf(initial) }
     val header: @Composable ColumnScope.() -> Unit = {
         ToolChoice("Weight workflow", WeightMode.entries, mode, { it.label }) { mode = it }
+        Text(when (mode) {
+            WeightMode.Forward -> "Forward mode · estimate carat weight from measured dimensions and SG."
+            WeightMode.Reverse -> "Reverse mode · estimate overall dimensions (L×W×D) or a missing axis from target carat weight."
+            WeightMode.Calibrated -> "Calibrated reference · browse published size-to-weight appraisal tables."
+        }, style = MaterialTheme.typography.bodySmall)
     }
     when (mode) {
         WeightMode.Forward -> ProfessionalWeightTool(repository, open, cabochonOnly, onCutReference, header)
-        WeightMode.Reverse -> ReverseWeightTool(repository, open, header)
+        WeightMode.Reverse -> ReverseWeightTool(repository, open, cabochonOnly, header)
         WeightMode.Calibrated -> CalibratedWeightTool(header)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ReverseWeightTool(repository: ScienceRepository, open: (Long) -> Unit, header: @Composable ColumnScope.() -> Unit) {
-    var requestedCut by rememberSaveable { mutableStateOf(EstimatorCut.Oval) }
+private fun ReverseWeightTool(
+    repository: ScienceRepository,
+    open: (Long) -> Unit,
+    initialCabochonOnly: Boolean,
+    header: @Composable ColumnScope.() -> Unit
+) {
+    var cabochonOnly by rememberSaveable(initialCabochonOnly) { mutableStateOf(initialCabochonOnly) }
+    var requestedCut by rememberSaveable(initialCabochonOnly) {
+        mutableStateOf(if (initialCabochonOnly) EstimatorCut.OvalCab else EstimatorCut.Oval)
+    }
     var materialName by rememberSaveable { mutableStateOf("") }
     var customMaterial by rememberSaveable { mutableStateOf("") }
     var materialQuery by rememberSaveable { mutableStateOf("") }
+    var pinnedComparisons by rememberSaveable { mutableStateOf(listOf<String>()) }
     val context = LocalContext.current
-    val materials = remember(context) { context.resources.openRawResource(R.raw.estimator_gems_v1)
+    val baseMaterials = remember(context) { context.resources.openRawResource(R.raw.estimator_gems_v1)
         .bufferedReader().use { readEstimatorGems(it.lineSequence()) } }
+    val materials by produceState(baseMaterials, repository, baseMaterials) {
+        value = withContext(Dispatchers.IO) { enrichEstimatorGemsFromAtlas(baseMaterials, repository.gemPropertyAtlas) }
+    }
     val material = materials.firstOrNull { it.name == materialName }
     val diamond = material?.species.equals("Diamond", ignoreCase = true)
     val cut = when {
@@ -215,12 +232,30 @@ private fun ReverseWeightTool(repository: ScienceRepository, open: (Long) -> Uni
                 label = { Text("Custom material name (optional)") })
         }
         material?.let { picked ->
-            Text(picked.source?.let { "Representative SG · ${picked.sg?.display()} (${it.title})" }
-                ?: "Verified SG unavailable for ${picked.name}. Enter a measured SG.",
+            val rep = picked.sg?.let { decimal((it.low + it.high) / 2) }
+            Text(picked.source?.let {
+                "Documented SG range: ${picked.sg?.display()} · Representative value: $rep (${it.title})"
+            } ?: "Verified SG unavailable for ${picked.name}. Enter a measured SG.",
                 style = MaterialTheme.typography.bodySmall)
         }
-        val permittedCuts = if (diamond) listOf(EstimatorCut.Round, EstimatorCut.Oval)
-            else EstimatorCut.entries.filter { it.method !in setOf(WeightMethod.Unverified, WeightMethod.AppraisalDiamond) }
+        if (initialCabochonOnly) {
+            FilterChip(cabochonOnly, {
+                cabochonOnly = !cabochonOnly
+                if (cabochonOnly && requestedCut.style != CutStyle.Cabochon) requestedCut = EstimatorCut.OvalCab
+            }, { Text(if (cabochonOnly) "Cabochon cuts only" else "All calculable shapes") })
+        }
+        val permittedCuts = when {
+            diamond && !cabochonOnly -> listOf(EstimatorCut.Round, EstimatorCut.Oval)
+            cabochonOnly -> EstimatorCut.entries.filter {
+                it.style == CutStyle.Cabochon && it.method != WeightMethod.Unverified
+            }
+            else -> EstimatorCut.entries.filter {
+                it.method !in setOf(WeightMethod.Unverified, WeightMethod.AppraisalDiamond)
+            }
+        }
+        if (requestedCut !in permittedCuts && permittedCuts.isNotEmpty()) {
+            requestedCut = permittedCuts.first()
+        }
         ToolChoice("Shape and cutting style", permittedCuts, requestedCut, {
             when {
                 diamond && it == EstimatorCut.Round -> EstimatorCut.DiamondRound.label
@@ -364,6 +399,13 @@ private fun ReverseWeightTool(repository: ScienceRepository, open: (Long) -> Uni
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     CopyValue(summaryLine)
+                    TextButton(enabled = pinnedComparisons.size < 4, onClick = {
+                        val label = materialName.ifBlank { customMaterial.trim().ifBlank { "Manual SG $gravity" } }
+                        val dims = if (cut.diameterBased) "${decimal(solved.length, 2)} mm dia × ${decimal(solved.depth, 2)} mm"
+                            else "${decimal(solved.length, 2)} × ${decimal(solved.width, 2)} × ${decimal(solved.depth, 2)} mm"
+                        val entry = "$label · ${cut.label} · ${decimal(ct!!, 2)} ct → $dims"
+                        if (entry !in pinnedComparisons) pinnedComparisons = pinnedComparisons + entry
+                    }) { Text("Pin to compare") }
                     TextButton(enabled = !savedNotice, onClick = {
                         val time = System.currentTimeMillis()
                         val displayMaterial = materialName.ifBlank { customMaterial.trim() }
@@ -394,6 +436,19 @@ private fun ReverseWeightTool(repository: ScienceRepository, open: (Long) -> Uni
                 style = MaterialTheme.typography.bodySmall)
         }
 
+        if (pinnedComparisons.isNotEmpty()) {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Material dimension comparison", style = MaterialTheme.typography.titleSmall)
+                        TextButton(onClick = { pinnedComparisons = emptyList() }) { Text("Clear") }
+                    }
+                    pinnedComparisons.forEach { row ->
+                        Text("• $row", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
         Text("Estimated dimensions are model-based approximations from assumed proportions, specific gravity and formula coefficients—not exact physical measurements.",
             style = MaterialTheme.typography.bodySmall)
         DictionaryLink("Carat")
@@ -495,6 +550,7 @@ internal fun RingSizeTool() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
     val data = rememberProfessionalData()
@@ -511,7 +567,18 @@ private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
             modifier = Modifier.fillMaxWidth())
         Text("Reported appraisal references · values apply to the stated table conditions.")
         if (data == null) Text("The supplied appraisal tables are available in the private build.")
-        else Text("${rows.size} reference rows")
+        else {
+            Text("${rows.size} reference rows")
+            val shapes = remember(rows) { rows.map { it.shape }.distinct().take(3) }
+            if (shapes.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    shapes.forEach { shape ->
+                        val nice = shape.replaceFirstChar { it.uppercase() }
+                        CutReferenceLink(shape, label = "$nice drawings")
+                    }
+                }
+            }
+        }
         rows.drop(page * 20).take(20).forEach { row ->
             Column {
                 Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)

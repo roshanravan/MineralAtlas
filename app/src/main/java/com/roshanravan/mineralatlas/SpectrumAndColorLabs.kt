@@ -243,6 +243,17 @@ internal data class GemColorContext(
     }
 }
 
+internal val commonGemstoneColorKeys = setOf(
+    "diamond", "ruby", "sapphire", "corundum", "emerald", "aquamarine", "beryl",
+    "spinel", "garnet", "almandine garnet", "pyrope", "spessartite", "demantoid",
+    "tourmaline", "quartz", "amethyst", "citrine", "tanzanite", "zoisite",
+    "alexandrite", "chrysoberyl", "opal", "topaz", "zircon", "peridot",
+    "jadeite", "nephrite", "kunzite", "spodumene", "morganite", "turquoise", "pearl", "iolite"
+)
+
+internal fun isCommonGemstoneContext(name: String): Boolean =
+    dictionaryKey(name) in commonGemstoneColorKeys
+
 internal fun buildGemColorContexts(
     foundation: FoundationCatalog,
     atlas: AtlasData,
@@ -349,25 +360,27 @@ internal fun buildGemColorContexts(
         }
     }
 
-    // Add distinct identification-evidence varieties/species that carry color/absorption/pleochroism/fluorescence
-    // and were not already covered as an Atlas row (e.g., Alexandrite, Color-change sapphire, Kunzite, Ruby)
+    // Add distinct identification-evidence varieties/species that carry meaningful color/spectral/optical data
+    // (exclude records whose only optical field is Pleochroism=none with no color, absorption, or fluorescence)
     identification.filter { it.gemReference || it.additional.isNotEmpty() }.forEach { rec ->
         val key = dictionaryKey(rec.mineral.name)
         if (key in coveredKeys) return@forEach
         val colors = rec.references(Diagnostic.Color).flatMap { it.terms }.distinct().sorted()
         val (recAbs, recOptics, recSources) = opticalFromRecords(listOf(rec))
-        if (colors.isEmpty() && recAbs.isEmpty() && recOptics.isEmpty()) return@forEach
+        val meaningfulOptics = recOptics.filterNot { it.equals("Pleochroism: none", ignoreCase = true) }
+        val isColorChange = rec.mineral.name.contains("color-change", ignoreCase = true) ||
+            rec.mineral.name.equals("Alexandrite", ignoreCase = true)
+        if (colors.isEmpty() && recAbs.isEmpty() && meaningfulOptics.isEmpty() && !isColorChange) return@forEach
         val foundationEntity = foundationByName[key]
         val fId = foundationEntity?.id
         val fAgents = fId?.let(::foundationAgentSummary).orEmpty()
         val fAbs = fId?.let(::foundationAbsorption).orEmpty()
         val fNotes = fId?.let(::foundationStudyNote).orEmpty()
         val phenom = buildList {
-            if (rec.mineral.name.contains("color-change", ignoreCase = true) ||
-                rec.mineral.name.equals("Alexandrite", ignoreCase = true)) {
+            if (isColorChange) {
                 add("Color-change variety documented in local laboratory reference")
             }
-            addAll(recOptics)
+            addAll(meaningfulOptics)
         }.distinct()
         coveredKeys += key
         contexts += GemColorContext(
@@ -420,7 +433,10 @@ internal fun buildGemColorContexts(
         )
     }
 
-    return contexts.sortedBy { dictionaryKey(it.name) }
+    return contexts.sortedWith(
+        compareBy<GemColorContext> { !isCommonGemstoneContext(it.name) }
+            .thenBy { dictionaryKey(it.name) }
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -437,6 +453,7 @@ internal fun ColorLab(
     var pins by rememberSaveable { mutableStateOf(floatArrayOf()) }
     var selectedId by rememberSaveable { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
+    var commonOnly by rememberSaveable { mutableStateOf(false) }
     val contexts by produceState<List<GemColorContext>?>(null, repository) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             buildGemColorContexts(
@@ -447,7 +464,9 @@ internal fun ColorLab(
         }
     }
     val allContexts = contexts.orEmpty()
-    val matches = remember(allContexts, query) { allContexts.filter { it.matches(query) } }
+    val matches = remember(allContexts, query, commonOnly) {
+        allContexts.filter { (!commonOnly || isCommonGemstoneContext(it.name)) && it.matches(query) }
+    }
 
     val modifiers = listOf("Red","Orange","Yellow","Yellowish green","Green","Bluish green",
         "Greenish blue","Blue","Violet","Purplish violet","Purple","Purplish red")
@@ -492,9 +511,16 @@ internal fun ColorLab(
         DictionaryLink("Saturation")
     }
     HorizontalDivider()
-    Text("Gemstone color context (optional)", style = MaterialTheme.typography.titleMedium)
+    Text("Gemstone scientific color context (optional)", style = MaterialTheme.typography.titleMedium)
+    Text("General Hue, Tone and Saturation controls above operate independently. Select a gemstone below to inspect sourced hues, absorption, fluorescence and pleochroism.",
+        style = MaterialTheme.typography.bodySmall)
     OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
         label = { Text("Search gemstone contexts, hues, or optical features") })
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(!commonOnly, { commonOnly = false }, { Text("All (${allContexts.size})") })
+        FilterChip(commonOnly, { commonOnly = true },
+            { Text("Common gemstones (${allContexts.count { isCommonGemstoneContext(it.name) }})") })
+    }
     Text(when {
         contexts == null -> "Loading local gemstone color contexts…"
         repository.gemPropertyAtlas !is AtlasData.Ready ->

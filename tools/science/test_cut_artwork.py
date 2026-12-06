@@ -173,6 +173,37 @@ class CutArtworkPipelineTest(unittest.TestCase):
             self.assertEqual(summary["accepted_render_checks"], 2)
             self.assertEqual(summary["failed_or_held"], 0)
 
+    def test_anomaly_classification_rules_and_manifest_only(self):
+        self.assertEqual(cut_art.classify_view([{"source_view": "", "source_subgroup": "Both"}], False), "Combined")
+        self.assertEqual(cut_art.classify_view([{"source_view": "Single", "source_subgroup": "Single"}], False), "Unknown")
+        self.assertEqual(cut_art.classify_view([{"source_view": "", "source_subgroup": ""}], True), "Combined")
+        self.assertEqual(
+            cut_art.classify_family_and_group([{"source_family": "Unclassified EPS", "family_label": "Unclassified EPS"}], True),
+            ("Custom", "Reference sheets (EPS)", "Other"),
+        )
+        self.assertEqual(
+            cut_art.classify_family_and_group([
+                {"source_family": "Old Cuts", "family_label": "Old Cuts"},
+                {"source_family": "Round", "family_label": "Round"},
+                {"source_family": "RdBrill", "family_label": "Round brilliant"},
+            ], False),
+            ("Round", "Round · Old Cuts", "Historic"),
+        )
+        self.assertEqual(
+            cut_art.classify_family_and_group([
+                {"source_family": "Cushion", "family_label": "Cushion"},
+                {"source_family": "Old Cuts", "family_label": "Old Cuts"},
+            ], False),
+            ("Cushion", "Old Cuts · Cushion", "Historic"),
+        )
+        self.assertEqual(
+            cut_art.classify_family_and_group([
+                {"source_family": "Shield", "family_label": "Shield"},
+                {"source_family": "Step", "family_label": "Step cuts"},
+            ], False),
+            ("Shield", "Shield · Step", "Step"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

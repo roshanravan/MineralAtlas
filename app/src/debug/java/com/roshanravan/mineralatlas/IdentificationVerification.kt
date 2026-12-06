@@ -106,14 +106,33 @@ class IdentificationVerification : Instrumentation() {
                 sectionPrefs.edit { clear() }
                 val cuts = loadCutManifest(targetContext)
                 check(cuts.size == 2301) { "Expected 2301 cut manifest entries, got ${cuts.size}" }
+                check(cuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" })
+                check(cuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
                 check(matchingCutReferences(cuts, "Round").isNotEmpty())
                 check(matchingCutReferences(cuts, "Emerald").isNotEmpty())
                 check(matchingCutReferences(cuts, "OldEuropean").isNotEmpty())
+                check(matchingCutReferences(cuts, "rectangular").isNotEmpty())
                 check(matchingCutReferences(cuts, "nonexistent_cut_term_xyz").isEmpty())
+                val rawGems = targetContext.resources.openRawResource(R.raw.estimator_gems_v1)
+                    .bufferedReader().use { readEstimatorGems(it.lineSequence()) }
+                val enrichedGems = enrichEstimatorGemsFromAtlas(rawGems, atlas)
+                val sourcedSgCount = enrichedGems.count { it.sg != null }
+                check(sourcedSgCount >= 110) { "Expected >= 110 enriched SG materials, got $sourcedSgCount" }
                 val colorContexts = buildGemColorContexts(repository.foundation, atlas, records)
-                check(colorContexts.size >= 120) { "Expected >= 120 color contexts, got ${colorContexts.size}" }
+                check(colorContexts.size >= 126) { "Expected >= 126 color contexts, got ${colorContexts.size}" }
                 val rubyColor = requireNotNull(colorContexts.firstOrNull { it.name.equals("Ruby", true) })
                 check(rubyColor.coloringAgents.isNotEmpty() && rubyColor.absorption.isNotEmpty())
+                // Verify laboratory diagnostic criteria actively score real private records
+                val labAbs = identify(records, mapOf(
+                    Diagnostic.Absorption to terms("653.5 nm"),
+                    Diagnostic.Pleochroism to terms("moderate")
+                ), false, IdentifyMode.Gemology)
+                check(labAbs.any { it.record.mineral.name.equals("Zircon", true) && it.matches >= 1 })
+                val labDisp = identify(records, mapOf(
+                    Diagnostic.Dispersion to reading(0.044, tolerance = 0.002),
+                    Diagnostic.Refraction to terms("single refraction")
+                ), false, IdentifyMode.Gemology)
+                check(labDisp.any { it.record.mineral.name.equals("Diamond", true) && it.matches >= 2 })
                 val reverseDiamond = solveWeightDimensionsDetailed(
                     EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
                     WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 0.0), 1.0, 0.60
@@ -127,9 +146,13 @@ class IdentificationVerification : Instrumentation() {
                     .put("pinPreferenceMigrationAndPersistence", true)
                     .put("newSharedPreferencesPersistence", true)
                     .put("cutManifestEntries", cuts.size)
+                    .put("cutUnknownViewCount", cuts.count { it.illustrations.first().view == CutView.Unknown })
+                    .put("cutGroupCount", cuts.map { it.group }.distinct().size)
                     .put("cutRoundMatches", matchingCutReferences(cuts, "Round").size)
                     .put("cutEmeraldMatches", matchingCutReferences(cuts, "Emerald").size)
+                    .put("enrichedEstimatorSgCount", sourcedSgCount)
                     .put("colorContextCount", colorContexts.size)
+                    .put("labDiagnosticCriteriaVerified", true)
                     .put("reverseDiamondDiameterMm", reverseDiamond.spec.length)
                     .put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
                     .put("legacyCandidates", records.count { it.mineral.id > 0 })

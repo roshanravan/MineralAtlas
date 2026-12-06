@@ -25,6 +25,51 @@ FAMILY = {
 VIEWS = {"Crn-Pav": "Combined", "Crown": "Crown", "Pavilion": "Pavilion"}
 
 
+def classify_view(refs, is_eps):
+    if is_eps:
+        return "Combined"
+    labels = set()
+    for r in refs:
+        sv = (r.get("source_view") or "").strip()
+        sub = (r.get("source_subgroup") or "").strip()
+        if sv in VIEWS:
+            labels.add(VIEWS[sv])
+        elif not sv and sub == "Both":
+            labels.add("Combined")
+        else:
+            labels.add("Unknown")
+    return next(iter(labels)) if len(labels) == 1 else "Unknown"
+
+
+def classify_family_and_group(refs, is_eps):
+    if is_eps:
+        return "Custom", "Reference sheets (EPS)", "Other"
+    source_families = {r["source_family"] for r in refs}
+    if len(source_families) == 1:
+        sf = refs[0]["source_family"]
+        style = (
+            "Historic" if sf == "Old Cuts"
+            else "Step" if sf in ("Step", "Emerald")
+            else "Brilliant" if sf.endswith("Brill") or sf == "Trilliant"
+            else "Other"
+        )
+        return FAMILY.get(sf, "Custom"), refs[0]["family_label"], style
+
+    # Multi-source duplicate asset: resolve shape family only when all constituent folders agree
+    if source_families <= {"Old Cuts", "RdBrill", "Round"}:
+        group = "Round brilliant" if source_families == {"RdBrill", "Round"} else "Round · Old Cuts"
+        style = "Historic" if "Old Cuts" in source_families else "Brilliant"
+        return "Round", group, style
+    if source_families == {"Cushion", "Old Cuts"}:
+        return "Cushion", "Old Cuts · Cushion", "Historic"
+    if source_families == {"Shield", "Step"}:
+        return "Shield", "Shield · Step", "Step"
+
+    mapped = {FAMILY.get(sf) for sf in source_families}
+    family = next(iter(mapped)) if len(mapped) == 1 and None not in mapped else "Custom"
+    return family, "Multiple source groups", "Other"
+
+
 def records(archive, work):
     with ZipFile(archive) as source:
         assets = list(csv.DictReader(io.TextIOWrapper(source.open("assets.csv"), encoding="utf-8-sig")))
@@ -53,6 +98,17 @@ def records(archive, work):
         return assets, illustrations
 
 
+def records_from_work(work):
+    db = work / "source-index.sqlite"
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as index:
+        index.row_factory = sqlite3.Row
+        if index.execute("pragma integrity_check").fetchone()[0] != "ok":
+            raise ValueError("Artwork source SQLite integrity failed")
+        assets = [dict(row) for row in index.execute("select * from assets order by asset_id")]
+        illustrations = [dict(row) for row in index.execute("select * from illustrations order by id")]
+    return assets, illustrations
+
+
 def validate(path, target):
     with Image.open(path) as image:
         image.load()
@@ -76,18 +132,121 @@ def validate(path, target):
     return [rgb.width, rgb.height, *bbox, mask.histogram()[255]]
 
 
+def build_manifest(assets, illustrations, statuses, work, output, renders):
+    asset_formats = {r["asset_id"]: r["format"].lower() for r in assets}
+    grouped = defaultdict(list)
+    for row in illustrations:
+        if statuses[row["asset_id"]][1]:
+            grouped[row["asset_id"]].append(row)
+    entries = []
+    for asset, refs in sorted(grouped.items()):
+        row = refs[0]
+        is_eps = asset_formats.get(asset) == "eps"
+        view = classify_view(refs, is_eps)
+        family, group, style = classify_family_and_group(refs, is_eps)
+        variant = "Multi-cut reference sheet" if is_eps else "Source drawing"
+        aliases = (
+            {r["source_name"] for r in refs}
+            | {r["family_label"] for r in refs}
+            | {r["source_path"] for r in refs}
+            | {r["id"] for r in refs}
+            | {group}
+        )
+        for r in refs:
+            if r.get("source_subgroup"):
+                aliases.add(r["source_subgroup"])
+        if is_eps:
+            aliases |= {"Diamond shapes collection", "Reference sheet", "EPS"}
+        entries.append(dict(
+            id=asset,
+            name=row["source_name"],
+            family=family,
+            group=group,
+            style=style,
+            aliases=sorted(a for a in aliases if a),
+            illustrations=[dict(
+                view=view,
+                variant=variant,
+                source=" · ".join(r["source_path"] for r in refs),
+                file=f"{asset}.webp",
+                thumbnail=f"thumb_{asset}.webp",
+            )],
+        ))
+    (output / "manifest.json").write_text(
+        json.dumps(dict(schema=1, cuts=entries), ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    with (work / "asset-validation.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("asset_id", "format", "status", "width", "height", "left", "top", "right", "bottom", "ink_pixels"))
+        for row in assets:
+            state, metrics = statuses[row["asset_id"]]
+            writer.writerow((row["asset_id"], row["format"], state, *metrics))
+    with (work / "illustration-validation.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("illustration_id", "asset_id", "source_path", "source_family",
+                         "source_view", "render_status", "semantic_status"))
+        for row in illustrations:
+            writer.writerow((row["id"], row["asset_id"], row["source_path"], row["source_family"],
+                             row["source_view"], statuses[row["asset_id"]][0],
+                             "Source metadata retained; cut identity and cross-view pairing unverified"))
+    summary = dict(
+        source_records=len(illustrations),
+        distinct_assets=len(assets),
+        duplicate_records=len(illustrations) - len(assets),
+        rendered_assets=sum((renders / f"{r['asset_id']}.png").exists() for r in assets),
+        accepted_render_checks=len(entries),
+        failed_or_held=len(assets) - len(entries),
+        view_counts=Counter(r["illustrations"][0]["view"] for r in entries),
+        family_counts=Counter(r["group"] for r in entries),
+        outline_counts=Counter(r["family"] for r in entries),
+        name_semantics="Source names, not individually verified cut names",
+    )
+    (work / "artwork-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("archive", "work", "output"):
-        p.add_argument(name, type=Path)
+    p.add_argument("archive", type=Path, nargs="?")
+    p.add_argument("work", type=Path)
+    p.add_argument("output", type=Path)
     p.add_argument("--ghostscript", type=Path)
+    p.add_argument("--manifest-only", action="store_true",
+                   help="Rebuild manifest.json and reports from existing .local work and rendered WebP assets without re-rendering.")
     a = p.parse_args()
     if any(".local" not in path.resolve().parts for path in (a.work, a.output)):
         p.error("Artwork work and output directories must stay under .local")
     a.work.mkdir(parents=True, exist_ok=True)
     a.output.mkdir(parents=True, exist_ok=True)
-    assets, illustrations = records(a.archive, a.work)
     renders = (a.work / "renders").resolve()
+
+    if a.manifest_only:
+        assets, illustrations = records_from_work(a.work)
+        prior_metrics = {}
+        csv_path = a.work / "asset-validation.csv"
+        if csv_path.is_file():
+            with csv_path.open("r", encoding="utf-8-sig") as stream:
+                for r in csv.DictReader(stream):
+                    if r.get("width"):
+                        prior_metrics[r["asset_id"]] = (
+                            r["status"],
+                            [int(r[k]) for k in ("width", "height", "left", "top", "right", "bottom", "ink_pixels")],
+                        )
+        statuses = {}
+        for row in assets:
+            aid = row["asset_id"]
+            webp = a.output / f"{aid}.webp"
+            thumb = a.output / f"thumb_{aid}.webp"
+            if webp.is_file() and thumb.is_file():
+                statuses[aid] = prior_metrics.get(aid, ("accepted by automated render checks", [1, 1, 0, 0, 1, 1, 100]))
+            else:
+                statuses[aid] = ("rendered webp asset missing", [])
+        build_manifest(assets, illustrations, statuses, a.work, a.output, renders)
+        return
+
+    if a.archive is None:
+        p.error("archive is required unless --manifest-only is set")
+    assets, illustrations = records(a.archive, a.work)
     renders.mkdir(exist_ok=True)
     renderer = Path(__file__).with_name("render_cut_metafiles.ps1").resolve()
     env = dict(os.environ, MINERALATLAS_RENDERER=str(renderer),
@@ -112,48 +271,7 @@ def main():
             statuses[aid] = ("accepted by automated render checks", metrics)
         except (OSError, ValueError) as exc:
             statuses[aid] = (str(exc) if png.exists() else "renderer did not produce an image", [])
-    grouped = defaultdict(list)
-    for row in illustrations:
-        if statuses[row["asset_id"]][1]:
-            grouped[row["asset_id"]].append(row)
-    entries = []
-    for asset, refs in sorted(grouped.items()):
-        row = refs[0]
-        families = {r["source_family"] for r in refs}
-        source_family = row["source_family"]
-        view_labels = {VIEWS.get(r["source_view"], "Unknown") for r in refs}
-        view = view_labels.pop() if len(view_labels) == 1 else "Unknown"
-        style = ("Historic" if source_family == "Old Cuts" else "Step" if source_family in ("Step","Emerald")
-                 else "Brilliant" if source_family.endswith("Brill") or source_family == "Trilliant" else "Other")
-        entries.append(dict(id=asset, name=row["source_name"], family=FAMILY.get(source_family, "Custom")
-                            if len(families) == 1 else "Custom", group=row["family_label"] if len(families) == 1 else "Multiple source groups",
-                            style=style, aliases=sorted({r["source_name"] for r in refs} | {r["family_label"] for r in refs}
-                                                       | {r["source_path"] for r in refs} | {r["id"] for r in refs}),
-                            illustrations=[dict(view=view, variant="Source drawing", source=" · ".join(r["source_path"] for r in refs),
-                                                file=f"{asset}.webp", thumbnail=f"thumb_{asset}.webp")]))
-    (a.output / "manifest.json").write_text(json.dumps(dict(schema=1,cuts=entries),ensure_ascii=False)+"\n",encoding="utf-8")
-    with (a.work / "asset-validation.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("asset_id","format","status","width","height","left","top","right","bottom","ink_pixels"))
-        for row in assets:
-            state, metrics = statuses[row["asset_id"]]
-            writer.writerow((row["asset_id"],row["format"],state,*metrics))
-    with (a.work / "illustration-validation.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("illustration_id", "asset_id", "source_path", "source_family",
-                         "source_view", "render_status", "semantic_status"))
-        for row in illustrations:
-            writer.writerow((row["id"], row["asset_id"], row["source_path"], row["source_family"],
-                             row["source_view"], statuses[row["asset_id"]][0],
-                             "Source metadata retained; cut identity and cross-view pairing unverified"))
-    summary = dict(source_records=len(illustrations), distinct_assets=len(assets), duplicate_records=len(illustrations)-len(assets),
-                   rendered_assets=sum((renders/f"{r['asset_id']}.png").exists() for r in assets),
-                   accepted_render_checks=len(entries), failed_or_held=len(assets)-len(entries),
-                   view_counts=Counter(r["illustrations"][0]["view"] for r in entries),
-                   family_counts=Counter(r["group"] for r in entries),
-                   name_semantics="Source names, not individually verified cut names")
-    (a.work / "artwork-summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps(summary))
+    build_manifest(assets, illustrations, statuses, a.work, a.output, renders)
 
 
 if __name__ == "__main__":

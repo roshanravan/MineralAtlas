@@ -141,5 +141,55 @@ class CutLibraryTest {
         assertEquals(2, standardContexts.size)
         assertTrue(standardContexts.any { it.name == "Ruby" && it.matches("chromium") })
         assertTrue(standardContexts.any { it.name == "Aquamarine" && it.matches("iron") })
+
+        // Pleochroism=none alone without color/absorption/fluorescence must NOT pollute color contexts
+        val noiseOnly = listOf(
+            IdentificationRecord(
+                mineral = MineralSummary(-99L, "NoiseOnlyGem", null, null),
+                fields = emptyMap(),
+                additional = mapOf(
+                    Diagnostic.Pleochroism to listOf(RecordedProperty("none", "GIA Lab Manual"))
+                ),
+                gemReference = true
+            )
+        )
+        val filteredContexts = buildGemColorContexts(foundation, AtlasData.Unavailable, noiseOnly)
+        assertTrue(filteredContexts.none { it.name == "NoiseOnlyGem" })
+    }
+
+    @Test fun siblingViewsGroupOrderingAndAtlasSgEnrichmentWorkCleanly() {
+        val cuts = validateCutManifest(1, listOf(
+            RawCutEntry("a1", "SqBrill64", "Square", "Brilliant", listOf("SqBrill64"), "Square brilliant",
+                listOf(RawCutIllustration("Combined", "Source drawing", "SqBrill/Crn-Pav/SqBrill64.wmf", "a1.webp", "thumb_a1.webp"))),
+            RawCutEntry("a2", "SqBrill64Crn", "Square", "Brilliant", listOf("SqBrill64Crn"), "Square brilliant",
+                listOf(RawCutIllustration("Crown", "Source drawing", "SqBrill/Crown/SqBrill64Crn.wmf", "a2.webp", "thumb_a2.webp"))),
+            RawCutEntry("a3", "SqBrill64Pav", "Square", "Brilliant", listOf("SqBrill64Pav"), "Square brilliant",
+                listOf(RawCutIllustration("Pavilion", "Source drawing", "SqBrill/Pavilion/SqBrill64Pav.wmf", "a3.webp", "thumb_a3.webp")))
+        ))
+        assertEquals("sqbrill64", cutStemKey("SqBrill64Crn"))
+        assertEquals(2, relatedCutViews(cuts, cuts[0]).size)
+        assertEquals("Rectangle", resolveCutSearchQuery("rectangular"))
+        assertEquals("Emerald", resolveCutSearchQuery("Emerald cut"))
+        assertEquals("Round brilliant", sortCutGroupNames(listOf("Bead", "Round brilliant", "Emerald")).first())
+
+        val rawGems = listOf(
+            EstimatorGem("Ruby", "Corundum", "Ruby", GemMaterial.Natural, Interval(3.95, 4.05),
+                GemSource("GIA", "GIA", "2020", "", "SG", "Verified", ""), emptyList()),
+            EstimatorGem("Chrysoberyl", "Chrysoberyl", null, GemMaterial.Natural, null, null, emptyList())
+        )
+        val atlas = AtlasData.Ready("GIA Charts A & B", listOf(
+            AtlasMaterial("A-5", "Chrysoberyl", "Chrysoberyl", emptyList(),
+                mapOf(AtlasNumber.SG to Interval(3.71, 3.75)), emptyMap(), emptyMap(), emptyList()),
+            AtlasMaterial("A-6", "Ruby", "Corundum", emptyList(),
+                mapOf(AtlasNumber.SG to Interval(3.90, 4.10)), emptyMap(), emptyMap(), emptyList())
+        ))
+        val enriched = enrichEstimatorGemsFromAtlas(rawGems, atlas)
+        // Existing public SG preserved unchanged
+        assertEquals(Interval(3.95, 4.05), enriched[0].sg)
+        // Missing SG enriched from local GIA Atlas with provenance
+        assertEquals(Interval(3.71, 3.75), enriched[1].sg)
+        assertTrue(enriched[1].source?.title?.contains("Chart A, row 5") == true)
+        // Standard build (AtlasData.Unavailable) leaves catalog untouched
+        assertNull(enrichEstimatorGemsFromAtlas(rawGems, AtlasData.Unavailable)[1].sg)
     }
 }

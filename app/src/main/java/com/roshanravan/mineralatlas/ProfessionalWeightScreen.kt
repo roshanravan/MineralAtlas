@@ -67,8 +67,13 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit, header: @Composable ColumnScope.() -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val catalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
+    val baseCatalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
         .bufferedReader().use { readEstimatorGems(it.lineSequence()) } }
+    val catalog by produceState(baseCatalog, repository, baseCatalog) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            enrichEstimatorGemsFromAtlas(baseCatalog, repository.gemPropertyAtlas)
+        }
+    }
     val storage = remember(context) { LocalWeightHistory(context) }
     var history by remember { mutableStateOf(storage.read()) }
     var favorites by remember { mutableStateOf(storage.names("favorites_v1")) }
@@ -170,7 +175,10 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
         gem?.let { material ->
             Text(listOfNotNull(material.species, material.variety?.takeUnless { it == material.name },
                 material.material.label).joinToString(" · "))
-            Text(material.source?.let { "${material.sg?.display()} SG · ${it.title}" } ?: "Verified SG unavailable. Enter a measured value.")
+            Text(material.source?.let {
+                val rep = material.sg?.let { range -> decimal((range.low + range.high) / 2) }.orEmpty()
+                "Documented SG ${material.sg?.display()} · representative $rep · ${it.title}"
+            } ?: "Verified SG unavailable. Enter a measured value.", style = MaterialTheme.typography.bodySmall)
             material.species?.let { MineralReferenceLink(repository, it, onOpen) }
         }
         OutlinedButton(onClick = { page = "cut" }) { Text("Cut · ${cut.label}") }
@@ -331,7 +339,9 @@ private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back:
                     containerColor = if (cut == selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(8.dp)) {
                         Text(cut.label, style = MaterialTheme.typography.titleSmall)
-                        Text(if (cut == selected) "Selected · ${cut.method.label}" else cut.method.label,
+                        val methodTag = if (cut.method == WeightMethod.Unverified) "Reference only · no calculation formula"
+                            else cut.method.label
+                        Text(if (cut == selected) "Selected · $methodTag" else methodTag,
                             style = MaterialTheme.typography.labelSmall)
                     }
                 }

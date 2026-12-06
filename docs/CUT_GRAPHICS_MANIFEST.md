@@ -27,8 +27,11 @@ Each `illustrations` element provides:
 - `file`: PNG or WebP basename immediately below `assets/cuts/`, matching `[A-Za-z0-9_-]+\.(png|webp)` with decoded dimensions at most `4096 × 4096` pixels.
 - `thumbnail`: optional PNG or WebP thumbnail basename immediately below `assets/cuts/` (defaults to `file` when omitted; generated at 160 px max dimension in the private pipeline).
 
-## Isolation and standard-build behavior
+## Isolation, anomaly accounting, and browsing
 
 - Original WMF/EPS source files, SQLite source indices, and rendered private WebP assets never ship in Git or in the standard APK. CI verifies that `assets/cuts/` is absent from the standard debug APK.
-- In private builds, `CutLibrary` displays only the views, shape families, and cutting styles actually present in `manifest.json`, supports favorites (`cut_artwork_favorites`) and zoom, and hides cross-screen `CutReferenceLink` buttons unless at least one matching drawing exists.
+- Private archive totals (`2,439` source records → `2,301` unique byte-addressed assets, `138` duplicate records, `0` render failures):
+  - Views: `1,135` `Combined` (including `4` multi-cut EPS reference sheets and `3` `Bead/Both` paired drawings), `630` `Crown`, `512` `Pavilion`, and `24` `Unknown` (`15` view-conflict duplicate assets + `9` single-view `Bead/Single` drawings retained without inventing views).
+  - Multi-source duplicates (`34` assets): mapped to their agreed shape family (`25` `Round`, `6` `Cushion`, `3` `Shield`) with explicit multi-source group labels (`Round · Old Cuts`, `Round brilliant`, `Old Cuts · Cushion`, `Shield · Step`) and all original source paths preserved.
+- In private builds, `CutLibrary` opens in a compact grouped view (`26` source groups ordered with primary shapes first) with instant drill-down into drawings, sibling-view links inside the detail dialog, high-contrast white framing for dark/AMOLED themes, favorites (`cut_artwork_favorites`), zoom, cutting-style/shape/available-view filters, and relevance-gated cross-screen `CutReferenceLink` buttons across weight calculators, calibrated size tables, and dictionary entries.
 - Standard builds do not display placeholder cutting-style illustrations in `CutLibrary`. Instead, the Weight Estimator and Reverse Weight Calculator provide independently created outline measurement schematics showing Length/Diameter, Width, and Total Depth axes without invented facet geometry.
