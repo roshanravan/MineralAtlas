@@ -1,12 +1,13 @@
 # MineralAtlas
 
-**Mineralogy & Gemology Reference**
+**Mineralogy · Gemology · Science**
 
-Discover. Identify. Understand.
+*Bridging gemological science, professional experience and technological innovation.*
 
-MineralAtlas is the offline-first successor to Pocket Minerals, originally developed around 2009. Farshid Roshanravan, Gemologist, is the creator and leads scientific direction.
+MineralAtlas is an independent, offline-first scientific reference and professional gemological toolkit for Android (API 26+). Founded and created by **Farshid Roshanravan** (Owner of Rayan Gems Inc., New York, USA), MineralAtlas is the modern evolution of **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
 
-v0.5.0 adds the Gemology Foundation workspace, offline cross-search, scoped reference evidence and provenance. [Release candidate notes](docs/RELEASE_0.5.0.md) [Scientific toolkit](docs/TOOLKIT.md) · [Weight estimator and sources](docs/WEIGHT_ESTIMATOR.md) Android 8.0 (API 26) or later is supported by the build configuration.
+- **Current Status:** `v0.6.0` Professional Gemology Core (**Closed Beta** — private development)
+- **Key Documentation:** [v0.6.0 Release Notes](docs/RELEASE_0.6.0.md) · [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md) · [Scientific Toolkit](docs/TOOLKIT.md) · [Weight Estimator & Sources](docs/WEIGHT_ESTIMATOR.md) · [Diamond Cut Graphics](docs/CUT_GRAPHICS_MANIFEST.md)
 
 ## Build and test
 
@@ -42,6 +43,8 @@ The private APK embeds the migrated database, thumbnails and readable original-r
 - [Legacy data audit](docs/DATABASE_AUDIT.md)
 - [Scientific presentation review](docs/SCIENTIFIC_REVIEW.md)
 - [Identification methodology and acceptance checklist](docs/IDENTIFICATION.md)
+- [Closed Beta testing guide](docs/CLOSED_BETA_TESTING_GUIDE.md)
+- [Cooperative agent handoff](docs/AGENT_HANDOFF.md)
 - [Development status](STATUS.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)

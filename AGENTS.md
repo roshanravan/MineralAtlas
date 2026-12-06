@@ -1,6 +1,20 @@
 # MineralAtlas development
 
-Implement the current milestone in ROADMAP.md and record verified results in STATUS.md. MineralAtlas is credited to Farshid Roshanravan, Creator and Scientific Direction (Gemologist).
+Implement the current milestone in ROADMAP.md and record verified results in STATUS.md.
+
+## Official Project Identity & Branding Standard
+
+- **Application name:** `MineralAtlas`
+- **Official subtitle:** `Mineralogy · Gemology · Science`
+- **Founder & Creator:** `Farshid Roshanravan` (`Owner of Rayan Gems Inc.`, `New York, USA`)
+- **Project history:** `Originally Pocket Minerals — Established 2009 · Reimagined 2026`
+- **Tagline:** `Bridging gemological science, professional experience and technological innovation.`
+- **Identity:** Independent scientific software, offline-first architecture, and future open-source distribution (Apache 2.0 software license).
+- Preserve the existing application ID (`com.roshanravan.mineralatlas`) and approved MineralAtlas crystal-cluster logo.
+- Keep `ProjectContactConfig.confirmedEmail` unset (`null`) until the project owner explicitly confirms and authorizes a dedicated project email address. Never publish unverified credentials, personal email addresses, or fabricated publications/URLs.
+- Keep creator photography properly framed and EXIF-stripped in `app/src/main/assets/creator/` (original preserved locally in `.local/creator-assets/`). Never display the creator photograph on regular app launches.
+
+## Governance, Milestones & Closed Beta Policy
 
 Use the incremental schedule in [ROADMAP.md](ROADMAP.md). Treat PR #9 at commit `2cff43b` as the Gemology Foundation preview. Continue through internal verification for each complete milestone candidate. Creator acceptance of the v0.5.0 candidate gates later release work. Use the approved core and deferred scope in [the Gemology roadmap](docs/GEMOLOGY_ROADMAP.md). Keep unapproved experimental routes out of production navigation. The v0.5.0 acceptance gate centers on the searchable, private GIA Charts A and B Gem Property Atlas. Merges and public releases require explicit creator approval.
 
@@ -9,6 +23,21 @@ Keep the GitHub repository private. Work on develop, preserve Git history and us
 When a prerequisite pull request is still under review, stack the follow-up branch on its verified head. Preserve its history and review state until a merge is explicitly approved.
 
 Keep the application offline-first and separate reference data from future user data. Preserve raw values and provenance, validate relationships, flag ambiguous scientific values and require licensing review before redistribution. Run tests, lint and debug builds where available and document their actual outcomes.
+
+## Closed Beta Testing & Distribution Policy
+
+- Current milestone status is **Closed Beta** (`v0.6.0`). Public release, Play Store submission, and open-source repository publication require explicit owner approval.
+- Maintain strict separation between the **Private Scientific Edition** (trusted owner/tester internal builds only; never publicly redistributed) and the **Standard Edition** (clean, asset-free baseline with zero restricted private assets).
+- Keep zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions, zero analytics, zero telemetry, and zero automatic crash reporting. Provide only voluntary, non-sensitive diagnostic copy actions (`Copy version & device info`, `Copy bug report template`).
+- Maintain [docs/CLOSED_BETA_TESTING_GUIDE.md](docs/CLOSED_BETA_TESTING_GUIDE.md) whenever testable scope changes.
+
+## Long-Term Cross-Platform Architecture Principles
+
+- **Android-first through `v1.0.0`:** Prioritize Android stability, scientific rigor, offline reliability, and clean architecture before initiating any cross-platform migration. Do not create iOS/Xcode projects or migration branches until explicitly authorized by the project owner.
+- **Future cross-platform direction:** Kotlin Multiplatform (KMP) and Compose Multiplatform (CMP) for future iOS/iPadOS (and optional desktop) expansion after stable Android milestones.
+- **Forward-compatible modular boundaries:** Keep pure domain logic, scientific calculators, identification algorithms, data models, formatting utilities, and source-attribution models cleanly decoupled from Android-specific APIs (`Context`, `SharedPreferences`, `BitmapFactory`, Android SQLite helpers) wherever practical so future KMP shared-core extraction remains low-friction.
+
+## Visual & Scientific Presentation Standards
 
 Maintain the MineralAtlas crystal-cluster identity across standard and private builds. Use the emerald and teal facets on graphite for adaptive, round and legacy launchers, the branded splash and the recent-apps task icon. Retain a monochrome themed launcher layer and a white silhouette notification drawable. Keep editable vectors under `app/src/main/res/drawable/` and regenerate the density-specific launcher PNGs with `tools/brand/render_launcher.py`. Verify manifest declarations, APK resources and launcher, splash and recent-apps appearance on a physical Android device before marking a branding change complete.
 

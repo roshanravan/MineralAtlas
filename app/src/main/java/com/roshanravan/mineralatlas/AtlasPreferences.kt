@@ -1,6 +1,8 @@
 package com.roshanravan.mineralatlas
 
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +26,8 @@ internal data class AtlasPreferences(
     val dictionaryBookmarks: Set<String> = emptySet(),
     val identifyMode: IdentifyMode = IdentifyMode.Quick,
     val gemologyPins: List<Toolkit> = PinSurface.Gemology.defaults,
-    val toolPins: List<Toolkit> = PinSurface.Tools.defaults
+    val toolPins: List<Toolkit> = PinSurface.Tools.defaults,
+    val welcomeCompleted: Boolean = true
 ) {
     fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
         if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
@@ -37,8 +40,38 @@ internal data class AtlasPreferences(
     }
 }
 
+internal fun defaultWelcomeCompleted(
+    hasStoredFlag: Boolean,
+    storedFlag: Boolean,
+    hasPriorPreferences: Boolean,
+    upgradedInstall: Boolean,
+): Boolean = if (hasStoredFlag) storedFlag else (hasPriorPreferences || upgradedInstall)
+
 internal class PreferencesRepository(context: Context) {
     private val storage = context.getSharedPreferences("atlas_personal", Context.MODE_PRIVATE)
+    private val initialWelcomeCompleted = run {
+        val hasFlag = storage.contains("welcome_completed")
+        val stored = storage.getBoolean("welcome_completed", true)
+        val hasPriorPrefs = storage.all.isNotEmpty() ||
+            context.getSharedPreferences("identification_history", Context.MODE_PRIVATE).all.isNotEmpty() ||
+            context.getSharedPreferences("weight_estimator", Context.MODE_PRIVATE).all.isNotEmpty()
+        val upgraded = try {
+            val info = if (Build.VERSION.SDK_INT >= 33) {
+                context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                context.packageManager.getPackageInfo(context.packageName, 0)
+            }
+            (info.lastUpdateTime - info.firstInstallTime) > 10_000L
+        } catch (_: Exception) {
+            false
+        }
+        val completed = defaultWelcomeCompleted(hasFlag, stored, hasPriorPrefs, upgraded)
+        if (!hasFlag && completed) {
+            storage.edit { putBoolean("welcome_completed", true) }
+        }
+        completed
+    }
     private val mutable = MutableStateFlow(AtlasPreferences(
         theme = AtlasTheme.entries.firstOrNull { it.name == storage.getString("theme", null) } ?: AtlasTheme.System,
         dynamicColors = storage.getBoolean("dynamic", false),
@@ -49,7 +82,8 @@ internal class PreferencesRepository(context: Context) {
         dictionaryBookmarks = readArray("dictionary_bookmarks") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
         identifyMode = IdentifyMode.entries.firstOrNull { it.name == storage.getString("identify_mode", null) } ?: IdentifyMode.Quick,
         gemologyPins = readPins("pinned_gemology", PinSurface.Gemology),
-        toolPins = readPins("pinned_tools", PinSurface.Tools)
+        toolPins = readPins("pinned_tools", PinSurface.Tools),
+        welcomeCompleted = initialWelcomeCompleted
     ))
     val state = mutable.asStateFlow()
 
@@ -69,6 +103,9 @@ internal class PreferencesRepository(context: Context) {
             putString("searches", JSONArray(updated.searches).toString())
             if (updated.dictionaryBookmarks != mutable.value.dictionaryBookmarks) {
                 putString("dictionary_bookmarks", JSONArray(updated.dictionaryBookmarks.toList().sorted()).toString())
+            }
+            if (updated.welcomeCompleted != mutable.value.welcomeCompleted) {
+                putBoolean("welcome_completed", updated.welcomeCompleted)
             }
         }
         mutable.value = updated

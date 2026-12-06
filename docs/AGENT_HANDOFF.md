@@ -4,15 +4,20 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.6.0` Professional Gemology Core (**Build 20**, `versionCode = 20`, `versionName = "0.6.0"`)
-- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review and handback to Codex or continued cooperative work)
+- **Current milestone:** `v0.6.0` Professional Gemology Core — **Closed Beta (Build 21**, `versionCode = 21`, `versionName = "0.6.0"`)
+- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review, Closed Beta distribution, and handback to Codex or continued cooperative work)
 - **Current branch:** `ag/professional-core-v060` (Draft PR #22: `https://github.com/roshanravan/MineralAtlas/pull/22`)
 - **Verified base commit:** `2ad117bef0b4b5e1d24ed37996c1340b1e64f092` (`codex/professional-laboratory-v054`, PR #21 — untouched)
 - **Pre-handoff checkpoint (local only, ignored):** `.local/checkpoints/codex-v060-pre-handoff/`
 
-## Completed tasks (v0.6.0 — Builds 17, 18 & 19 Supplementary Requirements)
+## Completed tasks (v0.6.0 — Builds 17–21 Complete Core + Identity/Portfolio/Closed Beta)
 
 - Preserved Codex's uncommitted v0.6.0 work onto stacked branch `ag/professional-core-v060` without modifying `codex/professional-laboratory-v054` or PR #21.
+- **Official Identity, Branded Startup, First-Launch Welcome, About Hub & Closed Beta Readiness (Build 21):**
+  - Added `CreatorPortfolio.kt`, `AboutHubScreens.kt`, EXIF-stripped creator photos (`app/src/main/assets/creator/creator_portrait.webp`, `creator_full.webp`; original untouched in `.local/creator-assets/`), and verified public GitHub portfolio (`app/src/main/assets/creator/portfolio.json`: `15` publications, `11` Mermaid mind maps, `4` software projects).
+  - Wired theme-aware non-blocking `BrandedStartupOverlay`, upgrade-safe fresh-install `FirstLaunchWelcomeScreen` (`defaultWelcomeCompleted`), 14-section `AboutHub` / `AboutDetailScreen`, dynamic `PackageManager` version/build/Closed Beta/edition display, `ProjectContactConfig.confirmedEmail = null`, and voluntary non-sensitive diagnostic/bug-template copy buttons.
+  - Created [docs/CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md) and updated `AGENTS.md`, `ROADMAP.md` (with post-`v1.0.0` KMP/CMP cross-platform roadmap), `README.md`, `STATUS.md`, `CHANGELOG.md`, and `docs/RELEASE_0.6.0.md`.
+  - Updated `tools/science/android_dictionary_acceptance.py` to cleanly skip the one-time first-launch welcome on fresh CI emulator installs.
 - **Diamond Shapes & Cutting Styles (`CutLibrary.kt` + `build_cut_artwork.py`):**
   - Compiled 100% lossless vector polylines and pen styles for all `2,297` WMF drawings into `assets/cuts/vectors.bin` (`MAV1`, `2.88 MB`) and rendered both thumbnails and pinch-to-zoom/pan (`1x–6x`) views natively on Compose `Canvas` with **Monochrome**, **Professional blue**, and **Bright cyan** styles, **Fine / Standard / Bold** presets, theme-appropriate defaults, **Original** restore toggle, and persisted `cut_artwork_prefs`.
   - Extracted `50` individual 300-DPI transparent lossless multi-view shape cells from `DiamondSketchShapes` Parts 1 & 2 (`20` primary common + `30` classic/specialty) into **Common Shapes** alongside **Advanced Archive** (`2,301` archive drawings across `26` groups), preserving all 4 original EPS sheets and all existing IDs/favorites.
@@ -24,20 +29,22 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Owner physical-device acceptance of Build 20 (`mineralatlas-0.6.0-build20-professional-core-private-debug.apk`) per [RELEASE_0.6.0.md](RELEASE_0.6.0.md).
-- Explicit owner approval before merging stacked PRs (#1 through Draft PR #22) or starting deferred milestone `v0.6.1`.
+- Owner physical-device acceptance & Closed Beta evaluation of Build 21 (`mineralatlas-0.6.0-build21-professional-core-private-debug.apk`) per [RELEASE_0.6.0.md](RELEASE_0.6.0.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
+- Owner confirmation for: (1) dedicated official MineralAtlas contact email (`ProjectContactConfig.confirmedEmail`), (2) verified public URL for `"Why LGDs Should Not Be Called a Luxury Item"` if published later, and (3) optional local exported mind-map image assets.
+- Explicit owner approval before merging stacked PRs (#1 through Draft PR #22), publishing publicly, or starting deferred milestone `v0.6.1`.
 - Ongoing scientific/editorial review of unresolved local audit rows: `73,391` dictionary rows (`24,467` distinct normalized keys), `4` missing/ambiguous GIA profiles + `51` compound/conditional GIA variety labels, and `24` genuinely ambiguous `Unknown` cut views + unverified archive cut names.
 
-## Verified test results (`ag/professional-core-v060`, Build 20)
+## Verified test results (`ag/professional-core-v060`, Build 21)
 
 - **Python unit tests (`python -m unittest discover -s tools/science -v`):** `27 / 27` passed.
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `61 / 61` passed.
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `68 / 68` passed (including `CreatorPortfolioTest`).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–19 across Standard Build 20 (`12,005,158` bytes), Private Build 20 (`185,145,048` bytes), and default `app/build/outputs/apk/debug/app-debug.apk`.
-- **Asset isolation & permissions:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` private assets in Standard Build 20 and `app-debug.apk`; `7,975` private assets (`4,704` under `assets/cuts/` including `vectors.bin` and 50 EPS cells/thumbs) in Private Build 20.
-- **Emulator upgrade & persistence (API 36, airplane mode):** Build 19 → Build 20 in-place upgrade preserved `atlas_personal`, `weight_estimator`, `cut_artwork_favorites`, and `cut_artwork_prefs` across process restart.
-- **On-device `IdentificationVerification`:** Passed (`2,351` total cuts, `2,301` advanced, `50` common/classic EPS, `810` table-%, `2,297` vectors, `24` `Unknown` views, `26` groups, `cutPresentationPrefsVerified`, `117` enriched SGs, `243` clean color contexts, `127` Atlas rows, `4,422` candidates).
-- **Dictionary regression:** Private **100.0%** (`47/47` mandatory, `5,445/5,445`, `0` incomplete, `0` baseline losses); Standard **100.0%** (`47/47` mandatory, `318/318`, `0` incomplete, `6/6` UI smoke, `0` baseline losses).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–20 across Standard Build 21 (`12,267,261` bytes, SHA-256 `49a07184...0d36c5a`), Private Build 21 (`185,407,279` bytes, SHA-256 `ed53e08d...5e1f05eb`), and default `app/build/outputs/apk/debug/app-debug.apk`.
+- **Asset isolation & permissions:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` private assets in Standard Build 21 and `app-debug.apk`; `7,975` private assets in Private Build 21; `3` public creator assets in both.
+- **Emulator fresh-install & upgrade persistence (API 36, airplane mode):** Fresh install verified Branded Startup + one-time Welcome; Build 20 → Build 21 in-place upgrade skipped forced onboarding and preserved `atlas_personal`, `cut_artwork_favorites`, and `cut_artwork_prefs` across process restart.
+- **On-device `IdentificationVerification`:** Passed (`creatorPublicationsCount = 15`, `creatorMindMapsCount = 11`, `creatorSoftwareProjectsCount = 4`, `creatorPhotosVerified = true`, `installedVersionCode = 21`, `2,351` cuts, `810` table-%, `2,297` vectors, `117` enriched SGs, `243` clean color contexts, `127` Atlas rows, `4,422` candidates).
+- **Multi-theme visual inspection:** `15 / 15` screenshots verified across Light, Dark, and AMOLED themes.
+- **Dictionary regression:** Private **100.0%** (`47/47` mandatory, `5,445/5,445`, `0` incomplete); Standard **100.0%** (`47/47` mandatory, `487/487` valid / `318/318` entries, `0` incomplete, `6/6` fresh-install UI smoke, `0` baseline losses).
 
 ## Scientific resource dependencies and local environment
 
@@ -51,8 +58,9 @@ All restricted inputs, generated private bundles, SDKs, and APKs reside locally 
   - `ANDROID_AVD_HOME=D:\Development\MineralAtlas\.local\avd`
   - `GRADLE_USER_HOME=D:\Development\MineralAtlas\.local\gradle`
 - **Built v0.6.0 APKs & verification artifacts:**
-  - Build 20: `.local/artifacts/mineralatlas-0.6.0-build20-professional-core-{debug,private-debug}.apk` & `.local/artifacts/v060-build20-verification/`.
-  - Builds 17, 18 & 19 (preserved untouched): `.local/artifacts/mineralatlas-0.6.0-{,build18-,build19-}professional-core-{debug,private-debug}.apk`.
+  - Build 21: `.local/artifacts/mineralatlas-0.6.0-build21-professional-core-{debug,private-debug}.apk` & `.local/artifacts/v060-build21-verification/`.
+  - Builds 17, 18, 19 & 20 (preserved untouched): `.local/artifacts/mineralatlas-0.6.0-{,build18-,build19-,build20-}professional-core-{debug,private-debug}.apk`.
+  - Original creator photograph (preserved untouched): `.local/creator-assets/farshid_roshanravan_original.jpg`.
 
 ## Private asset handling rules
 

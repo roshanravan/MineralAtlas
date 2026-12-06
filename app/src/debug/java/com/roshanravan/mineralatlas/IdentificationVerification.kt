@@ -3,6 +3,7 @@ package com.roshanravan.mineralatlas
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.ContextWrapper
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import androidx.core.content.edit
 import kotlinx.coroutines.runBlocking
@@ -87,6 +88,7 @@ class IdentificationVerification : Instrumentation() {
                 val prefs = preferencesContext.getSharedPreferences("atlas_personal", 0)
                 prefs.edit { clear(); putString("dictionary_bookmarks", "[\"diamond\"]"); putString("layout", "Grid") }
                 val profile = PreferencesRepository(preferencesContext)
+                check(profile.state.value.welcomeCompleted) { "Existing user preferences must skip forced first-launch welcome" }
                 check(profile.state.value.identifyMode == IdentifyMode.Quick)
                 check(profile.state.value.gemologyPins == PinSurface.Gemology.defaults)
                 check(profile.state.value.toolPins == PinSurface.Tools.defaults)
@@ -154,6 +156,18 @@ class IdentificationVerification : Instrumentation() {
                     WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 0.0), 1.0, 0.60
                 ) as ReverseWeightResult.Valid
                 check(kotlin.math.abs(reverseDiamond.verifiedCarats - 1.0) < 1e-9)
+                val portfolio = requireNotNull(loadCreatorPortfolio(targetContext)) { "portfolio.json missing or unreadable" }
+                check(portfolio.publications.size == 15) { "Expected 15 verified publications, got ${portfolio.publications.size}" }
+                check(portfolio.mindMaps.size == 11) { "Expected 11 verified mind maps, got ${portfolio.mindMaps.size}" }
+                check(portfolio.softwareProjects.size == 4) { "Expected 4 software projects, got ${portfolio.softwareProjects.size}" }
+                check(portfolio.publications.all { it.url.startsWith("https://github.com/roshanravan/") })
+                check(portfolio.mindMaps.all { it.url.startsWith("https://github.com/roshanravan/") })
+                val portraitBmp = targetContext.assets.open("creator/creator_portrait.webp").use { BitmapFactory.decodeStream(it) }
+                val fullBmp = targetContext.assets.open("creator/creator_full.webp").use { BitmapFactory.decodeStream(it) }
+                check(portraitBmp != null && portraitBmp.width == 480 && portraitBmp.height == 586)
+                check(fullBmp != null && fullBmp.width == 666 && fullBmp.height == 666)
+                val buildInfo = readInstalledBuildInfo(targetContext, true, repository.datasetVersion())
+                check(buildInfo.versionName == "0.6.0" && buildInfo.versionCode == 21L && buildInfo.status == "Closed Beta")
                 prefs.edit { clear() }
                 JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
                     .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
@@ -174,6 +188,11 @@ class IdentificationVerification : Instrumentation() {
                     .put("enrichedEstimatorSgCount", sourcedSgCount)
                     .put("colorContextCount", colorContexts.size)
                     .put("labDiagnosticCriteriaVerified", true)
+                    .put("creatorPublicationsCount", portfolio.publications.size)
+                    .put("creatorMindMapsCount", portfolio.mindMaps.size)
+                    .put("creatorSoftwareProjectsCount", portfolio.softwareProjects.size)
+                    .put("creatorPhotosVerified", true)
+                    .put("installedVersionCode", buildInfo.versionCode)
                     .put("reverseDiamondDiameterMm", reverseDiamond.spec.length)
                     .put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
                     .put("legacyCandidates", records.count { it.mineral.id > 0 })

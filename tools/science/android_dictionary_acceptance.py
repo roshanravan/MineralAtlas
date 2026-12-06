@@ -157,6 +157,16 @@ def main():
     if args.open:
         device.run("shell", "am", "force-stop", "com.roshanravan.mineralatlas")
         device.run("shell", "am", "start", "-W", "-n", "com.roshanravan.mineralatlas/.MainActivity")
+        for _ in range(10):
+            time.sleep(0.8)
+            nodes = device.nodes()
+            skip = next((n for n in nodes if n.get("text") == "Skip"), None)
+            if skip is not None:
+                device.click(skip)
+                time.sleep(0.6)
+                break
+            if any(n.get("text") == "Gemology" for n in nodes):
+                break
         device.click(device.text("Gemology"))
         device.open_shortcut("Gem & Mineral Dictionary")
     rows = []
