@@ -38,10 +38,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     CriticalAngle("Critical Angle Calculator", "Calculate the angle for a boundary between two media"),
     RingSize("Ring Size Converter", "Look up regional sizes and inside dimensions"),
     ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
-    CutLibrary("Diamond Shapes & Cuts", "Common diamond shapes, cutting styles, views and table percentages")
+    CutLibrary("Diamond Shapes & Cuts", "Common diamond shapes, cutting styles, views and table percentages"),
+    FancyDiamondLab("Fancy Color Diamond Lab", "GIA 27-hue explorer, description builder, types, screening & G&G studies")
 }
 
 internal val laboratoryGroups = listOf(
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

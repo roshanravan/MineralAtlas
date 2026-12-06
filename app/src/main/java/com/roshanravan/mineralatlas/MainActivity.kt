@@ -287,7 +287,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                 )
             }
             composable(FOUNDATION_SEARCH) {
-                FoundationSearch(repository, ::open, ::openReference, ::openAtlas) { openTool(it) }
+                FoundationSearch(repository, ::open, ::openReference, ::openAtlas) { tool, query -> openTool(tool, query) }
             }
             composable(FOUNDATION_REFERENCE) { screen ->
                 FoundationReference(repository, screen.arguments?.getString("id").orEmpty(), ::openReference, ::open)
@@ -333,6 +333,10 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     Toolkit.RingSize -> RingSizeTool()
                     Toolkit.ColorReference -> ColorLab(repository, ::openReference, ::open) { atlasSelection = it; openAtlas() }
                     Toolkit.CutLibrary -> CutLibrary(value)
+                    Toolkit.FancyDiamondLab -> FancyDiamondLabScreen(
+                        initialQuery = value,
+                        onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

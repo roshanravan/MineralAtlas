@@ -41,8 +41,8 @@ class CreatorPortfolioTest {
         assertFalse(fullText.contains("roshanravan.omg.lol", ignoreCase = true))
     }
 
-    @Test fun contactConfigKeepsUnconfirmedEmailHidden() {
-        assertNull(ProjectContactConfig.confirmedEmail)
+    @Test fun contactConfigUsesOwnerConfirmedEmail() {
+        assertEquals("roshanravan@gmail.com", ProjectContactConfig.confirmedEmail)
         assertEquals(6, ProjectContactConfig.contactCategories.size)
     }
 

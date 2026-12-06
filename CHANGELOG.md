@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.7.0 Fancy Color Diamond Laboratory (Closed Beta) · Build 25
+
+- **Fancy Color Diamond Laboratory (`FancyDiamondEngine.kt`, `FancyDiamondStore.kt`, `FancyDiamondLabScreen.kt`):**
+  - Add KMP-ready pure Kotlin Fancy Color Diamond engine (`FancyDiamondEngine.kt`) and interactive 4-tab laboratory workspace (**Hue & Builder**, **Compare**, **Science & Types**, **Studies & Icons**) integrated into **Gemology**, **Tools**, Pinned Tools, **Diamond Shapes & Cuts**, and global **Atlas Search**.
+  - Implement interactive 27-hue GIA clockwise color wheel + 5 special non-hue categories (`Pink`, `Brown`, `Gray`, `White`, `Black`), hue-specific GIA Fancy-grade rules, low-saturation consolidation guidance, GIA Description Builder (with `"Unknown / Not examined"`, mounted diamond grade ranges, and offline saved notebook), strictly separated GIA vs. Gemewizard Shorthand Interpreter (`slpP`, `stpR`, `GY/YG`), and Side-by-Side Color Comparison with 5 published presets (*Hope vs. Blue Heart*, *Blue Heart vs. Heart of Eternity*, *Yellow vs. Blue Grade Space*, *Argyle vs. Golconda Pink*, *Classic vs. Reverse Chameleon*).
+  - Add searchable laboratory references for **13** causes of color, **6** diamond types (`IaA–IIb`), **7** origin & treatment screening guides (educational only — no automatic RGB grading or origin inference), **10** historical & commercial terminology guides (`Argyle C1–C7` Champagne/Cognac, `Canary`, `Cape`, `Chameleon`, etc.), interactive published G&G study bar charts (**Blue `n=462`**, **Pink `n=1,490`/`972`**, **Yellow `n=24,668`/`17,152`/`10,399`**, **Chameleon `n=39`**), and **18** notable historic colored diamond profiles with favorites and cut/compare links.
+- **Deterministic Laboratory Database Pipeline (`tools/science/build_laboratories_db.py`, `test_laboratories_db.py`):**
+  - Build enriched `diamonds.sqlite` (`319 KB`, `108` FTS4 references) strictly inside `.local/private-v02/laboratories/` (Private Scientific Edition only; Standard Edition uses clean public core with zero private extracts) and concurrently prepare verified `pearls.sqlite` (`188 KB`, `19` pearl hues + `3` neutrals + `3` near-neutrals, `7` Value Factors, `11` mollusk species, treatments/testing, strand/momme/grain standards) for `v0.7.1`.
+- **Confirmed Contact Email & Roadmap Revision:**
+  - Enable owner-confirmed creator contact email `roshanravan@gmail.com` (`ProjectContactConfig.confirmedEmail`) while preserving the legacy About Hub and Branded Startup splash screen unchanged.
+  - Revise `ROADMAP.md` and `docs/GEMOLOGY_ROADMAP.md` for `v0.7.0`–`v0.7.2` while preserving all previously approved deferred commitments (`v0.7.3`–`v1.0.0`), and add `docs/LABORATORIES_ARCHITECTURE.md` and `docs/RELEASE_0.7.0.md`.
+
 ## v0.6.1 Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta) · Build 24
 
 - **Identification Interface Refinement (Build 24):**

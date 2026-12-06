@@ -7,11 +7,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -> Unit,
-    onReference: (String) -> Unit, onAtlas: () -> Unit, onTool: (Toolkit) -> Unit) {
+    onReference: (String) -> Unit, onAtlas: () -> Unit, onTool: (Toolkit, String) -> Unit) {
+    val context = LocalContext.current
+    val diamondLab = remember(context) { FancyDiamondStore.loadDataset(context) }
     var query by rememberSaveable { mutableStateOf("") }
     val text = query.trim()
     val minerals by produceState<List<MineralMatch>>(emptyList(), repository, text) {
@@ -30,11 +33,35 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         } == true)
     val tools = Toolkit.entries.filter { it.label.contains(text, true) || it.description.contains(text, true) }
         .takeIf { text.isNotEmpty() }.orEmpty()
+    val diamondHits = remember(text, diamondLab) {
+        if (text.length < 2) emptyList()
+        else buildList {
+            diamondLab.hues.filter { it.name.contains(text, true) }.take(4).forEach {
+                add("Fancy Color Hue · ${it.name}" to it.name)
+            }
+            diamondLab.notableDiamonds.filter { it.name.contains(text, true) || it.giaColorGrade.contains(text, true) }.take(4).forEach {
+                add("Notable Diamond · ${it.name}" to it.name)
+            }
+            diamondLab.diamondTypes.filter { it.typeCode.contains(text, true) || it.impurityStructure.contains(text, true) }.take(3).forEach {
+                add("Diamond Type · ${it.typeCode}" to it.typeCode)
+            }
+            diamondLab.colorCauses.filter { it.name.contains(text, true) || it.defectCode.contains(text, true) }.take(3).forEach {
+                add("Color Cause · ${it.name}" to it.defectCode)
+            }
+            diamondLab.terminology.filter { it.term.contains(text, true) }.take(3).forEach {
+                add("Diamond Terminology · ${it.term}" to it.term)
+            }
+        }.distinctBy { it.first }.take(8)
+    }
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
             OutlinedTextField(query, { query = it }, singleLine = true,
                 label = { Text("Search minerals, properties and tools") }, modifier = Modifier.fillMaxWidth())
+        }
+        if (diamondHits.isNotEmpty()) item { Text("Fancy Color Diamond Lab", style = MaterialTheme.typography.titleMedium) }
+        items(diamondHits, key = { "diamond-lab-${it.first}" }) { (label, target) ->
+            TextButton(onClick = { onTool(Toolkit.FancyDiamondLab, target) }) { Text(label) }
         }
         if (references.isNotEmpty()) item { Text("Scientific references", style = MaterialTheme.typography.titleMedium) }
         items(references, key = { it.id }) {
@@ -46,12 +73,12 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         }
         if (atlas || tools.isNotEmpty()) item { Text("Labs and tools", style = MaterialTheme.typography.titleMedium) }
         if (atlas) item { TextButton(onClick = onAtlas) { Text("Gem Property Atlas") } }
-        items(tools, key = { "tool-${it.name}" }) { TextButton(onClick = { onTool(it) }) { Text(it.label) } }
+        items(tools, key = { "tool-${it.name}" }) { TextButton(onClick = { onTool(it, "") }) { Text(it.label) } }
         if (minerals.isNotEmpty()) item { Text("Mineral profiles", style = MaterialTheme.typography.titleMedium) }
         items(minerals, key = { it.mineral.id }) {
             TextButton(onClick = { onMineral(it.mineral.id) }) { Text(it.mineral.name) }
         }
-        if (text.isNotEmpty() && references.isEmpty() && minerals.isEmpty() && dictionary.isEmpty() && !atlas && tools.isEmpty())
+        if (text.isNotEmpty() && diamondHits.isEmpty() && references.isEmpty() && minerals.isEmpty() && dictionary.isEmpty() && !atlas && tools.isEmpty())
             item { Text("No matching references or tools.") }
     }
 }

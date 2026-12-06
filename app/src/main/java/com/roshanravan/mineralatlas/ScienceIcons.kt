@@ -23,6 +23,7 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.RingSize -> ScienceGlyph.Convert
     Toolkit.ColorReference -> ScienceGlyph.Color
     Toolkit.CutLibrary -> ScienceGlyph.Diamond
+    Toolkit.FancyDiamondLab -> ScienceGlyph.Diamond
     Toolkit.Formula -> ScienceGlyph.Molecule
     Toolkit.Units -> ScienceGlyph.Convert
     Toolkit.Index -> ScienceGlyph.Lens
