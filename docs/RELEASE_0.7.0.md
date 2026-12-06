@@ -47,14 +47,15 @@ Built with a **KMP-ready pure Kotlin core** (`FancyDiamondEngine.kt`, zero Andro
 
 ## 2. Build 25 Verification & Binary Audit
 
-- **Python pipeline tests (`tools/science`):** `36 / 36` passed (including `test_laboratories_db.py` validating SQLite integrity, foreign keys, 27 GIA diamond hues + 5 specials, 19 GIA pearl hues + 6 neutral/near-neutral, and exact study sums `1,490`, `462`, `972`, `100.0%`, `39`).
+- **Python pipeline tests (`tools/science`):** `37 / 37` passed (including `test_scientific_library_index.py` & `test_laboratories_db.py` validating SQLite integrity, foreign keys, 27 GIA diamond hues + 5 specials, 19 GIA pearl hues + 6 neutral/near-neutral, `6` GIA studies, `22` notable diamonds, and exact study sums `1,490`, `462`, `972`, `100.0%`, `39`).
 - **Android JVM unit tests (`testDebugUnitTest`):** `80 / 80` passed (including `FancyDiamondEngineTest` & updated `CreatorPortfolioTest`).
 - **Android Lint (`lintDebug`):** Passed (`0` errors).
+- **Permanent Scientific Library Index:** `32,307` files (`57.20 GB`, `29,704` canonical, `2,603` exact SHA-256 duplicates, `0` errors) indexed strictly read-only across `D:\BACKUP\E-Books\GIA` & `D:\BACKUP\E-Books\Gemology` into `.local/scientific-resources/scientific_library_index.sqlite`. See [SCIENTIFIC_RESOURCE_INDEX.md](SCIENTIFIC_RESOURCE_INDEX.md).
 - **Local Emulator Status:** Local Windows emulator launch remains blocked by host WHPX `E_ACCESSDENIED` (`hr=80070005`); cloud Linux KVM emulator verification runs via GitHub Actions `dictionary-search` CI, and physical-device acceptance by the project owner remains open.
 
 | Build 25 Artifact (`.local/artifacts/`) | Size (Bytes) | SHA-256 | Private Assets | Network Permissions |
 | --- | ---: | --- | --- | --- |
-| `mineralatlas-0.7.0-build25-fancy-diamond-lab-private-debug.apk` | `183,299,399` | `feefb44e3880a3810bef58de18ce71da90e3a314acc3325b2ab0a403185c558f` | `7,872` (`diamonds.sqlite=True`, `pearls.sqlite=False`, `eps=0`) | `0` |
+| `mineralatlas-0.7.0-build25-fancy-diamond-lab-private-debug.apk` | `183,306,147` | `4013a86057a52df7083daa5daea552bd60b00c6314a56b2cebc570958178dbb1` | `7,872` (`diamonds.sqlite = 331,776 B`, `pearls.sqlite = False`, `eps = 0`) | `0` |
 | `mineralatlas-0.7.0-build25-fancy-diamond-lab-debug.apk` | `12,756,108` | `eaee847220b317ec756475863e3c9fe5e15cfbfb2bfc2e929ec8d2083f13b254` | `0` (`4` public assets only, byte-identical to `app-debug.apk`) | `0` |
 
 ---

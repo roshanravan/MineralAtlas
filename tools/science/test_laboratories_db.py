@@ -96,9 +96,10 @@ class LaboratoriesDatabaseTests(unittest.TestCase):
             self.assertGreaterEqual(con.execute("SELECT COUNT(*) FROM color_causes").fetchone()[0], 13)
             self.assertEqual(con.execute("SELECT COUNT(*) FROM diamond_types").fetchone()[0], 6)
             self.assertGreaterEqual(con.execute("SELECT COUNT(*) FROM treatments_screening").fetchone()[0], 7)
-            self.assertGreaterEqual(con.execute("SELECT COUNT(*) FROM notable_diamonds").fetchone()[0], 18)
-            hits = con.execute("SELECT ref_id FROM search WHERE search MATCH 'Hope'").fetchall()
-            self.assertTrue(any("hope" in h[0] for h in hits))
+            self.assertGreaterEqual(con.execute("SELECT COUNT(*) FROM notable_diamonds").fetchone()[0], 22)
+            self.assertGreaterEqual(con.execute("SELECT COUNT(*) FROM studies").fetchone()[0], 6)
+            hits = con.execute("SELECT ref_id FROM search WHERE search MATCH 'Winston'").fetchall()
+            self.assertTrue(any("winston" in h[0] for h in hits))
             gw_hits = con.execute("SELECT ref_id FROM search WHERE search MATCH 'slpP'").fetchall()
             self.assertTrue(len(gw_hits) >= 1)
 
