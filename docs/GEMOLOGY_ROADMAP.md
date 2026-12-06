@@ -17,17 +17,18 @@
 11. Melee and Parcel Calculator
 12. International Ring Size Converter
 13. Gemological Glossary
-14. Fancy Color Diamond Laboratory *(v0.7.0 — active authorized milestone)*
+14. Fancy Color Diamond Laboratory *(v0.7.0 — Build 25 checkpoint preserved)*
+15. Pearl Laboratory *(v0.7.1 — active authorized milestone, Build 26)*
 
-Gemology presents the Atlas first, followed by Identification, Fancy Color Diamond Laboratory, and completed resources under Color Reference, Weight and Dimensions, Optical Calculations, Professional Tools, and Gemological Glossary. A category appears when a usable feature is available. Discover retains Collection. The five primary destinations are Discover, Explore, Identify, Gemology and Tools.
+Gemology presents the Atlas first, followed by Identification, Fancy Color Diamond Laboratory, Pearl Laboratory, and completed resources under Color Reference, Weight and Dimensions, Optical Calculations, Professional Tools, and Gemological Glossary. A category appears when a usable feature is available. Discover retains Collection. The five primary destinations are Discover, Explore, Identify, Gemology and Tools.
 
 ## Revised milestone schedule (all previously approved commitments preserved)
 
 | Version | Scope |
 | --- | --- |
 | 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement *(preserved recoverable checkpoint — Build 24)* |
-| 0.7.0 | **Fancy Color Diamond Laboratory** *(active authorized milestone — Closed Beta, Build 25)* |
-| 0.7.1 | **Pearl Laboratory** *(enriched `pearls.sqlite` prepared concurrently during v0.7.0 extraction)* |
+| 0.7.0 | **Fancy Color Diamond Laboratory** *(preserved recoverable checkpoint — Closed Beta, Build 25)* |
+| 0.7.1 | **Pearl Laboratory** *(active authorized milestone — Closed Beta, Build 26)* |
 | 0.7.2 | **Laboratory Integration and Scientific Refinement** *(cross-lab integration, saved laboratory notebooks & device-feedback polish)* |
 | 0.7.3 | Comprehensive gemstone encyclopedia and comparison *(rescheduled from 0.6.2)* |
 | 0.7.4 | Treatments, enhancement codes, natural, synthetic and simulants *(rescheduled from 0.6.3)* |

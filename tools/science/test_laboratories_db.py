@@ -116,9 +116,21 @@ class LaboratoriesDatabaseTests(unittest.TestCase):
             factors = con.execute("SELECT COUNT(DISTINCT factor_name) FROM value_factors").fetchone()[0]
             self.assertEqual(factors, 7)
             species = con.execute("SELECT COUNT(*) FROM mollusk_species").fetchone()[0]
-            self.assertGreaterEqual(species, 11)
+            self.assertGreaterEqual(species, 15)
+            shapes = con.execute("SELECT COUNT(*) FROM pearl_shapes").fetchone()[0]
+            official_shapes = con.execute("SELECT COUNT(*) FROM pearl_shapes WHERE is_official_gia=1").fetchone()[0]
+            self.assertEqual(official_shapes, 7)
+            self.assertGreaterEqual(shapes, 13)
+            overtones = con.execute("SELECT COUNT(*) FROM pearl_overtones").fetchone()[0]
+            self.assertGreaterEqual(overtones, 9)
+            terms = con.execute("SELECT COUNT(*) FROM pearl_terminology").fetchone()[0]
+            self.assertGreaterEqual(terms, 14)
+            studies = con.execute("SELECT COUNT(*) FROM pearl_studies").fetchone()[0]
+            self.assertGreaterEqual(studies, 2)
             hits = con.execute("SELECT ref_id FROM search WHERE search MATCH 'momme'").fetchall()
             self.assertTrue(len(hits) >= 1)
+            cibjo_hits = con.execute("SELECT ref_id FROM search WHERE search MATCH 'CIBJO'").fetchall()
+            self.assertTrue(len(cibjo_hits) >= 1)
 
 
 if __name__ == "__main__":

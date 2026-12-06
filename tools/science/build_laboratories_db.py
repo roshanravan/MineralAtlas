@@ -23,7 +23,8 @@ from typing import Any
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_DIAMOND_OUT = REPO_ROOT / ".local" / "private-v02" / "laboratories" / "diamonds.sqlite"
-DEFAULT_PEARL_OUT = REPO_ROOT / ".local" / "laboratories-staging-v01" / "built" / "pearls.sqlite"
+DEFAULT_PEARL_OUT = REPO_ROOT / ".local" / "private-v02" / "laboratories" / "pearls.sqlite"
+STAGED_PEARL_COPY = REPO_ROOT / ".local" / "laboratories-staging-v01" / "built" / "pearls.sqlite"
 
 
 # ---------------------------------------------------------------------------
@@ -1014,6 +1015,138 @@ PEARL_MOLLUSK_SPECIES = [
      "Vivid orange, yellow-orange, brownish orange, tan with porcelain flame structure",
      "South China Sea, Myanmar, Thailand, Vietnam, Cambodia", 0,
      "Non-nacreous porcelain pearl prized for rich orange color and distinct flame pattern.", "gia11", "Assignment 1, p. 15"),
+    ("mollusk.pipi", "Pipi Pearl", "Pinctada maculata", "Maculated pearl oyster", "Saltwater (Natural)",
+     "Natural nacreous (small golden/orange-yellow pearls)", "2.0–8.0 mm",
+     "Rich golden yellow, orange, cream, white with strong luster",
+     "French Polynesia (Tuamotu / Gambier Islands), Cook Islands, Indo-Pacific", 1,
+     "Small wild saltwater pearl oyster prized by collectors for intense natural golden-yellow hues.", "gia11", "Assignment 1; G&G Winter 2018 p. 71"),
+    ("mollusk.quahog", "Quahog Pearl", "Mercenaria mercenaria", "Northern quahog / cherrystone clam", "Saltwater (Natural)",
+     "Natural non-nacreous porcelain concretion", "3.0–15.0 mm (commonly 3.0–8.0 mm)",
+     "White, lavender, violet, deep purple, reddish brown, blackish",
+     "Atlantic coast of North America (New England to Long Island / Chesapeake)", 0,
+     "Non-nacreous clam pearl with porcelain luster; deep purple specimens are rare collector gems.", "gia11", "Assignment 1, p. 13"),
+    ("mollusk.pen", "Pen Shell Pearl", "Pinna nobilis / Atrina maura", "Mediterranean / Pacific pen shell (Pinnidae)", "Saltwater (Natural)",
+     "Natural calcareous concretion (prismatic calcite/aragonite)", "3.0–10.0 mm",
+     "Reddish, orangy, amber-brown, black, tinted pink, white",
+     "Mediterranean Sea (P. nobilis), Pacific coast of Mexico (A. maura / A. tuberculosa)", 0,
+     "Often brittle/cracked upon drying due to high organic content; handle with care.", "gia11", "Assignment 1, p. 14"),
+    ("mollusk.tridacna", "Giant Clam Pearl (Tridacna)", "Tridacna gigas (Tridacninae)", "Giant clam", "Saltwater (Natural)",
+     "Natural non-nacreous calcareous concretion (porcelain / flame structure)", "5.0–50.0+ mm",
+     "White, cream, porcelain ivory (sometimes exhibiting silky flame structure)",
+     "Indo-Pacific coral reefs (Philippines, Indonesia, South Pacific)", 0,
+     "Non-nacreous giant clam pearls; subject to CITES trade restrictions for protected Tridacninae species.", "cibjo20", "CIBJO Pearl Blue Book 2020; G&G Summer 2019 p. 59"),
+]
+
+# Verified GIA 7 Official Shapes + 6 Documented Commercial/Descriptive Modifiers
+PEARL_SHAPES = [
+    ("shape.round", 1, "Round", "Spherical", 1, "Single diameter (d) measured perpendicular to drill hole", "Sphere: V = π·d³/6",
+     "Visually spherical from all viewing angles; rarest and most prized shape in both natural and cultured pearls.", "gia11", "Assignment 1, pp. 20–21"),
+    ("shape.near_round", 2, "Near-round", "Spherical", 1, "Minimum × maximum diameter (d₁ × d₂) perpendicular to drill hole", "Sphere/Ellipsoid approximation",
+     "Appears nearly spherical to the unaided eye with minor elongation or flattening.", "gia11", "Assignment 1, p. 21"),
+    ("shape.oval", 3, "Oval", "Symmetrical", 1, "Length × width (× depth if flattened)", "Triaxial ellipsoid: V = π·L·W·D/6",
+     "Symmetrical elongated form rounded evenly at both ends (includes egg-like symmetrical ovals).", "gia11", "Assignment 1, p. 21"),
+    ("shape.button", 4, "Button", "Symmetrical", 1, "Diameter (d) × height/thickness (h)", "Oblate spheroid: V = π·d²·h/6",
+     "Circular in top-down outline but noticeably flattened along the vertical axis; popular for stud earrings and rings.", "gia11", "Assignment 1, p. 21"),
+    ("shape.drop", 5, "Drop", "Symmetrical", 1, "Length (L) × maximum width/diameter (W)", "Tapered rotational solid: V ≈ k·π·W²·L/6",
+     "Symmetrical teardrop or pear-shaped outline tapering toward one end; ideal for pendants and drop earrings.", "gia11", "Assignment 1, p. 21"),
+    ("shape.semi_baroque", 6, "Semi-baroque", "Baroque", 1, "Maximum × minimum dimensions (L × W × D)", "Triaxial ellipsoid approximation (approximate only)",
+     "Slightly irregular off-round, off-oval, off-button, or off-drop outline.", "gia11", "Assignment 1, p. 21"),
+    ("shape.baroque", 7, "Baroque", "Baroque", 1, "Length × width × depth (maximum × minimum axes)", "Approximate ellipsoid only; direct scale measurement preferred",
+     "Noticeably irregular, asymmetric, freeform shape; prized in designer jewelry for unique organic character.", "gia11", "Assignment 1, p. 21"),
+    # Documented descriptive modifiers / commercial forms
+    ("shape.circled", 8, "Circled / Ringed (Modifier)", "Shape Modifier", 0, "Combine with base shape (e.g., Circled Near-round, Circled Drop)", "Use base shape geometry",
+     "Displays one or more concentric grooves or ridges around its circumference; GIA combines 'circled' with the primary shape term.", "gia11", "Assignment 1, pp. 25, 43"),
+    ("shape.keshi", 9, "Keshi (Non-Beaded Byproduct)", "Descriptive / Growth Form", 0, "Maximum × minimum dimensions (mm)", "Highly irregular — weigh directly on scale",
+     "Japanese for 'poppy seed'; accidental non-beaded pearls formed from loose mantle tissue during saltwater or freshwater culturing. Solid nacre, typically baroque.", "gia11", "Assignment 2, p. 71; GIA Manual p. 5"),
+    ("shape.coin", 10, "Coin Pearl (Bead-Nucleated Disc)", "Commercial Cultured Form", 0, "Diameter × thickness (mm)", "Flattened disc/oblate volume",
+     "Flat, circular freshwater cultured pearl grown around a flat disc-shaped shell or wax bead nucleus.", "gia11", "Assignment 5"),
+    ("shape.blister", 11, "Blister Pearl", "Attached Shell Form", 0, "Length × width × dome height (mm)", "Domed hemisphere/segment",
+     "Pearl grown attached to the interior wall of the mollusk shell; one side is flat and lacks nacre after cutting.", "gia00", "GIA Pearl Grading Manual p. 5"),
+    ("shape.mabe", 12, "Mabe (Assembled Blister Pearl)", "Composite / Assembled Form", 0, "Diameter/length × width × dome height (mm)", "Composite (hollow shell + resin + MOP backing — do not use solid-pearl SG!)",
+     "Assembled cultured blister pearl cut from shell, nucleus removed, filled with resin/bead, and backed with mother-of-pearl. Must be disclosed as assembled/composite.", "gia00", "GIA Manual p. 5; CIBJO 2020 p. 8"),
+    ("shape.stick", 13, "Stick / Biwa Baroque", "Commercial Baroque Form", 0, "Length × width × thickness (mm)", "Irregular — weigh directly on scale",
+     "Elongated, slender, irregular freshwater baroque cultured pearl historically associated with Lake Biwa and modern tissue-nucleated harvests.", "gia11", "Assignment 5"),
+]
+
+PEARL_OVERTONES = [
+    ("overtone.none", "None (Bodycolor Only)", "Neutral", "#FFFFFF", "Pure bodycolor with no discernible translucent secondary overtone.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.rose", "Rosé (Pink)", "Warm", "#F8BBD0", "Classic translucent pink overtone prized on white Akoya and South Sea pearls.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.silver", "Silver", "Cool / Near-Neutral", "#CFD8DC", "Cool bright metallic-white sheen common on white South Sea and Akoya pearls.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.green", "Green", "Cool", "#81C784", "Translucent green overtone characteristic of fine Tahitian and some Akoya pearls.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.blue", "Blue", "Cool", "#64B5F6", "Cool blue overtone seen on silver-gray Tahitian and baroque Akoya pearls.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.violet", "Violet / Aubergine", "Cool", "#9575CD", "Deep purplish-violet overtone valued on dark Tahitian pearls.", "gia11", "Assignment 1, p. 25"),
+    ("overtone.peacock", "Peacock (Green with Pink/Purple)", "Multi-Overtone", "#26A69A", "Trade term for coveted dark Tahitian pearls combining strong green overtone with pink/purple iridescent accents.", "gia11", "Assignment 7"),
+    ("overtone.golden", "Cream / Golden", "Warm", "#FFE082", "Warm yellowish-gold overtone seen on cream Akoya and golden South Sea pearls.", "gia11", "Assignment 1 & 6"),
+    ("overtone.orient", "Orient (Iridescent Rainbow)", "Phenomenon", "#80DEEA", "Shimmering multi-color rainbow iridescence caused by light diffraction and interference through translucent aragonite platelets.", "gia11", "Assignment 1, pp. 10, 25"),
+]
+
+PEARL_TERMINOLOGY = [
+    ("pterm.nacre", "Nacre", "Composition & Structure",
+     "Microscopic overlapping hexagonal platelets of crystalline aragonite (CaCO₃) bound by organic conchiolin secreted by the mollusk's mantle tissue. When lining the shell interior it is called mother-of-pearl; on a pearl it is nacre.",
+     "gia11", "Assignment 1, p. 10; Manual p. 2"),
+    ("pterm.aragonite", "Aragonite & Calcite", "Composition & Structure",
+     "Orthorhombic calcium carbonate (aragonite) forms lustrous overlapping nacreous platelets; coarser trigonal calcite crystals are often associated with lower luster or non-nacreous prismatic structures.",
+     "gia00", "GIA Pearl Grading Manual p. 3"),
+    ("pterm.conchiolin", "Conchiolin", "Composition & Structure",
+     "Complex organic scleroprotein ('glue') binding calcium carbonate crystals in nacre and hosting natural pigments responsible for pearl bodycolor.",
+     "gia11", "Assignment 1, pp. 28, 43; CIBJO 2021 p. 3"),
+    ("pterm.orient", "Orient", "Optical Phenomenon",
+     "Iridescent rainbow-like play of multiple shimmering colors on or just beneath the pearl surface caused by diffraction and thin-film interference in translucent aragonite layers.",
+     "gia11", "Assignment 1, pp. 10, 25"),
+    ("pterm.flame", "Flame Structure", "Optical Phenomenon",
+     "Silky, chatoyant, undulating flame-like optical pattern seen in fine non-nacreous porcelain pearls (Conch, Melo, Tridacna) caused by intersecting crossed-lamellar aragonite bundles.",
+     "gia11", "Assignment 1, pp. 14–15, 43"),
+    ("pterm.blinking", "Blinking (Thin Nacre Cue)", "Examination Cue",
+     "Rhythmic flashing light-and-dark effect seen when rotating a bead-nucleated cultured pearl under light, caused by banded mother-of-pearl bead reflections showing through thin nacre.",
+     "gia11", "Assignment 1, p. 35"),
+    ("pterm.candling", "Candling", "Examination Method",
+     "Directing a concentrated fiber-optic or penlight beam through a pearl in a darkened environment to observe internal banding or a bead-to-nacre boundary (helpful screening cue, not definitive proof of natural origin).",
+     "gia11", "Assignment 1, p. 43"),
+    ("pterm.hama_age", "Hama-age Auction", "Trade & Market",
+     "Traditional Japanese pearl-farmers' cooperative auctions where Akoya cultured pearls are sold in plastic tubs weighing ~500 momme (~4 lb / 1.875 kg; ~5,000 6-mm or ~3,500 7-mm pearls).",
+     "gia11", "Assignment 4, p. 155"),
+    ("pterm.momme_kan", "Momme & Kan", "Weight Units",
+     "Traditional Japanese cultured pearl trade weight units: 1 momme = 3.75 g = 18.75 ct (0.132 oz); 1 kan = 1,000 momme = 3.75 kg (8.26 lb).",
+     "gia11", "Assignment 4, p. 155; CIBJO 2020 p. 12"),
+    ("pterm.grain_methgal", "Pearl Grain & Methgal", "Weight Units",
+     "Traditional natural pearl weight units: 1 pearl grain = 0.25 ct = 0.05 g (4 grains = 1 carat); 1 Arabian Gulf methgal = 4.5 g (22.5 ct / 90 grains).",
+     "cibjo20", "CIBJO Pearl Blue Book 2020, Clause 4.1.5, p. 12"),
+    ("pterm.cibjo_disclosure", "CIBJO Disclosure & (SC) Special Care", "Trade Standards",
+     "CIBJO mandates equal-prominence written and verbal disclosure of cultured status, freshwater origin, and all non-routine treatments (dyeing, irradiation, maeshori, coating, waxing, filling, heating). Special Care (SC) applies to hollow Abalone pearls and light/X-ray-sensitive Conch pearls.",
+     "cibjo20", "CIBJO Pearl Blue Book 2020, Clauses 4.1–4.5, pp. 11–18"),
+    ("pterm.nacre_2025", "GIA 2025 Nacre Classification Update", "Modern Grading Standard",
+     "In Summer 2025, GIA expanded Nacre from Acceptable/Unacceptable into a 5-tier scale (Excellent, Very Good, Good, Fair, Poor) assessing visual nacre continuity ('movement': hammering, bubbles, orange peel, seams, planar edges, striae, sub-surface cracks).",
+     "gg_pearl25", "G&G Summer 2025, pp. 210–211"),
+    ("pterm.edison", "Edison / Bead-Nucleated Freshwater Pearl", "Modern Cultivation",
+     "Large (11–16+ mm) round, colorful bead-nucleated freshwater cultured pearls grown in Hyriopsis cumingii hybrid mussels in China; requires laboratory screening for optical brightening or color treatment.",
+     "gia11", "Assignment 5; G&G Summer 2021 p. 27"),
+    ("pterm.rounding", "CIBJO Strand Measurement Rounding Rule", "Measurement Standard",
+     "Uniform strand sizes state maximum diameter of the largest and minimum diameter of the smallest pearl perpendicular to the drill hole; any rounding must be downwards, never upwards.",
+     "cibjo20", "CIBJO Pearl Blue Book 2020, p. 13"),
+]
+
+PEARL_STUDIES = [
+    ("pstudy.size_ranges", "Cultured & Natural Pearl Typical Diameter Ranges by Mollusk Type",
+     "Gemological Institute of America (GIA Pearls)", 2011, 8,
+     "Comparative diameter benchmarks across major commercial saltwater, freshwater, and non-nacreous pearl types (millimeters).",
+     "gia11", "Assignments 1, 4–7"),
+    ("pstudy.hama_age_lot", "Akoya 500-Momme Hama-age Tub Reference Counts",
+     "Gemological Institute of America (GIA Pearls)", 2011, 500,
+     "Verified Japanese Akoya auction lot conversion: 1 tub = 500 momme (1,875 g = 9,375 ct) holds ~5,000 6-mm pearls or ~3,500 7-mm pearls.",
+     "gia11", "Assignment 4, p. 155"),
+]
+
+PEARL_STUDY_SERIES = [
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Akoya (P. fucata)", 1, 10, 10.0, "Commonly 6.0–8.5 mm (range 2–10 mm)"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Natural Gulf / Basra (P. radiata)", 2, 10, 10.0, "Typically 2–10 mm"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Sea of Cortez (P. sterna)", 3, 11, 11.0, "Typically 8–11 mm"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Conch (S. gigas)", 4, 12, 12.0, "Typically 3–12+ mm (non-nacreous)"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Chinese Freshwater (H. cumingii)", 5, 14, 14.0, "3–14+ mm (bead-nucleated up to 16 mm)"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Tahitian (P. margaritifera)", 6, 16, 16.0, "Commonly 9–13 mm (range 8–16+ mm)"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "South Sea (P. maxima)", 7, 20, 20.0, "Commonly 10–15 mm (range 9–20+ mm)"),
+    ("pstudy.size_ranges", "Typical Upper Diameter Benchmark (mm)", "mm", "Melo (Melo melo)", 8, 30, 30.0, "6–30+ mm (non-nacreous)"),
+    ("pstudy.hama_age_lot", "Approximate Pearls per 500-Momme Tub (1,875 g)", "pearls", "6.0 mm Akoya (~0.375 g/pearl)", 1, 5000, 100.0, "GIA Pearls 2011, p. 155"),
+    ("pstudy.hama_age_lot", "Approximate Pearls per 500-Momme Tub (1,875 g)", "pearls", "7.0 mm Akoya (~0.536 g/pearl)", 2, 3500, 70.0, "GIA Pearls 2011, p. 155"),
 ]
 
 PEARL_TREATMENTS_TESTING = [
@@ -1513,6 +1646,61 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
             locator TEXT NOT NULL
         );
 
+        CREATE TABLE pearl_shapes (
+            id TEXT PRIMARY KEY,
+            display_order INTEGER NOT NULL UNIQUE,
+            name TEXT NOT NULL UNIQUE,
+            shape_group TEXT NOT NULL,
+            is_official_gia INTEGER NOT NULL CHECK(is_official_gia IN (0, 1)),
+            measurement_axes TEXT NOT NULL,
+            volume_model TEXT NOT NULL,
+            description TEXT NOT NULL,
+            source_id TEXT NOT NULL REFERENCES source(id),
+            locator TEXT NOT NULL
+        );
+
+        CREATE TABLE pearl_overtones (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL UNIQUE,
+            tone_group TEXT NOT NULL,
+            swatch_hex TEXT NOT NULL,
+            description TEXT NOT NULL,
+            source_id TEXT NOT NULL REFERENCES source(id),
+            locator TEXT NOT NULL
+        );
+
+        CREATE TABLE pearl_terminology (
+            id TEXT PRIMARY KEY,
+            term TEXT NOT NULL,
+            category TEXT NOT NULL,
+            definition TEXT NOT NULL,
+            source_id TEXT NOT NULL REFERENCES source(id),
+            locator TEXT NOT NULL
+        );
+
+        CREATE TABLE pearl_studies (
+            id TEXT PRIMARY KEY,
+            title TEXT NOT NULL,
+            authors TEXT NOT NULL,
+            year INTEGER NOT NULL,
+            sample_size INTEGER NOT NULL,
+            summary TEXT NOT NULL,
+            source_id TEXT NOT NULL REFERENCES source(id),
+            locator TEXT NOT NULL
+        );
+
+        CREATE TABLE pearl_study_series (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            study_id TEXT NOT NULL REFERENCES pearl_studies(id),
+            series_name TEXT NOT NULL,
+            metric_unit TEXT NOT NULL,
+            label TEXT NOT NULL,
+            display_order INTEGER NOT NULL,
+            count_value INTEGER,
+            numeric_value REAL NOT NULL,
+            notes TEXT
+        );
+
         CREATE TABLE meta (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
@@ -1561,6 +1749,38 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
         ) VALUES (?,?,?,?,?,?,?,?)""",
         PEARL_STRAND_STANDARDS,
     )
+    cur.executemany(
+        """INSERT INTO pearl_shapes(
+            id, display_order, name, shape_group, is_official_gia,
+            measurement_axes, volume_model, description, source_id, locator
+        ) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+        PEARL_SHAPES,
+    )
+    cur.executemany(
+        """INSERT INTO pearl_overtones(
+            id, name, tone_group, swatch_hex, description, source_id, locator
+        ) VALUES (?,?,?,?,?,?,?)""",
+        PEARL_OVERTONES,
+    )
+    cur.executemany(
+        """INSERT INTO pearl_terminology(
+            id, term, category, definition, source_id, locator
+        ) VALUES (?,?,?,?,?,?)""",
+        PEARL_TERMINOLOGY,
+    )
+    cur.executemany(
+        """INSERT INTO pearl_studies(
+            id, title, authors, year, sample_size, summary, source_id, locator
+        ) VALUES (?,?,?,?,?,?,?,?)""",
+        PEARL_STUDIES,
+    )
+    cur.executemany(
+        """INSERT INTO pearl_study_series(
+            study_id, series_name, metric_unit, label, display_order,
+            count_value, numeric_value, notes
+        ) VALUES (?,?,?,?,?,?,?,?)""",
+        PEARL_STUDY_SERIES,
+    )
 
     all_refs = list(PEARL_REFERENCES)
     for ph in PEARL_HUES:
@@ -1574,6 +1794,10 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
         all_refs.append((f"pearls.{tt[0]}", "treatment_testing", tt[1], f"{tt[2]} ({tt[3]}): {tt[4]} Lab: {tt[5]}", tt[7], tt[8]))
     for ss in PEARL_STRAND_STANDARDS:
         all_refs.append((f"pearls.{ss[0]}", "strand_unit", ss[1], f"{ss[2]} ({ss[3]}) — {ss[4]}. {ss[5]}", ss[6], ss[7]))
+    for sh in PEARL_SHAPES:
+        all_refs.append((f"pearls.{sh[0]}", "shape_detail", sh[2], f"{sh[3]} · Axes: {sh[5]}. {sh[7]}", sh[8], sh[9]))
+    for pt in PEARL_TERMINOLOGY:
+        all_refs.append((f"pearls.{pt[0]}", "terminology", pt[1], f"{pt[2]}: {pt[3]}", pt[4], pt[5]))
 
     cur.executemany(
         "INSERT INTO reference(id, category, term, note, source_id, locator) VALUES (?,?,?,?,?,?)",
@@ -1586,7 +1810,7 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
     cur.executemany(
         "INSERT INTO meta(key, value) VALUES (?,?)",
         [
-            ("schema_version", "2"),
+            ("schema_version", "3"),
             ("laboratory", "pearl"),
             ("target_milestone", "0.7.1"),
             ("verified_gia_hues", "19"),
@@ -1594,6 +1818,8 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
             ("near_neutrals", "3"),
             ("value_factors", "7"),
             ("mollusk_species", str(len(PEARL_MOLLUSK_SPECIES))),
+            ("shapes", str(len(PEARL_SHAPES))),
+            ("terminology", str(len(PEARL_TERMINOLOGY))),
         ],
     )
 
@@ -1602,7 +1828,9 @@ def build_pearls_db(output_path: pathlib.Path) -> dict[str, int]:
         tbl: cur.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
         for tbl in (
             "source", "reference", "pearl_hues", "value_factors",
-            "mollusk_species", "treatments_testing", "strand_standards", "search",
+            "mollusk_species", "treatments_testing", "strand_standards",
+            "pearl_shapes", "pearl_overtones", "pearl_terminology",
+            "pearl_studies", "pearl_study_series", "search",
         )
     }
     con.execute("VACUUM;")
@@ -1618,6 +1846,9 @@ def main() -> None:
 
     d_counts = build_diamonds_db(args.diamonds_out)
     p_counts = build_pearls_db(args.pearls_out)
+    if args.pearls_out == DEFAULT_PEARL_OUT:
+        STAGED_PEARL_COPY.parent.mkdir(parents=True, exist_ok=True)
+        STAGED_PEARL_COPY.write_bytes(args.pearls_out.read_bytes())
     print(f"Built {args.diamonds_out} ({args.diamonds_out.stat().st_size:,} bytes): {d_counts}")
     print(f"Built {args.pearls_out} ({args.pearls_out.stat().st_size:,} bytes): {p_counts}")
 

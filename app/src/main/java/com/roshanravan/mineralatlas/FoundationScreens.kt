@@ -15,6 +15,7 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
     onReference: (String) -> Unit, onAtlas: () -> Unit, onTool: (Toolkit, String) -> Unit) {
     val context = LocalContext.current
     val diamondLab = remember(context) { FancyDiamondStore.loadDataset(context) }
+    val pearlLab = remember(context) { PearlStore.loadDataset(context) }
     var query by rememberSaveable { mutableStateOf("") }
     val text = query.trim()
     val minerals by produceState<List<MineralMatch>>(emptyList(), repository, text) {
@@ -53,6 +54,26 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
             }
         }.distinctBy { it.first }.take(8)
     }
+    val pearlHits = remember(text, pearlLab) {
+        if (text.length < 2) emptyList()
+        else buildList {
+            pearlLab.species.filter { it.commonType.contains(text, true) || it.scientificName.contains(text, true) }.take(4).forEach {
+                add("Pearl Species · ${it.commonType}" to it.commonType)
+            }
+            pearlLab.shapes.filter { it.name.contains(text, true) }.take(3).forEach {
+                add("Pearl Shape · ${it.name}" to it.name)
+            }
+            pearlLab.treatmentsTesting.filter { it.name.contains(text, true) }.take(3).forEach {
+                add("Pearl ID & Treatment · ${it.name}" to it.name)
+            }
+            pearlLab.terminology.filter { it.term.contains(text, true) }.take(3).forEach {
+                add("Pearl Terminology · ${it.term}" to it.term)
+            }
+            if (listOf("strand", "momme", "graduated", "choker", "matinee", "opera").any { it.contains(text, true) }) {
+                add("Pearl Strand & Weight Calculator" to "strand")
+            }
+        }.distinctBy { it.first }.take(8)
+    }
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
@@ -62,6 +83,10 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         if (diamondHits.isNotEmpty()) item { Text("Fancy Color Diamond Lab", style = MaterialTheme.typography.titleMedium) }
         items(diamondHits, key = { "diamond-lab-${it.first}" }) { (label, target) ->
             TextButton(onClick = { onTool(Toolkit.FancyDiamondLab, target) }) { Text(label) }
+        }
+        if (pearlHits.isNotEmpty()) item { Text("Pearl Laboratory", style = MaterialTheme.typography.titleMedium) }
+        items(pearlHits, key = { "pearl-lab-${it.first}" }) { (label, target) ->
+            TextButton(onClick = { onTool(Toolkit.PearlLab, target) }) { Text(label) }
         }
         if (references.isNotEmpty()) item { Text("Scientific references", style = MaterialTheme.typography.titleMedium) }
         items(references, key = { it.id }) {
@@ -78,7 +103,7 @@ internal fun FoundationSearch(repository: ScienceRepository, onMineral: (Long) -
         items(minerals, key = { it.mineral.id }) {
             TextButton(onClick = { onMineral(it.mineral.id) }) { Text(it.mineral.name) }
         }
-        if (text.isNotEmpty() && diamondHits.isEmpty() && references.isEmpty() && minerals.isEmpty() && dictionary.isEmpty() && !atlas && tools.isEmpty())
+        if (text.isNotEmpty() && diamondHits.isEmpty() && pearlHits.isEmpty() && references.isEmpty() && minerals.isEmpty() && dictionary.isEmpty() && !atlas && tools.isEmpty())
             item { Text("No matching references or tools.") }
     }
 }

@@ -337,6 +337,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         initialQuery = value,
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
                     )
+                    Toolkit.PearlLab -> PearlLabScreen(initialQuery = value)
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
