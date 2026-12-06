@@ -105,13 +105,29 @@ class IdentificationVerification : Instrumentation() {
                 check(!preferencesContext.getSharedPreferences("identify_sections", 0).getBoolean("Gemology.Optical", true))
                 sectionPrefs.edit { clear() }
                 val cuts = loadCutManifest(targetContext)
-                check(cuts.size == 2301) { "Expected 2301 cut manifest entries, got ${cuts.size}" }
-                check(cuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" })
-                check(cuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
+                val advancedCuts = cuts.filter { !it.isCommonTier }
+                val commonCuts = cuts.filter { it.isCommonTier }
+                check(advancedCuts.size == 2301) { "Expected 2301 advanced cut entries, got ${advancedCuts.size}" }
+                check(commonCuts.size == 50) { "Expected 50 EPS common/classic entries, got ${commonCuts.size}" }
+                check(commonCuts.count { it.isPrimaryCommon } == 20)
+                check(advancedCuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" })
+                check(advancedCuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
+                val tableAnnotated = advancedCuts.count { it.tablePercent != null }
+                check(tableAnnotated == 810) { "Expected 810 table-% entries, got $tableAnnotated" }
+                val oval67 = requireNotNull(advancedCuts.firstOrNull { it.name.equals("Oval67Crn", true) })
+                check(oval67.tablePercent == 67 && oval67.hasVector)
+                check(CutVectorStore.load(targetContext, oval67.id)?.polylines?.isNotEmpty() == true)
+                check(advancedCuts.firstOrNull { it.name.equals("SqBrill64Crn", true) }?.tablePercent == null)
+                check(advancedCuts.firstOrNull { it.name.equals("Cut107Crn", true) }?.tablePercent == null)
+                // Verify artwork presentation prefs persistence
+                CutPresentationPrefs.write(preferencesContext, CutPresentationState(CutRenderStyle.ProfessionalBlue, CutStrokePreset.Bold, false))
+                val savedPres = CutPresentationPrefs.read(preferencesContext)
+                check(savedPres.style == CutRenderStyle.ProfessionalBlue && savedPres.stroke == CutStrokePreset.Bold && !savedPres.restoreOriginal)
                 check(matchingCutReferences(cuts, "Round").isNotEmpty())
                 check(matchingCutReferences(cuts, "Emerald").isNotEmpty())
                 check(matchingCutReferences(cuts, "OldEuropean").isNotEmpty())
                 check(matchingCutReferences(cuts, "rectangular").isNotEmpty())
+                check(matchingCutReferences(cuts, "Oval 67%").any { it.name.equals("Oval67Crn", true) })
                 check(matchingCutReferences(cuts, "nonexistent_cut_term_xyz").isEmpty())
                 val rawGems = targetContext.resources.openRawResource(R.raw.estimator_gems_v1)
                     .bufferedReader().use { readEstimatorGems(it.lineSequence()) }
@@ -146,8 +162,13 @@ class IdentificationVerification : Instrumentation() {
                     .put("pinPreferenceMigrationAndPersistence", true)
                     .put("newSharedPreferencesPersistence", true)
                     .put("cutManifestEntries", cuts.size)
-                    .put("cutUnknownViewCount", cuts.count { it.illustrations.first().view == CutView.Unknown })
-                    .put("cutGroupCount", cuts.map { it.group }.distinct().size)
+                    .put("cutAdvancedEntries", advancedCuts.size)
+                    .put("cutCommonEntries", commonCuts.size)
+                    .put("cutTablePercentEntries", tableAnnotated)
+                    .put("cutVectorEntries", advancedCuts.count { it.hasVector })
+                    .put("cutUnknownViewCount", advancedCuts.count { it.illustrations.first().view == CutView.Unknown })
+                    .put("cutGroupCount", advancedCuts.map { it.group }.distinct().size)
+                    .put("cutPresentationPrefsVerified", true)
                     .put("cutRoundMatches", matchingCutReferences(cuts, "Round").size)
                     .put("cutEmeraldMatches", matchingCutReferences(cuts, "Emerald").size)
                     .put("enrichedEstimatorSgCount", sourcedSgCount)

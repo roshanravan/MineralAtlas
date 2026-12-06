@@ -295,7 +295,7 @@ internal fun buildGemColorContexts(
         val sources = mutableSetOf<String>()
         records.forEach { rec ->
             rec.references(Diagnostic.Absorption).forEach { prop ->
-                absorption += "${prop.display} (${prop.source})"
+                absorption += "${prop.display} (${formatCleanSourceLabel(prop.source)})"
                 sources += prop.source
             }
             rec.references(Diagnostic.Pleochroism).forEach { prop ->
@@ -561,7 +561,7 @@ internal fun ColorLab(
                     Text(note, style = MaterialTheme.typography.bodySmall)
                 }
                 if (active.sources.isNotEmpty()) {
-                    Text("Sources · ${active.sources.take(3).joinToString(" | ")}", style = MaterialTheme.typography.labelSmall)
+                    SourceReferencesSection(active.sources.map(::parseSourceReference))
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     active.atlasId?.let { id ->

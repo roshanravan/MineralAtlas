@@ -204,6 +204,74 @@ class CutArtworkPipelineTest(unittest.TestCase):
             ("Shield", "Shield · Step", "Step"),
         )
 
+    def test_conservative_table_percent_extraction_and_display_name(self):
+        # Supported verified Crown and Crn-Pav series
+        for sf, sv, sp, view, expected_pct in [
+            ("OvalBrill", "Crown", "OvalBrill/Crown/Oval67Crn.wmf", "Crown", 67),
+            ("OvalBrill", "Crown", "OvalBrill/Crown/Oval53Crn.wmf", "Crown", 53),
+            ("OvalBrill", "Crn-Pav", "OvalBrill/Crn-Pav/Oval58K3.wmf", "Combined", 58),
+            ("RdBrill", "Crn-Pav", "RdBrill/Crn-Pav/RB53S.wmf", "Combined", 53),
+            ("Emerald", "Crown", "Emerald/Crown/Em64Crn.wmf", "Crown", 64),
+            ("Old Cuts", "Crown", "Old Cuts/European/Crown/Eur48.wmf", "Crown", 48),
+            ("Old Cuts", "Crn-Pav", "Old Cuts/Transition/Crn-Pav/Tran60L.wmf", "Combined", 60),
+            ("SqBrill", "Crown", "SqBrill/Crown/Prin75Crn.wmf", "Crown", 75),
+            ("RectBrill", "Crown", "RectBrill/Crown/PrinRect62crn.wmf", "Crown", 62),
+            ("Round", "Crown", "Round/Crown/129Cut59Crn.wmf", "Crown", 59),
+            ("MqBrill", "Crown", "MqBrill/Bezel Tip/Crown/Mq60.wmf", "Crown", 60),
+            ("PearBrill", "Crown", "PearBrill/Bezel/Crown/Pear58Crn.wmf", "Crown", 58),
+        ]:
+            pct, series = cut_art.extract_table_percent([{"source_family": sf, "source_view": sv, "source_path": sp}], view)
+            self.assertEqual(pct, expected_pct, sp)
+            self.assertIsNotNone(series)
+
+        # Explicitly rejected non-table numeric filenames, catalog IDs, patents, and Pavilion/Unknown views
+        for sf, sv, sp, view in [
+            ("Round", "Crown", "Round/Crown/USD373551Crn.wmf", "Crown"),
+            ("Others", "Crown", "Others/Crown/Cut107Crn.wmf", "Crown"),
+            ("Cushion", "Crown", "Cushion/Crown/Cush60Crn.wmf", "Crown"),
+            ("Oval", "Crown", "Oval/Crown/Oval85Crn.wmf", "Crown"),
+            ("Pear", "Crown", "Pear/Crown/Pear92Crn.wmf", "Crown"),
+            ("Round", "Crown", "Round/Crown/Round75Crn.wmf", "Crown"),
+            ("SqBrill", "Crown", "SqBrill/Crown/SqBrill64Crn.wmf", "Crown"),
+            ("RectBrill", "Crn-Pav", "RectBrill/Crn-Pav/RectBrill89.wmf", "Combined"),
+            ("Triangle", "Crown", "Triangle/Crown/Tri66Crn.wmf", "Crown"),
+            ("Bead", "Single", "Bead/Single/Bead1.wmf", "Unknown"),
+            ("RdBrill", "Pavilion", "RdBrill/Pavilion/Rb46Pav.wmf", "Pavilion"),
+            ("OvalBrill", "Crown", "OvalBrill/Crown/Oval67Crn.wmf", "Unknown"),
+        ]:
+            pct, _ = cut_art.extract_table_percent([{"source_family": sf, "source_view": sv, "source_path": sp}], view)
+            self.assertIsNone(pct, f"Should not assign table% to {sp}")
+
+        self.assertEqual(
+            cut_art.format_cut_display_name("Oval67Crn.wmf", "Crown", 67, "Oval Brilliant"),
+            "Oval Brilliant — Crown View · Table 67%",
+        )
+
+    def test_wmf_vector_parsing_and_binary_bundle(self):
+        import struct
+        # Construct minimal valid WMF (standard header + CREATEPENINDIRECT + SELECTOBJECT + MOVETO + LINETO + POLYLINE + EOF)
+        recs = bytearray()
+        recs.extend(struct.pack("<IHhhhhhh", 9, 0x02FA, 1, 0, 0, 0, 0, 0))  # dashed pen (handle 0)
+        recs.extend(struct.pack("<IHH", 4, 0x012D, 0))  # select handle 0
+        recs.extend(struct.pack("<IHhh", 5, 0x0214, 10, 20))  # MOVETO (y=10, x=20)
+        recs.extend(struct.pack("<IHhh", 5, 0x0213, 110, 220))  # LINETO (y=110, x=220)
+        recs.extend(struct.pack("<IHHhhhh", 8, 0x0325, 2, 20, 10, 20, 110))  # POLYLINE 2 pts
+        recs.extend(struct.pack("<IH", 3, 0x0000))  # EOF
+        header = struct.pack("<HHHHIHI", 1, 9, 0x0300, (18 + len(recs)) // 2, 1, 9, 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / ".local" / "w"
+            out = root / ".local" / "o"
+            (work / "originals").mkdir(parents=True)
+            out.mkdir(parents=True)
+            aid = "asset_" + "a" * 64
+            (work / "originals" / f"{aid}.wmf").write_bytes(header + recs)
+            vids = cut_art.write_vector_bundle(work, out, [aid])
+            self.assertEqual(vids, {aid})
+            blob = (out / "vectors.bin").read_bytes()
+            self.assertTrue(blob.startswith(b"MAV1"))
+            self.assertEqual(struct.unpack_from("<I", blob, 4)[0], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

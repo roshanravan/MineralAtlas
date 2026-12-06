@@ -136,7 +136,7 @@ internal fun ComparisonTool(repository: ScienceRepository, selected: LongArray, 
                                     androidx.compose.foundation.text.selection.SelectionContainer {
                                         Column {
                                             Text(cell.value)
-                                            cell.source?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                                            cell.source?.let { Text(formatCleanSourceLabel(it), style = MaterialTheme.typography.bodySmall) }
                                         }
                                     }
                                 }

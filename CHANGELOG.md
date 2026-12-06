@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 Professional Gemology Core · Build 19
+
+- Add conservative, geometrically verified diamond table-percentage extraction (`810` Crown/Combined drawings across 12 verified series in `build_cut_artwork.py`), leaving catalog/patent/sequential IDs and `Pavilion`/`Unknown` views unannotated; add table-% display, range filters, sorting, search, and side-by-side table-% variation comparison in `CutLibrary`.
+- Reorganize `CutLibrary` into **Common Shapes** (prioritizing `50` individual 300-DPI transparent multi-view cells extracted cleanly from `DiamondSketchShapes` Parts 1 & 2, with `20` primary common shapes linked to matching technical WMF variations) and **Advanced Archive** (`2,301` unique WMF+EPS archive drawings), preserving all existing IDs, favorites, and full EPS sheets in one shared manifest.
+- Extract 100% lossless vector polylines and pen styles for all `2,297` WMF files into `assets/cuts/vectors.bin` (`MAV1`, `2.88 MB`) and render both thumbnails and pinch-to-zoom/pan views natively on Compose `Canvas` with **Monochrome**, **Professional blue**, and **Bright cyan** styles, **Fine / Standard / Bold** line thickness presets, theme-appropriate defaults, **Original** restore option, and persisted `cut_artwork_prefs`.
+- Implement shared `SourceAttribution.kt` presentation standard across Mineral Profiles, Gem Property Atlas, Advanced Identification, Dictionary, Hue/Tone/Saturation, Diamond Shapes & Cutting Styles, Forward/Reverse/Cabochon/Calibrated Weight, Ring Size, SG, and Optical references—replacing raw filenames, extensions, `PDF p.`, and internal IDs with clean human-readable publication titles and consistent expandable **Sources & References** sections.
+- Expand automated verification to `61` Kotlin JVM tests + `27` Python tests (`88` total) and Build 19 emulator instrumentation, upgrade persistence, and before/after visual checks.
+
 ## v0.6.0 Professional Gemology Core · Build 18
 
 - Resolve evidence-backed diamond cut artwork anomalies (`build_cut_artwork.py --manifest-only`): classify 4 multi-cut EPS sheets (`Reference sheets (EPS)` / `Combined`), 3 `Bead/Both` paired drawings (`Combined`), and 34 multi-source duplicates into verified shape families (`25 Round`, `6 Cushion`, `3 Shield`), reducing `Unknown` views from 31 → 24, `Multiple source groups` from 34 → 0, and `Unclassified EPS` from 4 → 0 without re-converting any WebP assets.

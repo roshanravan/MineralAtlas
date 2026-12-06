@@ -192,4 +192,75 @@ class CutLibraryTest {
         // Standard build (AtlasData.Unavailable) leaves catalog untouched
         assertNull(enrichEstimatorGemsFromAtlas(rawGems, AtlasData.Unavailable)[1].sg)
     }
+
+    @Test fun tablePercentVariationsVectorDecodeAndPresentationDefaults() {
+        val oval53 = RawCutEntry(
+            id = "o53", name = "Oval53Crn", family = "Oval", style = "Brilliant",
+            aliases = listOf("Oval53Crn", "53%"), group = "Oval brilliant",
+            illustrations = listOf(RawCutIllustration("Crown", "Table 53%", "Diamond Cut Technical Archive", "o53.webp", "thumb_o53.webp")),
+            displayName = "Oval Brilliant — Crown View · Table 53%", tablePercent = 53, series = "Oval Brilliant", hasVector = true
+        )
+        val oval67 = RawCutEntry(
+            id = "o67", name = "Oval67Crn", family = "Oval", style = "Brilliant",
+            aliases = listOf("Oval67Crn", "67%"), group = "Oval brilliant",
+            illustrations = listOf(RawCutIllustration("Crown", "Table 67%", "Diamond Cut Technical Archive", "o67.webp", "thumb_o67.webp")),
+            displayName = "Oval Brilliant — Crown View · Table 67%", tablePercent = 67, series = "Oval Brilliant", hasVector = true
+        )
+        val cuts = validateCutManifest(1, listOf(oval67, oval53))
+        assertTrue(cuts[0].matches("oval 67%"))
+        assertTrue(cuts[0].matches("table 67"))
+        val peers = relatedTableVariations(cuts, cuts[0])
+        assertEquals(listOf(53, 67), peers.map { it.tablePercent })
+
+        // Theme-appropriate presentation defaults & restore-original override
+        val def = CutPresentationState()
+        assertEquals(CutRenderStyle.BrightCyan, def.effectiveStyle(isDark = true))
+        assertEquals(CutRenderStyle.ProfessionalBlue, def.effectiveStyle(isDark = false))
+        assertEquals(CutStrokePreset.Standard, def.effectiveStroke())
+        val orig = def.copy(restoreOriginal = true)
+        assertEquals(CutRenderStyle.Monochrome, orig.effectiveStyle(isDark = true))
+        assertEquals(CutStrokePreset.Fine, orig.effectiveStroke())
+
+        // Binary MAV1 vector directory & payload decoding
+        val idBytes = "o67".toByteArray(Charsets.UTF_8)
+        val payload = java.nio.ByteBuffer.allocate(10 + 3 + 8).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
+            putFloat(100f); putFloat(200f); putShort(1)
+            put(1.toByte()); putShort(2)
+            putShort(0); putShort(0)
+            putShort(65535.toShort()); putShort(65535.toShort())
+        }.array()
+        val headerSize = 8 + 2 + idBytes.size + 8
+        val bundle = java.nio.ByteBuffer.allocate(headerSize + payload.size).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
+            put("MAV1".toByteArray(Charsets.US_ASCII))
+            putInt(1)
+            putShort(idBytes.size.toShort()); put(idBytes); putInt(headerSize); putInt(payload.size)
+            put(payload)
+        }.array()
+        val dir = CutVectorStore.parseDirectory(bundle)
+        assertEquals(1, dir.size)
+        val (off, len) = dir.getValue("o67")
+        val decoded = requireNotNull(CutVectorStore.decodePayload(bundle, off, len))
+        assertEquals(100f, decoded.aspectWidth, 1e-4f)
+        assertEquals(200f, decoded.aspectHeight, 1e-4f)
+        assertEquals(1, decoded.polylines.size)
+        assertEquals(1, decoded.polylines[0].style)
+        assertEquals(1f, decoded.polylines[0].points[2], 1e-4f)
+    }
+
+    @Test fun cleanSourceAttributionRemovesRawFilenamesAndPreservesProvenance() {
+        assertEquals("GIA Gem Identification Lab Manual", formatCleanSourceLabel("GI_LabManual.pdf"))
+        assertEquals("GIA Gem Property Charts A & B · (1992)", formatCleanSourceLabel("Gem Property Chart A&B.pdf"))
+        assertEquals("Dictionary of Gems and Gemology", formatCleanSourceLabel("Dictionary Of Gems And Gemology.pdf"))
+        assertEquals("GIA Gem Identification Lab Manual · p. 97",
+            formatCleanSourceLabel("GIA Gem Identification Lab Manual · PDF p. 101 · printed p. 97 · transparent red gems"))
+        val detail = parseSourceReference("GIA Gem Identification Lab Manual · PDF p. 101 · printed p. 97 · transparent red gems")
+        assertEquals("Gemological Institute of America", detail.authorOrInstitution)
+        assertEquals("p. 97", detail.pageOrChart)
+        assertEquals("transparent red gems", detail.applicabilityNotes)
+        // Strip technical file extensions cleanly
+        assertFalse(formatCleanSourceLabel("OvalBrill/Crown/Oval67Crn.wmf").contains(".wmf"))
+        assertFalse(formatCleanSourceLabel("Pocket Minerals SQLite").contains("SQLite"))
+        assertFalse(formatCleanSourceLabel("science.sqlite").contains(".sqlite"))
+        assertFalse(formatCleanSourceLabel("atlas.json").contains(".json"))
+    }
 }

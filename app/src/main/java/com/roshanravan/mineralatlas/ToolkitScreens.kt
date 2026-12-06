@@ -38,7 +38,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     CriticalAngle("Critical Angle Calculator", "Calculate the angle for a boundary between two media"),
     RingSize("International Ring Size Converter", "Look up regional sizes and inside dimensions"),
     ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
-    CutLibrary("Diamond Shapes & Cutting Styles", "Browse, filter, and zoom source cut drawings")
+    CutLibrary("Diamond Shapes & Cutting Styles", "Common diamond shapes, technical WMF archive & table %")
 }
 
 internal val laboratoryGroups = listOf(
@@ -148,8 +148,11 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
         val matches = gravityMatches(gravity, t)
         if (matches.isEmpty()) Text("No compatible values in the verified SG references.")
         for (ref in matches) {
-            Text("${ref.mineral} · ${ref.range.display()} SG · ${ref.source}")
+            Text("${ref.mineral} · ${ref.range.display()} SG · ${formatCleanSourceLabel(ref.source)}")
             MineralReferenceLink(repository, ref.mineral, onOpen)
+        }
+        if (matches.isNotEmpty()) {
+            SourceReferencesSection(matches.map { parseSourceReference(it.source) })
         }
     }
     Text("SG is dimensionless. Density uses mass per volume. Mountings contribute their own weight and buoyancy. " +
@@ -275,7 +278,10 @@ internal fun OpticalLookup(repository: ScienceRepository, initialBirefringence: 
                     TextButton(onClick = { expanded = !expanded }) { Text("Match explanation") }
                     if (expanded) result.evidence.forEach {
                         Text("${it.property.label} · ${it.status.label} · ${it.recorded?.display ?: "Unavailable"}")
-                        it.recorded?.source?.let { source -> Text(source, style = MaterialTheme.typography.bodySmall) }
+                        it.recorded?.source?.let { source ->
+                    Text(formatCleanSourceLabel(source), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                     }
                     TextButton(onClick = { onOpen(result.record.mineral.id) }) { Text("Open mineral profile") }
                 }

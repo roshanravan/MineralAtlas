@@ -234,7 +234,7 @@ private fun ReverseWeightTool(
         material?.let { picked ->
             val rep = picked.sg?.let { decimal((it.low + it.high) / 2) }
             Text(picked.source?.let {
-                "Documented SG range: ${picked.sg?.display()} · Representative value: $rep (${it.title})"
+                "Documented SG range: ${picked.sg?.display()} · Representative value: $rep (${formatCleanSourceLabel(it.title)})"
             } ?: "Verified SG unavailable for ${picked.name}. Enter a measured SG.",
                 style = MaterialTheme.typography.bodySmall)
         }
@@ -373,9 +373,11 @@ private fun ReverseWeightTool(
             }
         }
 
-        weightMethodSources[cut.method]?.let { source ->
-            Text("${source.title} · ${source.date}. ${source.limitations}", style = MaterialTheme.typography.bodySmall)
+        val refDetails = buildList {
+            weightMethodSources[cut.method]?.toReferenceDetail()?.let(::add)
+            material?.source?.toReferenceDetail()?.let(::add)
         }
+        SourceReferencesSection(refDetails)
 
         when (result) {
             is ReverseWeightResult.Valid -> {
@@ -539,13 +541,31 @@ internal fun RingSizeTool() {
         else if (matching.isEmpty() && value.isNotBlank()) Text("No size in the supplied chart matches the entry.")
         matching.forEach { row ->
             OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(10.dp)) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("${row.diameter} mm inside diameter · ${row.circumference} mm circumference")
                     row.codes.forEachIndexed { i, code -> Text("${labels[i]} · ${code.ifBlank { "No value supplied" }}") }
-                    Text("International Ring Size Chart · worksheet row ${row.sourceRow}", style = MaterialTheme.typography.bodySmall)
+                    Text("International Ring Size Reference Chart", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
+        val ringRefs = buildList {
+            if (matching.isNotEmpty()) {
+                matching.forEach { row ->
+                    add(SourceReferenceDetail(
+                        title = "International Ring Size Reference Chart",
+                        pageOrChart = "Chart entry ${row.sourceRow}",
+                        applicabilityNotes = "Inside diameter ${row.diameter} mm · circumference ${row.circumference} mm",
+                    ))
+                }
+            } else if (data != null) {
+                add(SourceReferenceDetail(
+                    title = "International Ring Size Reference Chart",
+                    applicabilityNotes = "43 international ring-size reference rows; regional fit varies by maker and band width.",
+                ))
+            }
+        }
+        SourceReferencesSection(ringRefs)
         Text("Physical measurements return the nearest chart row. Regional labels and fit can vary by maker and band width.")
     }
 }
@@ -583,8 +603,8 @@ private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
             Column {
                 Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)
                 Text("${row.length} × ${row.width} mm · ${row.carats} ct")
-                Text("${row.table} · Gems & Jewelry Appraising (1988), p. ${row.printedPage} · PDF p. ${row.pdfPage}",
-                    style = MaterialTheme.typography.bodySmall)
+                Text("${row.table} · Gems & Jewelry Appraising (1988), p. ${row.printedPage}",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 HorizontalDivider(Modifier.padding(top = 4.dp))
             }
         }
@@ -592,6 +612,17 @@ private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
             TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
             TextButton(enabled = (page + 1) * 20 < rows.size, onClick = { page++ }) { Text("Next") }
         }
-        Text("Estimates are source-specific. The caliber-cut heart table assumes 60% depth and no bulge. Physical weighing is preferred when possible.")
+        if (data != null) {
+            SourceReferencesSection(listOf(
+                SourceReferenceDetail(
+                    title = "Gems & Jewelry Appraising",
+                    authorOrInstitution = "Anna M. Miller",
+                    year = "1988",
+                    pageOrChart = "Calibrated size-to-weight tables",
+                    applicabilityNotes = "Values apply to the stated table conditions. The caliber-cut heart table assumes 60% depth and no bulge.",
+                )
+            ))
+        }
+        Text("Estimates are source-specific. Physical weighing is preferred when possible.", style = MaterialTheme.typography.bodySmall)
     }
 }

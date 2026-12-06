@@ -532,7 +532,8 @@ private fun CandidateCard(
                     if (entry.references.isEmpty()) Text("No comparable local reference")
                     entry.references.forEach { (reference, agreement) ->
                         Text("${reference.display} · ${if (agreement == MatchStatus.Missing) "Inconclusive" else agreement.label}")
-                        Text(reference.source, style = MaterialTheme.typography.bodySmall)
+                        Text(formatCleanSourceLabel(reference.source), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -547,16 +548,18 @@ private fun CandidateCard(
                 }
             }
             val references = result.evidence.flatMap { item -> item.references.map { it.first.source } }.distinct()
-            if (references.isNotEmpty()) IdentificationSection("Sources & References", initiallyExpanded = false) {
-                references.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+            if (references.isNotEmpty()) {
+                SourceReferencesSection(references.map(::parseSourceReference))
             }
             if (profile != null) {
                 TextButton(onClick = { onOpen(profile) }) { Text("Open mineral profile") }
                 TextButton(onClick = { onCompare(profile) }) { Text("Compare mineral") }
             }
             DictionaryLink(mineral.name)
-            result.record.atlasIds.forEach { id ->
-                TextButton(onClick = { onAtlas(id) }) { Text("Open Gem Property Atlas · $id") }
+            result.record.atlasIds.forEachIndexed { idx, id ->
+                TextButton(onClick = { onAtlas(id) }) {
+                    Text(if (result.record.atlasIds.size > 1) "Open Gem Property Atlas (${idx + 1})" else "Open Gem Property Atlas")
+                }
             }
         }
     }

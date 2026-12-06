@@ -177,7 +177,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
                 material.material.label).joinToString(" · "))
             Text(material.source?.let {
                 val rep = material.sg?.let { range -> decimal((range.low + range.high) / 2) }.orEmpty()
-                "Documented SG ${material.sg?.display()} · representative $rep · ${it.title}"
+                "Documented SG ${material.sg?.display()} · representative $rep · ${formatCleanSourceLabel(it.title)}"
             } ?: "Verified SG unavailable. Enter a measured value.", style = MaterialTheme.typography.bodySmall)
             material.species?.let { MineralReferenceLink(repository, it, onOpen) }
         }
@@ -264,6 +264,11 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
             }
         }
         TextButton(onClick = { page = "history" }) { Text("Calculation history") }
+        val weightRefs = buildList {
+            weightMethodSources[cut.method]?.toReferenceDetail()?.let(::add)
+            gem?.source?.toReferenceDetail()?.let(::add)
+        }
+        SourceReferencesSection(weightRefs)
         Text(ESTIMATE_NOTE, style = MaterialTheme.typography.bodySmall)
     }
 }
