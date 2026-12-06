@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.7.1 Pearl Laboratory (Closed Beta) · Build 26
+
+- **Pearl Laboratory (`PearlEngine.kt`, `PearlStore.kt`, `PearlLabScreen.kt`):**
+  - Add KMP-ready pure Kotlin Pearl Laboratory engine (`PearlEngine.kt`, zero Android imports), SQLite/SharedPreferences adapter (`PearlStore.kt`) with clean Standard Edition public core fallback, and interactive 5-tab Material 3 Compose workspace (**Examine & Build**, **Color & Shapes**, **Weight & Strand**, **Compare**, **Encyclopedia & ID**) wired into **Gemology**, **Tools**, Pinned Tools, **Gem & Mineral Dictionary**, and global **Atlas Search**.
+  - Implement **Pearl Examination & Seven Value Factors** supporting Individual, Pair, Parcel, and Strand formats, `"Unknown"` / `"Not examined"` / `"Not applicable"` states, both **Classic 2011** and **GIA Summer 2025 5-Tier Nacre** classification scales side by side, structured **Inventory / Examination / Appraisal** Description Builder (never automatically claiming Natural origin or Untreated status without explicit laboratory verification), and offline Save/Edit/Copy/Delete persistence.
+  - Implement **Pearl Color Laboratory** (tappable 19-hue GIA pearl wheel [10 Warm + 9 Cool] + 3 Neutrals + 3 Near-Neutrals + layered Bodycolor/Overtone/Orient illustrative orb preview) and **Pearl Shapes & Measurements** (all 7 official GIA shapes + 6 documented modifiers/forms [`Circled`, `Keshi`, `Coin`, `Blister`, `Mabe`, `Stick / Biwa`] with interactive Canvas measurement diagrams).
+  - Implement **Pearl Weight Estimator** (shape-specific geometry, adjustable SG presets, `g` / `ct` / `pearl grains` / `momme` / `kan`, forward & reverse solvers, individual & parcel, explicit Estimated vs. Measured distinction) and **Professional Strand Calculator** (uniform & graduated strands, 3 forward/reverse solve modes, knot spacing, clasp length, multi-strand 1–5, metric/imperial units, total weight estimate, CIBJO Clause 4.1.6 uniform rounding-down guidance, and interactive graphical Canvas strand preview).
+  - Implement **Side-by-Side Pearl Quality Comparison** across all 7 GIA Value Factors (strictly zero invented composite numeric quality score) and **Pearl Encyclopedia & Identification** covering **15** searchable mollusk species (adding Pipi, Quahog, Pen Shell, Giant Clam alongside Akoya, South Sea, Tahitian, Freshwater, Biwa, Sea of Cortez, Mabe, Gulf/Basra, Abalone, Conch, Melo), X-radiography, micro-CT, SSEF phase-contrast/darkfield imaging, treatments, imitations, CIBJO 2020/2021 Special Care `(SC)` disclosure, Dictionary-linked terminology, and research reference tables.
+- **Enriched `pearls.sqlite` (Schema v3, Private Scientific Edition only):**
+  - Upgrade `tools/science/build_laboratories_db.py` & `test_laboratories_db.py` to build schema-v3 `pearls.sqlite` (`294,912` bytes: `7` sources, `25` pearl hues, `34` value factors, `15` mollusk species, `13` pearl shapes, `9` overtones, `9` treatments/testing records, `8` strand standards, `14` terminology entries, `2` studies / `10` series, `127` FTS4 references) packaged alongside `diamonds.sqlite` (`331,776` bytes) exclusively in Private Build 26 while Standard Build 26 ships cleanly with `0` private assets.
+- **Documentation & Governance:**
+  - Add `docs/RELEASE_0.7.1.md` and update `ROADMAP.md`, `docs/GEMOLOGY_ROADMAP.md`, `docs/LABORATORIES_ARCHITECTURE.md`, `docs/CLOSED_BETA_TESTING_GUIDE.md`, `STATUS.md`, `AGENTS.md`, and `docs/AGENT_HANDOFF.md` while preserving `v0.7.0` Build 25 and all earlier checkpoints untouched.
+
 ## v0.7.0 Fancy Color Diamond Laboratory (Closed Beta) · Build 25
 
 - **Fancy Color Diamond Laboratory (`FancyDiamondEngine.kt`, `FancyDiamondStore.kt`, `FancyDiamondLabScreen.kt`):**

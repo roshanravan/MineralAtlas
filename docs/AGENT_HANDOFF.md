@@ -4,13 +4,25 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.7.0` Fancy Color Diamond Laboratory — **Closed Beta (Build 25**, `versionCode = 25`, `versionName = "0.7.0"`)
-- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review, external Standard Closed Beta distribution, and handback to Codex or continued cooperative work)
-- **Current branch:** `ag/fancy-diamond-lab-v070` (stacked on preserved v0.6.1 Build 24 checkpoint `f901ba4` on `ag/calibrated-reference-v061`, Draft PRs #21–#23 untouched)
-- **Previous stacked bases:** `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
+- **Current milestone:** `v0.7.1` Pearl Laboratory — **Closed Beta (Build 26**, `versionCode = 26`, `versionName = "0.7.1"`)
+- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review of both Fancy Color Diamond Lab & Pearl Lab, external Standard Closed Beta distribution, and handback to Codex or continued cooperative work)
+- **Current branch:** `ag/pearl-lab-v071` (stacked on preserved v0.7.0 Build 25 checkpoint `8596693` on `ag/fancy-diamond-lab-v070`, Draft PRs #21–#24 untouched)
+- **Previous stacked bases:** `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 - **Pre-handoff checkpoint (local only, ignored):** `.local/checkpoints/codex-v060-pre-handoff/`
 
-## Completed tasks (v0.7.0 — Build 25 Fancy Color Diamond Laboratory & Concurrent Pearl DB Prep)
+## Completed tasks (v0.7.1 — Build 26 Pearl Laboratory)
+
+- **Enriched `pearls.sqlite` (Schema v3, `tools/science/build_laboratories_db.py`, `test_laboratories_db.py`):**
+  - Expanded `pearls.sqlite` (`294,912` bytes, packaged to `.local/private-v02/laboratories/pearls.sqlite` alongside `diamonds.sqlite` `331,776` bytes for Private Build 26): `7` sources (GIA Pearls 2011, GIA Manual 2000, CIBJO 2020/2021, GIA 2021, GIA Summer 2025 5-Tier Nacre Update, SSEF 2017 Phase-Contrast/Darkfield X-Ray), `25` pearl hues (`19` hues + `3` neutrals + `3` near-neutrals), `34` value factors (Classic 2011 + Summer 2025 5-Tier Nacre side by side), `15` mollusk species (adding Pipi, Quahog, Pen Shell, Giant Clam), `13` pearl shapes/modifiers (`7` official GIA shapes + `6` documented modifiers/forms), `9` overtones, `9` treatments/X-ray/CIBJO records, `8` strand/mass standards, `14` terminology entries, `2` studies / `10` series, and `127` FTS4 references.
+- **KMP-Ready Pearl Laboratory (`PearlEngine.kt`, `PearlStore.kt`, `PearlLabScreen.kt`, `PearlEngineTest.kt`):**
+  - Implemented zero-Android-import pure Kotlin engine (`PearlEngine.kt`), SQLite/SharedPreferences adapter (`PearlStore.kt`) with clean Standard Edition public core fallback, and interactive 5-tab Compose workspace (**Examine & Build**, **Color & Shapes**, **Weight & Strand**, **Compare**, **Encyclopedia & ID**) wired into **Gemology**, **Tools**, Pinned Tools, **Gem & Mineral Dictionary**, and global **Atlas Search** (`ScienceGlyph.Pearl`).
+  - Verified weight estimation (`g`/`ct`/`grains`/`momme`/`kan`, forward/reverse, individual/parcel), uniform & graduated strand calculator (3 solve modes, knots, clasp, multi-strand 1–5, graphical Canvas preview), 19-hue wheel + layered orb, 7+6 shape Canvas diagrams, Description Builder (never auto-claiming unverified Natural/Untreated status), and side-by-side 7-factor comparison (strictly zero invented numeric composite score).
+- **Documentation & Governance:** Created `docs/RELEASE_0.7.1.md` and updated `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/GEMOLOGY_ROADMAP.md`, `docs/LABORATORIES_ARCHITECTURE.md`, `docs/CLOSED_BETA_TESTING_GUIDE.md`, `AGENTS.md`, and this handoff while keeping Builds 17–25 untouched.
+- **Concurrent Discovery & Architectural Planning for `v0.7.2–v0.9.0` (Zero Code Impact on Build 26):**
+  - Completed read-only discovery across all `23` repositories on `https://github.com/roshanravan` (`15` relevant original publications + `1` archival GPL-2.0 software repo, `12` verified Mermaid diagrams [`11` `mindmap` + `1` `gantt`, `749` nodes up to 5 levels, EOF-closed CommonMark fences]) and queried `.local/scientific-resources/scientific_library_index.sqlite` (local private inventory saved to `.local/scientific-resources/jewelry_expansion_local_inventory.json`).
+  - Authored [JEWELRY_KNOWLEDGE_EXPANSION_PLAN.md](JEWELRY_KNOWLEDGE_EXPANSION_PLAN.md), [UNIVERSAL_TOOL_FINDER_ARCHITECTURE.md](UNIVERSAL_TOOL_FINDER_ARCHITECTURE.md), and [JEWELRY_HISTORY_AND_KNOWLEDGE_MAPS_ARCHITECTURE.md](JEWELRY_HISTORY_AND_KNOWLEDGE_MAPS_ARCHITECTURE.md) and reconciled [ROADMAP.md](../ROADMAP.md) & [GEMOLOGY_ROADMAP.md](GEMOLOGY_ROADMAP.md) preserving every previously approved commitment through `v1.0.0`. No post-`v0.7.1` implementation started.
+
+## Prior completed tasks (v0.7.0 — Build 25 Fancy Color Diamond Laboratory & Permanent Scientific Index)
 
 - **Permanent Scientific Resource Library Index (`tools/science/index_scientific_library.py`, `test_scientific_library_index.py`, `docs/SCIENTIFIC_RESOURCE_INDEX.md`):**
   - Recursively inventoried authorized READ-ONLY backup roots (`D:\BACKUP\E-Books\GIA` & `D:\BACKUP\E-Books\Gemology`) plus `.local/scientific-resources/` into `.local/scientific-resources/scientific_library_index.sqlite` (`32,307` files / `57.20 GB`, `29,704` canonical unique files [`18,128` docs + `11,576` images], `2,603` exact SHA-256 duplicates [`3.53 GB`], `24` multi-label scientific categories, FTS4 search, persistent resumable checkpoints, `0` errors).
@@ -57,20 +69,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Owner physical-device acceptance of v0.7.0 Build 25 (`mineralatlas-0.7.0-build25-fancy-diamond-lab-private-debug.apk` for owner internal testing; `mineralatlas-0.7.0-build25-fancy-diamond-lab-debug.apk` suitable for authorized external Closed Beta testers) per [RELEASE_0.7.0.md](RELEASE_0.7.0.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
-- Implement **v0.7.1 Pearl Laboratory** UI & engine on top of the concurrently built and verified `pearls.sqlite` (`.local/laboratories-staging-v01/built/pearls.sqlite`) once authorized by the owner.
+- Owner physical-device acceptance of **v0.7.1 Build 26** (containing both Fancy Color Diamond Laboratory & Pearl Laboratory: `mineralatlas-0.7.1-build26-pearl-lab-private-debug.apk` for owner internal testing; `mineralatlas-0.7.1-build26-pearl-lab-debug.apk` suitable for authorized external Closed Beta testers) alongside v0.7.0 Build 25 per [RELEASE_0.7.1.md](docs/RELEASE_0.7.1.md) and [CLOSED_BETA_TESTING_GUIDE.md](docs/CLOSED_BETA_TESTING_GUIDE.md).
+- Address physical-device testing findings and cross-laboratory integration in **v0.7.2 — Laboratory Integration, Corrections and Scientific Refinement** once authorized by the owner.
 - Re-run local API 36 emulator screenshots once Windows host WHPX access (`hr=80070005`) is restored.
-- Explicit owner approval before merging stacked PRs (#1 through Draft PR #23 & v0.7.0 Draft PR), publishing publicly, or starting `v0.7.1`.
+- Explicit owner approval before merging stacked PRs (#1 through Draft PR #24 & v0.7.1 Draft PR), publishing publicly, or advancing beyond `v0.7.1`.
 
-## Verified test results (`ag/fancy-diamond-lab-v070`, Build 25)
+## Verified test results (`ag/pearl-lab-v071`, Build 26)
 
 - **Python unit tests (`python -m unittest discover -s tools/science -v`):** `37 / 37` passed (including `test_scientific_library_index.py`, `test_laboratories_db.py`, `test_calibrated_catalog.py`, and `test_cut_artwork.py`).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `80 / 80` passed (including `FancyDiamondEngineTest`, updated `CreatorPortfolioTest`, `CalibratedCatalogTest`, `ProfessionalLaboratoryTest`, and `CutLibraryTest`).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `85 / 85` passed (including `PearlEngineTest` `5 / 5`, `FancyDiamondEngineTest`, `CreatorPortfolioTest`, `CalibratedCatalogTest`, `ProfessionalLaboratoryTest`, and `CutLibraryTest`; **122 / 122** total automated tests passed).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–24 across Standard Build 25 (`12,756,108` bytes), Private Build 25 (`183,306,147` bytes), and default `app/build/outputs/apk/debug/app-debug.apk`.
-- **Zero-EPS & Asset isolation:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 25 and `app-debug.apk`; `7,872` private assets (`laboratories/diamonds.sqlite = 331,776 B`, `pearls.sqlite = False`) in Private Build 25; `4` public assets in both.
-- **Built v0.7.0 APKs:** `.local/artifacts/mineralatlas-0.7.0-build25-fancy-diamond-lab-{debug,private-debug}.apk` (preserving Builds 17–24 untouched).
-- **Prepared v0.7.1 Pearl DB:** `.local/laboratories-staging-v01/built/pearls.sqlite` (`208,896` bytes, verified via `test_laboratories_db.py`).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–25 across Standard Build 26 (`13,018,252` bytes), Private Build 26 (`183,638,006` bytes), and default `app/build/outputs/apk/debug/app-debug.apk`.
+- **Zero-EPS & Asset isolation:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 26 (`SHA-256 a2343da79c1d1e12b1b473ede582bc86e98528ab7545f415d320f14caf18589e`) and byte-identical `app-debug.apk`; `7,873` assets (`diamonds.sqlite = 331,776 B`, `pearls.sqlite = 294,912 B`, `science.sqlite = 13,664,256 B`, `eps = 0`) in Private Build 26 (`SHA-256 fad6241e409cde203647e3a86bbf0241af09fe06a41cf3862e34280db98d74b5`).
+- **Built v0.7.1 APKs:** `.local/artifacts/mineralatlas-0.7.1-build26-pearl-lab-{debug,private-debug}.apk` (preserving Builds 17–25 untouched).
 - **Permanent Scientific Resource Index (shared Codex + Antigravity):** `.local/scientific-resources/scientific_library_index.sqlite` (`32,307` files indexed read-only across `D:\BACKUP\E-Books\GIA` & `D:\BACKUP\E-Books\Gemology`; see [SCIENTIFIC_RESOURCE_INDEX.md](SCIENTIFIC_RESOURCE_INDEX.md)).
 
 ## Scientific resource dependencies and local environment

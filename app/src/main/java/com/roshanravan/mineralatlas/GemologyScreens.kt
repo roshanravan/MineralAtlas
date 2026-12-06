@@ -52,6 +52,11 @@ internal fun GemologyHome(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit,
                 supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.PearlLab) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Pearl Laboratory", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Pearl, Modifier.size(32.dp)) })
+        }
         OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
