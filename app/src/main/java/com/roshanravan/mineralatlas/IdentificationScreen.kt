@@ -1,6 +1,11 @@
 package com.roshanravan.mineralatlas
 
 import android.os.Bundle
+import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -14,6 +19,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -189,8 +196,7 @@ internal fun IdentificationScreen(
     Column(Modifier.fillMaxSize().imePadding()) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
-                Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
-                DictionaryLink("Refractive index")
+                Text(mode.heading, style = MaterialTheme.typography.titleLarge)
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     IdentifyMode.entries.forEach { option ->
@@ -213,7 +219,8 @@ internal fun IdentificationScreen(
             } }
             categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
                 item(key = heading) {
-                    IdentificationSection(heading, initiallyExpanded = heading == categories.first().first) {
+                    IdentificationSection(heading, initiallyExpanded = heading == categories.first().first,
+                        preferenceKey = "${mode.name}.$heading", activeCount = properties.count { it in observations }) {
                         properties.forEach { property ->
                             CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
                         }
@@ -268,19 +275,30 @@ internal fun IdentificationScreen(
                         focus.clearFocus()
                         submitted = Bundle(draft)
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Find Matching Minerals") }
+                }, modifier = Modifier.fillMaxWidth()) { Text(mode.action) }
             }
         }
     }
 }
 
 @Composable
-private fun IdentificationSection(heading: String, initiallyExpanded: Boolean, content: @Composable ColumnScope.() -> Unit) {
-    var expanded by rememberSaveable(heading) { mutableStateOf(initiallyExpanded) }
+private fun IdentificationSection(
+    heading: String, initiallyExpanded: Boolean, preferenceKey: String? = null,
+    activeCount: Int? = null, content: @Composable ColumnScope.() -> Unit
+) {
+    val context = LocalContext.current
+    val storage = remember(context) { context.getSharedPreferences("identify_sections", Context.MODE_PRIVATE) }
+    var expanded by rememberSaveable(heading, preferenceKey) {
+        mutableStateOf(preferenceKey?.let { storage.getBoolean(it, initiallyExpanded) } ?: initiallyExpanded)
+    }
     OutlinedCard {
         Column(Modifier.padding(8.dp)) {
-            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (expanded) "$heading   −" else "$heading   +")
+            TextButton(onClick = {
+                expanded = !expanded
+                preferenceKey?.let { storage.edit().putBoolean(it, expanded).apply() }
+            }, modifier = Modifier.fillMaxWidth()) {
+                val count = activeCount?.let { " · $it selected" }.orEmpty()
+                Text("$heading$count   ${if (expanded) "−" else "+"}")
             }
             if (expanded) Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(7.dp), content = content)
         }
@@ -294,7 +312,17 @@ private fun CriteriaField(
 ) {
     val name = property.name
     val current = draft.criterionText(property)
-    Text(property.label, style = MaterialTheme.typography.titleSmall)
+    var info by rememberSaveable(property.name) { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(property.label, style = MaterialTheme.typography.titleSmall)
+        IconButton(onClick = { info = true }) { Icon(Icons.Default.Info, "About ${property.label}") }
+    }
+    if (info) AlertDialog(onDismissRequest = { info = false }, title = { Text(property.label) },
+        text = { Column {
+            Text(if (property.limits == null) "Select an observation supported by examination of the specimen."
+                else "Enter a measured value or interval with its tolerance. Leave unmeasured criteria blank.")
+            DictionaryLink(property.label.substringBefore(" ("))
+        } }, confirmButton = { TextButton(onClick = { info = false }) { Text("Close") } })
     val domain = property.limits
     if (domain != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -328,15 +356,46 @@ private fun CriteriaField(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FilterChip(selected.isEmpty(), { onChange(name, "") }, { Text("Unknown") })
             displayed.forEach { option ->
-                FilterChip(option in selected, {
-                    val values = if (option in selected) selected - option
-                    else if (property == Diagnostic.Color || property in laboratoryProperties) selected + option else listOf(option)
-                    onChange(name, values.joinToString(","))
-                }, { Text(if (option == "amorphous") "Amorphous (structural category)"
-                    else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) })
+                val swatch = if (property == Diagnostic.Color || property == Diagnostic.Streak) identificationColorSwatch(option) else null
+                FilterChip(
+                    selected = option in selected,
+                    onClick = {
+                        val values = if (option in selected) selected - option
+                        else if (property == Diagnostic.Color || property in laboratoryProperties) selected + option else listOf(option)
+                        onChange(name, values.joinToString(","))
+                    },
+                    label = { Text(if (option == "amorphous") "Amorphous (structural category)"
+                        else if (option == "cubic (isometric)") "Cubic (Isometric)" else option.replaceFirstChar(Char::uppercase)) },
+                    leadingIcon = swatch?.let { color ->
+                        {
+                            Box(
+                                Modifier.size(14.dp)
+                                    .background(color, CircleShape)
+                                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                            )
+                        }
+                    }
+                )
             }
         }
     }
+}
+
+private fun identificationColorSwatch(name: String): Color? = when (normalizeQuery(name)) {
+    "black" -> Color(0xFF1A1A1A)
+    "blue" -> Color(0xFF2B6CB0)
+    "brown" -> Color(0xFF8B5A2B)
+    "colorless" -> Color(0xFFF5F8FA)
+    "gray", "grey" -> Color(0xFF8A949E)
+    "green" -> Color(0xFF2F855A)
+    "orange" -> Color(0xFFDD6B20)
+    "pink" -> Color(0xFFED64A6)
+    "purple" -> Color(0xFF805AD5)
+    "red" -> Color(0xFFC53030)
+    "violet" -> Color(0xFF6B46C1)
+    "white" -> Color(0xFFFFFFFF)
+    "yellow" -> Color(0xFFECC94B)
+    else -> null
 }
 
 @Composable
@@ -473,7 +532,6 @@ private fun CandidateCard(
                     if (entry.references.isEmpty()) Text("No comparable local reference")
                     entry.references.forEach { (reference, agreement) ->
                         Text("${reference.display} · ${if (agreement == MatchStatus.Missing) "Inconclusive" else agreement.label}")
-                        Text(reference.source, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -488,16 +546,18 @@ private fun CandidateCard(
                 }
             }
             val references = result.evidence.flatMap { item -> item.references.map { it.first.source } }.distinct()
-            if (references.isNotEmpty()) IdentificationSection("Sources & References", initiallyExpanded = false) {
-                references.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+            if (references.isNotEmpty()) {
+                SourceAttributionLine(references.map(::parseSourceReference))
             }
             if (profile != null) {
                 TextButton(onClick = { onOpen(profile) }) { Text("Open mineral profile") }
                 TextButton(onClick = { onCompare(profile) }) { Text("Compare mineral") }
             }
             DictionaryLink(mineral.name)
-            result.record.atlasIds.forEach { id ->
-                TextButton(onClick = { onAtlas(id) }) { Text("Open Gem Property Atlas · $id") }
+            result.record.atlasIds.forEachIndexed { idx, id ->
+                TextButton(onClick = { onAtlas(id) }) {
+                    Text(if (result.record.atlasIds.size > 1) "Open Gem Property Atlas (${idx + 1})" else "Open Gem Property Atlas")
+                }
             }
         }
     }

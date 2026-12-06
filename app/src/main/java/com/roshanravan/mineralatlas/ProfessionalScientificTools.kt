@@ -85,47 +85,380 @@ internal fun CriticalAngleTool(transfer: (Double) -> Unit, atlas: (Double) -> Un
     DictionaryLink("Total internal reflection")
 }
 
+internal enum class WeightMode(val label: String) {
+    Forward("Weight from dimensions"), Reverse("Dimensions from weight"), Calibrated("Calibrated size lookup")
+}
+
 @Composable
-internal fun ReverseWeightTool(repository: ScienceRepository, open: (Long) -> Unit) {
-    var cut by rememberSaveable { mutableStateOf(EstimatorCut.Oval) }
+internal fun WeightWorkflow(repository: ScienceRepository, open: (Long) -> Unit, initial: WeightMode,
+    cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit) {
+    var mode by rememberSaveable(initial) { mutableStateOf(initial) }
+    val header: @Composable ColumnScope.() -> Unit = {
+        ToolChoice("Weight workflow", WeightMode.entries, mode, { it.label }) { mode = it }
+        Text(when (mode) {
+            WeightMode.Forward -> "Forward mode · estimate carat weight from measured dimensions and SG."
+            WeightMode.Reverse -> "Reverse mode · estimate overall dimensions (L×W×D) or a missing axis from target carat weight."
+            WeightMode.Calibrated -> "Calibrated reference · browse published size-to-weight appraisal tables."
+        }, style = MaterialTheme.typography.bodySmall)
+    }
+    when (mode) {
+        WeightMode.Forward -> ProfessionalWeightTool(repository, open, cabochonOnly, onCutReference, header)
+        WeightMode.Reverse -> ReverseWeightTool(repository, open, cabochonOnly, header)
+        WeightMode.Calibrated -> CalibratedWeightTool(header)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReverseWeightTool(
+    repository: ScienceRepository,
+    open: (Long) -> Unit,
+    initialCabochonOnly: Boolean,
+    header: @Composable ColumnScope.() -> Unit
+) {
+    var cabochonOnly by rememberSaveable(initialCabochonOnly) { mutableStateOf(initialCabochonOnly) }
+    var requestedCut by rememberSaveable(initialCabochonOnly) {
+        mutableStateOf(if (initialCabochonOnly) EstimatorCut.OvalCab else EstimatorCut.Oval)
+    }
+    var materialName by rememberSaveable { mutableStateOf("") }
+    var customMaterial by rememberSaveable { mutableStateOf("") }
+    var materialQuery by rememberSaveable { mutableStateOf("") }
+    var pinnedComparisons by rememberSaveable { mutableStateOf(listOf<String>()) }
+    val context = LocalContext.current
+    val baseMaterials = remember(context) { context.resources.openRawResource(R.raw.estimator_gems_v1)
+        .bufferedReader().use { readEstimatorGems(it.lineSequence()) } }
+    val materials by produceState(baseMaterials, repository, baseMaterials) {
+        value = withContext(Dispatchers.IO) { enrichEstimatorGemsFromAtlas(baseMaterials, repository.gemPropertyAtlas) }
+    }
+    val material = materials.firstOrNull { it.name == materialName }
+    val diamond = material?.species.equals("Diamond", ignoreCase = true)
+    val cut = when {
+        diamond && requestedCut == EstimatorCut.Round -> EstimatorCut.DiamondRound
+        diamond -> EstimatorCut.DiamondOval
+        else -> requestedCut
+    }
+    val defaults = remember(cut) { defaultReverseProportions(cut) }
     var length by rememberSaveable { mutableStateOf("") }
     var width by rememberSaveable { mutableStateOf("") }
     var gravity by rememberSaveable { mutableStateOf("") }
-    var target by rememberSaveable { mutableStateOf("") }
+    var sgEdited by rememberSaveable { mutableStateOf(false) }
+    var target by rememberSaveable { mutableStateOf("1.00") }
     var correction by rememberSaveable { mutableStateOf("0") }
-    val context = LocalContext.current
     val storage = remember(context) { LocalWeightHistory(context) }
+    var savedNotice by remember { mutableStateOf(false) }
+    var unknown by rememberSaveable(cut.name) { mutableStateOf(WeightUnknown.Overall) }
+    var totalDepth by rememberSaveable { mutableStateOf("") }
+    var ratio by rememberSaveable(cut.name) { mutableStateOf(decimal(defaults.ratio, 2)) }
+    var depthPercent by rememberSaveable(cut.name) { mutableStateOf(decimal(defaults.depthPercent, 1)) }
+    val overall = unknown == WeightUnknown.Overall
     val l = parseWeightNumber(length)
     val w = if (cut.diameterBased) l else parseWeightNumber(width)
-    val sg = parseWeightNumber(gravity)
+    val d = parseWeightNumber(totalDepth)
+    val sg = if (diamond) 1.0 else parseWeightNumber(gravity)
     val ct = parseWeightNumber(target)
-    val adjust = parseWeightNumber(correction)
-    val known = l != null && w != null && sg != null && ct != null && adjust != null
-    val depth = if (known) reverseDepth(cut, l!!, w!!, sg!!, ct!!, adjust!!) else null
+    val adjust = if (cut.method.correctionRange == null) 0.0 else parseWeightNumber(correction)
+    val ratioVal = if (cut.diameterBased) 1.0 else parseWeightNumber(ratio)
+    val depthPctVal = if (cut.method == WeightMethod.Sphere) 100.0 else parseWeightNumber(depthPercent)
+
+    val result: ReverseWeightResult? = when {
+        ct == null -> if (target.isNotBlank()) ReverseWeightResult.Invalid("Enter a positive target carat weight.") else null
+        sg == null -> if (!diamond && gravity.isNotBlank()) ReverseWeightResult.Invalid("Enter a valid specific gravity.") else null
+        adjust == null -> ReverseWeightResult.Invalid("Enter a valid numeric profile adjustment (%).")
+        overall && !cut.diameterBased && ratioVal == null ->
+            ReverseWeightResult.Invalid("Enter a length-to-width ratio of at least 1.0.")
+        overall && cut.method != WeightMethod.Sphere && depthPctVal == null ->
+            ReverseWeightResult.Invalid("Enter a positive depth percentage.")
+        !overall && unknown != WeightUnknown.Length && l == null -> null
+        !overall && !cut.diameterBased && unknown != WeightUnknown.Width && w == null -> null
+        !overall && unknown != WeightUnknown.Depth && d == null -> null
+        else -> solveWeightDimensionsDetailed(
+            cut = cut,
+            unknown = unknown,
+            target = ct,
+            known = WeightSpec(l ?: Double.NaN, w ?: Double.NaN, d ?: Double.NaN, sg, adjust),
+            ratio = ratioVal ?: 1.0,
+            depthFraction = (depthPctVal ?: 100.0) / 100.0
+        )
+    }
+    val valid = result as? ReverseWeightResult.Valid
+
+    fun switchUnknown(next: WeightUnknown) {
+        if (next != WeightUnknown.Overall && valid != null) {
+            if (length.isBlank() || unknown == WeightUnknown.Overall) length = decimal(valid.spec.length, 2)
+            if (!cut.diameterBased && (width.isBlank() || unknown == WeightUnknown.Overall)) width = decimal(valid.spec.width, 2)
+            if (totalDepth.isBlank() || unknown == WeightUnknown.Overall) totalDepth = decimal(valid.spec.depth, 2)
+        }
+        unknown = next
+        savedNotice = false
+    }
+
+    fun resetProportions() {
+        ratio = decimal(defaults.ratio, 2)
+        depthPercent = decimal(defaults.depthPercent, 1)
+        correction = "0"
+        savedNotice = false
+    }
+
+    val activeDiagramField = when (unknown) {
+        WeightUnknown.Length -> WeightField.Length
+        WeightUnknown.Width -> WeightField.Width
+        WeightUnknown.Depth -> WeightField.Depth
+        WeightUnknown.Overall -> null
+    }
+
     ToolPage {
-        ToolChoice("Outline and method", EstimatorCut.entries.filter { it.method.correctionRange != null && it.method != WeightMethod.AppraisalDiamond }, cut, { it.label }) { cut = it }
-        CutDrawing(cut, Modifier.fillMaxWidth().height(130.dp))
-        LabField(if (cut.diameterBased) "Diameter (mm)" else "Length (mm)", length) { length = it }
-        if (!cut.diameterBased) LabField("Width (mm)", width) { width = it }
-        LabField("Specific gravity", gravity) { gravity = it }
-        LabField("Target weight (ct)", target) { target = it }
-        LabField("Profile adjustment (%)", correction) { correction = it }
-        Text("Depth = carats ÷ (length × width × SG × coefficient × adjustment factor)")
-        weightMethodSources[cut.method]?.let { source -> Text("${source.title} · ${source.date}. ${source.limitations}") }
-        if (depth != null) {
-            Text("${decimal(depth)} mm total depth", style = MaterialTheme.typography.headlineSmall)
-            CopyValue("${decimal(depth)} mm")
-            TextButton(onClick = {
-                val time = System.currentTimeMillis()
-                val fields = mapOf(WeightField.Cut to cut.name, WeightField.Length to length,
-                    WeightField.Width to w.toString(), WeightField.Depth to depth.toString(), WeightField.Sg to gravity,
-                    WeightField.Advanced to "true", WeightField.Correction to correction, WeightField.Notes to "Reverse weight calculation")
-                storage.write(listOf(SavedWeight(time, time, fields, ct!!)) + storage.read())
-            }) { Text("Save to weight history") }
-        } else if (known) Text("The target or dimensions are outside this model’s supported range.")
+        header()
+        OutlinedTextField(materialQuery, { materialQuery = it }, modifier = Modifier.fillMaxWidth(),
+            singleLine = true, label = { Text("Search gemstones, species or aliases") })
+        val matchingMaterials = remember(materials, materialQuery) {
+            val q = materialQuery.trim()
+            materials.filter { it.matches(q) }.let { if (q.isEmpty()) it.take(30) else it.take(50) }.map { it.name }
+        }
+        val materialNames = (listOf("") + listOfNotNull(material?.name) + matchingMaterials).distinct()
+        ToolChoice("Gemstone", materialNames, materialName, { it.ifBlank { "Custom / Manual SG" } }) { name ->
+            materialName = name
+            sgEdited = false
+            savedNotice = false
+            val picked = materials.firstOrNull { it.name == name }
+            gravity = picked?.sg?.let { decimal((it.low + it.high) / 2) }.orEmpty()
+            if (picked?.species.equals("Diamond", ignoreCase = true) &&
+                requestedCut !in setOf(EstimatorCut.Round, EstimatorCut.Oval)) {
+                requestedCut = EstimatorCut.Oval
+            }
+        }
+        if (materialName.isBlank()) {
+            OutlinedTextField(customMaterial, { customMaterial = it; savedNotice = false },
+                modifier = Modifier.fillMaxWidth(), singleLine = true,
+                label = { Text("Custom material name (optional)") })
+        }
+        material?.let { picked ->
+            val rep = picked.sg?.let { decimal((it.low + it.high) / 2) }
+            Text(picked.source?.let {
+                "Documented SG: ${picked.sg?.display()} · Representative: $rep"
+            } ?: "Verified SG unavailable for ${picked.name}. Enter a measured SG.",
+                style = MaterialTheme.typography.bodySmall)
+        }
+        if (initialCabochonOnly) {
+            FilterChip(cabochonOnly, {
+                cabochonOnly = !cabochonOnly
+                if (cabochonOnly && requestedCut.style != CutStyle.Cabochon) requestedCut = EstimatorCut.OvalCab
+            }, { Text(if (cabochonOnly) "Cabochon cuts only" else "All calculable shapes") })
+        }
+        val permittedCuts = when {
+            diamond && !cabochonOnly -> listOf(EstimatorCut.Round, EstimatorCut.Oval)
+            cabochonOnly -> EstimatorCut.entries.filter {
+                it.style == CutStyle.Cabochon && it.method != WeightMethod.Unverified
+            }
+            else -> EstimatorCut.entries.filter {
+                it.method !in setOf(WeightMethod.Unverified, WeightMethod.AppraisalDiamond)
+            }
+        }
+        if (requestedCut !in permittedCuts && permittedCuts.isNotEmpty()) {
+            requestedCut = permittedCuts.first()
+        }
+        ToolChoice("Shape and cutting style", permittedCuts, requestedCut, {
+            when {
+                diamond && it == EstimatorCut.Round -> EstimatorCut.DiamondRound.label
+                diamond -> EstimatorCut.DiamondOval.label
+                else -> it.label
+            }
+        }) { pickedCut ->
+            requestedCut = pickedCut
+            val nextCut = when {
+                diamond && pickedCut == EstimatorCut.Round -> EstimatorCut.DiamondRound
+                diamond -> EstimatorCut.DiamondOval
+                else -> pickedCut
+            }
+            val nextDefaults = defaultReverseProportions(nextCut)
+            ratio = decimal(nextDefaults.ratio, 2)
+            depthPercent = decimal(nextDefaults.depthPercent, 1)
+            if (nextCut.method == WeightMethod.Sphere) unknown = WeightUnknown.Overall
+            else if (nextCut.diameterBased && unknown == WeightUnknown.Width) unknown = WeightUnknown.Overall
+            savedNotice = false
+        }
+        Text(cut.method.label, style = MaterialTheme.typography.labelLarge)
+        if (cut.faceted) CutReferenceLink(cut.name)
+        WeightProfileDiagram(cut, emptyMap(), activeDiagramField)
+
+        LabField("Target carat weight (ct)", target) { target = it; savedNotice = false }
+        if (diamond) {
+            Text("The GIA diamond appraisal coefficient already incorporates diamond specific gravity (no duplicate SG multiplication).",
+                style = MaterialTheme.typography.bodySmall)
+        } else {
+            LabField(if (sgEdited) "Specific gravity (edited)" else "Specific gravity", gravity) {
+                gravity = it
+                sgEdited = true
+                savedNotice = false
+            }
+        }
+
+        val unknowns = when {
+            cut.method == WeightMethod.Sphere -> listOf(WeightUnknown.Overall)
+            cut.diameterBased -> listOf(WeightUnknown.Overall, WeightUnknown.Depth, WeightUnknown.Length)
+            else -> WeightUnknown.entries
+        }
+        Text("Target & dimension locks", style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            unknowns.forEach { modeOption ->
+                val label = when {
+                    modeOption == WeightUnknown.Overall -> "Lock weight · estimate L×W×D"
+                    cut.diameterBased && modeOption == WeightUnknown.Length -> "Lock depth · solve diameter"
+                    cut.diameterBased && modeOption == WeightUnknown.Depth -> "Lock diameter · solve depth"
+                    modeOption == WeightUnknown.Length -> "Lock W & D · solve length"
+                    modeOption == WeightUnknown.Width -> "Lock L & D · solve width"
+                    else -> "Lock L & W · solve depth"
+                }
+                FilterChip(unknown == modeOption, { switchUnknown(modeOption) }, { Text(label) })
+            }
+        }
+
+        if (overall) {
+            Text("Target weight locked · adjusting proportions updates estimated overall dimensions.",
+                style = MaterialTheme.typography.bodySmall)
+            if (!cut.diameterBased) {
+                LabField("Length-to-width ratio (≥ 1.0)", ratio) { ratio = it; savedNotice = false }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
+                        val next = ((parseWeightNumber(ratio) ?: defaults.ratio) - 0.05).coerceAtLeast(1.0)
+                        ratio = decimal(next, 2); savedNotice = false
+                    }) { Text("Ratio −0.05") }
+                    TextButton(onClick = {
+                        val next = ((parseWeightNumber(ratio) ?: defaults.ratio) + 0.05).coerceAtMost(5.0)
+                        ratio = decimal(next, 2); savedNotice = false
+                    }) { Text("Ratio +0.05") }
+                }
+            }
+            if (cut.method != WeightMethod.Sphere) {
+                LabField(
+                    if (cut.diameterBased) "Depth percentage (% of diameter)" else "Depth percentage (% of width)",
+                    depthPercent
+                ) { depthPercent = it; savedNotice = false }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
+                        val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) - 2.0).coerceAtLeast(10.0)
+                        depthPercent = decimal(next, 1); savedNotice = false
+                    }) { Text("Depth −2%") }
+                    TextButton(onClick = {
+                        val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) + 2.0).coerceAtMost(150.0)
+                        depthPercent = decimal(next, 1); savedNotice = false
+                    }) { Text("Depth +2%") }
+                }
+            }
+            TextButton(onClick = ::resetProportions) { Text("Reset proportions") }
+        } else {
+            if (unknown != WeightUnknown.Length) {
+                LabField(if (cut.diameterBased) "Locked diameter (mm)" else "Locked length (mm)", length) {
+                    length = it; savedNotice = false
+                }
+            }
+            if (!cut.diameterBased && unknown != WeightUnknown.Width) {
+                LabField("Locked width (mm)", width) { width = it; savedNotice = false }
+            }
+            if (unknown != WeightUnknown.Depth) {
+                LabField("Locked total depth (mm)", totalDepth) { totalDepth = it; savedNotice = false }
+            }
+        }
+
+        cut.method.correctionRange?.let { range ->
+            LabField("Profile correction (${range.start.toInt()}% to +${range.endInclusive.toInt()}%)", correction) {
+                correction = it; savedNotice = false
+            }
+            if (range.start < 0.0) {
+                TextButton(onClick = {
+                    val raw = correction.trim()
+                    correction = if (raw.startsWith("-")) raw.removePrefix("-")
+                        else "-${raw.removePrefix("+").ifBlank { "0" }}"
+                    savedNotice = false
+                }) { Text("Change correction sign") }
+            }
+        }
+
+        val refDetails = buildList {
+            weightMethodSources[cut.method]?.toReferenceDetail()?.let(::add)
+            material?.source?.toReferenceDetail()?.let(::add)
+        }
+        SourceAttributionLine(refDetails)
+
+        when (result) {
+            is ReverseWeightResult.Valid -> {
+                val solved = result.spec
+                val summaryLine = when {
+                    unknown == WeightUnknown.Depth -> "Estimated total depth · ${decimal(solved.depth, 2)} mm"
+                    unknown == WeightUnknown.Length && cut.diameterBased -> "Estimated diameter · ${decimal(solved.length, 2)} mm"
+                    unknown == WeightUnknown.Length -> "Estimated length · ${decimal(solved.length, 2)} mm"
+                    unknown == WeightUnknown.Width -> "Estimated width · ${decimal(solved.width, 2)} mm"
+                    cut.method == WeightMethod.Sphere -> "Estimated diameter · ${decimal(solved.length, 2)} mm"
+                    cut.diameterBased -> "Estimated dimensions · ${decimal(solved.length, 2)} mm dia × ${decimal(solved.depth, 2)} mm depth"
+                    else -> "Estimated dimensions · ${decimal(solved.length, 2)} × ${decimal(solved.width, 2)} × ${decimal(solved.depth, 2)} mm"
+                }
+                SelectionContainerText(summaryLine)
+                Text(
+                    buildString {
+                        append("Proportions · L:W ${decimal(result.ratio, 2)} · Depth ${decimal(result.depthPercent, 1)}%")
+                        append(" · Forward check ${decimal(result.verifiedCarats, 3)} ct (${decimal(result.verifiedCarats * 0.2, 3)} g)")
+                    },
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CopyValue(summaryLine)
+                    TextButton(enabled = pinnedComparisons.size < 4, onClick = {
+                        val label = materialName.ifBlank { customMaterial.trim().ifBlank { "Manual SG $gravity" } }
+                        val dims = if (cut.diameterBased) "${decimal(solved.length, 2)} mm dia × ${decimal(solved.depth, 2)} mm"
+                            else "${decimal(solved.length, 2)} × ${decimal(solved.width, 2)} × ${decimal(solved.depth, 2)} mm"
+                        val entry = "$label · ${cut.label} · ${decimal(ct!!, 2)} ct → $dims"
+                        if (entry !in pinnedComparisons) pinnedComparisons = pinnedComparisons + entry
+                    }) { Text("Pin to compare") }
+                    TextButton(enabled = !savedNotice, onClick = {
+                        val time = System.currentTimeMillis()
+                        val displayMaterial = materialName.ifBlank { customMaterial.trim() }
+                        val notes = buildString {
+                            append("Reverse estimate")
+                            if (materialName.isBlank() && customMaterial.isNotBlank()) append(" · ${customMaterial.trim()}")
+                            append(" · L:W ${decimal(result.ratio, 2)}, depth ${decimal(result.depthPercent, 1)}%")
+                        }
+                        val fields = mapOf(
+                            WeightField.Cut to cut.name,
+                            WeightField.Gem to materialName,
+                            WeightField.SgOverride to (sgEdited || materialName.isBlank()).toString(),
+                            WeightField.Length to java.math.BigDecimal.valueOf(solved.length).toPlainString(),
+                            WeightField.Width to java.math.BigDecimal.valueOf(solved.width).toPlainString(),
+                            WeightField.Depth to java.math.BigDecimal.valueOf(solved.depth).toPlainString(),
+                            WeightField.Sg to (if (diamond) "3.52" else gravity),
+                            WeightField.Advanced to "true",
+                            WeightField.Correction to solved.correction.toString(),
+                            WeightField.Notes to if (displayMaterial.isNotBlank() && materialName.isNotBlank()) "$notes · $displayMaterial" else notes
+                        )
+                        storage.write(listOf(SavedWeight(time, time, fields, ct!!)) + storage.read())
+                        savedNotice = true
+                    }) { Text(if (savedNotice) "Saved to weight history" else "Save to weight history") }
+                }
+            }
+            is ReverseWeightResult.Invalid -> Text(result.reason, color = MaterialTheme.colorScheme.error)
+            null -> Text("Enter target weight, specific gravity and required dimensions to estimate.",
+                style = MaterialTheme.typography.bodySmall)
+        }
+
+        if (pinnedComparisons.isNotEmpty()) {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Material dimension comparison", style = MaterialTheme.typography.titleSmall)
+                        TextButton(onClick = { pinnedComparisons = emptyList() }) { Text("Clear") }
+                    }
+                    pinnedComparisons.forEach { row ->
+                        Text("• $row", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+        Text("Estimated dimensions are model-based approximations from assumed proportions, specific gravity and formula coefficients—not exact physical measurements.",
+            style = MaterialTheme.typography.bodySmall)
+        DictionaryLink("Carat")
         DictionaryLink("Specific gravity")
         if (cut.style == CutStyle.Cabochon) DictionaryLink("Cabochon")
-        if (sg != null) gravityMatches(sg, .05).take(2).forEach { MineralReferenceLink(repository, it.mineral, open) }
+        val referenceSg = if (diamond) material?.sg?.let { (it.low + it.high) / 2 } ?: 3.52 else sg
+        if (diamond) MineralReferenceLink(repository, "Diamond", open)
+        else if (referenceSg != null) gravityMatches(referenceSg, .05).take(2).forEach { MineralReferenceLink(repository, it.mineral, open) }
     }
 }
 
@@ -208,19 +541,36 @@ internal fun RingSizeTool() {
         else if (matching.isEmpty() && value.isNotBlank()) Text("No size in the supplied chart matches the entry.")
         matching.forEach { row ->
             OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(10.dp)) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("${row.diameter} mm inside diameter · ${row.circumference} mm circumference")
                     row.codes.forEachIndexed { i, code -> Text("${labels[i]} · ${code.ifBlank { "No value supplied" }}") }
-                    Text("International Ring Size Chart · worksheet row ${row.sourceRow}", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
+        val ringRefs = buildList {
+            if (matching.isNotEmpty()) {
+                matching.forEach { row ->
+                    add(SourceReferenceDetail(
+                        title = "International Ring Size Reference Chart",
+                        pageOrChart = "Chart entry ${row.sourceRow}",
+                        applicabilityNotes = "Inside diameter ${row.diameter} mm · circumference ${row.circumference} mm",
+                    ))
+                }
+            } else if (data != null) {
+                add(SourceReferenceDetail(
+                    title = "International Ring Size Reference Chart",
+                    applicabilityNotes = "43 international ring-size reference rows; regional fit varies by maker and band width.",
+                ))
+            }
+        }
+        SourceAttributionLine(ringRefs)
         Text("Physical measurements return the nearest chart row. Regional labels and fit can vary by maker and band width.")
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CalibratedWeightTool() {
+private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
     val data = rememberProfessionalData()
     var query by rememberSaveable { mutableStateOf("") }
     var page by rememberSaveable(query) { mutableIntStateOf(0) }
@@ -230,17 +580,40 @@ internal fun CalibratedWeightTool() {
         }
     }
     ToolPage {
+        header()
         OutlinedTextField(query, { query = it }, label = { Text("Find material, outline or size") }, singleLine = true,
             modifier = Modifier.fillMaxWidth())
         Text("Reported appraisal references · values apply to the stated table conditions.")
         if (data == null) Text("The supplied appraisal tables are available in the private build.")
-        else Text("${rows.size} reference rows")
+        else {
+            Text("${rows.size} reference rows")
+            val shapes = remember(rows) { rows.map { it.shape }.distinct().take(3) }
+            if (shapes.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    shapes.forEach { shape ->
+                        val nice = shape.replaceFirstChar { it.uppercase() }
+                        CutReferenceLink(shape, label = "$nice drawings")
+                    }
+                }
+            }
+        }
+        if (data != null) {
+            SourceAttributionLine(listOf(
+                SourceReferenceDetail(
+                    title = "Gems & Jewelry Appraising",
+                    authorOrInstitution = "Anna M. Miller",
+                    year = "1988",
+                    pageOrChart = "Calibrated size-to-weight tables",
+                    applicabilityNotes = "Values apply to the stated table conditions. The caliber-cut heart table assumes 60% depth and no bulge.",
+                )
+            ))
+        }
         rows.drop(page * 20).take(20).forEach { row ->
             Column {
                 Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)
                 Text("${row.length} × ${row.width} mm · ${row.carats} ct")
-                Text("${row.table} · Gems & Jewelry Appraising (1988), p. ${row.printedPage} · PDF p. ${row.pdfPage}",
-                    style = MaterialTheme.typography.bodySmall)
+                Text("${row.table} · p. ${row.printedPage}",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 HorizontalDivider(Modifier.padding(top = 4.dp))
             }
         }
@@ -248,6 +621,6 @@ internal fun CalibratedWeightTool() {
             TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
             TextButton(enabled = (page + 1) * 20 < rows.size, onClick = { page++ }) { Text("Next") }
         }
-        Text("Estimates are source-specific. The caliber-cut heart table assumes 60% depth and no bulge. Physical weighing is preferred when possible.")
+        Text("Estimates are source-specific. Physical weighing is preferred when possible.", style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -1,0 +1,125 @@
+# MineralAtlas — Closed Beta Testing Guide
+
+**Mineralogy · Gemology · Science**
+**Founded & Created by Farshid Roshanravan · Owner of Rayan Gems Inc. · New York, USA**
+**Originally Pocket Minerals · Established 2009 · Reimagined 2026**
+
+---
+
+## 1. Closed Beta Purpose & Confidentiality
+
+Thank you for participating in the **MineralAtlas v0.6.0 Closed Beta**. This testing phase evaluates scientific accuracy, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
+
+### Edition Distinction & Strict Redistribution Policy
+
+MineralAtlas is built in two distinct editions during development and Closed Beta:
+
+| Edition | Intended Audience | Contents | Redistribution Rule |
+| --- | --- | --- | --- |
+| **Private Scientific Edition** (`*-private-debug.apk`) | Project owner and explicitly authorized trusted closed-beta testers only | Full MineralAtlas software plus locally staged private scientific projections (`science.sqlite`, specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, and the 2,351-record Diamond Shapes & Cutting Styles archive) | **DO NOT redistribute, upload, mirror, share publicly, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
+| **Standard Edition** (`*-debug.apk`) | Clean baseline verification and future public/open-source distribution | Full MineralAtlas software, offline calculators, independently authored dictionary fundamentals, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Do not redistribute pre-release Closed Beta APKs without explicit approval from the project owner. |
+
+---
+
+## 2. Privacy & Offline Operation
+
+- **100% Offline-First:** MineralAtlas does **not** declare Android `INTERNET` or `ACCESS_NETWORK_STATE` permissions. Every database, identification engine, calculator, cut archive, dictionary, and creator portfolio record works completely offline (including in Airplane Mode).
+- **Zero Telemetry:** There are no analytics, trackers, crash-reporting SDKs, advertisements, or user accounts.
+- **External Links Only on Explicit Tap:** Links inside *About → Research & Publications*, *Educational Mind Maps*, or *Software & Technology Projects* open your device's external web browser only when you tap them.
+- **Voluntary Diagnostics:** To help reproduce an issue, use **Settings → About MineralAtlas → Copy version & device info** or **Contact & Support → Copy bug report template**. Only non-sensitive app build and device model/Android OS metadata is copied to your clipboard.
+
+---
+
+## 3. Installation & In-Place Upgrade Instructions
+
+- **Minimum requirement:** Android 8.0 (API 26) or newer.
+- **Fresh installation:**
+  1. Transfer the authorized APK directly from the project owner to your Android device.
+  2. Open the APK file and allow installation from your chosen file manager/source if prompted by Android.
+  3. Launch **MineralAtlas**. You should see the brief branded startup screen followed by a one-time, skippable **Welcome to MineralAtlas** card.
+- **Upgrading from an earlier Build (Builds 1–20 → Build 21+):**
+  1. Install the new APK **in-place** without uninstalling the previous build (signing certificate continuity is preserved).
+  2. Confirm that **you are NOT forced through first-launch onboarding** on upgrade.
+  3. Confirm that your existing favorites, search history, dictionary bookmarks, weight calculation history, cut favorites, artwork presentation preferences, theme, and pinned tools remain intact.
+
+---
+
+## 4. Comprehensive Closed Beta Testing Checklist (17 Areas)
+
+Please test the areas relevant to your workflow in **Light**, **Dark**, and **AMOLED** themes (and with Airplane Mode enabled):
+
+1. **Branded Startup & First-Launch Welcome**
+   - Confirm the Android launcher icon, branded startup screen (`MineralAtlas`, `MINERALOGY · GEMOLOGY · SCIENCE`, `Farshid Roshanravan`, `Owner of Rayan Gems Inc. · New York, USA`, `Originally Pocket Minerals / Established 2009 · Reimagined 2026`) renders cleanly without overlapping text, auto-fades quickly, and skips immediately on tap.
+   - Confirm no creator photograph appears on regular app launches.
+   - On a fresh install, verify the one-time Welcome card and its **Skip** / **Explore MineralAtlas** actions; on an upgrade, verify it does not appear automatically (and remains replayable via **About → Welcome card**).
+2. **Mineral Encyclopedia, Search & Profiles**
+   - Test alphabetical browsing, List vs. Grid layouts, prefix/name/variety/formula/contextual searches (`Corundum`, `Beryl`, `Diamond`, `Al2O3`).
+   - Open mineral profiles and linked varieties; confirm clear hierarchy and clean typography.
+3. **Mineral Photographs & Full-Screen Viewer**
+   - Open specimen photographs (private edition), test pinch-to-zoom and panning, and verify missing photos cleanly display the MineralAtlas crystal-cluster emblem.
+4. **Offline Scientific Identification Engine**
+   - Test **Quick**, **Gemology**, and **Mineralogy** modes; verify mode-specific headings, collapsible section persistence across restart, color/streak swatches, Strict vs. Flexible toggles, and weighted agreement explanations.
+   - Try controlled cases (e.g., Ruby: Red, RI 1.762–1.770, Uniaxial Negative, SG 4.00, Mohs 9; Emerald; Quartz; Diamond) and confirm Corundum/Ruby, Beryl/Emerald, Quartz, and Diamond rank sensibly.
+5. **Gem Property Atlas (Private Edition)**
+   - Search and filter by RI, SG, Hardness, Optical Character, and Color; switch between card and pinned-column table views; verify handoffs to Mineral Profile, Identify, and SG Calculator.
+6. **Gemstone Weight & Dimensions Estimator**
+   - Test **Forward**, **Reverse**, **Cabochon**, and **Calibrated** modes.
+   - In **Reverse**, test overall (`L × W × D`) and single-axis solving with target-weight and dimension locks, editable `L:W` ratio and depth %, reset proportions, diamond-safe SG handling, up to 4 pinned material comparisons, and forward-consistency verification.
+   - Confirm outline measurement schematics (`Length/Diameter`, `Width`, `Total Depth`) and copied summary formatting.
+7. **Laboratory & Practical Calculators**
+   - Verify **Specific Gravity (Hydrostatic)**, **Birefringence**, **Critical Angle**, **Melee & Parcel Estimator**, and **International Ring Size Converter** calculations, tolerances, handoffs, and copy actions.
+8. **General Reference Tools**
+   - Test **Unit Converter**, **Chemical Formula Analyzer**, **Mohs Hardness Scale**, **Periodic Table**, **Crystal Systems**, and **Mineral Comparison** (up to 4 minerals).
+9. **Hue, Tone & Saturation (ColorLab) & Optical Spectrum**
+   - Test the general Hue/Tone/Saturation selector and the optional local gemstone color library (`Common gemstones` filter vs. `All`).
+   - Verify **Optical Spectrum** absorption/transmission display and wavelength entry.
+10. **Diamond Shapes & Cutting Styles**
+    - Confirm **Common Shapes** opens by default (`Primary common (20)` and `All classic & specialty (50)`) with crisp transparent multi-view cards and working **Technical variations** links.
+    - Switch to **Advanced Archive** (`2,301` records): verify clean shape/view/technical display names (no raw filenames), primary-shape-first **Grouped** view, **Table %** display/filters/sorting/search (e.g. `Oval 67%`), sibling-view switcher, and **Compare with Table 53%** side-by-side comparison.
+    - Test native vector rendering across **Monochrome**, **Professional blue**, and **Bright cyan** styles, **Fine / Standard / Bold** stroke thickness, **Original** restore toggle, pinch-to-zoom/pan (`1x–6x`), favorites, and preference persistence across app restart.
+11. **Gem & Mineral Dictionary**
+    - Search fundamental terms (`Diamond`, `Ruby`, `Emerald`, `Refractive index`, `Birefringence`, `Specific gravity`, `HPHT`, `CVD`, `Flux growth`, `Ballas`, `Oriental emerald`, `type locality`), spelling variants (`RI`, `lustre`, `aquamarne`), bookmarks, and mineral profile links.
+12. **Compact Source Attribution (`Source: <Title> ⓘ` / `Sources (N) ⓘ`)**
+    - Confirm there are **no** bulky expandable `"Sources & References"` sections cluttering normal screens.
+    - Tap `Source: ... ⓘ` and `Sources (N) ⓘ` across Dictionary, Mineral Profiles, Atlas, Identify, Calculators, ColorLab, and Diamond Shapes to confirm the compact **Source Information** dialog shows full bibliographic details cleanly without raw filenames or filesystem paths in normal UI.
+13. **About Hub, Creator Profile & Research Portfolio**
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.0`), build number, `Closed Beta`, edition label, and compact navigation rows for all 14 sections.
+    - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
+    - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
+    - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
+14. **Themes, Dynamic Colors & Visual Accessibility**
+    - Verify **Light**, **Dark**, **AMOLED** (true black backgrounds), and **Dynamic colors** (Android 12+) for contrast, touch targets, and zero clipped text on all screens, including font-scale adjustments.
+15. **Persistence & Upgrade Stability**
+    - Force-close and relaunch MineralAtlas (and test installing an update in-place): verify favorites, recent minerals, search history, dictionary bookmarks, weight history, cut favorites, `cut_artwork_prefs`, identification history/sections, theme, layout, and Gemology/Tools pins all persist.
+16. **Complete Offline / Airplane-Mode Reliability**
+    - Enable Airplane Mode and confirm every in-app feature runs smoothly with zero crashes, network prompts, or spinners.
+17. **Diagnostics & Bug Reporting**
+    - Test **Copy version & device info** and **Copy bug report template** inside **About** and paste into a note/message to verify clean non-sensitive formatting.
+
+---
+
+## 5. Standardized Bug Report Template
+
+You can copy this pre-filled template directly inside **Settings → About MineralAtlas → Contact & Support → Copy bug report template**, or fill it out manually and share it directly with the project owner:
+
+```text
+=== MineralAtlas Closed Beta Bug Report ===
+Application version: 0.6.0 (Build 21)
+Application edition: <Private Scientific Edition / Standard Edition>
+Device: <Manufacturer Model>
+Android version: <Version> (API <SDK>)
+Affected module: 
+Severity (Low / Medium / High / Crash): 
+Problem description: 
+Steps to reproduce: 
+Expected behavior: 
+Actual behavior: 
+Screenshots attached (Yes/No): 
+Additional observations: 
+```
+
+---
+
+## 6. Feedback & Scientific Corrections
+
+During Closed Beta, dedicated public project email distribution is held until confirmed by the project owner. Please send bug reports, UI observations, and scientific/bibliographic suggestions directly to **Farshid Roshanravan** using the copied template above. Please include the exact screen name, query or measurement entered, and theme used.

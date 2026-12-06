@@ -52,6 +52,8 @@ google-services.json
 *.jpg
 *.jpeg
 *.webp
+!app/src/main/assets/creator/creator_portrait.webp
+!app/src/main/assets/creator/creator_full.webp
 *.p12
 *.pfx
 *.pem

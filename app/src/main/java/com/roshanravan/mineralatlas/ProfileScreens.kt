@@ -157,6 +157,32 @@ private fun ProfileContent(
                 }
             }
         }
+        item(key = "sources_and_references") {
+            val profileRefs = buildList {
+                add(SourceReferenceDetail(
+                    title = "Pocket Minerals Reference Catalog",
+                    applicabilityNotes = "Offline curated mineralogical properties and historical nomenclature.",
+                ))
+                profile.sections.flatMap { it.fields }
+                    .filter { it.label.contains("reference", ignoreCase = true) }
+                    .forEach { add(parseSourceReference(it.value)) }
+                profile.referenceIds.forEach { refId ->
+                    repository.foundation.forEntity(refId).mapNotNull { repository.foundation.sources[it.source] }.distinct().forEach { src ->
+                        add(SourceReferenceDetail(
+                            title = formatCleanSourceLabel(src.edition),
+                            authorOrInstitution = src.issuer,
+                            pageOrChart = src.locator.takeIf(String::isNotBlank),
+                        ))
+                    }
+                }
+                profile.photos.mapNotNull { it.attribution?.takeIf(String::isNotBlank) }.distinct().forEach { attr ->
+                    add(SourceReferenceDetail(title = "Specimen Photograph Attribution", applicabilityNotes = formatCleanSourceLabel(attr)))
+                }
+            }
+            Box(Modifier.padding(top = 8.dp)) {
+                SourceAttributionLine(profileRefs)
+            }
+        }
     }
 }
 

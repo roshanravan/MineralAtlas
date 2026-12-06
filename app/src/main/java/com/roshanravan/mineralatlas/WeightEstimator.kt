@@ -85,6 +85,131 @@ internal sealed interface WeightResult {
     data class Invalid(val reason: String) : WeightResult
 }
 
+internal enum class WeightUnknown(val label: String) {
+    Overall("Overall dimensions"), Depth("Depth"), Length("Length"), Width("Width")
+}
+
+internal data class ReverseProportions(val ratio: Double, val depthPercent: Double)
+
+internal fun defaultReverseProportions(cut: EstimatorCut): ReverseProportions = when {
+    cut.method == WeightMethod.Sphere -> ReverseProportions(1.0, 100.0)
+    cut.diameterBased && cut == EstimatorCut.ShallowRoundCab -> ReverseProportions(1.0, 35.0)
+    cut.diameterBased && cut.style == CutStyle.Cabochon -> ReverseProportions(1.0, 50.0)
+    cut.diameterBased -> ReverseProportions(1.0, 60.0)
+    cut == EstimatorCut.ShallowOvalCab -> ReverseProportions(1.25, 35.0)
+    cut.style == CutStyle.Cabochon -> ReverseProportions(1.25, 50.0)
+    cut == EstimatorCut.OvalPearl -> ReverseProportions(1.25, 100.0)
+    cut.outline == Outline.Square || cut == EstimatorCut.SquareCushion -> ReverseProportions(1.0, 65.0)
+    cut == EstimatorCut.Princess -> ReverseProportions(1.0, 70.0)
+    cut == EstimatorCut.Heart -> ReverseProportions(1.0, 60.0)
+    cut == EstimatorCut.Pear -> ReverseProportions(1.50, 60.0)
+    cut == EstimatorCut.Cushion -> ReverseProportions(1.20, 65.0)
+    cut == EstimatorCut.ElongatedCushion -> ReverseProportions(1.30, 65.0)
+    cut == EstimatorCut.Emerald || cut == EstimatorCut.Radiant || cut == EstimatorCut.RectangleStep -> ReverseProportions(1.33, 65.0)
+    cut == EstimatorCut.Oval || cut == EstimatorCut.DiamondOval -> ReverseProportions(1.33, 60.0)
+    else -> ReverseProportions(1.25, 60.0)
+}
+
+internal sealed interface ReverseWeightResult {
+    data class Valid(
+        val spec: WeightSpec,
+        val verifiedCarats: Double,
+        val ratio: Double,
+        val depthPercent: Double
+    ) : ReverseWeightResult
+
+    data class Invalid(val reason: String) : ReverseWeightResult
+}
+
+internal fun solveWeightDimensionsDetailed(
+    cut: EstimatorCut,
+    unknown: WeightUnknown,
+    target: Double,
+    known: WeightSpec,
+    ratio: Double = 1.0,
+    depthFraction: Double = 1.0
+): ReverseWeightResult {
+    if (cut.method == WeightMethod.Unverified) {
+        return ReverseWeightResult.Invalid("A validated calculation method is unavailable for this cut.")
+    }
+    if (!positive(target)) {
+        return ReverseWeightResult.Invalid("Enter a positive target carat weight.")
+    }
+    val round = cut.diameterBased
+    val sphere = cut.method == WeightMethod.Sphere
+    if (sphere && unknown != WeightUnknown.Overall) {
+        return ReverseWeightResult.Invalid("Spherical models use a single diameter for all axes.")
+    }
+    val seed = when (unknown) {
+        WeightUnknown.Overall -> {
+            val proportions = if (round) 1.0 else ratio
+            val depth = if (sphere) 1.0 else depthFraction
+            if (!proportions.isFinite() || proportions < 1.0) {
+                return ReverseWeightResult.Invalid("Enter a length-to-width ratio of at least 1.0.")
+            }
+            if (!depth.isFinite() || depth <= 0.0) {
+                return ReverseWeightResult.Invalid("Enter a positive depth percentage.")
+            }
+            known.copy(length = proportions, width = 1.0, depth = depth)
+        }
+        WeightUnknown.Depth -> known.copy(
+            depth = minOf(1.0, known.length),
+            width = if (round) known.length else known.width
+        )
+        WeightUnknown.Length -> if (round) known.copy(length = 1.0, width = 1.0)
+            else known.copy(length = maxOf(known.width, if (cut.method == WeightMethod.Ellipsoid) known.depth else 0.0))
+        WeightUnknown.Width -> if (round) known.copy(length = 1.0, width = 1.0)
+            else known.copy(width = known.length)
+    }
+    val seedEstimate = estimateWeight(cut, seed)
+    val seedWeight = when (seedEstimate) {
+        is WeightResult.Valid -> seedEstimate.estimate.carats
+        is WeightResult.Invalid -> return ReverseWeightResult.Invalid(seedEstimate.reason)
+    }
+    val multiplier = target / seedWeight
+    if (!positive(multiplier)) {
+        return ReverseWeightResult.Invalid("The target weight is outside this model's supported range.")
+    }
+    val solution = when {
+        unknown == WeightUnknown.Overall -> Math.cbrt(multiplier).let { scale ->
+            seed.copy(length = seed.length * scale, width = seed.width * scale, depth = seed.depth * scale)
+        }
+        unknown == WeightUnknown.Depth -> seed.copy(depth = seed.depth * multiplier)
+        round -> kotlin.math.sqrt(multiplier).let { seed.copy(length = it, width = it) }
+        cut.method == WeightMethod.AppraisalDiamond -> {
+            val axisSum = (seed.length + seed.width) * kotlin.math.sqrt(multiplier)
+            if (unknown == WeightUnknown.Length) seed.copy(length = axisSum - seed.width)
+            else seed.copy(width = axisSum - seed.length)
+        }
+        unknown == WeightUnknown.Length -> seed.copy(length = seed.length * multiplier)
+        else -> seed.copy(width = seed.width * multiplier)
+    }
+    val verification = estimateWeight(cut, solution)
+    val verified = when (verification) {
+        is WeightResult.Valid -> verification.estimate.carats
+        is WeightResult.Invalid -> return ReverseWeightResult.Invalid(verification.reason)
+    }
+    if (kotlin.math.abs(verified / target - 1.0) >= 1e-9) {
+        return ReverseWeightResult.Invalid("The solved dimensions did not pass forward consistency verification.")
+    }
+    return ReverseWeightResult.Valid(
+        spec = solution,
+        verifiedCarats = verified,
+        ratio = solution.length / solution.width,
+        depthPercent = (solution.depth / solution.width) * 100.0
+    )
+}
+
+internal fun solveWeightDimensions(
+    cut: EstimatorCut,
+    unknown: WeightUnknown,
+    target: Double,
+    known: WeightSpec,
+    ratio: Double = 1.0,
+    depthFraction: Double = 1.0
+): WeightSpec? = (solveWeightDimensionsDetailed(cut, unknown, target, known, ratio, depthFraction)
+    as? ReverseWeightResult.Valid)?.spec
+
 private val decimalInput = Regex("[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)")
 internal fun parseWeightNumber(value: String): Double? =
     value.trim().takeIf(decimalInput::matches)?.replace(',', '.')?.toDoubleOrNull()?.takeIf(Double::isFinite)
@@ -162,6 +287,37 @@ internal fun readEstimatorGems(lines: Sequence<String>): List<EstimatorGem> = li
         if (low != null && high != null) Interval(low, high) else null, source, aliases)
 }.sortedBy { normalizeQuery(it.name) }.toList().also { entries ->
     require(entries.map { normalizeQuery(it.name) }.distinct().size == entries.size)
+}
+
+internal fun enrichEstimatorGemsFromAtlas(gems: List<EstimatorGem>, atlas: AtlasData): List<EstimatorGem> {
+    val ready = atlas as? AtlasData.Ready ?: return gems
+    val byKey = mutableMapOf<String, MutableList<AtlasMaterial>>()
+    ready.materials.forEach { material ->
+        if (AtlasNumber.SG !in material.numbers) return@forEach
+        val keys = (listOfNotNull(material.name, material.profileName) + material.aliases)
+            .map(::normalizeQuery).filter(String::isNotBlank).distinct()
+        keys.forEach { key -> byKey.getOrPut(key) { mutableListOf() }.add(material) }
+    }
+    return gems.map { gem ->
+        if (gem.sg != null) return@map gem
+        val candidates = (listOf(gem.name) + gem.aliases + listOfNotNull(gem.species))
+            .map(::normalizeQuery)
+            .firstNotNullOfOrNull { key -> byKey[key]?.firstOrNull() }
+            ?: return@map gem
+        val sg = candidates.numbers[AtlasNumber.SG] ?: return@map gem
+        gem.copy(
+            sg = sg,
+            source = GemSource(
+                title = "${ready.source} · Chart ${candidates.chart}, row ${candidates.row}",
+                author = "Gemological Institute of America",
+                date = "1992",
+                url = "",
+                applies = "Specific gravity (${candidates.name})",
+                verification = "Local private GIA Chart reference",
+                limitations = "Documented chart SG range for ${candidates.name}; midpoint is used as the representative starting value."
+            )
+        )
+    }
 }
 
 internal val weightMethodSources = mapOf(

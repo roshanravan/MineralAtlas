@@ -59,17 +59,21 @@ private fun summary(fields: Map<WeightField, String>, cut: EstimatorCut, gem: Es
         estimate.range?.let { appendLine("SG-only range: ${estimateDigits(it.low)}–${estimateDigits(it.high)} ct") }
         weightMethodSources[cut.method]?.let { appendLine("${it.title} · ${it.author} · ${it.date} · ${it.url}") }
         fields[WeightField.Notes]?.takeIf(String::isNotBlank)?.let { appendLine("Notes: $it") }
-        fields[WeightField.Notes]?.takeIf(String::isNotBlank)?.let { appendLine("Notes: $it") }
         append(ESTIMATE_NOTE)
     }
 
 @Composable
 internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
-    cabochonOnly: Boolean = false, onCutReference: (EstimatorCut) -> Unit) {
+    cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit, header: @Composable ColumnScope.() -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val catalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
+    val baseCatalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
         .bufferedReader().use { readEstimatorGems(it.lineSequence()) } }
+    val catalog by produceState(baseCatalog, repository, baseCatalog) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            enrichEstimatorGemsFromAtlas(baseCatalog, repository.gemPropertyAtlas)
+        }
+    }
     val storage = remember(context) { LocalWeightHistory(context) }
     var history by remember { mutableStateOf(storage.read()) }
     var favorites by remember { mutableStateOf(storage.names("favorites_v1")) }
@@ -165,17 +169,21 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     }
     val result = remember(values, cut, gem) { weightInput(values, cut, gem) }
     ToolPage {
+        header()
         DictionaryLink("Carat")
         Button(onClick = { page = "gem" }) { Text("Gemstone · ${gem?.name ?: "Manual SG"}") }
         gem?.let { material ->
             Text(listOfNotNull(material.species, material.variety?.takeUnless { it == material.name },
                 material.material.label).joinToString(" · "))
-            Text(material.source?.let { "${material.sg?.display()} SG · ${it.title}" } ?: "Verified SG unavailable. Enter a measured value.")
+            Text(material.source?.let {
+                val rep = material.sg?.let { range -> decimal((range.low + range.high) / 2) }.orEmpty()
+                "Documented SG ${material.sg?.display()} · representative $rep"
+            } ?: "Verified SG unavailable. Enter a measured value.", style = MaterialTheme.typography.bodySmall)
             material.species?.let { MineralReferenceLink(repository, it, onOpen) }
         }
         OutlinedButton(onClick = { page = "cut" }) { Text("Cut · ${cut.label}") }
         Text(cut.method.label, style = MaterialTheme.typography.labelLarge)
-        if (cut.faceted) TextButton(onClick = { onCutReference(cut) }) { Text("Open cut illustration") }
+        if (cut.faceted) CutReferenceLink(cut.name) { onCutReference(cut) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(!advanced, { set(WeightField.Advanced, "false") }, { Text("Basic") })
             FilterChip(advanced, { set(WeightField.Advanced, "true") }, { Text("Advanced") })
@@ -256,6 +264,11 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
             }
         }
         TextButton(onClick = { page = "history" }) { Text("Calculation history") }
+        val weightRefs = buildList {
+            weightMethodSources[cut.method]?.toReferenceDetail()?.let(::add)
+            gem?.source?.toReferenceDetail()?.let(::add)
+        }
+        SourceAttributionLine(weightRefs)
         Text(ESTIMATE_NOTE, style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -320,7 +333,7 @@ private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back:
             modifier = Modifier.fillMaxWidth())
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!cabochonOnly) ToolChoice("Style",listOf("All") + CutStyle.entries.map { it.name }, filter, { it }) { filter = it }
-            FilterChip(visual, { visual = !visual }, { Text("Diagrams") })
+            FilterChip(visual, { visual = !visual }, { Text("Compact grid") })
         }
         if (visible.isEmpty()) Text("No cuts match your search.")
         LazyVerticalGrid(if (visual) GridCells.Adaptive(142.dp) else GridCells.Fixed(1),
@@ -330,9 +343,10 @@ private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back:
                 OutlinedCard(onClick = { choose(cut) }, colors = CardDefaults.outlinedCardColors(
                     containerColor = if (cut == selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(8.dp)) {
-                        if (visual) CutDrawing(cut, Modifier.fillMaxWidth().height(74.dp))
                         Text(cut.label, style = MaterialTheme.typography.titleSmall)
-                        Text(if (cut == selected) "Selected · ${cut.method.label}" else cut.method.label,
+                        val methodTag = if (cut.method == WeightMethod.Unverified) "Reference only · no calculation formula"
+                            else cut.method.label
+                        Text(if (cut == selected) "Selected · $methodTag" else methodTag,
                             style = MaterialTheme.typography.labelSmall)
                     }
                 }

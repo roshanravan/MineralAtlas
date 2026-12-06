@@ -3,6 +3,7 @@ package com.roshanravan.mineralatlas
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.ContextWrapper
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import androidx.core.content.edit
 import kotlinx.coroutines.runBlocking
@@ -87,6 +88,7 @@ class IdentificationVerification : Instrumentation() {
                 val prefs = preferencesContext.getSharedPreferences("atlas_personal", 0)
                 prefs.edit { clear(); putString("dictionary_bookmarks", "[\"diamond\"]"); putString("layout", "Grid") }
                 val profile = PreferencesRepository(preferencesContext)
+                check(profile.state.value.welcomeCompleted) { "Existing user preferences must skip forced first-launch welcome" }
                 check(profile.state.value.identifyMode == IdentifyMode.Quick)
                 check(profile.state.value.gemologyPins == PinSurface.Gemology.defaults)
                 check(profile.state.value.toolPins == PinSurface.Tools.defaults)
@@ -96,12 +98,102 @@ class IdentificationVerification : Instrumentation() {
                 check(persisted.gemologyPins == listOf(Toolkit.RingSize, Toolkit.Gravity))
                 check(persisted.toolPins == listOf(Toolkit.Calibrated) && persisted.identifyMode == IdentifyMode.Mineralogy)
                 check(persisted.dictionaryBookmarks == setOf("diamond") && persisted.layout == BrowseLayout.Grid)
+                val cutPrefs = preferencesContext.getSharedPreferences("cut_artwork_favorites", 0)
+                cutPrefs.edit { clear(); putStringSet("ids", setOf("asset_test_1")) }
+                check(preferencesContext.getSharedPreferences("cut_artwork_favorites", 0).getStringSet("ids", emptySet()) == setOf("asset_test_1"))
+                cutPrefs.edit { clear() }
+                val sectionPrefs = preferencesContext.getSharedPreferences("identify_sections", 0)
+                sectionPrefs.edit { clear(); putBoolean("Gemology.Optical", false) }
+                check(!preferencesContext.getSharedPreferences("identify_sections", 0).getBoolean("Gemology.Optical", true))
+                sectionPrefs.edit { clear() }
+                val cuts = loadCutManifest(targetContext)
+                val advancedCuts = cuts.filter { !it.isCommonTier }
+                val commonCuts = cuts.filter { it.isCommonTier }
+                check(advancedCuts.size == 2301) { "Expected 2301 advanced cut entries, got ${advancedCuts.size}" }
+                check(commonCuts.size == 50) { "Expected 50 EPS common/classic entries, got ${commonCuts.size}" }
+                check(commonCuts.count { it.isPrimaryCommon } == 20)
+                check(advancedCuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" })
+                check(advancedCuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
+                val tableAnnotated = advancedCuts.count { it.tablePercent != null }
+                check(tableAnnotated == 810) { "Expected 810 table-% entries, got $tableAnnotated" }
+                val oval67 = requireNotNull(advancedCuts.firstOrNull { it.name.equals("Oval67Crn", true) })
+                check(oval67.tablePercent == 67 && oval67.hasVector)
+                check(CutVectorStore.load(targetContext, oval67.id)?.polylines?.isNotEmpty() == true)
+                check(advancedCuts.firstOrNull { it.name.equals("SqBrill64Crn", true) }?.tablePercent == null)
+                check(advancedCuts.firstOrNull { it.name.equals("Cut107Crn", true) }?.tablePercent == null)
+                // Verify artwork presentation prefs persistence
+                CutPresentationPrefs.write(preferencesContext, CutPresentationState(CutRenderStyle.ProfessionalBlue, CutStrokePreset.Bold, false))
+                val savedPres = CutPresentationPrefs.read(preferencesContext)
+                check(savedPres.style == CutRenderStyle.ProfessionalBlue && savedPres.stroke == CutStrokePreset.Bold && !savedPres.restoreOriginal)
+                check(matchingCutReferences(cuts, "Round").isNotEmpty())
+                check(matchingCutReferences(cuts, "Emerald").isNotEmpty())
+                check(matchingCutReferences(cuts, "OldEuropean").isNotEmpty())
+                check(matchingCutReferences(cuts, "rectangular").isNotEmpty())
+                check(matchingCutReferences(cuts, "Oval 67%").any { it.name.equals("Oval67Crn", true) })
+                check(matchingCutReferences(cuts, "nonexistent_cut_term_xyz").isEmpty())
+                val rawGems = targetContext.resources.openRawResource(R.raw.estimator_gems_v1)
+                    .bufferedReader().use { readEstimatorGems(it.lineSequence()) }
+                val enrichedGems = enrichEstimatorGemsFromAtlas(rawGems, atlas)
+                val sourcedSgCount = enrichedGems.count { it.sg != null }
+                check(sourcedSgCount >= 110) { "Expected >= 110 enriched SG materials, got $sourcedSgCount" }
+                val colorContexts = buildGemColorContexts(repository.foundation, atlas, records)
+                check(colorContexts.size >= 126) { "Expected >= 126 color contexts, got ${colorContexts.size}" }
+                val rubyColor = requireNotNull(colorContexts.firstOrNull { it.name.equals("Ruby", true) })
+                check(rubyColor.coloringAgents.isNotEmpty() && rubyColor.absorption.isNotEmpty())
+                // Verify laboratory diagnostic criteria actively score real private records
+                val labAbs = identify(records, mapOf(
+                    Diagnostic.Absorption to terms("653.5 nm"),
+                    Diagnostic.Pleochroism to terms("moderate")
+                ), false, IdentifyMode.Gemology)
+                check(labAbs.any { it.record.mineral.name.equals("Zircon", true) && it.matches >= 1 })
+                val labDisp = identify(records, mapOf(
+                    Diagnostic.Dispersion to reading(0.044, tolerance = 0.002),
+                    Diagnostic.Refraction to terms("single refraction")
+                ), false, IdentifyMode.Gemology)
+                check(labDisp.any { it.record.mineral.name.equals("Diamond", true) && it.matches >= 2 })
+                val reverseDiamond = solveWeightDimensionsDetailed(
+                    EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
+                    WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 0.0), 1.0, 0.60
+                ) as ReverseWeightResult.Valid
+                check(kotlin.math.abs(reverseDiamond.verifiedCarats - 1.0) < 1e-9)
+                val portfolio = requireNotNull(loadCreatorPortfolio(targetContext)) { "portfolio.json missing or unreadable" }
+                check(portfolio.publications.size == 15) { "Expected 15 verified publications, got ${portfolio.publications.size}" }
+                check(portfolio.mindMaps.size == 11) { "Expected 11 verified mind maps, got ${portfolio.mindMaps.size}" }
+                check(portfolio.softwareProjects.size == 4) { "Expected 4 software projects, got ${portfolio.softwareProjects.size}" }
+                check(portfolio.publications.all { it.url.startsWith("https://github.com/roshanravan/") })
+                check(portfolio.mindMaps.all { it.url.startsWith("https://github.com/roshanravan/") })
+                val portraitBmp = targetContext.assets.open("creator/creator_portrait.webp").use { BitmapFactory.decodeStream(it) }
+                val fullBmp = targetContext.assets.open("creator/creator_full.webp").use { BitmapFactory.decodeStream(it) }
+                check(portraitBmp != null && portraitBmp.width == 480 && portraitBmp.height == 586)
+                check(fullBmp != null && fullBmp.width == 666 && fullBmp.height == 666)
+                val buildInfo = readInstalledBuildInfo(targetContext, true, repository.datasetVersion())
+                check(buildInfo.versionName == "0.6.0" && buildInfo.versionCode == 21L && buildInfo.status == "Closed Beta")
                 prefs.edit { clear() }
                 JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
                     .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
                     .put("quartzGemologyRank", quartzScope.indexOfFirst { it.record.mineral.name == "Quartz" } + 1)
                     .put("quartzAlternatives", org.json.JSONArray(quartzScope.take(10).map { it.record.mineral.name }))
                     .put("pinPreferenceMigrationAndPersistence", true)
+                    .put("newSharedPreferencesPersistence", true)
+                    .put("cutManifestEntries", cuts.size)
+                    .put("cutAdvancedEntries", advancedCuts.size)
+                    .put("cutCommonEntries", commonCuts.size)
+                    .put("cutTablePercentEntries", tableAnnotated)
+                    .put("cutVectorEntries", advancedCuts.count { it.hasVector })
+                    .put("cutUnknownViewCount", advancedCuts.count { it.illustrations.first().view == CutView.Unknown })
+                    .put("cutGroupCount", advancedCuts.map { it.group }.distinct().size)
+                    .put("cutPresentationPrefsVerified", true)
+                    .put("cutRoundMatches", matchingCutReferences(cuts, "Round").size)
+                    .put("cutEmeraldMatches", matchingCutReferences(cuts, "Emerald").size)
+                    .put("enrichedEstimatorSgCount", sourcedSgCount)
+                    .put("colorContextCount", colorContexts.size)
+                    .put("labDiagnosticCriteriaVerified", true)
+                    .put("creatorPublicationsCount", portfolio.publications.size)
+                    .put("creatorMindMapsCount", portfolio.mindMaps.size)
+                    .put("creatorSoftwareProjectsCount", portfolio.softwareProjects.size)
+                    .put("creatorPhotosVerified", true)
+                    .put("installedVersionCode", buildInfo.versionCode)
+                    .put("reverseDiamondDiameterMm", reverseDiamond.spec.length)
                     .put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
                     .put("legacyCandidates", records.count { it.mineral.id > 0 })
                     .put("representativeCases", observations).put("conflictAndStrictPass", true)

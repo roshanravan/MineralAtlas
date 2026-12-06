@@ -209,7 +209,14 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                 if (expanded == material.id) AtlasDetails(material, state.source, repository, onProfile, onIdentify)
             }
         }
-        item { Text(state.source, style = MaterialTheme.typography.bodySmall) }
+        item {
+            SourceAttributionLine(listOf(
+                parseSourceReference(
+                    state.source,
+                    applicabilityNotes = "127 documented gemstone property chart rows (Charts A & B).",
+                )
+            ))
+        }
     }
 }
 
@@ -243,7 +250,8 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         HorizontalDivider()
         DictionaryLink(material.name)
-        Text("$source · Chart ${material.chart} · row ${material.row}", style = MaterialTheme.typography.labelMedium)
+        Text("Chart ${material.chart} · Entry ${material.row}", style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (material.aliases.isNotEmpty()) Text("Chart search names · ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }
         material.terms.forEach { (property, terms) -> Text("${property.label}  ${terms.joinToString()}") }
@@ -253,6 +261,12 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
             .filter(material.numbers::containsKey)
         if (transferable.isNotEmpty()) Text("Review chart values before using them as identification criteria.",
             style = MaterialTheme.typography.bodySmall)
+        SourceAttributionLine(listOf(
+            parseSourceReference(
+                source,
+                applicabilityNotes = "Chart ${material.chart}, entry ${material.row}",
+            )
+        ))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             mineral?.let { id -> TextButton(onClick = { onProfile(id) }) { Text("Open ${material.profileName} profile") } }
             transferable.forEach { property ->

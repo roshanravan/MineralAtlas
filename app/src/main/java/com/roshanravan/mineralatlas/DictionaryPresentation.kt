@@ -92,6 +92,7 @@ private val reviewedBibliography = mapOf(
     "synthetic gem" to danai2009(830), "tenacity" to danai2009(844),
     "translucent" to danai2009(866), "transparency" to danai2009(866), "treatment" to danai2009(870),
     "trichroism" to danai2009(871), "twinning" to danai2009(882),
+    "type locality" to DictionaryCitation("International Mineralogical Association", "Commission on New Minerals, Nomenclature and Classification", emptyList()),
     "uniaxial negative" to danai2009(625, 889), "uniaxial positive" to danai2009(625, 889),
     "unit cell" to danai2009(889)
 )

@@ -83,9 +83,14 @@ internal fun FoundationReference(repository: ScienceRepository, id: String,
                     DictionaryLink(row.property)
                     SelectionContainerText(row.value + if (row.wavelength == null) "" else " nm")
                     Text(row.context)
-                    Text("${source.issuer} · ${source.edition}", style = MaterialTheme.typography.labelLarge)
-                    Text(source.locator, style = MaterialTheme.typography.bodySmall)
-                    CopyValue(source.url, "Copy source link")
+                    SourceAttributionLine(listOf(
+                        SourceReferenceDetail(
+                            title = formatCleanSourceLabel(source.edition),
+                            authorOrInstitution = source.issuer,
+                            pageOrChart = source.locator.takeIf(String::isNotBlank),
+                            applicabilityNotes = source.url.takeIf(String::isNotBlank),
+                        )
+                    ))
                 }
             }
         }

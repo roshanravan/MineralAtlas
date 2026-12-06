@@ -185,14 +185,16 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
             if (entry.historicalNames.isNotEmpty()) Text("Names in the historical catalog · ${entry.historicalNames.joinToString()}")
             entry.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
-        if (citations.isNotEmpty()) ExpandableSection("Sources & References") {
-            citations.forEach { Text(it.display(), Modifier.padding(vertical = 4.dp), style = MaterialTheme.typography.bodySmall) }
+        if (citations.isNotEmpty()) {
+            SourceAttributionLine(
+                references = citations.map(DictionaryCitation::toReferenceDetail),
+            )
         }
     }
 }
 
 private fun DictionaryCitation.display(): String =
-    listOfNotNull(author, edition, pages.takeIf { it.isNotEmpty() }?.let { "PDF pp. ${it.joinToString()}" }).joinToString(" · ")
+    listOfNotNull(author, formatCleanSourceLabel(edition), pages.takeIf { it.isNotEmpty() }?.let { "pp. ${it.joinToString()}" }).joinToString(" · ")
 
 private fun DictionaryEntry.localReferences(): List<DictionaryCitation> {
     val reference = when {
