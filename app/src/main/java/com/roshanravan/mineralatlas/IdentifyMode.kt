@@ -1,7 +1,9 @@
 package com.roshanravan.mineralatlas
 
-internal enum class IdentifyMode {
-    Quick, Gemology, Mineralogy;
+internal enum class IdentifyMode(val heading: String, val action: String) {
+    Quick("Quick Identification", "Find Matching Materials"),
+    Gemology("Identify a Gemstone", "Find Matching Gemstones"),
+    Mineralogy("Identify a Mineral", "Find Matching Minerals");
 
     companion object {
         fun fromSession(value: String, advanced: Boolean): IdentifyMode =

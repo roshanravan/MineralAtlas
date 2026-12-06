@@ -218,16 +218,236 @@ private fun GraphicScale(label: String, value: Float, maximum: Float, colors: Li
     Slider(value,onMove,valueRange=0f..maximum,modifier=Modifier.semantics { contentDescription = label })
 }
 
+internal data class GemColorContext(
+    val id: String,
+    val name: String,
+    val subtitle: String,
+    val aliases: List<String>,
+    val hues: List<String>,
+    val coloringAgents: List<String>,
+    val absorption: List<String>,
+    val phenomenaAndOptics: List<String>,
+    val notes: List<String>,
+    val sources: List<String>,
+    val atlasId: String? = null,
+    val foundationId: String? = null,
+    val profileId: Long? = null
+) {
+    private val searchable = dictionaryKey(
+        (listOf(name, subtitle) + aliases + hues + coloringAgents + absorption + phenomenaAndOptics).joinToString(" ")
+    )
+
+    fun matches(query: String): Boolean {
+        val tokens = dictionaryKey(query).split(' ').filter(String::isNotBlank)
+        return tokens.isEmpty() || tokens.all(searchable::contains)
+    }
+}
+
+internal fun buildGemColorContexts(
+    foundation: FoundationCatalog,
+    atlas: AtlasData,
+    identification: List<IdentificationRecord>
+): List<GemColorContext> {
+    val byName = identification.groupBy { dictionaryKey(it.mineral.name) }
+    val byProfile = identification.filter { it.profileId != null }.groupBy { it.profileId!! }
+    val byAtlas = identification.flatMap { rec -> rec.atlasIds.map { it to rec } }.groupBy({ it.first }, { it.second })
+
+    fun foundationAgentSummary(entityId: String): List<String> {
+        val obs = foundation.forEntity(entityId)
+        val agents = mutableListOf<String>()
+        if (obs.any { it.context.contains("chromium", ignoreCase = true) }) {
+            agents += "Chromium (Cr) — cited in specimen UV–Vis absorption study"
+        }
+        if (obs.any { it.context.contains("iron", ignoreCase = true) }) {
+            agents += "Iron (Fe) — cited in specimen UV–Vis absorption study"
+        }
+        return agents
+    }
+
+    fun foundationAbsorption(entityId: String): List<String> =
+        foundation.forEntity(entityId).filter { it.wavelength != null }.map { row ->
+            val src = foundation.sources[row.source]
+            "${row.value} nm (${row.context}${src?.let { " · ${it.issuer} ${it.edition}" }.orEmpty()})"
+        }
+
+    fun foundationStudyNote(entityId: String): List<String> = when (entityId) {
+        "gem.ruby" -> listOf("Ruby is red corundum. Specimen-dependent chromium absorption bands are documented in the linked GIA study.")
+        "gem.tanzanite" -> listOf("The linked GIA study documents a surface-coated tanzanite set; optical observations apply to those studied specimens.")
+        "gem.aquamarine" -> listOf("The linked GIA study relates iron-related absorption bands to the blue appearance of the studied Mexican beryl.")
+        "mineral.spinel" -> listOf("The linked GIA Lab Note documents a dark pink-purple spinel specimen containing a spinel inclusion.")
+        else -> emptyList()
+    }
+
+    fun opticalFromRecords(records: List<IdentificationRecord>): Triple<List<String>, List<String>, List<String>> {
+        val absorption = mutableSetOf<String>()
+        val optics = mutableSetOf<String>()
+        val sources = mutableSetOf<String>()
+        records.forEach { rec ->
+            rec.references(Diagnostic.Absorption).forEach { prop ->
+                absorption += "${prop.display} (${prop.source})"
+                sources += prop.source
+            }
+            rec.references(Diagnostic.Pleochroism).forEach { prop ->
+                optics += "Pleochroism: ${prop.display}"
+                sources += prop.source
+            }
+            rec.references(Diagnostic.Fluorescence).forEach { prop ->
+                optics += "UV fluorescence: ${prop.display}"
+                sources += prop.source
+            }
+            rec.references(Diagnostic.Dispersion).forEach { prop ->
+                optics += "Dispersion: ${prop.display}"
+                sources += prop.source
+            }
+        }
+        return Triple(absorption.toList(), optics.toList(), sources.toList())
+    }
+
+    val contexts = mutableListOf<GemColorContext>()
+    val coveredKeys = mutableSetOf<String>()
+
+    val readyAtlas = atlas as? AtlasData.Ready
+    val foundationByName = foundation.entities.values.associateBy { dictionaryKey(it.name) }
+
+    if (readyAtlas != null) {
+        readyAtlas.materials.filter { it.terms[AtlasTerm.Color].orEmpty().isNotEmpty() }.forEach { material ->
+            val key = dictionaryKey(material.name)
+            coveredKeys += key
+            val linkedRecords = (byAtlas[material.id].orEmpty() + byName[key].orEmpty()).distinctBy { it.mineral.id }
+            val (recAbs, recOptics, recSources) = opticalFromRecords(linkedRecords)
+            val foundationEntity = foundationByName[key]
+            val fId = foundationEntity?.id
+            val fAgents = fId?.let(::foundationAgentSummary).orEmpty()
+            val fAbs = fId?.let(::foundationAbsorption).orEmpty()
+            val fNotes = fId?.let(::foundationStudyNote).orEmpty()
+            val fSources = fId?.let { id ->
+                foundation.forEntity(id).mapNotNull { foundation.sources[it.source]?.let { s -> "${s.issuer} · ${s.edition}" } }.distinct()
+            }.orEmpty()
+            val profileId = linkedRecords.mapNotNull { it.profileId }.firstOrNull()
+            val phenom = buildList {
+                if (material.name.contains("color-change", ignoreCase = true) ||
+                    material.aliases.any { it.contains("alexandrite", ignoreCase = true) || it.contains("color-change", ignoreCase = true) }) {
+                    add("Color-change behavior referenced in source material name/aliases")
+                }
+                addAll(recOptics)
+            }.distinct()
+            contexts += GemColorContext(
+                id = "atlas:${material.id}",
+                name = material.name,
+                subtitle = "Chart ${material.chart}, row ${material.row}",
+                aliases = material.aliases + listOfNotNull(material.profileName),
+                hues = material.terms[AtlasTerm.Color].orEmpty().sorted(),
+                coloringAgents = fAgents,
+                absorption = (fAbs + recAbs).distinct(),
+                phenomenaAndOptics = phenom,
+                notes = (fNotes + material.notes).distinct(),
+                sources = (listOf("${readyAtlas.source} · Chart ${material.chart}, row ${material.row}") + fSources + recSources).distinct(),
+                atlasId = material.id,
+                foundationId = fId,
+                profileId = profileId
+            )
+        }
+    }
+
+    // Add distinct identification-evidence varieties/species that carry color/absorption/pleochroism/fluorescence
+    // and were not already covered as an Atlas row (e.g., Alexandrite, Color-change sapphire, Kunzite, Ruby)
+    identification.filter { it.gemReference || it.additional.isNotEmpty() }.forEach { rec ->
+        val key = dictionaryKey(rec.mineral.name)
+        if (key in coveredKeys) return@forEach
+        val colors = rec.references(Diagnostic.Color).flatMap { it.terms }.distinct().sorted()
+        val (recAbs, recOptics, recSources) = opticalFromRecords(listOf(rec))
+        if (colors.isEmpty() && recAbs.isEmpty() && recOptics.isEmpty()) return@forEach
+        val foundationEntity = foundationByName[key]
+        val fId = foundationEntity?.id
+        val fAgents = fId?.let(::foundationAgentSummary).orEmpty()
+        val fAbs = fId?.let(::foundationAbsorption).orEmpty()
+        val fNotes = fId?.let(::foundationStudyNote).orEmpty()
+        val phenom = buildList {
+            if (rec.mineral.name.contains("color-change", ignoreCase = true) ||
+                rec.mineral.name.equals("Alexandrite", ignoreCase = true)) {
+                add("Color-change variety documented in local laboratory reference")
+            }
+            addAll(recOptics)
+        }.distinct()
+        coveredKeys += key
+        contexts += GemColorContext(
+            id = "evidence:$key",
+            name = rec.mineral.name,
+            subtitle = rec.species?.let { "Variety of $it" } ?: "Laboratory reference",
+            aliases = listOfNotNull(rec.species),
+            hues = colors.map { it.replaceFirstChar(Char::uppercase) },
+            coloringAgents = fAgents,
+            absorption = (fAbs + recAbs).distinct(),
+            phenomenaAndOptics = phenom,
+            notes = fNotes,
+            sources = (recSources + rec.references(Diagnostic.Color).map { it.source }).distinct(),
+            atlasId = rec.atlasIds.firstOrNull(),
+            foundationId = fId,
+            profileId = rec.profileId ?: byProfile.keys.firstOrNull { it == rec.mineral.id }
+        )
+    }
+
+    // Ensure all Foundation color/spectral entities are always present (especially in standard builds)
+    listOf("gem.ruby", "gem.aquamarine", "gem.tanzanite", "mineral.spinel").forEach { entityId ->
+        val entity = foundation.entities[entityId] ?: return@forEach
+        val key = dictionaryKey(entity.name)
+        if (key in coveredKeys) return@forEach
+        val fSources = foundation.forEntity(entityId)
+            .mapNotNull { foundation.sources[it.source]?.let { s -> "${s.issuer} · ${s.edition} (${s.locator})" } }
+            .distinct()
+        val documentedHues = when (entityId) {
+            "gem.ruby" -> listOf("Red")
+            "gem.aquamarine" -> listOf("Blue")
+            "mineral.spinel" -> listOf("Dark pink-purple (studied specimen)")
+            else -> emptyList()
+        }
+        val optics = if (entityId == "gem.tanzanite") {
+            listOf("Surface-coated specimen study; see disclosure notes")
+        } else emptyList()
+        coveredKeys += key
+        contexts += GemColorContext(
+            id = "foundation:$entityId",
+            name = entity.name,
+            subtitle = "Foundation reference study",
+            aliases = entity.aliases,
+            hues = documentedHues,
+            coloringAgents = foundationAgentSummary(entityId),
+            absorption = foundationAbsorption(entityId),
+            phenomenaAndOptics = optics,
+            notes = foundationStudyNote(entityId),
+            sources = fSources,
+            foundationId = entityId
+        )
+    }
+
+    return contexts.sortedBy { dictionaryKey(it.name) }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ColorLab(repository: ScienceRepository, onReference: (String) -> Unit) = ToolPage {
+internal fun ColorLab(
+    repository: ScienceRepository,
+    onReference: (String) -> Unit,
+    onProfile: (Long) -> Unit,
+    onAtlas: (String) -> Unit
+) = ToolPage {
     var hue by rememberSaveable { mutableFloatStateOf(145f) }
     var saturation by rememberSaveable { mutableFloatStateOf(.65f) }
     var tone by rememberSaveable { mutableFloatStateOf(.48f) }
     var pins by rememberSaveable { mutableStateOf(floatArrayOf()) }
-    var selected by rememberSaveable { mutableStateOf("gem.aquamarine") }
-    val catalog = repository.foundation
-    val gems = listOf("gem.aquamarine","gem.ruby","gem.tanzanite")
+    var selectedId by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
+    val contexts by produceState<List<GemColorContext>?>(null, repository) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            buildGemColorContexts(
+                foundation = repository.foundation,
+                atlas = repository.gemPropertyAtlas,
+                identification = repository.identificationCatalog().orEmpty()
+            )
+        }
+    }
+    val allContexts = contexts.orEmpty()
+    val matches = remember(allContexts, query) { allContexts.filter { it.matches(query) } }
 
     val modifiers = listOf("Red","Orange","Yellow","Yellowish green","Green","Bluish green",
         "Greenish blue","Blue","Violet","Purplish violet","Purple","Purplish red")
@@ -266,16 +486,71 @@ internal fun ColorLab(repository: ScienceRepository, onReference: (String) -> Un
             })
         }
     }
-    DictionaryLink("Hue")
-    DictionaryLink("Tone")
-    DictionaryLink("Saturation")
-    ToolChoice("Gemstone context",gems,selected,{ catalog.entities.getValue(it).name }) { selected=it }
-    val context = when (selected) {
-        "gem.ruby" -> "Ruby is red corundum. The reference includes specimen-dependent chromium absorption."
-        "gem.tanzanite" -> "The linked study identifies a surface-coated set. Its observations apply to those specimens."
-        else -> "The Mexican aquamarine study relates iron absorption to the appearance of the studied blue beryl."
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        DictionaryLink("Hue")
+        DictionaryLink("Tone")
+        DictionaryLink("Saturation")
     }
-    Text(context,style=MaterialTheme.typography.bodySmall)
-    TextButton(onClick={ onReference(selected) }) { Text("Open gemstone reference") }
-    Text("Illustrative comparison swatches. Display calibration, illumination and viewing conditions affect appearance. The steps have no calibrated measurement or laboratory grade.")
+    HorizontalDivider()
+    Text("Gemstone color context (optional)", style = MaterialTheme.typography.titleMedium)
+    OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text("Search gemstone contexts, hues, or optical features") })
+    Text(when {
+        contexts == null -> "Loading local gemstone color contexts…"
+        repository.gemPropertyAtlas !is AtlasData.Ready ->
+            "${matches.size} of ${allContexts.size} foundation contexts (full GIA Chart and Lab Manual color contexts are available in the private build)"
+        else -> "${matches.size} of ${allContexts.size} local gemstone contexts"
+    }, style = MaterialTheme.typography.bodySmall)
+    val active = allContexts.firstOrNull { it.id == selectedId }
+    val visibleOptions = (listOf("") + listOfNotNull(active?.id) + matches.take(40).map { it.id }).distinct()
+    ToolChoice("Gemstone context", visibleOptions, selectedId.takeIf { it in visibleOptions }.orEmpty(), { id ->
+        if (id.isEmpty()) "None (general color reference)"
+        else allContexts.firstOrNull { it.id == id }?.let { "${it.name} · ${it.subtitle}" } ?: id
+    }) { selectedId = it }
+    if (query.isNotBlank() && matches.isEmpty()) Text("No matching local gemstone color reference.")
+    if (active != null) {
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(active.name, style = MaterialTheme.typography.titleMedium)
+                Text(active.subtitle, style = MaterialTheme.typography.labelMedium)
+                if (active.hues.isNotEmpty()) {
+                    Text("Characteristic hues · ${active.hues.joinToString(", ")}")
+                }
+                if (active.coloringAgents.isNotEmpty()) {
+                    Text("Coloring agent · ${active.coloringAgents.joinToString("; ")}", style = MaterialTheme.typography.bodySmall)
+                }
+                if (active.absorption.isNotEmpty()) {
+                    Text("Absorption observations", style = MaterialTheme.typography.labelLarge)
+                    active.absorption.take(4).forEach { line ->
+                        Text("• $line", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                if (active.phenomenaAndOptics.isNotEmpty()) {
+                    Text("Optical & fluorescence observations", style = MaterialTheme.typography.labelLarge)
+                    active.phenomenaAndOptics.take(6).forEach { line ->
+                        Text("• $line", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                active.notes.forEach { note ->
+                    Text(note, style = MaterialTheme.typography.bodySmall)
+                }
+                if (active.sources.isNotEmpty()) {
+                    Text("Sources · ${active.sources.take(3).joinToString(" | ")}", style = MaterialTheme.typography.labelSmall)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    active.atlasId?.let { id ->
+                        TextButton(onClick = { onAtlas(id) }) { Text("Open Gem Property Atlas") }
+                    }
+                    active.foundationId?.let { id ->
+                        TextButton(onClick = { onReference(id) }) { Text("Open scientific reference") }
+                    }
+                    active.profileId?.let { id ->
+                        TextButton(onClick = { onProfile(id) }) { Text("Open mineral profile") }
+                    }
+                }
+            }
+        }
+    }
+    Text("Illustrative comparison swatches only. Display calibration, illumination and viewing conditions affect appearance. Screen colors do not provide calibrated gemstone grading.",
+        style = MaterialTheme.typography.bodySmall)
 }

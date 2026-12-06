@@ -288,18 +288,21 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         goTo(Destination.Identify)
                     }, onLookup = { openTool(Toolkit.Index, it.toString()) },
                         onAtlas = { filterAtlas(mapOf(AtlasNumber.Birefringence to Interval(it, it))) })
-                    Toolkit.Carats, Toolkit.Cabochon -> ProfessionalWeightTool(repository, ::open,
+                    Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight -> WeightWorkflow(
+                        repository, ::open, initial = when (screen.arguments?.getString("name")) {
+                            Toolkit.Calibrated.name -> WeightMode.Calibrated
+                            Toolkit.ReverseWeight.name -> WeightMode.Reverse
+                            else -> WeightMode.Forward
+                        },
                         cabochonOnly = screen.arguments?.getString("name") == Toolkit.Cabochon.name,
                         onCutReference = { openTool(Toolkit.CutLibrary, it.name) })
-                    Toolkit.Calibrated -> CalibratedWeightTool()
-                    Toolkit.ReverseWeight -> ReverseWeightTool(repository, ::open)
                     Toolkit.Parcel -> ParcelTool()
                     Toolkit.CriticalAngle -> CriticalAngleTool({ index ->
                         transfer(Diagnostic.RefractiveIndex, Interval(index, index))
                         goTo(Destination.Identify)
                     }, { filterAtlas(mapOf(AtlasNumber.RI to Interval(it, it))) })
                     Toolkit.RingSize -> RingSizeTool()
-                    Toolkit.ColorReference -> ColorLab(repository, ::openReference)
+                    Toolkit.ColorReference -> ColorLab(repository, ::openReference, ::open) { atlasSelection = it; openAtlas() }
                     Toolkit.CutLibrary -> CutLibrary(value)
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
@@ -389,7 +392,7 @@ private fun About(repository: ScienceRepository) {
             Text("Discover. Identify. Understand.")
         }
         item {
-            Text("Application version 0.5.0")
+            Text("Application version 0.6.0")
             Text(version?.let { "Scientific database revision $it" } ?: "Scientific database unavailable")
         }
         item {

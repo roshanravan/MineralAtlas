@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 Professional Gemology Core · Build 17
+
+- Consolidate forward estimation, reverse dimensions, and calibrated lookup under `WeightWorkflow`, expanding Reverse Weight to solve overall dimensions (`L × W × D`) or individual missing axes with target-weight and dimension locks, editable L:W ratio and depth percentage, reset proportions, profile corrections, diamond-safe SG handling, and forward-consistency verification.
+- Restore independently created outline measurement schematics (Length/Diameter, Width, and Total Depth axes without invented facet geometry) in the weight calculators and fix a duplicate `Notes:` line in copied weight summaries.
+- Expand Hue, Tone and Saturation with an optional searchable library of 252 locally sourced gemstone color contexts (integrating GIA Charts A & B, GIA Lab Manual absorption/pleochroism/fluorescence observations, and Foundation UV–Vis studies) while keeping the general color reference independent.
+- Integrate the local diamond cut artwork pipeline (`build_cut_artwork.py`, `render_cut_metafiles.ps1`) and manifest-backed `CutLibrary` with thumbnails, zoom, favorites, shape/style/available-view filters, relevance-gated cross-links, and clean UTF-8 typography; update `docs/CUT_GRAPHICS_MANIFEST.md`.
+- Add mode-specific Identification headings/actions, persisted section states (`identify_sections`), per-section criteria counts, normalized property dictionary links, About version `0.6.0`, and cooperative `docs/AGENT_HANDOFF.md`.
+
 ## v0.5.4 Professional Gemology Laboratory
 
 - Add Quick, Gemology and Mineralogy modes, compact evidence views, conditional gemstone varieties and independent pinned tools.

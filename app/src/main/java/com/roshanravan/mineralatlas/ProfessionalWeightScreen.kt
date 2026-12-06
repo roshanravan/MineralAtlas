@@ -59,13 +59,12 @@ private fun summary(fields: Map<WeightField, String>, cut: EstimatorCut, gem: Es
         estimate.range?.let { appendLine("SG-only range: ${estimateDigits(it.low)}–${estimateDigits(it.high)} ct") }
         weightMethodSources[cut.method]?.let { appendLine("${it.title} · ${it.author} · ${it.date} · ${it.url}") }
         fields[WeightField.Notes]?.takeIf(String::isNotBlank)?.let { appendLine("Notes: $it") }
-        fields[WeightField.Notes]?.takeIf(String::isNotBlank)?.let { appendLine("Notes: $it") }
         append(ESTIMATE_NOTE)
     }
 
 @Composable
 internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
-    cabochonOnly: Boolean = false, onCutReference: (EstimatorCut) -> Unit) {
+    cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit, header: @Composable ColumnScope.() -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val catalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
@@ -165,6 +164,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     }
     val result = remember(values, cut, gem) { weightInput(values, cut, gem) }
     ToolPage {
+        header()
         DictionaryLink("Carat")
         Button(onClick = { page = "gem" }) { Text("Gemstone · ${gem?.name ?: "Manual SG"}") }
         gem?.let { material ->
@@ -175,7 +175,7 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
         }
         OutlinedButton(onClick = { page = "cut" }) { Text("Cut · ${cut.label}") }
         Text(cut.method.label, style = MaterialTheme.typography.labelLarge)
-        if (cut.faceted) TextButton(onClick = { onCutReference(cut) }) { Text("Open cut illustration") }
+        if (cut.faceted) CutReferenceLink(cut.name) { onCutReference(cut) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(!advanced, { set(WeightField.Advanced, "false") }, { Text("Basic") })
             FilterChip(advanced, { set(WeightField.Advanced, "true") }, { Text("Advanced") })
@@ -320,7 +320,7 @@ private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back:
             modifier = Modifier.fillMaxWidth())
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!cabochonOnly) ToolChoice("Style",listOf("All") + CutStyle.entries.map { it.name }, filter, { it }) { filter = it }
-            FilterChip(visual, { visual = !visual }, { Text("Diagrams") })
+            FilterChip(visual, { visual = !visual }, { Text("Compact grid") })
         }
         if (visible.isEmpty()) Text("No cuts match your search.")
         LazyVerticalGrid(if (visual) GridCells.Adaptive(142.dp) else GridCells.Fixed(1),
@@ -330,7 +330,6 @@ private fun WeightCutPicker(selected: EstimatorCut, cabochonOnly: Boolean, back:
                 OutlinedCard(onClick = { choose(cut) }, colors = CardDefaults.outlinedCardColors(
                     containerColor = if (cut == selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(8.dp)) {
-                        if (visual) CutDrawing(cut, Modifier.fillMaxWidth().height(74.dp))
                         Text(cut.label, style = MaterialTheme.typography.titleSmall)
                         Text(if (cut == selected) "Selected · ${cut.method.label}" else cut.method.label,
                             style = MaterialTheme.typography.labelSmall)

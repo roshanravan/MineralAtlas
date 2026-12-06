@@ -10,6 +10,81 @@ class WeightEstimatorTest {
     private val registry get() = File("src/main/res/raw/estimator_gems_v1.txt").takeIf(File::exists)
         ?: File("app/src/main/res/raw/estimator_gems_v1.txt")
 
+    @Test fun inverseModelsRecoverMeasuredDimensions() {
+        EstimatorCut.entries.filter { it.method != WeightMethod.Unverified }.forEach { cut ->
+            val sphere = cut.method == WeightMethod.Sphere
+            val original = WeightSpec(10.0, if (cut.diameterBased) 10.0 else 8.0,
+                if (sphere) 10.0 else 5.0, 3.52, 0.0)
+            val target = estimate(cut, original).carats
+            val unknowns = when {
+                sphere -> listOf(WeightUnknown.Overall)
+                cut.diameterBased -> listOf(WeightUnknown.Overall, WeightUnknown.Length, WeightUnknown.Depth)
+                else -> WeightUnknown.entries
+            }
+            unknowns.forEach { unknown ->
+                val solved = solveWeightDimensions(cut, unknown, target, original,
+                    original.length / original.width, original.depth / original.width)
+                assertNotNull("${cut.name} ${unknown.name}", solved)
+                requireNotNull(solved)
+                assertEquals(original.length, solved.length, 1e-10)
+                assertEquals(original.width, solved.width, 1e-10)
+                assertEquals(original.depth, solved.depth, 1e-10)
+            }
+        }
+    }
+
+    @Test fun reverseWeightRejectsInvalidProportionsAndUnsupportedModels() {
+        val known = WeightSpec(10.0, 8.0, 5.0, 4.0, 0.0)
+        assertNull(solveWeightDimensions(EstimatorCut.Oval, WeightUnknown.Overall, 1.0, known, 0.5, 0.6))
+        assertNull(solveWeightDimensions(EstimatorCut.Oval, WeightUnknown.Overall, 1.0, known, 1.3, Double.NaN))
+        assertNull(solveWeightDimensions(EstimatorCut.TaperedBaguette, WeightUnknown.Depth, 1.0, known))
+        assertNull(solveWeightDimensions(EstimatorCut.Oval, WeightUnknown.Width, 1000.0, known))
+        assertTrue(solveWeightDimensionsDetailed(EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
+            WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 1.0), 1.0, 0.6) is ReverseWeightResult.Invalid)
+    }
+
+    @Test fun reverseWeightMatchesIndependentWorkedFormulasAndAvoidsDiamondDoubleSg() {
+        // Independent check: Diamond round brilliant 1.00 ct, 60% depth, 0% girdle
+        // D^2 * (0.60 * D) * 0.0061 = 1.00 => D = cbrt(1.00 / 0.00366)
+        val expectedDiamondDiameter = Math.cbrt(1.0 / (0.60 * 0.0061))
+        val diamondSg1 = solveWeightDimensionsDetailed(
+            EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
+            WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 0.0), 1.0, 0.60
+        ) as ReverseWeightResult.Valid
+        val diamondSg352 = solveWeightDimensionsDetailed(
+            EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
+            WeightSpec(Double.NaN, Double.NaN, Double.NaN, 3.52, 0.0), 1.0, 0.60
+        ) as ReverseWeightResult.Valid
+        assertEquals(expectedDiamondDiameter, diamondSg1.spec.length, 1e-10)
+        assertEquals(diamondSg1.spec.length, diamondSg352.spec.length, 1e-12)
+        assertEquals(diamondSg1.spec.depth, diamondSg352.spec.depth, 1e-12)
+        assertEquals(1.0, diamondSg1.verifiedCarats, 1e-9)
+
+        // Independent check: Oval corundum (SG 4.00, Carmona 0.00210), 2.00 ct, L:W 1.33, depth 60% of width
+        val expectedWidth = Math.cbrt(2.0 / (1.33 * 0.60 * 4.00 * 0.00210))
+        val oval = solveWeightDimensionsDetailed(
+            EstimatorCut.Oval, WeightUnknown.Overall, 2.0,
+            WeightSpec(Double.NaN, Double.NaN, Double.NaN, 4.00, 0.0), 1.33, 0.60
+        ) as ReverseWeightResult.Valid
+        assertEquals(expectedWidth, oval.spec.width, 1e-10)
+        assertEquals(expectedWidth * 1.33, oval.spec.length, 1e-10)
+        assertEquals(expectedWidth * 0.60, oval.spec.depth, 1e-10)
+        assertEquals(2.0, oval.verifiedCarats, 1e-9)
+
+        // Default proportions produce valid forward-consistent solutions for every calculable cut
+        EstimatorCut.entries.filter { it.method != WeightMethod.Unverified }.forEach { cut ->
+            val defaults = defaultReverseProportions(cut)
+            val sg = if (cut.method == WeightMethod.AppraisalDiamond) 1.0 else 3.52
+            val res = solveWeightDimensionsDetailed(
+                cut, WeightUnknown.Overall, 1.5,
+                WeightSpec(Double.NaN, Double.NaN, Double.NaN, sg, 0.0),
+                defaults.ratio, defaults.depthPercent / 100.0
+            )
+            assertTrue("Default proportions failed for ${cut.name}: $res", res is ReverseWeightResult.Valid)
+            assertEquals(1.5, (res as ReverseWeightResult.Valid).verifiedCarats, 1e-9)
+        }
+    }
+
     @Test fun allPublishedCutCoefficients() {
         val expected = mapOf(
             EstimatorCut.Round to 2.0, EstimatorCut.Oval to 2.1,

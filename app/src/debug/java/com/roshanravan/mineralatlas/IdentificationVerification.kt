@@ -96,12 +96,41 @@ class IdentificationVerification : Instrumentation() {
                 check(persisted.gemologyPins == listOf(Toolkit.RingSize, Toolkit.Gravity))
                 check(persisted.toolPins == listOf(Toolkit.Calibrated) && persisted.identifyMode == IdentifyMode.Mineralogy)
                 check(persisted.dictionaryBookmarks == setOf("diamond") && persisted.layout == BrowseLayout.Grid)
+                val cutPrefs = preferencesContext.getSharedPreferences("cut_artwork_favorites", 0)
+                cutPrefs.edit { clear(); putStringSet("ids", setOf("asset_test_1")) }
+                check(preferencesContext.getSharedPreferences("cut_artwork_favorites", 0).getStringSet("ids", emptySet()) == setOf("asset_test_1"))
+                cutPrefs.edit { clear() }
+                val sectionPrefs = preferencesContext.getSharedPreferences("identify_sections", 0)
+                sectionPrefs.edit { clear(); putBoolean("Gemology.Optical", false) }
+                check(!preferencesContext.getSharedPreferences("identify_sections", 0).getBoolean("Gemology.Optical", true))
+                sectionPrefs.edit { clear() }
+                val cuts = loadCutManifest(targetContext)
+                check(cuts.size == 2301) { "Expected 2301 cut manifest entries, got ${cuts.size}" }
+                check(matchingCutReferences(cuts, "Round").isNotEmpty())
+                check(matchingCutReferences(cuts, "Emerald").isNotEmpty())
+                check(matchingCutReferences(cuts, "OldEuropean").isNotEmpty())
+                check(matchingCutReferences(cuts, "nonexistent_cut_term_xyz").isEmpty())
+                val colorContexts = buildGemColorContexts(repository.foundation, atlas, records)
+                check(colorContexts.size >= 120) { "Expected >= 120 color contexts, got ${colorContexts.size}" }
+                val rubyColor = requireNotNull(colorContexts.firstOrNull { it.name.equals("Ruby", true) })
+                check(rubyColor.coloringAgents.isNotEmpty() && rubyColor.absorption.isNotEmpty())
+                val reverseDiamond = solveWeightDimensionsDetailed(
+                    EstimatorCut.DiamondRound, WeightUnknown.Overall, 1.0,
+                    WeightSpec(Double.NaN, Double.NaN, Double.NaN, 1.0, 0.0), 1.0, 0.60
+                ) as ReverseWeightResult.Valid
+                check(kotlin.math.abs(reverseDiamond.verifiedCarats - 1.0) < 1e-9)
                 prefs.edit { clear() }
                 JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
                     .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
                     .put("quartzGemologyRank", quartzScope.indexOfFirst { it.record.mineral.name == "Quartz" } + 1)
                     .put("quartzAlternatives", org.json.JSONArray(quartzScope.take(10).map { it.record.mineral.name }))
                     .put("pinPreferenceMigrationAndPersistence", true)
+                    .put("newSharedPreferencesPersistence", true)
+                    .put("cutManifestEntries", cuts.size)
+                    .put("cutRoundMatches", matchingCutReferences(cuts, "Round").size)
+                    .put("cutEmeraldMatches", matchingCutReferences(cuts, "Emerald").size)
+                    .put("colorContextCount", colorContexts.size)
+                    .put("reverseDiamondDiameterMm", reverseDiamond.spec.length)
                     .put("atlasRecords", atlas.materials.size).put("candidateRecords", records.size)
                     .put("legacyCandidates", records.count { it.mineral.id > 0 })
                     .put("representativeCases", observations).put("conflictAndStrictPass", true)

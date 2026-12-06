@@ -1,6 +1,7 @@
 package com.roshanravan.mineralatlas
 
 import android.os.Bundle
+import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -14,6 +15,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -189,7 +192,7 @@ internal fun IdentificationScreen(
     Column(Modifier.fillMaxSize().imePadding()) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
-                Text("Identify a mineral", style = MaterialTheme.typography.titleLarge)
+                Text(mode.heading, style = MaterialTheme.typography.titleLarge)
                 DictionaryLink("Refractive index")
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -213,7 +216,8 @@ internal fun IdentificationScreen(
             } }
             categories.filter { it.second.isNotEmpty() }.forEach { (heading, properties) ->
                 item(key = heading) {
-                    IdentificationSection(heading, initiallyExpanded = heading == categories.first().first) {
+                    IdentificationSection(heading, initiallyExpanded = heading == categories.first().first,
+                        preferenceKey = "${mode.name}.$heading", activeCount = properties.count { it in observations }) {
                         properties.forEach { property ->
                             CriteriaField(property, draft, catalogOptions.getValue(property), attempted && property in invalid, ::change)
                         }
@@ -268,19 +272,30 @@ internal fun IdentificationScreen(
                         focus.clearFocus()
                         submitted = Bundle(draft)
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Find Matching Minerals") }
+                }, modifier = Modifier.fillMaxWidth()) { Text(mode.action) }
             }
         }
     }
 }
 
 @Composable
-private fun IdentificationSection(heading: String, initiallyExpanded: Boolean, content: @Composable ColumnScope.() -> Unit) {
-    var expanded by rememberSaveable(heading) { mutableStateOf(initiallyExpanded) }
+private fun IdentificationSection(
+    heading: String, initiallyExpanded: Boolean, preferenceKey: String? = null,
+    activeCount: Int? = null, content: @Composable ColumnScope.() -> Unit
+) {
+    val context = LocalContext.current
+    val storage = remember(context) { context.getSharedPreferences("identify_sections", Context.MODE_PRIVATE) }
+    var expanded by rememberSaveable(heading, preferenceKey) {
+        mutableStateOf(preferenceKey?.let { storage.getBoolean(it, initiallyExpanded) } ?: initiallyExpanded)
+    }
     OutlinedCard {
         Column(Modifier.padding(8.dp)) {
-            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (expanded) "$heading   −" else "$heading   +")
+            TextButton(onClick = {
+                expanded = !expanded
+                preferenceKey?.let { storage.edit().putBoolean(it, expanded).apply() }
+            }, modifier = Modifier.fillMaxWidth()) {
+                val count = activeCount?.let { " · $it selected" }.orEmpty()
+                Text("$heading$count   ${if (expanded) "−" else "+"}")
             }
             if (expanded) Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(7.dp), content = content)
         }
@@ -294,7 +309,17 @@ private fun CriteriaField(
 ) {
     val name = property.name
     val current = draft.criterionText(property)
-    Text(property.label, style = MaterialTheme.typography.titleSmall)
+    var info by rememberSaveable(property.name) { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(property.label, style = MaterialTheme.typography.titleSmall)
+        IconButton(onClick = { info = true }) { Icon(Icons.Default.Info, "About ${property.label}") }
+    }
+    if (info) AlertDialog(onDismissRequest = { info = false }, title = { Text(property.label) },
+        text = { Column {
+            Text(if (property.limits == null) "Select an observation supported by examination of the specimen."
+                else "Enter a measured value or interval with its tolerance. Leave unmeasured criteria blank.")
+            DictionaryLink(property.label.substringBefore(" ("))
+        } }, confirmButton = { TextButton(onClick = { info = false }) { Text("Close") } })
     val domain = property.limits
     if (domain != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

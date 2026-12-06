@@ -58,30 +58,35 @@ private fun polygon(points: List<Offset>) = Path().apply {
 internal fun CutDrawing(cut: EstimatorCut, modifier: Modifier = Modifier, highlight: WeightField? = null) {
     val edge = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
-    val facets = MaterialTheme.colorScheme.tertiary
-    Canvas(modifier.semantics { contentDescription = "Top view schematic of ${cut.label}" }) {
+    val guide = MaterialTheme.colorScheme.outline
+    Canvas(modifier.semantics { contentDescription = "Top outline measurement schematic of ${cut.label}" }) {
         val unit = minOf(size.width, size.height)
         val shift = Offset((size.width - unit) / 2, (size.height - unit) / 2)
         fun scale(p: Offset) = shift + p * unit
         val outer = outlinePoints(cut.outline).map(::scale)
-        val center = scale(Offset(.5f,.5f))
         val shell = polygon(outer)
-        drawPath(shell, accent.copy(alpha = .09f))
-        drawPath(shell, edge, style = Stroke(1.4.dp.toPx()))
-        val inner = outer.map { center + (it - center) * .55f }
-        if (cut.faceted) {
-            drawPath(polygon(inner), facets, style = Stroke(1.dp.toPx()))
-            if (cut.style == CutStyle.Step) {
-                drawPath(polygon(outer.map { center + (it - center) * .76f }), facets, style = Stroke(.7.dp.toPx()))
-                outer.indices.forEach { drawLine(facets, outer[it], inner[it], .8.dp.toPx()) }
-            } else outer.indices.filter { outer.size < 15 || it % 3 == 0 }.forEach {
-                drawLine(facets, outer[it], inner[(it + 1) % inner.size], .85.dp.toPx())
-            }
-        }
-        if (highlight == WeightField.Length || highlight == WeightField.Width) {
-            val points = if (highlight == WeightField.Width && !cut.diameterBased) listOf(Offset(.5f,.07f), Offset(.5f,.93f))
-                else listOf(Offset(.07f,.5f), Offset(.93f,.5f))
-            drawLine(accent, scale(points[0]), scale(points[1]), 2.5.dp.toPx())
+        drawPath(shell, accent.copy(alpha = .08f))
+        drawPath(shell, edge, style = Stroke(1.5.dp.toPx()))
+        val dash = PathEffect.dashPathEffect(floatArrayOf(6f, 5f))
+        val lengthHighlighted = highlight == WeightField.Length
+        val widthHighlighted = highlight == WeightField.Width && !cut.diameterBased
+        // Length (or diameter) measurement axis
+        drawLine(
+            color = if (lengthHighlighted) accent else guide.copy(alpha = .6f),
+            start = scale(Offset(.08f, .5f)),
+            end = scale(Offset(.92f, .5f)),
+            strokeWidth = if (lengthHighlighted) 2.5.dp.toPx() else 1.dp.toPx(),
+            pathEffect = if (lengthHighlighted) null else dash
+        )
+        // Width measurement axis for non-round outlines
+        if (!cut.diameterBased) {
+            drawLine(
+                color = if (widthHighlighted) accent else guide.copy(alpha = .6f),
+                start = scale(Offset(.5f, .08f)),
+                end = scale(Offset(.5f, .92f)),
+                strokeWidth = if (widthHighlighted) 2.5.dp.toPx() else 1.dp.toPx(),
+                pathEffect = if (widthHighlighted) null else dash
+            )
         }
     }
 }
@@ -154,8 +159,9 @@ internal fun WeightProfileDiagram(cut: EstimatorCut, values: Map<WeightField, St
             }
         }
     }
-    Text(if (cut.faceted) "Table · crown · girdle · pavilion · culet. Dashed line shows the reference profile."
-        else if (cut.style == CutStyle.Cabochon) "Dome · base · total depth." else "Full axes describe the solid shape.",
+    Text(if (cut.faceted) "Measurement axes: Length/Diameter, Width, and Total Depth (table to culet). Dashed line shows reference profile."
+        else if (cut.style == CutStyle.Cabochon) "Measurement axes: Length/Diameter, Width, and Total Depth (dome apex to base)."
+        else "Measurement axes: full diameter or ellipsoid axes.",
         style = MaterialTheme.typography.bodySmall)
-    Text("Schematic · proportions are illustrative.", style = MaterialTheme.typography.bodySmall)
+    Text("Measurement schematic only · outline axes are illustrative, not facet geometry.", style = MaterialTheme.typography.bodySmall)
 }
