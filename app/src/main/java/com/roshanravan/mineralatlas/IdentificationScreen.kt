@@ -206,13 +206,6 @@ internal fun IdentificationScreen(
                 TextButton(onClick = { showHistory = true }) { Text("Identification history") }
                 Text("Use observations and existing measurements. Scratch and streak tests can damage specimens and polished gems.",
                     style = MaterialTheme.typography.bodySmall)
-                IdentificationSection("Catalog coverage", initiallyExpanded = false) {
-                    Text("${available.catalog.size} eligible catalog records")
-                    catalogOptions.filterValues { it.isNotEmpty() }.forEach { (property, records) ->
-                        Text("${property.label} · ${records.size} records")
-                    }
-                    Text("Specific gravity uses its own source readings. Legacy density is not used as specific gravity.")
-                }
             }
             val categories = identifySections(mode).map { (name, properties) -> name to properties.filter {
                 it.limits != null || catalogOptions.getValue(it).isNotEmpty() || it == Diagnostic.CrystalSystem

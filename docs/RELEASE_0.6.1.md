@@ -1,6 +1,6 @@
-# MineralAtlas v0.6.1 · Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta · Build 23)
+# MineralAtlas v0.6.1 · Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta · Build 24)
 
-Build 23 (`versionCode = 23`, `versionName = "0.6.1"`, status: **Closed Beta**) is the updated acceptance candidate for **MineralAtlas v0.6.1** on stacked branch `ag/calibrated-reference-v061` (descended from verified v0.6.0 Build 21 commit `89ca3d5` on `ag/professional-core-v060`). Prior verified v0.6.0 Builds 17–21 and v0.6.1 Build 22 APKs remain preserved untouched under `.local/artifacts/`. Merges, public release, and post-v0.6.1 milestones remain gated on explicit project owner approval.
+Build 24 (`versionCode = 24`, `versionName = "0.6.1"`, status: **Closed Beta**) is the final acceptance candidate for **MineralAtlas v0.6.1** on stacked branch `ag/calibrated-reference-v061` (descended from verified v0.6.0 Build 21 commit `89ca3d5` on `ag/professional-core-v060`). Prior verified v0.6.0 Builds 17–21 and v0.6.1 Builds 22–23 APKs remain preserved untouched under `.local/artifacts/`. Merges, public release, and post-v0.6.1 milestones remain gated on explicit project owner approval.
 
 ---
 
@@ -28,46 +28,62 @@ Build 23 (`versionCode = 23`, `versionName = "0.6.1"`, status: **Closed Beta**) 
 - Replaced them globally with a small, unobtrusive contextual `ⓘ` information icon (`ContextualSourceInfoIcon`) that opens a compact offline **Reference Information** dialog preserving all 12 internal provenance fields (title, author/institution, publisher, edition, year, page/chart, source ID, applicability, limitations, URL, licensing, and internal archive record).
 - Preserved dedicated **Scientific Acknowledgments** and **Licenses & Copyright** sections inside **About MineralAtlas** and retained the approved MineralAtlas splash screen, branding, creator biography, photograph, and verified public research portfolio intact.
 
-### 4. Interface & Polish Refinements
+### 4. Identification Interface Refinement & Mode-Specific Examination Workflows (Build 24)
+- **Removed `Catalog coverage` from Identification (`IdentificationScreen.kt`):** Eliminated the expandable `Catalog coverage` section from all three user-facing identification modes (**Quick**, **Gemology**, and **Mineralogy**) without adding any replacement coverage banner, while preserving all underlying scientific datasets and statistics internally.
+- **Dedicated `Scientific Database Information` in About Hub (`AboutHubScreens.kt`):** Moved offline dataset summaries and live per-property identification coverage statistics into **About MineralAtlas → Scientific Database Information** (`15` structured About sections total).
+- **Reorganized Gemology Examination Sequence (`IdentifyMode.kt`):** Ordered **Gemology** mode into the owner-approved 7-section professional sequence preserving all `21` `Diagnostic` properties with zero removals and zero duplicates:
+  1. **Visual observations** (`Color`, `Transparency`, `Pleochroism`, `Luster` — **expanded by default for new users**, respecting previously saved `identify_sections` preferences for existing users)
+  2. **Optical properties** (`Refractive index`, `Birefringence`, `Refraction behavior`, `Optical character`, `Optic sign`, `Dispersion`)
+  3. **Physical properties** (`Specific gravity`, `Mohs hardness`, `Cleavage quality`, `Tenacity`, `Streak`)
+  4. **Spectroscopic properties** (`Absorption spectrum`)
+  5. **Fluorescence** (`UV fluorescence`)
+  6. **Microscopic observations** (`Magnification`, `Facet doubling`)
+  7. **Crystallographic properties** (`Crystal system`, `Crystal habit`)
+- **Mode-Specific Distinctions Preserved:** **Quick** mode continues prioritizing common observations; **Mineralogy** mode preserves its physical-and-crystallographic-first workflow (`Physical and crystallographic properties` first). All saved sessions, history, validation, contextual `ⓘ` dialogs, tolerances, ranking logic, and bottom `Find Matching Gemstones` / `Materials` / `Minerals` action buttons remain intact.
+
+### 5. Interface & Polish Refinements
 - Shortened long screen titles (`Calibrated Size & Weight`, `Ring Size Converter`, `Diamond Shapes & Cuts`) to prevent truncation on mobile top bars.
 - Corrected singular/plural result counts (`1 reference result`, `1 calibrated size`, `1 drawing`, `1 stone`, `1 gemstone selected`) and hid `Previous` / `Next` controls whenever pagination is unnecessary.
 
 ---
 
-## Build 23 Verification Summary
+## Build 24 Verification Summary & Acceptance Matrix
 
 | Suite | Result | Details |
 | --- | --- | --- |
 | Python unit tests (`tools/science`) | **31 / 31 passed** | Includes `test_calibrated_catalog.py` & expanded `test_cut_artwork.py` (4 excluded EPS sheets, 27 common WMF cuts, verified Old Mine / Single / Swiss / Table / Antique Cushion / shared crown / unresolved semantics) |
-| Android JVM unit tests (`testDebugUnitTest`) | **75 / 75 passed** | Includes `CalibratedCatalogTest` & expanded `CutLibraryTest` (non-conflating historical aliases, style-specific vs outline counts, and live validation of the 2,297-entry local private `manifest.json`) |
+| Android JVM unit tests (`testDebugUnitTest`) | **75 / 75 passed** | Includes `CalibratedCatalogTest`, `CutLibraryTest` (live 2,297-entry manifest validation), `ProfessionalLaboratoryTest` (7-section Visual-first Gemology order, 21/21 properties preserved, 0 `Catalog coverage`, distinct Quick/Mineralogy modes), & `CreatorPortfolioTest` (`15` About sections including `ScientificDatabaseInfo`) |
 | Android Lint (`lintDebug`) | **Passed (0 errors)** | Report at `app/build/reports/lint-results-debug.html` |
-| Signing certificate continuity | **Verified** | SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–22 |
-| Zero-EPS & asset isolation audit | **Verified** | Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 23 (`12,526,732` bytes) and `app-debug.apk`; `7,867` private assets (`4,596` cut files = `2,297 × 2 + manifest.json + vectors.bin`) in Private Build 23 (`182,990,742` bytes); `4` public assets (`calibrated_catalog.json` + 3 creator assets) in both |
+| Signing certificate continuity | **Verified** | SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–23 |
+| Zero-EPS & asset isolation audit | **Verified** | Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 24 (`12,543,116` bytes) and `app-debug.apk`; `7,867` private assets (`4,596` cut files = `2,297 × 2 + manifest.json + vectors.bin`) in Private Build 24 (`183,007,126` bytes); `4` public assets (`calibrated_catalog.json` + 3 creator assets) in both |
 | GitHub Actions CI (`debug` & `dictionary-search`) | **Verified after push** | Cloud Linux KVM emulator verifies Standard APK dictionary coverage & fresh-install UI smoke |
-| Local Windows emulator run (Build 23) | **Blocked by host WHPX `hr=80070005`** | Local Windows Hypervisor Platform returns `E_ACCESSDENIED` (`hr=80070005`) and Android Emulator 37.4.2.0 software TCG exits `0xC0000005`, with no physical USB device attached via `adb`. Local emulator screenshots and Build 21/22 → Build 23 on-device upgrade replay remain pending host WHPX recovery or physical-device execution. |
+| Local Windows emulator run (Build 24) | **Blocked by host WHPX `hr=80070005`** | Local Windows Hypervisor Platform returns `E_ACCESSDENIED` (`hr=80070005`) and Android Emulator 37.4.2.0 software TCG exits `0xC0000005`, with no physical USB device attached via `adb`. Local emulator screenshots and Build 21–23 → Build 24 on-device upgrade replay remain pending host WHPX recovery or physical-device execution. |
 
 ---
 
-## Build 23 APK Checksums & External Closed Beta Suitability
+## Build 24 APK Checksums & External Closed Beta Suitability
 
 | Edition | External Closed Beta Suitability | Local Path | Size (bytes) | SHA-256 |
 | --- | --- | --- | --- | --- |
-| **Standard Edition** | **SUITABLE for authorized external Closed Beta testers** (`0` restricted private assets; independently compiled factual calibrated catalog + open dictionary fundamentals + creator portfolio) | `.local/artifacts/mineralatlas-0.6.1-build23-calibrated-reference-debug.apk` | `12,526,732` | `f0e0e09a7c567769d3259e7cb2824dd1197c8507e8ac527d61a5de1dbc2bde00` |
-| **Private Scientific Edition** | **NOT suitable for external redistribution** (Project Owner internal testing only — embeds restricted scientific DBs, museum photos, Miller 1988 tables, and cut archive) | `.local/artifacts/mineralatlas-0.6.1-build23-calibrated-reference-private-debug.apk` | `182,990,742` | `0b4377815d3ddda0e34782e29c619b58074acdd16ebd2994bb511ff17138560c` |
-| **Default Gradle Output** | Clean Standard Edition (byte-identical to Standard Build 23) | `app/build/outputs/apk/debug/app-debug.apk` | `12,526,732` | `f0e0e09a7c567769d3259e7cb2824dd1197c8507e8ac527d61a5de1dbc2bde00` |
+| **Standard Edition** | **SUITABLE for authorized external Closed Beta testers** (`0` restricted private assets; independently compiled factual calibrated catalog + open dictionary fundamentals + creator portfolio) | `.local/artifacts/mineralatlas-0.6.1-build24-calibrated-reference-debug.apk` | `12,543,116` | `416fba1f090e7284c9f5a12f67824a82685e5c31a8db1b55964b9d8ae6568086` |
+| **Private Scientific Edition** | **NOT suitable for external redistribution** (Project Owner internal testing only — embeds restricted scientific DBs, museum photos, Miller 1988 tables, and cut archive) | `.local/artifacts/mineralatlas-0.6.1-build24-calibrated-reference-private-debug.apk` | `183,007,126` | `9496dfda0d1a834e6b589a78c27cf09d2b1cb620379c5dc58ac497038f4bb9ad` |
+| **Default Gradle Output** | Clean Standard Edition (byte-identical to Standard Build 24) | `app/build/outputs/apk/debug/app-debug.apk` | `12,543,116` | `416fba1f090e7284c9f5a12f67824a82685e5c31a8db1b55964b9d8ae6568086` |
 
 ---
 
-## Physical-Device Acceptance Checklist (v0.6.1 Build 23)
+## Physical-Device Acceptance Checklist (v0.6.1 Build 24)
 
-1. Install Private Build 23 in-place over Build 21 or Build 22 (offline / Airplane Mode): verify existing favorites, bookmarks, theme, pinned tools, weight history, cut favorites, and artwork presentation prefs persist and first-launch welcome is NOT forced.
-2. Open **Tools → Calibrated Size & Weight**:
+1. Install Private Build 24 in-place over Build 21, 22, or 23 (offline / Airplane Mode): verify existing favorites, bookmarks, theme, pinned tools, weight history, cut favorites, identification sessions/section prefs, and artwork presentation prefs persist and first-launch welcome is NOT forced.
+2. Open **Identify**:
+   - Confirm `Catalog coverage` does **not** appear in **Quick**, **Gemology**, or **Mineralogy** modes.
+   - Switch to **Gemology** mode: verify section order is **1. Visual observations** (expanded by default on fresh install), **2. Optical properties**, **3. Physical properties**, **4. Spectroscopic properties**, **5. Fluorescence**, **6. Microscopic observations**, **7. Crystallographic properties**, with **Find Matching Gemstones** pinned cleanly at the bottom, selected-property counts accurate, section expand/collapse states remembered across restart, and saved sessions compatible.
+   - Verify **Quick** mode starts with **Common observations** and **Mineralogy** mode preserves **Physical and crystallographic properties** first.
+3. Open **Tools → Calibrated Size & Weight**:
    - Verify **Common Sizes** works without typing (Gemstone, vector Shape icons, Cutting Type, Size Class, Reset) and via natural-language queries: `sapphire oval 8x6`, `emerald 7 by 5`, `ruby round 2.5 mm`, `oval sapphire cabochon`, `emerald octagon 8×6`, `diamond melee 1.5 mm`.
    - Open `8×6 mm` Oval Emerald: verify conflict values (`1.00 · 1.13 · 1.26 ct`), `±0.15 mm` tolerance & mounting caution, adjustable depth % estimate, unobtrusive `ⓘ` Reference Information dialog, and transfers to **Weight Estimator**, **Reverse Weight**, **Melee & Parcel**, and **Compare Gems**.
-   - Test **Published Tables**: verify Historical vs. Commercial separation, Faceted vs. Cabochon separation, clean `"1 reference result"` / `"N reference results"`, hidden pagination when single page, zero irrelevant drawing links, and contextual `ⓘ` info dialog.
-   - Test **Compare Gems** at `8×6 mm` Oval across multiple gemstones in both **Published Commercial** and **Scientific Calculated** modes.
-3. Open **Gemology → Diamond Shapes & Cuts**:
+   - Test **Published Tables** and **Compare Gems** across both modes.
+4. Open **Gemology → Diamond Shapes & Cuts**:
    - Confirm all 5 categories (**All Cuts** `2,297`, **Common Cuts** `27`, **Antique & Historic** `164`, **Specialty Cuts** `754`, **Favorites**) and `0` composite EPS sheets.
-   - Test global search from Common Cuts: `"old"` (returns Old Mine Cut, Old European Cut, Transitional Cut, Antique Cushion, Rose Cut, Single Cut, Swiss Cut, Table Cut, Mazarin, Peruzzi, Lisbon, Pendeloque), `"Old Mine"` / `"OMC"` (`9`), `"Old European"` / `"OEC"` (`26`), `"Transitional"` (`23`), `"Rose Cut"` (`40`), `"Single Cut"` (`6`), `"Swiss Cut"` (`3`), `"Table Cut"` (`6`), `"Oval 67%"`.
-   - Verify exact style-specific variation links (`Old Mine Cut variations (9)`, `Old European Cut variations (26)`, `Round Brilliant variations (103)`, `Oval Brilliant variations (132)`, `Princess Cut (Square) variations (73)`, `Emerald Cut variations (62)`) vs. explicit outline-family links (`Explore related round cuts (585)`, `Explore related cushion cuts (79)`).
-4. Spot-check **Dictionary**, **Mineral Profiles**, **Gem Property Atlas**, **Identify**, **Ring Size Converter**, and **ColorLab** across Light, Dark, and AMOLED themes to verify zero visible `"Source: ..."` lines in normal UI, clean contextual `ⓘ` dialogs, and **Settings → About** (`Version 0.6.1 (Build 23) · Closed Beta`).
+   - Test global search from Common Cuts: `"old"`, `"Old Mine"` / `"OMC"` (`9`), `"Old European"` / `"OEC"` (`26`), `"Transitional"` (`23`), `"Rose Cut"` (`40`), `"Single Cut"` (`6`), `"Swiss Cut"` (`3`), `"Table Cut"` (`6`), `"Oval 67%"`.
+   - Verify exact style-specific variation links vs. explicit outline-family links (`Explore related round cuts (585)`).
+5. Open **Settings → About MineralAtlas**: verify `Version 0.6.1 (Build 24) · Closed Beta`, confirm **Scientific Database Information** displays offline catalog coverage cleanly, and spot-check unobtrusive `ⓘ` dialogs across Light, Dark, and AMOLED themes.

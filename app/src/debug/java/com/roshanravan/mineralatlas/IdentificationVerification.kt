@@ -177,7 +177,10 @@ class IdentificationVerification : Instrumentation() {
                 check(portraitBmp != null && portraitBmp.width == 480 && portraitBmp.height == 586)
                 check(fullBmp != null && fullBmp.width == 666 && fullBmp.height == 666)
                 val buildInfo = readInstalledBuildInfo(targetContext, true, repository.datasetVersion())
-                check(buildInfo.versionName == "0.6.1" && buildInfo.versionCode == 23L && buildInfo.status == "Closed Beta")
+                check(buildInfo.versionName == "0.6.1" && buildInfo.versionCode == 24L && buildInfo.status == "Closed Beta")
+                val gemSections = identifySections(IdentifyMode.Gemology)
+                check(gemSections.first().first == "Visual observations" && gemSections[1].first == "Optical properties")
+                check(gemSections.flatMap { it.second }.toSet() == Diagnostic.entries.toSet())
                 val calCatalog = requireNotNull(loadCalibratedCatalog(targetContext)) { "calibrated_catalog.json missing" }
                 check(calCatalog.gemstones.size == 38) { "Expected 38 calibrated gemstones, got ${calCatalog.gemstones.size}" }
                 check(calCatalog.records.size == 1301) { "Expected 1301 calibrated records, got ${calCatalog.records.size}" }

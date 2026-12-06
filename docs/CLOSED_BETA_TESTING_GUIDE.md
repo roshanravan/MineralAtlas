@@ -58,7 +58,9 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
 3. **Mineral Photographs & Full-Screen Viewer**
    - Open specimen photographs (private edition), test pinch-to-zoom and panning, and verify missing photos cleanly display the MineralAtlas crystal-cluster emblem.
 4. **Offline Scientific Identification Engine**
-   - Test **Quick**, **Gemology**, and **Mineralogy** modes; verify mode-specific headings, collapsible section persistence across restart, color/streak swatches, Strict vs. Flexible toggles, and weighted agreement explanations.
+   - Confirm `Catalog coverage` does **not** appear in **Quick**, **Gemology**, or **Mineralogy** modes.
+   - Test **Gemology** mode: verify **Visual observations** appears 1st (expanded by default on fresh installs), followed by **Optical properties** (2nd), **Physical properties** (3rd), **Spectroscopic properties** (4th), **Fluorescence** (5th), **Microscopic observations** (6th), and **Crystallographic properties** (7th), with **Find Matching Gemstones** at the bottom.
+   - Verify **Quick** mode prioritizes **Common observations**, **Mineralogy** mode preserves **Physical and crystallographic properties** first, collapsible section states persist across restart, color/streak swatches and Strict/Flexible toggles work, and saved sessions remain compatible.
    - Try controlled cases (e.g., Ruby: Red, RI 1.762–1.770, Uniaxial Negative, SG 4.00, Mohs 9; Emerald; Quartz; Diamond) and confirm Corundum/Ruby, Beryl/Emerald, Quartz, and Diamond rank sensibly.
 5. **Gem Property Atlas (Private Edition)**
    - Search and filter by RI, SG, Hardness, Optical Character, and Color; switch between card and pinned-column table views; verify handoffs to Mineral Profile, Identify, and SG Calculator.
@@ -86,7 +88,7 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
     - Confirm normal screens contain **no** visible `"Source: ..."` lines, `"Sources & References"` sections, raw filenames, or inline page citations.
     - Tap the small contextual `ⓘ` icon across **Calibrated Size & Weight**, **Dictionary**, **Mineral Profiles**, **Atlas**, **Identify**, **Calculators**, **ColorLab**, and **Diamond Shapes & Cuts** to verify the compact offline **Reference Information** dialog displays complete provenance cleanly.
 13. **About Hub, Creator Profile & Research Portfolio**
-    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.1`), build number (`Build 23`), `Closed Beta`, edition label, and compact navigation rows for all 14 sections.
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.1`), build number (`Build 24`), `Closed Beta`, edition label, and compact navigation rows for all 15 sections (including **Scientific Database Information** showing offline catalog coverage).
     - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
     - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
     - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
@@ -107,7 +109,7 @@ You can copy this pre-filled template directly inside **Settings → About Miner
 
 ```text
 === MineralAtlas Closed Beta Bug Report ===
-Application version: 0.6.1 (Build 23)
+Application version: 0.6.1 (Build 24)
 Application edition: <Private Scientific Edition / Standard Edition>
 Device: <Manufacturer Model>
 Android version: <Version> (API <SDK>)

@@ -62,6 +62,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificCorrections("Scientific Corrections & Contributions", "How to report data or scientific refinements"),
     OpenSource("Open-Source Project", "Apache 2.0 software & future public release plan"),
     ScientificAcknowledgments("Scientific Acknowledgments", "Distinction of software, publications & references"),
+    ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
     VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.6.1"),
@@ -474,7 +475,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             HorizontalDivider()
             Text("Current implemented scope (v0.6.1 Closed Beta)", style = MaterialTheme.typography.titleSmall)
             Text(
-                "Offline mineral encyclopedia and search, Quick/Gemology/Mineralogy property-based identification, Gem Property Atlas (private edition), Forward/Reverse/Cabochon Gemstone Weight Calculators, Calibrated Size & Weight (Common Calibrated Sizes, Published Weight References & Compare Gemstones), Specific Gravity, Birefringence, Critical Angle, Melee & Parcel, Ring Size, Unit Converter, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cuts (Common Shapes & 2,297 cutting-style drawings in private edition), and offline Gem & Mineral Dictionary.",
+                "Offline mineral encyclopedia and search, Quick/Gemology/Mineralogy property-based identification, Gem Property Atlas (private edition), Forward/Reverse/Cabochon Gemstone Weight Calculators, Calibrated Size & Weight (Common Sizes, Published Tables & Compare Gems), Specific Gravity, Birefringence, Critical Angle, Melee & Parcel, Ring Size, Unit Converter, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cuts (Common Cuts, Antique & Historic, Specialty Cuts & 2,297 drawings in private edition), and offline Gem & Mineral Dictionary.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -809,6 +810,91 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             }
         }
 
+        AboutSection.ScientificDatabaseInfo -> {
+            val idCatalog by produceState<List<IdentificationRecord>?>(null, repository) {
+                value = try { withContext(Dispatchers.IO) { repository.identificationCatalog() } } catch (_: Exception) { null }
+            }
+            val calCatalog by produceState<CalibratedCatalogData?>(null, context) {
+                value = withContext(Dispatchers.IO) { loadCalibratedCatalog(context) }
+            }
+            val cuts by produceState<List<CutReference>>(emptyList(), context) {
+                value = withContext(Dispatchers.IO) { loadCutManifest(context) }
+            }
+            ToolPage {
+                Text("Scientific Database Information", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "Internal offline dataset summaries for ${buildInfo.edition}. All databases and references run locally with zero network access.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Installed Edition & Revisions", style = MaterialTheme.typography.titleSmall)
+                        Text("Edition: ${buildInfo.edition}", style = MaterialTheme.typography.bodySmall)
+                        buildInfo.datasetRevision?.let {
+                            Text("Mineral catalog revision: $it", style = MaterialTheme.typography.bodySmall)
+                        }
+                        calCatalog?.let { cal ->
+                            Text(
+                                "Calibrated gemstone catalog: ${cal.gemstones.size} gemstones · ${cal.records.size} calibrated records · ${cal.sources.size} reference sources",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        val atlasData = repository.gemPropertyAtlas
+                        if (atlasData is AtlasData.Ready) {
+                            Text("Gem Property Atlas: ${atlasData.materials.size} material rows", style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (cuts.isNotEmpty()) {
+                            val historicCount = cuts.count { it.isHistoricCategory }
+                            val tableCount = cuts.count { it.tablePercent != null }
+                            Text(
+                                "Diamond Shapes & Cuts: ${cuts.size} verified individual drawings · $historicCount Antique & Historic · $tableCount with verified table %",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
+                }
+                val records = idCatalog
+                if (records != null) {
+                    val propertyCounts = remember(records) {
+                        Diagnostic.entries.map { prop ->
+                            prop to records.sumOf { it.references(prop).size }
+                        }.filter { it.second > 0 }
+                    }
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Identification Catalog Coverage", style = MaterialTheme.typography.titleSmall)
+                            Text("${records.size} eligible identification catalog records", style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                "Specific gravity uses its own source readings. Legacy density is not used as specific gravity.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                            propertyCounts.forEach { (prop, count) ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(prop.label, style = MaterialTheme.typography.bodySmall)
+                                    Text("$count records", style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Identification Catalog", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                "Full private mineral and gemstone identification datasets are packaged only in the Private Scientific Edition.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         AboutSection.LicensesCopyright -> ToolPage {
             Text("Licenses & Copyright", style = MaterialTheme.typography.headlineSmall)
             Text("MineralAtlas Software Copyright © 2026 Farshid Roshanravan. Licensed under the Apache License, Version 2.0.",
@@ -837,7 +923,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
-                "v0.6.1 (Closed Beta)" to "Professional Calibrated Gemstone Reference & Interface Refinement: 3-mode Calibrated Size & Weight (Common Sizes, Published Tables, Compare Gemstones) across 38 gemstones with natural-language search, tolerances, conflict flags & tool integrations; removal of composite reference sheets; unobtrusive contextual reference info icons; refined interface labels & pagination.",
+                "v0.6.1 (Closed Beta)" to "Professional Calibrated Gemstone Reference & Interface Refinement: 3-mode Calibrated Size & Weight across 38 gemstones with natural-language search, tolerances, conflict flags & tool integrations; preserved 2,297-drawing diamond cut archive with restored Old Mine & historical cuts, 5 browsing categories, global search & style-specific variation counts; visual-first Gemology identification workflow & streamlined interface; unobtrusive contextual reference info icons.",
                 "v0.6.0 (Closed Beta)" to "Professional Gemology Core: Reverse Weight & Dimensions, Atlas SG enrichment (117/138), Diamond Shapes & Cutting Styles with verified table-% metadata & side-by-side comparison, branded startup, creator profile & research portfolio.",
                 "v0.5.4" to "Professional Gemology Laboratory: Quick/Gemology/Mineralogy modes, independent pinned tools, cabochon/calibrated/reverse/parcel/critical-angle/ring-size workflows, color reference & cut manifest.",
                 "v0.5.1" to "Advanced Gemstone Identification: Scoped GIA Lab Manual, GIA Charts & Gemmo.eu diagnostic evidence.",

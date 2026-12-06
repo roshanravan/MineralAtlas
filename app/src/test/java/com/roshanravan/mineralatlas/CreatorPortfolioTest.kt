@@ -118,8 +118,9 @@ class CreatorPortfolioTest {
         assertFalse(defaultWelcomeCompleted(hasStoredFlag = true, storedFlag = false, hasPriorPreferences = true, upgradedInstall = true))
     }
 
-    @Test fun aboutHubCoversAllFourteenApprovedSections() {
-        assertEquals(14, AboutSection.entries.size)
+    @Test fun aboutHubCoversAllApprovedSectionsIncludingDatabaseInfo() {
+        assertEquals(15, AboutSection.entries.size)
+        assertTrue(AboutSection.ScientificDatabaseInfo in AboutSection.entries)
         assertTrue(AboutSection.entries.all { it.title.isNotBlank() && it.subtitle.isNotBlank() })
     }
 }
