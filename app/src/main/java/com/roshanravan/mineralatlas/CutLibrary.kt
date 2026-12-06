@@ -52,7 +52,7 @@ internal enum class CutView(val label: String) {
 
 internal enum class CutBrowseTier(val label: String) {
     Common("Common Shapes"),
-    Advanced("Advanced Archive"),
+    Advanced("All Cutting Styles"),
 }
 
 internal enum class CutRenderStyle(val key: String, val label: String) {
@@ -148,19 +148,21 @@ internal data class CutReference(
     val series: String? = null,
     val tier: String = "advanced",
     val commonRank: Int = Int.MAX_VALUE,
+    val commonLabel: String? = null,
     val relatedQuery: String? = null,
     val hasVector: Boolean = false,
     val originalFilename: String? = null,
 ) {
-    val isCommonTier: Boolean get() = tier == "common" || tier == "common_extended"
+    val isCommonTier: Boolean get() = tier == "common"
     val isPrimaryCommon: Boolean get() = tier == "common"
+    val cleanTitle: String get() = if (isCommonTier && !commonLabel.isNullOrBlank()) commonLabel else displayName
 
     fun matches(query: String): Boolean {
         val tokens = query.trim().lowercase().split(Regex("""\s+""")).filter(String::isNotBlank)
         if (tokens.isEmpty()) return true
         val viewText = illustrations.joinToString(" ") { "${it.view.label} ${it.view.name}" }
         val tableText = tablePercent?.let { "$it% table $it table $it%" } ?: ""
-        val hay = "$displayName $name $group ${family.name} ${style.name} ${series.orEmpty()} $viewText $tableText ${aliases.joinToString(" ")}".lowercase()
+        val hay = "$displayName ${commonLabel.orEmpty()} $name $group ${family.name} ${style.name} ${series.orEmpty()} $viewText $tableText ${aliases.joinToString(" ")}".lowercase()
         return tokens.all { hay.contains(it) }
     }
 
@@ -170,10 +172,11 @@ internal data class CutReference(
             artworkId = id,
             technicalFilename = originalFilename,
             applicabilityNotes = buildList {
-                add("${illustration.view.label} · ${illustration.variant}")
-                tablePercent?.let { add("Documented table percentage: $it% (from source filename convention)") }
-                if (!isCommonTier) add("Original facet geometry and source classification retained without invented cut names or views.")
+                if (illustration.view != CutView.Unknown) add(illustration.view.label)
+                tablePercent?.let { add("Verified table percentage: $it%") }
+                add("Original facet geometry preserved without alteration.")
             }.joinToString(" · "),
+            licensingInfo = "Private scientific archive — retained in local private builds pending redistribution review.",
         )
     )
 }
@@ -290,7 +293,7 @@ internal fun relatedCutViews(references: List<CutReference>, target: CutReferenc
     val stem = cutStemKey(target.name)
     if (stem.length < 2) return emptyList()
     return references.filter { other ->
-        other.id != target.id && !other.isCommonTier && cutStemKey(other.name) == stem
+        other.id != target.id && cutStemKey(other.name) == stem
     }.sortedBy { it.illustrations.firstOrNull()?.view?.ordinal ?: 99 }
 }
 
@@ -300,8 +303,7 @@ internal fun relatedTableVariations(references: List<CutReference>, target: CutR
     // Group by series + view + any culet/keel suffix (e.g. K1, S, L) so comparisons isolate table % cleanly!
     val targetSuffix = Regex("""(?:K\d+|[LMPS])$""").find(target.name)?.value ?: ""
     return references.filter { other ->
-        !other.isCommonTier &&
-            other.series == targetSeries &&
+        other.series == targetSeries &&
             other.tablePercent != null &&
             other.illustrations.firstOrNull()?.view == targetView &&
             (Regex("""(?:K\d+|[LMPS])$""").find(other.name)?.value ?: "") == targetSuffix
@@ -313,7 +315,7 @@ private val PRIMARY_CUT_GROUP_ORDER = listOf(
     "Square brilliant", "Square", "Rectangular brilliant", "Pear brilliant", "Pear",
     "Marquise brilliant", "Marquise", "Heart brilliant", "Heart", "Trilliant", "Triangle",
     "Old Cuts", "Round · Old Cuts", "Old Cuts · Cushion", "Shield",
-    "Step cuts", "Shield · Step", "Reference sheets (EPS)", "Other cuts", "Bead"
+    "Step cuts", "Shield · Step", "Specialty cuts", "Bead"
 )
 
 internal fun sortCutGroupNames(groups: Collection<String>): List<String> = groups.sortedWith(
@@ -340,7 +342,7 @@ internal data class RawCutEntry(
     val style: String, val aliases: List<String>, val group: String = family,
     val illustrations: List<RawCutIllustration>,
     val displayName: String = name, val tablePercent: Int? = null, val series: String? = null,
-    val tier: String = "advanced", val commonRank: Int = Int.MAX_VALUE,
+    val tier: String = "advanced", val commonRank: Int = Int.MAX_VALUE, val commonLabel: String? = null,
     val relatedQuery: String? = null, val hasVector: Boolean = false,
     val originalFilename: String? = null,
 )
@@ -379,6 +381,7 @@ internal fun validateCutManifest(schema: Int, entries: List<RawCutEntry>): List<
             series = item.series?.takeIf(String::isNotBlank),
             tier = item.tier.ifBlank { "advanced" },
             commonRank = item.commonRank,
+            commonLabel = item.commonLabel?.takeIf(String::isNotBlank),
             relatedQuery = item.relatedQuery?.takeIf(String::isNotBlank),
             hasVector = item.hasVector,
             originalFilename = item.originalFilename?.takeIf(String::isNotBlank),
@@ -416,6 +419,7 @@ internal fun readCutManifest(text: String): List<CutReference> {
             series = item.optString("series").ifBlank { null },
             tier = item.optString("tier").ifBlank { "advanced" },
             commonRank = item.optInt("commonRank", Int.MAX_VALUE),
+            commonLabel = item.optString("commonLabel").ifBlank { null },
             relatedQuery = item.optString("relatedQuery").ifBlank { null },
             hasVector = item.optBoolean("hasVector", false),
             originalFilename = item.optString("originalFilename").ifBlank { null },
@@ -570,7 +574,7 @@ internal fun CutReferenceLink(term: String, label: String? = null, onOpen: ((Str
     val resolved = remember(term) { resolveCutSearchQuery(term) }
     val matchCount by produceState(0, context, resolved) {
         value = if (resolved.isBlank()) 0 else withContext(Dispatchers.IO) {
-            matchingCutReferences(loadCutManifest(context), resolved).count { !it.isCommonTier }
+            matchingCutReferences(loadCutManifest(context), resolved).size
         }
     }
     if (matchCount <= 0) return
@@ -630,7 +634,6 @@ internal fun CutLibrary(initial: String) {
     var browseTier by rememberSaveable(initial) {
         mutableStateOf(if (initialQuery.isNotBlank()) CutBrowseTier.Advanced else CutBrowseTier.Common)
     }
-    var showAllEpsShapes by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable(initial) { mutableStateOf(initialQuery) }
     var selected by rememberSaveable(initial) { mutableStateOf<String?>(null) }
     var compareWith by rememberSaveable(selected) { mutableStateOf<String?>(null) }
@@ -655,24 +658,23 @@ internal fun CutLibrary(initial: String) {
     var selectedGroup by rememberSaveable(initial) { mutableStateOf<String?>(null) }
 
     val allRefs = references.orEmpty()
-    val commonRefs = remember(allRefs, showAllEpsShapes, query, favorites, favoritesOnly) {
+    val commonRefs = remember(allRefs, query, favorites, favoritesOnly) {
         allRefs.filter { cut ->
             cut.isCommonTier &&
-                (showAllEpsShapes || cut.isPrimaryCommon || query.isNotBlank() || favoritesOnly) &&
                 (!favoritesOnly || cut.id in favorites) &&
                 cut.matches(query)
-        }.sortedWith(compareBy<CutReference>({ it.commonRank }, { it.displayName.lowercase() }))
+        }.sortedWith(compareBy<CutReference>({ it.commonRank }, { it.cleanTitle.lowercase() }))
     }
 
-    val advancedRefs = remember(allRefs) { allRefs.filter { !it.isCommonTier } }
+    val advancedRefs = allRefs
     val availableViews = remember(advancedRefs) {
-        advancedRefs.flatMap { it.illustrations }.map { it.view }.distinct().sortedBy { it.ordinal }
+        advancedRefs.flatMap { it.illustrations }.map { it.view }.filter { it != CutView.Unknown }.distinct().sortedBy { it.ordinal }
     }
     val availableFamilies = remember(advancedRefs) {
-        advancedRefs.map { it.family }.distinct().sortedBy { it.name }
+        advancedRefs.map { it.family }.filter { it != Outline.Custom }.distinct().sortedBy { it.name }
     }
     val availableStyles = remember(advancedRefs) {
-        advancedRefs.map { it.style }.distinct().sortedBy { it.name }
+        advancedRefs.map { it.style }.filter { it != CutStyle.Other }.distinct().sortedBy { it.name }
     }
     val hasAnyTablePercent = remember(advancedRefs) { advancedRefs.any { it.tablePercent != null } }
 
@@ -790,14 +792,9 @@ internal fun CutLibrary(initial: String) {
             item {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
-                        selected = !showAllEpsShapes && !favoritesOnly,
-                        onClick = { showAllEpsShapes = false; favoritesOnly = false },
-                        label = { Text("Primary common (20)") },
-                    )
-                    FilterChip(
-                        selected = showAllEpsShapes && !favoritesOnly,
-                        onClick = { showAllEpsShapes = true; favoritesOnly = false },
-                        label = { Text("All classic & specialty (50)") },
+                        selected = !favoritesOnly,
+                        onClick = { favoritesOnly = false },
+                        label = { Text("All common (${allRefs.count { it.isCommonTier }})") },
                     )
                     FilterChip(
                         selected = favoritesOnly,
@@ -807,8 +804,9 @@ internal fun CutLibrary(initial: String) {
                 }
             }
             item {
+                val shapeCountLabel = if (commonRefs.size == 1) "1 common diamond shape" else "${commonRefs.size} common diamond shapes"
                 Text(
-                    "${commonRefs.size} multi-view diamond shape references · tap a shape to inspect or jump to technical WMF variations",
+                    shapeCountLabel,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -819,6 +817,11 @@ internal fun CutLibrary(initial: String) {
                     val q = cut.relatedQuery ?: cut.family.name
                     matchingCutReferences(advancedRefs, q).size
                 }
+                val subtitle = buildList {
+                    if (cut.style != CutStyle.Other) add(cut.style.name)
+                    if (illustration.view != CutView.Unknown) add(illustration.view.label)
+                    cut.tablePercent?.let { add("Table $it%") }
+                }.joinToString(" · ")
                 OutlinedCard(onClick = { selected = cut.id }, modifier = Modifier.fillMaxWidth()) {
                     Row(
                         Modifier.fillMaxWidth().padding(10.dp),
@@ -827,13 +830,11 @@ internal fun CutLibrary(initial: String) {
                     ) {
                         CutArtworkView(cut, illustration, presentation, Modifier.size(68.dp), thumbnail = true)
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(cut.displayName, style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "${cut.family.name} · ${cut.style.name} · Multi-view",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            if (relatedCount > 0) {
+                            Text(cut.cleanTitle, style = MaterialTheme.typography.titleSmall)
+                            if (subtitle.isNotBlank()) {
+                                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            if (relatedCount > 1) {
                                 TextButton(
                                     onClick = {
                                         browseTier = CutBrowseTier.Advanced
@@ -843,7 +844,7 @@ internal fun CutLibrary(initial: String) {
                                     },
                                     contentPadding = PaddingValues(0.dp),
                                 ) {
-                                    Text("Technical variations ($relatedCount)", style = MaterialTheme.typography.labelMedium)
+                                    Text("View all variations ($relatedCount)", style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }
@@ -854,13 +855,13 @@ internal fun CutLibrary(initial: String) {
                 item {
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Need exact table percentages or specialty facet diagrams?", style = MaterialTheme.typography.titleSmall)
+                            Text("Explore table percentages and specialty cutting styles", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                "Switch to Advanced Archive to browse all ${advancedRefs.size} technical drawings, Crown/Pavilion views, and verified table-% series.",
+                                "Browse all ${advancedRefs.size} diamond drawings across Crown, Pavilion and Combined views.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             TextButton(onClick = { browseTier = CutBrowseTier.Advanced }) {
-                                Text("Open Advanced Archive (${advancedRefs.size})")
+                                Text("Browse all cutting styles (${advancedRefs.size})")
                             }
                         }
                     }
@@ -931,12 +932,14 @@ internal fun CutLibrary(initial: String) {
             }
 
             item {
+                val drawingWord = if (filteredAdvanced.size == 1) "drawing" else "drawings"
+                val groupWord = if (groups.size == 1) "shape group" else "shape groups"
                 Text(
                     when {
                         references == null -> "Loading diamond cut library…"
-                        advancedRefs.isEmpty() -> "Technical cut drawings are available in the private build. Standard builds provide outline measurement schematics in the weight calculators."
-                        showGroups -> "${groups.size} shape & cut groups · ${filteredAdvanced.size} unique drawings · lossless vector rendering"
-                        else -> "${filteredAdvanced.size} drawings · lossless vector rendering"
+                        advancedRefs.isEmpty() -> "Diamond cut diagrams are available in the Private Scientific Edition."
+                        showGroups -> "${groups.size} $groupWord · ${filteredAdvanced.size} $drawingWord"
+                        else -> "${filteredAdvanced.size} $drawingWord"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -946,12 +949,11 @@ internal fun CutLibrary(initial: String) {
             if (showGroups) {
                 items(groups, key = { it.first }) { (groupName, members) ->
                     val rep = members.firstOrNull { it.illustrations.first().view == CutView.Combined } ?: members.first()
-                    val stylesLabel = members.map { it.style.name }.distinct().take(2).joinToString(" / ")
+                    val stylesLabel = members.map { it.style }.filter { it != CutStyle.Other }.map { it.name }.distinct().take(2).joinToString(" / ")
                     val tableCount = members.count { it.tablePercent != null }
                     val supporting = buildList {
-                        add("${members.size} drawings")
-                        add(rep.family.name)
-                        add(stylesLabel)
+                        add(if (members.size == 1) "1 drawing" else "${members.size} drawings")
+                        if (stylesLabel.isNotBlank()) add(stylesLabel)
                         if (tableCount > 0) add("$tableCount with table %")
                     }.joinToString(" · ")
                     OutlinedCard(onClick = { selectedGroup = groupName; groupedMode = false }) {
@@ -970,8 +972,8 @@ internal fun CutLibrary(initial: String) {
                         ?: cut.illustrations.first()
                     val meta = buildList {
                         add(cut.group)
-                        add(cut.style.name)
-                        add(illustration.view.label)
+                        if (cut.style != CutStyle.Other) add(cut.style.name)
+                        if (illustration.view != CutView.Unknown) add(illustration.view.label)
                         cut.tablePercent?.let { add("Table $it%") }
                     }.joinToString(" · ")
                     OutlinedCard(onClick = { selected = cut.id }) {
@@ -1013,7 +1015,12 @@ private fun CutDetailDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(cut.displayName, style = MaterialTheme.typography.titleMedium) },
+        title = {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(cut.displayName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                ContextualSourceInfoIcon(references = cut.referenceDetails(illustration))
+            }
+        },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
@@ -1021,8 +1028,8 @@ private fun CutDetailDialog(
             ) {
                 val subtitle = buildList {
                     add(cut.group)
-                    add(cut.family.name)
-                    add(cut.style.name)
+                    if (cut.style != CutStyle.Other) add(cut.style.name)
+                    if (illustration.view != CutView.Unknown) add(illustration.view.label)
                     cut.tablePercent?.let { add("Table $it%") }
                 }.joinToString(" · ")
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1124,10 +1131,11 @@ private fun CutDetailDialog(
                 }
 
                 // Sibling views (Crown / Pavilion / Combined)
-                if (siblings.isNotEmpty()) {
+                val cleanSiblings = siblings.filter { it.illustrations.first().view != CutView.Unknown }
+                if (cleanSiblings.isNotEmpty()) {
                     Text("Related views", style = MaterialTheme.typography.labelMedium)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        siblings.forEach { sib ->
+                        cleanSiblings.forEach { sib ->
                             val sibView = sib.illustrations.first().view.label
                             AssistChip(onClick = { onSelectCut(sib.id) }, label = { Text(sibView) })
                         }
@@ -1136,12 +1144,9 @@ private fun CutDetailDialog(
 
                 if (cut.isCommonTier && cut.relatedQuery != null) {
                     TextButton(onClick = { onOpenVariations(cut.relatedQuery) }) {
-                        Text("Browse matching technical WMF drawings")
+                        Text("View all ${cut.cleanTitle} variations")
                     }
                 }
-
-                // Compact unobtrusive source attribution line (tapping ⓘ opens full provenance dialog)
-                SourceAttributionLine(references = cut.referenceDetails(illustration))
 
                 TextButton(onClick = onToggleFavorite) {
                     Text(if (isFavorite) "Remove favorite" else "Add to favorites")

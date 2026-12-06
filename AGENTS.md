@@ -26,9 +26,11 @@ Keep the application offline-first and separate reference data from future user 
 
 ## Closed Beta Testing & Distribution Policy
 
-- Current milestone status is **Closed Beta** (`v0.6.0`). Public release, Play Store submission, and open-source repository publication require explicit owner approval.
-- Maintain strict separation between the **Private Scientific Edition** (trusted owner/tester internal builds only; never publicly redistributed) and the **Standard Edition** (clean, asset-free baseline with zero restricted private assets).
+- Current milestone status is **Closed Beta** (`v0.6.1`). Public release, Play Store submission, and open-source repository publication require explicit owner approval.
+- Maintain strict separation between the **Private Scientific Edition** (trusted owner/internal builds only; contains restricted third-party scientific databases, museum photographs, historical appraisal tables, and the diamond cut archive — **never** redistribute externally even for closed or noncommercial testing) and the **Standard Edition** (clean, asset-free baseline with independently compiled factual calibrated catalog and zero restricted private assets — the only edition suitable for external Closed Beta distribution).
 - Keep zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions, zero analytics, zero telemetry, and zero automatic crash reporting. Provide only voluntary, non-sensitive diagnostic copy actions (`Copy version & device info`, `Copy bug report template`).
+- **Application-wide Source Attribution Standard:** Do not show dedicated `"Sources & References"` sections or visible `"Source: <title>"` lines, publication titles, raw filenames, or page numbers in ordinary UI. Use an unobtrusive contextual `ⓘ` info icon (`ContextualSourceInfoIcon`) opening a compact offline Reference Information dialog preserving all internal provenance metadata, while maintaining dedicated **Scientific Acknowledgments** and **Licenses & Copyright** sections in **About MineralAtlas**.
+- **Diamond Cut Artwork Presentation:** Exclude the four composite EPS reference sheets from all packaged app assets, search, counts, and UI while preserving original EPS files in `.local/cut-artwork-v060/originals/`. Display only meaningful professional cut metadata (shape, cutting style, Crown/Pavilion/Combined view, verified table %).
 - Maintain [docs/CLOSED_BETA_TESTING_GUIDE.md](docs/CLOSED_BETA_TESTING_GUIDE.md) whenever testable scope changes.
 
 ## Long-Term Cross-Platform Architecture Principles

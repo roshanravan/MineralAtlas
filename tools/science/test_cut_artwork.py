@@ -179,8 +179,14 @@ class CutArtworkPipelineTest(unittest.TestCase):
         self.assertEqual(cut_art.classify_view([{"source_view": "", "source_subgroup": ""}], True), "Combined")
         self.assertEqual(
             cut_art.classify_family_and_group([{"source_family": "Unclassified EPS", "family_label": "Unclassified EPS"}], True),
-            ("Custom", "Reference sheets (EPS)", "Other"),
+            ("Custom", "Excluded composite sheet", "Other"),
         )
+        self.assertEqual(
+            cut_art.classify_family_and_group([{"source_family": "Others", "family_label": "Other cuts"}], False),
+            ("Custom", "Specialty cuts", "Other"),
+        )
+        self.assertEqual(len(cut_art.EXCLUDED_COMPOSITE_EPS_IDS), 4)
+        self.assertEqual(len(cut_art.COMMON_WMF_SHAPES), 18)
         self.assertEqual(
             cut_art.classify_family_and_group([
                 {"source_family": "Old Cuts", "family_label": "Old Cuts"},

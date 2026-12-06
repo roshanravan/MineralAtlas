@@ -64,7 +64,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificAcknowledgments("Scientific Acknowledgments", "Distinction of software, publications & references"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.6.0"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.6.1"),
 }
 
 @Composable
@@ -472,9 +472,9 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
                 Text(para, style = MaterialTheme.typography.bodyMedium)
             }
             HorizontalDivider()
-            Text("Current implemented scope (v0.6.0 Closed Beta)", style = MaterialTheme.typography.titleSmall)
+            Text("Current implemented scope (v0.6.1 Closed Beta)", style = MaterialTheme.typography.titleSmall)
             Text(
-                "Offline mineral encyclopedia and search, Quick/Gemology/Mineralogy property-based identification, Gem Property Atlas (private edition), Forward/Reverse/Cabochon/Calibrated gemstone weight calculators, Specific Gravity, Birefringence, Critical Angle, Melee/Parcel, Ring Size, Unit Converter, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cutting Styles (Common & Advanced vector archive in private edition), and offline Gem & Mineral Dictionary.",
+                "Offline mineral encyclopedia and search, Quick/Gemology/Mineralogy property-based identification, Gem Property Atlas (private edition), Forward/Reverse/Cabochon Gemstone Weight Calculators, Calibrated Size & Weight (Common Calibrated Sizes, Published Weight References & Compare Gemstones), Specific Gravity, Birefringence, Critical Angle, Melee & Parcel, Ring Size, Unit Converter, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cuts (Common Shapes & 2,297 cutting-style drawings in private edition), and offline Gem & Mineral Dictionary.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -699,7 +699,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("2026 — MineralAtlas", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                    Text("Reimagined as a modern Android-first scientific reference and professional gemological toolkit (currently v0.6.0 Closed Beta).",
+                    Text("Reimagined as a modern Android-first scientific reference and professional gemological toolkit (currently v0.6.1 Closed Beta).",
                         style = MaterialTheme.typography.bodyMedium)
                 }
             }
@@ -837,7 +837,8 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
-                "v0.6.0 (Closed Beta)" to "Professional Gemology Core: Reverse Weight & Dimensions, Atlas SG enrichment (117/138), Common & Advanced Diamond Shapes with 100% lossless native vector rendering, verified table-% metadata & side-by-side comparison, compact Source (i) attribution, branded startup, creator profile & portfolio.",
+                "v0.6.1 (Closed Beta)" to "Professional Calibrated Gemstone Reference & Interface Refinement: 3-mode Calibrated Size & Weight (Common Sizes, Published Tables, Compare Gemstones) across 38 gemstones with natural-language search, tolerances, conflict flags & tool integrations; removal of composite reference sheets; unobtrusive contextual reference info icons; refined interface labels & pagination.",
+                "v0.6.0 (Closed Beta)" to "Professional Gemology Core: Reverse Weight & Dimensions, Atlas SG enrichment (117/138), Diamond Shapes & Cutting Styles with verified table-% metadata & side-by-side comparison, branded startup, creator profile & research portfolio.",
                 "v0.5.4" to "Professional Gemology Laboratory: Quick/Gemology/Mineralogy modes, independent pinned tools, cabochon/calibrated/reverse/parcel/critical-angle/ring-size workflows, color reference & cut manifest.",
                 "v0.5.1" to "Advanced Gemstone Identification: Scoped GIA Lab Manual, GIA Charts & Gemmo.eu diagnostic evidence.",
                 "v0.5.0" to "Gemology Foundation & Offline Dictionary: Searchable GIA Charts A & B Gem Property Atlas and SQLite FTS Gem & Mineral Dictionary.",

@@ -86,25 +86,55 @@ internal fun CriticalAngleTool(transfer: (Double) -> Unit, atlas: (Double) -> Un
 }
 
 internal enum class WeightMode(val label: String) {
-    Forward("Weight from dimensions"), Reverse("Dimensions from weight"), Calibrated("Calibrated size lookup")
+    Forward("Weight from dimensions"), Reverse("Dimensions from weight"), Calibrated("Calibrated Size & Weight")
 }
 
 @Composable
-internal fun WeightWorkflow(repository: ScienceRepository, open: (Long) -> Unit, initial: WeightMode,
-    cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit) {
+internal fun WeightWorkflow(
+    repository: ScienceRepository,
+    open: (Long) -> Unit,
+    initial: WeightMode,
+    cabochonOnly: Boolean,
+    onCutReference: (EstimatorCut) -> Unit,
+    onOpenParcel: (Double) -> Unit = {},
+) {
     var mode by rememberSaveable(initial) { mutableStateOf(initial) }
+    var pendingTransfer by remember { mutableStateOf<CalibratedTransfer?>(null) }
+    val profData = rememberProfessionalData()
     val header: @Composable ColumnScope.() -> Unit = {
-        ToolChoice("Weight workflow", WeightMode.entries, mode, { it.label }) { mode = it }
-        Text(when (mode) {
-            WeightMode.Forward -> "Forward mode · estimate carat weight from measured dimensions and SG."
-            WeightMode.Reverse -> "Reverse mode · estimate overall dimensions (L×W×D) or a missing axis from target carat weight."
-            WeightMode.Calibrated -> "Calibrated reference · browse published size-to-weight appraisal tables."
-        }, style = MaterialTheme.typography.bodySmall)
+        ToolChoice("Mode", WeightMode.entries, mode, { it.label }) { mode = it }
     }
     when (mode) {
-        WeightMode.Forward -> ProfessionalWeightTool(repository, open, cabochonOnly, onCutReference, header)
-        WeightMode.Reverse -> ReverseWeightTool(repository, open, cabochonOnly, header)
-        WeightMode.Calibrated -> CalibratedWeightTool(header)
+        WeightMode.Forward -> ProfessionalWeightTool(
+            repository = repository,
+            onOpen = open,
+            cabochonOnly = cabochonOnly,
+            onCutReference = onCutReference,
+            header = header,
+            incomingTransfer = pendingTransfer,
+            onTransferHandled = { pendingTransfer = null },
+        )
+        WeightMode.Reverse -> ReverseWeightTool(
+            repository = repository,
+            open = open,
+            initialCabochonOnly = cabochonOnly,
+            header = header,
+            incomingTransfer = pendingTransfer,
+            onTransferHandled = { pendingTransfer = null },
+        )
+        WeightMode.Calibrated -> CalibratedSizeAndWeightScreen(
+            historicalRows = profData?.calibrated.orEmpty(),
+            header = header,
+            onSendToForwardWeight = { transfer ->
+                pendingTransfer = transfer
+                mode = WeightMode.Forward
+            },
+            onSendToReverseWeight = { transfer ->
+                pendingTransfer = transfer
+                mode = WeightMode.Reverse
+            },
+            onSendToParcel = onOpenParcel,
+        )
     }
 }
 
@@ -114,7 +144,9 @@ private fun ReverseWeightTool(
     repository: ScienceRepository,
     open: (Long) -> Unit,
     initialCabochonOnly: Boolean,
-    header: @Composable ColumnScope.() -> Unit
+    header: @Composable ColumnScope.() -> Unit,
+    incomingTransfer: CalibratedTransfer? = null,
+    onTransferHandled: () -> Unit = {},
 ) {
     var cabochonOnly by rememberSaveable(initialCabochonOnly) { mutableStateOf(initialCabochonOnly) }
     var requestedCut by rememberSaveable(initialCabochonOnly) {
@@ -181,6 +213,32 @@ private fun ReverseWeightTool(
         )
     }
     val valid = result as? ReverseWeightResult.Valid
+
+    LaunchedEffect(incomingTransfer, materials) {
+        val tr = incomingTransfer ?: return@LaunchedEffect
+        val matched = materials.firstOrNull { it.name.equals(tr.gemstoneName, true) }
+            ?: materials.firstOrNull { tr.gemstoneName.contains(it.name, true) }
+        if (matched != null) {
+            materialName = matched.name
+            gravity = matched.sg?.let { decimal((it.low + it.high) / 2) }.orEmpty()
+            sgEdited = false
+        }
+        tr.estimatorCut?.let { c ->
+            requestedCut = when (c) {
+                EstimatorCut.DiamondRound -> EstimatorCut.Round
+                EstimatorCut.DiamondOval -> EstimatorCut.Oval
+                else -> c
+            }
+            cabochonOnly = tr.cabochon
+        }
+        tr.carats?.let { target = formatCarats(it) }
+        length = formatMm(tr.lengthMm)
+        width = formatMm(tr.widthMm)
+        tr.depthMm?.let { totalDepth = formatMm(it) }
+        unknown = WeightUnknown.Overall
+        savedNotice = false
+        onTransferHandled()
+    }
 
     fun switchUnknown(next: WeightUnknown) {
         if (next != WeightUnknown.Overall && valid != null) {
@@ -463,17 +521,35 @@ private fun ReverseWeightTool(
 }
 
 @Composable
-internal fun ParcelTool() {
+internal fun ParcelTool(initialPerStone: String = "") {
     val context = LocalContext.current
     val storage = remember(context) { LocalWeightHistory(context) }
-    var groups by rememberSaveable { mutableStateOf(listOf("", "")) }
+    var groups by rememberSaveable(initialPerStone) {
+        mutableStateOf(listOf(if (initialPerStone.isNotBlank()) "1" else "", initialPerStone))
+    }
+    var reverseParcelTotal by rememberSaveable { mutableStateOf("") }
+    var reversePerStone by rememberSaveable(initialPerStone) { mutableStateOf(initialPerStone) }
     var saved by remember { mutableStateOf(false) }
     val rows = groups.chunked(2).map { (count, mass) ->
         count.trim().toIntOrNull()?.let { total -> parseWeightNumber(mass)?.let { ParcelLine(total, it) } }
     }
     val total = if (rows.all { it != null }) parcelWeight(rows.filterNotNull()) else null
+    val totalStones = rows.filterNotNull().sumOf { it.count }
+    val estCountFromParcel = run {
+        val pTot = parseWeightNumber(reverseParcelTotal)
+        val perS = parseWeightNumber(reversePerStone)
+        if (pTot != null && perS != null && pTot > 0 && perS > 0) pTot / perS else null
+    }
     ToolPage {
-        Text("Enter the count and measured or estimated per-stone weight for each group.")
+        Text("Enter stone count and measured or estimated per-stone weight for each group.", style = MaterialTheme.typography.bodySmall)
+        if (initialPerStone.isNotBlank()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AssistChip(onClick = { groups = listOf("1", initialPerStone); saved = false }, label = { Text("Single (1)") })
+                AssistChip(onClick = { groups = listOf("2", initialPerStone); saved = false }, label = { Text("Matched pair (2)") })
+                AssistChip(onClick = { groups = listOf("10", initialPerStone); saved = false }, label = { Text("10 stones") })
+                AssistChip(onClick = { groups = listOf("50", initialPerStone); saved = false }, label = { Text("50 melee") })
+            }
+        }
         groups.chunked(2).forEachIndexed { index, values ->
             Text("Group ${index + 1}", style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -488,11 +564,13 @@ internal fun ParcelTool() {
         }
         Row {
             TextButton(onClick = { groups = groups + listOf("", ""); saved = false }, enabled = groups.size < 40) { Text("Add group") }
-            TextButton(onClick = { groups = groups.dropLast(2); saved = false }, enabled = groups.size > 2) { Text("Remove last group") }
+            if (groups.size > 2) {
+                TextButton(onClick = { groups = groups.dropLast(2); saved = false }) { Text("Remove last group") }
+            }
         }
         if (total != null) {
             Text("${decimal(total)} ct · ${decimal(total * .2)} g", style = MaterialTheme.typography.headlineSmall)
-            Text("${rows.filterNotNull().sumOf { it.count }} stones")
+            Text(if (totalStones == 1) "1 stone" else "$totalStones stones")
             CopyValue("${decimal(total)} ct")
             TextButton(enabled = !saved, onClick = {
                 val time = System.currentTimeMillis()
@@ -502,6 +580,35 @@ internal fun ParcelTool() {
                 saved = true
             }) { Text(if (saved) "Parcel saved" else "Save to weight history") }
         } else if (groups.any(String::isNotBlank)) Text("Enter a positive whole count and positive carats for every group.")
+
+        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+        Text("Approximate stone count from parcel weight", style = MaterialTheme.typography.titleSmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = reverseParcelTotal,
+                onValueChange = { reverseParcelTotal = it },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                label = { Text("Total parcel (ct)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            )
+            OutlinedTextField(
+                value = reversePerStone,
+                onValueChange = { reversePerStone = it },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                label = { Text("Per stone (ct)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            )
+        }
+        estCountFromParcel?.let { approx ->
+            val rounded = kotlin.math.round(approx).toInt()
+            Text(
+                "Approximately ${if (rounded == 1) "1 stone" else "$rounded stones"} (${decimal(approx, 1)} exact ratio)",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         DictionaryLink("Carat")
     }
 }
@@ -565,62 +672,5 @@ internal fun RingSizeTool() {
         }
         SourceAttributionLine(ringRefs)
         Text("Physical measurements return the nearest chart row. Regional labels and fit can vary by maker and band width.")
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun CalibratedWeightTool(header: @Composable ColumnScope.() -> Unit) {
-    val data = rememberProfessionalData()
-    var query by rememberSaveable { mutableStateOf("") }
-    var page by rememberSaveable(query) { mutableIntStateOf(0) }
-    val rows = remember(data, query) {
-        data?.calibrated.orEmpty().filter { row ->
-            query.trim().split(Regex("\\s+")).all { "${row.material} ${row.table} ${row.shape} ${row.length} ${row.width}".contains(it,true) }
-        }
-    }
-    ToolPage {
-        header()
-        OutlinedTextField(query, { query = it }, label = { Text("Find material, outline or size") }, singleLine = true,
-            modifier = Modifier.fillMaxWidth())
-        Text("Reported appraisal references · values apply to the stated table conditions.")
-        if (data == null) Text("The supplied appraisal tables are available in the private build.")
-        else {
-            Text("${rows.size} reference rows")
-            val shapes = remember(rows) { rows.map { it.shape }.distinct().take(3) }
-            if (shapes.isNotEmpty()) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    shapes.forEach { shape ->
-                        val nice = shape.replaceFirstChar { it.uppercase() }
-                        CutReferenceLink(shape, label = "$nice drawings")
-                    }
-                }
-            }
-        }
-        if (data != null) {
-            SourceAttributionLine(listOf(
-                SourceReferenceDetail(
-                    title = "Gems & Jewelry Appraising",
-                    authorOrInstitution = "Anna M. Miller",
-                    year = "1988",
-                    pageOrChart = "Calibrated size-to-weight tables",
-                    applicabilityNotes = "Values apply to the stated table conditions. The caliber-cut heart table assumes 60% depth and no bulge.",
-                )
-            ))
-        }
-        rows.drop(page * 20).take(20).forEach { row ->
-            Column {
-                Text("${row.material} · ${row.shape}", style = MaterialTheme.typography.titleSmall)
-                Text("${row.length} × ${row.width} mm · ${row.carats} ct")
-                Text("${row.table} · p. ${row.printedPage}",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.padding(top = 4.dp))
-            }
-        }
-        Row {
-            TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
-            TextButton(enabled = (page + 1) * 20 < rows.size, onClick = { page++ }) { Text("Next") }
-        }
-        Text("Estimates are source-specific. Physical weighing is preferred when possible.", style = MaterialTheme.typography.bodySmall)
     }
 }

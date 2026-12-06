@@ -14,11 +14,12 @@
 | 0.5.2 | Professional Weight Laboratory. Gemstone and cabochon estimation, calibrated tables, reverse weight and melee calculation. |
 | 0.5.3 | Professional Scientific Tools. Specific gravity, birefringence, critical angle, parcel and international ring size. |
 | 0.5.4 | Color and Terminology. Hue, tone and saturation references, original scales and searchable glossary. |
-| 0.6.0 | Professional Gemology Core (Closed Beta). Consolidated weight/reverse estimator, Atlas SG enrichment, native-vector Common & Advanced diamond cut library with table-%, compact `Source (i)` attribution, branded startup, creator profile, verified research portfolio, and Closed Beta testing readiness. |
+| 0.6.0 | Professional Gemology Core (Closed Beta baseline). Consolidated weight/reverse estimator, Atlas SG enrichment, Diamond Shapes & Cutting Styles with verified table-%, branded startup, creator profile, verified public research portfolio, and Closed Beta readiness. |
+| 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta). Comprehensive 3-mode Calibrated Size & Weight (Common Calibrated Sizes, Published Weight References, Compare Gemstones across 38 gemstones / 1,301 records), removal of composite EPS sheets (2,297 individual drawings + 18 curated Common Diamond Shapes), unobtrusive contextual reference `ⓘ` icons globally, and interface refinements. |
 
-The creator reported 28 passing Build 14 checks, zero failures and five untested checks. The creator authorized v0.5.1 Advanced Identification while the remaining dictionary coverage review stays open. The creator verified the Build 15 Corundum result and authorized delivery of the combined v0.5.2–v0.5.4 milestone as v0.5.4 Build 16. Development of v0.6.0 continues on stacked branch `ag/professional-core-v060` (Closed Beta). Merges, public release, and post-v0.6.0 milestones require explicit owner approval.
+The creator reported 28 passing Build 14 checks, zero failures and five untested checks. The creator authorized v0.5.1 Advanced Identification while the remaining dictionary coverage review stays open. The creator verified the Build 15 Corundum result and authorized delivery of the combined v0.5.2–v0.5.4 milestone as v0.5.4 Build 16. Development of v0.6.0 completed on `ag/professional-core-v060` (Draft PR #22) and v0.6.1 continues on stacked branch `ag/calibrated-reference-v061` (Closed Beta). Merges, public release, and post-v0.6.1 milestones require explicit owner approval.
 
-See the [approved core and provisional schedule](docs/GEMOLOGY_ROADMAP.md), [source integration report](docs/GEM_PROPERTY_ATLAS.md), [v0.6.0 release notes](docs/RELEASE_0.6.0.md), and [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md).
+See the [approved core and deferred schedule](docs/GEMOLOGY_ROADMAP.md), [calibrated gemstone research report](docs/CALIBRATED_GEMSTONE_RESEARCH.md), [source integration report](docs/GEM_PROPERTY_ATLAS.md), [v0.6.1 release notes](docs/RELEASE_0.6.1.md), and [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md).
 
 ## Future Cross-Platform Expansion Strategy (Post-v1.0.0 · Planned, Not Currently Available)
 

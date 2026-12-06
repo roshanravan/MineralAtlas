@@ -42,67 +42,36 @@ TABLE_PERCENT_RULES = [
     ({"Round"}, re.compile(r"^129Cut(\d{2})(?:Crn)?$", re.I), 55, 73, "129-Facet Round"),
 ]
 
-# 5x5 grid metadata for the two high-resolution composite EPS reference charts:
-# DiamondSketchShapes.eps (part 1) & DiamondSketchShapes2.eps (part 2).
-# Tuple: (row, col, slug, display_name, outline_family, style, common_rank_or_None, related_wmf_query)
-EPS_SKETCH_PART1_ID = "asset_ad075e2a8a7069aa79c16bcb2f5e1887b1302187bb326fd430dabbd870139d93"
-EPS_SKETCH_PART2_ID = "asset_108ee7ae8d4225e4a192daa511b0fba5646f8bc30e9a705ee00d56589cf2f292"
+# Canonical individual WMF-derived drawings curated for the Common Diamond Shapes view.
+# The four composite EPS reference sheets are intentionally excluded from user-facing assets
+# while preserved untouched in the local development archive.
+# Map: asset_id -> (common_rank, clean_common_label, related_search_query)
+COMMON_WMF_SHAPES = {
+    "asset_ae7beaaa51b1889566cca671fdf577a8020d290f5b59acddbd93e32252456ecb": (1, "Round Brilliant", "Round brilliant"),
+    "asset_eb13ec0eea146c1d669c5c4348ffda6b9996d8ab28fdfae927ddf05a32fb716d": (2, "Oval Brilliant", "Oval"),
+    "asset_9228b99b963532faf109d786695d8c7586426beb37f282507e2ae99b85036857": (3, "Princess (Square)", "Square brilliant"),
+    "asset_98e192fb12292a8e46672cdf21e8bfeea3117760f9f853ac190bfbfc33df51c8": (4, "Emerald Cut", "Emerald"),
+    "asset_72be080cbbc4b9bc2f370f07c7f5107624871a29add554cd0b52b35ef2df3629": (5, "Cushion", "Cushion"),
+    "asset_ccdc56a00fe473e4b1ad7578225c548671971e71de894ddd33541314d54ddb9b": (6, "Pear Brilliant", "Pear"),
+    "asset_13231017966504f133e1ffe2898831c6971775ef88341153edc79e071e480f29": (7, "Marquise Brilliant", "Marquise"),
+    "asset_4160f240c6d6f14362fe074e23dee3205c4db3cb699aca99882c60e44fb7882a": (8, "Heart Brilliant", "Heart"),
+    "asset_315d7e33559e5903ffb3855252ab2ae698ef580543bcaad5923318338cbd3259": (9, "Princess (Rectangular)", "Rectangular brilliant"),
+    "asset_d869aa072e6e70b001b91d93d4944c442e502ccdbc1a13d5f1db289becd92b44": (10, "Radiant (Rectangular)", "Rectangular brilliant"),
+    "asset_1350715f660e45fff2701700a1e067efc222283dff4a902a81668ae809f52f35": (11, "Trilliant", "Trilliant"),
+    "asset_393c7d938591eb21840f697fb61e6f4135a0db83f21ebd5c7fb84e3307e8381a": (12, "Triangle", "Triangle"),
+    "asset_e568f510bad1ecefc901335b549f08f9e0c3770689859ee50f3ed0af01394d44": (13, "Straight Baguette", "Step cuts"),
+    "asset_25f2eaad3b81ec3c7aaae45a4550b07587e95808bc3f578e19f0ff8a333e9509": (14, "Tapered Baguette", "Step cuts"),
+    "asset_6f5416af3dec75a9e3de50eec5197fd58cd2be961d0b98a828472372dab524e8": (15, "French Square", "Square"),
+    "asset_3864858ec2d5c3a39372be50abd5207162c207217781275ca12190a0c5ed3e87": (16, "Shield", "Shield"),
+    "asset_489b1c6f3a1bfbfd04ac358d6dd326a300fce3746b24e462598839a3e6168692": (17, "Old European", "Old Cuts"),
+    "asset_fdf54b18c9b094ab41fc29a9955af5dcfcb8bdebb83ad9ce82ffc32621fa2f36": (18, "Transitional Round", "Old Cuts"),
+}
 
-EPS_GRID_SHAPES = {
-    EPS_SKETCH_PART1_ID: ("Diamond Shapes Collection — Part 1", [
-        (0, 0, "classic_round", "Classic Round", "Round", "Brilliant", 1, "Round brilliant"),
-        (0, 1, "royal", "Royal", "Round", "Brilliant", None, "Round"),
-        (0, 2, "trilliant", "Trilliant", "Triangle", "Brilliant", 11, "Trilliant"),
-        (0, 3, "pear", "Pear (Tear)", "Pear", "Brilliant", 7, "Pear"),
-        (0, 4, "half_dutch_rose", "Half Dutch Rose", "Custom", "Historic", None, "Old Cuts"),
-        (1, 0, "asscher", "Asscher", "Octagon", "Step", 5, "Emerald"),
-        (1, 1, "princess", "Princess", "Square", "Brilliant", 3, "Square brilliant"),
-        (1, 2, "heart", "Heart", "Heart", "Brilliant", 9, "Heart"),
-        (1, 3, "octagon", "Octagon", "Octagon", "Step", 17, "Emerald"),
-        (1, 4, "holland_rose", "Holland Rose / Double Rose", "Round", "Historic", None, "Old Cuts"),
-        (2, 0, "trillion", "Trillion", "Triangle", "Brilliant", 12, "Triangle"),
-        (2, 1, "emerald", "Emerald", "Octagon", "Step", 4, "Emerald"),
-        (2, 2, "radiant", "Radiant", "Rectangle", "Mixed", 10, "Rectangular brilliant"),
-        (2, 3, "marquise", "Marquise", "Marquise", "Brilliant", 8, "Marquise"),
-        (2, 4, "cross_rose", "Cross Rose", "Round", "Historic", None, "Old Cuts"),
-        (3, 0, "oval", "Oval", "Oval", "Brilliant", 2, "Oval"),
-        (3, 1, "double", "Double Cut", "Round", "Historic", None, "Old Cuts"),
-        (3, 2, "split_brilliant", "Split Brilliant", "Round", "Brilliant", None, "Round"),
-        (3, 3, "cushion", "Cushion (Old Mine)", "Cushion", "Historic", 6, "Cushion"),
-        (3, 4, "english_round", "English Round Cut", "Round", "Historic", None, "Old Cuts"),
-        (4, 0, "pentagon", "Pentagon", "Custom", "Step", None, "Step cuts"),
-        (4, 1, "tapered_baguette", "Tapered Baguette", "Rectangle", "Step", 14, "Step cuts"),
-        (4, 2, "square", "Square Step", "Square", "Step", 15, "Square"),
-        (4, 3, "baguette", "Baguette", "Rectangle", "Step", 13, "Step cuts"),
-        (4, 4, "hexagon", "Hexagon", "Hexagon", "Step", 18, "Step cuts"),
-    ]),
-    EPS_SKETCH_PART2_ID: ("Diamond Shapes Collection — Part 2", [
-        (0, 0, "single", "Single Cut", "Round", "Historic", 19, "Old Cuts"),
-        (0, 1, "swiss", "Swiss Cut", "Round", "Historic", 20, "Old Cuts"),
-        (0, 2, "briolette", "Briolette", "Custom", "Bead", None, "Bead"),
-        (0, 3, "drop", "Drop", "Pear", "Bead", None, "Bead"),
-        (0, 4, "scissor", "Scissor Cut", "Rectangle", "Step", None, "Step cuts"),
-        (1, 0, "portuguese_rose", "Portuguese Rose", "Round", "Brilliant", None, "Round"),
-        (1, 1, "trap", "Trap Cut", "Round", "Step", None, "Step cuts"),
-        (1, 2, "bead", "Faceted Bead", "Round", "Bead", None, "Bead"),
-        (1, 3, "sphere", "Faceted Sphere", "Round", "Bead", None, "Bead"),
-        (1, 4, "zircon", "Zircon Cut", "Round", "Brilliant", None, "Round"),
-        (2, 0, "marigold", "Marigold", "Octagon", "Step", None, "Step cuts"),
-        (2, 1, "sunflower", "Sunflower", "Square", "Brilliant", None, "Square brilliant"),
-        (2, 2, "fire_rose", "Fire Rose", "Hexagon", "Historic", None, "Old Cuts"),
-        (2, 3, "zinnia", "Zinnia", "Round", "Brilliant", None, "Round"),
-        (2, 4, "dahlia", "Dahlia", "Oval", "Brilliant", None, "Oval"),
-        (3, 0, "point", "Point Cut", "Square", "Historic", None, "Old Cuts"),
-        (3, 1, "french", "French Cut", "Square", "Step", None, "Square"),
-        (3, 2, "table", "Table Cut", "Square", "Historic", None, "Old Cuts"),
-        (3, 3, "lozenge", "Lozenge", "Kite", "Step", None, "Step cuts"),
-        (3, 4, "trapeze", "Trapeze", "Custom", "Step", None, "Step cuts"),
-        (4, 0, "long_octagon", "Long Octagon", "Octagon", "Step", None, "Emerald"),
-        (4, 1, "shield", "Shield", "Shield", "Step", None, "Shield"),
-        (4, 2, "keystone", "Keystone", "Custom", "Step", None, "Step cuts"),
-        (4, 3, "bevel", "Bevel Cut", "Rectangle", "Step", None, "Step cuts"),
-        (4, 4, "triangle", "Triangle", "Triangle", "Step", 16, "Triangle"),
-    ]),
+EXCLUDED_COMPOSITE_EPS_IDS = {
+    "asset_44378386befc0e9e6a97faf018db16e697505536e973015fec8fa45566b627ab",
+    "asset_983f75eebb02b48907114d534eb8f73584a83c27efb787b1863e597e74b7b01a",
+    "asset_ad075e2a8a7069aa79c16bcb2f5e1887b1302187bb326fd430dabbd870139d93",
+    "asset_108ee7ae8d4225e4a192daa511b0fba5646f8bc30e9a705ee00d56589cf2f292",
 }
 
 
@@ -124,7 +93,7 @@ def classify_view(refs, is_eps):
 
 def classify_family_and_group(refs, is_eps):
     if is_eps:
-        return "Custom", "Reference sheets (EPS)", "Other"
+        return "Custom", "Excluded composite sheet", "Other"
     source_families = {r["source_family"] for r in refs}
     if len(source_families) == 1:
         sf = refs[0]["source_family"]
@@ -134,7 +103,10 @@ def classify_family_and_group(refs, is_eps):
             else "Brilliant" if sf.endswith("Brill") or sf == "Trilliant"
             else "Other"
         )
-        return FAMILY.get(sf, "Custom"), refs[0]["family_label"], style
+        label = refs[0]["family_label"]
+        if label.strip().lower() == "other cuts":
+            label = "Specialty cuts"
+        return FAMILY.get(sf, "Custom"), label, style
 
     # Multi-source duplicate asset: resolve shape family only when all constituent folders agree
     if source_families <= {"Old Cuts", "RdBrill", "Round"}:
@@ -355,165 +327,22 @@ def write_vector_bundle(work: Path, output: Path, asset_ids):
     return set(payloads.keys())
 
 
-def _detect_grid_lines(im: Image.Image):
-    """Detect exact 5x5 divider line coordinates on a DiamondSketchShapes EPS render."""
-    w, h = im.size
-    px = im.load()
-    v_raw = [
-        x for x in range(w)
-        if sum(1 for y in range(int(h * 0.03), int(h * 0.90), 4)
-               if px[x, y][0] < 245 or px[x, y][1] < 245 or px[x, y][2] < 245) > (h * 0.87 / 4) * 0.85
-    ]
-    h_raw = [
-        y for y in range(h)
-        if sum(1 for x in range(int(w * 0.03), int(w * 0.97), 4)
-               if px[x, y][0] < 245 or px[x, y][1] < 245 or px[x, y][2] < 245) > (w * 0.94 / 4) * 0.85
-    ]
-    def cluster(vals):
-        groups = []
-        for v in vals:
-            if not groups or v > groups[-1][-1] + 5:
-                groups.append([v])
-            else:
-                groups[-1].append(v)
-        return [(g[0], g[-1]) for g in groups]
-    return cluster(v_raw), cluster(h_raw)
-
-
-def _strip_near_white_to_alpha(rgb_im: Image.Image) -> Image.Image:
-    """Convert near-white outer background pixels to transparent alpha while preserving interior highlights."""
-    rgba = rgb_im.convert("RGBA")
-    w, h = rgba.size
-    px = rgba.load()
-    # Flood-fill from all 4 outer edges through near-white pixels (R,G,B >= 246) so white interior facets stay opaque!
-    visited = bytearray(w * h)
-    stack = []
-    for x in range(w):
-        stack.append((x, 0))
-        stack.append((x, h - 1))
-    for y in range(h):
-        stack.append((0, y))
-        stack.append((w - 1, y))
-    while stack:
-        x, y = stack.pop()
-        idx = y * w + x
-        if visited[idx]:
-            continue
-        visited[idx] = 1
-        r, g, b, a = px[x, y]
-        if r >= 244 and g >= 244 and b >= 244:
-            px[x, y] = (r, g, b, 0)
-            if x > 0: stack.append((x - 1, y))
-            if x + 1 < w: stack.append((x + 1, y))
-            if y > 0: stack.append((x, y - 1))
-            if y + 1 < h: stack.append((x, y + 1))
-    return rgba
-
-
-def extract_eps_common_shapes(work: Path, output: Path, ghostscript: Path | None):
-    """Extract all 50 individual high-resolution common/reference diamond shape cells from the two 5x5 EPS sheets."""
-    originals = work / "originals"
-    hires_dir = work / "eps-hires"
-    hires_dir.mkdir(parents=True, exist_ok=True)
-    extracted_entries = []
-
-    for eps_id, (sheet_title, cells) in EPS_GRID_SHAPES.items():
-        eps_file = originals / f"{eps_id}.eps"
-        if not eps_file.is_file():
-            continue
-        hires_png = hires_dir / f"{eps_id}_300dpi.png"
-        if not hires_png.is_file():
-            if ghostscript and ghostscript.is_file():
-                subprocess.run([
-                    str(ghostscript), "-dSAFER", "-dBATCH", "-dNOPAUSE", "-dEPSCrop",
-                    "-sDEVICE=png16m", "-r300", "-dGraphicsAlphaBits=4", "-dTextAlphaBits=4",
-                    f"-sOutputFile={hires_png}", str(eps_file),
-                ], check=True, capture_output=True, timeout=60)
-            else:
-                # Fallback to existing pre-rendered PNG if Ghostscript unavailable
-                fallback = work / "renders" / f"{eps_id}.png"
-                if fallback.is_file():
-                    hires_png = fallback
-                else:
-                    continue
-
-        with Image.open(hires_png) as raw_im:
-            im = raw_im.convert("RGB")
-        v_lines, h_lines = _detect_grid_lines(im)
-        if len(v_lines) < 6 or len(h_lines) < 6:
-            continue
-
-        # Also refresh the full reference sheet WebP at high resolution for crisp zooming!
-        sheet_webp = output / f"{eps_id}.webp"
-        sheet_thumb = output / f"thumb_{eps_id}.webp"
-        if hires_png.name.endswith("_300dpi.png"):
-            im.save(sheet_webp, format="WEBP", lossless=True, method=2)
-            th = im.copy()
-            th.thumbnail((160, 160), Image.Resampling.LANCZOS)
-            th.save(sheet_thumb, format="WEBP", lossless=True, method=2)
-
-        for row_idx, col_idx, slug, display_name, family, style, common_rank, related_q in cells:
-            x1 = v_lines[col_idx][1] + 5
-            x2 = v_lines[col_idx + 1][0] - 5
-            y1 = h_lines[row_idx][1] + 5
-            y2_full = h_lines[row_idx + 1][0] - 5
-            cell_full = im.crop((x1, y1, x2, y2_full))
-            cw, ch = cell_full.size
-            cpx = cell_full.load()
-            # Caption text sits in the bottom 12% and is pure black (r<50,g<50,b<50), while diamond art is purple/pink/blue.
-            # Find the highest pure-black caption row in the bottom 12% band and crop cleanly above it.
-            caption_top = ch
-            for y in range(int(ch * 0.88), ch):
-                black_px = sum(1 for x in range(cw) if cpx[x, y][0] < 45 and cpx[x, y][1] < 45 and cpx[x, y][2] < 45)
-                if black_px >= 6:
-                    caption_top = y
-                    break
-            # Also blank only any remaining pure-black caption pixels below caption_top-2 while preserving all colored/purple facets above
-            cell = cell_full.crop((0, 0, cw, max(1, caption_top - 2)))
-            # Tight crop to visible ink with uniform clean padding
-            delta = ImageChops.difference(cell, Image.new("RGB", cell.size, "white")).convert("L")
-            mask = delta.point(lambda p: 255 if p >= 18 else 0)
-            bbox = mask.getbbox()
-            if not bbox:
-                continue
-            cropped = ImageOps.expand(cell.crop(bbox), border=14, fill="white")
-            rgba = _strip_near_white_to_alpha(cropped)
-
-            cid = f"eps_common_{slug}"
-            full_name = f"{cid}.webp"
-            thumb_name = f"thumb_{cid}.webp"
-            rgba.save(output / full_name, format="WEBP", lossless=True, method=2)
-            thumb = rgba.copy()
-            thumb.thumbnail((160, 160), Image.Resampling.LANCZOS)
-            thumb.save(output / thumb_name, format="WEBP", lossless=True, method=2)
-
-            tier = "common" if common_rank is not None else "common_extended"
-            aliases = sorted({
-                display_name, slug.replace("_", " "), family, style,
-                sheet_title, related_q, "Common diamond shapes", "Multi-view",
-            })
-            extracted_entries.append(dict(
-                id=cid,
-                name=display_name,
-                displayName=display_name,
-                family=family,
-                group="Common diamond shapes" if common_rank is not None else "Classic & specialty shapes (EPS)",
-                style=style,
-                tier=tier,
-                commonRank=common_rank if common_rank is not None else 100 + row_idx * 5 + col_idx,
-                relatedQuery=related_q,
-                hasVector=False,
-                originalFilename=f"{sheet_title} (cell R{row_idx + 1}C{col_idx + 1})",
-                aliases=aliases,
-                illustrations=[dict(
-                    view="Combined",
-                    variant="Shaded face-up, crown, side profile & pavilion",
-                    source=sheet_title,
-                    file=full_name,
-                    thumbnail=thumb_name,
-                )],
-            ))
-    return extracted_entries
+def purge_excluded_eps_outputs(output: Path):
+    """Remove excluded composite EPS sheet WebPs and derived EPS cells from packaged assets.
+    Original EPS files in the local development archive remain untouched.
+    """
+    removed = 0
+    for aid in EXCLUDED_COMPOSITE_EPS_IDS:
+        for fname in (f"{aid}.webp", f"thumb_{aid}.webp"):
+            p = output / fname
+            if p.is_file():
+                p.unlink()
+                removed += 1
+    for p in list(output.glob("eps_common_*.webp")) + list(output.glob("thumb_eps_common_*.webp")):
+        if p.is_file():
+            p.unlink()
+            removed += 1
+    return removed
 
 
 def records(archive, work):
@@ -578,27 +407,27 @@ def validate(path, target):
     return [rgb.width, rgb.height, *bbox, mask.histogram()[255]]
 
 
-EPS_SHEET_TITLES = {
-    "asset_44378386befc0e9e6a97faf018db16e697505536e973015fec8fa45566b627ab": "Diamond Shapes Collection — Plate I",
-    "asset_983f75eebb02b48907114d534eb8f73584a83c27efb787b1863e597e74b7b01a": "Diamond Shapes Collection — Plate II",
-    EPS_SKETCH_PART1_ID: "Diamond Shapes Collection — Technical Chart 1",
-    EPS_SKETCH_PART2_ID: "Diamond Shapes Collection — Technical Chart 2",
-}
-
-
 def build_manifest(assets, illustrations, statuses, work, output, renders, ghostscript=None):
     asset_formats = {r["asset_id"]: r["format"].lower() for r in assets}
+    # Exclude the four composite EPS reference sheets from all user-facing packaging & manifest records
+    # while keeping originals and source-index provenance intact in the development archive.
+    excluded_eps_assets = [
+        r["asset_id"] for r in assets
+        if asset_formats.get(r["asset_id"]) == "eps" or r["asset_id"] in EXCLUDED_COMPOSITE_EPS_IDS
+    ]
+    purged_eps_files = purge_excluded_eps_outputs(output)
+
     grouped = defaultdict(list)
     for row in illustrations:
-        if statuses[row["asset_id"]][1]:
-            grouped[row["asset_id"]].append(row)
+        aid = row["asset_id"]
+        if asset_formats.get(aid) == "eps" or aid in EXCLUDED_COMPOSITE_EPS_IDS:
+            continue
+        if statuses[aid][1]:
+            grouped[aid].append(row)
 
-    # 1. Extract lossless WMF vector bundle (100% of WMF files)
+    # 1. Extract vector bundle for all verified individual WMF drawings
     wmf_ids = [aid for aid in grouped if asset_formats.get(aid) == "wmf"]
     vector_ids = write_vector_bundle(work, output, wmf_ids)
-
-    # 2. Extract 50 individual high-resolution shapes from the composite 5x5 EPS sheets
-    eps_common_entries = extract_eps_common_shapes(work, output, ghostscript)
 
     entries = []
     table_audit_rows = []
@@ -607,31 +436,36 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
     label_counts = Counter()
     for asset, refs in sorted(grouped.items()):
         row = refs[0]
-        is_eps = asset_formats.get(asset) == "eps"
+        is_eps = False
         view = classify_view(refs, is_eps)
         family, group, style = classify_family_and_group(refs, is_eps)
         table_pct, series_label = extract_table_percent(refs, view, is_eps)
-        eps_title = EPS_SHEET_TITLES.get(asset)
         subgroup = next((r.get("source_subgroup") for r in refs if (r.get("source_subgroup") or "").strip()), None)
         base_display = format_cut_display_name(
-            row["source_name"], view, table_pct, series_label, is_eps, eps_title,
+            row["source_name"], view, table_pct, series_label, False, None,
             group_label=group, subgroup=subgroup,
         )
         label_counts[base_display] += 1
-        prelim.append((asset, refs, is_eps, view, family, group, style, table_pct, series_label, eps_title, subgroup, base_display))
+        prelim.append((asset, refs, view, family, group, style, table_pct, series_label, subgroup, base_display))
 
     label_seen = Counter()
-    for asset, refs, is_eps, view, family, group, style, table_pct, series_label, eps_title, subgroup, base_display in prelim:
+    for asset, refs, view, family, group, style, table_pct, series_label, subgroup, base_display in prelim:
         row = refs[0]
-        if label_counts[base_display] > 1 and table_pct is None and not is_eps:
+        if label_counts[base_display] > 1 and table_pct is None:
             label_seen[base_display] += 1
             display_name = format_cut_display_name(
-                row["source_name"], view, table_pct, series_label, is_eps, eps_title,
+                row["source_name"], view, table_pct, series_label, False, None,
                 group_label=group, subgroup=subgroup, variant_index=label_seen[base_display],
             )
         else:
             display_name = base_display
-        variant = "Multi-cut reference sheet" if is_eps else (f"Table {table_pct}% technical drawing" if table_pct else "Technical drawing")
+        common_meta = COMMON_WMF_SHAPES.get(asset)
+        variant = f"Table {table_pct}%" if table_pct else (
+            "Crown & Pavilion" if view == "Combined"
+            else "Crown View" if view == "Crown"
+            else "Pavilion View" if view == "Pavilion"
+            else "Facet diagram"
+        )
         aliases = (
             {row["source_name"], display_name}
             | {r["source_name"] for r in refs}
@@ -645,10 +479,9 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
                 aliases.add(r["source_subgroup"])
         if table_pct is not None:
             aliases |= {f"{table_pct}%", f"table {table_pct}", f"table {table_pct}%", series_label}
-        if is_eps:
-            aliases |= {"Diamond shapes collection", "Reference sheet", "EPS"}
+        if common_meta is not None:
+            aliases |= {common_meta[1], common_meta[2], "Common diamond shapes"}
         orig_paths = " · ".join(r["source_path"] for r in refs)
-        source_clean = eps_title if is_eps and eps_title else "Diamond Cut Technical Archive"
         entry = dict(
             id=asset,
             name=row["source_name"],
@@ -656,18 +489,22 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
             family=family,
             group=group,
             style=style,
-            tier="advanced",
+            tier="common" if common_meta is not None else "advanced",
             hasVector=asset in vector_ids,
             originalFilename=orig_paths,
             aliases=sorted(a for a in aliases if a),
             illustrations=[dict(
                 view=view,
                 variant=variant,
-                source=source_clean,
+                source="Diamond Cut Technical Archive",
                 file=f"{asset}.webp",
                 thumbnail=f"thumb_{asset}.webp",
             )],
         )
+        if common_meta is not None:
+            entry["commonRank"] = common_meta[0]
+            entry["commonLabel"] = common_meta[1]
+            entry["relatedQuery"] = common_meta[2]
         if table_pct is not None:
             entry["tablePercent"] = table_pct
             if series_label:
@@ -683,9 +520,8 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
                 orig_paths,
             ))
 
-    all_entries = eps_common_entries + entries
     (output / "manifest.json").write_text(
-        json.dumps(dict(schema=1, cuts=all_entries), ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(dict(schema=1, cuts=entries), ensure_ascii=False) + "\n", encoding="utf-8"
     )
     with (work / "table-percent-audit.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
@@ -702,27 +538,32 @@ def build_manifest(assets, illustrations, statuses, work, output, renders, ghost
         writer.writerow(("illustration_id", "asset_id", "source_path", "source_family",
                          "source_view", "render_status", "semantic_status"))
         for row in illustrations:
+            excluded = asset_formats.get(row["asset_id"]) == "eps" or row["asset_id"] in EXCLUDED_COMPOSITE_EPS_IDS
             writer.writerow((row["id"], row["asset_id"], row["source_path"], row["source_family"],
-                             row["source_view"], statuses[row["asset_id"]][0],
-                             "Source metadata retained; verified table-% series annotated conservatively"))
+                             row["source_view"],
+                             "excluded_composite_sheet" if excluded else statuses[row["asset_id"]][0],
+                             "Excluded composite EPS sheet (original preserved in archive)" if excluded
+                             else "Source metadata retained; verified table-% series annotated conservatively"))
 
     with_table = [e for e in entries if "tablePercent" in e]
+    common_entries = [e for e in entries if e["tier"] == "common"]
     summary = dict(
         source_records=len(illustrations),
         distinct_assets=len(assets),
         duplicate_records=len(illustrations) - len(assets),
+        excluded_composite_eps_sheets=len(excluded_eps_assets),
+        purged_eps_output_files=purged_eps_files,
         rendered_assets=sum((renders / f"{r['asset_id']}.png").exists() for r in assets),
         accepted_render_checks=len(entries),
-        failed_or_held=len(assets) - len(entries),
+        failed_or_held=len(assets) - len(entries) - len(excluded_eps_assets),
         vector_assets=len(vector_ids),
-        eps_common_shapes=len(eps_common_entries),
-        eps_primary_common_shapes=sum(1 for e in eps_common_entries if e["tier"] == "common"),
+        common_wmf_shapes=len(common_entries),
         table_percent_annotated=len(with_table),
         table_percent_series_counts=Counter(e.get("series") for e in with_table),
         view_counts=Counter(r["illustrations"][0]["view"] for r in entries),
         family_counts=Counter(r["group"] for r in entries),
         outline_counts=Counter(r["family"] for r in entries),
-        name_semantics="Source metadata preserved; verified table-% series and EPS common shapes annotated",
+        name_semantics="Individual verified diamond drawings only; four composite EPS sheets excluded from app packaging and preserved in local archive",
     )
     (work / "artwork-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary))

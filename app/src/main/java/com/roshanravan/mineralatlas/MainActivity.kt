@@ -323,8 +323,9 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                             else -> WeightMode.Forward
                         },
                         cabochonOnly = screen.arguments?.getString("name") == Toolkit.Cabochon.name,
-                        onCutReference = { openTool(Toolkit.CutLibrary, it.name) })
-                    Toolkit.Parcel -> ParcelTool()
+                        onCutReference = { openTool(Toolkit.CutLibrary, it.name) },
+                        onOpenParcel = { ct -> openTool(Toolkit.Parcel, formatCarats(ct)) })
+                    Toolkit.Parcel -> ParcelTool(value)
                     Toolkit.CriticalAngle -> CriticalAngleTool({ index ->
                         transfer(Diagnostic.RefractiveIndex, Interval(index, index))
                         goTo(Destination.Identify)

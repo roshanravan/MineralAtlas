@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.1 Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta) · Build 22
+
+- Redesign **Calibrated Size & Weight** into a 3-mode professional reference (**Common Sizes**, **Published Tables**, **Compare Gems**) backed by an independently compiled factual catalog (`app/src/main/assets/calibrated/calibrated_catalog.json`: `38` gemstones, `23` species, `10` outline shapes, `18` cutting styles, `4` strictly separated cutting types, `133` commercial sizes, `1,301` gemstone-specific records, `87` transparently flagged reference conflicts, documented supplier tolerances, and `553` preserved historical Miller 1988 appraisal rows in Private Scientific Edition).
+- Add natural-language dimension search, custom matching tolerances, vector shape icons, two-mode gemstone comparison (Published Commercial vs. Scientific Calculated via shared `WeightEstimator.kt`), direct transfers into Forward/Cabochon Weight, Reverse Weight, and enhanced **Melee & Parcel** (single, matched pair, multi-group total, and parcel-weight-to-stone-count estimation).
+- Exclude all four composite EPS reference sheets (*Plate I*, *Plate II*, *Technical Chart 1*, *Technical Chart 2*) and derived EPS cells from all app assets, search, favorites, categories, and counts while preserving original EPS files in `.local/cut-artwork-v060/originals/`; curate `18` canonical individual vector drawings for **Common Shapes** alongside `2,297` individual drawings in **All Cutting Styles** and remove all unnecessary technical labels (`WMF`, `EPS`, `lossless vector rendering`, `Other cuts`, raw filenames).
+- Replace visible `"Source: <title>"` attribution lines globally with an unobtrusive contextual `ⓘ` information icon opening a compact offline **Reference Information** dialog preserving all 12 internal provenance fields; retain **Scientific Acknowledgments** and **Licenses & Copyright** in About.
+- Refine screen titles (`Calibrated Size & Weight`, `Ring Size Converter`, `Diamond Shapes & Cuts`), singular/plural counts, conditional pagination, roadmap (`v0.6.1` recorded, deferred modules shifted to `v0.6.2–v0.6.4`), and documentation (`docs/CALIBRATED_GEMSTONE_RESEARCH.md`, `docs/RELEASE_0.6.1.md`, `docs/CLOSED_BETA_TESTING_GUIDE.md`).
+
 ## v0.6.0 Professional Gemology Core (Closed Beta) · Build 21
 
 - Establish official MineralAtlas project identity (`Mineralogy · Gemology · Science`), creator attribution (**Farshid Roshanravan**, Owner of Rayan Gems Inc., New York, USA), heritage (`Originally Pocket Minerals — Established 2009 · Reimagined 2026`), and tagline (`Bridging gemological science, professional experience and technological innovation.`) while preserving the approved crystal-cluster emblem and application ID.
