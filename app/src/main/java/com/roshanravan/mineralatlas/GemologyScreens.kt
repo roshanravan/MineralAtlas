@@ -30,10 +30,20 @@ internal enum class Lab(val title: String, val detail: String, val glyph: Scienc
 }
 
 @Composable
-internal fun GemologyHome(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit,
-    openAtlas: () -> Unit, openIdentify: () -> Unit, openTool: (Toolkit) -> Unit) {
+internal fun GemologyHome(
+    pins: List<Toolkit>,
+    onPins: (List<Toolkit>) -> Unit,
+    openAtlas: () -> Unit,
+    openIdentify: () -> Unit,
+    openTool: (Toolkit) -> Unit,
+    onSearch: () -> Unit = {},
+) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        UniversalSearchBarTrigger(
+            placeholder = "Search laboratories, tools, gems & terms...",
+            onClick = onSearch,
+        )
         PinnedTools(PinSurface.Gemology, pins, onPins, openTool)
         ElevatedCard(onClick = openAtlas, modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {

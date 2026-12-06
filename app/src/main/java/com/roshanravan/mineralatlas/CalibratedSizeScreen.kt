@@ -96,6 +96,7 @@ private fun ShapeOutlineGlyph(shape: String, tint: Color, modifier: Modifier = M
 internal fun CalibratedSizeAndWeightScreen(
     historicalRows: List<CalibratedWeight>,
     header: @Composable ColumnScope.() -> Unit,
+    initialQuery: String = "",
     onSendToForwardWeight: (CalibratedTransfer) -> Unit,
     onSendToReverseWeight: (CalibratedTransfer) -> Unit,
     onSendToParcel: (Double) -> Unit,
@@ -126,6 +127,7 @@ internal fun CalibratedSizeAndWeightScreen(
         when (mode) {
             CalibratedMode.CommonSizes -> CommonCalibratedSizesSection(
                 catalog = catalog,
+                initialQuery = initialQuery,
                 onSendToForwardWeight = onSendToForwardWeight,
                 onSendToReverseWeight = onSendToReverseWeight,
                 onSendToParcel = onSendToParcel,
@@ -172,6 +174,7 @@ internal fun CalibratedSizeAndWeightScreen(
 @Composable
 private fun ColumnScope.CommonCalibratedSizesSection(
     catalog: CalibratedCatalogData?,
+    initialQuery: String = "",
     onSendToForwardWeight: (CalibratedTransfer) -> Unit,
     onSendToReverseWeight: (CalibratedTransfer) -> Unit,
     onSendToParcel: (Double) -> Unit,
@@ -181,7 +184,10 @@ private fun ColumnScope.CommonCalibratedSizesSection(
         Text("Loading calibrated gemstone catalog…", style = MaterialTheme.typography.bodySmall)
         return
     }
-    var searchText by rememberSaveable { mutableStateOf("") }
+    var searchText by rememberSaveable { mutableStateOf(initialQuery) }
+    LaunchedEffect(initialQuery) {
+        if (initialQuery.isNotBlank()) searchText = initialQuery
+    }
     var selectedGemId by rememberSaveable { mutableStateOf("") }
     var selectedShape by rememberSaveable { mutableStateOf("") }
     var selectedType by rememberSaveable { mutableStateOf<CuttingType?>(null) }

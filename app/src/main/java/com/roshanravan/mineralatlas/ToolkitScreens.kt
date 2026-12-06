@@ -54,8 +54,17 @@ internal val laboratoryGroups = listOf(
 )
 
 @Composable
-internal fun ToolkitMenu(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit, onTool: (Toolkit) -> Unit) {
+internal fun ToolkitMenu(
+    pins: List<Toolkit>,
+    onPins: (List<Toolkit>) -> Unit,
+    onTool: (Toolkit) -> Unit,
+    onSearch: () -> Unit = {},
+) {
     ToolPage {
+        UniversalSearchBarTrigger(
+            placeholder = "Find any calculator, lab or reference...",
+            onClick = onSearch,
+        )
         PinnedTools(PinSurface.Tools, pins, onPins, onTool)
         laboratoryGroups.forEach { (group, tools) ->
             Text(group, style = MaterialTheme.typography.titleLarge)

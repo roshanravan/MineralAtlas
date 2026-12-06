@@ -65,6 +65,11 @@ internal object ProjectIdentity {
  */
 internal object ProjectContactConfig {
     val confirmedEmail: String? = "roshanravan@gmail.com"
+    /**
+     * Optional invited Telegram Community Beta channel URL.
+     * Kept null until explicitly confirmed by the project owner; never embeds tokens or secrets.
+     */
+    val telegramChannelUrl: String? = null
     val contactCategories = listOf(
         "General inquiries",
         "Technical support",
@@ -149,11 +154,15 @@ internal fun readInstalledBuildInfo(context: Context, isPrivateEdition: Boolean,
     } catch (_: Exception) {
         null
     }
-    val vName = pkgInfo?.versionName?.takeIf(String::isNotBlank) ?: "0.6.1"
-    val vCode = if (pkgInfo == null) 0L
+    val vName = pkgInfo?.versionName?.takeIf(String::isNotBlank) ?: BuildConfig.VERSION_NAME
+    val vCode = if (pkgInfo == null) BuildConfig.VERSION_CODE.toLong()
     else if (Build.VERSION.SDK_INT >= 28) pkgInfo.longVersionCode
     else @Suppress("DEPRECATION") pkgInfo.versionCode.toLong()
-    val edition = if (isPrivateEdition) "Private Scientific Edition" else "Standard Edition"
+    val edition = when {
+        isPrivateEdition -> "Private Scientific Edition"
+        BuildConfig.EDITION_CHANNEL.equals("community-beta", ignoreCase = true) -> "Community Beta Edition"
+        else -> "Standard Edition"
+    }
     return InstalledBuildInfo(
         versionName = vName,
         versionCode = vCode,

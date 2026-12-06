@@ -215,7 +215,7 @@ internal fun Discover(
                     Button(onClick = onAtlasSearch, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Search, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Search the atlas")
+                        Text("Search tools, gems & atlas")
                     }
                     TextButton(onClick = onCollection) { Text("Collection") }
                 }

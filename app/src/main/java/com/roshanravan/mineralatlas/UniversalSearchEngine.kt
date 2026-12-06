@@ -1,0 +1,1068 @@
+package com.roshanravan.mineralatlas
+
+import java.text.Normalizer
+import java.util.Locale
+import kotlin.math.min
+
+/**
+ * Pure Kotlin (KMP-ready, zero Android imports) Centralized Feature Registry &
+ * Offline Universal Tool Finder Engine for MineralAtlas v0.7.2+.
+ *
+ * Guardrail: Only genuinely implemented application functionality is registered
+ * and returned as operational. Future roadmap modules are never surfaced as
+ * broken or placeholder tools.
+ */
+
+internal enum class FeatureCategory(val label: String) {
+    LABORATORY("Laboratories"),
+    CALCULATOR("Calculators"),
+    IDENTIFICATION("Identification"),
+    REFERENCE_ATLAS("References & Atlases"),
+    DICTIONARY_TERMINOLOGY("Dictionary & Terms"),
+    PUBLICATIONS("Research & Maps"),
+    BETA_FEEDBACK("Beta & Support"),
+}
+
+internal enum class EditionAvailability {
+    ALL_EDITIONS,
+    PRIVATE_ENRICHED,
+    PRIVATE_ONLY,
+}
+
+internal sealed interface UniversalDestination {
+    data class Tool(
+        val toolkitName: String,
+        val subtoolId: String? = null,
+        val prefillQuery: String? = null,
+    ) : UniversalDestination
+
+    data class Identify(
+        val modeName: String = "Gemology",
+        val prefillColor: String? = null,
+    ) : UniversalDestination
+
+    data object GemPropertyAtlas : UniversalDestination
+
+    data class AboutTarget(
+        val sectionName: String,
+        val prefillQuery: String? = null,
+    ) : UniversalDestination
+}
+
+internal data class RegisteredFeature(
+    val id: String,
+    val displayName: String,
+    val alternativeNames: List<String> = emptyList(),
+    val description: String,
+    val keywords: List<String> = emptyList(),
+    val synonyms: List<String> = emptyList(),
+    val abbreviations: List<String> = emptyList(),
+    val professionalTerms: List<String> = emptyList(),
+    val category: FeatureCategory,
+    val destination: UniversalDestination,
+    val parentFeatureId: String? = null,
+    val relatedFeatureIds: List<String> = emptyList(),
+    val editionAvailability: EditionAvailability = EditionAvailability.ALL_EDITIONS,
+    val isImplemented: Boolean = true,
+)
+
+internal data class FeatureSearchHit(
+    val feature: RegisteredFeature,
+    val score: Int,
+    val matchReason: String,
+    val resolvedDestination: UniversalDestination = feature.destination,
+)
+
+internal object FeatureRegistry {
+
+    val quickSuggestions: List<String> = listOf(
+        "8x6 oval sapphire",
+        "How many pearls in a necklace",
+        "Calculate sapphire weight",
+        "Fancy Vivid Pink",
+        "Old Mine",
+        "Identify a blue stone",
+        "Calculate density",
+        "Convert ring size",
+        "Pigeon blood",
+    )
+
+    val allFeatures: List<RegisteredFeature> = listOf(
+        // ── Specialized Laboratories & Subtools ─────────────────────────────
+        RegisteredFeature(
+            id = "lab.fancy_diamond",
+            displayName = "Fancy Color Diamond Laboratory",
+            alternativeNames = listOf("Colored Diamond Lab", "GIA Fancy Diamond Explorer", "Fancy Diamond Lab"),
+            description = "GIA 27-hue color wheel, fancy grade builder, Gemewizard interpreter, compare, causes of color, diamond types & G&G studies",
+            keywords = listOf("fancy", "colored diamond", "diamond color", "hue wheel", "pink diamond", "blue diamond", "yellow diamond", "red diamond", "green diamond", "chameleon"),
+            synonyms = listOf("fancy diamond grading", "colored diamond chart", "diamond hue"),
+            abbreviations = listOf("FCD", "GIA", "GW"),
+            professionalTerms = listOf("27-hue circle", "Fancy Vivid", "Fancy Intense", "Fancy Deep", "Fancy Dark", "Type IIb", "Type IIa", "GR1", "Argyle", "Cape", "Canary"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab"),
+            relatedFeatureIds = listOf("lab.fancy_diamond.interpreter", "lab.fancy_diamond.compare", "ref.cut_library", "ref.color_lab"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "lab.fancy_diamond.builder",
+            displayName = "Fancy Diamond Description Builder",
+            alternativeNames = listOf("GIA Color Description Builder", "Colored Diamond Nomenclature"),
+            description = "Build and save verified GIA fancy colored diamond descriptions with hue-specific grade rules & mounted ranges",
+            keywords = listOf("fancy description", "diamond grade", "mounted range", "dominant hue", "modifying color"),
+            synonyms = listOf("compose fancy color", "build diamond color"),
+            abbreviations = listOf("FCD", "FL", "FI", "FV"),
+            professionalTerms = listOf("Fancy Light", "Fancy Intense", "Fancy Vivid", "Fancy Deep", "Fancy Dark", "low saturation consolidation"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:explorer"),
+            parentFeatureId = "lab.fancy_diamond",
+            relatedFeatureIds = listOf("lab.fancy_diamond.interpreter", "lab.fancy_diamond.compare"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "lab.fancy_diamond.interpreter",
+            displayName = "GIA & Gemewizard Shorthand Interpreter",
+            alternativeNames = listOf("Gemewizard Shorthand", "Fancy Diamond Interpreter"),
+            description = "Interpret GIA colored diamond descriptions strictly separated from Gemewizard shorthand (slpP, stpR, GY/YG)",
+            keywords = listOf("gemewizard", "shorthand", "interpreter", "slpP", "stpR", "gy/yg", "decode color"),
+            synonyms = listOf("translate gemewizard", "parse fancy diamond"),
+            abbreviations = listOf("GW", "slpP", "stpR", "GY/YG", "GemePro"),
+            professionalTerms = listOf("Gemewizard Diamond Mode", "cross-system warning"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:interpreter"),
+            parentFeatureId = "lab.fancy_diamond",
+            relatedFeatureIds = listOf("lab.fancy_diamond.builder", "lab.fancy_diamond.compare"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.fancy_diamond.compare",
+            displayName = "Fancy Diamond Color Comparison",
+            alternativeNames = listOf("Compare Colored Diamonds", "Side-by-Side Diamond Color"),
+            description = "Compare two fancy colored diamonds side by side with published presets (Hope vs Blue Heart, Yellow vs Blue space)",
+            keywords = listOf("compare diamonds", "hope diamond", "blue heart", "heart of eternity", "side by side"),
+            synonyms = listOf("diamond color compare", "compare fancy hues"),
+            abbreviations = listOf("FCD"),
+            professionalTerms = listOf("hue angular separation", "grade-space asymmetry"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:compare"),
+            parentFeatureId = "lab.fancy_diamond",
+            relatedFeatureIds = listOf("lab.fancy_diamond", "lab.fancy_diamond.studies"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.fancy_diamond.science",
+            displayName = "Diamond Causes of Color, Types & Screening",
+            alternativeNames = listOf("Diamond Types Ia–IIb", "Diamond Defect Centers", "HPHT & Irradiation Screening"),
+            description = "13 verified causes of color, 6 diamond types (IaA–IIb), origin/treatment screening & commercial terminology",
+            keywords = listOf("diamond type", "cause of color", "irradiation", "hpht", "cvd", "boron", "nitrogen", "gr1", "n3", "chameleon", "argyle"),
+            synonyms = listOf("why are diamonds colored", "diamond treatments", "type 2a", "type 2b"),
+            abbreviations = listOf("IaA", "IaB", "IaAB", "Ib", "IIa", "IIb", "GR1", "N3", "H3", "HPHT", "CVD", "FTIR"),
+            professionalTerms = listOf("550 nm pink lamellae", "480 nm chameleon", "amber center", "plastic deformation", "C-center"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:science"),
+            parentFeatureId = "lab.fancy_diamond",
+            relatedFeatureIds = listOf("lab.fancy_diamond", "ref.dictionary"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "lab.fancy_diamond.studies",
+            displayName = "Historic Colored Diamonds & G&G Studies",
+            alternativeNames = listOf("Notable Colored Diamonds", "G&G Colored Diamond Statistics"),
+            description = "Published GIA G&G grading statistics (Blue, Pink, Yellow, Chameleon) and 22 historic colored diamond profiles",
+            keywords = listOf("hope", "dresden green", "winston red", "tiffany yellow", "moussaieff red", "steinmetz pink", "wittelsbach", "studies", "statistics"),
+            synonyms = listOf("famous colored diamonds", "historic diamonds"),
+            abbreviations = listOf("G&G"),
+            professionalTerms = listOf("King 1998", "King 2002", "King 2005", "Hainschwang 2005"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:studies"),
+            parentFeatureId = "lab.fancy_diamond",
+            relatedFeatureIds = listOf("lab.fancy_diamond.compare", "ref.cut_library"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+
+        // ── Pearl Laboratory & Subtools ─────────────────────────────────────
+        RegisteredFeature(
+            id = "lab.pearl",
+            displayName = "Pearl Laboratory",
+            alternativeNames = listOf("GIA Pearl Lab", "Pearl Grading & Reference"),
+            description = "GIA 7 Value Factors examiner, 19-hue color lab, shapes, weight & strand calculators, 15 mollusk species & X-ray ID",
+            keywords = listOf("pearl", "pearls", "akoya", "south sea", "tahitian", "freshwater", "conch", "melo", "abalone", "nacre", "luster", "orient", "overtone"),
+            synonyms = listOf("pearl grading", "pearl reference", "cultured pearl", "natural pearl"),
+            abbreviations = listOf("CIBJO", "7VF"),
+            professionalTerms = listOf("Seven Pearl Value Factors", "bodycolor", "overtone", "orient", "Pinctada", "Hyriopsis", "Keshi", "Mabe"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PearlLab"),
+            relatedFeatureIds = listOf("lab.pearl.strand", "lab.pearl.weight", "lab.pearl.color_shapes", "lab.pearl.encyclopedia"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.examine",
+            displayName = "Pearl Examination & Description Builder",
+            alternativeNames = listOf("GIA 7 Pearl Value Factors", "Pearl Grading Worksheet"),
+            description = "Examine Individual, Pair, Parcel, or Strand pearls across all 7 Value Factors (Classic 2011 + GIA 2025 5-Tier Nacre) and build descriptions",
+            keywords = listOf("pearl examination", "value factors", "nacre quality", "surface blemishes", "luster", "matching", "appraisal description"),
+            synonyms = listOf("grade pearl", "describe pearl", "pearl worksheet"),
+            abbreviations = listOf("7VF"),
+            professionalTerms = listOf("GIA Summer 2025 Nacre", "visual nacre continuity", "Inventory", "Appraisal"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:examine"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl.compare", "lab.pearl.color_shapes"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.color_shapes",
+            displayName = "Pearl Color Lab & Shapes Diagrams",
+            alternativeNames = listOf("19-Hue Pearl Wheel", "Pearl Shapes & Measurements"),
+            description = "19-hue GIA pearl color wheel + Neutrals/Near-Neutrals, Bodycolor/Overtone/Orient orb & 13 pearl shape diagrams",
+            keywords = listOf("pearl color", "pearl hue", "overtone", "orient", "peacock", "pearl shape", "baroque", "circled", "keshi", "mabe", "button", "drop"),
+            synonyms = listOf("pearl color wheel", "pearl shapes"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("bodycolor", "overtone", "orient", "semi-baroque", "blister", "coin pearl", "stick pearl"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:color"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl", "ref.color_lab"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.weight",
+            displayName = "Pearl Weight Estimator",
+            alternativeNames = listOf("Momme & Grain Pearl Weight Calculator", "Pearl Mass Estimator"),
+            description = "Shape-specific pearl weight estimator with adjustable SG presets, forward/reverse solvers & g/ct/grains/momme/kan units",
+            keywords = listOf("pearl weight", "momme", "kan", "pearl grain", "grains", "methgal", "pearl density", "pearl sg"),
+            synonyms = listOf("calculate pearl weight", "estimate pearl carats", "convert momme"),
+            abbreviations = listOf("mm", "ct", "gr", "momme", "SG"),
+            professionalTerms = listOf("1 momme = 3.75 g", "pearl grain = 0.25 ct", "Pinctada SG"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:weight"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl.strand", "calc.weight_estimator", "calc.units"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.strand",
+            displayName = "Pearl Strand Calculator",
+            alternativeNames = listOf("Pearl Necklace Calculator", "Graduated Strand Estimator"),
+            description = "Calculate pearl count, strand length, or average diameter for uniform & graduated knotted necklaces (1–5 strands) with visual preview",
+            keywords = listOf("strand", "necklace", "how many pearls", "pearl count", "choker", "princess", "matinee", "opera", "rope", "collar", "graduated", "knotted", "clasp"),
+            synonyms = listOf("pearls in a necklace", "necklace length", "pearl strand count", "knotted strand"),
+            abbreviations = listOf("in", "cm", "mm"),
+            professionalTerms = listOf("CIBJO Clause 4.1.6", "drape step", "graduated strand", "uniform strand"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:strand"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl.weight", "calc.parcel"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.compare",
+            displayName = "Pearl Quality Comparison",
+            alternativeNames = listOf("Compare Pearls Side by Side"),
+            description = "Compare two pearls across all 7 GIA Value Factors side by side without invented numeric scores",
+            keywords = listOf("compare pearls", "pearl comparison", "value factors compare"),
+            synonyms = listOf("side by side pearl"),
+            abbreviations = listOf("7VF"),
+            professionalTerms = listOf("independent value factors"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:compare"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl.examine", "lab.pearl"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.pearl.encyclopedia",
+            displayName = "Pearl Species, X-Ray ID & Treatments",
+            alternativeNames = listOf("Mollusk Taxonomy", "Pearl Identification & Treatments"),
+            description = "15 mollusk species (Akoya, South Sea, Tahitian, Conch, Melo, Abalone, Pipi, Quahog), X-radiography, micro-CT, SSEF imaging & treatments",
+            keywords = listOf("mollusk", "species", "pinctada", "hyriopsis", "xray", "x-ray", "radiography", "micro-ct", "maeshori", "bleaching", "dyeing", "imitation", "pipi", "quahog", "tridacna"),
+            synonyms = listOf("natural vs cultured pearl", "pearl treatments", "pearl testing"),
+            abbreviations = listOf("SSEF", "CIBJO", "SC", "X-ray", "CT"),
+            professionalTerms = listOf("phase-contrast", "darkfield imaging", "flame structure", "conchiolin", "Special Care (SC)"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:encyclopedia"),
+            parentFeatureId = "lab.pearl",
+            relatedFeatureIds = listOf("lab.pearl", "ref.dictionary"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+
+        // ── Weight, Dimensions & Calibrated Reference ───────────────────────
+        RegisteredFeature(
+            id = "calc.weight_estimator",
+            displayName = "Gemstone Weight Estimator",
+            alternativeNames = listOf("Carat Weight Calculator", "Mounted Stone Weight Estimator"),
+            description = "Estimate carat weight from millimeter dimensions, cutting shape, profile correction and sourced specific gravity",
+            keywords = listOf("weight", "carat", "carats", "dimensions", "mm to ct", "sapphire weight", "ruby weight", "emerald weight", "diamond weight", "estimate weight"),
+            synonyms = listOf("calculate gemstone weight", "calculate stone weight", "how much does a gem weigh", "stone weight"),
+            abbreviations = listOf("ct", "SG", "mm", "L×W×D"),
+            professionalTerms = listOf("shape factor", "bulge correction", "girdle correction", "mounted estimation"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Carats"),
+            relatedFeatureIds = listOf("calc.calibrated", "calc.reverse_weight", "calc.cabochon", "calc.parcel"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "calc.cabochon",
+            displayName = "Cabochon Weight Estimator",
+            alternativeNames = listOf("Dome Stone Weight Calculator", "Cab Weight"),
+            description = "Estimate carat weight for round and oval cabochons and double cabochons using geometric dome models",
+            keywords = listOf("cabochon", "cab", "dome", "double cabochon", "star sapphire", "opal cabochon", "jade cabochon"),
+            synonyms = listOf("cabochon carat weight", "calculate cabochon"),
+            abbreviations = listOf("cab", "ct"),
+            professionalTerms = listOf("high dome", "low dome", "double cabochon"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Cabochon"),
+            relatedFeatureIds = listOf("calc.weight_estimator", "calc.calibrated"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "calc.calibrated",
+            displayName = "Calibrated Size & Weight",
+            alternativeNames = listOf("Calibrated Gemstone Sizes", "Standard MM to Carat Charts", "Commercial Size Reference"),
+            description = "Common calibrated millimeter sizes, published commercial weight tables & gemstone comparisons across 38 gemstones",
+            keywords = listOf("calibrated", "mm size", "8x6", "7x5", "6x4", "9x7", "10x8", "oval", "round", "octagon", "melee size", "standard size", "commercial weight"),
+            synonyms = listOf("mm to carat chart", "calibrated stone weights", "standard gem sizes", "compare gem weights"),
+            abbreviations = listOf("mm", "ct", "cal"),
+            professionalTerms = listOf("supplier tolerance", "commercial weight range", "faceted vs cabochon", "Anna Miller 1988"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("Calibrated"),
+            relatedFeatureIds = listOf("calc.weight_estimator", "calc.reverse_weight", "calc.parcel"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "calc.reverse_weight",
+            displayName = "Reverse Weight Calculator",
+            alternativeNames = listOf("Carat to MM Calculator", "Missing Dimension Solver"),
+            description = "Estimate expected L × W × D dimensions or solve a missing axis from target carat weight with proportion locks",
+            keywords = listOf("reverse weight", "carat to mm", "ct to mm", "missing dimension", "target weight", "find dimensions"),
+            synonyms = listOf("size of 1 carat stone", "mm for carat weight", "solve depth"),
+            abbreviations = listOf("ct", "mm", "L:W"),
+            professionalTerms = listOf("dimension lock", "depth percentage", "proportion reset"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("ReverseWeight"),
+            relatedFeatureIds = listOf("calc.weight_estimator", "calc.calibrated"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "calc.parcel",
+            displayName = "Melee and Parcel Calculator",
+            alternativeNames = listOf("Parcel Weight & Stone Count", "Matched Pair Calculator"),
+            description = "Calculate total carat weight across stone groups, matched pairs, or estimate stone count from parcel weight",
+            keywords = listOf("melee", "parcel", "stone count", "matched pair", "pavé total", "lot weight", "total carat weight"),
+            synonyms = listOf("how many melee stones", "parcel total", "count stones by weight"),
+            abbreviations = listOf("tcw", "ctw", "ct"),
+            professionalTerms = listOf("matched pair", "multi-group parcel", "sieve melee"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Parcel"),
+            relatedFeatureIds = listOf("calc.calibrated", "calc.weight_estimator", "lab.pearl.strand"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
+        // ── Scientific & Practical Calculators ──────────────────────────────
+        RegisteredFeature(
+            id = "calc.specific_gravity",
+            displayName = "Specific Gravity Calculator",
+            alternativeNames = listOf("Hydrostatic Density Calculator", "SG Calculator"),
+            description = "Calculate hydrostatic specific gravity (weight in air vs water) and match against mineral & gem databases",
+            keywords = listOf("specific gravity", "density", "hydrostatic", "weight in air", "weight in water", "archimedes"),
+            synonyms = listOf("calculate density", "find sg", "measure specific gravity"),
+            abbreviations = listOf("SG", "g/cm³"),
+            professionalTerms = listOf("hydrostatic balance", "relative density"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Gravity"),
+            relatedFeatureIds = listOf("identify.gemology", "ref.gem_atlas", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.birefringence",
+            displayName = "Birefringence Calculator",
+            alternativeNames = listOf("Double Refraction Calculator", "DR Calculator"),
+            description = "Calculate birefringence (DR) from paired refractive index readings and look up matching optical materials",
+            keywords = listOf("birefringence", "double refraction", "refractometer", "ri difference", "optic sign"),
+            synonyms = listOf("calculate dr", "subtract ri"),
+            abbreviations = listOf("DR", "RI", "nε", "nω"),
+            professionalTerms = listOf("uniaxial", "biaxial", "anisotropic", "spot reading"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Birefringence"),
+            relatedFeatureIds = listOf("calc.ri_lookup", "calc.critical_angle", "identify.gemology"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.critical_angle",
+            displayName = "Critical Angle Calculator",
+            alternativeNames = listOf("Total Internal Reflection Calculator", "TIR Angle"),
+            description = "Calculate the critical angle for total internal reflection between a gemstone and air or immersion medium",
+            keywords = listOf("critical angle", "total internal reflection", "snell", "windowing", "pavilion angle", "optics"),
+            synonyms = listOf("calculate tir", "light return angle"),
+            abbreviations = listOf("TIR", "RI", "θc"),
+            professionalTerms = listOf("Snell's law", "boundary medium", "refractive index"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("CriticalAngle"),
+            relatedFeatureIds = listOf("calc.birefringence", "calc.ri_lookup"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.ring_size",
+            displayName = "Ring Size Converter",
+            alternativeNames = listOf("International Ring Size Chart", "US / UK / EU / Japan Ring Size"),
+            description = "Convert ring sizes across US/Canada, UK/Australia, EU/ISO, Japan/China, and inside diameter or circumference",
+            keywords = listOf("ring size", "finger size", "circumference", "inside diameter", "us to uk", "us to eu", "iso ring"),
+            synonyms = listOf("convert ring size", "ring size chart", "ring sizing"),
+            abbreviations = listOf("US", "UK", "EU", "ISO", "JP", "mm"),
+            professionalTerms = listOf("mandrel size", "inside diameter", "inside circumference"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("RingSize"),
+            relatedFeatureIds = listOf("calc.units", "calc.calibrated"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.formula",
+            displayName = "Molar Mass Calculator",
+            alternativeNames = listOf("Chemical Formula Analyzer", "Molecular Weight Calculator"),
+            description = "Parse mineral chemical formulas to compute molar mass and elemental weight percentages",
+            keywords = listOf("formula", "molar mass", "molecular weight", "chemistry", "composition", "elements", "stoichiometry"),
+            synonyms = listOf("analyze formula", "chemical weight percent", "al2o3"),
+            abbreviations = listOf("g/mol", "MW"),
+            professionalTerms = listOf("empirical formula", "elemental composition"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Formula"),
+            relatedFeatureIds = listOf("ref.periodic_table", "calc.units"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.units",
+            displayName = "Unit Converter",
+            alternativeNames = listOf("Gemological Unit Converter", "Carat / Gram / Grain / Troy Oz Converter"),
+            description = "Convert mass (ct, g, mg, troy oz, dwt, grains, momme), length (mm, in), density, and temperature",
+            keywords = listOf("unit converter", "convert units", "grams to carats", "troy ounce", "pennyweight", "dwt", "points", "grains", "millimeters to inches", "temperature"),
+            synonyms = listOf("convert weight", "ct to g", "mm to inches", "metal weight conversion"),
+            abbreviations = listOf("ct", "g", "mg", "dwt", "ozt", "gr", "mm", "in"),
+            professionalTerms = listOf("metric carat = 0.20 g", "troy ounce = 31.1035 g", "pennyweight"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("Units"),
+            relatedFeatureIds = listOf("lab.pearl.weight", "calc.ring_size", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
+        // ── Identification & Analysis ───────────────────────────────────────
+        RegisteredFeature(
+            id = "identify.gemology",
+            displayName = "Gemstone Identification (Gemology Mode)",
+            alternativeNames = listOf("Advanced Identification", "Identify a Gemstone", "Gem ID Engine"),
+            description = "Visual-first 7-section diagnostic identification engine matching color, RI, SG, hardness, spectrum, fluorescence & inclusions",
+            keywords = listOf("identify", "identification", "gem id", "unknown stone", "what stone", "match properties", "diagnostic", "ruby", "sapphire", "emerald"),
+            synonyms = listOf("identify a stone", "identify a gem", "find what gemstone this is"),
+            abbreviations = listOf("ID", "RI", "SG", "UV"),
+            professionalTerms = listOf("Strict vs Flexible matching", "optic character", "pleochroism", "Chelsea filter"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Identify(modeName = "Gemology"),
+            relatedFeatureIds = listOf("identify.mineralogy", "ref.gem_atlas", "calc.specific_gravity", "calc.ri_lookup"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "identify.quick",
+            displayName = "Quick Identification",
+            alternativeNames = listOf("Fast Stone Identification"),
+            description = "Streamlined identification mode prioritizing common visual and physical observations",
+            keywords = listOf("quick identify", "fast id", "basic observations"),
+            synonyms = listOf("simple stone id"),
+            abbreviations = listOf("ID"),
+            professionalTerms = listOf("common observations"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Identify(modeName = "Quick"),
+            parentFeatureId = "identify.gemology",
+            relatedFeatureIds = listOf("identify.gemology", "identify.mineralogy"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "identify.mineralogy",
+            displayName = "Mineral Identification (Mineralogy Mode)",
+            alternativeNames = listOf("Identify a Mineral Specimen"),
+            description = "Physical- and crystallographic-first identification mode tailored to mineral specimens (streak, cleavage, habit, luster, hardness)",
+            keywords = listOf("identify mineral", "mineralogy", "streak", "cleavage", "fracture", "crystal habit", "mohs", "specimen id"),
+            synonyms = listOf("what mineral is this", "rock identification"),
+            abbreviations = listOf("ID"),
+            professionalTerms = listOf("crystallographic system", "tenacity", "diaphaneity"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Identify(modeName = "Mineralogy"),
+            parentFeatureId = "identify.gemology",
+            relatedFeatureIds = listOf("identify.gemology", "ref.mohs", "ref.crystals"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "calc.ri_lookup",
+            displayName = "Refractive Index Lookup",
+            alternativeNames = listOf("RI Table Lookup", "Optical Candidate Finder"),
+            description = "Find candidate gemstones and minerals matching a measured refractive index reading and tolerance",
+            keywords = listOf("refractive index", "ri lookup", "refractometer reading", "optical lookup", "1.762", "1.544"),
+            synonyms = listOf("search by ri", "find gem by refractive index"),
+            abbreviations = listOf("RI", "n"),
+            professionalTerms = listOf("over the limit", "OTL", "spot reading"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Tool("Index"),
+            relatedFeatureIds = listOf("calc.birefringence", "ref.gem_atlas", "identify.gemology"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "calc.compare_minerals",
+            displayName = "Mineral Comparison",
+            alternativeNames = listOf("Compare Minerals Side by Side"),
+            description = "Compare up to four mineral profiles side by side across physical, optical, and chemical properties",
+            keywords = listOf("compare minerals", "side by side minerals", "mineral diff"),
+            synonyms = listOf("compare gems", "compare two minerals"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("side-by-side property matrix"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Tool("Compare"),
+            relatedFeatureIds = listOf("ref.gem_atlas", "identify.mineralogy"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+
+        // ── Scientific References & Atlases ─────────────────────────────────
+        RegisteredFeature(
+            id = "ref.gem_atlas",
+            displayName = "Gem Property Atlas",
+            alternativeNames = listOf("GIA Charts A & B", "Gemstone Property Table"),
+            description = "Searchable GIA Charts A & B property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
+            keywords = listOf("gem property atlas", "gia chart", "chart a", "chart b", "property table", "gemstone constants"),
+            synonyms = listOf("gemstone chart", "gemology table", "optical constants"),
+            abbreviations = listOf("GIA", "RI", "SG"),
+            professionalTerms = listOf("Chart A", "Chart B", "optic character", "pleochroism"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.GemPropertyAtlas,
+            relatedFeatureIds = listOf("identify.gemology", "calc.ri_lookup", "calc.specific_gravity"),
+            editionAvailability = EditionAvailability.PRIVATE_ONLY,
+        ),
+        RegisteredFeature(
+            id = "ref.cut_library",
+            displayName = "Diamond Shapes & Cuts",
+            alternativeNames = listOf("Diamond Cut Archive", "Antique & Historic Cuts", "Table Percentage Reference"),
+            description = "2,297 lossless vector diamond drawings across Common Cuts, Antique & Historic (Old Mine, Old European, Rose, Transitional) & Specialty Cuts with verified table %",
+            keywords = listOf("diamond shapes", "diamond cuts", "old mine", "old european", "transitional", "rose cut", "table cut", "single cut", "swiss cut", "asscher", "marquise", "cushion", "pear", "oval", "emerald cut", "princess", "briolette", "mazarin", "peruzzi", "table percentage", "antique cut"),
+            synonyms = listOf("antique diamond cuts", "historical cuts", "cut drawings", "facet diagrams"),
+            abbreviations = listOf("OMC", "OEC", "RBC", "T%"),
+            professionalTerms = listOf("Old Mine Cut", "Old European Cut", "Transitional Cut", "Double Rose", "Antique Cushion", "Crown view", "Pavilion view"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("CutLibrary"),
+            relatedFeatureIds = listOf("lab.fancy_diamond", "calc.calibrated", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "ref.color_lab",
+            displayName = "Hue, Tone and Saturation",
+            alternativeNames = listOf("ColorLab", "Gemstone Color Reference", "Optical Color Contexts"),
+            description = "Illustrative Hue, Tone & Saturation progressions with searchable local gemstone color & absorption/pleochroism library",
+            keywords = listOf("hue", "tone", "saturation", "color reference", "colorlab", "gemstone color", "pleochroism", "absorption"),
+            synonyms = listOf("color grading reference", "color wheel", "gem color"),
+            abbreviations = listOf("HTS"),
+            professionalTerms = listOf("hue", "tone", "saturation", "pleochroism", "dichroism"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("ColorReference"),
+            relatedFeatureIds = listOf("lab.fancy_diamond", "lab.pearl.color_shapes", "ref.dictionary"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "ref.dictionary",
+            displayName = "Gem & Mineral Dictionary",
+            alternativeNames = listOf("Gemological Glossary", "Scientific Terminology Dictionary"),
+            description = "Offline searchable dictionary of gemological & mineralogical terms, trade misnomers, treatments, elements, and citations",
+            keywords = listOf("dictionary", "glossary", "definition", "terminology", "meaning", "what does", "misnomer", "trade term"),
+            synonyms = listOf("look up term", "define term", "gem glossary"),
+            abbreviations = listOf("dict"),
+            professionalTerms = listOf("misnomer", "variety", "species", "inclusion", "fracture filling", "hallmark", "karat"),
+            category = FeatureCategory.DICTIONARY_TERMINOLOGY,
+            destination = UniversalDestination.Tool("Glossary"),
+            relatedFeatureIds = listOf("ref.optics", "lab.fancy_diamond", "lab.pearl"),
+            editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
+        ),
+        RegisteredFeature(
+            id = "ref.optics",
+            displayName = "Optical Properties Reference",
+            alternativeNames = listOf("Optical Terminology", "Gem Optics Glossary"),
+            description = "Focused offline reference of optical properties, refraction, dispersion, pleochroism, and phenomena terminology",
+            keywords = listOf("optical properties", "optics", "dispersion", "asterism", "chatoyancy", "adularescence", "labradorescence", "interference"),
+            synonyms = listOf("optical glossary", "light phenomena"),
+            abbreviations = listOf("RI", "DR"),
+            professionalTerms = listOf("isotropic", "anisotropic", "uniaxial", "biaxial", "play of color"),
+            category = FeatureCategory.DICTIONARY_TERMINOLOGY,
+            destination = UniversalDestination.Tool("Optics"),
+            relatedFeatureIds = listOf("calc.birefringence", "calc.critical_angle", "ref.dictionary"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.mohs",
+            displayName = "Mohs Hardness Scale",
+            alternativeNames = listOf("Hardness Scale 1–10", "Scratch Hardness Reference"),
+            description = "Interactive 10-step Mohs hardness scale linking reference minerals from Talc (1) to Diamond (10)",
+            keywords = listOf("mohs", "hardness", "scratch hardness", "talc", "corundum", "diamond", "quartz", "topaz"),
+            synonyms = listOf("hardness chart", "gem durability"),
+            abbreviations = listOf("H"),
+            professionalTerms = listOf("Mohs scale", "relative scratch resistance"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("Mohs"),
+            relatedFeatureIds = listOf("identify.mineralogy", "ref.crystals"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.periodic_table",
+            displayName = "Periodic Table of Elements",
+            alternativeNames = listOf("Elements & Chromophores", "118 Chemical Elements"),
+            description = "Browse all 118 elements, atomic weights, and discover minerals by chemical composition",
+            keywords = listOf("periodic table", "elements", "atomic weight", "chromophore", "chromium", "iron", "copper", "vanadium", "beryllium", "gold", "platinum"),
+            synonyms = listOf("chemistry table", "element lookup"),
+            abbreviations = listOf("Cr", "Fe", "Cu", "V", "Au", "Pt", "Ag"),
+            professionalTerms = listOf("transition metal chromophore", "atomic number"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("Elements"),
+            relatedFeatureIds = listOf("calc.formula", "ref.crystals"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.crystals",
+            displayName = "Crystal Systems",
+            alternativeNames = listOf("Crystallography & Unit Cells", "7 Crystal Systems"),
+            description = "Compare the seven crystal systems, axial relationships, symmetry, and linked mineral examples",
+            keywords = listOf("crystal systems", "crystallography", "cubic", "isometric", "hexagonal", "trigonal", "tetragonal", "orthorhombic", "monoclinic", "triclinic", "unit cell"),
+            synonyms = listOf("crystal shapes", "crystal symmetry"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("Bravais lattice", "axial angles", "isometric"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("Crystals"),
+            relatedFeatureIds = listOf("identify.mineralogy", "ref.mohs"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
+        // ── Creator Publications, Mind Maps & Beta Feedback ─────────────────
+        RegisteredFeature(
+            id = "pub.research",
+            displayName = "Research & Publications",
+            alternativeNames = listOf("Creator Publications", "Gemology Guides & Articles", "Trade Color Terms Article", "Jewelry History Timeline Article"),
+            description = "15 verified open-access publications by Farshid Roshanravan (Jewelry History Timeline, Trade Color Terms, Ruby/Sapphire/Emerald Guides, Provenance, Lab-Grown Diamonds)",
+            keywords = listOf("publications", "articles", "jewelry history", "pigeon blood", "royal blue", "padparadscha", "provenance", "emerald fillers", "ruby guide", "sapphire guide", "photography"),
+            synonyms = listOf("read publications", "farshid roshanravan articles", "trade color terms", "jewelry from the 1920s", "art deco"),
+            abbreviations = listOf("LGD"),
+            professionalTerms = listOf("Pigeon's Blood", "Royal Blue", "Cornflower Blue", "Jedi Spinel", "Paraíba"),
+            category = FeatureCategory.PUBLICATIONS,
+            destination = UniversalDestination.AboutTarget("ResearchPublications"),
+            relatedFeatureIds = listOf("pub.mind_maps", "ref.color_lab", "ref.dictionary"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "pub.mind_maps",
+            displayName = "Educational Mind Maps",
+            alternativeNames = listOf("Visual Knowledge Maps", "Jewelry History Mind Map"),
+            description = "11 verified visual mind maps & timelines covering jewelry history, trade color terms, ruby/sapphire/emerald evaluation & diamond strategy",
+            keywords = listOf("mind map", "mind maps", "knowledge map", "timeline", "diagram", "visual map"),
+            synonyms = listOf("concept map", "study map"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("Mermaid knowledge map"),
+            category = FeatureCategory.PUBLICATIONS,
+            destination = UniversalDestination.AboutTarget("EducationalMindMaps"),
+            relatedFeatureIds = listOf("pub.research"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "beta.feedback",
+            displayName = "Beta Testing & Feedback",
+            alternativeNames = listOf("Report Bug", "Scientific Correction", "Community Beta Feedback", "Telegram Beta"),
+            description = "Compose structured Technical Bug, Scientific Inaccuracy, Usability Issue, or Feature Suggestion reports offline",
+            keywords = listOf("beta", "feedback", "bug report", "report issue", "scientific correction", "suggestion", "telegram", "community beta"),
+            synonyms = listOf("submit feedback", "contact creator", "report mistake"),
+            abbreviations = listOf("QA"),
+            professionalTerms = listOf("Closed Beta", "Community Beta", "triage"),
+            category = FeatureCategory.BETA_FEEDBACK,
+            destination = UniversalDestination.AboutTarget("BetaFeedback"),
+            relatedFeatureIds = listOf("pub.research"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+    )
+
+    val byId: Map<String, RegisteredFeature> = allFeatures.associateBy(RegisteredFeature::id)
+
+    fun implementedFeatures(isPrivateEdition: Boolean): List<RegisteredFeature> =
+        allFeatures.filter { f ->
+            f.isImplemented && (isPrivateEdition || f.editionAvailability != EditionAvailability.PRIVATE_ONLY)
+        }
+
+    fun relatedFeatures(featureId: String, isPrivateEdition: Boolean): List<RegisteredFeature> {
+        val f = byId[featureId] ?: return emptyList()
+        return f.relatedFeatureIds.mapNotNull { byId[it] }.filter {
+            it.isImplemented && (isPrivateEdition || it.editionAvailability != EditionAvailability.PRIVATE_ONLY)
+        }
+    }
+}
+
+internal object UniversalSearchEngine {
+
+    private val DIMENSION_REGEX = Regex("""\b\d+(?:\.\d+)?\s*(?:x|×|by)\s*\d+(?:\.\d+)?(?:\s*(?:x|×|by)\s*\d+(?:\.\d+)?)?\b""", RegexOption.IGNORE_CASE)
+    private val SINGLE_MM_REGEX = Regex("""\b\d+(?:\.\d+)?\s*mm\b""", RegexOption.IGNORE_CASE)
+    private val FANCY_GRADE_REGEX = Regex("""\b(faint|very\s+light|light|fancy\s+light|fancy\s+intense|fancy\s+vivid|fancy\s+deep|fancy\s+dark|fancy)\b""", RegexOption.IGNORE_CASE)
+    private val FANCY_HUE_WORDS = listOf("pink", "blue", "yellow", "red", "green", "orange", "purple", "violet", "brown", "gray", "grey", "white", "black", "chameleon", "champagne", "cognac", "canary")
+    private val GEM_WEIGHT_WORDS = listOf("sapphire", "ruby", "emerald", "diamond", "aquamarine", "amethyst", "citrine", "topaz", "tourmaline", "spinel", "garnet", "tanzanite", "peridot", "opal", "morganite", "alexandrite", "zircon", "jade", "turquoise", "quartz")
+    private val IDENTIFY_COLORS = mapOf(
+        "blue" to "Blue",
+        "red" to "Red",
+        "green" to "Green",
+        "yellow" to "Yellow",
+        "pink" to "Pink",
+        "purple" to "Purple",
+        "violet" to "Violet",
+        "orange" to "Orange",
+        "brown" to "Brown",
+        "black" to "Black",
+        "white" to "White",
+        "colorless" to "Colorless",
+        "clear" to "Colorless",
+    )
+    private val STOP_WORDS = setOf("a", "an", "the", "of", "in", "on", "for", "to", "is", "are", "how", "what", "does", "do", "my", "me", "find", "show", "open", "stone", "gem", "gemstone")
+
+    fun normalize(raw: String): String {
+        val decomposed = Normalizer.normalize(raw.trim(), Normalizer.Form.NFD)
+        val noDiacritics = decomposed.replace(Regex("\\p{Mn}+"), "")
+        return noDiacritics.lowercase(Locale.US)
+            .replace('×', 'x')
+            .replace(Regex("""[^a-z0-9./+\-\s]"""), " ")
+            .replace(Regex("""\s+"""), " ")
+            .trim()
+    }
+
+    fun tokenize(normalized: String): List<String> =
+        normalized.split(' ').filter { it.isNotBlank() }
+
+    /**
+     * Bounded Optimal String Alignment (Damerau-Levenshtein) edit distance
+     * supporting single-character insertions, deletions, substitutions, and adjacent transpositions.
+     */
+    fun damerauLevenshtein(a: String, b: String): Int {
+        val m = a.length
+        val n = b.length
+        if (m == 0) return n
+        if (n == 0) return m
+        val d = Array(m + 1) { IntArray(n + 1) }
+        for (i in 0..m) d[i][0] = i
+        for (j in 0..n) d[0][j] = j
+        for (i in 1..m) {
+            for (j in 1..n) {
+                val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+                var best = min(min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + cost)
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+                    best = min(best, d[i - 2][j - 2] + 1)
+                }
+                d[i][j] = best
+            }
+        }
+        return d[m][n]
+    }
+
+    private fun maxTyposFor(tokenLength: Int): Int = when {
+        tokenLength >= 7 -> 2
+        tokenLength >= 4 -> 1
+        else -> 0
+    }
+
+    /**
+     * Evaluates registered implemented features against an offline user query,
+     * combining natural-language intent detection, exact/prefix/synonym/professional
+     * term matching, bounded Damerau-Levenshtein typo tolerance, and capped launch-frequency tie-breaks.
+     */
+    fun searchFeatures(
+        rawQuery: String,
+        isPrivateEdition: Boolean,
+        categoryFilter: FeatureCategory? = null,
+        launchCounts: Map<String, Int> = emptyMap(),
+        limit: Int = 12,
+    ): List<FeatureSearchHit> {
+        val norm = normalize(rawQuery)
+        if (norm.isEmpty()) return emptyList()
+        val tokens = tokenize(norm)
+        val meaningful = tokens.filterNot { it in STOP_WORDS }.ifEmpty { tokens }
+        val pool = FeatureRegistry.implementedFeatures(isPrivateEdition)
+            .filter { categoryFilter == null || it.category == categoryFilter }
+
+        val intentOverrides = detectIntents(rawQuery.trim(), norm, tokens, isPrivateEdition)
+        val hits = mutableListOf<FeatureSearchHit>()
+
+        for (feature in pool) {
+            var score = 0
+            var reason = ""
+            var resolvedDest = feature.destination
+
+            // 1. High-confidence natural-language intent match
+            intentOverrides[feature.id]?.let { (intentScore, intentReason, intentDest) ->
+                score += intentScore
+                reason = intentReason
+                resolvedDest = intentDest
+            }
+
+            val normName = normalize(feature.displayName)
+            val normAlts = feature.alternativeNames.map(::normalize)
+            val normAbbrs = feature.abbreviations.map(::normalize)
+            val normSyns = feature.synonyms.map(::normalize)
+            val normPro = feature.professionalTerms.map(::normalize)
+            val normKeys = feature.keywords.map(::normalize)
+            val normDesc = normalize(feature.description)
+
+            // 2. Exact name or abbreviation match
+            when {
+                normName == norm || normAlts.any { it == norm } || normAbbrs.any { it == norm } -> {
+                    score += 110
+                    if (reason.isEmpty()) reason = "Exact tool match"
+                }
+                normName.startsWith(norm) || normAlts.any { it.startsWith(norm) } -> {
+                    score += 80
+                    if (reason.isEmpty()) reason = "Title match"
+                }
+                normName.contains(norm) || normAlts.any { it.contains(norm) } -> {
+                    score += 65
+                    if (reason.isEmpty()) reason = "Title match"
+                }
+            }
+
+            // 3. Phrase matches in synonyms, keywords & professional terminology
+            if (normSyns.any { it == norm || it.contains(norm) || norm.contains(it) }) {
+                score += 65
+                if (reason.isEmpty()) reason = "Intent / synonym match"
+            }
+            if (normPro.any { it == norm || it.contains(norm) || (it.length >= 3 && norm.contains(it)) }) {
+                score += 55
+                if (reason.isEmpty()) reason = "Professional terminology"
+            }
+            if (normKeys.any { it == norm || (it.length >= 3 && norm.contains(it)) || it.contains(norm) }) {
+                score += 48
+                if (reason.isEmpty()) reason = "Keyword match"
+            }
+
+            // 4. Token-level scoring with bounded Damerau-Levenshtein typo tolerance
+            val vocabWords = buildSet {
+                addAll(tokenize(normName))
+                normAlts.forEach { addAll(tokenize(it)) }
+                normSyns.forEach { addAll(tokenize(it)) }
+                normKeys.forEach { addAll(tokenize(it)) }
+                normPro.forEach { addAll(tokenize(it)) }
+                addAll(normAbbrs)
+            }
+            var matchedTokens = 0
+            var typoMatched = false
+            for (tok in meaningful) {
+                if (tok.length < 2) continue
+                when {
+                    tok in vocabWords -> {
+                        matchedTokens++
+                        score += 22
+                    }
+                    vocabWords.any { it.startsWith(tok) && tok.length >= 3 } -> {
+                        matchedTokens++
+                        score += 16
+                    }
+                    normDesc.contains(tok) && tok.length >= 3 -> {
+                        matchedTokens++
+                        score += 10
+                    }
+                    else -> {
+                        val budget = maxTyposFor(tok.length)
+                        if (budget > 0) {
+                            val near = vocabWords.any { w ->
+                                kotlin.math.abs(w.length - tok.length) <= budget &&
+                                    damerauLevenshtein(tok, w) <= budget
+                            }
+                            if (near) {
+                                matchedTokens++
+                                typoMatched = true
+                                score += 14
+                            }
+                        }
+                    }
+                }
+            }
+            if (meaningful.size >= 2 && matchedTokens == meaningful.size) {
+                score += 24 // All query tokens covered
+            }
+            if (reason.isEmpty() && score > 0) {
+                reason = if (typoMatched) "Spelling-tolerant match" else "Relevant tool"
+            }
+
+            if (score > 0) {
+                // Capped local usage boost (never overrides exact/intent matches)
+                val freqBoost = min(8, (launchCounts[feature.id] ?: 0))
+                hits += FeatureSearchHit(
+                    feature = feature,
+                    score = score + freqBoost,
+                    matchReason = reason,
+                    resolvedDestination = resolvedDest,
+                )
+            }
+        }
+
+        return hits
+            .sortedWith(compareByDescending<FeatureSearchHit> { it.score }.thenBy { it.feature.displayName })
+            .take(limit)
+    }
+
+    private data class IntentHit(
+        val score: Int,
+        val reason: String,
+        val destination: UniversalDestination,
+    )
+
+    private fun detectIntents(
+        rawTrimmed: String,
+        norm: String,
+        tokens: List<String>,
+        isPrivateEdition: Boolean,
+    ): Map<String, IntentHit> {
+        val out = mutableMapOf<String, IntentHit>()
+
+        // 1. Calibrated millimeter dimension pattern: e.g. "8x6 oval sapphire", "7 by 5 emerald", "2.5 mm round ruby"
+        if (DIMENSION_REGEX.containsMatchIn(norm) || (SINGLE_MM_REGEX.containsMatchIn(norm) && !norm.contains("ring") && !norm.contains("strand") && !norm.contains("necklace"))) {
+            out["calc.calibrated"] = IntentHit(
+                score = 135,
+                reason = "Calibrated dimension query",
+                destination = UniversalDestination.Tool("Calibrated", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // 2. Pearl strand / necklace count or length: e.g. "How many pearls in a necklace"
+        if (norm.contains("pearl") && listOf("necklace", "strand", "how many", "count", "choker", "princess", "matinee", "opera", "rope", "collar", "graduated", "knotted").any { norm.contains(it) }) {
+            out["lab.pearl.strand"] = IntentHit(
+                score = 140,
+                reason = "Pearl strand calculation intent",
+                destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:strand", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // 3. Pearl weight / momme / grain intent
+        if ((norm.contains("pearl") && listOf("weight", "carat", "gram", "mass").any { norm.contains(it) }) ||
+            listOf("momme", "kan", "methgal", "pearl grain").any { norm.contains(it) }
+        ) {
+            out["lab.pearl.weight"] = IntentHit(
+                score = 130,
+                reason = "Pearl weight & mass unit intent",
+                destination = UniversalDestination.Tool("PearlLab", subtoolId = "subtool:weight", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // 4. Ring size conversion: e.g. "Convert ring size", "US 7 ring size"
+        if (norm.contains("ring") && listOf("size", "convert", "chart", "diameter", "circumference", "uk", "eu", "us", "iso", "japan").any { norm.contains(it) }) {
+            out["calc.ring_size"] = IntentHit(
+                score = 135,
+                reason = "Ring size conversion intent",
+                destination = UniversalDestination.Tool("RingSize"),
+            )
+        }
+
+        // 5. Gemstone weight calculation: e.g. "Calculate sapphire weight"
+        val matchedGem = GEM_WEIGHT_WORDS.firstOrNull { norm.contains(it) }
+        if (listOf("weight", "carat", "carats", "weigh").any { norm.contains(it) } &&
+            !norm.contains("pearl") && !norm.contains("reverse") && !norm.contains("parcel") && !norm.contains("melee")
+        ) {
+            if (norm.contains("cabochon") || "cab" in tokens) {
+                out["calc.cabochon"] = IntentHit(
+                    score = 132,
+                    reason = "Cabochon weight intent",
+                    destination = UniversalDestination.Tool("Cabochon", prefillQuery = matchedGem ?: ""),
+                )
+            } else if (!DIMENSION_REGEX.containsMatchIn(norm)) {
+                out["calc.weight_estimator"] = IntentHit(
+                    score = 132,
+                    reason = if (matchedGem != null) "Gemstone weight intent (${matchedGem.replaceFirstChar(Char::uppercase)})" else "Gemstone weight intent",
+                    destination = UniversalDestination.Tool("Carats", prefillQuery = matchedGem?.replaceFirstChar(Char::uppercase) ?: ""),
+                )
+            }
+        }
+
+        // 6. Specific gravity / density calculation: e.g. "Calculate density"
+        if (listOf("density", "specific gravity", "hydrostatic").any { norm.contains(it) } || "sg" in tokens) {
+            out["calc.specific_gravity"] = IntentHit(
+                score = 132,
+                reason = "Density / Specific Gravity intent",
+                destination = UniversalDestination.Tool("Gravity"),
+            )
+        }
+
+        // 7. Identify a stone / color intent: e.g. "Identify a blue stone"
+        if (listOf("identify", "identification", "what stone", "what gem", "what mineral", "unknown stone").any { norm.contains(it) }) {
+            val foundColor = IDENTIFY_COLORS.entries.firstOrNull { (k, _) -> k in tokens }?.value
+            val isMineralMode = norm.contains("mineral") || norm.contains("rock") || norm.contains("streak") || norm.contains("cleavage")
+            val targetId = if (isMineralMode) "identify.mineralogy" else "identify.gemology"
+            out[targetId] = IntentHit(
+                score = 136,
+                reason = if (foundColor != null) "Identify intent (Color: $foundColor)" else "Identification intent",
+                destination = UniversalDestination.Identify(
+                    modeName = if (isMineralMode) "Mineralogy" else "Gemology",
+                    prefillColor = foundColor,
+                ),
+            )
+        }
+
+        // 8. Fancy Color Diamond intent: e.g. "Fancy Vivid Pink", "slpP", "Type IIb"
+        if (FANCY_GRADE_REGEX.containsMatchIn(norm) && FANCY_HUE_WORDS.any { norm.contains(it) }) {
+            out["lab.fancy_diamond"] = IntentHit(
+                score = 138,
+                reason = "GIA fancy colored diamond description",
+                destination = UniversalDestination.Tool("FancyDiamondLab", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("slpp", "stpr", "gy/yg", "gemewizard").any { norm.contains(it) }) {
+            out["lab.fancy_diamond.interpreter"] = IntentHit(
+                score = 140,
+                reason = "Gemewizard shorthand intent",
+                destination = UniversalDestination.Tool("FancyDiamondLab", subtoolId = "subtool:interpreter", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // 9. Historical diamond cuts: e.g. "Old Mine", "OMC", "Old European", "Rose Cut"
+        if (listOf("old mine", "old european", "rose cut", "table cut", "single cut", "swiss cut", "mazarin", "peruzzi", "transitional cut", "antique cushion", "asscher").any { norm.contains(it) } ||
+            "omc" in tokens || "oec" in tokens
+        ) {
+            out["ref.cut_library"] = IntentHit(
+                score = 135,
+                reason = "Historical diamond cut lookup",
+                destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // 10. Honest implemented fallbacks for upcoming roadmap domains (never fake unimplemented tools!)
+        // Trade color terms -> implemented Research Publication ("Trade Color Terms") + ColorLab + Dictionary
+        if (listOf("pigeon blood", "pigeons blood", "royal blue", "cornflower", "padparadscha", "paraiba", "jedi spinel", "mandarin garnet", "santa maria").any { norm.contains(it) }) {
+            out["pub.research"] = IntentHit(
+                score = 115,
+                reason = "Implemented trade color publication",
+                destination = UniversalDestination.AboutTarget("ResearchPublications", prefillQuery = rawTrimmed),
+            )
+            out["ref.color_lab"] = IntentHit(
+                score = 92,
+                reason = "Color reference & contexts",
+                destination = UniversalDestination.Tool("ColorReference"),
+            )
+        }
+        // Historical jewelry eras (until v0.7.3 Jewelry History Atlas ships) -> implemented Timeline Publication & Cut Library
+        if (listOf("1920s", "art deco", "victorian", "georgian", "edwardian", "art nouveau", "jewelry history", "antique jewelry").any { norm.contains(it) }) {
+            out["pub.research"] = IntentHit(
+                score = 115,
+                reason = "Implemented Jewelry History Timeline publication",
+                destination = UniversalDestination.AboutTarget("ResearchPublications", prefillQuery = "Jewelry"),
+            )
+            if (isPrivateEdition) {
+                out["ref.cut_library"] = IntentHit(
+                    score = 90,
+                    reason = "Antique & Historic diamond cuts",
+                    destination = UniversalDestination.Tool("CutLibrary", prefillQuery = "Old"),
+                )
+            }
+        }
+        // Fineness / precious metal codes (until v0.8.3 Hallmark Lab ships) -> implemented Dictionary & Unit Converter
+        if (listOf("750", "585", "925", "950", "hallmark", "karat").any { it in tokens }) {
+            out["ref.dictionary"] = IntentHit(
+                score = 110,
+                reason = "Implemented terminology lookup",
+                destination = UniversalDestination.Tool("Glossary", prefillQuery = rawTrimmed),
+            )
+            out["calc.units"] = IntentHit(
+                score = 88,
+                reason = "Precious metal mass units",
+                destination = UniversalDestination.Tool("Units"),
+            )
+        }
+
+        return out
+    }
+}

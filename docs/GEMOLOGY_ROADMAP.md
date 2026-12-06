@@ -29,7 +29,7 @@ Gemology presents the Atlas first, followed by Identification, Fancy Color Diamo
 | 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement *(preserved recoverable checkpoint — Build 24)* |
 | 0.7.0 | **Fancy Color Diamond Laboratory** *(preserved recoverable checkpoint — Closed Beta, Build 25)* |
 | 0.7.1 | **Pearl Laboratory** *(delivered & CI-verified Closed Beta — Build 26)* |
-| 0.7.2 | **Laboratory Integration, Corrections, Scientific Refinement & Universal Tool Finder** *(centralized extensible `FeatureRegistry`, offline intent/synonym/typo-tolerant universal search across Discover/Gemology/Tools, cross-lab notebooks & Build 25–26 feedback polish)* |
+| 0.7.2 | **Laboratory Integration, Corrections, Scientific Refinement, Universal Tool Finder & Community Beta Infrastructure** *(delivered & verified — Closed & Community Beta, Build 27)* |
 | 0.7.3 | **Jewelry History Atlas & Historical Diamond Cut Evolution** *(Western periods/movements + 11 parallel global traditions from `jewelry-history-timeline` & verified sources, Mourning & Sentimental track, Important Houses foundation, integrated with `CutLibrary`)* |
 | 0.7.4 | **Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer** *(multi-period/composite evidence-based examination assistant with zero invented probability percentages + interactive Canvas graph & Tree/Outline explorer for owner's 12 Mermaid maps/timelines)* |
 | 0.7.5 | **Gemstone Trade Color Terminology Atlas** *(Pigeon's Blood, Royal Blue, Cornflower Blue, Kashmir Blue, Paraíba, Mandarin, Padparadscha, Santa Maria, Jedi, Neon, Peacock; commercial vs. scientific vs. historical vs. lab criteria; strictly zero RGB assignment or origin inference)* |

@@ -119,8 +119,9 @@ class CreatorPortfolioTest {
     }
 
     @Test fun aboutHubCoversAllApprovedSectionsIncludingDatabaseInfo() {
-        assertEquals(15, AboutSection.entries.size)
+        assertEquals(16, AboutSection.entries.size)
         assertTrue(AboutSection.ScientificDatabaseInfo in AboutSection.entries)
+        assertTrue(AboutSection.BetaFeedback in AboutSection.entries)
         assertTrue(AboutSection.entries.all { it.title.isNotBlank() && it.subtitle.isNotBlank() })
     }
 }

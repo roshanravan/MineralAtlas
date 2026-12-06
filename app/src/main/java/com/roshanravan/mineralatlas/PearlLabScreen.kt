@@ -65,30 +65,79 @@ private fun parsePearlColor(hex: String): Color =
     runCatching { Color(AndroidColor.parseColor(hex)) }.getOrDefault(Color(0xFFE0E0E0))
 
 @Composable
-internal fun PearlLabScreen(initialQuery: String = "") {
+internal fun PearlLabScreen(
+    initialQuery: String = "",
+    onOpenColorLab: () -> Unit = {},
+    onOpenUnitConverter: () -> Unit = {},
+) {
     val context = LocalContext.current
     val dataset = remember(context) { PearlStore.loadDataset(context) }
 
     var activeTab by rememberSaveable { mutableStateOf(PearlLabTab.Examine) }
+    var initialStrandSubMode by rememberSaveable { mutableStateOf(false) }
+    var initialEncyclopediaLens by rememberSaveable { mutableStateOf(PearlEncyclopediaLens.Species) }
+    var cleanedFilter by rememberSaveable { mutableStateOf("") }
     var savedExams by remember { mutableStateOf(PearlStore.loadExaminations(context)) }
 
     // Shared compare state so Examination tab can send any pearl directly to Compare
     var leftCompare by remember { mutableStateOf(PearlEngine.COMPARISON_PRESETS.first().second.first) }
     var rightCompare by remember { mutableStateOf(PearlEngine.COMPARISON_PRESETS.first().second.second) }
 
-    // Deep-link from Atlas Search
+    // Direct subtool & query deep-linking from Universal Tool Finder
     LaunchedEffect(initialQuery) {
-        val q = initialQuery.trim()
-        if (q.isEmpty()) return@LaunchedEffect
+        val raw = initialQuery.trim()
+        if (raw.isEmpty()) return@LaunchedEffect
+        val parts = raw.split('|', limit = 2)
+        val first = parts[0].trim()
+        val tail = parts.getOrNull(1)?.trim().orEmpty()
+        cleanedFilter = tail
+        when (first.lowercase()) {
+            "subtool:examine" -> { activeTab = PearlLabTab.Examine; return@LaunchedEffect }
+            "subtool:color", "subtool:shapes" -> { activeTab = PearlLabTab.ColorShapes; return@LaunchedEffect }
+            "subtool:weight" -> { initialStrandSubMode = false; activeTab = PearlLabTab.WeightStrand; return@LaunchedEffect }
+            "subtool:strand" -> { initialStrandSubMode = true; activeTab = PearlLabTab.WeightStrand; return@LaunchedEffect }
+            "subtool:compare" -> { activeTab = PearlLabTab.Compare; return@LaunchedEffect }
+            "subtool:encyclopedia", "subtool:species" -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.Species
+                activeTab = PearlLabTab.Encyclopedia
+                return@LaunchedEffect
+            }
+            "subtool:id" -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.IdTreatments
+                activeTab = PearlLabTab.Encyclopedia
+                return@LaunchedEffect
+            }
+            "subtool:terminology" -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.Terminology
+                activeTab = PearlLabTab.Encyclopedia
+                return@LaunchedEffect
+            }
+        }
+        val q = tail.ifEmpty { raw }
+        cleanedFilter = q
         when {
-            q.contains("strand", true) || q.contains("momme", true) || q.contains("weight", true) || q.contains("graduated", true) ->
+            q.contains("strand", true) || q.contains("necklace", true) || q.contains("graduated", true) -> {
+                initialStrandSubMode = true
                 activeTab = PearlLabTab.WeightStrand
+            }
+            q.contains("momme", true) || q.contains("weight", true) -> {
+                initialStrandSubMode = false
+                activeTab = PearlLabTab.WeightStrand
+            }
             dataset.findHue(q) != null || dataset.shapes.any { it.name.contains(q, true) } ->
                 activeTab = PearlLabTab.ColorShapes
-            dataset.species.any { it.commonType.contains(q, true) || it.scientificName.contains(q, true) } ||
-                dataset.treatmentsTesting.any { it.name.contains(q, true) } ||
-                dataset.terminology.any { it.term.contains(q, true) } ->
+            dataset.treatmentsTesting.any { it.name.contains(q, true) } -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.IdTreatments
                 activeTab = PearlLabTab.Encyclopedia
+            }
+            dataset.terminology.any { it.term.contains(q, true) } -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.Terminology
+                activeTab = PearlLabTab.Encyclopedia
+            }
+            dataset.species.any { it.commonType.contains(q, true) || it.scientificName.contains(q, true) } -> {
+                initialEncyclopediaLens = PearlEncyclopediaLens.Species
+                activeTab = PearlLabTab.Encyclopedia
+            }
         }
     }
 
@@ -119,9 +168,13 @@ internal fun PearlLabScreen(initialQuery: String = "") {
             )
             PearlLabTab.ColorShapes -> PearlColorAndShapesTab(
                 dataset = dataset,
-                initialQuery = initialQuery,
+                initialQuery = cleanedFilter,
             )
-            PearlLabTab.WeightStrand -> PearlWeightAndStrandTab(dataset = dataset)
+            PearlLabTab.WeightStrand -> PearlWeightAndStrandTab(
+                dataset = dataset,
+                initialStrandMode = initialStrandSubMode,
+                onOpenUnitConverter = onOpenUnitConverter,
+            )
             PearlLabTab.Compare -> PearlCompareTab(
                 dataset = dataset,
                 left = leftCompare,
@@ -131,7 +184,9 @@ internal fun PearlLabScreen(initialQuery: String = "") {
             )
             PearlLabTab.Encyclopedia -> PearlEncyclopediaTab(
                 dataset = dataset,
-                initialFilter = initialQuery,
+                initialFilter = cleanedFilter,
+                initialLens = initialEncyclopediaLens,
+                onOpenColorLab = onOpenColorLab,
             )
         }
     }
@@ -837,8 +892,13 @@ private fun PearlShapeDiagramCanvas(shapeName: String) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun PearlWeightAndStrandTab(dataset: PearlLabDataset) {
-    var showStrandCalc by rememberSaveable { mutableStateOf(false) }
+private fun PearlWeightAndStrandTab(
+    dataset: PearlLabDataset,
+    initialStrandMode: Boolean = false,
+    onOpenUnitConverter: () -> Unit = {},
+) {
+    var showStrandCalc by rememberSaveable { mutableStateOf(initialStrandMode) }
+    LaunchedEffect(initialStrandMode) { showStrandCalc = initialStrandMode }
 
     // Weight Estimator state
     var weightReverse by rememberSaveable { mutableStateOf(false) }
@@ -1408,9 +1468,16 @@ private fun PearlCompareCard(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun PearlEncyclopediaTab(dataset: PearlLabDataset, initialFilter: String) {
-    var lens by rememberSaveable { mutableStateOf(PearlEncyclopediaLens.Species) }
+private fun PearlEncyclopediaTab(
+    dataset: PearlLabDataset,
+    initialFilter: String,
+    initialLens: PearlEncyclopediaLens = PearlEncyclopediaLens.Species,
+    onOpenColorLab: () -> Unit = {},
+) {
+    var lens by rememberSaveable { mutableStateOf(initialLens) }
     var query by rememberSaveable { mutableStateOf(initialFilter) }
+    LaunchedEffect(initialLens) { lens = initialLens }
+    LaunchedEffect(initialFilter) { if (initialFilter.isNotBlank()) query = initialFilter }
     var waterFilter by rememberSaveable { mutableStateOf("All") }
     val q = query.trim()
 

@@ -8,7 +8,7 @@
 
 ## 1. Closed Beta Purpose & Confidentiality
 
-Thank you for participating in the **MineralAtlas v0.7.1 Closed Beta**. This testing phase evaluates scientific accuracy, the **Fancy Color Diamond Laboratory** (v0.7.0), the new **Pearl Laboratory** (v0.7.1), calibrated gemstone sizing workflows, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
+Thank you for participating in the **MineralAtlas v0.7.2 Closed & Community Beta**. This testing phase evaluates scientific accuracy, the new **Universal Tool Finder**, **Fancy Color Diamond Laboratory** (v0.7.0), **Pearl Laboratory** (v0.7.1), calibrated gemstone sizing workflows, offline **Beta Testing & Feedback**, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
 
 ### Edition Distinction & Strict Redistribution Policy
 
@@ -16,7 +16,7 @@ MineralAtlas is built in two distinct editions during development and Closed Bet
 
 | Edition | External Beta Suitability | Contents | Redistribution Rule |
 | --- | --- | --- | --- |
-| **Standard Edition** (`*-debug.apk`) | **Suitable for authorized external Closed Beta testers** | Full MineralAtlas software, offline calculators, redesigned 3-mode **Calibrated Size & Weight** (independently compiled factual catalog across 38 gemstones), independently authored dictionary fundamentals, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Distribute only to invited Closed Beta testers authorized by the project owner; do not upload to public app stores or public repositories. |
+| **Community Beta Edition** (`*-community-beta-debug.apk`) & **Standard Edition** (`*-debug.apk`) | **Suitable for authorized external Closed & Community Beta testers** | Full MineralAtlas software, **Universal Tool Finder**, offline calculators, redesigned 3-mode **Calibrated Size & Weight** (independently compiled factual catalog across 38 gemstones), Fancy Color Diamond & Pearl Laboratory public cores, independently authored dictionary fundamentals, offline **Beta Testing & Feedback**, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Distribute only to invited Beta testers authorized by the project owner (e.g., private Telegram Beta channel); do not upload to public app stores or public repositories. |
 | **Private Scientific Edition** (`*-private-debug.apk`) | **NOT suitable for external redistribution** (Project Owner internal review only) | Full MineralAtlas software plus restricted locally staged scientific projections (`science.sqlite`, `laboratories/diamonds.sqlite`, `laboratories/pearls.sqlite`, museum specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, historical Anna M. Miller 1988 appraisal tables, and the 2,297-drawing Diamond Shapes & Cuts archive) | **DO NOT redistribute externally, upload, mirror, share, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
 
 ---
@@ -44,7 +44,7 @@ MineralAtlas is built in two distinct editions during development and Closed Bet
 
 ---
 
-## 4. Comprehensive Closed Beta Testing Checklist (19 Areas)
+## 4. Comprehensive Closed & Community Beta Testing Checklist (21 Areas)
 
 Please test the areas relevant to your workflow in **Light**, **Dark**, and **AMOLED** themes (and with Airplane Mode enabled):
 
@@ -88,7 +88,7 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
     - Confirm normal screens contain **no** visible `"Source: ..."` lines, `"Sources & References"` sections, raw filenames, or inline page citations.
     - Tap the small contextual `ⓘ` icon across **Calibrated Size & Weight**, **Dictionary**, **Mineral Profiles**, **Atlas**, **Identify**, **Calculators**, **ColorLab**, and **Diamond Shapes & Cuts** to verify the compact offline **Reference Information** dialog displays complete provenance cleanly.
 13. **About Hub, Creator Profile & Research Portfolio**
-    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.7.1`), build number (`Build 26`), `Closed Beta`, edition label, confirmed contact email `roshanravan@gmail.com` in **Contact & Support**, and compact navigation rows for all 15 sections (including **Scientific Database Information** showing offline catalog coverage).
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.7.2`), build number (`Build 27`), `Closed Beta`, edition label (`Private Scientific Edition`, `Standard Edition`, or `Community Beta Edition`), confirmed contact email `roshanravan@gmail.com` in **Contact & Support**, and compact navigation rows for all 16 sections (including **Beta Testing & Feedback** and **Scientific Database Information**).
 18. **Fancy Color Diamond Laboratory (v0.7.0)**
     - Open **Gemology → Fancy Color Diamond Laboratory**: test tapping the 27-hue GIA color wheel and 5 special categories (`Pink`, `Brown`, `Gray`, `White`, `Black`), hue-specific valid grade chips, **GIA Description Builder** (including `"Unknown / Not examined"`, mounted grade ranges, and offline saved notebook), strictly separated **GIA vs. Gemewizard Shorthand Interpreter** (`slpP`, `stpR`, `GY/YG`), **Side-by-Side Compare** presets (*Hope vs. Blue Heart*, *Yellow vs. Blue Grade Space*), **Science & Types** (`13` causes of color, `IaA–IIb` diamond types, origin/treatment screening, commercial terminology), and (in Private Scientific Edition) **Studies & Icons** (`Blue n=462`, `Pink n=1,490`, `Yellow n=24,668`, `Chameleon n=39` charts + `22` notable colored diamonds).
 19. **Pearl Laboratory (New in v0.7.1)**
@@ -98,6 +98,11 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
       - **Weight & Strand:** test **Pearl Weight Estimator** across shapes, SG presets (Akoya, South Sea, Tahitian, Freshwater, Conch/Melo), units (`g`, `ct`, `grains`, `momme`, `kan`), forward & reverse solvers, individual vs. parcel, and **Estimated vs. Measured** labels; test **Professional Strand Calculator** for Uniform & Graduated strands, all 3 solve modes, knot spacing, clasp length, multi-strand (1–5), metric/imperial units, total estimated weight, and graphical Canvas necklace preview.
       - **Compare:** compare two pearls side by side across all 7 GIA Value Factors and verify **no composite numeric quality score** is invented.
       - **Encyclopedia & ID:** filter all **15 mollusk species** (including Pipi, Quahog, Pen Shell, Giant Clam, Conch, Abalone with CIBJO `(SC)` care alerts), review X-radiography / micro-CT / SSEF phase-contrast & darkfield / treatments / imitations, tap Dictionary cross-links on terminology terms, and verify contextual `ⓘ` provenance dialogs.
+20. **Universal Tool Finder (New in v0.7.2)**
+    - Open from **Discover**, **Gemology**, or **Tools**: verify zero-query state (**Quick Intent Suggestions**, **Recent Searches** + Clear History, **Frequently Used Tools**, **Pinned Tools**).
+    - Test natural-language intent & typo queries: `"8x6 oval sapphire"` (Calibrated Size & Weight prefilled), `"How many pearls in a necklace"` (Pearl Strand Calculator), `"Calculate sapphire weight"` (Weight Estimator prefilled Sapphire), `"Identify a blue stone"` (Gemology Identify prefilled Blue), `"Fancy Vivid Pink"` (Fancy Diamond Lab), `"Fancy slpP"` (Gemewizard Interpreter), `"Old Mine"` (Diamond Shapes & Cuts), `"Calculate density"` (SG Calculator), `"Convert ring size"`, `"birefringance"` (typo-tolerant match), and verify category filters + Related Tools chips.
+21. **Beta Testing & Feedback Interface (New in v0.7.2)**
+    - Open **Settings → Beta Testing & Feedback**: verify Edition & Redistribution notice, test switching between **Technical Bug**, **Scientific Inaccuracy** (confirm optional literature reference field appears), **Usability Issue**, and **Feature Suggestion**, and test **Copy report** + **Email creator**.
     - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
     - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
     - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
@@ -118,7 +123,7 @@ You can copy this pre-filled template directly inside **Settings → About Miner
 
 ```text
 === MineralAtlas Closed Beta Bug Report ===
-Application version: 0.7.1 (Build 26)
+Application version: 0.7.2 (Build 27)
 Application edition: <Private Scientific Edition / Standard Edition>
 Device: <Manufacturer Model>
 Android version: <Version> (API <SDK>)
