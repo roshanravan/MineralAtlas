@@ -8,16 +8,16 @@
 
 ## 1. Closed Beta Purpose & Confidentiality
 
-Thank you for participating in the **MineralAtlas v0.6.0 Closed Beta**. This testing phase evaluates scientific accuracy, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
+Thank you for participating in the **MineralAtlas v0.6.1 Closed Beta**. This testing phase evaluates scientific accuracy, calibrated gemstone sizing workflows, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
 
 ### Edition Distinction & Strict Redistribution Policy
 
-MineralAtlas is built in two distinct editions during development and Closed Beta:
+MineralAtlas is built in two distinct editions during development and Closed Beta. **Do not assume private scientific resources may be redistributed simply because testing is closed or noncommercial:**
 
-| Edition | Intended Audience | Contents | Redistribution Rule |
+| Edition | External Beta Suitability | Contents | Redistribution Rule |
 | --- | --- | --- | --- |
-| **Private Scientific Edition** (`*-private-debug.apk`) | Project owner and explicitly authorized trusted closed-beta testers only | Full MineralAtlas software plus locally staged private scientific projections (`science.sqlite`, specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, and the 2,351-record Diamond Shapes & Cutting Styles archive) | **DO NOT redistribute, upload, mirror, share publicly, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
-| **Standard Edition** (`*-debug.apk`) | Clean baseline verification and future public/open-source distribution | Full MineralAtlas software, offline calculators, independently authored dictionary fundamentals, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Do not redistribute pre-release Closed Beta APKs without explicit approval from the project owner. |
+| **Standard Edition** (`*-debug.apk`) | **Suitable for authorized external Closed Beta testers** | Full MineralAtlas software, offline calculators, redesigned 3-mode **Calibrated Size & Weight** (independently compiled factual catalog across 38 gemstones), independently authored dictionary fundamentals, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Distribute only to invited Closed Beta testers authorized by the project owner; do not upload to public app stores or public repositories. |
+| **Private Scientific Edition** (`*-private-debug.apk`) | **NOT suitable for external redistribution** (Project Owner internal review only) | Full MineralAtlas software plus restricted locally staged scientific projections (`science.sqlite`, museum specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, historical Anna M. Miller 1988 appraisal tables, and the 2,297-drawing Diamond Shapes & Cuts archive) | **DO NOT redistribute externally, upload, mirror, share, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
 
 ---
 
@@ -58,32 +58,37 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
 3. **Mineral Photographs & Full-Screen Viewer**
    - Open specimen photographs (private edition), test pinch-to-zoom and panning, and verify missing photos cleanly display the MineralAtlas crystal-cluster emblem.
 4. **Offline Scientific Identification Engine**
-   - Test **Quick**, **Gemology**, and **Mineralogy** modes; verify mode-specific headings, collapsible section persistence across restart, color/streak swatches, Strict vs. Flexible toggles, and weighted agreement explanations.
+   - Confirm `Catalog coverage` does **not** appear in **Quick**, **Gemology**, or **Mineralogy** modes.
+   - Test **Gemology** mode: verify **Visual observations** appears 1st (expanded by default on fresh installs), followed by **Optical properties** (2nd), **Physical properties** (3rd), **Spectroscopic properties** (4th), **Fluorescence** (5th), **Microscopic observations** (6th), and **Crystallographic properties** (7th), with **Find Matching Gemstones** at the bottom.
+   - Verify **Quick** mode prioritizes **Common observations**, **Mineralogy** mode preserves **Physical and crystallographic properties** first, collapsible section states persist across restart, color/streak swatches and Strict/Flexible toggles work, and saved sessions remain compatible.
    - Try controlled cases (e.g., Ruby: Red, RI 1.762–1.770, Uniaxial Negative, SG 4.00, Mohs 9; Emerald; Quartz; Diamond) and confirm Corundum/Ruby, Beryl/Emerald, Quartz, and Diamond rank sensibly.
 5. **Gem Property Atlas (Private Edition)**
    - Search and filter by RI, SG, Hardness, Optical Character, and Color; switch between card and pinned-column table views; verify handoffs to Mineral Profile, Identify, and SG Calculator.
-6. **Gemstone Weight & Dimensions Estimator**
-   - Test **Forward**, **Reverse**, **Cabochon**, and **Calibrated** modes.
-   - In **Reverse**, test overall (`L × W × D`) and single-axis solving with target-weight and dimension locks, editable `L:W` ratio and depth %, reset proportions, diamond-safe SG handling, up to 4 pinned material comparisons, and forward-consistency verification.
-   - Confirm outline measurement schematics (`Length/Diameter`, `Width`, `Total Depth`) and copied summary formatting.
+6. **Gemstone Weight Estimator & Calibrated Size & Weight (Redesigned in v0.6.1)**
+   - Test **Calibrated Size & Weight** across all three modes:
+     - **Common Sizes:** test natural-language queries (`sapphire oval 8x6`, `emerald 7 by 5`, `ruby round 2.5 mm`, `oval sapphire cabochon`, `emerald octagon 8×6`, `diamond melee 1.5 mm`), gemstone/shape/cutting-type/size-class filters, custom matching tolerances (`±0.1 mm` / `±0.2 mm`), conflict flags (`8×6` Oval Ruby/Sapphire `1.55–1.65 ct`, `8×6` Oval Emerald `1.00–1.26 ct`), detail dialog with adjustable depth %, and direct transfers into **Weight Estimator**, **Reverse Weight**, **Melee & Parcel**, and **Compare Gems**.
+     - **Published Tables:** verify clear separation of Historical Appraisal vs. Contemporary Commercial tables and Faceted vs. Cabochon cuts, clean singular/plural counts (`1 reference result` / `N reference results`), hidden `Previous`/`Next` when unnecessary, and zero irrelevant drawing links.
+     - **Compare Gems:** test `8×6 mm` Oval Faceted across multiple gemstones in both **Published Commercial** and **Scientific Calculated** modes.
+   - Test **Forward**, **Reverse**, and **Cabochon** weight estimators, outline measurement schematics, and copied summary formatting.
 7. **Laboratory & Practical Calculators**
-   - Verify **Specific Gravity (Hydrostatic)**, **Birefringence**, **Critical Angle**, **Melee & Parcel Estimator**, and **International Ring Size Converter** calculations, tolerances, handoffs, and copy actions.
+   - Verify **Specific Gravity**, **Birefringence**, **Critical Angle**, **Melee & Parcel** (single stone, matched pair `× 2`, multi-group parcel total, and approximate stone count from parcel weight), and **Ring Size Converter**.
 8. **General Reference Tools**
    - Test **Unit Converter**, **Chemical Formula Analyzer**, **Mohs Hardness Scale**, **Periodic Table**, **Crystal Systems**, and **Mineral Comparison** (up to 4 minerals).
 9. **Hue, Tone & Saturation (ColorLab) & Optical Spectrum**
    - Test the general Hue/Tone/Saturation selector and the optional local gemstone color library (`Common gemstones` filter vs. `All`).
    - Verify **Optical Spectrum** absorption/transmission display and wavelength entry.
-10. **Diamond Shapes & Cutting Styles**
-    - Confirm **Common Shapes** opens by default (`Primary common (20)` and `All classic & specialty (50)`) with crisp transparent multi-view cards and working **Technical variations** links.
-    - Switch to **Advanced Archive** (`2,301` records): verify clean shape/view/technical display names (no raw filenames), primary-shape-first **Grouped** view, **Table %** display/filters/sorting/search (e.g. `Oval 67%`), sibling-view switcher, and **Compare with Table 53%** side-by-side comparison.
-    - Test native vector rendering across **Monochrome**, **Professional blue**, and **Bright cyan** styles, **Fine / Standard / Bold** stroke thickness, **Original** restore toggle, pinch-to-zoom/pan (`1x–6x`), favorites, and preference persistence across app restart.
+10. **Diamond Shapes & Cuts**
+    - Confirm all five browsing categories work cleanly: **All Cuts** (`2,297`), **Common Cuts** (`27` curated individual vector drawings including Old Mine Cut, Old European Cut, Transitional Cut, Antique Cushion, Rose Cut, Double Rose Cut, Single Cut, Swiss Cut, Table Cut, Square Emerald / Asscher-Style, Briolette), **Antique & Historic** (`164` drawings across `20` verified historical cutting styles), **Specialty Cuts** (`754`), and **Favorites** — with **zero** composite EPS sheets (Plate I/II, Technical Chart 1/2) anywhere in browsing, search, counts, or favorites.
+    - Test global search from **any** tab (including Common Cuts): search `"old"`, `"Old Mine"`, `"OMC"`, `"Old European"`, `"OEC"`, `"Transitional"`, `"Rose Cut"`, `"Double Rose"`, `"Single Cut"`, `"Swiss Cut"`, `"Table Cut"`, `"Antique Cushion"`, `"Mazarin"`, `"Peruzzi"`, `"Oval 67%"`. Verify search spans all `2,297` drawings, `"old"` returns Old Mine Cut alongside Old European, Transitional, Rose, and other historical cuts, and distinct historical styles do not conflate.
+    - Verify accurate style-specific variation counts (`Old Mine Cut variations (9)`, `Old European Cut variations (26)`, `Transitional Cut variations (23)`, `Round Brilliant variations (103)`, `Oval Brilliant variations (132)`, `Princess Cut (Square) variations (73)`, `Emerald Cut variations (62)`) are clearly distinguished from broader outline links (`Explore related round cuts (585)`, `Explore related cushion cuts (79)`).
+    - Verify clean labels (zero `WMF`, `EPS`, `lossless vector rendering`, `Other cuts`, or raw archive filenames in normal UI), Crown/Pavilion/Combined/Outline/Style/Table-% filters, side-by-side comparison, cyan/blue/monochrome line styles & thickness presets, and contextual `ⓘ` provenance dialogs.
 11. **Gem & Mineral Dictionary**
     - Search fundamental terms (`Diamond`, `Ruby`, `Emerald`, `Refractive index`, `Birefringence`, `Specific gravity`, `HPHT`, `CVD`, `Flux growth`, `Ballas`, `Oriental emerald`, `type locality`), spelling variants (`RI`, `lustre`, `aquamarne`), bookmarks, and mineral profile links.
-12. **Compact Source Attribution (`Source: <Title> ⓘ` / `Sources (N) ⓘ`)**
-    - Confirm there are **no** bulky expandable `"Sources & References"` sections cluttering normal screens.
-    - Tap `Source: ... ⓘ` and `Sources (N) ⓘ` across Dictionary, Mineral Profiles, Atlas, Identify, Calculators, ColorLab, and Diamond Shapes to confirm the compact **Source Information** dialog shows full bibliographic details cleanly without raw filenames or filesystem paths in normal UI.
+12. **Contextual Provenance Info Icons (`ⓘ`)**
+    - Confirm normal screens contain **no** visible `"Source: ..."` lines, `"Sources & References"` sections, raw filenames, or inline page citations.
+    - Tap the small contextual `ⓘ` icon across **Calibrated Size & Weight**, **Dictionary**, **Mineral Profiles**, **Atlas**, **Identify**, **Calculators**, **ColorLab**, and **Diamond Shapes & Cuts** to verify the compact offline **Reference Information** dialog displays complete provenance cleanly.
 13. **About Hub, Creator Profile & Research Portfolio**
-    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.0`), build number, `Closed Beta`, edition label, and compact navigation rows for all 14 sections.
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.1`), build number (`Build 24`), `Closed Beta`, edition label, and compact navigation rows for all 15 sections (including **Scientific Database Information** showing offline catalog coverage).
     - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
     - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
     - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
@@ -104,7 +109,7 @@ You can copy this pre-filled template directly inside **Settings → About Miner
 
 ```text
 === MineralAtlas Closed Beta Bug Report ===
-Application version: 0.6.0 (Build 21)
+Application version: 0.6.1 (Build 24)
 Application edition: <Private Scientific Edition / Standard Edition>
 Device: <Manufacturer Model>
 Android version: <Version> (API <SDK>)

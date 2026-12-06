@@ -11,10 +11,13 @@ internal enum class IdentifyMode(val heading: String, val action: String) {
     }
 }
 
+private val visual = listOf(Diagnostic.Color, Diagnostic.Transparency, Diagnostic.Pleochroism, Diagnostic.Luster)
 private val optical = listOf(Diagnostic.RefractiveIndex, Diagnostic.Birefringence, Diagnostic.Refraction,
     Diagnostic.OpticalCharacter, Diagnostic.OpticSign, Diagnostic.Dispersion)
-private val visual = listOf(Diagnostic.Color, Diagnostic.Transparency, Diagnostic.Pleochroism, Diagnostic.Luster)
+private val gemPhysical = listOf(Diagnostic.SpecificGravity, Diagnostic.Hardness, Diagnostic.Cleavage,
+    Diagnostic.Tenacity, Diagnostic.Streak)
 private val microscopy = listOf(Diagnostic.Magnification, Diagnostic.Doubling)
+private val crystallographic = listOf(Diagnostic.CrystalSystem, Diagnostic.Habit)
 private val mineral = listOf(Diagnostic.Hardness, Diagnostic.Streak, Diagnostic.Luster, Diagnostic.Cleavage,
     Diagnostic.Tenacity, Diagnostic.Habit, Diagnostic.CrystalSystem)
 
@@ -22,12 +25,13 @@ internal fun identifySections(mode: IdentifyMode): List<Pair<String, List<Diagno
     IdentifyMode.Quick -> listOf("Common observations" to listOf(Diagnostic.Color, Diagnostic.Transparency,
         Diagnostic.Luster, Diagnostic.Hardness, Diagnostic.SpecificGravity, Diagnostic.RefractiveIndex))
     IdentifyMode.Gemology -> listOf(
-        "Optical properties" to optical,
-        "Specific gravity" to listOf(Diagnostic.SpecificGravity),
         "Visual observations" to visual,
-        "Spectroscopy and fluorescence" to listOf(Diagnostic.Absorption, Diagnostic.Fluorescence),
+        "Optical properties" to optical,
+        "Physical properties" to gemPhysical,
+        "Spectroscopic properties" to listOf(Diagnostic.Absorption),
+        "Fluorescence" to listOf(Diagnostic.Fluorescence),
         "Microscopic observations" to microscopy,
-        "Physical and crystallographic properties" to mineral.filterNot { it in visual }
+        "Crystallographic properties" to crystallographic,
     )
     IdentifyMode.Mineralogy -> listOf(
         "Physical and crystallographic properties" to mineral,

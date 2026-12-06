@@ -78,10 +78,18 @@ class CutLibraryTest {
         val cuts = validateCutManifest(1, sampleEntries)
         assertEquals("Round", resolveCutSearchQuery("DiamondRound"))
         assertEquals("Emerald", resolveCutSearchQuery("Emerald"))
-        assertEquals("Old Cuts", resolveCutSearchQuery("OldEuropean"))
+        assertEquals("Old European Cut", resolveCutSearchQuery("OldEuropean"))
+        assertEquals("Old Mine Cut", resolveCutSearchQuery("OMC"))
+        assertEquals("Old Mine Cut", resolveCutSearchQuery("old mine"))
+        assertEquals("Old European Cut", resolveCutSearchQuery("OEC"))
+        assertEquals("Transitional Cut", resolveCutSearchQuery("transitional"))
+        assertEquals("Antique Cushion", resolveCutSearchQuery("antique cushion"))
+        assertEquals("Rose Cut", resolveCutSearchQuery("rose cut"))
+        assertEquals("Single Cut", resolveCutSearchQuery("single cut"))
+        assertEquals("Swiss Cut", resolveCutSearchQuery("swiss cut"))
+        assertEquals("Table Cut", resolveCutSearchQuery("table cut"))
         assertEquals(1, matchingCutReferences(cuts, "DiamondRound").size)
         assertEquals(1, matchingCutReferences(cuts, "Emerald").size)
-        assertEquals(1, matchingCutReferences(cuts, "OldEuropean").size)
         assertEquals(1, matchingCutReferences(cuts, "round brilliant").size)
         assertTrue(matchingCutReferences(cuts, "Girdle").isEmpty())
         assertTrue(matchingCutReferences(cuts, "   ").isEmpty())
@@ -169,7 +177,7 @@ class CutLibraryTest {
         assertEquals("sqbrill64", cutStemKey("SqBrill64Crn"))
         assertEquals(2, relatedCutViews(cuts, cuts[0]).size)
         assertEquals("Rectangle", resolveCutSearchQuery("rectangular"))
-        assertEquals("Emerald", resolveCutSearchQuery("Emerald cut"))
+        assertEquals("Emerald Cut", resolveCutSearchQuery("Emerald cut"))
         assertEquals("Round brilliant", sortCutGroupNames(listOf("Bead", "Round brilliant", "Emerald")).first())
 
         val rawGems = listOf(
@@ -284,5 +292,242 @@ class CutLibraryTest {
         assertFalse(formatCleanSourceLabel("Pocket Minerals SQLite").contains("SQLite"))
         assertFalse(formatCleanSourceLabel("science.sqlite").contains(".sqlite"))
         assertFalse(formatCleanSourceLabel("atlas.json").contains(".json"))
+    }
+
+    @Test fun historicalCutsDoNotConflateAndVariationCountsStayStyleSpecific() {
+        val omc = RawCutEntry(
+            id = "omc_1", name = "Mine1", family = "Cushion", style = "Historic",
+            aliases = listOf("Old Mine", "Old Mine Cut", "OMC", "Old Cut"),
+            group = "Old Cuts",
+            illustrations = listOf(RawCutIllustration("Combined", "Crown & Pavilion", "Diamond Cut Technical Archive", "omc_1.webp", "thumb_omc_1.webp")),
+            displayName = "Old Mine Cut — Crown & Pavilion",
+            cuttingStyle = "Old Mine Cut", classificationStatus = "verified", browseCategory = "historic",
+        )
+        val oec = RawCutEntry(
+            id = "oec_1", name = "Eur54L", family = "Round", style = "Historic",
+            aliases = listOf("Old European", "Old European Cut", "OEC", "Old Cut"),
+            group = "Old Cuts",
+            illustrations = listOf(RawCutIllustration("Combined", "Table 54%", "Diamond Cut Technical Archive", "oec_1.webp", "thumb_oec_1.webp")),
+            displayName = "Old European Cut — Crown & Pavilion · Table 54%",
+            tablePercent = 54, series = "Old European",
+            cuttingStyle = "Old European Cut", classificationStatus = "verified", browseCategory = "historic",
+        )
+        val tran = RawCutEntry(
+            id = "tran_1", name = "Tran58L", family = "Round", style = "Historic",
+            aliases = listOf("Transitional", "Transitional Cut", "Old Cut"),
+            group = "Old Cuts",
+            illustrations = listOf(RawCutIllustration("Combined", "Table 58%", "Diamond Cut Technical Archive", "tran_1.webp", "thumb_tran_1.webp")),
+            displayName = "Transitional Cut — Crown & Pavilion · Table 58%",
+            tablePercent = 58, series = "Transitional Round",
+            cuttingStyle = "Transitional Cut", classificationStatus = "verified", browseCategory = "historic",
+        )
+        val rose = RawCutEntry(
+            id = "rose_1", name = "Roshol1", family = "Round", style = "Historic",
+            aliases = listOf("Rose Cut", "Dutch Rose", "Old Cut"),
+            group = "Old Cuts",
+            illustrations = listOf(RawCutIllustration("Combined", "Crown & Pavilion", "Diamond Cut Technical Archive", "rose_1.webp", "thumb_rose_1.webp")),
+            displayName = "Dutch Rose Cut — Crown & Pavilion",
+            cuttingStyle = "Rose Cut", classificationStatus = "verified", browseCategory = "historic",
+        )
+        val dblRose = RawCutEntry(
+            id = "rose_2", name = "Rosdbl", family = "Round", style = "Historic",
+            aliases = listOf("Double Rose", "Double Rose Cut", "Rose Cut", "Old Cut"),
+            group = "Old Cuts",
+            illustrations = listOf(RawCutIllustration("Combined", "Crown & Pavilion", "Diamond Cut Technical Archive", "rose_2.webp", "thumb_rose_2.webp")),
+            displayName = "Double Rose Cut — Crown & Pavilion",
+            cuttingStyle = "Double Rose Cut", classificationStatus = "verified", browseCategory = "historic",
+        )
+        val genericRound = RawCutEntry(
+            id = "rd_generic", name = "Round75", family = "Round", style = "Other",
+            aliases = listOf("Round75", "Round"),
+            group = "Round",
+            illustrations = listOf(RawCutIllustration("Combined", "Crown & Pavilion", "Diamond Cut Technical Archive", "rd_generic.webp", "thumb_rd_generic.webp")),
+            displayName = "Round Cut — Crown & Pavilion · Variation 1",
+            cuttingStyle = null, classificationStatus = "unresolved", browseCategory = "standard",
+        )
+        val cuts = validateCutManifest(1, listOf(omc, oec, tran, rose, dblRose, genericRound))
+
+        // Distinct historical cutting styles are never treated as interchangeable synonyms
+        assertEquals(listOf("omc_1"), matchingCutReferences(cuts, "Old Mine").map { it.id })
+        assertEquals(listOf("omc_1"), matchingCutReferences(cuts, "OMC").map { it.id })
+        assertEquals(listOf("oec_1"), matchingCutReferences(cuts, "Old European").map { it.id })
+        assertEquals(listOf("oec_1"), matchingCutReferences(cuts, "OEC").map { it.id })
+        assertEquals(listOf("tran_1"), matchingCutReferences(cuts, "Transitional").map { it.id })
+        assertEquals(setOf("rose_1", "rose_2"), matchingCutReferences(cuts, "Rose Cut").map { it.id }.toSet())
+        assertEquals(listOf("rose_2"), matchingCutReferences(cuts, "Double Rose Cut").map { it.id })
+
+        // Partial search "old" returns ALL relevant historical cutting styles (including Old Mine Cut!)
+        val oldHits = matchingCutReferences(cuts, "old").map { it.id }.toSet()
+        assertTrue(oldHits.containsAll(setOf("omc_1", "oec_1", "tran_1", "rose_1", "rose_2")))
+        assertFalse(oldHits.contains("rd_generic"))
+
+        // Style-specific variation counts remain separate from broad outline-family counts
+        assertEquals(1, verifiedStyleVariations(cuts, "Old European Cut").size)
+        assertEquals(1, verifiedStyleVariations(cuts, "Old Mine Cut").size)
+        assertEquals(5, outlineFamilyReferences(cuts, Outline.Round).size)
+        assertEquals(1, outlineFamilyReferences(cuts, Outline.Cushion).size)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parseJvmJson(text: String): Any? {
+        var idx = 0
+        fun skipWs() { while (idx < text.length && text[idx].isWhitespace()) idx++ }
+        fun parseStr(): String {
+            idx++ // skip '"'
+            val sb = StringBuilder()
+            while (idx < text.length) {
+                val c = text[idx++]
+                if (c == '"') return sb.toString()
+                if (c == '\\') {
+                    when (val esc = text[idx++]) {
+                        '"', '\\', '/' -> sb.append(esc)
+                        'b' -> sb.append('\b')
+                        'f' -> sb.append('\u000C')
+                        'n' -> sb.append('\n')
+                        'r' -> sb.append('\r')
+                        't' -> sb.append('\t')
+                        'u' -> { sb.append(text.substring(idx, idx + 4).toInt(16).toChar()); idx += 4 }
+                        else -> sb.append(esc)
+                    }
+                } else sb.append(c)
+            }
+            error("Unterminated JSON string")
+        }
+        fun parseVal(): Any? {
+            skipWs()
+            return when (text[idx]) {
+                '{' -> {
+                    idx++
+                    val map = LinkedHashMap<String, Any?>()
+                    skipWs()
+                    if (text[idx] == '}') { idx++; return map }
+                    while (true) {
+                        skipWs()
+                        val k = parseStr()
+                        skipWs(); idx++ // ':'
+                        map[k] = parseVal()
+                        skipWs()
+                        if (text[idx] == ',') { idx++; continue }
+                        idx++; break
+                    }
+                    map
+                }
+                '[' -> {
+                    idx++
+                    val list = ArrayList<Any?>()
+                    skipWs()
+                    if (text[idx] == ']') { idx++; return list }
+                    while (true) {
+                        list.add(parseVal())
+                        skipWs()
+                        if (text[idx] == ',') { idx++; continue }
+                        idx++; break
+                    }
+                    list
+                }
+                '"' -> parseStr()
+                't' -> { idx += 4; true }
+                'f' -> { idx += 5; false }
+                'n' -> { idx += 4; null }
+                else -> {
+                    val start = idx
+                    while (idx < text.length && text[idx] in "-0123456789.eE+") idx++
+                    val num = text.substring(start, idx)
+                    if ('.' in num || 'e' in num || 'E' in num) num.toDouble() else num.toLong()
+                }
+            }
+        }
+        return parseVal()
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @Test fun liveLocalPrivateCutManifestPreservesAll2297IndividualDrawingsAndHistoricalCuts() {
+        val localManifest = java.io.File("../.local/private-v02/cuts/manifest.json")
+        if (!localManifest.isFile) return // Skipped cleanly in Standard CI builds without private assets
+        val root = parseJvmJson(localManifest.readText(Charsets.UTF_8)) as Map<String, Any?>
+        val rawCuts = (root["cuts"] as List<Map<String, Any?>>).map { item ->
+            val drawings = (item["illustrations"] as List<Map<String, Any?>>).map { d ->
+                RawCutIllustration(
+                    view = d["view"] as String,
+                    variant = (d["variant"] as? String).orEmpty(),
+                    source = d["source"] as String,
+                    file = d["file"] as String,
+                    thumbnail = d["thumbnail"] as? String,
+                )
+            }
+            RawCutEntry(
+                id = item["id"] as String,
+                name = item["name"] as String,
+                family = item["family"] as String,
+                style = item["style"] as String,
+                aliases = (item["aliases"] as? List<String>).orEmpty(),
+                group = (item["group"] as? String) ?: (item["family"] as String),
+                illustrations = drawings,
+                displayName = (item["displayName"] as? String) ?: (item["name"] as String),
+                tablePercent = (item["tablePercent"] as? Number)?.toInt(),
+                series = item["series"] as? String,
+                tier = (item["tier"] as? String) ?: "advanced",
+                commonRank = (item["commonRank"] as? Number)?.toInt() ?: Int.MAX_VALUE,
+                commonLabel = item["commonLabel"] as? String,
+                relatedQuery = item["relatedQuery"] as? String,
+                hasVector = (item["hasVector"] as? Boolean) ?: false,
+                originalFilename = item["originalFilename"] as? String,
+                cuttingStyle = item["cuttingStyle"] as? String,
+                classificationStatus = (item["classificationStatus"] as? String) ?: "unresolved",
+                browseCategory = (item["browseCategory"] as? String) ?: "standard",
+            )
+        }
+        val cuts = validateCutManifest((root["schema"] as Number).toInt(), rawCuts)
+        assertEquals(2297, cuts.size)
+        assertTrue(cuts.none { it.originalFilename.orEmpty().lowercase().contains(".eps") })
+        assertTrue(cuts.all { it.hasVector })
+        assertEquals(27, cuts.count { it.isCommonTier })
+        assertEquals(164, cuts.count { it.browseCategory == "historic" })
+
+        // Exact verified cutting-style counts (never inflated by outline families)
+        assertEquals(9, verifiedStyleVariations(cuts, "Old Mine Cut").size)
+        assertEquals(26, verifiedStyleVariations(cuts, "Old European Cut").size)
+        assertEquals(23, verifiedStyleVariations(cuts, "Transitional Cut").size)
+        assertEquals(6, verifiedStyleVariations(cuts, "Antique Cushion").size)
+        assertEquals(39, verifiedStyleVariations(cuts, "Rose Cut").size)
+        assertEquals(1, verifiedStyleVariations(cuts, "Double Rose Cut").size)
+        assertEquals(6, verifiedStyleVariations(cuts, "Single Cut").size)
+        assertEquals(3, verifiedStyleVariations(cuts, "Swiss Cut").size)
+        assertEquals(6, verifiedStyleVariations(cuts, "Table Cut").size)
+        assertEquals(3, verifiedStyleVariations(cuts, "Mazarin Cut").size)
+        assertEquals(3, verifiedStyleVariations(cuts, "Peruzzi Cut").size)
+        assertEquals(3, verifiedStyleVariations(cuts, "Lisbon Cut").size)
+        assertEquals(3, verifiedStyleVariations(cuts, "Pendeloque Cut").size)
+        assertEquals(103, verifiedStyleVariations(cuts, "Round Brilliant").size)
+        assertEquals(132, verifiedStyleVariations(cuts, "Oval Brilliant").size)
+        assertEquals(73, verifiedStyleVariations(cuts, "Princess Cut (Square)").size)
+        assertEquals(62, verifiedStyleVariations(cuts, "Emerald Cut").size)
+
+        // Broad outline counts remain distinct from cutting-style variation counts
+        assertEquals(585, outlineFamilyReferences(cuts, Outline.Round).size)
+        assertEquals(212, outlineFamilyReferences(cuts, Outline.Oval).size)
+        assertEquals(257, outlineFamilyReferences(cuts, Outline.Square).size)
+        assertEquals(84, outlineFamilyReferences(cuts, Outline.Octagon).size)
+        assertEquals(79, outlineFamilyReferences(cuts, Outline.Cushion).size)
+
+        // End-to-end historical search & alias verification against real 2,297 manifest
+        assertEquals(9, matchingCutReferences(cuts, "Old Mine").size)
+        assertEquals(9, matchingCutReferences(cuts, "OMC").size)
+        assertEquals(26, matchingCutReferences(cuts, "Old European").size)
+        assertEquals(26, matchingCutReferences(cuts, "OEC").size)
+        assertEquals(23, matchingCutReferences(cuts, "Transitional").size)
+        assertEquals(40, matchingCutReferences(cuts, "Rose Cut").size)
+        assertEquals(6, matchingCutReferences(cuts, "Single Cut").size)
+        assertEquals(3, matchingCutReferences(cuts, "Swiss Cut").size)
+        assertEquals(6, matchingCutReferences(cuts, "Table Cut").size)
+        assertEquals(6, matchingCutReferences(cuts, "Antique Cushion").size)
+
+        val oldSearch = matchingCutReferences(cuts, "old")
+        val oldStyles = oldSearch.mapNotNull { it.cuttingStyle }.toSet()
+        assertTrue(oldStyles.containsAll(setOf(
+            "Old Mine Cut", "Old European Cut", "Transitional Cut", "Antique Cushion",
+            "Rose Cut", "Double Rose Cut", "Single Cut", "Swiss Cut", "Table Cut",
+            "Mazarin Cut", "Peruzzi Cut", "Lisbon Cut", "Pendeloque Cut",
+        )))
     }
 }

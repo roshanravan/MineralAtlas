@@ -1,6 +1,5 @@
 package com.roshanravan.mineralatlas
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -8,9 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 internal data class SourceReferenceDetail(
@@ -20,9 +17,13 @@ internal data class SourceReferenceDetail(
     val edition: String? = null,
     val year: String? = null,
     val pageOrChart: String? = null,
+    val sourceId: String? = null,
     val artworkId: String? = null,
     val technicalFilename: String? = null,
     val applicabilityNotes: String? = null,
+    val limitations: String? = null,
+    val sourceUrl: String? = null,
+    val licensingInfo: String? = null,
 ) {
     fun shortLabel(): String = title.trim().ifBlank { "Local Scientific Reference" }
 }
@@ -206,11 +207,12 @@ internal fun GemSource.toReferenceDetail(): SourceReferenceDetail {
     val parsed = parseSourceReference(title, authorOverride = author)
     return parsed.copy(
         year = parsed.year ?: date.takeIf(String::isNotBlank),
+        sourceUrl = url.takeIf(String::isNotBlank),
         applicabilityNotes = listOfNotNull(
             applies.takeIf(String::isNotBlank),
-            limitations.takeIf(String::isNotBlank),
             verification.takeIf(String::isNotBlank),
         ).joinToString(" · ").ifBlank { parsed.applicabilityNotes },
+        limitations = limitations.takeIf(String::isNotBlank),
     )
 }
 
@@ -223,43 +225,34 @@ internal fun DictionaryCitation.toReferenceDetail(): SourceReferenceDetail {
 }
 
 /**
- * Shared unobtrusive source attribution line:
- * - Single publication: "Source: Dictionary of Gems and Gemology ⓘ"
- * - Multiple publications: "Sources (3) ⓘ"
- * Tapping the line or info icon opens a compact offline bibliographic dialog.
+ * Shared unobtrusive contextual information icon for scientific provenance.
+ * Displays ONLY a small info icon in normal application interfaces (no visible source titles,
+ * publication names, filenames, or page numbers). Tapping opens a compact offline bibliographic
+ * dialog preserving complete internal provenance.
  */
 @Composable
-internal fun SourceAttributionLine(
+internal fun ContextualSourceInfoIcon(
     references: List<SourceReferenceDetail>,
     modifier: Modifier = Modifier,
+    contentDescription: String = "Scientific reference details",
 ) {
     val distinct = remember(references) {
-        references.distinctBy { "${it.title}|${it.authorOrInstitution}|${it.edition}|${it.year}|${it.pageOrChart}|${it.technicalFilename}|${it.artworkId}" }
+        references.filter { it.title.isNotBlank() }.distinctBy {
+            "${it.title}|${it.authorOrInstitution}|${it.edition}|${it.year}|${it.pageOrChart}|${it.sourceId}|${it.technicalFilename}|${it.artworkId}"
+        }
     }
-    val summary = remember(distinct) { formatCompactSourceSummary(distinct) }
-    if (summary.isBlank()) return
+    if (distinct.isEmpty()) return
     var showDialog by remember { mutableStateOf(false) }
 
-    Row(
-        modifier = modifier
-            .clickable(onClickLabel = "View bibliographic source details") { showDialog = true }
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    IconButton(
+        onClick = { showDialog = true },
+        modifier = modifier.size(36.dp),
     ) {
-        Text(
-            text = summary,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
-        )
         Icon(
             imageVector = Icons.Outlined.Info,
-            contentDescription = "Source details",
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(16.dp),
+            contentDescription = contentDescription,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
         )
     }
 
@@ -267,7 +260,7 @@ internal fun SourceAttributionLine(
         val uniqueCount = distinct.map { it.title }.distinct().size
         AlertDialog(
             onDismissRequest = { showDialog = false },
-            title = { Text(if (uniqueCount > 1) "Sources ($uniqueCount)" else "Source Information") },
+            title = { Text(if (uniqueCount > 1) "Reference Information ($uniqueCount)" else "Reference Information") },
             text = {
                 Column(
                     Modifier.verticalScroll(rememberScrollState()),
@@ -284,7 +277,19 @@ internal fun SourceAttributionLine(
     }
 }
 
-/** Backward-compatible entry point delegating to the compact single-line attribution standard. */
+/**
+ * Application-wide contextual provenance entry point. Renders only an unobtrusive info icon
+ * in normal interfaces and displays full bibliographic details in a compact dialog on tap.
+ */
+@Composable
+internal fun SourceAttributionLine(
+    references: List<SourceReferenceDetail>,
+    modifier: Modifier = Modifier,
+) {
+    ContextualSourceInfoIcon(references = references, modifier = modifier)
+}
+
+/** Backward-compatible entry point delegating to the unobtrusive contextual info icon standard. */
 @Composable
 internal fun SourceReferencesSection(
     references: List<SourceReferenceDetail>,
@@ -292,12 +297,12 @@ internal fun SourceReferencesSection(
     modifier: Modifier = Modifier,
     @Suppress("UNUSED_PARAMETER") initiallyExpanded: Boolean = false,
 ) {
-    SourceAttributionLine(references = references, modifier = modifier)
+    ContextualSourceInfoIcon(references = references, modifier = modifier)
 }
 
 @Composable
 internal fun SourceReferenceBlock(ref: SourceReferenceDetail) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(ref.title, style = MaterialTheme.typography.titleSmall)
         ref.authorOrInstitution?.takeIf(String::isNotBlank)?.let {
             Text("Author / Institution: $it", style = MaterialTheme.typography.bodySmall)
@@ -314,9 +319,19 @@ internal fun SourceReferenceBlock(ref: SourceReferenceDetail) {
             Text("Reference: $it", style = MaterialTheme.typography.bodySmall)
         }
         ref.applicabilityNotes?.takeIf(String::isNotBlank)?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Applicability: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        ref.limitations?.takeIf(String::isNotBlank)?.let {
+            Text("Limitations: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        ref.sourceUrl?.takeIf(String::isNotBlank)?.let {
+            Text("URL: $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        ref.licensingInfo?.takeIf(String::isNotBlank)?.let {
+            Text("Licensing: $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val tech = buildList {
+            ref.sourceId?.takeIf(String::isNotBlank)?.let { add("Source ID: $it") }
             ref.technicalFilename?.takeIf(String::isNotBlank)?.let { add("Archive record: $it") }
             ref.artworkId?.takeIf(String::isNotBlank)?.let { add("ID: ${it.take(22)}") }
         }

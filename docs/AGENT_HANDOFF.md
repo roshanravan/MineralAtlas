@@ -4,13 +4,27 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.6.0` Professional Gemology Core — **Closed Beta (Build 21**, `versionCode = 21`, `versionName = "0.6.0"`)
-- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review, Closed Beta distribution, and handback to Codex or continued cooperative work)
-- **Current branch:** `ag/professional-core-v060` (Draft PR #22: `https://github.com/roshanravan/MineralAtlas/pull/22`)
-- **Verified base commit:** `2ad117bef0b4b5e1d24ed37996c1340b1e64f092` (`codex/professional-laboratory-v054`, PR #21 — untouched)
+- **Current milestone:** `v0.6.1` Professional Calibrated Gemstone Reference & Interface Refinement — **Closed Beta (Build 24**, `versionCode = 24`, `versionName = "0.6.1"`)
+- **Active development agent:** Google Antigravity (temporary ownership while OpenAI Codex is unavailable; ready for owner physical-device review, external Standard Closed Beta distribution, and handback to Codex or continued cooperative work)
+- **Current branch:** `ag/calibrated-reference-v061` (stacked on verified v0.6.0 Build 21 commit `89ca3d5` on `ag/professional-core-v060`, Draft PR #22 untouched)
+- **Previous stacked bases:** `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 - **Pre-handoff checkpoint (local only, ignored):** `.local/checkpoints/codex-v060-pre-handoff/`
 
-## Completed tasks (v0.6.0 — Builds 17–21 Complete Core + Identity/Portfolio/Closed Beta)
+## Completed tasks (v0.6.1 — Build 24 Final Calibrated Reference, Diamond Artwork Preservation & Identification Refinement)
+
+- **Identification Interface Refinement (`IdentifyMode.kt`, `IdentificationScreen.kt`, `AboutHubScreens.kt`):**
+  - Removed `Catalog coverage` from all three Identification modes (**Quick**, **Gemology**, **Mineralogy**) and relocated offline dataset coverage summaries to **About MineralAtlas → Scientific Database Information**.
+  - Reorganized **Gemology** mode into the 7-section Visual-first sequence (**Visual observations** [expanded by default for new users], **Optical properties**, **Physical properties**, **Spectroscopic properties**, **Fluorescence**, **Microscopic observations**, **Crystallographic properties**) preserving all `21` properties without duplication and keeping **Quick** and **Mineralogy** mode-specific.
+- **Diamond Artwork Preservation & Classification Correction (`build_cut_artwork.py`, `CutLibrary.kt`, `CUT_GRAPHICS_MANIFEST.md`):**
+  - Preserved `100%` of all `2,297` individual WMF drawings (`2,301 − 4` excluded composite EPS reference sheets) with unchanged original facet geometry and stable asset IDs.
+  - Restored **Old Mine Cut** (`9` verified drawings in `Old Cuts/Mine/`) and `19` additional verified historical cutting styles (`164` drawings in **Antique & Historic**; Point Cut transparently documented as absent from individual WMF archive).
+  - Separated `cuttingStyle` (`1,414` verified), `shared_geometry` (`25`), and `unresolved` (`858`), corrected style-specific variation counts vs. explicit outline-family links (`Explore related round cuts (585)`), added **5** browsing categories (**All Cuts**, **Common Cuts** [`27`], **Antique & Historic**, **Specialty Cuts**, **Favorites**), unrestricted global search across all `2,297` drawings, and non-conflating historical search aliases (`OMC`, `OEC`, `Transitional`, `Rose Cut`, `Single Cut`, `Swiss Cut`, `Table Cut`, partial `"old"`).
+- **Calibrated Size & Weight Redesign (`CalibratedCatalog.kt`, `CalibratedSizeScreen.kt`, `build_calibrated_catalog.py`):**
+  - Researched and audited all 7 commercial/trade sources plus Anna M. Miller (1988) and GIA/Carmona (1998) ([CALIBRATED_GEMSTONE_RESEARCH.md](CALIBRATED_GEMSTONE_RESEARCH.md)), built deterministic factual catalog (`38` gemstones, `23` species, `1,301` gemstone-specific records, `87` flagged conflicts, `1,059` calculated configs via shared `WeightEstimator.kt`, `1,301` tolerance records), implemented 3 modes (**Common Sizes**, **Published Tables**, **Compare Gems**), and wired direct transfers into Forward/Cabochon Weight, Reverse Weight, and enhanced **Melee & Parcel**.
+- **Global Unobtrusive Contextual Provenance & UI Polish (`SourceAttribution.kt`, `ToolkitScreens.kt`, `ProfessionalScientificTools.kt`):**
+  - Replaced visible `"Source: ..."` lines globally with unobtrusive contextual `ⓘ` info icons opening a compact offline **Reference Information** dialog preserving all 12 internal provenance fields; shortened screen titles, fixed singular/plural counts, and hid unnecessary pagination controls.
+
+## Prior completed tasks (v0.6.0 — Builds 17–21)
 
 - Preserved Codex's uncommitted v0.6.0 work onto stacked branch `ag/professional-core-v060` without modifying `codex/professional-laboratory-v054` or PR #21.
 - **Official Identity, Branded Startup, First-Launch Welcome, About Hub & Closed Beta Readiness (Build 21):**
@@ -29,22 +43,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Owner physical-device acceptance & Closed Beta evaluation of Build 21 (`mineralatlas-0.6.0-build21-professional-core-private-debug.apk`) per [RELEASE_0.6.0.md](RELEASE_0.6.0.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
+- Owner physical-device acceptance of v0.6.1 Build 24 (`mineralatlas-0.6.1-build24-calibrated-reference-private-debug.apk` for owner internal testing; `mineralatlas-0.6.1-build24-calibrated-reference-debug.apk` suitable for authorized external Closed Beta testers) per [RELEASE_0.6.1.md](RELEASE_0.6.1.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
+- Re-run local API 36 emulator screenshots & Build 21 → Build 22 upgrade script once Windows host WHPX access (`hr=80070005`) is restored.
 - Owner confirmation for: (1) dedicated official MineralAtlas contact email (`ProjectContactConfig.confirmedEmail`), (2) verified public URL for `"Why LGDs Should Not Be Called a Luxury Item"` if published later, and (3) optional local exported mind-map image assets.
-- Explicit owner approval before merging stacked PRs (#1 through Draft PR #22), publishing publicly, or starting deferred milestone `v0.6.1`.
-- Ongoing scientific/editorial review of unresolved local audit rows: `73,391` dictionary rows (`24,467` distinct normalized keys), `4` missing/ambiguous GIA profiles + `51` compound/conditional GIA variety labels, and `24` genuinely ambiguous `Unknown` cut views + unverified archive cut names.
+- Explicit owner approval before merging stacked PRs (#1 through Draft PR #22 & v0.6.1 Draft PR), publishing publicly, or starting deferred milestone `v0.6.2`.
 
-## Verified test results (`ag/professional-core-v060`, Build 21)
+## Verified test results (`ag/calibrated-reference-v061`, Build 24)
 
-- **Python unit tests (`python -m unittest discover -s tools/science -v`):** `27 / 27` passed.
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `68 / 68` passed (including `CreatorPortfolioTest`).
+- **Python unit tests (`python -m unittest discover -s tools/science -v`):** `31 / 31` passed (including `test_calibrated_catalog.py` & expanded `test_cut_artwork.py`).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `75 / 75` passed (including `CalibratedCatalogTest`, `CreatorPortfolioTest`, `ProfessionalLaboratoryTest`, and `CutLibraryTest` with live validation of the 2,297-entry cut manifest).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–20 across Standard Build 21 (`12,267,261` bytes, SHA-256 `49a07184...0d36c5a`), Private Build 21 (`185,407,279` bytes, SHA-256 `ed53e08d...5e1f05eb`), and default `app/build/outputs/apk/debug/app-debug.apk`.
-- **Asset isolation & permissions:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` private assets in Standard Build 21 and `app-debug.apk`; `7,975` private assets in Private Build 21; `3` public creator assets in both.
-- **Emulator fresh-install & upgrade persistence (API 36, airplane mode):** Fresh install verified Branded Startup + one-time Welcome; Build 20 → Build 21 in-place upgrade skipped forced onboarding and preserved `atlas_personal`, `cut_artwork_favorites`, and `cut_artwork_prefs` across process restart.
-- **On-device `IdentificationVerification`:** Passed (`creatorPublicationsCount = 15`, `creatorMindMapsCount = 11`, `creatorSoftwareProjectsCount = 4`, `creatorPhotosVerified = true`, `installedVersionCode = 21`, `2,351` cuts, `810` table-%, `2,297` vectors, `117` enriched SGs, `243` clean color contexts, `127` Atlas rows, `4,422` candidates).
-- **Multi-theme visual inspection:** `15 / 15` screenshots verified across Light, Dark, and AMOLED themes.
-- **Dictionary regression:** Private **100.0%** (`47/47` mandatory, `5,445/5,445`, `0` incomplete); Standard **100.0%** (`47/47` mandatory, `487/487` valid / `318/318` entries, `0` incomplete, `6/6` fresh-install UI smoke, `0` baseline losses).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–23 across Standard Build 24 (`12,543,116` bytes), Private Build 24 (`183,007,126` bytes), and default `app/build/outputs/apk/debug/app-debug.apk`.
+- **Zero-EPS & Asset isolation:** Zero `INTERNET` / `ACCESS_NETWORK_STATE`; `0` composite EPS files in both APKs; `0` private assets in Standard Build 24 and `app-debug.apk`; `7,867` private assets (`4,596` cut files) in Private Build 24; `4` public assets (`calibrated_catalog.json` + 3 creator assets) in both.
+- **Built v0.6.1 APKs:** `.local/artifacts/mineralatlas-0.6.1-build24-calibrated-reference-{debug,private-debug}.apk` (preserving Builds 17–23 untouched).
 
 ## Scientific resource dependencies and local environment
 

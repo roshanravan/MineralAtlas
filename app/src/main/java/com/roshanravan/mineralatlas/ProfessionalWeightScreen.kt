@@ -63,8 +63,15 @@ private fun summary(fields: Map<WeightField, String>, cut: EstimatorCut, gem: Es
     }
 
 @Composable
-internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
-    cabochonOnly: Boolean, onCutReference: (EstimatorCut) -> Unit, header: @Composable ColumnScope.() -> Unit) {
+internal fun ProfessionalWeightTool(
+    repository: ScienceRepository,
+    onOpen: (Long) -> Unit,
+    cabochonOnly: Boolean,
+    onCutReference: (EstimatorCut) -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
+    incomingTransfer: CalibratedTransfer? = null,
+    onTransferHandled: () -> Unit = {},
+) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val baseCatalog = remember(resources) { resources.openRawResource(R.raw.estimator_gems_v1)
@@ -97,6 +104,24 @@ internal fun ProfessionalWeightTool(repository: ScienceRepository, onOpen: (Long
     fun save(item: SavedWeight) {
         history = listOf(item) + history.filterNot { it.id == item.id }
         storage.write(history)
+    }
+    LaunchedEffect(incomingTransfer, catalog) {
+        val tr = incomingTransfer ?: return@LaunchedEffect
+        val matched = catalog.firstOrNull { it.name.equals(tr.gemstoneName, true) }
+            ?: catalog.firstOrNull { tr.gemstoneName.contains(it.name, true) }
+        draft = Bundle().apply {
+            tr.estimatorCut?.let { putString(WeightField.Cut.name, it.name) }
+            if (matched != null) {
+                putString(WeightField.Gem.name, matched.name)
+                matched.sg?.let { putString(WeightField.Sg.name, decimal((it.low + it.high) / 2)) }
+            }
+            putString(WeightField.Length.name, formatMm(tr.lengthMm))
+            putString(WeightField.Width.name, formatMm(tr.widthMm))
+            tr.depthMm?.let { putString(WeightField.Depth.name, formatMm(it)) }
+            putString(WeightField.Notes.name, "From Calibrated Size & Weight · ${tr.summaryLabel}")
+        }
+        recordId = null
+        onTransferHandled()
     }
     BackHandler(page.isNotEmpty()) { page = "" }
     when (page) {

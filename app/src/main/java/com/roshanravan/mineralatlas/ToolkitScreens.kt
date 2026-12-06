@@ -32,13 +32,13 @@ internal enum class Toolkit(val label: String, val description: String) {
     Optics("Optical Properties", "Review optical properties and terminology"),
     Glossary("Gem & Mineral Dictionary", "Look up mineralogical and gemological terms"),
     Cabochon("Cabochon Weight Estimator", "Estimate supported round and oval domes"),
-    Calibrated("Calibrated Size and Weight Reference", "Find reported dimensions and weights"),
+    Calibrated("Calibrated Size & Weight", "Commercial calibrated sizes, published tables and gemstone comparisons"),
     ReverseWeight("Reverse Weight Calculator", "Estimate overall or missing dimensions from target carat weight"),
     Parcel("Melee and Parcel Calculator", "Total weight by stone count and group"),
     CriticalAngle("Critical Angle Calculator", "Calculate the angle for a boundary between two media"),
-    RingSize("International Ring Size Converter", "Look up regional sizes and inside dimensions"),
+    RingSize("Ring Size Converter", "Look up regional sizes and inside dimensions"),
     ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
-    CutLibrary("Diamond Shapes & Cutting Styles", "Common diamond shapes, technical WMF archive & table %")
+    CutLibrary("Diamond Shapes & Cuts", "Common diamond shapes, cutting styles, views and table percentages")
 }
 
 internal val laboratoryGroups = listOf(

@@ -107,20 +107,30 @@ class IdentificationVerification : Instrumentation() {
                 check(!preferencesContext.getSharedPreferences("identify_sections", 0).getBoolean("Gemology.Optical", true))
                 sectionPrefs.edit { clear() }
                 val cuts = loadCutManifest(targetContext)
-                val advancedCuts = cuts.filter { !it.isCommonTier }
                 val commonCuts = cuts.filter { it.isCommonTier }
-                check(advancedCuts.size == 2301) { "Expected 2301 advanced cut entries, got ${advancedCuts.size}" }
-                check(commonCuts.size == 50) { "Expected 50 EPS common/classic entries, got ${commonCuts.size}" }
-                check(commonCuts.count { it.isPrimaryCommon } == 20)
-                check(advancedCuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" })
-                check(advancedCuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
-                val tableAnnotated = advancedCuts.count { it.tablePercent != null }
+                check(cuts.size == 2297) { "Expected 2297 individual diamond drawings (zero composite EPS sheets), got ${cuts.size}" }
+                check(commonCuts.size == 27) { "Expected 27 curated common diamond cuts, got ${commonCuts.size}" }
+                check(cuts.count { it.browseCategory == "historic" } == 164)
+                check(verifiedStyleVariations(cuts, "Old Mine Cut").size == 9)
+                check(verifiedStyleVariations(cuts, "Old European Cut").size == 26)
+                check(verifiedStyleVariations(cuts, "Transitional Cut").size == 23)
+                check(verifiedStyleVariations(cuts, "Rose Cut").size == 39)
+                check(verifiedStyleVariations(cuts, "Single Cut").size == 6)
+                check(verifiedStyleVariations(cuts, "Swiss Cut").size == 3)
+                check(verifiedStyleVariations(cuts, "Table Cut").size == 6)
+                check(matchingCutReferences(cuts, "Old Mine").size == 9)
+                check(matchingCutReferences(cuts, "OMC").size == 9)
+                check(matchingCutReferences(cuts, "old").any { it.cuttingStyle == "Old Mine Cut" })
+                check(cuts.none { it.id.startsWith("eps_common_") || it.group.contains("EPS", true) || it.displayName.contains("Plate I", true) || it.displayName.contains("Technical Chart", true) })
+                check(cuts.none { it.group == "Unclassified EPS" || it.group == "Multiple source groups" || it.group == "Other cuts" })
+                check(cuts.count { it.illustrations.first().view == CutView.Unknown } == 24)
+                val tableAnnotated = cuts.count { it.tablePercent != null }
                 check(tableAnnotated == 810) { "Expected 810 table-% entries, got $tableAnnotated" }
-                val oval67 = requireNotNull(advancedCuts.firstOrNull { it.name.equals("Oval67Crn", true) })
+                val oval67 = requireNotNull(cuts.firstOrNull { it.name.equals("Oval67Crn", true) })
                 check(oval67.tablePercent == 67 && oval67.hasVector)
                 check(CutVectorStore.load(targetContext, oval67.id)?.polylines?.isNotEmpty() == true)
-                check(advancedCuts.firstOrNull { it.name.equals("SqBrill64Crn", true) }?.tablePercent == null)
-                check(advancedCuts.firstOrNull { it.name.equals("Cut107Crn", true) }?.tablePercent == null)
+                check(cuts.firstOrNull { it.name.equals("SqBrill64Crn", true) }?.tablePercent == null)
+                check(cuts.firstOrNull { it.name.equals("Cut107Crn", true) }?.tablePercent == null)
                 // Verify artwork presentation prefs persistence
                 CutPresentationPrefs.write(preferencesContext, CutPresentationState(CutRenderStyle.ProfessionalBlue, CutStrokePreset.Bold, false))
                 val savedPres = CutPresentationPrefs.read(preferencesContext)
@@ -167,7 +177,27 @@ class IdentificationVerification : Instrumentation() {
                 check(portraitBmp != null && portraitBmp.width == 480 && portraitBmp.height == 586)
                 check(fullBmp != null && fullBmp.width == 666 && fullBmp.height == 666)
                 val buildInfo = readInstalledBuildInfo(targetContext, true, repository.datasetVersion())
-                check(buildInfo.versionName == "0.6.0" && buildInfo.versionCode == 21L && buildInfo.status == "Closed Beta")
+                check(buildInfo.versionName == "0.6.1" && buildInfo.versionCode == 24L && buildInfo.status == "Closed Beta")
+                val gemSections = identifySections(IdentifyMode.Gemology)
+                check(gemSections.first().first == "Visual observations" && gemSections[1].first == "Optical properties")
+                check(gemSections.flatMap { it.second }.toSet() == Diagnostic.entries.toSet())
+                val calCatalog = requireNotNull(loadCalibratedCatalog(targetContext)) { "calibrated_catalog.json missing" }
+                check(calCatalog.gemstones.size == 38) { "Expected 38 calibrated gemstones, got ${calCatalog.gemstones.size}" }
+                check(calCatalog.records.size == 1301) { "Expected 1301 calibrated records, got ${calCatalog.records.size}" }
+                val calById = calCatalog.records.associateBy { it.id }
+                val calSaph8x6 = requireNotNull(calById["blue_sapphire__oval__oval_faceted__faceted__8x6"])
+                val calRuby8x6 = requireNotNull(calById["ruby__oval__oval_faceted__faceted__8x6"])
+                val calEm8x6 = requireNotNull(calById["emerald__oval__oval_faceted__faceted__8x6"])
+                val calEm7x5 = requireNotNull(calById["emerald__octagon__emerald_cut__faceted__7x5"])
+                val calRuby25 = requireNotNull(calById["ruby__round__round_brilliant__faceted__2.5x2.5"])
+                val calSaph15 = requireNotNull(calById["blue_sapphire__round__round_brilliant__faceted__1.5x1.5"])
+                val calSaphCab8x6 = requireNotNull(calById["blue_sapphire__oval__oval_cabochon__cabochon__8x6"])
+                check(calSaph8x6.conflictFlag && calRuby8x6.conflictFlag && calEm8x6.conflictFlag)
+                check(calEm8x6.publishedObservations.map { it.carats }.sorted() == listOf(1.0, 1.13, 1.26))
+                check(calEm7x5.toleranceMm != null && calRuby25.commercialCategory == CommercialSizeCategory.Melee)
+                check(calSaph15.commercialCategory == CommercialSizeCategory.Melee && calSaphCab8x6.cuttingType == CuttingType.Cabochon)
+                check(computeCalibratedEstimate(calSaph8x6) != null && computeCalibratedEstimate(calSaphCab8x6) != null)
+                check(computeCalibratedEstimate(requireNotNull(calById["emerald__marquise__marquise_faceted__faceted__8x4"])) == null)
                 prefs.edit { clear() }
                 JSONObject().put("rubyRank", gemology.indexOf(ruby) + 1).put("rubySpecies", ruby.record.species)
                     .put("corundumRank", gemology.indexOfFirst { it.record.mineral.name == "Corundum" } + 1)
@@ -176,12 +206,14 @@ class IdentificationVerification : Instrumentation() {
                     .put("pinPreferenceMigrationAndPersistence", true)
                     .put("newSharedPreferencesPersistence", true)
                     .put("cutManifestEntries", cuts.size)
-                    .put("cutAdvancedEntries", advancedCuts.size)
                     .put("cutCommonEntries", commonCuts.size)
                     .put("cutTablePercentEntries", tableAnnotated)
-                    .put("cutVectorEntries", advancedCuts.count { it.hasVector })
-                    .put("cutUnknownViewCount", advancedCuts.count { it.illustrations.first().view == CutView.Unknown })
-                    .put("cutGroupCount", advancedCuts.map { it.group }.distinct().size)
+                    .put("cutVectorEntries", cuts.count { it.hasVector })
+                    .put("cutUnknownViewCount", cuts.count { it.illustrations.first().view == CutView.Unknown })
+                    .put("cutGroupCount", cuts.map { it.group }.distinct().size)
+                    .put("calibratedGemstonesCount", calCatalog.gemstones.size)
+                    .put("calibratedRecordsCount", calCatalog.records.size)
+                    .put("calibratedConflictsCount", calCatalog.records.count { it.conflictFlag })
                     .put("cutPresentationPrefsVerified", true)
                     .put("cutRoundMatches", matchingCutReferences(cuts, "Round").size)
                     .put("cutEmeraldMatches", matchingCutReferences(cuts, "Emerald").size)

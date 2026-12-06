@@ -9,7 +9,7 @@
 3. Hue, Tone and Saturation Reference
 4. Gemstone Weight Estimator
 5. Cabochon Weight Estimator
-6. Calibrated Size and Weight Reference
+6. Calibrated Size & Weight (Common Calibrated Sizes, Published Weight References & Compare Gemstones)
 7. Reverse Weight Calculator
 8. Specific Gravity Calculator
 9. Birefringence
@@ -24,9 +24,10 @@ Gemology presents the Atlas first, followed by Identification and completed reso
 
 | Version | Scope |
 | --- | --- |
-| 0.6.1 | Comprehensive gemstone encyclopedia and comparison |
-| 0.6.2 | Treatments, enhancement codes, natural, synthetic and simulants |
-| 0.6.3 | Gemstone origins and optical phenomena |
+| 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement *(active authorized milestone — Closed Beta)* |
+| 0.6.2 | Comprehensive gemstone encyclopedia and comparison |
+| 0.6.3 | Treatments, enhancement codes, natural, synthetic and simulants |
+| 0.6.4 | Gemstone origins and optical phenomena |
 | 0.7.0 | Absorption Spectrum Atlas, UV Fluorescence Atlas and refractometer |
 | 0.7.1 | Diamond color, clarity and fancy color references |
 | 0.7.2 | Diamond proportions, cut reference, types and screening |

@@ -116,7 +116,36 @@ class ProfessionalLaboratoryTest {
         assertEquals(pins, pins.movePin(Toolkit.Gravity, -1))
         assertEquals(IdentifyMode.Mineralogy, IdentifyMode.fromSession("", true))
         assertEquals(IdentifyMode.Gemology, IdentifyMode.fromSession("Gemology", false))
-        assertEquals(Diagnostic.RefractiveIndex, identifySections(IdentifyMode.Gemology).first().second.first())
+        val gemSections = identifySections(IdentifyMode.Gemology)
+        assertEquals(
+            listOf(
+                "Visual observations",
+                "Optical properties",
+                "Physical properties",
+                "Spectroscopic properties",
+                "Fluorescence",
+                "Microscopic observations",
+                "Crystallographic properties",
+            ),
+            gemSections.map { it.first },
+        )
+        assertEquals(Diagnostic.Color, gemSections[0].second.first())
+        assertEquals(Diagnostic.RefractiveIndex, gemSections[1].second.first())
+        assertEquals(Diagnostic.SpecificGravity, gemSections[2].second.first())
+        // Verify all 21 diagnostic properties are preserved without removal or duplication
+        val allGemProps = gemSections.flatMap { it.second }
+        assertEquals(Diagnostic.entries.size, allGemProps.size)
+        assertEquals(Diagnostic.entries.toSet(), allGemProps.toSet())
+        // Mode-specific distinctness preserved for Quick and Mineralogy
+        assertEquals("Common observations", identifySections(IdentifyMode.Quick).first().first)
+        assertEquals(Diagnostic.Color, identifySections(IdentifyMode.Quick).first().second.first())
+        assertEquals("Physical and crystallographic properties", identifySections(IdentifyMode.Mineralogy).first().first)
         assertEquals(Diagnostic.Hardness, identifySections(IdentifyMode.Mineralogy).first().second.first())
+        val allMinProps = identifySections(IdentifyMode.Mineralogy).flatMap { it.second }
+        assertEquals(Diagnostic.entries.toSet(), allMinProps.toSet())
+        // Catalog coverage must not appear as an identification section in any mode
+        IdentifyMode.entries.forEach { m ->
+            assertTrue(identifySections(m).none { it.first.contains("coverage", ignoreCase = true) })
+        }
     }
 }

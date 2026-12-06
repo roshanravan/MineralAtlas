@@ -6,8 +6,8 @@
 
 MineralAtlas is an independent, offline-first scientific reference and professional gemological toolkit for Android (API 26+). Founded and created by **Farshid Roshanravan** (Owner of Rayan Gems Inc., New York, USA), MineralAtlas is the modern evolution of **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
 
-- **Current Status:** `v0.6.0` Professional Gemology Core (**Closed Beta** — private development)
-- **Key Documentation:** [v0.6.0 Release Notes](docs/RELEASE_0.6.0.md) · [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md) · [Scientific Toolkit](docs/TOOLKIT.md) · [Weight Estimator & Sources](docs/WEIGHT_ESTIMATOR.md) · [Diamond Cut Graphics](docs/CUT_GRAPHICS_MANIFEST.md)
+- **Current Status:** `v0.6.1` Professional Calibrated Gemstone Reference & Interface Refinement (**Closed Beta** — private development)
+- **Key Documentation:** [v0.6.1 Release Notes](docs/RELEASE_0.6.1.md) · [Calibrated Research Report](docs/CALIBRATED_GEMSTONE_RESEARCH.md) · [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md) · [Scientific Toolkit](docs/TOOLKIT.md) · [Weight Estimator & Sources](docs/WEIGHT_ESTIMATOR.md) · [Diamond Cut Graphics](docs/CUT_GRAPHICS_MANIFEST.md)
 
 ## Build and test
 

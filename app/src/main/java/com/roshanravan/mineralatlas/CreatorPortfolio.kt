@@ -149,7 +149,7 @@ internal fun readInstalledBuildInfo(context: Context, isPrivateEdition: Boolean,
     } catch (_: Exception) {
         null
     }
-    val vName = pkgInfo?.versionName?.takeIf(String::isNotBlank) ?: "0.6.0"
+    val vName = pkgInfo?.versionName?.takeIf(String::isNotBlank) ?: "0.6.1"
     val vCode = if (pkgInfo == null) 0L
     else if (Build.VERSION.SDK_INT >= 28) pkgInfo.longVersionCode
     else @Suppress("DEPRECATION") pkgInfo.versionCode.toLong()
