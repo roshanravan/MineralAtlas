@@ -11,7 +11,7 @@ Implement the current milestone in ROADMAP.md and record verified results in STA
 - **Tagline:** `Bridging gemological science, professional experience and technological innovation.`
 - **Identity:** Independent scientific software, offline-first architecture, and future open-source distribution (Apache 2.0 software license).
 - Preserve the existing application ID (`com.roshanravan.mineralatlas`) and approved MineralAtlas crystal-cluster logo.
-- Keep `ProjectContactConfig.confirmedEmail` unset (`null`) until the project owner explicitly confirms and authorizes a dedicated project email address. Never publish unverified credentials, personal email addresses, or fabricated publications/URLs.
+- Confirmed creator contact email (`ProjectContactConfig.confirmedEmail`): `roshanravan@gmail.com` (explicitly confirmed and authorized by the project owner for `v0.7.0` Build 25+). Never publish unverified credentials or fabricated publications/URLs. Preserve the existing legacy About Hub and Branded Startup splash screen.
 - Keep creator photography properly framed and EXIF-stripped in `app/src/main/assets/creator/` (original preserved locally in `.local/creator-assets/`). Never display the creator photograph on regular app launches.
 
 ## Governance, Milestones & Closed Beta Policy
@@ -26,7 +26,7 @@ Keep the application offline-first and separate reference data from future user 
 
 ## Closed Beta Testing & Distribution Policy
 
-- Current milestone status is **Closed Beta** (`v0.6.1`). Public release, Play Store submission, and open-source repository publication require explicit owner approval.
+- Current milestone status is **Closed Beta** (`v0.7.0` — Fancy Color Diamond Laboratory; `v0.6.1` Build 24 preserved as recoverable checkpoint). Public release, Play Store submission, and open-source repository publication require explicit owner approval.
 - Maintain strict separation between the **Private Scientific Edition** (trusted owner/internal builds only; contains restricted third-party scientific databases, museum photographs, historical appraisal tables, and the diamond cut archive — **never** redistribute externally even for closed or noncommercial testing) and the **Standard Edition** (clean, asset-free baseline with independently compiled factual calibrated catalog and zero restricted private assets — the only edition suitable for external Closed Beta distribution).
 - Keep zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions, zero analytics, zero telemetry, and zero automatic crash reporting. Provide only voluntary, non-sensitive diagnostic copy actions (`Copy version & device info`, `Copy bug report template`).
 - **Application-wide Source Attribution Standard:** Do not show dedicated `"Sources & References"` sections or visible `"Source: <title>"` lines, publication titles, raw filenames, or page numbers in ordinary UI. Use an unobtrusive contextual `ⓘ` info icon (`ContextualSourceInfoIcon`) opening a compact offline Reference Information dialog preserving all internal provenance metadata, while maintaining dedicated **Scientific Acknowledgments** and **Licenses & Copyright** sections in **About MineralAtlas**.

@@ -12,8 +12,8 @@ android {
         applicationId = "com.roshanravan.mineralatlas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 24
-        versionName = "0.6.1"
+        versionCode = 25
+        versionName = "0.7.0"
     }
 
     compileOptions {

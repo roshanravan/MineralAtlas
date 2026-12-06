@@ -17,22 +17,25 @@
 11. Melee and Parcel Calculator
 12. International Ring Size Converter
 13. Gemological Glossary
+14. Fancy Color Diamond Laboratory *(v0.7.0 — active authorized milestone)*
 
-Gemology presents the Atlas first, followed by Identification and completed resources under Color Reference, Weight and Dimensions, Optical Calculations, Professional Tools, and Gemological Glossary. A category appears when a usable feature is available. Discover retains Collection. The five primary destinations are Discover, Explore, Identify, Gemology and Tools.
+Gemology presents the Atlas first, followed by Identification, Fancy Color Diamond Laboratory, and completed resources under Color Reference, Weight and Dimensions, Optical Calculations, Professional Tools, and Gemological Glossary. A category appears when a usable feature is available. Discover retains Collection. The five primary destinations are Discover, Explore, Identify, Gemology and Tools.
 
-## Provisional deferred roadmap
+## Revised milestone schedule (all previously approved commitments preserved)
 
 | Version | Scope |
 | --- | --- |
-| 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement *(active authorized milestone — Closed Beta)* |
-| 0.6.2 | Comprehensive gemstone encyclopedia and comparison |
-| 0.6.3 | Treatments, enhancement codes, natural, synthetic and simulants |
-| 0.6.4 | Gemstone origins and optical phenomena |
-| 0.7.0 | Absorption Spectrum Atlas, UV Fluorescence Atlas and refractometer |
-| 0.7.1 | Diamond color, clarity and fancy color references |
-| 0.7.2 | Diamond proportions, cut reference, types and screening |
-| 0.8.0 | Colored gemstone clarity, cutting quality and inclusion plotting |
-| 0.8.1 | Precious metal calculator and scientific unit converter enhancements |
+| 0.6.1 | Professional Calibrated Gemstone Reference & Interface Refinement *(preserved recoverable checkpoint — Build 24)* |
+| 0.7.0 | **Fancy Color Diamond Laboratory** *(active authorized milestone — Closed Beta, Build 25)* |
+| 0.7.1 | **Pearl Laboratory** *(enriched `pearls.sqlite` prepared concurrently during v0.7.0 extraction)* |
+| 0.7.2 | **Laboratory Integration and Scientific Refinement** *(cross-lab integration, saved laboratory notebooks & device-feedback polish)* |
+| 0.7.3 | Comprehensive gemstone encyclopedia and comparison *(rescheduled from 0.6.2)* |
+| 0.7.4 | Treatments, enhancement codes, natural, synthetic and simulants *(rescheduled from 0.6.3)* |
+| 0.7.5 | Gemstone origins and optical phenomena *(rescheduled from 0.6.4)* |
+| 0.8.0 | Absorption Spectrum Atlas, UV Fluorescence Atlas and refractometer *(rescheduled from 0.7.0)* |
+| 0.8.1 | Diamond color (D–Z), clarity, proportions, cut reference, types and screening expansion *(integrating and expanding prior 0.7.1–0.7.2 scope alongside v0.7.0 Fancy Color Diamond Lab)* |
+| 0.8.2 | Colored gemstone clarity, cutting quality and inclusion plotting *(rescheduled from 0.8.0)* |
+| 0.8.3 | Precious metal calculator and scientific unit converter enhancements *(rescheduled from 0.8.1)* |
 | 0.9.0 | Professional examination workbench |
 | 0.9.5 | Public release preparation |
 | 1.0.0 | Stable public release |

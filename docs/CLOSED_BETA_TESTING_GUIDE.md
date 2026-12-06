@@ -8,7 +8,7 @@
 
 ## 1. Closed Beta Purpose & Confidentiality
 
-Thank you for participating in the **MineralAtlas v0.6.1 Closed Beta**. This testing phase evaluates scientific accuracy, calibrated gemstone sizing workflows, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
+Thank you for participating in the **MineralAtlas v0.7.0 Closed Beta**. This testing phase evaluates scientific accuracy, the new **Fancy Color Diamond Laboratory**, calibrated gemstone sizing workflows, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
 
 ### Edition Distinction & Strict Redistribution Policy
 
@@ -17,7 +17,7 @@ MineralAtlas is built in two distinct editions during development and Closed Bet
 | Edition | External Beta Suitability | Contents | Redistribution Rule |
 | --- | --- | --- | --- |
 | **Standard Edition** (`*-debug.apk`) | **Suitable for authorized external Closed Beta testers** | Full MineralAtlas software, offline calculators, redesigned 3-mode **Calibrated Size & Weight** (independently compiled factual catalog across 38 gemstones), independently authored dictionary fundamentals, outline measurement schematics, and creator portfolio — **zero restricted third-party private assets** | Distribute only to invited Closed Beta testers authorized by the project owner; do not upload to public app stores or public repositories. |
-| **Private Scientific Edition** (`*-private-debug.apk`) | **NOT suitable for external redistribution** (Project Owner internal review only) | Full MineralAtlas software plus restricted locally staged scientific projections (`science.sqlite`, museum specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, historical Anna M. Miller 1988 appraisal tables, and the 2,297-drawing Diamond Shapes & Cuts archive) | **DO NOT redistribute externally, upload, mirror, share, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
+| **Private Scientific Edition** (`*-private-debug.apk`) | **NOT suitable for external redistribution** (Project Owner internal review only) | Full MineralAtlas software plus restricted locally staged scientific projections (`science.sqlite`, `laboratories/diamonds.sqlite` with G&G studies & 18 notable colored diamonds, museum specimen photographs/thumbnails, Gem Property Atlas, laboratory diagnostic evidence, historical Anna M. Miller 1988 appraisal tables, and the 2,297-drawing Diamond Shapes & Cuts archive) | **DO NOT redistribute externally, upload, mirror, share, or extract embedded datasets/artwork.** Restricted third-party references and museum assets are pending licensing review. |
 
 ---
 
@@ -88,7 +88,9 @@ Please test the areas relevant to your workflow in **Light**, **Dark**, and **AM
     - Confirm normal screens contain **no** visible `"Source: ..."` lines, `"Sources & References"` sections, raw filenames, or inline page citations.
     - Tap the small contextual `ⓘ` icon across **Calibrated Size & Weight**, **Dictionary**, **Mineral Profiles**, **Atlas**, **Identify**, **Calculators**, **ColorLab**, and **Diamond Shapes & Cuts** to verify the compact offline **Reference Information** dialog displays complete provenance cleanly.
 13. **About Hub, Creator Profile & Research Portfolio**
-    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.6.1`), build number (`Build 24`), `Closed Beta`, edition label, and compact navigation rows for all 15 sections (including **Scientific Database Information** showing offline catalog coverage).
+    - Navigate **Settings → About MineralAtlas**: confirm dynamic version (`0.7.0`), build number (`Build 25`), `Closed Beta`, edition label, confirmed contact email `roshanravan@gmail.com` in **Contact & Support**, and compact navigation rows for all 15 sections (including **Scientific Database Information** showing offline catalog coverage).
+18. **Fancy Color Diamond Laboratory (New in v0.7.0)**
+    - Open **Gemology → Fancy Color Diamond Laboratory**: test tapping the 27-hue GIA color wheel and 5 special categories (`Pink`, `Brown`, `Gray`, `White`, `Black`), hue-specific valid grade chips, **GIA Description Builder** (including `"Unknown / Not examined"`, mounted grade ranges, and offline saved notebook), strictly separated **GIA vs. Gemewizard Shorthand Interpreter** (`slpP`, `stpR`, `GY/YG`), **Side-by-Side Compare** presets (*Hope vs. Blue Heart*, *Yellow vs. Blue Grade Space*), **Science & Types** (`13` causes of color, `IaA–IIb` diamond types, origin/treatment screening, commercial terminology), and (in Private Scientific Edition) **Studies & Icons** (`Blue n=462`, `Pink n=1,490`, `Yellow n=24,668`, `Chameleon n=39` charts + `18` notable colored diamonds).
     - Open **About the Creator**: confirm waist-up portrait framing, tap to open full-screen pinch-to-zoom photograph, and review biography, expertise, and DDC/WFDB personal membership note.
     - Open **Research & Publications** and **Educational Mind Maps**: test offline search and category filtering, then verify external GitHub links open cleanly when online.
     - Review **Software & Technology Projects**, **Project History**, **Mission & Philosophy**, **Contact & Support**, **Open-Source Project**, **Scientific Acknowledgments**, **Licenses & Copyright**, **Privacy & Offline Architecture**, and **Version History**.
@@ -109,7 +111,7 @@ You can copy this pre-filled template directly inside **Settings → About Miner
 
 ```text
 === MineralAtlas Closed Beta Bug Report ===
-Application version: 0.6.1 (Build 24)
+Application version: 0.7.0 (Build 25)
 Application edition: <Private Scientific Edition / Standard Edition>
 Device: <Manufacturer Model>
 Android version: <Version> (API <SDK>)

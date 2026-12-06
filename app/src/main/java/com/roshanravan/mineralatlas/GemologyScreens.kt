@@ -47,11 +47,16 @@ internal fun GemologyHome(pins: List<Toolkit>, onPins: (List<Toolkit>) -> Unit,
                 supportingContent = { Text("Match measured properties against the mineral catalog") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Lens, Modifier.size(30.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.FancyDiamondLab) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Fancy Color Diamond Laboratory", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
+        }
         OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
         }
-        laboratoryGroups.filterNot { it.first == "Identification and analysis" }.forEach { (category, tools) ->
+        laboratoryGroups.filterNot { it.first == "Identification and analysis" || it.first == "Specialized laboratories" }.forEach { (category, tools) ->
             Text(category, style = MaterialTheme.typography.titleSmall)
             tools.filterNot { it in setOf(Toolkit.Mohs, Toolkit.Elements, Toolkit.Crystals, Toolkit.Formula, Toolkit.Units, Toolkit.Glossary) }
                 .forEach { tool ->

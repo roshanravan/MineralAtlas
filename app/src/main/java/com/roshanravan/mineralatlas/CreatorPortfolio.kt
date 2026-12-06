@@ -61,10 +61,10 @@ internal object ProjectIdentity {
 
 /**
  * Centralized project contact configuration.
- * Keep confirmedEmail null until the project owner explicitly confirms and authorizes a dedicated address.
+ * Owner explicitly confirmed and authorized roshanravan@gmail.com for v0.7.0 Build 25+.
  */
 internal object ProjectContactConfig {
-    val confirmedEmail: String? = null
+    val confirmedEmail: String? = "roshanravan@gmail.com"
     val contactCategories = listOf(
         "General inquiries",
         "Technical support",
