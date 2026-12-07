@@ -1,5 +1,13 @@
 # Development status
 
+## v0.7.7 Treatments, Enhancement Codes, Natural, Synthetic & Simulants (Closed & Community Beta)
+
+Build 32 (`versionCode = 32`, `versionName = "0.7.7"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/treatments-synthetics-v077` (descended from verified v0.7.6 Build 31 `555db9f`, preserving Builds 17–31 untouched).
+
+- **Treatments, Enhancement Codes & Separation Assistant (`TreatmentsSyntheticsEngine.kt`, `TreatmentsSyntheticsStore.kt`, `TreatmentsSyntheticsScreen.kt`, `build_treatments_synthetics_dataset.py`):**
+  - Built KMP-ready enhancement disclosure & synthetic/simulant separation engine and 4-tab Compose workspace (**Code Decoder**, **Emerald Fillers**, **Separation ID**, **Synthetics & Simulants**) powered by `assets/knowledge/treatments_synthetics.json` (`35,114 B`) + Private `treatments_synthetics.sqlite` (`147,456 B`): `18` AGTA/CIBJO/LMHC codes, `6` Emerald clarity-filler triage profiles (*Emerald Fillers Dealer Guide 2025*), `14` synthetic/simulant diagnostic profiles, `24` clues, zero invented percentages, mandatory advanced-lab referral flags, and Universal Tool Finder integration (`45` features).
+- **Verification:** `46` Python + `101` JVM (**147 / 147** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,678,887 B`, `Standard = 13,771,676 B`, `Community Beta = 16,374,200 B`), local release package `.local/releases/v0.7.7-build32/`. [v0.7.7 Release notes](docs/RELEASE_0.7.7.md)
+
 ## v0.7.6 Comprehensive Gemstone Encyclopedia & Comparison (Closed & Community Beta)
 
 Build 31 (`versionCode = 31`, `versionName = "0.7.6"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/gemstone-encyclopedia-v076` (descended from verified v0.7.5 Build 30 `85f99b6`, preserving Builds 17–30 untouched).
