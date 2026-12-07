@@ -4,10 +4,16 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.4` Jewelry Design, Styles, Settings & Manufacturing Atlas — **Closed & Community Beta (Build 38**, `versionCode = 38`, `versionName = "0.8.4"`) — completes Parts I & II of the Professional Jewelry Expansion Master Plan
-- **Active development agent:** Google Antigravity (stopped cleanly after `v0.8.4`; awaiting explicit owner approval before merging any Draft PRs, publishing externally, or starting `v0.9.0`)
-- **Current branch:** `ag/jewelry-design-settings-atlas-v084` (stacked on verified `ag/precious-metals-jewelers-lab-v083` `e513231`, Draft PR #36)
-- **Previous stacked bases:** `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
+- **Current milestone:** `v0.8.5` Interactive Knowledge Maps Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter — **Closed & Community Beta (Build 39**, `versionCode = 39`, `versionName = "0.8.5"`) — completes Physical Device Feedback & Corrective Enhancement Addendum
+- **Active development agent:** Google Antigravity (stopped cleanly after `v0.8.5`; awaiting explicit owner approval before merging any Draft PRs, publishing externally, or starting `v0.9.0`)
+- **Current branch:** `ag/graph-and-unified-plotter-v085` (stacked on verified `ag/jewelry-design-settings-atlas-v084` `5697eea`, Draft PR #37)
+- **Previous stacked bases:** `ag/jewelry-design-settings-atlas-v084` (`5697eea`, Draft PR #37), `ag/precious-metals-jewelers-lab-v083` (`e513231`, Draft PR #36), `ag/colored-stone-clarity-plotting-v082` (`c01cf14`, Draft PR #35), `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
+
+## Completed tasks (v0.8.3 Build 37 · v0.8.4 Build 38 · v0.8.5 Build 39)
+
+- **v0.8.5 Build 39 (`ag/graph-and-unified-plotter-v085`, Draft PR #38):** Complete root-cause Visual Graph overhaul (`KnowledgeMapLayoutEngine.kt`, `KnowledgeMapScreen.kt`: density-independent `dp` Radial/Tree layouts, `TextMeasurer` rounded pills, auto-fit portrait/landscape centering, centroid zoom, Full-Screen mode, Search/Jump, `(+N)` collapse badges) + Unified `Gemstone & Diamond Inclusion Plotter` (`InclusionPlotterEngine/Store/Exporter/Screen.kt`, `PlotterTemplatePicker.kt`: Diamond/Colored Stone/Custom modes reusing `2,270` validated `CutLibrary` vector diagrams / `392` verified C+P pairs / `27` side+unknown excluded + `14` public outlines + local diagram import, `"Use as Plotting Template"` in `CutLibrary.kt`, move/resize/rotate/delete, freehand/line/curve, Undo/Redo, `v0.8.2` zero-loss migration, plot compare, offline PNG/SVG/PDF export + `FileProvider` Share). `57` Python + `128` JVM tests passed, `lintDebug` `0` errors. APKs: Private `186,184,803 B`, Standard `15,000,745 B`, Community Beta `15,000,745 B`.
+- **v0.8.4 Build 38 (`ag/jewelry-design-settings-atlas-v084`, `5697eea`, Draft PR #37 — CI GREEN):** `JewelryDesignAtlasEngine/Store/Screen` (`208` illustrated profiles across styles/settings/finishes/plating/chains/clasps/techniques/enameling, `10` zoomable anatomy diagrams w/ `50` hotspots, bilingual EN/FA 2011 Vintage Deck & offline Professional Jewelry Description Builder). APKs: Private `185,938,595 B`, Standard `14,754,509 B`, Community Beta `14,754,509 B`.
+- **v0.8.3 Build 37 (`ag/precious-metals-jewelers-lab-v083`, `e513231`, Draft PR #36 — CI GREEN):** `PreciousMetalsEngine/Store/LabScreen`, `JewelerFormCalculators` (`60` validated calculators across 7 categories + `31`-alloy metallurgy & compact purity stamps). APKs: Private `185,567,430 B`, Standard `14,530,133 B`, Community Beta `14,530,133 B`.
 
 ## Completed tasks (v0.7.6 Build 31 → v0.8.2 Build 36)
 
@@ -95,18 +101,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Physical-device & professional beta testing of **v0.8.4 Build 38** (cumulative release containing all capabilities through `v0.8.4`: `mineralatlas-0.8.4-build38-jewelry-design-atlas-private-debug.apk` for owner internal use; `mineralatlas-0.8.4-build38-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
+- Physical-device & professional beta testing of **v0.8.5 Build 39** (cumulative release containing all capabilities through `v0.8.5`: `MineralAtlas-v0.8.5-build39-private-scientific.apk` for owner internal use; `MineralAtlas-v0.8.5-build39-community-beta.apk` for manual upload to the Telegram community Releases topic).
 - Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
-- Independent rights clearance for the `26` embedded antique jewelry photographs inside the 2011 `Periods of vintage and estate Jewelry.pptx` (currently excluded from redistributable editions), plus licensing review of `jewelry-client-psychology-and-dealer-strategy` (`CC BY-NC 4.0`) and 13 unlicensed owner repositories prior to `v0.9.5` public Apache-2.0 release.
-- Await explicit owner approval before merging stacked Draft PRs (#21–#37), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
+- **Resource Acquisition & Content Separation Policy (Supersedes Standalone `v0.9.5` Licensing Audit):** Do NOT introduce a separate licensing audit milestone or delay scientific development for a blanket review of data-mined factual records. Continue scientific resource acquisition, extraction, normalization, and integration while maintaining source attribution, normal-workflow separation of restricted original materials from redistributable application assets, and targeted checks for directly reproduced third-party illustrations (e.g., the `26` embedded third-party photos from the 2011 PPTX kept out of redistributable editions), copyrighted passages, and proprietary datasets.
+- Await explicit owner approval before merging stacked Draft PRs (#21–#38), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
 
-## Verified test results (`ag/jewelry-design-settings-atlas-v084`, Build 38)
+## Verified test results (`ag/graph-and-unified-plotter-v085`, Build 39)
 
-- **Python unit tests (`tools/science` + `tools/release`):** `58 / 58` passed (`55` science + `3` release).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `120 / 120` passed across `30` suites (**178 / 178** combined).
+- **Python unit tests (`tools/science`):** `57 / 57` passed (including `test_cut_plotting_templates.py`: `2,297` total cuts, `2,270` plotting-compatible, `392` verified C+P pairs, `27` excluded, `12` maps / `748` nodes).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `128 / 128` passed (**185 / 185** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–38.
-- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/` and `.local/releases/v0.8.4-build38/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
+- **GitHub Actions CI (Draft PR #38, Run `47756597385`):** `debug` = `success`, `dictionary-search` (cloud API 35 emulator) = `success`.
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–39.
+- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/`, `.local/releases/v0.8.4-build38/`, and `.local/releases/v0.8.5-build39/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions).
 
 ## Scientific resource dependencies and local environment
 

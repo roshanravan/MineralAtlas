@@ -44,6 +44,7 @@ internal fun DiamondGradingScreen(
     onOpenFancyDiamondLab: () -> Unit = {},
     onOpenCutLibrary: (String) -> Unit = {},
     onOpenKnowledgeMap: (String) -> Unit = {},
+    onOpenInclusionPlotter: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val dataset = remember(context) { DiamondGradingStore.loadDataset(context) }
@@ -127,7 +128,16 @@ internal fun DiamondGradingScreen(
                     }
                     item {
                         Spacer(Modifier.height(4.dp))
-                        Text("GIA Clarity Scale (10× Magnification)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("GIA Clarity Scale (10× Magnification)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                            FilledTonalButton(onClick = onOpenInclusionPlotter) {
+                                Text("Diamond Plotter")
+                            }
+                        }
                     }
                     items(dataset.clarityGrades, key = { it.grade }) { cl ->
                         OutlinedCard(Modifier.fillMaxWidth()) {

@@ -373,7 +373,10 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     }, { filterAtlas(mapOf(AtlasNumber.RI to Interval(it, it))) })
                     Toolkit.RingSize -> RingSizeTool()
                     Toolkit.ColorReference -> ColorLab(repository, ::openReference, ::open) { atlasSelection = it; openAtlas() }
-                    Toolkit.CutLibrary -> CutLibrary(value)
+                    Toolkit.CutLibrary -> CutLibrary(
+                        initial = value,
+                        onUseAsPlottingTemplate = { cutId -> openTool(Toolkit.InclusionPlotter, "cut:$cutId") },
+                    )
                     Toolkit.FancyDiamondLab -> FancyDiamondLabScreen(
                         initialQuery = value,
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
@@ -459,6 +462,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenFancyDiamondLab = { openTool(Toolkit.FancyDiamondLab) },
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
                         onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
+                        onOpenInclusionPlotter = { openTool(Toolkit.InclusionPlotter, "mode:diamond") },
                     )
                     Toolkit.ColoredStoneClarity -> ColoredStoneClarityScreen(
                         initialQuery = value,
@@ -466,6 +470,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenWeightEstimator = { openTool(Toolkit.Carats) },
                         onOpenEncyclopedia = { gem -> openTool(Toolkit.GemstoneEncyclopedia, gem) },
                     )
+                    Toolkit.InclusionPlotter -> InclusionPlotterScreen(initialQuery = value)
                     Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
                         initialQuery = value,
                         onOpenRingSize = { openTool(Toolkit.RingSize) },

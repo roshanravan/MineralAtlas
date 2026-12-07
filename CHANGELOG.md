@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.5 Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter · Build 39
+
+- **Interactive Knowledge Maps — Visual Graph Overhaul (`KnowledgeMapLayoutEngine.kt`, `KnowledgeMapScreen.kt`):**
+  - Root-cause overhaul replacing tiny unlabeled pixel dots and upper-left clipping with density-independent `dp` **Radial Mind Map** & **Hierarchical Tree** layouts, automatic portrait/landscape centering & fit, crisp rounded labeled pills via `TextMeasurer`, 8 branch color families, smooth cubic Bézier edges, progressive collapse (`> 18` nodes) with `(+N)` descendant count badges, centroid pinch-to-zoom, Zoom `−`/`+`, Fit, Reset, Full-Screen mode, and Search & Jump to Node.
+- **Unified Gemstone & Diamond Inclusion Plotter (`InclusionPlotterEngine.kt`, `InclusionPlotterStore.kt`, `InclusionPlotterExporter.kt`, `PlotterTemplatePicker.kt`, `InclusionPlotterScreen.kt`):**
+  - Single shared plotting engine supporting **Diamond**, **Colored Gemstone**, and **Custom** modes, reusing `2,270` validated plotting-compatible vector diagrams (`392` strict 1-to-1 verified Crown+Pavilion pairs; `27` side-profile/unclassified views excluded) from `CutLibrary` (`assets/cuts/vectors.bin`) with zero artwork duplication, plus `14` built-in public outlines and local custom diagram import.
+  - Added `"Use as Plotting Template"` button in `CutLibrary.kt`, *Diamond Plotter* launch in `DiamondGradingScreen.kt`, shared Tab 3 embedding in `ColoredStoneClarityScreen.kt`, move/resize/rotate/delete symbols, freehand/line/curve drawing, Undo/Redo, plot comparison, automatic zero-loss `v0.8.2` migration, `v0.9.0`-ready examination metadata, offline **PNG / SVG / printable PDF export + Android Share** (`FileProvider`, zero network permissions), and `docs/RELEASE_0.8.5.md`.
+
 ## v0.8.4 Jewelry Design, Styles, Settings & Manufacturing Atlas · Build 38
 
 - **Jewelry Design, Styles, Settings & Manufacturing Atlas (`JewelryDesignAtlasEngine.kt`, `JewelryDesignAtlasStore.kt`, `JewelryDesignAtlasScreen.kt`, `build_jewelry_design_atlas_dataset.py`):**

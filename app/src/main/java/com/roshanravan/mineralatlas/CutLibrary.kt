@@ -720,7 +720,10 @@ private fun PresentationControlsBar(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CutLibrary(initial: String) {
+internal fun CutLibrary(
+    initial: String,
+    onUseAsPlottingTemplate: ((String) -> Unit)? = null,
+) {
     val context = LocalContext.current
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val references by produceState<List<CutReference>?>(null, context) {
@@ -883,6 +886,13 @@ internal fun CutLibrary(initial: String) {
                 styleFilter = null
                 selectedGroup = null
                 groupedMode = false
+            },
+            onUseAsPlottingTemplate = onUseAsPlottingTemplate?.let { cb ->
+                { cutId ->
+                    selected = null
+                    compareWith = null
+                    cb(cutId)
+                }
             },
             onDismiss = { selected = null; compareWith = null },
         )
@@ -1230,9 +1240,11 @@ private fun CutDetailDialog(
     onToggleFavorite: () -> Unit,
     onOpenCuttingStyle: (String) -> Unit,
     onOpenOutlineFamily: (Outline) -> Unit,
+    onUseAsPlottingTemplate: ((String) -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     val illustration = cut.illustrations.first()
+    val plotCompatibility = remember(cut) { InclusionPlotterEngine.evaluateCutCompatibility(cut) }
     var zoom by remember(cut.id, compareCut?.id) { mutableFloatStateOf(1f) }
     var pan by remember(cut.id, compareCut?.id) { mutableStateOf(Offset.Zero) }
     val siblings = remember(allRefs, cut) { relatedCutViews(allRefs, cut) }
@@ -1382,6 +1394,23 @@ private fun CutDetailDialog(
                 if (cut.family != Outline.Custom && outlineCount > verifiedStyleCount && outlineCount > 1) {
                     TextButton(onClick = { onOpenOutlineFamily(cut.family) }) {
                         Text("Explore related ${cut.family.name.lowercase()} cuts ($outlineCount)")
+                    }
+                }
+
+                if (onUseAsPlottingTemplate != null) {
+                    if (plotCompatibility.compatible) {
+                        FilledTonalButton(
+                            onClick = { onUseAsPlottingTemplate(cut.id) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Use as Plotting Template")
+                        }
+                    } else {
+                        Text(
+                            "Not used as plotting template: ${plotCompatibility.reason}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
 

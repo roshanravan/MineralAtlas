@@ -22,19 +22,37 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import kotlin.math.hypot
+import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 /**
- * Interactive Knowledge Map Explorer UI (v0.7.4).
- * Renders Farshid Roshanravan's 12 structured Mermaid mind maps & timelines (748 nodes)
- * as interactive zoomable/pannable graphs AND collapsible tree outlines with canonical
- * deep-links into MineralAtlas tools (never static screenshots).
+ * Interactive Knowledge Map Explorer UI (Overhauled in v0.8.5).
+ *
+ * Fixes all physical-device Visual Graph issues:
+ * - True density-independent dp layout via KnowledgeMapLayoutEngine (Radial Mind Map & Hierarchical Tree)
+ * - Auto-centers root & auto-fits bounding box to viewport on open, resize, orientation change & layout switch
+ * - Crisp rounded labeled node pills via TextMeasurer + drawText with light/dark theme contrast
+ * - Distinct branch colors, smooth cubic Bézier edges, collapsed `+N` child-count badges
+ * - Centroid-anchored pinch-to-zoom, smooth panning, Zoom +/- / Fit / Reset / Full-Screen / Search-Jump
+ * - Preserves selected node across layouts + preserves Tree & Outline mode, bookmarks & canonical links.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -46,15 +64,18 @@ internal fun KnowledgeMapScreen(
     val dataset = remember(context) { KnowledgeMapStore.loadDataset(context) }
 
     var selectedMapId by rememberSaveable { mutableStateOf<String?>(null) }
-    var viewMode by rememberSaveable { mutableStateOf("tree") } // "tree" or "graph"
+    var viewMode by rememberSaveable { mutableStateOf("graph") } // "graph" or "tree"
+    var layoutMode by rememberSaveable { mutableStateOf(KnowledgeGraphLayoutMode.Radial) }
+    var isFullScreen by rememberSaveable { mutableStateOf(false) }
     var catalogQuery by rememberSaveable { mutableStateOf("") }
     var mapSearchQuery by rememberSaveable { mutableStateOf("") }
     var categoryFilter by rememberSaveable { mutableStateOf("All") }
     var bookmarkedIds by remember { mutableStateOf(KnowledgeMapStore.loadBookmarkedNodeIds(context)) }
     var collapsedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var selectedNodeId by rememberSaveable { mutableStateOf<String?>(null) }
+    var focusNodeRequestId by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    var focusCounter by remember { mutableIntStateOf(0) }
 
-    // Support direct deep-links from Universal Tool Finder
     LaunchedEffect(initialQuery) {
         val raw = initialQuery.trim()
         if (raw.isEmpty()) return@LaunchedEffect
@@ -65,6 +86,8 @@ internal fun KnowledgeMapScreen(
             ?: dataset.maps.firstOrNull { it.repo.equals(first, true) || it.title.contains(first, true) }
         if (directMap != null) {
             selectedMapId = directMap.id
+            selectedNodeId = directMap.rootNode?.id
+            collapsedIds = KnowledgeMapLayoutEngine.defaultCollapsedIds(directMap)
             if (tail.isNotEmpty()) mapSearchQuery = tail
         } else {
             catalogQuery = raw
@@ -74,7 +97,6 @@ internal fun KnowledgeMapScreen(
     val activeMap = selectedMapId?.let { dataset.mapsById[it] }
 
     if (activeMap == null) {
-        // ── Catalog of All 12 Original Mind Maps & Timelines ────────────────
         val categories = remember(dataset) {
             listOf("All") + dataset.maps.map(KnowledgeMap::category).distinct().sorted()
         }
@@ -94,7 +116,7 @@ internal fun KnowledgeMapScreen(
             item {
                 Text("Interactive Knowledge Maps", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "${dataset.maps.size} structured maps & timelines (${dataset.maps.sumOf { it.nodeCount }} searchable nodes) authored by ${dataset.author}. Tap any map for interactive Graph & Outline exploration.",
+                    "${dataset.maps.size} structured maps & timelines (${dataset.maps.sumOf { it.nodeCount }} searchable nodes) authored by ${dataset.author}. Tap any map for Radial/Tree Visual Graph or Collapsible Outline exploration.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -130,10 +152,8 @@ internal fun KnowledgeMapScreen(
                     onClick = {
                         selectedMapId = map.id
                         selectedNodeId = map.rootNode?.id
-                        // Collapse deep nodes (> level 1) initially on very large maps for crisp navigation
-                        collapsedIds = if (map.nodeCount > 60) {
-                            map.nodes.filter { it.depth >= 1 && map.childrenByParent[it.id]?.isNotEmpty() == true }.map { it.id }.toSet()
-                        } else emptySet()
+                        collapsedIds = KnowledgeMapLayoutEngine.defaultCollapsedIds(map)
+                        isFullScreen = false
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -155,7 +175,6 @@ internal fun KnowledgeMapScreen(
             }
         }
     } else {
-        // ── Active Interactive Map Viewer (Graph + Collapsible Tree) ────────
         val visibleNodes = remember(activeMap, collapsedIds, mapSearchQuery) {
             KnowledgeMapEngine.visibleOutlineNodes(activeMap, collapsedIds, mapSearchQuery)
         }
@@ -172,43 +191,87 @@ internal fun KnowledgeMapScreen(
         }
 
         Column(Modifier.fillMaxSize()) {
-            // Map Header Controls
-            Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { selectedMapId = null; mapSearchQuery = "" }) { Text("← All Maps") }
-                        Text(
-                            activeMap.title,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                        ContextualSourceInfoIcon(mapRef)
-                    }
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = viewMode == "tree", onClick = { viewMode = "tree" }, label = { Text("Tree & Outline") })
-                        FilterChip(selected = viewMode == "graph", onClick = { viewMode = "graph" }, label = { Text("Visual Graph") })
-                        AssistChip(onClick = { collapsedIds = emptySet() }, label = { Text("Expand All") })
-                        AssistChip(
-                            onClick = {
-                                collapsedIds = activeMap.nodes.filter { it.depth >= 1 && activeMap.childrenByParent[it.id]?.isNotEmpty() == true }.map { it.id }.toSet()
-                            },
-                            label = { Text("Collapse Deep") },
-                        )
+            // Compact Header Controls (hidden in optional full-screen graph mode)
+            if (!isFullScreen || viewMode != "graph") {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            TextButton(onClick = { selectedMapId = null; mapSearchQuery = ""; isFullScreen = false }) { Text("← Maps") }
+                            Text(
+                                activeMap.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            ContextualSourceInfoIcon(mapRef)
+                        }
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            FilterChip(selected = viewMode == "graph", onClick = { viewMode = "graph" }, label = { Text("Visual Graph") })
+                            FilterChip(selected = viewMode == "tree", onClick = { viewMode = "tree"; isFullScreen = false }, label = { Text("Tree & Outline") })
+                            if (viewMode == "graph") {
+                                FilterChip(
+                                    selected = layoutMode == KnowledgeGraphLayoutMode.Radial,
+                                    onClick = { layoutMode = KnowledgeGraphLayoutMode.Radial },
+                                    label = { Text("Radial") },
+                                )
+                                FilterChip(
+                                    selected = layoutMode == KnowledgeGraphLayoutMode.Tree,
+                                    onClick = { layoutMode = KnowledgeGraphLayoutMode.Tree },
+                                    label = { Text("Tree Layout") },
+                                )
+                            }
+                            AssistChip(onClick = { collapsedIds = emptySet() }, label = { Text("Expand All") })
+                            AssistChip(
+                                onClick = {
+                                    collapsedIds = activeMap.nodes
+                                        .filter { it.depth >= 1 && activeMap.childrenByParent[it.id].orEmpty().isNotEmpty() }
+                                        .map { it.id }
+                                        .toSet()
+                                },
+                                label = { Text("Collapse All") },
+                            )
+                        }
+                        // Search bar works in BOTH Visual Graph and Tree & Outline modes
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedTextField(
+                                value = mapSearchQuery,
+                                onValueChange = { mapSearchQuery = it },
+                                singleLine = true,
+                                modifier = Modifier.weight(1f),
+                                label = { Text("Search & jump to node...") },
+                            )
+                            if (mapSearchQuery.isNotBlank()) {
+                                val firstMatch = activeMap.nodes.firstOrNull { it.label.contains(mapSearchQuery.trim(), ignoreCase = true) }
+                                if (firstMatch != null) {
+                                    FilledTonalButton(onClick = {
+                                        collapsedIds = KnowledgeMapLayoutEngine.expandAncestorsFor(activeMap, firstMatch.id, collapsedIds)
+                                        selectedNodeId = firstMatch.id
+                                        focusCounter++
+                                        focusNodeRequestId = firstMatch.id to focusCounter
+                                    }) { Text("Jump") }
+                                }
+                            }
+                        }
                     }
                 }
             }
 
             if (viewMode == "graph") {
-                InteractiveGraphCanvas(
+                InteractiveMindMapCanvas(
                     map = activeMap,
-                    visibleNodes = visibleNodes,
+                    collapsedIds = collapsedIds,
+                    layoutMode = layoutMode,
+                    searchQuery = mapSearchQuery,
                     selectedNodeId = selectedNode?.id,
-                    onSelectAndToggle = { node ->
+                    focusNodeRequest = focusNodeRequestId,
+                    isFullScreen = isFullScreen,
+                    onToggleFullScreen = { isFullScreen = !isFullScreen },
+                    onSelectNode = { node -> selectedNodeId = node.id },
+                    onToggleBranch = { node ->
                         selectedNodeId = node.id
-                        if (activeMap.childrenByParent[node.id]?.isNotEmpty() == true && node.depth >= 1) {
+                        if (activeMap.childrenByParent[node.id].orEmpty().isNotEmpty() && node.depth >= 1) {
                             collapsedIds = if (node.id in collapsedIds) collapsedIds - node.id else collapsedIds + node.id
                         }
                     },
@@ -220,17 +283,8 @@ internal fun KnowledgeMapScreen(
                     contentPadding = PaddingValues(14.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    item {
-                        OutlinedTextField(
-                            value = mapSearchQuery,
-                            onValueChange = { mapSearchQuery = it },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Filter topics inside this map...") },
-                        )
-                    }
                     items(visibleNodes, key = { it.id }) { node ->
-                        val hasChildren = activeMap.childrenByParent[node.id]?.isNotEmpty() == true
+                        val hasChildren = activeMap.childrenByParent[node.id].orEmpty().isNotEmpty()
                         val isCollapsed = node.id in collapsedIds
                         val isSelected = selectedNode?.id == node.id
                         val indentDp = (node.depth * 14).coerceAtMost(56).dp
@@ -290,29 +344,48 @@ internal fun KnowledgeMapScreen(
                 }
             }
 
-            // Selected Node Detail Bar (Breadcrumb + Related + Direct MineralAtlas Link)
-            if (selectedNode != null) {
+            // Selected Node Detail Bar (compact; hidden only in full-screen graph mode)
+            if (selectedNode != null && (!isFullScreen || viewMode != "graph")) {
                 val path = remember(activeMap.id, selectedNode.id) {
                     KnowledgeMapEngine.breadcrumbPath(activeMap, selectedNode.id).joinToString(" › ") { it.label }
                 }
                 val related = remember(activeMap.id, selectedNode.id) {
-                    KnowledgeMapEngine.relatedNodes(activeMap, selectedNode.id).take(4)
+                    KnowledgeMapEngine.relatedNodes(activeMap, selectedNode.id).take(5)
                 }
+                val childCount = activeMap.childrenByParent[selectedNode.id].orEmpty().size
+                val isSelectedCollapsed = selectedNode.id in collapsedIds
                 Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(path, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(path, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Text(selectedNode.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                            if (selectedNode.linkType != null && selectedNode.linkId != null) {
-                                Button(onClick = { onOpenCanonicalLink(selectedNode.linkType, selectedNode.linkId) }) {
-                                    Text("Open in ${selectedNode.linkType}")
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                if (childCount > 0 && selectedNode.depth >= 1) {
+                                    OutlinedButton(onClick = {
+                                        collapsedIds = if (isSelectedCollapsed) collapsedIds - selectedNode.id else collapsedIds + selectedNode.id
+                                    }) {
+                                        Text(if (isSelectedCollapsed) "Expand (+$childCount)" else "Collapse")
+                                    }
+                                }
+                                if (selectedNode.linkType != null && selectedNode.linkId != null) {
+                                    Button(onClick = { onOpenCanonicalLink(selectedNode.linkType, selectedNode.linkId) }) {
+                                        Text("Open ${selectedNode.linkType}")
+                                    }
                                 }
                             }
                         }
                         if (related.isNotEmpty()) {
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 related.forEach { rel ->
-                                    AssistChip(onClick = { selectedNodeId = rel.id }, label = { Text(rel.label, maxLines = 1, overflow = TextOverflow.Ellipsis) })
+                                    AssistChip(
+                                        onClick = {
+                                            collapsedIds = KnowledgeMapLayoutEngine.expandAncestorsFor(activeMap, rel.id, collapsedIds)
+                                            selectedNodeId = rel.id
+                                            focusCounter++
+                                            focusNodeRequestId = rel.id to focusCounter
+                                        },
+                                        label = { Text(rel.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    )
                                 }
                             }
                         }
@@ -324,101 +397,282 @@ internal fun KnowledgeMapScreen(
 }
 
 @Composable
-private fun InteractiveGraphCanvas(
+private fun InteractiveMindMapCanvas(
     map: KnowledgeMap,
-    visibleNodes: List<KnowledgeNode>,
+    collapsedIds: Set<String>,
+    layoutMode: KnowledgeGraphLayoutMode,
+    searchQuery: String,
     selectedNodeId: String?,
-    onSelectAndToggle: (KnowledgeNode) -> Unit,
+    focusNodeRequest: Pair<String, Int>?,
+    isFullScreen: Boolean,
+    onToggleFullScreen: () -> Unit,
+    onSelectNode: (KnowledgeNode) -> Unit,
+    onToggleBranch: (KnowledgeNode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var scale by remember(map.id) { mutableFloatStateOf(1f) }
-    var pan by remember(map.id) { mutableStateOf(Offset(24f, 24f)) }
+    val density = LocalDensity.current.density
+    val textMeasurer = rememberTextMeasurer()
+    var viewportSize by remember { mutableStateOf(IntSize.Zero) }
 
-    // Deterministic layered layout coordinates (depth -> X column, pre-order row -> Y)
-    val positions = remember(visibleNodes) {
-        val mapPos = mutableMapOf<String, Offset>()
-        val capped = visibleNodes.take(90)
-        capped.forEachIndexed { idx, node ->
-            val x = 60f + node.depth * 195f
-            val y = 48f + idx * 46f
-            mapPos[node.id] = Offset(x, y)
-        }
-        mapPos
+    val layout = remember(map.id, collapsedIds, layoutMode, searchQuery) {
+        KnowledgeMapLayoutEngine.computeLayout(map, collapsedIds, layoutMode, searchQuery)
     }
 
-    val primary = MaterialTheme.colorScheme.primary
-    val secondary = MaterialTheme.colorScheme.secondary
-    val tertiary = MaterialTheme.colorScheme.tertiary
-    val outline = MaterialTheme.colorScheme.outlineVariant
-    val bg = MaterialTheme.colorScheme.surfaceContainerLowest
+    var camera by remember(map.id, layoutMode) {
+        mutableStateOf(GraphCameraTransform(1f, 0f, 0f))
+    }
 
-    Box(modifier = modifier.background(bg).clipToBounds()) {
+    // Automatically fit and center the graph whenever map, layout mode, collapsed state, or screen orientation/size changes
+    LaunchedEffect(map.id, layoutMode, viewportSize, layout.bounds) {
+        if (viewportSize.width > 0 && viewportSize.height > 0) {
+            camera = KnowledgeMapLayoutEngine.computeFitTransform(
+                bounds = layout.bounds,
+                viewportWidthPx = viewportSize.width.toFloat(),
+                viewportHeightPx = viewportSize.height.toFloat(),
+                density = density,
+                paddingDp = 24f,
+            )
+        }
+    }
+
+    // Smooth camera focus when user jumps to a searched or related node
+    LaunchedEffect(focusNodeRequest, viewportSize) {
+        val targetId = focusNodeRequest?.first ?: return@LaunchedEffect
+        val target = layout.byId[targetId] ?: return@LaunchedEffect
+        if (viewportSize.width > 0 && viewportSize.height > 0) {
+            camera = KnowledgeMapLayoutEngine.computeCenterOnNode(
+                node = target,
+                viewportWidthPx = viewportSize.width.toFloat(),
+                viewportHeightPx = viewportSize.height.toFloat(),
+                density = density,
+                targetScale = 1.05f,
+            )
+        }
+    }
+
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val canvasBg = MaterialTheme.colorScheme.surfaceContainerLowest
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val primary = MaterialTheme.colorScheme.primary
+    val onPrimary = MaterialTheme.colorScheme.onPrimary
+
+    // High-contrast distinct branch palette adapted for light and dark themes
+    val branchColors = remember(isDark) {
+        if (isDark) {
+            listOf(
+                Color(0xFF4DD0E1), // Cyan
+                Color(0xFF81C784), // Emerald
+                Color(0xFFFFB74D), // Amber
+                Color(0xFFBA68C8), // Amethyst
+                Color(0xFF64B5F6), // Sapphire
+                Color(0xFFE57373), // Ruby
+                Color(0xFFA1887F), // Bronze
+                Color(0xFFFFD54F), // Gold
+            )
+        } else {
+            listOf(
+                Color(0xFF00796B), // Deep Teal
+                Color(0xFF1565C0), // Sapphire Blue
+                Color(0xFFC62828), // Ruby Red
+                Color(0xFF6A1B9A), // Royal Purple
+                Color(0xFFEF6C00), // Warm Amber
+                Color(0xFF2E7D32), // Forest Emerald
+                Color(0xFF4E342E), // Deep Umber
+                Color(0xFF00838F), // Ocean Cyan
+            )
+        }
+    }
+
+    fun zoomAroundCenter(factor: Float) {
+        val cx = viewportSize.width / 2f
+        val cy = viewportSize.height / 2f
+        val newScale = (camera.scale * factor).coerceIn(0.28f, 3.2f)
+        val actual = newScale / camera.scale
+        camera = GraphCameraTransform(
+            scale = newScale,
+            panXpx = cx - (cx - camera.panXpx) * actual,
+            panYpx = cy - (cy - camera.panYpx) * actual,
+        )
+    }
+
+    fun fitToScreen() {
+        if (viewportSize.width > 0 && viewportSize.height > 0) {
+            camera = KnowledgeMapLayoutEngine.computeFitTransform(
+                bounds = layout.bounds,
+                viewportWidthPx = viewportSize.width.toFloat(),
+                viewportHeightPx = viewportSize.height.toFloat(),
+                density = density,
+                paddingDp = 24f,
+            )
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .background(canvasBg)
+            .clipToBounds()
+            .onSizeChanged { viewportSize = it }
+    ) {
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(map.id) {
-                    detectTransformGestures { _, drag, zoom, _ ->
-                        scale = (scale * zoom).coerceIn(0.45f, 2.8f)
-                        pan += drag
+                .pointerInput(map.id, layoutMode) {
+                    detectTransformGestures { centroid, drag, zoom, _ ->
+                        val newScale = (camera.scale * zoom).coerceIn(0.28f, 3.2f)
+                        val ratio = newScale / camera.scale
+                        val newPanX = centroid.x - (centroid.x - camera.panXpx) * ratio + drag.x
+                        val newPanY = centroid.y - (centroid.y - camera.panYpx) * ratio + drag.y
+                        camera = GraphCameraTransform(newScale, newPanX, newPanY)
                     }
                 }
-                .pointerInput(positions, scale, pan) {
-                    detectTapGestures { tap ->
-                        val world = Offset((tap.x - pan.x) / scale, (tap.y - pan.y) / scale)
-                        val hit = visibleNodes.take(90).minByOrNull { node ->
-                            val pos = positions[node.id] ?: return@minByOrNull Float.MAX_VALUE
-                            hypot(world.x - pos.x, world.y - pos.y)
-                        }
-                        if (hit != null) {
-                            val pos = positions[hit.id]
-                            if (pos != null && hypot(world.x - pos.x, world.y - pos.y) <= 44f) {
-                                onSelectAndToggle(hit)
+                .pointerInput(layout, camera, density) {
+                    detectTapGestures(
+                        onTap = { tap ->
+                            val hit = KnowledgeMapLayoutEngine.hitTest(layout, tap.x, tap.y, camera, density)
+                            if (hit != null) {
+                                if (hit.node.id == selectedNodeId && hit.totalChildCount > 0 && hit.node.depth >= 1) {
+                                    onToggleBranch(hit.node)
+                                } else {
+                                    onSelectNode(hit.node)
+                                    if (hit.hiddenChildCount > 0) {
+                                        onToggleBranch(hit.node)
+                                    }
+                                }
                             }
-                        }
-                    }
-                },
-        ) {
-            // Draw curved edges first
-            for (node in visibleNodes.take(90)) {
-                val pPos = node.parentId?.let { positions[it] } ?: continue
-                val cPos = positions[node.id] ?: continue
-                val start = Offset(pPos.x * scale + pan.x, pPos.y * scale + pan.y)
-                val end = Offset(cPos.x * scale + pan.x, cPos.y * scale + pan.y)
-                drawLine(
-                    color = outline,
-                    start = start,
-                    end = end,
-                    strokeWidth = (1.6f * scale).coerceAtLeast(1f),
-                )
-            }
-            // Draw nodes
-            for (node in visibleNodes.take(90)) {
-                val pos = positions[node.id] ?: continue
-                val center = Offset(pos.x * scale + pan.x, pos.y * scale + pan.y)
-                val isSelected = node.id == selectedNodeId
-                val nodeColor = when {
-                    isSelected -> primary
-                    node.depth == 0 -> primary
-                    node.linkType != null -> tertiary
-                    else -> secondary
+                        },
+                        onDoubleTap = { tap ->
+                            val hit = KnowledgeMapLayoutEngine.hitTest(layout, tap.x, tap.y, camera, density)
+                            if (hit != null) {
+                                onToggleBranch(hit.node)
+                            } else {
+                                zoomAroundCenter(1.35f)
+                            }
+                        },
+                    )
                 }
-                val r = (if (node.depth == 0) 15f else if (node.depth == 1) 11f else 8f) * scale
+                .semantics {
+                    contentDescription = "Interactive ${layoutMode.label} for ${map.title} showing ${layout.nodes.size} labeled nodes."
+                }
+        ) {
+            val pxPerDp = camera.scale * density
+            fun toScreen(xDp: Float, yDp: Float): Offset =
+                Offset(xDp * pxPerDp + camera.panXpx, yDp * pxPerDp + camera.panYpx)
+
+            // 1. Draw smooth cubic Bézier connections colored by branch
+            for (pNode in layout.nodes) {
+                val parent = pNode.node.parentId?.let { layout.byId[it] } ?: continue
+                val start = toScreen(parent.xDp, parent.yDp)
+                val end = toScreen(pNode.xDp, pNode.yDp)
+                val bColor = branchColors[(pNode.branchIndex - 1).coerceAtLeast(0) % branchColors.size]
+                val path = Path().apply {
+                    moveTo(start.x, start.y)
+                    if (layoutMode == KnowledgeGraphLayoutMode.Tree) {
+                        val midX = (start.x + end.x) / 2f
+                        cubicTo(midX, start.y, midX, end.y, end.x, end.y)
+                    } else {
+                        val ctrlX = start.x + (end.x - start.x) * 0.55f
+                        val ctrlY = start.y + (end.y - start.y) * 0.18f
+                        quadraticTo(ctrlX, ctrlY, end.x, end.y)
+                    }
+                }
+                val edgeWidth = (if (pNode.node.depth == 1) 2.6f else 1.8f) * pxPerDp.coerceIn(0.8f, 3.5f)
+                drawPath(path, bColor.copy(alpha = if (isDark) 0.72f else 0.60f), style = Stroke(width = edgeWidth.coerceAtLeast(1.5f)))
+            }
+
+            // 2. Draw rounded labeled node pills with crisp TextMeasurer typography
+            for (pNode in layout.nodes) {
+                val topLeft = toScreen(pNode.leftDp, pNode.topDp)
+                val wPx = pNode.widthDp * pxPerDp
+                val hPx = pNode.heightDp * pxPerDp
+                // Viewport culling for fast smooth panning on large maps
+                if (topLeft.x + wPx < -40f || topLeft.x > size.width + 40f || topLeft.y + hPx < -40f || topLeft.y > size.height + 40f) {
+                    continue
+                }
+                val isSelected = pNode.node.id == selectedNodeId
+                val isRoot = pNode.node.depth == 0
+                val isBranch = pNode.node.depth == 1
+                val branchColor = if (isRoot) primary else branchColors[(pNode.branchIndex - 1).coerceAtLeast(0) % branchColors.size]
+
+                val fillColor = when {
+                    isRoot -> primary
+                    isSelected -> branchColor.copy(alpha = if (isDark) 0.42f else 0.24f)
+                    isBranch -> branchColor.copy(alpha = if (isDark) 0.26f else 0.14f)
+                    else -> surfaceColor
+                }
+                val borderColor = if (isSelected || isRoot || isBranch) branchColor else branchColor.copy(alpha = 0.65f)
+                val cornerPx = (if (isRoot) 16f else if (isBranch) 12f else 9f) * pxPerDp
+
                 drawRoundRect(
-                    color = nodeColor.copy(alpha = if (isSelected) 0.95f else 0.72f),
-                    topLeft = Offset(center.x - r, center.y - r),
-                    size = Size(r * 2f, r * 2f),
-                    cornerRadius = CornerRadius(r, r),
+                    color = fillColor,
+                    topLeft = topLeft,
+                    size = Size(wPx, hPx),
+                    cornerRadius = CornerRadius(cornerPx, cornerPx),
                 )
-                if (isSelected) {
-                    drawCircle(color = primary, radius = r + 4f * scale, center = center, style = Stroke(2f * scale))
+                drawRoundRect(
+                    color = borderColor,
+                    topLeft = topLeft,
+                    size = Size(wPx, hPx),
+                    cornerRadius = CornerRadius(cornerPx, cornerPx),
+                    style = Stroke(width = ((if (isSelected) 3.0f else if (isRoot || isBranch) 2.0f else 1.2f) * pxPerDp).coerceIn(1.2f, 6f)),
+                )
+
+                // Render readable label text when pill is large enough to display cleanly
+                if (hPx >= 14f && wPx >= 36f) {
+                    val badge = if (pNode.hiddenChildCount > 0) " (+${pNode.hiddenChildCount})" else ""
+                    val labelText = pNode.node.label + badge
+                    val fontSp = (if (isRoot) 12.5f else if (isBranch) 11.2f else 10.2f) * camera.scale.coerceIn(0.68f, 1.45f)
+                    val textColor = if (isRoot) onPrimary else onSurface
+                    val padH = (8f * pxPerDp).roundToInt().coerceAtLeast(3)
+                    val maxW = (wPx.roundToInt() - padH * 2).coerceAtLeast(16)
+                    val maxH = (hPx.roundToInt() - 4).coerceAtLeast(12)
+                    val measured = textMeasurer.measure(
+                        text = labelText,
+                        style = TextStyle(
+                            color = textColor,
+                            fontSize = fontSp.sp,
+                            fontWeight = if (isRoot || isBranch || isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                            textAlign = TextAlign.Center,
+                        ),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 2,
+                        constraints = Constraints(maxWidth = maxW, maxHeight = maxH),
+                    )
+                    val tx = topLeft.x + (wPx - measured.size.width) / 2f
+                    val ty = topLeft.y + (hPx - measured.size.height) / 2f
+                    drawText(measured, topLeft = Offset(tx, ty))
                 }
             }
         }
-        Text(
-            "Pinch to zoom · Drag to pan · Tap any node to inspect/expand (${visibleNodes.size} visible)",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.align(Alignment.TopStart).padding(10.dp),
-        )
+
+        // Top-left status chip
+        Surface(
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+        ) {
+            Text(
+                "${layout.nodes.size}/${map.nodeCount} nodes · ${(camera.scale * 100).roundToInt()}%",
+                style = MaterialTheme.typography.labelSmall,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            )
+        }
+
+        // Floating Canvas Controls (Zoom +, Zoom -, Fit, Reset, Full-Screen)
+        Surface(
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+            tonalElevation = 3.dp,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp),
+        ) {
+            Row(modifier = Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { zoomAroundCenter(0.8f) }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("−") }
+                TextButton(onClick = { zoomAroundCenter(1.25f) }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("+") }
+                TextButton(onClick = ::fitToScreen, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Fit") }
+                TextButton(onClick = onToggleFullScreen, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                    Text(if (isFullScreen) "Exit Full" else "Full")
+                }
+            }
+        }
     }
 }
