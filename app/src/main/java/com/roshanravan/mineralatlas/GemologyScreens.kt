@@ -57,6 +57,10 @@ internal fun GemologyHome(
                 supportingContent = { Text("Match measured properties against the mineral catalog") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Lens, Modifier.size(30.dp)) })
         }
+        OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
+                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.FancyDiamondLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Fancy Color Diamond Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },
@@ -106,10 +110,6 @@ internal fun GemologyHome(
             ListItem(headlineContent = { Text("Interactive Knowledge Maps") },
                 supportingContent = { Text("12 zoomable mind maps & timelines (748 nodes) linked to MineralAtlas tools") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(28.dp)) })
-        }
-        OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
-            ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
-                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
         }
         laboratoryGroups.filterNot { it.first == "Identification and analysis" || it.first == "Specialized laboratories" }.forEach { (category, tools) ->
             Text(category, style = MaterialTheme.typography.titleSmall)
