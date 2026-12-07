@@ -75,6 +75,20 @@ internal object InclusionPlotterStore {
         return updated
     }
 
+    fun mergeImportedPlots(context: Context, rawJson: String): Pair<Int, List<UnifiedInclusionPlot>> {
+        val imported = parsePlotsJson(rawJson)
+        if (imported.isEmpty()) return 0 to loadSavedPlots(context)
+        val byId = loadSavedPlots(context).associateBy { it.id }.toMutableMap()
+        var count = 0
+        imported.forEach { p ->
+            byId[p.id] = p
+            count++
+        }
+        val merged = byId.values.sortedByDescending { it.updatedEpochMs }.take(100)
+        persistPlots(context, merged)
+        return count to merged
+    }
+
     // ── Favorite & Recently Used Templates ──────────────────────────────────
 
     fun loadFavoriteTemplates(context: Context): Set<String> {
