@@ -1,5 +1,15 @@
 # Development status
 
+## v0.9.0 Unified Professional Examination, Description, Condition & Provenance Workbench (Closed & Community Beta)
+
+Build 40 (`versionCode = 40`, `versionName = "0.9.0"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/examination-workbench-v090` (descended from verified v0.8.5 Build 39 `d409e4d`, preserving Builds 17–39 untouched).
+
+- **Unified Professional Examination Workbench (`ExaminationWorkbenchEngine.kt`, `ExaminationWorkbenchStore.kt`, `ExaminationWorkbenchExporter.kt`, `ExaminationWorkbenchScreen.kt`, `ExaminationWorkbenchPanels.kt`):**
+  - Built 6-tab offline multi-gemstone & multi-metal examination environment (**Overview**, **Gemstones**, **Metals & Build**, **Condition**, **Provenance**, **Worksheet & Report**) integrating Trade Description Builder, linked Unified Inclusion Plots, textual observed purity stamps & signatures, construction/period assessment, component condition/damage/repairs logs, user-supplied provenance, local offline photo/doc attachments, Cost & Value Worksheet (explicit Markup vs. Gross Margin), printable multi-page PDF / Text / offline JSON Backup & Restore, and Android Share via `FileProvider`.
+- **Library-Discovered Autonomous Scientific Improvements (`ScientificEnhancementsEngine.kt`, `analyze_scientific_library.py`):**
+  - Added Spectroscopy Unit & Raman Shift Converter (`OpticsLabScreen.kt` **Units & Raman** tab), Fresnel Reflectance/Brewster Angle/Lapidary Minimum Pavilion Angle Guide (`CriticalAngleTool`), Hydrostatic SG Water-Temperature (`15–30 °C`) & Heavy-Liquid Presets (`GravityTool`), Absolute Knoop Indentation Hardness (`MohsTool`), and Melee Diamond Sieve-Size reference (`ParcelTool`). Authored [CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md](docs/CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md), [SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md](docs/SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md), and [FEATURE_DISCOVERY_REPORT.md](docs/FEATURE_DISCOVERY_REPORT.md) with persistent 12-state lifecycle tracking in `scientific_library_index.sqlite`.
+- **Verification:** `58` Python + `133` JVM (**191 / 191** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 186,430,607 B`, `Standard = 15,246,549 B`, `Community Beta = 15,246,549 B`), local release package `.local/releases/v0.9.0-build40/`. [v0.9.0 Release notes](docs/RELEASE_0.9.0.md)
+
 ## v0.8.5 Interactive Knowledge Maps Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter (Closed & Community Beta)
 
 Build 39 (`versionCode = 39`, `versionName = "0.8.5"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/graph-and-unified-plotter-v085` (descended from verified v0.8.4 Build 38 `5697eea`, addressing the Physical Device Feedback & Corrective Enhancement addendum while preserving Builds 17–38 untouched; stopped cleanly awaiting owner approval before `v0.9.0`).

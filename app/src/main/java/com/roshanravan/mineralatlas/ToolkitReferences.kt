@@ -37,9 +37,17 @@ internal fun MohsTool(repository: ScienceRepository, onOpen: (Long) -> Unit) = T
     Text("Approximate objects · fingernail 2½, copper 3, ordinary glass about 5½. Objects vary in composition.")
     Text("Scratch testing can permanently damage specimens. Avoid it on polished, mounted, valuable, fragile or hazardous material.")
     mohsStandards.forEachIndexed { index, name ->
+        val knoopRef = ScientificEnhancementsEngine.MOHS_KNOOP_TABLE.getOrNull(index)
         OutlinedCard {
-            Column(Modifier.fillMaxWidth().padding(8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("${index + 1} · $name", style = MaterialTheme.typography.titleMedium)
+                if (knoopRef != null) {
+                    Text(
+                        "Knoop Indentation Hardness: ${knoopRef.knoopKgMm2} kg/mm² · ${knoopRef.durabilityNote}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 MineralReferenceLink(repository, if (name == "Apatite") "Fluorapatite" else name, onOpen, photo = true)
             }
         }

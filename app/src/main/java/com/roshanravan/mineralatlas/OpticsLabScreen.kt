@@ -25,6 +25,7 @@ private enum class OpticsLabTab(val label: String) {
     Spectra("Absorption Spectra"),
     Uv("UV Fluorescence"),
     Refractometer("Refractometer"),
+    UnitsRaman("Units & Raman"),
 }
 
 private fun opticsRefs(dataset: OpticsLabDataset): List<SourceReferenceDetail> =
@@ -76,6 +77,10 @@ internal fun OpticsLabScreen(
         val q = initialQuery.trim()
         if (q.isEmpty()) return@LaunchedEffect
         when {
+            q.startsWith("subtool:raman", ignoreCase = true) ||
+                listOf("raman", "wavenumber", "cm-1", "cm⁻¹", "photon energy", "ev", "terahertz", "thz").any { q.contains(it, true) } -> {
+                activeTab = OpticsLabTab.UnitsRaman
+            }
             q.startsWith("subtool:uv", ignoreCase = true) ||
                 listOf("uv", "lwuv", "swuv", "fluorescen", "phosphorescen", "chalky").any { q.contains(it, true) } -> {
                 activeTab = OpticsLabTab.Uv
@@ -419,6 +424,106 @@ internal fun OpticsLabScreen(
                             }
                         }
                     }
+                }
+            }
+
+            OpticsLabTab.UnitsRaman -> SpectroscopyUnitsRamanTab()
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SpectroscopyUnitsRamanTab() {
+    var wavelengthInput by rememberSaveable { mutableStateOf("532.0") }
+    var laserNm by rememberSaveable { mutableStateOf("532.0") }
+    var ramanShiftInput by rememberSaveable { mutableStateOf("1332.0") }
+
+    val units = remember(wavelengthInput) {
+        wavelengthInput.trim().toDoubleOrNull()?.let { ScientificEnhancementsEngine.fromWavelengthNm(it) }
+    }
+    val scatteredNm = remember(laserNm, ramanShiftInput) {
+        val l = laserNm.trim().toDoubleOrNull()
+        val s = ramanShiftInput.trim().toDoubleOrNull()
+        if (l != null && s != null) ScientificEnhancementsEngine.scatteredWavelengthNm(l, s) else null
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().imePadding(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            ElevatedCard(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Spectroscopy Unit & Raman Shift Converter", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("Exact CODATA 2018/2022 constants (E = 1239.842 / λ nm · 1 eV = 8065.544 cm⁻¹) for UV-Vis, FTIR, Raman & Photoluminescence cross-referencing.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        item {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Optical Peak Conversion (nm → cm⁻¹, eV, THz)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    OutlinedTextField(
+                        value = wavelengthInput,
+                        onValueChange = { wavelengthInput = it },
+                        label = { Text("Wavelength λ (nm)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (units != null) {
+                        Text(String.format(Locale.US, "Wavenumber: %.2f cm⁻¹", units.wavenumberCm1), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                        Text(String.format(Locale.US, "Photon Energy: %.4f eV", units.energyEv), style = MaterialTheme.typography.bodyMedium)
+                        Text(String.format(Locale.US, "Frequency: %.3f THz", units.frequencyThz), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+        item {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Raman Shift Kinematics (Δν = 10⁷ · [1/λ₀ − 1/λ])", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("514.5", "532.0", "785.0", "830.0").forEach { l ->
+                            FilterChip(selected = laserNm == l, onClick = { laserNm = l }, label = { Text("$l nm laser") })
+                        }
+                    }
+                    OutlinedTextField(
+                        value = ramanShiftInput,
+                        onValueChange = { ramanShiftInput = it },
+                        label = { Text("Target Raman Shift Δν (cm⁻¹)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (scatteredNm != null) {
+                        Text(
+                            String.format(Locale.US, "Scattered Stokes Peak: %.2f nm (with %s nm excitation)", scatteredNm, laserNm),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
+        }
+        item {
+            Text("Diagnostic Gemological Optical Centers (${ScientificEnhancementsEngine.OPTICAL_CENTER_PRESETS.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        }
+        items(ScientificEnhancementsEngine.OPTICAL_CENTER_PRESETS, key = { it.id }) { p ->
+            OutlinedCard(
+                onClick = {
+                    if (p.wavelengthNm != null) wavelengthInput = p.wavelengthNm.toString()
+                    if (p.ramanShiftCm1 != null) ramanShiftInput = p.ramanShiftCm1.toString()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("${p.name} · ${p.gemstone}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(p.notes, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

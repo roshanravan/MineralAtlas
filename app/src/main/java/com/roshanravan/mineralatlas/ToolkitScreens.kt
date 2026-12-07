@@ -52,12 +52,13 @@ internal enum class Toolkit(val label: String, val description: String) {
     DiamondGrading("Diamond Grading & Screening Lab", "D–Z color, FL–I3 clarity, live trigonometric cut proportions cross-section, Types IaA–IIb & LGD screening"),
     ColoredStoneClarity("Colored Stone Clarity & Cut Quality", "Type I/II/III clarity lookup (63 gems), cutting quality evaluator (windowing/extinction/bulge) & shared inclusion plotter"),
     InclusionPlotter("Gemstone & Diamond Inclusion Plotter", "Unified Diamond, Colored Stone & Custom Crown/Pavilion plotter with 2,270 vector cut templates (392 pairs), move/resize/rotate, freehand & PNG/SVG/PDF export"),
+    ExaminationWorkbench("Professional Examination Workbench", "Unified offline multi-stone & multi-metal dossier, condition/damage/repairs log, provenance, attachments, cost worksheet & PDF/JSON export"),
     PreciousMetalsLab("Precious Metals & Jeweler's Lab", "60 validated calculators (precious metals, bracelets, necklaces, earrings, rings, casting, Faraday plating) & metallurgy reference"),
     JewelryDesignAtlas("Jewelry Design, Settings & Anatomy", "208 illustrated profiles (styles, settings, finishes, plating, chains, clasps, techniques & enameling), 10 interactive anatomy diagrams, 2011 Vintage Deck & Description Builder")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),
@@ -160,6 +161,22 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
     Numeric("Weight in air ($unit)", air) { air = it }
     Numeric("Apparent weight in liquid ($unit)", wet) { wet = it }
     Numeric("Liquid specific gravity", liquid) { liquid = it }
+    Text("Water Temperature Correction & Reference Liquids:", style = MaterialTheme.typography.labelMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(18.0, 20.0, 22.0, 25.0).forEach { tc ->
+            val rho = ScientificEnhancementsEngine.waterDensityAtCelsius(tc)
+            AssistChip(
+                onClick = { liquid = String.format(Locale.US, "%.4f", rho) },
+                label = { Text("${tc.toInt()}°C (${String.format(Locale.US, "%.4f", rho)})") },
+            )
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf("Salt 1.08" to "1.0800", "SPT 2.89" to "2.8900", "MI 3.32*" to "3.3200").forEach { (lbl, sgVal) ->
+            AssistChip(onClick = { liquid = sgVal }, label = { Text(lbl) })
+        }
+    }
+    Text("*Heavy liquids such as bromoform & methylene iodide are toxic — use fume hood/PPE; sodium polytungstate (SPT) is a non-toxic alternative.", style = MaterialTheme.typography.bodySmall)
     Numeric("Lookup tolerance (± SG)", tolerance) { tolerance = it }
     Result(gravity?.let { "${decimal(it)} SG" }, air.isNotBlank() && wet.isNotBlank() && gravity == null,
         "Enter positive weights with the immersed weight below the air weight and a positive liquid SG.")

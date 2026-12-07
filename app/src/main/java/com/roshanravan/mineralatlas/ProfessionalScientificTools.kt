@@ -72,11 +72,23 @@ internal fun CriticalAngleTool(transfer: (Double) -> Unit, atlas: (Double) -> Un
     val higher = scientificNumber(incident)
     val lower = scientificNumber(transmitted)
     val result = if (higher != null && lower != null) criticalAngle(higher, lower) else null
+    val optics = if (higher != null && lower != null) ScientificEnhancementsEngine.analyzeOpticalSurface(higher, lower) else null
     LabField("Incident medium RI", incident) { incident = it }
     LabField("Transmitted medium RI", transmitted) { transmitted = it }
     Text("θc = arcsin(n₂ / n₁) · measured from the normal", style = MaterialTheme.typography.titleSmall)
     if (result != null) {
-        Text("${decimal(result)}°", style = MaterialTheme.typography.headlineSmall)
+        Text("Critical Angle: ${decimal(result)}°", style = MaterialTheme.typography.headlineSmall)
+        if (optics != null) {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Optical Surface & Lapidary Cutting Guide", style = MaterialTheme.typography.titleSmall)
+                    Text("Brewster Polarizing Angle (θB): ${decimal(optics.brewsterAngleDeg, 2)}°", style = MaterialTheme.typography.bodySmall)
+                    Text("Fresnel Normal Reflectance (R): ${decimal(optics.fresnelReflectancePct, 2)}%", style = MaterialTheme.typography.bodySmall)
+                    Text("Luster Band: ${optics.lusterClass}", style = MaterialTheme.typography.bodySmall)
+                    Text(optics.lapidaryGuidance, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
         CopyValue("${decimal(result)}°")
         TextButton(onClick = { transfer(higher!!) }) { Text("Send incident RI to Identify") }
         TextButton(onClick = { atlas(higher!!) }) { Text("Filter Atlas by incident RI") }
@@ -545,6 +557,26 @@ internal fun ParcelTool(initialPerStone: String = "") {
     }
     ToolPage {
         Text("Enter stone count and measured or estimated per-stone weight for each group.", style = MaterialTheme.typography.bodySmall)
+        Text("Quick Melee Sieve Reference (tap to fill per-stone carat):", style = MaterialTheme.typography.labelMedium)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            listOf("#0", "#4", "#7", "#10", "#14", "#18").forEach { code ->
+                val entry = ScientificEnhancementsEngine.MELEE_SIEVE_TABLE.firstOrNull { it.sieve == code }
+                if (entry != null) {
+                    AssistChip(
+                        onClick = {
+                            val ctStr = formatCarats(entry.approxCt)
+                            groups = listOf(groups.firstOrNull().orEmpty().ifBlank { "10" }, ctStr) + groups.drop(2)
+                            reversePerStone = ctStr
+                            saved = false
+                        },
+                        label = { Text("${entry.sieve} (${decimal(entry.midMm, 2)} mm)") },
+                    )
+                }
+            }
+        }
         if (initialPerStone.isNotBlank()) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AssistChip(onClick = { groups = listOf("1", initialPerStone); saved = false }, label = { Text("Single (1)") })

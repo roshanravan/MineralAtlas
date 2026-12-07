@@ -471,6 +471,18 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenEncyclopedia = { gem -> openTool(Toolkit.GemstoneEncyclopedia, gem) },
                     )
                     Toolkit.InclusionPlotter -> InclusionPlotterScreen(initialQuery = value)
+                    Toolkit.ExaminationWorkbench -> ExaminationWorkbenchScreen(
+                        initialQuery = value,
+                        onOpenIdentify = {
+                            personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
+                            goTo(Destination.Identify)
+                        },
+                        onOpenPlotter = { openTool(Toolkit.InclusionPlotter) },
+                        onOpenWeight = { openTool(Toolkit.Carats) },
+                        onOpenMetalsLab = { openTool(Toolkit.PreciousMetalsLab) },
+                        onOpenDesignAtlas = { openTool(Toolkit.JewelryDesignAtlas) },
+                        onOpenPeriodAssistant = { openTool(Toolkit.PeriodAssistant) },
+                    )
                     Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
                         initialQuery = value,
                         onOpenRingSize = { openTool(Toolkit.RingSize) },
