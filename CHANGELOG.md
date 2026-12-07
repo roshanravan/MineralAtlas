@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0 Stable Release Candidate · Build 42
+
+- **Stable Release Candidate Packaging (`versionCode = 42`, `versionName = "1.0.0"`):**
+  - Complete Android-first scientific platform integrating all `35` tools & laboratories (`81` registered Universal Tool Finder destinations), `62 / 62` Python verification tests, `136 / 136` JVM unit tests (**198 / 198** passed), `0`-error Android Lint, continuous signing certificate, and audited Standard / Community Beta / Private Scientific RC APKs in `.local/releases/v1.0.0-rc-build42/`. Added `docs/RELEASE_1.0.0_RC.md`.
+
 ## v0.9.5 Public Release Preparation · Build 41
 
 - **Public Dataset, Routing & Offline Portability Audit (`test_public_release_readiness.py`, `PublicReleaseReadinessTest.kt`, `MainActivity.kt`, `InclusionPlotterStore.kt`):**
