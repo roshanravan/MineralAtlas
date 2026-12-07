@@ -1,5 +1,13 @@
 # Development status
 
+## v0.8.1 Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion (Closed & Community Beta)
+
+Build 35 (`versionCode = 35`, `versionName = "0.8.1"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/diamond-grading-screening-v081` (descended from verified v0.8.0 Build 34 `f550f3d`, preserving Builds 17–34 untouched).
+
+- **Diamond Grading & Screening Lab (`DiamondGradingEngine.kt`, `DiamondGradingStore.kt`, `DiamondGradingScreen.kt`, `build_diamond_grading_dataset.py`):**
+  - Built KMP-ready trigonometric proportions & Natural/HPHT/CVD screening engine and 3-tab Compose workspace (**D–Z & Clarity**, **Cut & Proportions**, **Types & LGD Screening**) powered by `assets/knowledge/diamond_grading_screening.json` (`18,073 B`) + Private `diamond_grading_screening.sqlite` (`94,208 B`): `23`-grade D–Z scale, `11` clarity grades (`FL–I3`), `5` clarity factors, `14` clarity characteristics, live Compose `Canvas` diamond cross-section (`6` presets incl. Tolkowsky 1919 & historic OEC/OMC), `6` Diamond Types (`IaA–IIb`), `6` screening instrument classes, interactive screening disposition workflow, and Universal Tool Finder integration (`53` features).
+- **Verification:** `52` Python + `109` JVM (**161 / 161** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 185,026,274 B`, `Standard = 14,035,432 B`, `Community Beta = 16,868,255 B`), local release package `.local/releases/v0.8.1-build35/`. [v0.8.1 Release notes](docs/RELEASE_0.8.1.md)
+
 ## v0.8.0 Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer (Closed & Community Beta)
 
 Build 34 (`versionCode = 34`, `versionName = "0.8.0"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/spectroscopy-uv-refractometer-v080` (descended from verified v0.7.8 Build 33 `9120163`, preserving Builds 17–33 untouched).

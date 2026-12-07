@@ -66,6 +66,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.DiamondGrading) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Diamond D–Z, Clarity, Cut & Screening", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("D–Z scale, FL–I3 clarity, live trigonometric proportions profile & Natural/HPHT/CVD screening") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.PearlLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Pearl Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },
