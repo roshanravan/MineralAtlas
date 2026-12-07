@@ -30,7 +30,7 @@ class HelpAndTestingRegistryTest {
         assertEquals(22, audit.totalCategories)
         assertEquals(22, audit.categoriesCovered)
         assertTrue(audit.isComplete)
-        assertEquals(15, audit.totalPracticalExamples)
+        assertEquals(17, audit.totalPracticalExamples)
 
         // Ensure every Toolkit enum resolves to a non-generic help entry
         Toolkit.entries.forEach { tk ->
@@ -198,7 +198,7 @@ class HelpAndTestingRegistryTest {
         assertTrue(afterHintReset.seenFeatureHints.isEmpty())
         assertTrue(PinSurface.Jewelry.defaults.contains(Toolkit.PreciousMetalsLab))
         assertNotNull(HelpRegistry.latestWhatsNew)
-        assertEquals(44, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals(45, HelpRegistry.latestWhatsNew.versionCode)
     }
 
     @Test
@@ -215,5 +215,8 @@ class HelpAndTestingRegistryTest {
         val allTestText = TestingRegistry.allCases.joinToString("\n") { "${it.title} ${it.objective} ${it.expectedResult}" }
         assertFalse("TestingRegistry must not contain Persian/Arabic script", allTestText.any { it in '\u0600'..'\u06FF' })
         assertTrue(TestingRegistry.byId.containsKey("TC-UX-11"))
+        assertTrue(TestingRegistry.byId.containsKey("TC-DES-09"))
+        assertTrue(TestingRegistry.byId.containsKey("TC-DES-10"))
+        assertTrue(TestingRegistry.byId.containsKey("TC-DES-11"))
     }
 }

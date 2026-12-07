@@ -1,18 +1,18 @@
 {
   "schema": "mineralatlas-testing-coverage-v1",
-  "version": "1.0.0-rc3",
-  "buildCode": 44,
+  "version": "1.0.0-rc4",
+  "buildCode": 45,
   "summary": {
-    "totalTestCases": 108,
+    "totalTestCases": 111,
     "categoriesCovered": 14,
     "totalCategories": 14,
     "priorityCounts": {
-      "P0": 57,
-      "P1": 42,
+      "P0": 59,
+      "P1": 43,
       "P2": 9
     },
-    "newOrModifiedInBuild44": 4,
-    "uniqueFeatureIdsCovered": 70
+    "newOrModifiedInBuild45": 3,
+    "uniqueFeatureIdsCovered": 73
   },
   "categories": [
     {
@@ -1706,6 +1706,60 @@
       "priority": "P2",
       "introducedBuild": 38,
       "lastModifiedBuild": 42
+    },
+    {
+      "id": "TC-DES-09",
+      "title": "Birthstone Finder — Modern, Traditional & Regional Variations (US, UK, Japan 2021)",
+      "category": "JewelryDesignHistory",
+      "workspace": "Jewelry",
+      "featureId": "tool.birthstone_finder",
+      "navigationPath": "Jewelry / Gemology → Birthstones, Anniversaries & Traditions → Birthstone Finder",
+      "objective": "Verify all 12 months resolve Modern (JA/AGTA/GIA), Traditional, and 4 International variations plus exact birthday zodiac/season & Encyclopedia cross-links.",
+      "inputs": "Month: October, Day: 15 (Libra); check August Spinel & December Tanzanite",
+      "sampleValues": "October → Opal + Tourmaline; Japan April → Diamond + Morganite",
+      "expectedResult": "Accurate modern/traditional/regional breakdown with clear trade-vs-folklore disclaimer and working Encyclopedia/Glossary links.",
+      "scientificBasis": "JA/AGTA/GIA, UK NAJ, Japan JJA 2021 & Manutchehr-Danai (2009)",
+      "passCriteria": "Zero broken gem cross-links; zero pseudoscientific claims",
+      "limitations": "Cultural/zodiac entries clearly marked non-scientific",
+      "priority": "P0",
+      "introducedBuild": 45,
+      "lastModifiedBuild": 45
+    },
+    {
+      "id": "TC-DES-10",
+      "title": "Wedding Anniversary Finder (Years 1–75) & Precious Metals Lab Cross-Links",
+      "category": "JewelryDesignHistory",
+      "workspace": "Jewelry",
+      "featureId": "tool.anniversary_finder",
+      "navigationPath": "Birthstones, Anniversaries & Traditions → Anniversary Finder",
+      "objective": "Verify exact milestone lookup (Years 1–20 + 5-year jubilees to 75th), intermediate-year guidance (e.g., Year 22), and direct Metals Lab / Pearl Lab links.",
+      "inputs": "Year 20 (Emerald + Platinum), Year 25 (Silver), Year 30 (Pearl), Year 22 (nearest milestones)",
+      "sampleValues": "20th → Emerald / Platinum / China; 22nd → nearest 20th & 25th",
+      "expectedResult": "All 31 milestones display accurate gemstones, precious metals, traditional vs. modern gifts, and launch linked tools cleanly.",
+      "scientificBasis": "JA / AGTA Wedding Anniversary Gemstone & Metal Conventions",
+      "passCriteria": "Exact milestone match + graceful intermediate year note",
+      "limitations": "Regional etiquette lists may vary slightly",
+      "priority": "P0",
+      "introducedBuild": 45,
+      "lastModifiedBuild": 45
+    },
+    {
+      "id": "TC-DES-11",
+      "title": "Jewelry Gift Finder, Zodiac/Navaratna Disclaimers, Search & Local Favorites",
+      "category": "JewelryDesignHistory",
+      "workspace": "Jewelry",
+      "featureId": "tool.jewelry_gift_finder",
+      "navigationPath": "Birthstones, Anniversaries & Traditions → Gift Finder / Traditions / Symbolism",
+      "objective": "Verify Gift Finder durability filtering, Navaratna 9-gem cultural disclaimer, global search ('Navaratna', 'Platinum'), and offline Favorites persistence.",
+      "inputs": "Occasion: Engagement + High Everyday Durability; Search 'Navaratna'; star Favorites",
+      "sampleValues": "Delicate gems (Opal/Pearl) excluded under High Everyday filter; Favorites survive relaunch",
+      "expectedResult": "Accurate durability filtering, explicit non-scientific distinction on cultural lore, instant global search, and persistent local Favorites.",
+      "scientificBasis": "Gemological Mohs/toughness guidance + documented cultural history (Kunz 1913, Pavitt 1922)",
+      "passCriteria": "100% English, offline, zero pseudoscience",
+      "limitations": "Does not compute live retail gemstone pricing",
+      "priority": "P1",
+      "introducedBuild": 45,
+      "lastModifiedBuild": 45
     },
     {
       "id": "TC-WBK-01",

@@ -1,15 +1,15 @@
 {
   "schema": "mineralatlas-help-coverage-v1",
-  "version": "1.0.0-rc3",
-  "buildCode": 44,
+  "version": "1.0.0-rc4",
+  "buildCode": 45,
   "summary": {
-    "totalRegisteredFeatures": 83,
-    "directlyCoveredFeatures": 83,
+    "totalRegisteredFeatures": 87,
+    "directlyCoveredFeatures": 87,
     "coveragePercent": 100.0,
     "missingFeatureIds": [],
-    "totalHelpEntries": 94,
+    "totalHelpEntries": 98,
     "totalHelpCategories": 22,
-    "totalPracticalExamples": 15
+    "totalPracticalExamples": 17
   },
   "categories": [
     {
@@ -213,6 +213,18 @@
       "title": "Multi-Stone Sapphire & Diamond Ring Dossier [DEMO]",
       "domain": "Examination Workbench Dossier Creation",
       "featureId": "lab.examination_workbench"
+    },
+    {
+      "id": "ex.birthstone_october_compare",
+      "title": "October Birthstone Comparison: Opal vs. Tourmaline Everyday Wear",
+      "domain": "Birthstone & Gift Guidance",
+      "featureId": "tool.birthstone_finder"
+    },
+    {
+      "id": "ex.anniversary_20th_emerald_platinum",
+      "title": "20th Wedding Anniversary: Emerald & Platinum Specification",
+      "domain": "Wedding Anniversary & Precious Metals",
+      "featureId": "tool.anniversary_finder"
     }
   ],
   "entries": [
@@ -680,6 +692,26 @@
       "featureId": "pub.mind_maps",
       "title": "Educational Mind Maps Catalog",
       "category": "KnowledgeMaps"
+    },
+    {
+      "featureId": "ref.birthstones_traditions",
+      "title": "Birthstones, Anniversaries & Gemstone Traditions",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "tool.birthstone_finder",
+      "title": "Interactive Birthstone Finder",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "tool.anniversary_finder",
+      "title": "Interactive Wedding Anniversary Finder",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "tool.jewelry_gift_finder",
+      "title": "Interactive Jewelry Gift Finder",
+      "category": "JewelryDesign"
     },
     {
       "featureId": "beta.feedback",

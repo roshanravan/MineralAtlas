@@ -1,6 +1,6 @@
-# MineralAtlas — Master Physical-Device Testing Checklist (108 Cases)
+# MineralAtlas — Master Physical-Device Testing Checklist (111 Cases)
 
-**Version:** `v1.0.0-rc3` (Build 44) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
+**Version:** `v1.0.0-rc4` (Build 45) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
 
 > Tip: You can execute every single case below directly inside the app via **Settings → In-App Testing Assistant**, tap **Open Tool**, record Pass/Fail/Notes/Screenshots, and export TXT, CSV, JSON, or PDF offline.
 
@@ -141,7 +141,7 @@
 | `TC-MTL-07` | P0 | Jewelry | Faraday Electroplating Deposition Time (Rhodium 0.5 µm) & AWG/SWG Gauge | ~0.0093 g Rh · ~1.09 min | Matches exact Faraday's Law (~65 s) with clear theoretical disclaimer. |
 | `TC-MTL-08` | P1 | Jewelry | Ring Size Converter (US 7 = UK N½ = EU 54.5 = ID 17.35 mm) & 31-Alloy Reference | ID 17.35 mm / C 54.5 mm; XRF penetration limit | Accurate ISO 8653 ring sizes and 31 documented alloys with text-only purity stamp table. |
 
-## 12. Design, Settings, Anatomy, History & Maps (8 cases)
+## 12. Design, Settings, Anatomy, History & Maps (11 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -153,6 +153,9 @@
 | `TC-DES-06` | P0 | Jewelry | Jewelry Period Identification Assistant — Edwardian & Anachronism/Revival alert | Candidate Edwardian + Anachronism/Alteration alert | Identifies Belle Époque/Edwardian consistency while flagging the modern clasp as probable later alteration—zero invented %. |
 | `TC-DES-07` | P0 | Jewelry | Interactive Knowledge Maps Visual Graph (density-independent legibility, auto-fit, pinch-zoom) | Pinch-zoom, tap branch collapse, Reset View, Full-Screen | Graph fills canvas cleanly with crisp rounded pills, readable labels, smooth centroid zoom, and working canonical tool links. |
 | `TC-DES-08` | P2 | Jewelry | Professional Jewelry Description Builder (Observed vs. Verified separation) | Generate & Copy description | Generates structured wording distinguishing 'stamped/observed' from 'estimated/measured'. |
+| `TC-DES-09` | P0 | Jewelry | Birthstone Finder — Modern, Traditional & Regional Variations (US, UK, Japan 2021) | October → Opal + Tourmaline; Japan April → Diamond + Morganite | Accurate modern/traditional/regional breakdown with clear trade-vs-folklore disclaimer and working Encyclopedia/Glossary links. |
+| `TC-DES-10` | P0 | Jewelry | Wedding Anniversary Finder (Years 1–75) & Precious Metals Lab Cross-Links | 20th → Emerald / Platinum / China; 22nd → nearest 20th & 25th | All 31 milestones display accurate gemstones, precious metals, traditional vs. modern gifts, and launch linked tools cleanly. |
+| `TC-DES-11` | P1 | Jewelry | Jewelry Gift Finder, Zodiac/Navaratna Disclaimers, Search & Local Favorites | Delicate gems (Opal/Pearl) excluded under High Everyday filter; Favorites survive relaunch | Accurate durability filtering, explicit non-scientific distinction on cultural lore, instant global search, and persistent local Favorites. |
 
 ## 13. Professional Examination Workbench (7 cases)
 

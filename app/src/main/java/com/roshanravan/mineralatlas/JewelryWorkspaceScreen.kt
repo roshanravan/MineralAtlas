@@ -204,6 +204,19 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
                 "subtool:presentation",
             ),
             JewelryWorkspaceItem(
+                "Birthstones, Anniversaries & Gemstone Traditions",
+                "Modern, traditional & regional birthstones, 31 wedding anniversaries, zodiac/Navaratna/day lore & folklore",
+                ScienceGlyph.Crystal,
+                Toolkit.BirthstonesTraditions,
+            ),
+            JewelryWorkspaceItem(
+                "Interactive Jewelry Gift Finder",
+                "Filter gemstones & metals by occasion, birth month, anniversary year, everyday durability & color",
+                ScienceGlyph.Diamond,
+                Toolkit.BirthstonesTraditions,
+                "subtool:gift",
+            ),
+            JewelryWorkspaceItem(
                 "Interactive Knowledge Maps (Jewelry & History)",
                 "Overhauled radial & hierarchical visual mind maps linked directly to MineralAtlas tools",
                 ScienceGlyph.Crystal,

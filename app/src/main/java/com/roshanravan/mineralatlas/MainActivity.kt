@@ -848,6 +848,17 @@ private fun ToolRouteContent(
             onOpenHistoryPeriod = { period -> onOpenTool(Toolkit.JewelryHistory, period) },
             onOpenDictionary = { term -> onOpenTool(Toolkit.Glossary, term) },
         )
+        Toolkit.BirthstonesTraditions -> BirthstonesTraditionsScreen(
+            initialQuery = value,
+            onOpenEncyclopedia = { gemId -> onOpenTool(Toolkit.GemstoneEncyclopedia, gemId) },
+            onOpenPearlLab = { q -> onOpenTool(Toolkit.PearlLab, q) },
+            onOpenFancyDiamondLab = { q -> onOpenTool(Toolkit.FancyDiamondLab, q) },
+            onOpenMetalsLab = { q -> onOpenTool(Toolkit.PreciousMetalsLab, q) },
+            onOpenDesignAtlas = { q -> onOpenTool(Toolkit.JewelryDesignAtlas, q) },
+            onOpenHistory = { q -> onOpenTool(Toolkit.JewelryHistory, q) },
+            onOpenDictionary = { term -> onOpenTool(Toolkit.Glossary, term) },
+            onOpenCalibrated = { q -> onOpenTool(Toolkit.Calibrated, q) },
+        )
         Toolkit.HelpCenter -> HelpCenterScreen(
             initialQuery = value,
             showPracticalExamples = preferences.practicalExamplesEnabled,

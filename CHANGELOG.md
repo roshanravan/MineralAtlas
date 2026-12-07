@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0-rc4 Birthstones, Anniversaries & Gemstone Traditions · Build 45
+
+- **Birthstones, Anniversaries & Gemstone Traditions (`BirthstonesTraditionsEngine/Store/Screen.kt`, `build_birthstones_traditions_dataset.py`):**
+  - Introduce a comprehensive 100% offline, 100% English module covering **12 calendar months** (Modern JA/AGTA/GIA incl. 2002 Tanzanite & 2016 Spinel, Traditional/Historical lists, and 4 International/Regional conventions: US, UK NAJ, Japan JJA 2021 29-gem list, Ayurvedic/Tibetan historical), **31 wedding anniversary milestones** (Years 1–75) with precious metals and traditional vs. modern gifts, **12 zodiac signs**, **4 seasons**, **9 planetary & Vedic Navaratna traditions**, **7 days-of-the-week gemstone associations**, **16 historical symbolism profiles** (contrasting etymology/lore vs. mineralogical science), **12 cultural & folklore traditions**, and **7 gift occasions** (`110` structured records + `8` verified sources).
+  - Add **Interactive Birthstone Finder** (month, exact birthday → zodiac/season, and weekday), **Interactive Wedding Anniversary Finder** (Years 1–75 + nearest-milestone guidance for intermediate years), **Interactive Jewelry Gift Finder** (occasion, birth month, anniversary year, everyday durability filter, color & metal with honest Mohs/care alerts), global offline search, and local persistent **Favorites**.
+  - Maintain strict scientific integrity distinguishing modern jewelry trade conventions from cultural/historical/astrological traditions—never presenting folklore or astrology as scientifically established physical or medical properties.
+  - Wire a single canonical `Toolkit.BirthstonesTraditions` implementation across **Jewelry Workspace**, **Gemology Workspace**, **Tools Workspace**, **Universal Tool Finder** (`87` features + natural-language intents), **HelpRegistry** (`98` entries, `100%` feature coverage, `17` verified Practical Examples), and **In-App Testing Assistant** (`111` structured test cases across `14` categories) with direct cross-links to `GemstoneEncyclopedia`, `PearlLab`, `FancyDiamondLab`, `PreciousMetalsLab`, `JewelryDesignAtlas`, `JewelryHistory`, `Dictionary`, and `Calibrated Size & Weight`.
+  - Bundle `assets/knowledge/birthstones_traditions.json` (`71,887 B`, 12th public dataset) + Private FTS4 `birthstones_traditions.sqlite` (`159,744 B`), add `BirthstonesTraditionsEngineTest.kt` + `test_birthstones_traditions.py`, and author `docs/RELEASE_1.0.0_RC4.md`.
+
 ## v1.0.0-rc3 English-Only Content & Interface Standardization · Build 44
 
 - **English-Only Application Standardization:** Standardized all screens, datasets, Help Center guides, Onboarding, Practical Examples, Testing Assistant, Examination Workbench, and Universal Tool Finder in English (retaining 3 authentic historical hallmark notations `۷۵۰`, `足金`, `ФАБЕРЖЕ` inside English historical text).

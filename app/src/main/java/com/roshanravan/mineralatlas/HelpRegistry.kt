@@ -355,6 +355,38 @@ internal object HelpRegistry {
             interpretation = "Strictly separates Observed, Measured, Estimated, and User-Supplied Provenance entries. Demo records are clearly prefixed [DEMO] and never overwrite live client dossiers.",
             launchToolkit = "ExaminationWorkbench",
         ),
+        PracticalExample(
+            id = "ex.birthstone_october_compare",
+            title = "October Birthstone Comparison: Opal vs. Tourmaline Everyday Wear",
+            domain = "Birthstone & Gift Guidance",
+            featureId = "tool.birthstone_finder",
+            scenario = "Advising a client born on October 15 on modern birthstone choices and durability for an everyday ring vs. pendant.",
+            inputs = listOf(
+                "Birth Month / Day" to "October 15 (Libra cultural overlap · Autumn)",
+                "Modern Official Gems" to "Opal (Mohs 5.5–6.5, Delicate) & Tourmaline (Mohs 7.0–7.5, Good)",
+                "Regional Check" to "US (JA/AGTA/GIA), UK (NAJ), Japan (JJA 2021) all list Opal & Tourmaline",
+            ),
+            expectedOutput = "Tourmaline preferred for everyday rings; Opal best for pendants/earrings or protective bezels (NEVER ultrasonic/steam)",
+            interpretation = "Modern birthstones follow trade conventions (JA/AGTA/GIA), while zodiac/symbolism entries are cultural references only. Always pair birthstone advice with real Mohs/toughness care guidance.",
+            launchToolkit = "BirthstonesTraditions",
+            launchQuery = "subtool:birthstone|October",
+        ),
+        PracticalExample(
+            id = "ex.anniversary_20th_emerald_platinum",
+            title = "20th Wedding Anniversary: Emerald & Platinum Specification",
+            domain = "Wedding Anniversary & Precious Metals",
+            featureId = "tool.anniversary_finder",
+            scenario = "Looking up the 20th wedding anniversary gemstone, precious metal, and care constraints before sizing a ring.",
+            inputs = listOf(
+                "Anniversary Year" to "20th Anniversary",
+                "Official Gem & Metal" to "Emerald (Mohs 7.5–8.0, fracture-filled caution) + Platinum (Pt950)",
+                "Traditional vs. Modern" to "Traditional: China · Modern: Platinum",
+            ),
+            expectedOutput = "Emerald + Platinum (Pt950) with bezel/halo edge protection and strict NO ultrasonic/steam warning",
+            interpretation = "Tap 'Precious Metals Lab' directly from the Anniversary card to calculate Pt950 band mass (density ~20.1 g/cm³) and 'Gemstone Guide' to inspect emerald fracture-filling care.",
+            launchToolkit = "BirthstonesTraditions",
+            launchQuery = "subtool:anniversary|20",
+        ),
     )
 
     val examplesById: Map<String, PracticalExample> = practicalExamples.associateBy(PracticalExample::id)
@@ -363,6 +395,24 @@ internal object HelpRegistry {
      * Version-aware offline What's New records.
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
+        WhatsNewRelease(
+            versionCode = 45,
+            versionName = "1.0.0-rc4",
+            headline = "Birthstones, Anniversaries & Gemstone Traditions",
+            summary = "New comprehensive 100% offline Birthstones, Wedding Anniversaries & Gemstone Traditions module uniting trade conventions, international variations, cultural history, and interactive Gift Finders.",
+            highlights = listOf(
+                "Interactive Birthstone Finder covering all 12 months across Modern (JA/AGTA/GIA incl. 2002 Tanzanite & 2016 Spinel), Traditional/Historical lists, and 4 International/Regional conventions (US, UK NAJ, Japan JJA 2021 29-gem list, Ayurvedic/Tibetan historical).",
+                "Interactive Wedding Anniversary Finder across 31 milestones (Years 1–75) with official gemstones, precious metals, traditional vs. modern gifts, and one-tap Precious Metals Lab & Gemstone Encyclopedia cross-links.",
+                "Interactive Jewelry Gift Finder filtering by Occasion, Birth Month, Anniversary Year, Everyday Durability, Color, and Metal with honest Mohs & bench-care alerts.",
+                "Zodiac (12), Seasonal (4), Planetary & Vedic Navaratna (9), Days-of-the-Week (7), Historical Symbolism (16), and Cultural Traditions (12) clearly separated from scientific mineralogical properties.",
+                "Unified across Jewelry, Gemology, and Tools workspaces, Universal Tool Finder, Contextual Help, Local Favorites, and the In-App Testing Assistant.",
+            ),
+            quickLaunchTools = listOf(
+                "Birthstones & Anniversaries" to Toolkit.BirthstonesTraditions,
+                "Open Help Center" to Toolkit.HelpCenter,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
         WhatsNewRelease(
             versionCode = 44,
             versionName = "1.0.0-rc3",
@@ -2363,6 +2413,128 @@ internal object HelpRegistry {
             howDoIQueries = listOf("Where are the original GitHub mind maps?"),
         ),
         FeatureHelpEntry(
+            featureId = "ref.birthstones_traditions",
+            title = "Birthstones, Anniversaries & Gemstone Traditions",
+            category = HelpCategory.JewelryHistory,
+            briefSummary = "Complete offline guide to modern, traditional & regional birthstones, 31 wedding anniversaries, zodiac/Navaratna/day lore, folklore & interactive Gift Finders.",
+            whatItDoes = "Unifies 12 calendar birthstone profiles (JA/AGTA/GIA, UK NAJ, Japan JJA 2021, and historical lists), 31 wedding anniversary milestones (Years 1–75), 12 zodiac signs, 4 seasons, 9 planetary/Vedic Navaratna traditions, 7 days of the week, 16 historical symbolism profiles, 12 cultural traditions, and 7 gift occasions with local Favorites and direct cross-links.",
+            whenToUse = "When advising jewelry clients on birthstones, wedding anniversary milestones, gift durability, regional birthstone conventions, or historical/cultural gemstone lore.",
+            requiredInputs = listOf("Search query, month, anniversary year, or tab selection"),
+            optionalInputs = listOf("Birth day (1–31), weekday, durability preference, color, metal, or Favorites filter"),
+            inputUnits = "Offline structured cultural & trade reference",
+            howToUseSteps = listOf(
+                "Use the top search bar to query any month, anniversary year, gemstone, zodiac sign, precious metal, or occasion.",
+                "Switch across the 5 tabs: Birthstone Finder, Anniversary Finder, Gift Finder, Zodiac/Planetary/Days, and Symbolism & Folklore.",
+                "Tap the heart icon on any entry to save local offline favorites.",
+                "Tap Gemstone Encyclopedia, Pearl Lab, Fancy Diamond Lab, or Precious Metals Lab chips to jump directly to technical gemological data.",
+            ),
+            howToInterpret = "Modern birthstone and anniversary tables reflect jewelry trade conventions (JA, AGTA, GIA, NAJ, JJA). Zodiac, seasonal, planetary, Navaratna, day-of-week, and symbolism entries are documented strictly as cultural and historical traditions—never as scientifically established mineralogical or medical properties.",
+            assumptions = listOf(
+                "Trade conventions vary by country and historical era (e.g., US JA/AGTA vs. UK NAJ vs. Japan's 29-gem 2021 list).",
+                "Physical durability and cleaning alerts reflect verified gemological Mohs hardness, cleavage, and treatment sensitivity.",
+            ),
+            scientificLimitations = listOf(
+                "Astrological associations, planetary correspondences, and folklore have no basis in physical mineralogy or medicine and are presented purely for cultural/historical literacy.",
+            ),
+            scientificReferences = listOf(
+                "GIA Birthstone Guide & Reference (2018–2024)",
+                "Jewelers of America (JA) & AGTA Official Birthstone & Anniversary Lists",
+                "Manutchehr-Danai, Dictionary of Gems and Gemology (3rd Ed., 2009, p. 89)",
+                "National Association of Jewellers (UK) & Japan National Jewelers Association (2021)",
+                "George F. Kunz (1913, 1915); W. & K. Pavitt (1922); W. Jones (1877)",
+            ),
+            relatedFeatureIds = listOf("tool.birthstone_finder", "tool.anniversary_finder", "tool.jewelry_gift_finder", "ref.gemstone_encyclopedia", "history.jewelry_atlas"),
+            exampleIds = listOf("ex.birthstone_october_compare", "ex.anniversary_20th_emerald_platinum"),
+            firstUseHint = "Try searching 'October', '25', 'Spinel', or 'Navaratna' in the search bar, or tap any gemstone chip to jump directly to its full scientific profile.",
+            howDoIQueries = listOf(
+                "What are the modern and traditional birthstones?",
+                "How do US, UK, and Japan birthstone lists differ?",
+                "What are the nine gems in Vedic Navaratna jewelry?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "tool.birthstone_finder",
+            title = "Interactive Birthstone Finder",
+            category = HelpCategory.JewelryHistory,
+            briefSummary = "Look up modern, traditional, and international birthstones by month, exact birthday, zodiac overlap, season, and weekday with gemological care alerts.",
+            whatItDoes = "Resolves a selected calendar month (and optional birth day 1–31 or weekday) into official modern birthstones, historical lists, 4 regional variations (US, UK, Japan 2021, Ayurvedic/Tibetan), cultural zodiac/season context, and bench-safe cleaning guidance.",
+            whenToUse = "When verifying modern multi-stone months (such as June Pearl/Alexandrite/Moonstone, August Peridot/Spinel/Sardonyx, or December Tanzanite/Turquoise/Zircon) or checking everyday wear suitability.",
+            requiredInputs = listOf("Birth Month (January–December)"),
+            optionalInputs = listOf("Birth Day (1–31) for Western zodiac resolution", "Day of Week"),
+            inputUnits = "Calendar date → trade & cultural tables",
+            howToUseSteps = listOf(
+                "Tap any month chip (Jan–Dec).",
+                "Optionally enter the day of the month (1–31) and weekday.",
+                "Compare Modern Official, Traditional, and Regional lists and review the Care & Bench Guidance box.",
+                "Tap Encyclopedia, Pearl Lab, Fancy Diamond Lab, or Glossary to inspect gemological properties.",
+            ),
+            howToInterpret = "Modern birthstones reflect active retail conventions; softer stones (Pearl, Opal, Turquoise) require protective settings and gentle hand cleaning rather than ultrasonic or steam.",
+            assumptions = listOf("Western tropical zodiac dates are used for the optional cultural date profile."),
+            scientificLimitations = listOf("Birthstone assignments are cultural and commercial conventions rather than physical mineral properties."),
+            scientificReferences = listOf("GIA Birthstone Guide (2018–2024)", "JA / AGTA Lists", "Manutchehr-Danai (2009, p. 89)", "NAJ UK & JJA Japan (2021)"),
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "tool.jewelry_gift_finder", "ref.gemstone_encyclopedia"),
+            exampleIds = listOf("ex.birthstone_october_compare"),
+            firstUseHint = "Check the International & Regional Variations table to see modern alternatives like Morganite (Japan April) or Spinel (added August 2016).",
+            howDoIQueries = listOf(
+                "How do I find a birthstone by month or birthday?",
+                "What are the birthstones for October or December?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "tool.anniversary_finder",
+            title = "Interactive Wedding Anniversary Finder",
+            category = HelpCategory.JewelryHistory,
+            briefSummary = "Look up official gemstones, precious metals, and traditional vs. modern gifts for wedding anniversaries (Years 1–75) with Precious Metals Lab links.",
+            whatItDoes = "Matches any anniversary year (1–75+) to the official JA/AGTA milestone table (annual Years 1–20 plus 5-year jubilees through 75th) and provides nearest-milestone guidance for intermediate years like 22nd or 33rd.",
+            whenToUse = "When selecting milestone anniversary gemstones and matching precious metals (e.g., 10th Diamond, 20th Emerald & Platinum, 25th Silver, 30th Pearl, 40th Ruby, 50th Gold).",
+            requiredInputs = listOf("Anniversary Year (1–75+) or Quick Milestone chip"),
+            inputUnits = "Anniversary year integer",
+            howToUseSteps = listOf(
+                "Type an anniversary year or tap a quick milestone chip (1, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75).",
+                "Review the milestone gemstone, precious metal, traditional gift, modern gift, and bench tip.",
+                "Tap 'Gemstone Guide' or 'Precious Metals Lab' for technical stone data or alloy weight/value math.",
+            ),
+            howToInterpret = "Milestone lists reflect Jewelers of America / AGTA conventions; intermediate years above 20 display both the preceding and upcoming major jubilees.",
+            assumptions = listOf("Modern trade replaces historical non-sustainable materials such as 14th-year ivory with Gold Jewelry and Opal."),
+            scientificLimitations = listOf("Anniversary lists are cultural/trade conventions; regional etiquette books occasionally vary."),
+            scientificReferences = listOf("Jewelers of America (JA) & AGTA Wedding Anniversary List", "GIA Anniversary Gemstone Guide"),
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "lab.precious_metals", "tool.jewelry_gift_finder"),
+            exampleIds = listOf("ex.anniversary_20th_emerald_platinum"),
+            firstUseHint = "Tap 'Precious Metals Lab' on any milestone card to estimate gold, silver, or platinum ring weights and metal values immediately.",
+            howDoIQueries = listOf(
+                "What gemstone and metal represent the 20th or 25th wedding anniversary?",
+                "How do I look up a wedding anniversary gemstone?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "tool.jewelry_gift_finder",
+            title = "Interactive Jewelry Gift Finder",
+            category = HelpCategory.JewelryDesign,
+            briefSummary = "Filter practical jewelry gift gemstones, metals, and setting styles by occasion, birth month, anniversary year, everyday durability, and color.",
+            whatItDoes = "Ranks offline gemstone gift recommendations across 7 occasions (Birthday, Wedding Anniversary, Engagement, New Baby/Push Present, Graduation, Everyday Wear, Collector/Statement) while surfacing real Mohs hardness and care warnings.",
+            whenToUse = "When recommending gemstones that balance sentimental meaning (birth month/anniversary) with realistic everyday wearability and bench care.",
+            requiredInputs = listOf("Occasion selection"),
+            optionalInputs = listOf("Birth Month", "Anniversary Year", "Durability Filter", "Color keyword", "Metal keyword"),
+            inputUnits = "Multi-criteria offline recommendation filter",
+            howToUseSteps = listOf(
+                "Select the gifting Occasion (e.g., Engagement, Birthday, Everyday Wear).",
+                "Optionally add a Birth Month, Anniversary Year, Durability tier, Color, or Metal filter.",
+                "Review ranked recommendations, Mohs/durability alerts, and suggested jewelry styles.",
+                "Jump directly to Encyclopedia, Design & Settings, Metals Lab, or Calibrated Size Guide.",
+            ),
+            howToInterpret = "For daily-wear engagement or anniversary rings, select 'High Everyday (Mohs 7.5–10)'; reserve delicate or cleavage-prone stones (Opal, Pearl, Turquoise, Topaz, Emerald) for pendants, earrings, or protective bezel settings.",
+            assumptions = listOf("Recommendations prioritize verified gemological durability alongside traditional/modern occasion lists."),
+            scientificLimitations = listOf("Pricing, local availability, and individual stone clarity/treatment quality must always be verified in person."),
+            scientificReferences = listOf("GIA Gemstone Care & Durability Guidelines", "JA / AGTA Birthstone & Anniversary Tables"),
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "atlas.jewelry_styles", "lab.precious_metals", "calc.calibrated"),
+            exampleIds = listOf("ex.birthstone_october_compare"),
+            firstUseHint = "Switch Durability to 'High Everyday (Mohs 7.5–10)' whenever choosing a ring worn daily.",
+            howDoIQueries = listOf(
+                "How do I choose a durable birthstone or anniversary jewelry gift?",
+                "Which gemstones are safe for everyday rings?",
+            ),
+        ),
+        FeatureHelpEntry(
             featureId = "beta.feedback",
             title = "Beta Testing, Community & Feedback",
             category = HelpCategory.TroubleshootingFaq,
@@ -2429,6 +2601,7 @@ internal object HelpRegistry {
             Toolkit.ExaminationWorkbench -> "lab.examination_workbench"
             Toolkit.PreciousMetalsLab -> "lab.precious_metals"
             Toolkit.JewelryDesignAtlas -> "atlas.jewelry_styles"
+            Toolkit.BirthstonesTraditions -> "ref.birthstones_traditions"
             Toolkit.HelpCenter -> "help.center"
             Toolkit.TestingAssistant -> "tool.testing_assistant"
         }

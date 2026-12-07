@@ -1,15 +1,15 @@
 # MineralAtlas — Help System Coverage Report
 
-**Version:** `v1.0.0-rc3` (Build 44) · **Machine-Readable Inventory:** `docs/help_coverage_inventory.json`
+**Version:** `v1.0.0-rc4` (Build 45) · **Machine-Readable Inventory:** `docs/help_coverage_inventory.json`
 
 ## 1. Executive Coverage Summary
 
-- **Registered Application Features (`FeatureRegistry`):** `83`
-- **Features with Bespoke Non-Generic Help Entries (`HelpRegistry`):** `83 / 83` (**100.0%**)
+- **Registered Application Features (`FeatureRegistry`):** `87`
+- **Features with Bespoke Non-Generic Help Entries (`HelpRegistry`):** `87 / 87` (**100.0%**)
 - **Missing Feature IDs:** `0`
-- **Total Offline Help Entries (Features + 6 Workspaces + 5 Guides):** `94`
+- **Total Offline Help Entries (Features + 6 Workspaces + 5 Guides):** `98`
 - **Help Center Categories Populated:** `22 / 22`
-- **Independently Verified Practical Examples:** `15 / 15`
+- **Independently Verified Practical Examples:** `17`
 
 ## 2. 22 Help Center Categories
 
@@ -27,9 +27,9 @@
 | 10 | **Unified Inclusion Plotter** | 1 | Diamond, Colored Stone & Custom Crown/Pavilion plots |
 | 11 | **Jewelry Workspace** | 2 | Dedicated jewelry hub for metals, design & history |
 | 12 | **Precious Metals & Jeweler's Calculators** | 6 | 60 validated alloy, ring, chain, casting & plating tools |
-| 13 | **Jewelry Design, Styles, Settings & Anatomy** | 6 | 208 illustrated profiles, 10 anatomy diagrams & builder |
+| 13 | **Jewelry Design, Styles, Settings & Anatomy** | 7 | 208 illustrated profiles, 10 anatomy diagrams & builder |
 | 14 | **Manufacturing, Finishes & Surface Treatments** | 5 | Finishes, coatings, Faraday plating & casting |
-| 15 | **Jewelry History & Period Identification** | 5 | 42 global/Western eras, houses, cut evolution & dating |
+| 15 | **Jewelry History & Period Identification** | 8 | 42 global/Western eras, houses, cut evolution & dating |
 | 16 | **Interactive Knowledge Maps** | 3 | 12 zoomable mind maps & timelines (748 nodes) |
 | 17 | **Trade Color Terminology** | 2 | 16 trade terms, lab criteria, origin limits & ethics |
 | 18 | **Treatments & Synthetic Identification** | 2 | AGTA/CIBJO codes, emerald fillers & separation |
@@ -38,7 +38,7 @@
 | 21 | **Settings, Themes & Customization** | 1 | Dark/AMOLED themes, pins, guidance & reset controls |
 | 22 | **Troubleshooting & FAQ** | 3 | Common bench questions, limitations & community links |
 
-## 3. Independently Verified Practical Examples (15 Domains)
+## 3. Independently Verified Practical Examples (17 Domains)
 
 | # | Example ID | Domain | Linked Feature | Title |
 |---:|---|---|---|---|
@@ -57,6 +57,8 @@
 | 13 | `ex.period_id_edwardian` | Jewelry Period Identification | `history.period_assistant` | Edwardian / Belle Époque Platinum-Topped Ring Assessment |
 | 14 | `ex.knowledge_map_art_deco` | Knowledge Map Navigation | `maps.explorer` | Navigating the Jewelry History Knowledge Map to Art Deco |
 | 15 | `ex.workbench_demo_dossier` | Examination Workbench Dossier Creation | `lab.examination_workbench` | Multi-Stone Sapphire & Diamond Ring Dossier [DEMO] |
+| 16 | `ex.birthstone_october_compare` | Birthstone & Gift Guidance | `tool.birthstone_finder` | October Birthstone Comparison: Opal vs. Tourmaline Everyday Wear |
+| 17 | `ex.anniversary_20th_emerald_platinum` | Wedding Anniversary & Precious Metals | `tool.anniversary_finder` | 20th Wedding Anniversary: Emerald & Platinum Specification |
 
 ## 4. Complete Feature-to-Help Mapping
 
@@ -155,4 +157,8 @@
 | `tool.jewelry_description_builder` | Professional Jewelry Description Builder | Jewelry Design, Styles, Settings & Anatomy |
 | `pub.research` | Creator Research & Publications | Interactive Knowledge Maps |
 | `pub.mind_maps` | Educational Mind Maps Catalog | Interactive Knowledge Maps |
+| `ref.birthstones_traditions` | Birthstones, Anniversaries & Gemstone Traditions | Jewelry History & Period Identification |
+| `tool.birthstone_finder` | Interactive Birthstone Finder | Jewelry History & Period Identification |
+| `tool.anniversary_finder` | Interactive Wedding Anniversary Finder | Jewelry History & Period Identification |
+| `tool.jewelry_gift_finder` | Interactive Jewelry Gift Finder | Jewelry Design, Styles, Settings & Anatomy |
 | `beta.feedback` | Beta Testing, Community & Feedback | Troubleshooting & FAQ |

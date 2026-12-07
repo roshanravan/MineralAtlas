@@ -131,6 +131,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("42 Western & global eras, interactive timeline, comparison, cut evolution & houses") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.BirthstonesTraditions) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Birthstones, Anniversaries & Traditions", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Modern, traditional & regional birthstones, 31 wedding anniversaries, zodiac/Navaratna lore & Gift Finder") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(32.dp)) })
+        }
         OutlinedCard(onClick = { openTool(Toolkit.PeriodAssistant) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Jewelry Period Identification Assistant") },
                 supportingContent = { Text("Evidence-based antique period, revival & composite examination") },
