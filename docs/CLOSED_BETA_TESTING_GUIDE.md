@@ -8,7 +8,7 @@
 
 ## 1. Closed Beta Purpose & Confidentiality
 
-Thank you for participating in the **MineralAtlas v0.7.2 Closed & Community Beta**. This testing phase evaluates scientific accuracy, the new **Universal Tool Finder**, **Fancy Color Diamond Laboratory** (v0.7.0), **Pearl Laboratory** (v0.7.1), calibrated gemstone sizing workflows, offline **Beta Testing & Feedback**, visual quality, offline reliability, usability, and upgrade stability on real Android devices before any public release or open-source publication.
+Thank you for participating in the **MineralAtlas v1.0.0-rc2 (Build 43) Closed & Community Beta**. This release integrates all 6 primary workspaces (including the dedicated **Jewelry Workspace**), 100% tool-specific offline contextual help (`?`) & 22-category **Help Center**, **Official Telegram Community** (`https://roshanravan.url.lol/mineralatlas`), and the built-in **14-Category In-App Testing Assistant (107 structured cases)** with offline **TXT / CSV / JSON / PDF** export. See also [Physical-Device Testing Guide](PHYSICAL_DEVICE_TESTING_GUIDE.md) and [Master Testing Checklist](MASTER_TESTING_CHECKLIST.md).
 
 ### Edition Distinction & Strict Redistribution Policy
 

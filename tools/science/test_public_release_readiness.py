@@ -94,6 +94,25 @@ class PublicReleaseReadinessTest(unittest.TestCase):
         missing = tool_targets - toolkit_names
         self.assertEqual(missing, set(), f"FeatureRegistry references unknown Toolkit destinations: {missing}")
 
+    def test_funding_and_machine_readable_coverage_inventories(self) -> None:
+        funding = ROOT / ".github" / "FUNDING.yml"
+        self.assertTrue(funding.is_file(), "Missing .github/FUNDING.yml")
+        self.assertIn("ko_fi: roshanravan", funding.read_text(encoding="utf-8"))
+
+        help_inv_path = ROOT / "docs" / "help_coverage_inventory.json"
+        self.assertTrue(help_inv_path.is_file(), "Missing docs/help_coverage_inventory.json")
+        help_inv = json.loads(help_inv_path.read_text(encoding="utf-8"))
+        self.assertEqual(help_inv["summary"]["missingFeatureIds"], [])
+        self.assertEqual(help_inv["summary"]["totalHelpCategories"], 22)
+        self.assertEqual(help_inv["summary"]["totalPracticalExamples"], 15)
+
+        test_inv_path = ROOT / "docs" / "testing_coverage_inventory.json"
+        self.assertTrue(test_inv_path.is_file(), "Missing docs/testing_coverage_inventory.json")
+        test_inv = json.loads(test_inv_path.read_text(encoding="utf-8"))
+        self.assertEqual(test_inv["summary"]["totalCategories"], 14)
+        self.assertEqual(test_inv["summary"]["categoriesCovered"], 14)
+        self.assertGreaterEqual(test_inv["summary"]["totalTestCases"], 100)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

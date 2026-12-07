@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
 internal enum class ScienceGlyph {
-    Diamond, Pearl, Color, Spectrum, Inclusion, Treatment, Gravity, Rays, Scale, Molecule,
+    Diamond, Pearl, Ring, Color, Spectrum, Inclusion, Treatment, Gravity, Rays, Scale, Molecule,
     Convert, Lens, Comparison, Hardness, Elements, Crystal, Book
 }
 
@@ -48,6 +48,8 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.Crystals -> ScienceGlyph.Crystal
     Toolkit.Optics -> ScienceGlyph.Spectrum
     Toolkit.Glossary -> ScienceGlyph.Book
+    Toolkit.HelpCenter -> ScienceGlyph.Book
+    Toolkit.TestingAssistant -> ScienceGlyph.Lens
 }
 
 @Composable
@@ -79,6 +81,10 @@ internal fun ScienceIcon(glyph: ScienceGlyph, modifier: Modifier = Modifier) {
                 ring(.50f, .50f, .34f)
                 ring(.50f, .50f, .24f, accent)
                 dot(.39f, .38f, .06f, accent)
+            }
+            ScienceGlyph.Ring -> {
+                ring(.50f, .60f, .28f)
+                path(.38f, .26f, .50f, .14f, .62f, .26f, .50f, .34f, color = accent, close = true)
             }
             ScienceGlyph.Color -> {
                 ring(.5f,.5f,.35f)

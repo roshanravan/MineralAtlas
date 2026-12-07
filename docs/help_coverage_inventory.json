@@ -1,0 +1,690 @@
+{
+  "schema": "mineralatlas-help-coverage-v1",
+  "version": "1.0.0-rc2",
+  "buildCode": 43,
+  "summary": {
+    "totalRegisteredFeatures": 83,
+    "directlyCoveredFeatures": 83,
+    "coveragePercent": 100.0,
+    "missingFeatureIds": [],
+    "totalHelpEntries": 94,
+    "totalHelpCategories": 22,
+    "totalPracticalExamples": 15
+  },
+  "categories": [
+    {
+      "enum": "GettingStarted",
+      "label": "Getting Started",
+      "summary": "Offline-first overview, onboarding & core concepts"
+    },
+    {
+      "enum": "NavigationWorkspaces",
+      "label": "Navigation & Workspaces",
+      "summary": "6 workspaces, pinning, search & landscape support"
+    },
+    {
+      "enum": "MineralEncyclopedia",
+      "label": "Mineral Encyclopedia",
+      "summary": "Browse, search, compare & study mineral profiles"
+    },
+    {
+      "enum": "GemstoneEncyclopedia",
+      "label": "Gemstone Encyclopedia",
+      "summary": "91 gemstones, look-alike separation & bench care"
+    },
+    {
+      "enum": "IdentificationEngine",
+      "label": "Identification Engine",
+      "summary": "Quick, Gemology & Mineralogy diagnostic matching"
+    },
+    {
+      "enum": "OpticalTools",
+      "label": "Optical Tools (RI, DR, Critical Angle, Spectra, UV)",
+      "summary": "Refractometer, spectra, UV & Raman conversions"
+    },
+    {
+      "enum": "WeightCalibrated",
+      "label": "Weight & Calibrated Calculators",
+      "summary": "Forward, reverse, cabochon, calibrated & parcel math"
+    },
+    {
+      "enum": "DiamondLabs",
+      "label": "Diamond & Fancy Colored Diamond Laboratories",
+      "summary": "D–Z, FL–I3, proportions, LGD screening & 27-hue FCD"
+    },
+    {
+      "enum": "PearlLaboratory",
+      "label": "Pearl Laboratory",
+      "summary": "GIA 7 Value Factors, 19-hue wheel, weight & strands"
+    },
+    {
+      "enum": "InclusionPlotter",
+      "label": "Unified Inclusion Plotter",
+      "summary": "Diamond, Colored Stone & Custom Crown/Pavilion plots"
+    },
+    {
+      "enum": "JewelryWorkspace",
+      "label": "Jewelry Workspace",
+      "summary": "Dedicated jewelry hub for metals, design & history"
+    },
+    {
+      "enum": "PreciousMetals",
+      "label": "Precious Metals & Jeweler's Calculators",
+      "summary": "60 validated alloy, ring, chain, casting & plating tools"
+    },
+    {
+      "enum": "JewelryDesign",
+      "label": "Jewelry Design, Styles, Settings & Anatomy",
+      "summary": "208 illustrated profiles, 10 anatomy diagrams & builder"
+    },
+    {
+      "enum": "ManufacturingPlating",
+      "label": "Manufacturing, Finishes & Surface Treatments",
+      "summary": "Finishes, coatings, Faraday plating & casting"
+    },
+    {
+      "enum": "JewelryHistory",
+      "label": "Jewelry History & Period Identification",
+      "summary": "42 global/Western eras, houses, cut evolution & dating"
+    },
+    {
+      "enum": "KnowledgeMaps",
+      "label": "Interactive Knowledge Maps",
+      "summary": "12 zoomable mind maps & timelines (748 nodes)"
+    },
+    {
+      "enum": "TradeColorTerms",
+      "label": "Trade Color Terminology",
+      "summary": "16 trade terms, lab criteria, origin limits & ethics"
+    },
+    {
+      "enum": "TreatmentsSynthetics",
+      "label": "Treatments & Synthetic Identification",
+      "summary": "AGTA/CIBJO codes, emerald fillers & separation"
+    },
+    {
+      "enum": "ExaminationWorkbench",
+      "label": "Professional Examination Workbench",
+      "summary": "Multi-stone dossiers, condition, provenance & PDF/JSON"
+    },
+    {
+      "enum": "ExportsBackup",
+      "label": "Exports, Sharing & Offline Backup",
+      "summary": "PNG/SVG/PDF/JSON exports & zero-cloud restore"
+    },
+    {
+      "enum": "SettingsCustomization",
+      "label": "Settings, Themes & Customization",
+      "summary": "Dark/AMOLED themes, pins, guidance & reset controls"
+    },
+    {
+      "enum": "TroubleshootingFaq",
+      "label": "Troubleshooting & FAQ",
+      "summary": "Common bench questions, limitations & community links"
+    }
+  ],
+  "practicalExamples": [
+    {
+      "id": "ex.weight_oval_sapphire",
+      "title": "Oval Sapphire Weight Estimation (8.0 × 6.0 × 3.8 mm)",
+      "domain": "Gemstone Weight Estimation",
+      "featureId": "calc.weight_estimator"
+    },
+    {
+      "id": "ex.cabochon_round_quartz",
+      "title": "Round Quartz Cabochon Weight (10.0 × 10.0 × 5.0 mm)",
+      "domain": "Cabochon Weight Estimation",
+      "featureId": "calc.cabochon"
+    },
+    {
+      "id": "ex.hydrostatic_sg_corundum",
+      "title": "Hydrostatic Specific Gravity of Corundum",
+      "domain": "Specific Gravity Calculation",
+      "featureId": "calc.specific_gravity"
+    },
+    {
+      "id": "ex.birefringence_corundum",
+      "title": "Corundum Refractometer & Birefringence Reading",
+      "domain": "Birefringence & Refractometer Reading",
+      "featureId": "calc.birefringence"
+    },
+    {
+      "id": "ex.critical_angle_diamond",
+      "title": "Critical Angle of Diamond & Corundum in Air",
+      "domain": "Critical Angle Calculation",
+      "featureId": "calc.critical_angle"
+    },
+    {
+      "id": "ex.pearl_strand_princess",
+      "title": "18-Inch Knotted Princess Akoya Pearl Strand",
+      "domain": "Pearl Strand Count & Weight",
+      "featureId": "lab.pearl.strand"
+    },
+    {
+      "id": "ex.gold_18k_melt_value",
+      "title": "18K (750) Gold Fine Content & Melt Value",
+      "domain": "Precious Metal Karat & Melt Value",
+      "featureId": "lab.precious_metals"
+    },
+    {
+      "id": "ex.alloy_dilution_18k_to_14k",
+      "title": "Diluting 18K Gold Down to 14K Plumb Alloy",
+      "domain": "Alloy Dilution / Enrichment",
+      "featureId": "lab.precious_metals"
+    },
+    {
+      "id": "ex.ring_band_weight_pt950",
+      "title": "Platinum 950 Wedding Band Weight (US Size 7)",
+      "domain": "Ring Band Weight Calculation",
+      "featureId": "lab.rings_settings"
+    },
+    {
+      "id": "ex.wax_to_gold_casting",
+      "title": "Lost-Wax to 18K Yellow Gold Casting Weight",
+      "domain": "Wax-to-Metal Casting Weight",
+      "featureId": "lab.manufacturing_bench"
+    },
+    {
+      "id": "ex.faraday_rhodium_plating",
+      "title": "Faraday Rhodium Plating Deposition Time (0.5 µm)",
+      "domain": "Electroplating / Faraday Thickness",
+      "featureId": "lab.plating_surface"
+    },
+    {
+      "id": "ex.inclusion_plot_diamond",
+      "title": "Diamond Round Brilliant Crown & Pavilion Plot [DEMO]",
+      "domain": "Inclusion Plotting Workflow",
+      "featureId": "lab.inclusion_plotter"
+    },
+    {
+      "id": "ex.period_id_edwardian",
+      "title": "Edwardian / Belle Époque Platinum-Topped Ring Assessment",
+      "domain": "Jewelry Period Identification",
+      "featureId": "history.period_assistant"
+    },
+    {
+      "id": "ex.knowledge_map_art_deco",
+      "title": "Navigating the Jewelry History Knowledge Map to Art Deco",
+      "domain": "Knowledge Map Navigation",
+      "featureId": "maps.explorer"
+    },
+    {
+      "id": "ex.workbench_demo_dossier",
+      "title": "Multi-Stone Sapphire & Diamond Ring Dossier [DEMO]",
+      "domain": "Examination Workbench Dossier Creation",
+      "featureId": "lab.examination_workbench"
+    }
+  ],
+  "entries": [
+    {
+      "featureId": "guide.getting_started",
+      "title": "Getting Started with MineralAtlas",
+      "category": "GettingStarted"
+    },
+    {
+      "featureId": "guide.navigation",
+      "title": "6-Workspace Navigation, Pinning & Landscape Rail",
+      "category": "NavigationWorkspaces"
+    },
+    {
+      "featureId": "workspace.discover",
+      "title": "Discover Workspace",
+      "category": "NavigationWorkspaces"
+    },
+    {
+      "featureId": "workspace.explore",
+      "title": "Explore Workspace (Mineral Encyclopedia)",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "workspace.identify",
+      "title": "Identify Workspace (Diagnostic Identification Engine)",
+      "category": "IdentificationEngine"
+    },
+    {
+      "featureId": "workspace.gemology",
+      "title": "Gemology Workspace",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "workspace.jewelry",
+      "title": "Jewelry Workspace",
+      "category": "JewelryWorkspace"
+    },
+    {
+      "featureId": "workspace.tools",
+      "title": "Tools Workspace",
+      "category": "NavigationWorkspaces"
+    },
+    {
+      "featureId": "guide.exports_backup",
+      "title": "Exports, Sharing & Offline JSON Backup / Restore",
+      "category": "ExportsBackup"
+    },
+    {
+      "featureId": "guide.settings_themes",
+      "title": "Settings, Themes, Help Toggles & Non-Destructive Reset",
+      "category": "SettingsCustomization"
+    },
+    {
+      "featureId": "guide.troubleshooting",
+      "title": "Troubleshooting, FAQ & Community Support",
+      "category": "TroubleshootingFaq"
+    },
+    {
+      "featureId": "help.center",
+      "title": "MineralAtlas Offline Help Center & User Guide",
+      "category": "GettingStarted"
+    },
+    {
+      "featureId": "tool.testing_assistant",
+      "title": "In-App Testing Assistant",
+      "category": "TroubleshootingFaq"
+    },
+    {
+      "featureId": "lab.fancy_diamond",
+      "title": "Fancy Color Diamond Laboratory",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.fancy_diamond.builder",
+      "title": "Fancy Diamond Description Builder",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.fancy_diamond.interpreter",
+      "title": "GIA & Gemewizard Shorthand Interpreter",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.fancy_diamond.compare",
+      "title": "Fancy Diamond Color Comparison",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.fancy_diamond.science",
+      "title": "Diamond Causes of Color, Types & Screening",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.fancy_diamond.studies",
+      "title": "Historic Colored Diamonds & G&G Studies",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.pearl",
+      "title": "Pearl Laboratory",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.examine",
+      "title": "Pearl Examination & Description Builder",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.color_shapes",
+      "title": "Pearl Color Lab & Shapes Diagrams",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.weight",
+      "title": "Pearl Weight Estimator",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.strand",
+      "title": "Pearl Strand Calculator",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.compare",
+      "title": "Pearl Quality Comparison",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "lab.pearl.encyclopedia",
+      "title": "Pearl Species, X-Ray ID & Treatments",
+      "category": "PearlLaboratory"
+    },
+    {
+      "featureId": "calc.weight_estimator",
+      "title": "Gemstone Weight Estimator",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "calc.cabochon",
+      "title": "Cabochon Weight Estimator",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "calc.calibrated",
+      "title": "Calibrated Size & Weight",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "calc.reverse_weight",
+      "title": "Reverse Weight Calculator",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "calc.parcel",
+      "title": "Melee and Parcel Calculator",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "calc.specific_gravity",
+      "title": "Specific Gravity Calculator",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "calc.birefringence",
+      "title": "Birefringence Calculator",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "calc.critical_angle",
+      "title": "Critical Angle, Fresnel Reflectance & Brewster Angle Calculator",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "calc.ring_size",
+      "title": "Ring Size Converter",
+      "category": "JewelryWorkspace"
+    },
+    {
+      "featureId": "calc.formula",
+      "title": "Molar Mass Calculator",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "calc.units",
+      "title": "Unit Converter",
+      "category": "WeightCalibrated"
+    },
+    {
+      "featureId": "identify.gemology",
+      "title": "Gemstone Identification (Gemology Mode)",
+      "category": "IdentificationEngine"
+    },
+    {
+      "featureId": "identify.quick",
+      "title": "Quick Identification",
+      "category": "IdentificationEngine"
+    },
+    {
+      "featureId": "identify.mineralogy",
+      "title": "Mineral Identification (Mineralogy Mode)",
+      "category": "IdentificationEngine"
+    },
+    {
+      "featureId": "calc.ri_lookup",
+      "title": "Refractive Index Lookup",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "calc.compare_minerals",
+      "title": "Mineral Comparison",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "ref.gem_atlas",
+      "title": "Gem Property Atlas (GIA Charts A & B)",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "ref.cut_library",
+      "title": "Diamond Shapes & Cuts Archive",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.diamond_grading",
+      "title": "Diamond Color (D–Z) & Clarity Reference",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.diamond_proportions",
+      "title": "Diamond Proportions & Cut Geometry Analyzer",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.lgd_screening",
+      "title": "Diamond Types & LGD Screening Workflow",
+      "category": "DiamondLabs"
+    },
+    {
+      "featureId": "lab.absorption_spectra",
+      "title": "Absorption Spectrum Atlas (400–700 nm)",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "lab.uv_fluorescence",
+      "title": "UV Fluorescence Atlas (LWUV 365 / SWUV 254)",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "lab.refractometer",
+      "title": "Interactive Gemological Refractometer",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "lab.spectroscopy_units",
+      "title": "Spectroscopy Unit & Raman Shift Converter",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "ref.origins_atlas",
+      "title": "Gemstone Origins & Provenance Atlas",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "ref.optical_phenomena",
+      "title": "Optical Phenomena Atlas",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "lab.treatments_synthetics",
+      "title": "Treatments & Enhancement Codes",
+      "category": "TreatmentsSynthetics"
+    },
+    {
+      "featureId": "lab.separation_assistant",
+      "title": "Natural vs. Synthetic & Simulant Separation",
+      "category": "TreatmentsSynthetics"
+    },
+    {
+      "featureId": "ref.gemstone_encyclopedia",
+      "title": "Gemstone Encyclopedia & Care Advisor",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "ref.gemstone_comparison",
+      "title": "Side-by-Side Gemstone Comparison",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "ref.trade_color_terms",
+      "title": "Gemstone Trade Color Terminology Atlas",
+      "category": "TradeColorTerms"
+    },
+    {
+      "featureId": "ref.color_lab",
+      "title": "Hue, Tone and Saturation (ColorLab)",
+      "category": "TradeColorTerms"
+    },
+    {
+      "featureId": "ref.dictionary",
+      "title": "Gem & Mineral Dictionary",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "ref.optics",
+      "title": "Optical Properties Reference",
+      "category": "OpticalTools"
+    },
+    {
+      "featureId": "ref.mohs",
+      "title": "Mohs & Knoop Hardness Scale",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "ref.periodic_table",
+      "title": "Periodic Table of Elements",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "ref.crystals",
+      "title": "Crystal Systems",
+      "category": "MineralEncyclopedia"
+    },
+    {
+      "featureId": "history.jewelry_atlas",
+      "title": "Jewelry History Atlas",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "history.cut_evolution",
+      "title": "Historical Diamond Cut Evolution",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "history.mourning",
+      "title": "Mourning & Sentimental Jewelry",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "history.houses",
+      "title": "Important Jewelry Houses & Designers",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "history.period_assistant",
+      "title": "Jewelry Period Identification Assistant",
+      "category": "JewelryHistory"
+    },
+    {
+      "featureId": "maps.explorer",
+      "title": "Interactive Knowledge Map Explorer",
+      "category": "KnowledgeMaps"
+    },
+    {
+      "featureId": "lab.colored_stone_clarity",
+      "title": "Colored Stone Clarity Types (Type I / II / III)",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "lab.cutting_quality",
+      "title": "Colored Stone Cutting Quality Evaluator",
+      "category": "GemstoneEncyclopedia"
+    },
+    {
+      "featureId": "lab.inclusion_plotter",
+      "title": "Unified Gemstone & Diamond Inclusion Plotter",
+      "category": "InclusionPlotter"
+    },
+    {
+      "featureId": "lab.examination_workbench",
+      "title": "Unified Professional Examination Workbench",
+      "category": "ExaminationWorkbench"
+    },
+    {
+      "featureId": "lab.precious_metals",
+      "title": "Precious Metals & Alloy Calculators (15 Tools)",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "lab.bracelets_bangles",
+      "title": "Bracelet & Bangle Calculators (7 Tools)",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "lab.necklaces_chains",
+      "title": "Necklace & Chain Calculators (8 Tools)",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "lab.earrings",
+      "title": "Earring Calculators & Matching Assistant (5 Tools)",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "lab.rings_settings",
+      "title": "Ring & Setting Calculators (8 Tools)",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "lab.manufacturing_bench",
+      "title": "Manufacturing & Bench Jeweler Calculators (11 Tools)",
+      "category": "ManufacturingPlating"
+    },
+    {
+      "featureId": "lab.plating_surface",
+      "title": "Plating & Surface Treatment Calculators (6 Tools)",
+      "category": "ManufacturingPlating"
+    },
+    {
+      "featureId": "ref.precious_metals",
+      "title": "Precious Metals Metallurgy & Purity Reference",
+      "category": "PreciousMetals"
+    },
+    {
+      "featureId": "atlas.jewelry_styles",
+      "title": "Jewelry Styles & Models Atlas (68 Forms)",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "atlas.gemstone_settings",
+      "title": "Gemstone Setting Atlas & Comparison (25 Settings)",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "atlas.surface_finishes",
+      "title": "Metal Surface Finishes Reference (22 Finishes)",
+      "category": "ManufacturingPlating"
+    },
+    {
+      "featureId": "atlas.plating_coatings",
+      "title": "Plating, Coatings & Surface Treatments (18 Profiles)",
+      "category": "ManufacturingPlating"
+    },
+    {
+      "featureId": "atlas.chain_constructions",
+      "title": "Chain Styles & Link Construction Atlas (21 Chains)",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "atlas.clasps_findings",
+      "title": "Clasps, Findings & Mechanisms Atlas (24 Mechanisms)",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "atlas.decorative_enameling",
+      "title": "Decorative, Manufacturing & Enameling Techniques (30 Profiles)",
+      "category": "ManufacturingPlating"
+    },
+    {
+      "featureId": "atlas.jewelry_anatomy",
+      "title": "Interactive Jewelry Anatomy (10 Zoomable Diagrams)",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "tool.jewelry_description_builder",
+      "title": "Professional Jewelry Description Builder",
+      "category": "JewelryDesign"
+    },
+    {
+      "featureId": "pub.research",
+      "title": "Creator Research & Publications",
+      "category": "KnowledgeMaps"
+    },
+    {
+      "featureId": "pub.mind_maps",
+      "title": "Educational Mind Maps Catalog",
+      "category": "KnowledgeMaps"
+    },
+    {
+      "featureId": "beta.feedback",
+      "title": "Beta Testing, Community & Feedback",
+      "category": "TroubleshootingFaq"
+    }
+  ]
+}

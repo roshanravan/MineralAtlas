@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 
 internal enum class PinSurface(val defaults: List<Toolkit>) {
     Gemology(listOf(Toolkit.Carats, Toolkit.Gravity)),
+    Jewelry(listOf(Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas)),
     Tools(listOf(Toolkit.Birefringence, Toolkit.Units))
 }
 

@@ -99,6 +99,7 @@ internal fun formatStructuredBetaReport(
 @Composable
 internal fun BetaFeedbackScreen(
     buildInfo: InstalledBuildInfo,
+    onOpenTestingAssistant: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var category by rememberSaveable { mutableStateOf(BetaIssueCategory.TechnicalBug) }
@@ -246,6 +247,23 @@ internal fun BetaFeedbackScreen(
                     },
                     modifier = Modifier.weight(1f),
                 ) { Text("Email creator") }
+            }
+        }
+
+        // Structured In-App Testing Assistant Shortcut
+        if (onOpenTestingAssistant != null) {
+            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Structured Physical-Device Testing Assistant", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "Run through 100+ organized test cases across all 14 testing categories, track Pass/Fail status, attach local screenshot notes, and export TXT, CSV, JSON, or PDF reports offline.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Button(onClick = onOpenTestingAssistant, modifier = Modifier.fillMaxWidth()) {
+                        Text("Open In-App Testing Assistant")
+                    }
+                }
             }
         }
 

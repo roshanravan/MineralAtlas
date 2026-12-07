@@ -29,6 +29,7 @@ private enum class UniversalFilterTab(val label: String) {
     Pearls("Pearls"),
     History("Jewelry History"),
     Maps("Knowledge Maps"),
+    Help("Help & Guides"),
     Publications("Publications"),
 }
 
@@ -250,6 +251,11 @@ internal fun UniversalSearchScreen(
     val encyclopediaHits = remember(text, gemEncyclopedia, activeFilter) {
         if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Minerals && activeFilter != UniversalFilterTab.Tools)) emptyList()
         else GemstoneEncyclopediaEngine.filterGemstones(gemEncyclopedia, query = text).take(5)
+    }
+
+    val helpHits = remember(text, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Help)) emptyList()
+        else HelpSearchEngine.search(text, limit = 6)
     }
 
     val publicationHits = remember(text, portfolio, activeFilter) {
@@ -630,6 +636,32 @@ internal fun UniversalSearchScreen(
                 }
             }
 
+            // ── Offline Help & How-Do-I Guides ──────────────────────────────
+            if (helpHits.isNotEmpty()) {
+                item { Text("Help Center & How-To Guides", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(helpHits, key = { "help-${it.entry.featureId}" }) { hit ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.HelpCenter, hit.entry.title)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text("Help Guide · ${hit.entry.category.label}") },
+                            headlineContent = { Text(hit.entry.title) },
+                            supportingContent = {
+                                Text(
+                                    hit.matchedQuestion?.let { "Answers: \"$it\" · ${hit.entry.briefSummary}" } ?: hit.entry.briefSummary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+
             // ── Publications & Mind Maps ────────────────────────────────────
             if (publicationHits.isNotEmpty()) {
                 item { Text("Publications & mind maps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -651,7 +683,7 @@ internal fun UniversalSearchScreen(
 
             val nothingFound = featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
                 pearlHits.isEmpty() && historyHits.isEmpty() && mapNodeHits.isEmpty() && tradeColorHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
-                minerals.isEmpty() && publicationHits.isEmpty()
+                minerals.isEmpty() && helpHits.isEmpty() && publicationHits.isEmpty()
             if (nothingFound) {
                 item {
                     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
