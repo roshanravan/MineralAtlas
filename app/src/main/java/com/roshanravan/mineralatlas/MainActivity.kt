@@ -269,6 +269,7 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                     onAtlasSearch = ::openSearch,
                     onCollection = { nav.navigate(COLLECTION) { launchSingleTop = true } },
                     onOpenHistory = { openTool(Toolkit.JewelryHistory) },
+                    onOpenKnowledgeMaps = { openTool(Toolkit.KnowledgeMaps) },
                 )
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
@@ -387,6 +388,25 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         initialQuery = value,
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
                         onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                    )
+                    Toolkit.PeriodAssistant -> JewelryPeriodIdScreen(
+                        onOpenPeriod = { period -> openTool(Toolkit.JewelryHistory, period) },
+                        onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                    )
+                    Toolkit.KnowledgeMaps -> KnowledgeMapScreen(
+                        initialQuery = value,
+                        onOpenCanonicalLink = { linkType, linkId ->
+                            when (linkType) {
+                                "CutLibrary" -> openTool(Toolkit.CutLibrary, linkId)
+                                "JewelryPeriod" -> openTool(Toolkit.JewelryHistory, linkId)
+                                "FancyDiamondLab" -> openTool(Toolkit.FancyDiamondLab, linkId)
+                                "PearlLab" -> openTool(Toolkit.PearlLab, linkId)
+                                "Dictionary" -> openTool(Toolkit.Glossary, linkId)
+                                "TradeColorTerm" -> openTool(Toolkit.ColorReference)
+                                else -> openTool(Toolkit.Glossary, linkId)
+                            }
+                        },
                     )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()

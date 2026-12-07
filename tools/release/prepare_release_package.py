@@ -35,6 +35,7 @@ APPROVED_PUBLIC_ASSETS = {
     "assets/creator/creator_portrait.webp",
     "assets/creator/portfolio.json",
     "assets/knowledge/jewelry_history.json",
+    "assets/knowledge/knowledge_maps.json",
 }
 
 FORBIDDEN_PRIVATE_PREFIXES = (
