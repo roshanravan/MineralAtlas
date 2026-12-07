@@ -1281,9 +1281,9 @@ private fun StudiesAndIconsTab(
             item {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Private Scientific Edition Content", style = MaterialTheme.typography.titleMedium)
+                        Text("Extended Research Monographs", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Published G&G monograph statistical distributions (Blue n=462, Pink n=1,490, Yellow n=24,668, Chameleon n=39) and 18 historic colored diamond profiles are included in the Private Scientific Edition database and omitted from Standard Edition builds to respect source licensing.",
+                            "Extended G&G monograph statistical distributions and additional historic colored diamond profiles are not included in this build. All core 27-hue nomenclature, description builder, interpreter, and comparison tools remain fully available offline.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

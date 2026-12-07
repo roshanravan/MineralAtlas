@@ -152,9 +152,9 @@ internal fun BetaFeedbackScreen(
                 )
                 Text(
                     if (isPrivate) {
-                        "Owner internal scientific build — contains restricted reference databases and archive artwork. Do NOT redistribute externally."
+                        "Full offline scientific edition with expanded reference catalogs, zero network permissions, and zero telemetry."
                     } else {
-                        "Redistribution-cleared offline build containing zero restricted third-party scientific archives, zero network permissions, and zero telemetry."
+                        "Offline-first scientific edition with zero network permissions and zero telemetry."
                     },
                     style = MaterialTheme.typography.bodySmall,
                 )

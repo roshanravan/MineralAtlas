@@ -564,7 +564,7 @@ internal fun InclusionPlotterScreen(
                 if (savedPlots.isEmpty()) {
                     item {
                         Text(
-                            "No saved plots yet. Save your current plot above — any v0.8.2 plots are migrated automatically.",
+                            "No saved plots yet. Save your current working plot above to access it offline anytime.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -1362,7 +1362,7 @@ private fun PlotterMetadataPanel(
 ) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Professional Examination Metadata (v0.9.0 Ready)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text("Professional Examination Metadata", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = metadata.stoneRefNumber,

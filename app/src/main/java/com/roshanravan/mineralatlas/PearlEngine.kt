@@ -776,7 +776,7 @@ internal object PearlEngine {
             author = "MineralAtlas Scientific Core",
             publisher = "MineralAtlas",
             year = 2026,
-            notes = "Independently compiled standard pearl nomenclature, weight geometry, and strand calculations for Standard Edition. Install Private Scientific Edition for full GIA/CIBJO/SSEF monographs and encyclopedia records.",
+            notes = "Independently compiled standard pearl nomenclature, weight geometry, and strand calculations.",
         )
         val warm = listOf(
             "Purplish Red" to "#A9325A", "Red" to "#C0392B", "Orangy Red" to "#D35436",

@@ -64,10 +64,15 @@ internal object JewelryDesignAtlasStore {
         }
         val presObj = root.optJSONObject("ownerPresentation") ?: JSONObject()
         val slides = presObj.optJSONArray("slides").mapObj { s ->
+            val paras = s.optJSONArray("paragraphs").toStrList().ifEmpty {
+                s.optJSONArray("englishParagraphs").toStrList()
+            }
             NativePresentationSlide(
                 slideNumber = s.optInt("slideNumber"),
-                englishParagraphs = s.optJSONArray("englishParagraphs").toStrList(),
-                persianParagraphs = s.optJSONArray("persianParagraphs").toStrList(),
+                heading = s.optString("heading").ifBlank { "Section ${s.optInt("slideNumber")}" },
+                dateRange = s.optString("dateRange"),
+                historyPeriodTarget = s.optString("historyPeriodTarget"),
+                paragraphs = paras,
             )
         }
         val pres = OwnerPresentationDeck(

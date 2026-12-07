@@ -18,7 +18,7 @@ class JewelryDesignAtlasEngineTest {
         anatomyDiagrams = listOf(
             AnatomyDiagram("anat_ring", "Ring Anatomy", "Rings", "Front", "Desc", listOf(AnatomyHotspot("h1", "Prong", 0.4f, 0.2f, "Prong", "Grip", "Claw")))
         ),
-        ownerPresentation = OwnerPresentationDeck("Periods of Vintage and Estate Jewelry", "Farshid Roshanravan", "2011-03-06", listOf("Periods.pptx"), "Excluded unverified media", emptyList()),
+        ownerPresentation = OwnerPresentationDeck("Periods of Vintage & Estate Jewelry", "Farshid Roshanravan", "2011-03-06", emptyList(), "Original English educational reference authored by Farshid Roshanravan (2011).", emptyList()),
     )
 
     @Test

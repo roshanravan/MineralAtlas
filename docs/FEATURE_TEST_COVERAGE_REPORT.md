@@ -1,13 +1,13 @@
 # MineralAtlas — Feature Test Coverage Report
 
-**Version:** `v1.0.0-rc2` (Build 43) · **Machine-Readable Inventory:** `docs/testing_coverage_inventory.json`
+**Version:** `v1.0.0-rc3` (Build 44) · **Machine-Readable Inventory:** `docs/testing_coverage_inventory.json`
 
 ## 1. Coverage Metrics
 
-- **Total Structured Manual Test Cases (`TestingRegistry`):** `107`
+- **Total Structured Manual Test Cases (`TestingRegistry`):** `108`
 - **Testing Categories Covered:** `14 / 14` (100%)
-- **Priority Breakdown:** `P0 Critical = 55` · `P1 High = 43` · `P2 Standard = 9`
-- **New or Modified in Build 43 (`v1.0.0-rc2`):** `28` cases
+- **Priority Breakdown:** `P0 Critical = 57` · `P1 High = 42` · `P2 Standard = 9`
+- **New or Modified in Build 44 (`v1.0.0-rc3`):** `4` cases
 - **Distinct Feature/Workspace IDs Directly Exercised:** `70`
 
 ## 2. Category Breakdown
@@ -25,9 +25,9 @@
 | `PRL` | 9. Pearl Lab (7VF, Color, Weight & Strands) | 7 | 3 | 3 | 1 |
 | `PLT` | 10. Unified Inclusion Plotter & Exports | 8 | 5 | 2 | 1 |
 | `MTL` | 11. Jewelry Workspace & 60 Jeweler's Calculators | 8 | 5 | 3 | 0 |
-| `DES` | 12. Design, Settings, Anatomy, History & Maps | 8 | 2 | 5 | 1 |
+| `DES` | 12. Design, Settings, Anatomy, History & Maps | 8 | 3 | 4 | 1 |
 | `WBK` | 13. Professional Examination Workbench | 7 | 3 | 3 | 1 |
-| `UX` | 14. Backup, Privacy, Links, Themes & Accessibility | 10 | 6 | 4 | 0 |
+| `UX` | 14. Backup, Privacy, Links, Themes & Accessibility | 11 | 7 | 4 | 0 |
 
 ## 3. Verification Layer Honesty Matrix
 

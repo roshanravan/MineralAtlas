@@ -1168,7 +1168,7 @@ internal fun CutLibrary(
                 Text(
                     when {
                         references == null -> "Loading diamond cut library…"
-                        allRefs.isEmpty() -> "Diamond cut diagrams are available in the Private Scientific Edition."
+                        allRefs.isEmpty() -> "Extended diamond cut diagram archives are not included in this edition."
                         isSearchingGlobally -> "Searching all ${allRefs.size} cuts · ${filteredRefs.size} $drawingWord"
                         browseCategory == CutBrowseCategory.Favorites && filteredRefs.isEmpty() -> "No favorite diamond drawings saved yet."
                         showGroups -> "${groups.size} $groupWord · ${filteredRefs.size} $drawingWord"

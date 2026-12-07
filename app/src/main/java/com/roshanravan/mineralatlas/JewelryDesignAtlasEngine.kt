@@ -50,8 +50,10 @@ internal data class AnatomyDiagram(
 
 internal data class NativePresentationSlide(
     val slideNumber: Int,
-    val englishParagraphs: List<String>,
-    val persianParagraphs: List<String>,
+    val heading: String,
+    val dateRange: String,
+    val historyPeriodTarget: String,
+    val paragraphs: List<String>,
 )
 
 internal data class OwnerPresentationDeck(

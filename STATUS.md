@@ -1,5 +1,14 @@
 # Development status
 
+## v1.0.0-rc3 English-Only Content & Interface Standardization (Build 44)
+
+Build 44 (`versionCode = 44`, `versionName = "1.0.0-rc3"`) is delivered on stacked branch `ag/english-standardization-v100-rc3` (descended from verified `v1.0.0-rc2` Build 43 `c13ec07`, preserving Builds 17–43 untouched; awaiting explicit owner approval before any PR merges or external publication).
+
+- **English-Only Standardization & Native *Periods of Vintage & Estate Jewelry* (`build_jewelry_design_atlas_dataset.py`, `JewelryDesignAtlasEngine/Store/Screen.kt`):** Removed Persian/English language selector chips, translated all Persian educational facts into scholarly English, replaced generic `Slide 1`–`Slide 25` labels with **10 descriptive historical sections** authored by Farshid Roshanravan (`2011-03-06`), preserved search and Jewelry History Atlas cross-links, and rebuilt `jewelry_design_atlas.json` (`194,756 B`) + Private `jewelry_design_atlas.sqlite` (`479,232 B`).
+- **Clean User-Facing UI (Zero Internal Development Notices):** Scrubbed internal redistribution/excluded-photo/clean-room/`.sqlite`/version-staging notices from `AboutHubScreens.kt`, `BetaFeedbackScreen.kt`, `ColoredStoneClarityScreen.kt`, `InclusionPlotterScreen.kt`, `ExaminationWorkbenchExporter.kt`, `JewelryDesignAtlasScreen.kt`, `CalibratedSizeScreen.kt`, `CutLibrary.kt`, `FancyDiamondLabScreen.kt`, `FancyDiamondEngine.kt`, `PearlEngine.kt`, `HelpRegistry.kt`, and `TestingRegistry.kt` while keeping legitimate scientific limitations, accuracy warnings, and source attributions intact.
+- **Automated Regression Guardrails & Audit Report:** Added Python & JVM English-only/clean-UI enforcement tests (`test_public_release_readiness.py`, `test_jewelry_design_atlas.py`, `HelpAndTestingRegistryTest.kt`), manual test case `TC-UX-11` (`108` total cases), [ENGLISH_STANDARDIZATION_AUDIT_REPORT.md](docs/ENGLISH_STANDARDIZATION_AUDIT_REPORT.md), and [RELEASE_1.0.0_RC3.md](docs/RELEASE_1.0.0_RC3.md).
+- **Verification:** `64` Python + `144` JVM (**208 / 208** passed), `:app:lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 186,798,467 B`, `Standard = 15,620,669 B`, `Community Beta = 15,620,669 B`), local release package `.local/releases/v1.0.0-rc3-build44/`.
+
 ## v1.0.0-rc2 Master Enhancement Release Candidate (Build 43)
 
 Build 43 (`versionCode = 43`, `versionName = "1.0.0-rc2"`, status: **Master Enhancement Release Candidate**) is delivered on stacked branch `ag/master-enhancement-v100-rc2` (descended from verified `v1.0.0` RC Build 42 `b6f655d`, implementing the consolidated Master Enhancement Directive while preserving Builds 17–42 untouched; stopped cleanly awaiting explicit owner authorization before any PR merges or external publication).

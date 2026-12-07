@@ -198,6 +198,22 @@ class HelpAndTestingRegistryTest {
         assertTrue(afterHintReset.seenFeatureHints.isEmpty())
         assertTrue(PinSurface.Jewelry.defaults.contains(Toolkit.PreciousMetalsLab))
         assertNotNull(HelpRegistry.latestWhatsNew)
-        assertEquals(43, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals(44, HelpRegistry.latestWhatsNew.versionCode)
+    }
+
+    @Test
+    fun englishOnlyStandardizationAndCleanUserFacingGuidance() {
+        val allHelpText = HelpRegistry.allEntries.joinToString("\n") {
+            "${it.title} ${it.briefSummary} ${it.whatItDoes} ${it.firstUseHint}"
+        } + "\n" + HelpRegistry.whatsNewReleases.joinToString("\n") { "${it.headline} ${it.summary} ${it.highlights.joinToString(" ")}" }
+
+        assertFalse("Help text must not contain Persian/Arabic script", allHelpText.any { it in '\u0600'..'\u06FF' })
+        assertFalse("Help text must not reference old 'Vintage Deck'", allHelpText.contains("Vintage Deck", ignoreCase = true))
+        assertFalse("Help text must not reference bilingual EN/FA", allHelpText.contains("bilingual", ignoreCase = true))
+        assertFalse("Help text must not expose clean-room dev jargon", allHelpText.contains("clean-room", ignoreCase = true))
+
+        val allTestText = TestingRegistry.allCases.joinToString("\n") { "${it.title} ${it.objective} ${it.expectedResult}" }
+        assertFalse("TestingRegistry must not contain Persian/Arabic script", allTestText.any { it in '\u0600'..'\u06FF' })
+        assertTrue(TestingRegistry.byId.containsKey("TC-UX-11"))
     }
 }

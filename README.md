@@ -6,7 +6,7 @@
 
 MineralAtlas is an independent, 100% offline-first scientific reference and professional workstation for Android (API 26+). Founded and created by **Farshid Roshanravan** (*Gemologist · Appraiser · Author · Independent Developer* — Owner of Rayan Gems Inc., New York, USA — *"Jewelry by Profession, Geek by Passion."*), MineralAtlas is the modern evolution of **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
 
-- **Current Milestone:** `v1.0.0-rc2` (Build 43) — Dedicated Jewelry Workspace, Guided Help System, Official Community Integration & In-App Testing Assistant
+- **Current Milestone:** `v1.0.0-rc3` (Build 44) — English-Only Content & Interface Standardization, Native *Periods of Vintage & Estate Jewelry* Reference, Dedicated Jewelry Workspace, Guided Help System, Official Community Integration & In-App Testing Assistant
 - **Offline Privacy Guarantee:** Zero Android network permissions (`INTERNET` / `ACCESS_NETWORK_STATE`), zero telemetry, zero ads, zero paywalls, zero cloud lock-in.
 - **Official Community (Telegram):** [Join MineralAtlas Community](https://roshanravan.url.lol/mineralatlas)
 - **Creator & Publications:** [github.com/roshanravan](https://github.com/roshanravan) · `roshanravan@gmail.com`
@@ -18,12 +18,12 @@ MineralAtlas is an independent, 100% offline-first scientific reference and prof
 2. **Explore** — Offline Mineral Encyclopedia with crystallographic, chemical, and property filtering plus Molar Mass, Mohs/Knoop, Periodic Table, and Crystal Systems.
 3. **Identify** — Quick, Gemology, and Mineralogy diagnostic identification engine with Strict/Flexible matching and cross-tool RI/SG handoffs.
 4. **Gemology** — Fancy Color Diamond Lab (27-hue wheel), Diamond D–Z/Clarity/Proportions/LGD Screening, Pearl Lab (7 Value Factors, 19-hue wheel, weight & strands), Optics/Spectra/UV/Refractometer/Raman Lab, 91-Gemstone Encyclopedia & 4-stone Comparison, Treatments/Synthetics, Origins/Phenomena, Trade Color Terminology, Colored Stone Clarity, Unified Inclusion Plotter (PNG/SVG/PDF), and Gem & Mineral Dictionary.
-5. **Jewelry** — Dedicated 6-category workspace uniting Precious Metals & Metallurgy (31 alloys), 60 validated Jeweler's Calculators (alloys, rings, bangles, necklaces, earrings, casting, Faraday plating), Jewelry Design/Settings/Finishes/Chains/Clasps/Enameling/Anatomy Atlas (208 profiles + 10 zoomable diagrams + 2011 Bilingual Deck), Jewelry History (42 global/Western eras, 14 houses), Period Identification Assistant, 12 overhauled Interactive Knowledge Maps (748 nodes), and Unified Professional Examination Workbench (multi-stone/metal dossiers, condition, provenance, cost worksheet & PDF/JSON export).
+5. **Jewelry** — Dedicated 6-category workspace uniting Precious Metals & Metallurgy (31 alloys), 60 validated Jeweler's Calculators (alloys, rings, bangles, necklaces, earrings, casting, Faraday plating), Jewelry Design/Settings/Finishes/Chains/Clasps/Enameling/Anatomy Atlas (208 profiles + 10 zoomable diagrams + *Periods of Vintage & Estate Jewelry*), Jewelry History (42 global/Western eras, 14 houses), Period Identification Assistant, 12 overhauled Interactive Knowledge Maps (748 nodes), and Unified Professional Examination Workbench (multi-stone/metal dossiers, condition, provenance, cost worksheet & PDF/JSON export).
 6. **Tools** — Complete grouped catalog of all 38 calculators, laboratories, references, the 22-category Offline Help Center, and the 14-category In-App Testing Assistant.
 
 ## Key Documentation
 
-- [Release Notes v1.0.0-rc2 (Build 43)](docs/RELEASE_1.0.0_RC2.md) · [Release Readiness Report](docs/RELEASE_READINESS_REPORT.md)
+- [Release Notes v1.0.0-rc3 (Build 44)](docs/RELEASE_1.0.0_RC3.md) · [English-Only Audit Report](docs/ENGLISH_STANDARDIZATION_AUDIT_REPORT.md) · [Release Readiness Report](docs/RELEASE_READINESS_REPORT.md)
 - [MineralAtlas User Guide](docs/MINERALATLAS_USER_GUIDE.md) · [Help System Architecture](docs/HELP_SYSTEM_ARCHITECTURE.md) · [Help Coverage Report](docs/HELP_COVERAGE_REPORT.md)
 - [Jewelry Workspace Architecture](docs/JEWELRY_WORKSPACE_ARCHITECTURE.md) · [Professional Workbench Architecture](docs/PROFESSIONAL_WORKBENCH_ARCHITECTURE.md)
 - [Physical-Device Testing Guide](docs/PHYSICAL_DEVICE_TESTING_GUIDE.md) · [Master Testing Checklist (105 Cases)](docs/MASTER_TESTING_CHECKLIST.md) · [Feature Test Coverage Report](docs/FEATURE_TEST_COVERAGE_REPORT.md)

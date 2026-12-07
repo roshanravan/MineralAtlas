@@ -1,17 +1,17 @@
 {
   "schema": "mineralatlas-testing-coverage-v1",
-  "version": "1.0.0-rc2",
-  "buildCode": 43,
+  "version": "1.0.0-rc3",
+  "buildCode": 44,
   "summary": {
-    "totalTestCases": 107,
+    "totalTestCases": 108,
     "categoriesCovered": 14,
     "totalCategories": 14,
     "priorityCounts": {
-      "P0": 55,
-      "P1": 43,
+      "P0": 57,
+      "P1": 42,
       "P2": 9
     },
-    "newOrModifiedInBuild43": 28,
+    "newOrModifiedInBuild44": 4,
     "uniqueFeatureIdsCovered": 70
   },
   "categories": [
@@ -147,10 +147,10 @@
       "category": "InstallStartupOnboarding",
       "workspace": "Discover",
       "featureId": "guide.getting_started",
-      "navigationPath": "Fresh install → Slide 1",
-      "objective": "Verify Slide 1 shows immediate Skip and dismissing fresh onboarding does NOT pop up What's New.",
+      "navigationPath": "Fresh install → Step 1",
+      "objective": "Verify Step 1 shows immediate Skip and dismissing fresh onboarding does NOT pop up What's New.",
       "inputs": "Fresh app storage",
-      "sampleValues": "Tap 'Skip' on Slide 1",
+      "sampleValues": "Tap 'Skip' on Step 1",
       "expectedResult": "Navigates directly to Discover with all 6 workspace tabs visible; What's New dialog does NOT interrupt fresh install.",
       "scientificBasis": "Upgrade-safe onboarding contract",
       "passCriteria": "Discover interactive immediately after 1 tap",
@@ -1286,12 +1286,12 @@
       "inputs": "Switch all 3 modes",
       "sampleValues": "Round Brilliant Diamond → Emerald Cut Colored → Custom",
       "expectedResult": "All 3 modes render sharp outlines with zero crash or stray symbols.",
-      "scientificBasis": "Unified clean-room plotting architecture",
+      "scientificBasis": "Unified plotting architecture",
       "passCriteria": "Smooth mode switching",
       "limitations": "Switching template asks/handles cleanly",
       "priority": "P0",
       "introducedBuild": 39,
-      "lastModifiedBuild": 42
+      "lastModifiedBuild": 44
     },
     {
       "id": "TC-PLT-02",
@@ -1376,12 +1376,12 @@
       "inputs": "Save 2 plots → Compare",
       "sampleValues": "Plot A vs. Plot B",
       "expectedResult": "Both plots reload identically with all symbols/strokes intact and compare cleanly.",
-      "scientificBasis": "Local JSON persistence (v0.8.2 migration-safe)",
+      "scientificBasis": "Local JSON persistence",
       "passCriteria": "Zero data loss on restart",
       "limitations": "Stored locally only",
       "priority": "P0",
       "introducedBuild": 39,
-      "lastModifiedBuild": 42
+      "lastModifiedBuild": 44
     },
     {
       "id": "TC-PLT-07",
@@ -1565,21 +1565,21 @@
     },
     {
       "id": "TC-DES-01",
-      "title": "Jewelry Styles Atlas (68 forms) & native 2011 Bilingual Vintage Deck",
+      "title": "Jewelry Styles Atlas (68 forms) & Periods of Vintage & Estate Jewelry",
       "category": "JewelryDesignHistory",
       "workspace": "Jewelry",
       "featureId": "atlas.jewelry_styles",
       "navigationPath": "Jewelry → Design, Settings & Anatomy Atlas",
-      "objective": "Verify 68 illustrated styles and Farshid Roshanravan's 25-slide bilingual EN/FA 2011 Vintage Presentation.",
-      "inputs": "Search 'Lavalier', 'Toi et Moi'; open 2011 Deck",
-      "sampleValues": "Toggle EN / FA slides",
-      "expectedResult": "All 68 illustrated profiles and 25 bilingual presentation slides render cleanly offline.",
-      "scientificBasis": "Jewelry nomenclature & 2011 original deck",
-      "passCriteria": "Zero broken illustrations or RTL clipping",
+      "objective": "Verify 68 illustrated styles and Farshid Roshanravan's English-only 'Periods of Vintage & Estate Jewelry' reference (10 descriptive sections).",
+      "inputs": "Search 'Lavalier', 'Toi et Moi'; open Vintage & Estate tab",
+      "sampleValues": "Search 'Art Nouveau' and tap History Atlas link",
+      "expectedResult": "All 68 illustrated profiles and 10 English historical sections render cleanly offline with zero language selectors or internal notices.",
+      "scientificBasis": "Jewelry nomenclature & 2011 original reference",
+      "passCriteria": "Zero non-English text or raw Slide N headings",
       "limitations": "Offline vector illustrations",
-      "priority": "P1",
+      "priority": "P0",
       "introducedBuild": 38,
-      "lastModifiedBuild": 42
+      "lastModifiedBuild": 44
     },
     {
       "id": "TC-DES-02",
@@ -1678,7 +1678,7 @@
       "workspace": "Jewelry",
       "featureId": "maps.explorer",
       "navigationPath": "Jewelry / Gemology → Interactive Knowledge Maps",
-      "objective": "Verify v0.8.5 Visual Graph overhaul: crisp labeled pills, centered auto-fit, Radial/Tree switch, search/jump, full-screen.",
+      "objective": "Verify Visual Graph overhaul: crisp labeled pills, centered auto-fit, Radial/Tree switch, search/jump, full-screen.",
       "inputs": "Open 'Jewelry History Timeline' & 'Emerald Fillers'",
       "sampleValues": "Pinch-zoom, tap branch collapse, Reset View, Full-Screen",
       "expectedResult": "Graph fills canvas cleanly with crisp rounded pills, readable labels, smooth centroid zoom, and working canonical tool links.",
@@ -2012,6 +2012,24 @@
       "priority": "P0",
       "introducedBuild": 43,
       "lastModifiedBuild": 43
+    },
+    {
+      "id": "TC-UX-11",
+      "title": "English-Only Standardization & Zero Internal Development Notices",
+      "category": "BackupPrivacyCommunityUx",
+      "workspace": "Jewelry",
+      "featureId": "atlas.jewelry_styles",
+      "navigationPath": "All 6 Workspaces, Vintage & Estate, Help, About & Feedback",
+      "objective": "Confirm English is the sole application language with zero language toggles, zero untranslated text, and zero internal dev/packaging notices.",
+      "inputs": "Inspect Vintage & Estate, Colored Stone Clarity, Inclusion Plotter, Beta Feedback & About",
+      "sampleValues": "Verify zero Persian UI, zero clean-room / excluded-photo / .sqlite UI text",
+      "expectedResult": "All screens use clean professional English with zero internal development notices while preserving scientific limitations and source attribution.",
+      "scientificBasis": "English-Only Standardization directive",
+      "passCriteria": "Zero non-English UI or internal dev jargon",
+      "limitations": "Authentic international historical hallmark symbols in History Atlas retained where appropriate",
+      "priority": "P0",
+      "introducedBuild": 44,
+      "lastModifiedBuild": 44
     }
   ]
 }

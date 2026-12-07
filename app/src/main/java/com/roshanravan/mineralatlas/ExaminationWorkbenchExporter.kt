@@ -93,7 +93,7 @@ internal object ExaminationWorkbenchExporter {
                 y += lineHeight
             }
             canvas.drawText(
-                "MineralAtlas v0.9.0 Offline Examination Workbench · Page ${pageIndex + 1} of ${chunks.size}",
+                "MineralAtlas Offline Examination Workbench · Page ${pageIndex + 1} of ${chunks.size}",
                 marginX,
                 pageHeight - 24f,
                 footerPaint,

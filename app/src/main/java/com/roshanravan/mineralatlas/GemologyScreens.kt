@@ -73,7 +73,7 @@ internal fun GemologyHome(
         }
         ElevatedCard(onClick = { openTool(Toolkit.JewelryDesignAtlas) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Jewelry Design, Settings & Anatomy Atlas", style = MaterialTheme.typography.titleMedium) },
-                supportingContent = { Text("208 styles, settings, finishes, chains, clasps, enameling, 10 zoomable anatomy diagrams, 2011 Vintage Deck & Description Builder") },
+                supportingContent = { Text("208 styles, settings, finishes, chains, clasps, enameling, 10 zoomable anatomy diagrams, Periods of Vintage & Estate Jewelry & Description Builder") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
         }
         ElevatedCard(onClick = { openTool(Toolkit.FancyDiamondLab) }, modifier = Modifier.fillMaxWidth()) {

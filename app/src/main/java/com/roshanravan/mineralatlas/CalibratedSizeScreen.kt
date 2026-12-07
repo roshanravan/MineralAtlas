@@ -731,7 +731,7 @@ private fun ColumnScope.PublishedWeightReferencesSection(
     }
 
     if (historicalRows.isEmpty() && scopeFilter == PublishedScopeFilter.Historical) {
-        Text("Historical appraisal tables are available in the Private Scientific Edition.", style = MaterialTheme.typography.bodySmall)
+        Text("Additional historical appraisal tables are not included in this edition.", style = MaterialTheme.typography.bodySmall)
     }
 
     val pageSize = 20
