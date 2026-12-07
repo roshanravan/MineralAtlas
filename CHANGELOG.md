@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.4 Jewelry Design, Styles, Settings & Manufacturing Atlas · Build 38
+
+- **Jewelry Design, Styles, Settings & Manufacturing Atlas (`JewelryDesignAtlasEngine.kt`, `JewelryDesignAtlasStore.kt`, `JewelryDesignAtlasScreen.kt`, `build_jewelry_design_atlas_dataset.py`):**
+  - Add `208` searchable illustrated profiles across Styles (`68`), Settings (`25` + side-by-side comparison), Metal Surface Finishes (`22`), Plating/Coatings (`18`), Chains (`21`), Clasps & Findings (`24`), Decorative & Manufacturing Techniques (`22`), and dedicated Enameling (`8`).
+  - Add `10` interactive pinch-to-zoom/pan Jewelry Anatomy diagrams (`50` clickable hotspots linked to Gem & Mineral Dictionary), native bilingual EN/FA conversion of Farshid Roshanravan's original 2011 *Periods of Vintage and Estate Jewelry* presentation (`25` slides; unverified third-party photos excluded from redistributable APKs), and offline Professional Jewelry Description Builder (`JewelryDescriptionRecord` foundation for `v0.9.0`).
+  - Bundle `assets/knowledge/jewelry_design_atlas.json` (`204,603 B`) + Private `jewelry_design_atlas.sqlite` (`499,712 B`), refresh `MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip` (`246,732 B`), expand Universal Tool Finder to **`73`** features, and add `docs/JEWELRY_DESIGN_ATLAS_ARCHITECTURE.md` & `docs/RELEASE_0.8.4.md`.
+
 ## v0.8.3 Precious Metals & Professional Jeweler's Laboratory · Build 37
 
 - **Precious Metals & Professional Jeweler's Laboratory (`PreciousMetalsEngine.kt`, `PreciousMetalsStore.kt`, `PreciousMetalsLabScreen.kt`, `JewelerFormCalculators.kt`):**

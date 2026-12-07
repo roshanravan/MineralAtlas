@@ -1079,6 +1079,142 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 
+        // ── Jewelry Design, Styles, Settings & Manufacturing Atlas (v0.8.4) ──
+        RegisteredFeature(
+            id = "atlas.jewelry_styles",
+            displayName = "Jewelry Styles & Models Atlas (68 Forms)",
+            alternativeNames = listOf("Ring, Earring, Necklace, Bracelet & Brooch Styles", "Necklace Style Identifier", "Vintage Presentation Deck (2011)"),
+            description = "68 historical and contemporary jewelry forms across rings, earrings, necklaces, bracelets, brooches & regalia + native bilingual 2011 Vintage & Estate Jewelry deck",
+            keywords = listOf("jewelry styles", "necklace style", "solitaire", "trilogy", "toi et moi", "riviere", "lavalier", "festoon", "sautoir", "girandole", "dormeuse", "negligee", "lariat", "torsade", "parure", "tiara", "aigrette", "locket", "jabot", "tremblant"),
+            synonyms = listOf("identify a necklace style", "types of rings", "types of earrings", "brooch styles", "vintage jewelry presentation"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("rivière", "lavalier", "en tremblant", "demi-parure", "girandole", "dormeuse"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:styles"),
+            relatedFeatureIds = listOf("atlas.gemstone_settings", "atlas.jewelry_anatomy", "history.jewelry_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.gemstone_settings",
+            displayName = "Gemstone Setting Atlas & Comparison (25 Settings)",
+            alternativeNames = listOf("Compare Bezel and Prong Settings", "Pavé, Channel, Tension & Invisible Setting Guide"),
+            description = "25 stone-setting profiles with side-by-side comparison separating retention mechanism, architecture, durability, failure points & repair considerations",
+            keywords = listOf("gemstone setting", "prong setting", "bezel setting", "pave", "pavé", "micro-pave", "french pave", "channel setting", "bar setting", "flush setting", "gypsy", "invisible setting", "tension setting", "illusion", "buttercup", "belcher", "collet", "closed back", "foil backed"),
+            synonyms = listOf("compare bezel and prong settings", "types of diamond settings", "shared prong vs bezel"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("serti mystérieux", "bright cut", "cut-down collet", "v-prong"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:settings"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("lab.rings_settings", "atlas.jewelry_anatomy"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.surface_finishes",
+            displayName = "Metal Surface Finishes Reference (22 Finishes)",
+            alternativeNames = listOf("Florentine, Satin, Brushed, Hammered & Guilloché Finishes"),
+            description = "22 surface finishes distinguishing mechanical finishes, decorative techniques & chemical patinas with wear and bench-maintenance guidance",
+            keywords = listOf("surface finish", "florentine", "high polish", "satin", "brushed", "matte", "sandblasted", "frosted", "burnished", "hammered", "diamond-cut", "stippled", "bark texture", "linen texture", "engraved", "chased", "reticulated", "engine-turned", "guilloche", "oxidized", "patinated"),
+            synonyms = listOf("what is a florentine finish", "metal textures", "satin vs brushed gold"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("martelé", "ciselure", "shakudō", "rose-engine guilloché"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:finishes"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("atlas.plating_coatings", "atlas.decorative_enameling"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.plating_coatings",
+            displayName = "Plating, Coatings & Surface Treatments (18 Profiles)",
+            alternativeNames = listOf("Rhodium, Vermeil, Gold-Filled, PVD, DLC & Sheffield Plate"),
+            description = "18 profiles distinguishing solid alloys, mechanically bonded layers, electroplated, vapor-deposited (PVD/DLC), protective & historical surface enrichments",
+            keywords = listOf("vermeil", "gold-filled", "rolled gold", "sheffield plate", "rhodium plating", "black rhodium", "ruthenium", "pvd", "dlc", "e-coating", "anodizing", "depletion gilding", "fire gilding"),
+            synonyms = listOf("gold filled vs gold plated", "what is vermeil", "pvd vs electroplating"),
+            abbreviations = listOf("PVD", "DLC", "GF", "RGP", "HGE", "EPNS"),
+            professionalTerms = listOf("mise en couleur", "FTC 2.5 micron vermeil", "diamond-like carbon"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:plating"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("lab.plating_surface", "ref.precious_metals"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.chain_constructions",
+            displayName = "Chain Styles & Link Construction Atlas (21 Chains)",
+            alternativeNames = listOf("Byzantine, Cuban, Figaro, Rope, Spiga, Franco & Herringbone Chains"),
+            description = "21 documented chain weaves detailing link geometry, articulation, solid/hollow variations, damage risks & repair limitations linked to chain calculators",
+            keywords = listOf("chain style", "byzantine chain", "cable chain", "anchor", "mariner", "curb", "cuban", "figaro", "rope chain", "wheat", "spiga", "foxtail", "snake chain", "box chain", "venetian", "herringbone", "belcher", "rolo", "singapore", "popcorn", "omega", "paperclip", "franco"),
+            synonyms = listOf("what is a byzantine chain", "strongest gold chain", "types of necklace chains"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("gourmette", "jasseron", "four-in-one weave"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:chains"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("lab.necklaces_chains", "atlas.clasps_findings"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.clasps_findings",
+            displayName = "Clasps, Findings & Mechanisms Atlas (24 Mechanisms)",
+            alternativeNames = listOf("Antique Brooch Clasps (C-Clasp, Trombone), Earring Backs & Box Locks"),
+            description = "24 clasp, finding, hinge, earring-back & convertible mechanism profiles with failure/inspection guidance (never dating pieces solely by clasp)",
+            keywords = listOf("clasp", "brooch clasp", "c-clasp", "trombone clasp", "rollover safety", "lobster clasp", "spring ring", "box clasp", "toggle", "barrel clasp", "fishhook", "omega back", "french clip", "leverback", "kidney wire", "butterfly back", "bail", "jump ring"),
+            synonyms = listOf("identify an antique brooch clasp", "types of necklace clasps", "earring back types"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("figure-8 safety catch", "tube hinge", "french wire gimp"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:clasps"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("history.period_assistant", "atlas.jewelry_anatomy"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.decorative_enameling",
+            displayName = "Decorative, Manufacturing & Enameling Techniques (30 Profiles)",
+            alternativeNames = listOf("Plique-à-Jour, Cloisonné, Champlevé, Filigree, Granulation & Casting"),
+            description = "22 decorative/manufacturing techniques (filigree, granulation, milgrain, mokume-gane, niello, lost-wax, die-striking, laser welding, CAD/SLM) + 8 dedicated Enameling profiles",
+            keywords = listOf("enamel", "plique-a-jour", "plique a jour", "cloisonne", "champleve", "basse-taille", "guilloche enamel", "grisaille", "painted enamel", "ronde bosse", "filigree", "granulation", "milgrain", "repousse", "mokume-gane", "niello", "pietra dura", "intaglio", "cameo", "electroforming", "die striking", "laser welding", "kundan"),
+            synonyms = listOf("what is plique-a-jour enamel", "types of jewelry enamel", "lost wax vs die striking"),
+            abbreviations = listOf("CAD", "CAM", "SLM"),
+            professionalTerms = listOf("plique-à-jour", "basse-taille", "en ronde bosse", "cire perdue", "ajouré"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:enameling"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("atlas.surface_finishes", "lab.manufacturing_bench"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "atlas.jewelry_anatomy",
+            displayName = "Interactive Jewelry Anatomy (10 Zoomable Diagrams)",
+            alternativeNames = listOf("Ring, Setting, Bangle, Chain, Earring & Brooch Anatomy"),
+            description = "10 interactive pinch-to-zoom technical anatomy diagrams with 50 clickable hotspots linked directly to Gem & Mineral Dictionary definitions",
+            keywords = listOf("jewelry anatomy", "ring anatomy", "gallery", "shank", "shoulder", "cathedral", "bridge", "prong cross section", "bezel cross section", "brooch reverse", "clasp cutaway"),
+            synonyms = listOf("parts of a ring", "parts of a setting", "interactive jewelry diagram"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("cathedral arch", "under-gallery bridge", "azured open back", "bearing seat"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:anatomy"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("ref.dictionary", "atlas.gemstone_settings"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "tool.jewelry_description_builder",
+            displayName = "Professional Jewelry Description Builder",
+            alternativeNames = listOf("Appraisal & Inventory Description Composer", "Offline Jewelry Examination Notes"),
+            description = "Structured offline description builder separating observed, measured, estimated, reported & independently verified details (v0.9.0 Workbench foundation)",
+            keywords = listOf("jewelry description", "description builder", "appraisal description", "inventory description", "examination notes", "write jewelry description"),
+            synonyms = listOf("generate a professional jewelry description", "compose appraisal description"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("observed vs verified separation", "reported provenance", "appraisal preparation"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:description"),
+            parentFeatureId = "atlas.jewelry_styles",
+            relatedFeatureIds = listOf("lab.pearl.builder", "lab.fancy_diamond.builder", "history.period_assistant"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
         // ── Creator Publications, Mind Maps & Beta Feedback ─────────────────
         RegisteredFeature(
             id = "pub.research",
@@ -1488,6 +1624,64 @@ internal object UniversalSearchEngine {
                 score = 145,
                 reason = "Diamond D–Z color & clarity grading intent",
                 destination = UniversalDestination.Tool("DiamondGrading", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Jewelry Design, Styles, Settings, Finishes, Chains, Clasps, Enameling, Anatomy & Description Builder intents (v0.8.4)
+        if (listOf("generate a professional jewelry description", "jewelry description", "description builder", "appraisal description").any { norm.contains(it) }) {
+            out["tool.jewelry_description_builder"] = IntentHit(
+                score = 155,
+                reason = "Professional Jewelry Description Builder",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:description", prefillQuery = rawTrimmed),
+            )
+        }
+        if ((norm.contains("bezel") && norm.contains("prong")) || listOf("compare bezel", "setting comparison").any { norm.contains(it) }) {
+            out["atlas.gemstone_settings"] = IntentHit(
+                score = 155,
+                reason = "Side-by-side gemstone setting comparison",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:compare_settings", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("florentine", "surface finish", "satin finish", "brushed finish", "hammered finish", "reticulated").any { norm.contains(it) }) {
+            out["atlas.surface_finishes"] = IntentHit(
+                score = 154,
+                reason = "Metal Surface Finishes reference",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:finishes", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("byzantine chain", "cuban link", "figaro chain", "herringbone chain", "spiga chain", "franco chain", "chain style").any { norm.contains(it) }) {
+            out["atlas.chain_constructions"] = IntentHit(
+                score = 154,
+                reason = "Chain Styles & Link Construction Atlas",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:chains", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("brooch clasp", "c-clasp", "trombone clasp", "antique clasp", "omega back", "leverback", "box clasp", "lobster clasp").any { norm.contains(it) }) {
+            out["atlas.clasps_findings"] = IntentHit(
+                score = 154,
+                reason = "Clasps, Findings & Mechanisms Atlas",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:clasps", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("plique", "cloisonne", "champleve", "basse-taille", "grisaille", "enamel", "filigree", "granulation", "mokume", "niello", "kundan").any { norm.contains(it) }) {
+            out["atlas.decorative_enameling"] = IntentHit(
+                score = 154,
+                reason = "Decorative, Manufacturing & Enameling Atlas",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:enameling", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("necklace style", "identify a necklace", "lavalier", "sautoir", "festoon", "girandole", "dormeuse", "toi et moi").any { norm.contains(it) }) {
+            out["atlas.jewelry_styles"] = IntentHit(
+                score = 154,
+                reason = "Jewelry Styles & Models Atlas",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "section:styles", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("jewelry anatomy", "ring anatomy", "parts of a ring", "brooch anatomy").any { norm.contains(it) }) {
+            out["atlas.jewelry_anatomy"] = IntentHit(
+                score = 154,
+                reason = "Interactive Jewelry Anatomy diagrams",
+                destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:anatomy", prefillQuery = rawTrimmed),
             )
         }
 

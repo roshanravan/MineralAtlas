@@ -66,7 +66,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.8.3"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.8.4"),
 }
 
 @Composable
@@ -926,6 +926,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v0.8.4 (Closed & Community Beta)" to "Jewelry Design, Styles, Settings & Manufacturing Atlas: 208 illustrated searchable profiles (68 Jewelry Styles, 25 Gemstone Settings with side-by-side comparison, 22 Metal Surface Finishes, 18 Plating/Coatings cross-linked to v0.8.3 calculators, 21 Chain Constructions, 24 Clasps & Findings, 22 Decorative/Manufacturing Techniques + 8 dedicated Enameling profiles), 10 interactive pinch-to-zoom Jewelry Anatomy diagrams (50 clickable Dictionary-linked hotspots), native bilingual EN/FA conversion of Farshid Roshanravan's 2011 Vintage & Estate Jewelry presentation (25 slides), and offline Professional Jewelry Description Builder foundation for v0.9.0.",
                 "v0.8.3 (Closed & Community Beta)" to "Precious Metals & Professional Jeweler's Laboratory: 60 scientifically validated calculators across 7 categories (15 Precious Metals & Alloys, 7 Bracelets & Bangles, 8 Necklaces & Chains reusing PearlEngine strand math, 5 Earrings incl. user-tolerance matching, 8 Rings & Settings, 11 Manufacturing & Bench incl. AWG/SWG, wax-to-metal & markup vs. gross margin, and 6 Plating & Faraday Electrochemistry calculators), live technical Canvas diagrams, offline calculation history, and 31-alloy Precious Metals Scientific Reference with compact purity-stamp guide.",
                 "v0.8.2 (Closed & Community Beta)" to "Colored Gemstone Clarity, Cutting Quality & Clean-Room Interactive Inclusion Plotting: GIA Type I/II/III clarity classification across 63 mapped gemstones, face-up optical Cutting Quality Evaluator (windowing, extinction, pavilion bulge, symmetry, polish) with live Canvas return preview, and 100% clean-room Crown/Pavilion Interactive Inclusion Plotter (8 stone outlines, 14 red/green standard symbols, offline save/load & examination summary copy).",
                 "v0.8.1 (Closed & Community Beta)" to "Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion: 23-grade GIA D–Z color scale, 11 clarity grades (FL–I3), 5 clarity factors, 14 clarity characteristics, live trigonometric Round Brilliant cross-section profile analyzer (6 presets incl. Tolkowsky & historic OEC/OMC), 6 Diamond Types (IaA–IIb), and Natural vs. HPHT/CVD Screening Workflow grounded in Farshid Roshanravan's LGD publications.",

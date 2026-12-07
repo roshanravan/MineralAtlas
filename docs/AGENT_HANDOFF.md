@@ -4,9 +4,9 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.3` Precious Metals & Professional Jeweler's Laboratory — **Closed & Community Beta (Build 37**, `versionCode = 37`, `versionName = "0.8.3"`) — Part I of the Professional Jewelry Expansion Master Plan (proceeding directly to authorized Part II `v0.8.4`)
-- **Active development agent:** Google Antigravity (proceeding autonomously to `v0.8.4`; will stop after `v0.8.4` and await owner approval before `v0.9.0` or merges)
-- **Current branch:** `ag/precious-metals-jewelers-lab-v083` (stacked on verified `ag/colored-stone-clarity-plotting-v082` `c01cf14`, Draft PR #35)
+- **Current milestone:** `v0.8.4` Jewelry Design, Styles, Settings & Manufacturing Atlas — **Closed & Community Beta (Build 38**, `versionCode = 38`, `versionName = "0.8.4"`) — completes Parts I & II of the Professional Jewelry Expansion Master Plan
+- **Active development agent:** Google Antigravity (stopped cleanly after `v0.8.4`; awaiting explicit owner approval before merging any Draft PRs, publishing externally, or starting `v0.9.0`)
+- **Current branch:** `ag/jewelry-design-settings-atlas-v084` (stacked on verified `ag/precious-metals-jewelers-lab-v083` `e513231`, Draft PR #36)
 - **Previous stacked bases:** `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
 
 ## Completed tasks (v0.7.6 Build 31 → v0.8.2 Build 36)
@@ -95,18 +95,18 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Physical-device & professional beta testing of **v0.8.2 Build 36** (cumulative release containing all capabilities through `v0.8.2`: `mineralatlas-0.8.2-build36-colored-stone-clarity-private-debug.apk` for owner internal use; `mineralatlas-0.8.2-build36-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
+- Physical-device & professional beta testing of **v0.8.4 Build 38** (cumulative release containing all capabilities through `v0.8.4`: `mineralatlas-0.8.4-build38-jewelry-design-atlas-private-debug.apk` for owner internal use; `mineralatlas-0.8.4-build38-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
 - Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
-- Licensing review of `jewelry-client-psychology-and-dealer-strategy` (`CC BY-NC 4.0`) and 13 unlicensed owner repositories prior to `v0.9.5` public Apache-2.0 release (`diamond-plotting-software` `GPL-2.0` remains strictly excluded via clean-room implementation).
-- Await explicit owner approval before merging stacked Draft PRs (#21–#35), publishing externally, or starting **`v0.8.3` — Precious Metal Laboratory, Hallmark & Maker's Mark Atlas**.
+- Independent rights clearance for the `26` embedded antique jewelry photographs inside the 2011 `Periods of vintage and estate Jewelry.pptx` (currently excluded from redistributable editions), plus licensing review of `jewelry-client-psychology-and-dealer-strategy` (`CC BY-NC 4.0`) and 13 unlicensed owner repositories prior to `v0.9.5` public Apache-2.0 release.
+- Await explicit owner approval before merging stacked Draft PRs (#21–#37), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
 
-## Verified test results (`ag/colored-stone-clarity-plotting-v082`, Build 36)
+## Verified test results (`ag/jewelry-design-settings-atlas-v084`, Build 38)
 
-- **Python unit tests (`tools/science` + `tools/release`):** `54 / 54` passed (`51` science + `3` release).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `113 / 113` passed across `28` suites (**167 / 167** combined).
+- **Python unit tests (`tools/science` + `tools/release`):** `58 / 58` passed (`55` science + `3` release).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `120 / 120` passed across `30` suites (**178 / 178** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–36.
-- **Audited Local Release Packages:** `.local/releases/v0.7.6-build31/` through `.local/releases/v0.8.2-build36/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–38.
+- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/` and `.local/releases/v0.8.4-build38/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
 
 ## Scientific resource dependencies and local environment
 

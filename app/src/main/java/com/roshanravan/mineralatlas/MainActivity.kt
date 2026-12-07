@@ -475,6 +475,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenPearlLab = { openTool(Toolkit.PearlLab) },
                         onOpenUnits = { openTool(Toolkit.Units) },
                     )
+                    Toolkit.JewelryDesignAtlas -> JewelryDesignAtlasScreen(
+                        initialQuery = value,
+                        onOpenCalculator = { q -> openTool(Toolkit.PreciousMetalsLab, q) },
+                        onOpenHistoryPeriod = { period -> openTool(Toolkit.JewelryHistory, period) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
