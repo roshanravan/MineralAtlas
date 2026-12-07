@@ -1,5 +1,14 @@
 # Development status
 
+## v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution (Closed & Community Beta)
+
+Build 28 (`versionCode = 28`, `versionName = "0.7.3"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/jewelry-history-v073` (descended from verified v0.7.2 Build 27 `31d7540`, preserving Builds 17–27 untouched).
+
+- **Jewelry History Atlas & Historical Diamond Cut Evolution (`JewelryHistoryEngine.kt`, `JewelryHistoryStore.kt`, `JewelryHistoryScreen.kt`, `build_jewelry_history_dataset.py`):**
+  - Built KMP-ready pure Kotlin history engine and 4-tab Compose workspace (**Timeline**, **Browse & Filter**, **Compare**, **Cuts & Houses**) powered by redistribution-cleared `assets/knowledge/jewelry_history.json` (`114,360 B`) + Private `jewelry_history.sqlite` (`274,432 B`): `42` periods (`31` Western eras/movements/revivals + `11` parallel global traditions), Mourning & Sentimental track, `10`-stage Historical Diamond Cut Evolution linked to `CutLibrary`, and `14` Important Jewelry Houses.
+  - Integrated into **Discover**, **Gemology**, **Tools**, and **Universal Tool Finder** (`"Jewelry from the 1920s"` → `Art Deco`) while preserving all 5 bottom navigation tabs; updated Telegram docs/UI for the owner's single community Releases topic manual-upload workflow.
+- **Verification:** `42` Python + `91` JVM (**133 / 133** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 183,988,897 B`, `Standard = 13,308,891 B`, `Community Beta = 13,308,891 B`), local release package `.local/releases/v0.7.3-build28/`. [v0.7.3 Release notes](docs/RELEASE_0.7.3.md)
+
 ## v0.7.2 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure (Closed & Community Beta)
 
 Build 27 (`versionCode = 27`, `versionName = "0.7.2"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/universal-finder-v072` (descended from preserved v0.7.1 Build 26 checkpoint `ce48aa2` on `ag/pearl-lab-v071`, leaving Builds 17–26 APKs and Draft PRs #21–#25 untouched).

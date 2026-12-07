@@ -195,7 +195,7 @@ private fun ResultHeading(title: String) {
 @Composable
 internal fun Discover(
     repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit,
-    onAtlasSearch: () -> Unit, onCollection: () -> Unit
+    onAtlasSearch: () -> Unit, onCollection: () -> Unit, onOpenHistory: () -> Unit = {}
 ) {
     val browsing = rememberBrowse(repository)
     val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
@@ -217,7 +217,10 @@ internal fun Discover(
                         Spacer(Modifier.width(8.dp))
                         Text("Search tools, gems & atlas")
                     }
-                    TextButton(onClick = onCollection) { Text("Collection") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = onCollection) { Text("Collection") }
+                        TextButton(onClick = onOpenHistory) { Text("Jewelry History Atlas") }
+                    }
                 }
             }
         }

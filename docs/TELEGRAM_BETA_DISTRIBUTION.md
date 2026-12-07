@@ -14,16 +14,15 @@ This guide documents the secure, offline-first Community Beta distribution workf
 
 ---
 
-## 2. One-Time Owner Setup (When Ready to Activate Live Telegram Distribution)
+## 2. Manual Telegram Community Distribution Workflow (Single Community + Releases Topic)
 
-1. Create a private Telegram channel or invite-only group (e.g., **MineralAtlas Professional Beta**).
-2. Create a dedicated release bot via `@BotFather` (`/newbot`) and add it as an administrator with permission to post messages and documents in the Beta channel.
-3. **Never commit credentials or paste tokens into repository files or app code.** Store them only as local session environment variables:
-   ```powershell
-   $env:MINERALATLAS_TELEGRAM_BOT_TOKEN = "<bot-token>"
-   $env:MINERALATLAS_TELEGRAM_CHAT_ID = "<channel-id-or-@channel>"
-   ```
-4. *(Optional)* When ready to show a one-tap join button inside **Settings → Beta Testing & Feedback**, set `ProjectContactConfig.telegramChannelUrl` in `CreatorPortfolio.kt` to your public/invite channel URL (this opens an external Android `ACTION_VIEW` intent only on explicit tap — zero `INTERNET` permission required).
+The project owner maintains a **single MineralAtlas Telegram community with a dedicated Releases topic** and uploads approved Community Beta APKs manually (no Telegram bot, bot token, or automated publisher is required).
+
+1. Run `tools/release/prepare_release_package.py` to generate `.local/releases/v<ver>-build<code>/` with strict redistribution-clearance verification (`0` private assets, `0` EPS files, `0` network permissions).
+2. Manually upload ONLY the audited APK from `.local/releases/v<ver>-build<code>/community-beta-cleared/` alongside the pre-formatted text in `telegram_announcement.md` into the **Releases** topic.
+3. Once the owner provides the community invitation link, set `ProjectContactConfig.telegramChannelUrl` in `CreatorPortfolio.kt` so testers can tap to join from **Settings → Beta Testing & Feedback** (external Android intent on explicit tap only — zero `INTERNET` permission).
+
+*(Optional legacy CLI `tools/release/telegram_publish.py` remains available in dry-run safe mode if automated uploads are ever requested in the future, but is not required.)*
 
 ---
 
