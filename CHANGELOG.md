@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.3 Precious Metals & Professional Jeweler's Laboratory · Build 37
+
+- **Precious Metals & Professional Jeweler's Laboratory (`PreciousMetalsEngine.kt`, `PreciousMetalsStore.kt`, `PreciousMetalsLabScreen.kt`, `JewelerFormCalculators.kt`):**
+  - Implement all **60** scientifically validated calculators across 7 categories (`15` Precious Metals, `7` Bracelets & Bangles, `8` Necklaces & Chains reusing `PearlEngine`, `5` Earrings, `8` Rings & Settings, `11` Manufacturing & Bench, `6` Plating & Faraday Electrochemistry) with live vector `Canvas` diagrams, Reset, Copy, and local offline calculation history.
+  - Add searchable `31`-alloy Precious Metals Scientific Reference, `4` fineness systems (`Karat`, `Millesimal`, `Zolotnik`, `Loth`), compact `16`-entry numerical purity stamp guide (hallmark image databases intentionally out of scope per owner Master Plan), and XRF/acid/fire-assay testing limits.
+  - Bundle `assets/knowledge/precious_metals_lab.json` (`55,329 B`) + Private `precious_metals_lab.sqlite` (`143,360 B`), stage `MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip`, expand Universal Tool Finder to **`64`** features, and add `docs/JEWELERS_LAB_ARCHITECTURE.md` & `docs/RELEASE_0.8.3.md`.
+
 ## v0.8.2 Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting · Build 36
 
 - **Colored Stone Clarity, Cutting Quality & Inclusion Plotter (`ColoredStoneClarityEngine.kt`, `ColoredStoneClarityStore.kt`, `ColoredStoneClarityScreen.kt`, `build_colored_stone_clarity_dataset.py`):**

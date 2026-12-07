@@ -61,6 +61,11 @@ internal fun GemologyHome(
             ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.PreciousMetalsLab) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Precious Metals & Jeweler's Laboratory", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("60 validated calculators: precious metals, bracelets, necklaces, earrings, rings, casting, plating & metallurgy") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Scale, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.FancyDiamondLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Fancy Color Diamond Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },

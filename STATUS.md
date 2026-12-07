@@ -1,5 +1,13 @@
 # Development status
 
+## v0.8.3 Precious Metals & Professional Jeweler's Laboratory (Closed & Community Beta)
+
+Build 37 (`versionCode = 37`, `versionName = "0.8.3"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/precious-metals-jewelers-lab-v083` (descended from verified v0.8.2 Build 36 `c01cf14`, preserving Builds 17–36 untouched).
+
+- **Precious Metals & Professional Jeweler's Laboratory (`PreciousMetalsEngine.kt`, `PreciousMetalsStore.kt`, `PreciousMetalsLabScreen.kt`, `JewelerFormCalculators.kt`, `build_jewelry_scientific_resources.py`):**
+  - Implemented all **60** scientifically validated calculators across 7 categories (`15` Precious Metals & Alloys, `7` Bracelets & Bangles, `8` Necklaces & Chains reusing `PearlEngine`, `5` Earrings with user-tolerance matching, `8` Rings & Settings, `11` Manufacturing & Bench incl. ASTM B258 AWG/SWG, wax-to-metal & markup vs. gross margin, and `6` Plating & Faraday Electrochemistry calculators) with live Compose `Canvas` diagrams, offline calculation history, and `31`-alloy Metallurgy & Compact Purity Stamp Reference (`assets/knowledge/precious_metals_lab.json` `55,329 B` + Private `precious_metals_lab.sqlite` `143,360 B`, FTS4). Staged `.local/scientific-resources/MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip` (`69,337 B`) and expanded Universal Tool Finder to **`64`** features.
+- **Verification:** `56` Python + `117` JVM (**173 / 173** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 185,567,430 B`, `Standard = 14,530,133 B`, `Community Beta = 14,530,133 B`), local release package `.local/releases/v0.8.3-build37/`. [v0.8.3 Release notes](docs/RELEASE_0.8.3.md) · [Jeweler's Lab Architecture](docs/JEWELERS_LAB_ARCHITECTURE.md)
+
 ## v0.8.2 Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting (Closed & Community Beta)
 
 Build 36 (`versionCode = 36`, `versionName = "0.8.2"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/colored-stone-clarity-plotting-v082` (descended from verified v0.8.1 Build 35 `35cd48f`, completing the authorized `v0.7.6` → `v0.8.2` sequence while preserving Builds 17–35 untouched).

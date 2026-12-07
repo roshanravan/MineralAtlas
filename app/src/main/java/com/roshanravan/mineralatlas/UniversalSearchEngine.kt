@@ -958,6 +958,127 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 
+        // ── Precious Metals & Professional Jeweler's Laboratory (v0.8.3 — 60 Calculators) ──
+        RegisteredFeature(
+            id = "lab.precious_metals",
+            displayName = "Precious Metals & Alloy Calculators (15 Tools)",
+            alternativeNames = listOf("Gold Value Calculator", "Karat & Fineness Converter", "Alloy Dilution & Enrichment", "Scrap & Refining Calculator", "Solder Composition"),
+            description = "15 validated calculators: metal value, karat/millesimal/zolotnik/loth, pure content, alloy prep/dilution/enrichment, mixed karat, density, replacement, scrap, refining, net metal, offer & solder",
+            keywords = listOf("gold value", "18k gold", "14k gold", "karat", "fineness", "zolotnik", "loth", "alloy dilution", "alloy enrichment", "mixed karat", "scrap gold", "refining", "solder", "net metal weight", "purchase offer", "metal replacement"),
+            synonyms = listOf("how much is my 18k gold worth", "convert 18k gold to 14k", "gold melt value", "karat converter"),
+            abbreviations = listOf("18K", "14K", "22K", "24K", "750", "585", "925", "Pt950", "Pd950", "ozt", "dwt"),
+            professionalTerms = listOf("millesimal fineness", "plumb solder", "refining recovery", "rule of mixtures density"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("PreciousMetalsLab"),
+            relatedFeatureIds = listOf("lab.rings_settings", "lab.manufacturing_bench", "ref.precious_metals"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.bracelets_bangles",
+            displayName = "Bracelet & Bangle Calculators (7 Tools)",
+            alternativeNames = listOf("Hollow Bangle Weight Estimator", "Tennis Bracelet Calculator", "Bracelet Resizing Calculator"),
+            description = "7 calculators: bracelet size converter, circular/oval bangle size & solid/hollow weight, tennis bracelet TCW, link bracelet, resizing & beaded bracelet",
+            keywords = listOf("bracelet", "bangle", "hollow bangle", "oval bangle", "tennis bracelet", "link bracelet", "bracelet resizing", "beaded bracelet"),
+            synonyms = listOf("estimate weight of hollow bangle", "tennis bracelet total carat weight", "bangle size calculator"),
+            abbreviations = listOf("TCW"),
+            professionalTerms = listOf("Ramanujan ellipse perimeter", "link pitch", "hollow wall thickness"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:br_bangle_weight"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("lab.necklaces_chains", "calc.parcel", "lab.pearl.strand"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.necklaces_chains",
+            displayName = "Necklace & Chain Calculators (8 Tools)",
+            alternativeNames = listOf("Chain Weight Estimator", "Diamond Rivière Calculator", "Bead Strand & Multi-Strand Calculator"),
+            description = "8 calculators: necklace length standards (collar–rope), chain weight & length, diamond rivière, graduated layout, bead strand, multi-strand & resizing",
+            keywords = listOf("necklace", "chain weight", "chain length", "riviere", "rivière", "graduated necklace", "bead strand", "multi-strand", "choker", "princess", "matinee", "opera", "rope"),
+            synonyms = listOf("how many beads fit an 18-inch necklace", "diamond necklace calculator", "chain weight estimator"),
+            abbreviations = listOf("g/cm"),
+            professionalTerms = listOf("rivière graduation", "nested multi-strand drape", "knotted bead strand"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:nk_bead_strand"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("lab.pearl.strand", "lab.bracelets_bangles"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.earrings",
+            displayName = "Earring Calculators & Matching Assistant (5 Tools)",
+            alternativeNames = listOf("Diamond Stud Calculator", "Hoop Weight & Inside-Out Hoop", "Earring Matching Assistant"),
+            description = "5 calculators: diamond stud pair/single TCW, solid/hollow hoop weight, inside-out hoop stones, pair weight & user-tolerance matching assistant",
+            keywords = listOf("earring", "diamond stud", "hoop earring", "inside-out hoop", "huggie", "earring matching", "earring pair"),
+            synonyms = listOf("hoop earring weight", "match diamond earrings", "stud carat weight"),
+            abbreviations = listOf("TCW"),
+            professionalTerms = listOf("torus volume", "inside-out arc setting", "pair tolerance matching"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:er_diamond_stud"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("calc.parcel", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.rings_settings",
+            displayName = "Ring & Setting Calculators (8 Tools)",
+            alternativeNames = listOf("Ring Band Weight Calculator", "Eternity Band Calculator", "Halo, Pavé, Channel & Bezel Calculators"),
+            description = "8 calculators: ring band weight (flat/court/half-round/knife-edge), resizing metal delta, eternity & half-eternity, halo, pavé, channel & neutral-axis bezel strip",
+            keywords = listOf("ring band weight", "platinum ring", "ring resizing", "eternity band", "half eternity", "halo stones", "pave", "pavé", "channel setting", "bezel strip", "bezel metal"),
+            synonyms = listOf("calculate weight of a platinum ring", "how many diamonds fit an eternity band", "bezel length calculator", "pave melee calculator"),
+            abbreviations = listOf("ID", "TCW"),
+            professionalTerms = listOf("Pappus centroid volume", "neutral axis bending allowance", "honeycomb pavé packing"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:rg_band_weight"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("calc.ring_size", "calc.parcel", "calc.calibrated"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.manufacturing_bench",
+            displayName = "Manufacturing & Bench Jeweler Calculators (11 Tools)",
+            alternativeNames = listOf("Wax-to-Metal & Casting Shrinkage", "Wire Gauge (AWG/SWG) & Sheet/Tube", "Jump Ring & Jewelry Pricing"),
+            description = "11 calculators: wire weight, AWG/SWG gauge converter, sheet & tube weight, wax-to-metal, casting shrinkage & yield, volume, jump ring AR, material cost & markup vs. gross margin pricing",
+            keywords = listOf("wire weight", "wire gauge", "awg", "swg", "sheet metal", "metal tube", "wax to metal", "casting shrinkage", "casting yield", "metal volume", "jump ring", "aspect ratio", "material cost", "markup", "gross margin", "jewelry pricing"),
+            synonyms = listOf("calculate wax-to-gold casting weight", "convert awg to mm", "markup vs margin jewelry"),
+            abbreviations = listOf("AWG", "SWG", "AR"),
+            professionalTerms = listOf("ASTM B258", "lost-wax density ratio", "linear vs volumetric shrinkage", "gross margin vs markup"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:mf_wax_to_metal"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("lab.precious_metals", "lab.plating_surface"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.plating_surface",
+            displayName = "Plating & Surface Treatment Calculators (6 Tools)",
+            alternativeNames = listOf("Rhodium Coating Thickness Converter", "Faraday Electroplating Time & Current Density"),
+            description = "6 calculators: coating thickness (µm/nm/mm/µin), plating metal quantity, surface area, theoretical plating material cost, current density (A/dm²) & Faraday deposition time",
+            keywords = listOf("rhodium", "plating", "coating thickness", "micron", "microinch", "vermeil", "electroplating", "current density", "faraday", "deposition time", "surface area"),
+            synonyms = listOf("calculate rhodium coating thickness", "electroplating time calculator", "vermeil thickness microns"),
+            abbreviations = listOf("µm", "µin", "A/dm²", "ASF"),
+            professionalTerms = listOf("Faraday's law of electrolysis", "cathode current efficiency", "US FTC 2.5 micron vermeil"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:pl_thickness_conv"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("lab.manufacturing_bench", "ref.precious_metals"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.precious_metals",
+            displayName = "Precious Metals Metallurgy & Purity Reference",
+            alternativeNames = listOf("Jewelry Alloys Density & Melting Reference", "Compact Purity Stamp & Assay Guide"),
+            description = "31 documented gold, silver, platinum, palladium, historical (Electrum, Pinchbeck) & bimetallic alloys, 4 fineness systems, compact purity stamp table & XRF/acid/fire-assay testing limits",
+            keywords = listOf("alloys", "precious metals reference", "platinum 950", "argentium", "electrum", "pinchbeck", "silver topped gold", "platinum topped gold", "gold filled", "vermeil", "xrf", "fire assay", "touchstone", "purity stamp"),
+            synonyms = listOf("gold alloy density chart", "platinum alloy melting point", "xrf testing limitations"),
+            abbreviations = listOf("XRF", "GF", "RGP", "HGE", "Pt950", "Pd950"),
+            professionalTerms = listOf("bimetallic construction", "cupellation fire assay", "nominal vs assayed fineness"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "reference"),
+            parentFeatureId = "lab.precious_metals",
+            relatedFeatureIds = listOf("lab.precious_metals", "lab.plating_surface"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
         // ── Creator Publications, Mind Maps & Beta Feedback ─────────────────
         RegisteredFeature(
             id = "pub.research",
@@ -1367,6 +1488,92 @@ internal object UniversalSearchEngine {
                 score = 145,
                 reason = "Diamond D–Z color & clarity grading intent",
                 destination = UniversalDestination.Tool("DiamondGrading", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Precious Metals & Professional Jeweler's Laboratory intents (v0.8.3)
+        if (listOf("18k gold worth", "gold worth", "gold value", "melt value", "spot price", "scrap gold").any { norm.contains(it) }) {
+            out["lab.precious_metals"] = IntentHit(
+                score = 152,
+                reason = "Precious metal melt value calculation",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = "calc:pm_value", prefillQuery = rawTrimmed),
+            )
+        }
+        if ((norm.contains("18k") && norm.contains("14k")) || listOf("alloy dilution", "alloy enrichment", "dilute gold", "enrich gold", "zolotnik", "loth").any { norm.contains(it) }) {
+            val cid = if (norm.contains("zolotnik") || norm.contains("loth")) "calc:pm_karat_fineness" else if (norm.contains("enrich")) "calc:pm_alloy_enrichment" else "calc:pm_alloy_dilution"
+            out["lab.precious_metals"] = IntentHit(
+                score = 152,
+                reason = "Alloy dilution / fineness conversion intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("platinum ring", "ring band weight", "ring weight", "eternity band", "half eternity", "halo stone", "pave stone", "pavé stone", "bezel strip", "channel setting").any { norm.contains(it) }) {
+            val cid = when {
+                norm.contains("half eternity") -> "calc:rg_half_eternity"
+                norm.contains("eternity") -> "calc:rg_eternity"
+                norm.contains("halo") -> "calc:rg_halo"
+                norm.contains("pave") || norm.contains("pavé") -> "calc:rg_pave"
+                norm.contains("channel") -> "calc:rg_channel"
+                norm.contains("bezel") -> "calc:rg_bezel"
+                else -> "calc:rg_band_weight"
+            }
+            out["lab.rings_settings"] = IntentHit(
+                score = 152,
+                reason = "Ring & setting calculation intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("hollow bangle", "bangle weight", "tennis bracelet", "bangle size", "bracelet resizing").any { norm.contains(it) }) {
+            val cid = when {
+                norm.contains("tennis") -> "calc:br_tennis"
+                norm.contains("bangle size") -> "calc:br_bangle_size"
+                norm.contains("resiz") -> "calc:br_resize"
+                else -> "calc:br_bangle_weight"
+            }
+            out["lab.bracelets_bangles"] = IntentHit(
+                score = 152,
+                reason = "Bracelet & bangle calculation intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("18-inch necklace", "18 inch necklace", "beads fit", "bead strand", "chain weight", "riviere", "rivière", "multi-strand").any { norm.contains(it) }) {
+            val cid = when {
+                norm.contains("chain weight") -> "calc:nk_chain_weight"
+                norm.contains("riviere") || norm.contains("rivière") -> "calc:nk_diamond_riviere"
+                norm.contains("multi") -> "calc:nk_multi_strand"
+                else -> "calc:nk_bead_strand"
+            }
+            out["lab.necklaces_chains"] = IntentHit(
+                score = 152,
+                reason = "Necklace & strand calculation intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("rhodium coating", "coating thickness", "electroplating", "faraday", "current density", "plating thickness", "plating time").any { norm.contains(it) }) {
+            val cid = when {
+                norm.contains("time") || norm.contains("faraday") -> "calc:pl_deposition_time"
+                norm.contains("current") -> "calc:pl_current_density"
+                else -> "calc:pl_thickness_conv"
+            }
+            out["lab.plating_surface"] = IntentHit(
+                score = 152,
+                reason = "Plating & surface treatment calculation intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("wax-to-gold", "wax to gold", "wax to metal", "casting weight", "casting shrinkage", "casting yield", "wire gauge", "jump ring", "markup vs margin").any { norm.contains(it) }) {
+            val cid = when {
+                norm.contains("shrink") -> "calc:mf_casting_shrink"
+                norm.contains("yield") -> "calc:mf_casting_yield"
+                norm.contains("gauge") -> "calc:mf_wire_gauge"
+                norm.contains("jump") -> "calc:mf_jump_ring"
+                norm.contains("markup") || norm.contains("margin") -> "calc:mf_jewelry_pricing"
+                else -> "calc:mf_wax_to_metal"
+            }
+            out["lab.manufacturing_bench"] = IntentHit(
+                score = 152,
+                reason = "Manufacturing & casting calculation intent",
+                destination = UniversalDestination.Tool("PreciousMetalsLab", subtoolId = cid, prefillQuery = rawTrimmed),
             )
         }
 

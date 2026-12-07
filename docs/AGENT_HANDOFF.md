@@ -4,9 +4,9 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.2` Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting — **Closed & Community Beta (Build 36**, `versionCode = 36`, `versionName = "0.8.2"`) — final milestone in authorized `v0.7.6` → `v0.8.2` sequence
-- **Active development agent:** Google Antigravity (awaiting owner approval before merging any Draft PRs, publishing externally, or starting `v0.8.3`)
-- **Current branch:** `ag/colored-stone-clarity-plotting-v082` (stacked on verified `ag/diamond-grading-screening-v081` `35cd48f`, Draft PR #34)
+- **Current milestone:** `v0.8.3` Precious Metals & Professional Jeweler's Laboratory — **Closed & Community Beta (Build 37**, `versionCode = 37`, `versionName = "0.8.3"`) — Part I of the Professional Jewelry Expansion Master Plan (proceeding directly to authorized Part II `v0.8.4`)
+- **Active development agent:** Google Antigravity (proceeding autonomously to `v0.8.4`; will stop after `v0.8.4` and await owner approval before `v0.9.0` or merges)
+- **Current branch:** `ag/precious-metals-jewelers-lab-v083` (stacked on verified `ag/colored-stone-clarity-plotting-v082` `c01cf14`, Draft PR #35)
 - **Previous stacked bases:** `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
 
 ## Completed tasks (v0.7.6 Build 31 → v0.8.2 Build 36)
