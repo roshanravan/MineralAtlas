@@ -4,9 +4,9 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.7.5` Gemstone Trade Color Terminology Atlas — **Closed & Community Beta (Build 30**, `versionCode = 30`, `versionName = "0.7.5"`)
-- **Active development agent:** Google Antigravity (completed sequential authorized delivery of `v0.7.3` Build 28, `v0.7.4` Build 29 & `v0.7.5` Build 30; awaiting owner acceptance & explicit authorization before merging PRs, publishing externally, or starting `v0.7.6`)
-- **Current branch:** `ag/trade-color-terms-v075` (stacked cleanly: `ag/universal-finder-v072` [PR #26] → `ag/jewelry-history-v073` [PR #27] → `ag/period-id-and-maps-v074` [PR #28] → `ag/trade-color-terms-v075` [PR #29])
+- **Current milestone:** `v0.7.6` Comprehensive Gemstone Encyclopedia & Comparison — **Closed & Community Beta (Build 31**, `versionCode = 31`, `versionName = "0.7.6"`)
+- **Active development agent:** Google Antigravity (proceeding autonomously through authorized sequence `v0.7.6` → `v0.8.2`; preserving all prior checkpoints and Draft PRs untouched)
+- **Current branch:** `ag/gemstone-encyclopedia-v076` (stacked on `ag/trade-color-terms-v075` `85f99b6`, Draft PR #29)
 - **Previous stacked bases:** `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28 — untouched), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27 — untouched), `ag/universal-finder-v072` (`31d7540`, Draft PR #26 — untouched), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 
 ## Completed tasks (v0.7.3 Build 28 · v0.7.4 Build 29 · v0.7.5 Build 30)

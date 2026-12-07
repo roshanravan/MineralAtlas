@@ -81,6 +81,7 @@ internal fun UniversalSearchScreen(
     val historyAtlas = remember(context) { JewelryHistoryStore.loadDataset(context) }
     val knowledgeMaps = remember(context) { KnowledgeMapStore.loadDataset(context) }
     val tradeColors = remember(context) { TradeColorStore.loadDataset(context) }
+    val gemEncyclopedia = remember(context) { GemstoneEncyclopediaStore.loadDataset(context) }
     val portfolio = remember(context) { loadCreatorPortfolio(context) }
     val cutManifest by produceState<List<CutReference>>(emptyList(), context) {
         value = withContext(Dispatchers.IO) { runCatching { loadCutManifest(context) }.getOrDefault(emptyList()) }
@@ -244,6 +245,11 @@ internal fun UniversalSearchScreen(
     val tradeColorHits = remember(text, tradeColors, activeFilter) {
         if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Dictionary && activeFilter != UniversalFilterTab.Tools)) emptyList()
         else TradeColorEngine.filterTerms(tradeColors, query = text).take(5)
+    }
+
+    val encyclopediaHits = remember(text, gemEncyclopedia, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Minerals && activeFilter != UniversalFilterTab.Tools)) emptyList()
+        else GemstoneEncyclopediaEngine.filterGemstones(gemEncyclopedia, query = text).take(5)
     }
 
     val publicationHits = remember(text, portfolio, activeFilter) {
@@ -483,6 +489,26 @@ internal fun UniversalSearchScreen(
                         ListItem(
                             overlineContent = { Text("Pearl Laboratory") },
                             headlineContent = { Text(label) },
+                        )
+                    }
+                }
+            }
+
+            // ── Gemstone Encyclopedia Monographs ───────────────────────────
+            if (encyclopediaHits.isNotEmpty()) {
+                item { Text("Gemstone Encyclopedia", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(encyclopediaHits, key = { "enc-${it.id}" }) { gem ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.GemstoneEncyclopedia, gem.id)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text("${gem.group} · RI ${gem.riDisplay} · SG ${gem.sgDisplay}") },
+                            headlineContent = { Text(gem.name) },
+                            supportingContent = { Text(gem.separationKeys, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         )
                     }
                 }

@@ -1,5 +1,13 @@
 # Development status
 
+## v0.7.6 Comprehensive Gemstone Encyclopedia & Comparison (Closed & Community Beta)
+
+Build 31 (`versionCode = 31`, `versionName = "0.7.6"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/gemstone-encyclopedia-v076` (descended from verified v0.7.5 Build 30 `85f99b6`, preserving Builds 17–30 untouched).
+
+- **Comprehensive Gemstone Encyclopedia & Comparison (`GemstoneEncyclopediaEngine.kt`, `GemstoneEncyclopediaStore.kt`, `GemstoneEncyclopediaScreen.kt`, `build_gemstone_encyclopedia_dataset.py`):**
+  - Built KMP-ready pure Kotlin encyclopedia & separation-analysis engine and 3-tab Compose workspace (**Encyclopedia**, **Compare (up to 4)**, **Care & Durability**) powered by redistribution-cleared `assets/knowledge/gemstone_encyclopedia.json` (`208,966 B`) + Private `gemstone_encyclopedia.sqlite` (`413,696 B`, FTS4): `91` verified gemstone species, varieties & diagnostic benchmarks, RI/SG/DR/color/durability filtering, owner Ruby/Sapphire/Emerald field evaluation checklists, automated 4-stone separation analysis (`7` curated look-alike presets), Bench & Retail Care Advisor, and full Universal Tool Finder integration (`43` registered features).
+- **Verification:** `44` Python + `98` JVM (**142 / 142** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,567,408 B`, `Standard = 13,693,911 B`, `Community Beta = 16,229,840 B`), local release package `.local/releases/v0.7.6-build31/`. [v0.7.6 Release notes](docs/RELEASE_0.7.6.md)
+
 ## v0.7.5 Gemstone Trade Color Terminology Atlas (Closed & Community Beta)
 
 Build 30 (`versionCode = 30`, `versionName = "0.7.5"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/trade-color-terms-v075` (descended from verified v0.7.4 Build 29 `1c48f9c`, preserving Builds 17–29 untouched).

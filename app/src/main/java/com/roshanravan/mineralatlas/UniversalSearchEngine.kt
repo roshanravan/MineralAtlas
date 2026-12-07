@@ -549,6 +549,35 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "ref.gemstone_encyclopedia",
+            displayName = "Gemstone Encyclopedia & Comparison",
+            alternativeNames = listOf("Gemstone Reference", "Compare Gemstones", "Gemstone Care Advisor"),
+            description = "91 verified gemstone species & varieties with RI/SG/Mohs filtering, side-by-side 4-stone separation & bench care rules",
+            keywords = listOf("gemstone encyclopedia", "gem encyclopedia", "ruby", "sapphire", "emerald", "alexandrite", "tanzanite", "tsavorite", "demantoid", "paraiba", "spinel", "opal", "jadeite", "nephrite", "peridot", "zircon", "benitoite", "compare gemstones", "ultrasonic safe", "gem care"),
+            synonyms = listOf("gemstone guide", "compare ruby and spinel", "gemstone durability", "can I put emerald in ultrasonic"),
+            abbreviations = listOf("RI", "DR", "SG"),
+            professionalTerms = listOf("look-alike separation", "ultrasonic safety", "cleavage risk", "clarity type"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("GemstoneEncyclopedia"),
+            relatedFeatureIds = listOf("ref.trade_color_terms", "identify.gemology", "calc.calibrated", "ref.gem_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.gemstone_comparison",
+            displayName = "Side-by-Side Gemstone Comparison",
+            alternativeNames = listOf("Compare Gems", "Look-Alike Separation Matrix"),
+            description = "Compare up to 4 gemstones side by side with automated RI/SG/optic/durability separation diagnostics & curated look-alike presets",
+            keywords = listOf("compare ruby", "compare emerald", "compare sapphire", "compare jade", "compare diamond moissanite", "look-alike", "separation"),
+            synonyms = listOf("ruby vs spinel", "emerald vs tsavorite", "jadeite vs nephrite", "diamond vs moissanite"),
+            abbreviations = listOf("SR", "DR", "RI", "SG"),
+            professionalTerms = listOf("diagnostic separator", "RI overlap", "SG separation"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Tool("GemstoneEncyclopedia", subtoolId = "subtool:compare"),
+            parentFeatureId = "ref.gemstone_encyclopedia",
+            relatedFeatureIds = listOf("ref.gemstone_encyclopedia", "identify.gemology"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "ref.trade_color_terms",
             displayName = "Gemstone Trade Color Terminology Atlas",
             alternativeNames = listOf("Trade Color Terms", "Gemstone Color Nomenclature", "Pigeon's Blood & Royal Blue Guide"),
@@ -1123,6 +1152,22 @@ internal object UniversalSearchEngine {
                 score = 135,
                 reason = "Historical diamond cut lookup",
                 destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Gemstone Encyclopedia & Comparison intent (v0.7.6)
+        if (listOf("compare ruby", "ruby vs", "emerald vs", "sapphire vs", "jadeite vs", "diamond vs moissanite", "compare gemstone", "compare gem").any { norm.contains(it) }) {
+            out["ref.gemstone_comparison"] = IntentHit(
+                score = 142,
+                reason = "Side-by-side gemstone comparison intent",
+                destination = UniversalDestination.Tool("GemstoneEncyclopedia", subtoolId = "subtool:compare", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("ultrasonic", "steam clean", "gem care", "gemstone care", "durability", "wearability").any { norm.contains(it) }) {
+            out["ref.gemstone_encyclopedia"] = IntentHit(
+                score = 136,
+                reason = "Gemstone care & durability advisor",
+                destination = UniversalDestination.Tool("GemstoneEncyclopedia", subtoolId = "subtool:care"),
             )
         }
 

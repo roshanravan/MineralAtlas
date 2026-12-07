@@ -67,6 +67,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Pearl, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.GemstoneEncyclopedia) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Gemstone Encyclopedia & Comparison", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("91 verified gemstone profiles · RI/SG/DR filter, 4-stone separation & bench care advisor") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.TradeColorTerms) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Gemstone Trade Color Terminology", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("Pigeon's Blood, Royal Blue, Padparadscha, Paraíba · Lab criteria, origin limits & ethics") },

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.6 Comprehensive Gemstone Encyclopedia & Comparison · Build 31
+
+- **Comprehensive Gemstone Encyclopedia & Comparison (`GemstoneEncyclopediaEngine.kt`, `GemstoneEncyclopediaStore.kt`, `GemstoneEncyclopediaScreen.kt`, `build_gemstone_encyclopedia_dataset.py`):**
+  - Add KMP-ready encyclopedia & diagnostic comparison engine covering `91` verified gemstone species, varieties & diagnostic benchmarks (`assets/knowledge/gemstone_encyclopedia.json` `208,966 B` + Private `gemstone_encyclopedia.sqlite` `413,696 B`, FTS4), incorporating Farshid Roshanravan's Ruby, Sapphire & Emerald field evaluation checklists.
+  - Provide 3-tab Compose UI (**Encyclopedia** with RI/SG/DR/color/group filters, **Compare** up to 4 gems with automated RI/SG/optic/durability separation diagnostics & `7` look-alike presets, and **Care & Durability Advisor**).
+  - Register `ref.gemstone_encyclopedia` & `ref.gemstone_comparison` in `FeatureRegistry` (`43` total features) with live monograph search and intent routing (`"compare ruby and spinel"`, `"ultrasonic safe gemstones"`), and add `docs/RELEASE_0.7.6.md`.
+
 ## v0.7.5 Gemstone Trade Color Terminology Atlas · Build 30
 
 - **Gemstone Trade Color Terminology Atlas (`TradeColorEngine.kt`, `TradeColorStore.kt`, `TradeColorScreen.kt`, `build_trade_color_dataset.py`):**
