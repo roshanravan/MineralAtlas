@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0 Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer · Build 34
+
+- **Spectroscopy, UV & Refractometer Lab (`OpticsLabEngine.kt`, `OpticsLabStore.kt`, `OpticsLabScreen.kt`, `build_optics_lab_dataset.py`):**
+  - Add KMP-ready `400–700 nm` Absorption Spectrum Atlas (`30` verified spectra with Prism vs. Diffraction Compose `Canvas` spectroscope, wavelength search & side-by-side comparison), LWUV/SWUV Fluorescence Atlas (`32` diagnostic profiles with chalky/phosphorescence filters), and Interactive `1.30–1.81` Gemological Refractometer with polarizer, rotation optic-sign solver, birefringence calculation & live candidate matcher.
+  - Bundle `app/src/main/assets/knowledge/optics_lab.json` (`48,013 B`) + Private `optics_lab.sqlite` (`139,264 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`50` features), and add `docs/RELEASE_0.8.0.md`.
+
 ## v0.7.8 Gemstone Origins & Optical Phenomena · Build 33
 
 - **Gemstone Origins & Optical Phenomena (`OriginsPhenomenaEngine.kt`, `OriginsPhenomenaStore.kt`, `OriginsPhenomenaScreen.kt`, `build_origins_phenomena_dataset.py`):**

@@ -1,5 +1,13 @@
 # Development status
 
+## v0.8.0 Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer (Closed & Community Beta)
+
+Build 34 (`versionCode = 34`, `versionName = "0.8.0"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/spectroscopy-uv-refractometer-v080` (descended from verified v0.7.8 Build 33 `9120163`, preserving Builds 17–33 untouched).
+
+- **Spectroscopy, UV & Refractometer Lab (`OpticsLabEngine.kt`, `OpticsLabStore.kt`, `OpticsLabScreen.kt`, `build_optics_lab_dataset.py`):**
+  - Built KMP-ready optical physics engine and 3-tab Compose workspace (**Absorption Spectra**, **UV Fluorescence**, **Refractometer**) powered by `assets/knowledge/optics_lab.json` (`48,013 B`) + Private `optics_lab.sqlite` (`139,264 B`): `30` verified `400–700 nm` spectra with Prism vs. Diffraction Canvas spectroscope & wavelength search, `32` LWUV/SWUV & phosphorescence diagnostic profiles, interactive `1.30–1.81` Refractometer eyepiece with polarizer & optic-sign solver + live gemstone matcher, and Universal Tool Finder integration (`50` features).
+- **Verification:** `50` Python + `106` JVM (**156 / 156** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,939,915 B`, `Standard = 13,963,351 B`, `Community Beta = 16,724,105 B`), local release package `.local/releases/v0.8.0-build34/`. [v0.8.0 Release notes](docs/RELEASE_0.8.0.md)
+
 ## v0.7.8 Gemstone Origins & Optical Phenomena (Closed & Community Beta)
 
 Build 33 (`versionCode = 33`, `versionName = "0.7.8"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/origins-phenomena-v078` (descended from verified v0.7.7 Build 32 `7afe799`, preserving Builds 17–32 untouched).

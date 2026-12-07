@@ -445,6 +445,15 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenTradeColor = { term -> openTool(Toolkit.TradeColorTerms, term) },
                         onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
                     )
+                    Toolkit.OpticsLab -> OpticsLabScreen(
+                        initialQuery = value,
+                        onOpenEncyclopedia = { gemId -> openTool(Toolkit.GemstoneEncyclopedia, gemId) },
+                        onOpenTreatments = { q -> openTool(Toolkit.TreatmentsSynthetics, q) },
+                        onOpenIdentifyWithRi = { low, high ->
+                            transfer(Diagnostic.RefractiveIndex, Interval(low, high))
+                            goTo(Destination.Identify)
+                        },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

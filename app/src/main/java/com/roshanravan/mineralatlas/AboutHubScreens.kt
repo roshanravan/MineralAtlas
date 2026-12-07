@@ -66,7 +66,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.8"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.8.0"),
 }
 
 @Composable
@@ -926,6 +926,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v0.8.0 (Closed & Community Beta)" to "Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer: 30 verified 400–700 nm visible spectra with Prism vs. Diffraction Canvas spectroscope, wavelength finder & side-by-side comparison; 32 LWUV/SWUV & phosphorescence diagnostic profiles; and interactive 1.30–1.81 Refractometer eyepiece scale with polarizer, optic-sign solver & live gemstone matching.",
                 "v0.7.8 (Closed & Community Beta)" to "Gemstone Origins & Optical Phenomena: 36 classic & modern deposits (Mogok, Kashmir, Muzo, Montepuez, Kafubu, Merelani, Nishapur, Argyle, Golconda) with geological/inclusion/chemistry comparison, Power of Provenance 8-step paperwork audit, and 14 documented optical phenomena with Compose Canvas physics diagrams.",
                 "v0.7.7 (Closed & Community Beta)" to "Treatments, Enhancement Codes, Natural, Synthetic & Simulants: 18 AGTA/CIBJO/LMHC enhancement codes with interactive disclosure builder, 6-tier Emerald Clarity-Filler Triage (2025 Dealer Guide), 14 synthetic growth & simulant diagnostics, and clue-based Natural vs. Synthetic/Simulant Separation Assistant (zero invented percentages; mandatory advanced-lab referral flags).",
                 "v0.7.6 (Closed & Community Beta)" to "Comprehensive Gemstone Encyclopedia & Comparison: 91 verified gemstone species, varieties & diagnostic benchmarks with RI/SG/DR/color/durability filtering, owner Ruby/Sapphire/Emerald field-manual checklists, automated 4-stone diagnostic separation comparison (7 curated look-alike presets), and Bench & Retail Care Advisor.",

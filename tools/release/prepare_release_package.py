@@ -40,6 +40,7 @@ APPROVED_PUBLIC_ASSETS = {
     "assets/knowledge/gemstone_encyclopedia.json",
     "assets/knowledge/treatments_synthetics.json",
     "assets/knowledge/origins_phenomena.json",
+    "assets/knowledge/optics_lab.json",
 }
 
 FORBIDDEN_PRIVATE_PREFIXES = (
