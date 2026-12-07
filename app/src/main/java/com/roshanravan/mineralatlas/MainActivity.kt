@@ -466,6 +466,15 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenWeightEstimator = { openTool(Toolkit.Carats) },
                         onOpenEncyclopedia = { gem -> openTool(Toolkit.GemstoneEncyclopedia, gem) },
                     )
+                    Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
+                        initialQuery = value,
+                        onOpenRingSize = { openTool(Toolkit.RingSize) },
+                        onOpenWeightEstimator = { openTool(Toolkit.Carats) },
+                        onOpenCalibrated = { openTool(Toolkit.Calibrated) },
+                        onOpenParcel = { openTool(Toolkit.Parcel) },
+                        onOpenPearlLab = { openTool(Toolkit.PearlLab) },
+                        onOpenUnits = { openTool(Toolkit.Units) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
