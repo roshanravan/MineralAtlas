@@ -4,13 +4,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.7.2` Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure — **Closed & Community Beta (Build 27**, `versionCode = 27`, `versionName = "0.7.2"`)
-- **Active development agent:** Google Antigravity (ready for concurrent physical-device testing by the owner and invited professional beta testers, or handback to Codex)
-- **Current branch:** `ag/universal-finder-v072` (stacked on preserved v0.7.1 Build 26 checkpoint `ce48aa2` on `ag/pearl-lab-v071`, Draft PRs #21–#25 untouched)
-- **Previous stacked bases:** `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
-- **Pre-handoff checkpoint (local only, ignored):** `.local/checkpoints/codex-v060-pre-handoff/`
+- **Current milestone:** `v0.7.5` Gemstone Trade Color Terminology Atlas — **Closed & Community Beta (Build 30**, `versionCode = 30`, `versionName = "0.7.5"`)
+- **Active development agent:** Google Antigravity (completed sequential authorized delivery of `v0.7.3` Build 28, `v0.7.4` Build 29 & `v0.7.5` Build 30; awaiting owner acceptance & explicit authorization before merging PRs, publishing externally, or starting `v0.7.6`)
+- **Current branch:** `ag/trade-color-terms-v075` (stacked cleanly: `ag/universal-finder-v072` [PR #26] → `ag/jewelry-history-v073` [PR #27] → `ag/period-id-and-maps-v074` [PR #28] → `ag/trade-color-terms-v075` [PR #29])
+- **Previous stacked bases:** `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28 — untouched), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27 — untouched), `ag/universal-finder-v072` (`31d7540`, Draft PR #26 — untouched), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 
-## Completed tasks (v0.7.2 — Build 27 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure)
+## Completed tasks (v0.7.3 Build 28 · v0.7.4 Build 29 · v0.7.5 Build 30)
+
+- **v0.7.3 Build 28 (`ag/jewelry-history-v073`, `11b1e5f`, Draft PR #27):** `JewelryHistoryEngine.kt`, `JewelryHistoryStore.kt`, `JewelryHistoryScreen.kt`, `build_jewelry_history_dataset.py` (`42` periods: `31` Western/Revivals + `11` Global Traditions, `10`-stage Historical Diamond Cut Evolution linked to `CutLibrary`, `14` Important Houses, Mourning track, overlap timeline, comparison, Universal Tool Finder integration). APKs: Private `183,988,897 B`, Standard `13,308,891 B`, Community Beta `13,308,891 B`.
+- **v0.7.4 Build 29 (`ag/period-id-and-maps-v074`, `1c48f9c`, Draft PR #28):** `JewelryPeriodIdEngine.kt`, `JewelryPeriodIdScreen.kt` (component-level anachronism, revival & composite detection, zero invented percentages) + `KnowledgeMapEngine.kt`, `KnowledgeMapStore.kt`, `KnowledgeMapScreen.kt`, `build_knowledge_maps_dataset.py` (all `12` owner Mermaid mind maps & timelines, `748` nodes, `61` canonical MineralAtlas tool links, zoomable Graph + collapsible Tree views, Universal Tool Finder node search). APKs: Private `184,187,930 B`, Standard `13,447,289 B`, Community Beta `13,447,289 B`.
+- **v0.7.5 Build 30 (`ag/trade-color-terms-v075`, Draft PR #29):** `TradeColorEngine.kt`, `TradeColorStore.kt`, `TradeColorScreen.kt`, `build_trade_color_dataset.py` (`16` documented trade color terms across all 8 required dimensions, `5`-institution lab criteria matrix, zero RGB assignment / zero origin-from-color inference, direct Universal Tool Finder & cross-lab integration). APKs: Private `184,287,229 B`, Standard `13,524,262 B`, Community Beta `13,524,262 B`.
+- **Telegram Community Workflow Updated:** Aligned UI and `docs/TELEGRAM_BETA_DISTRIBUTION.md` for the owner's single Telegram community with a dedicated Releases topic and manual APK uploads (no bot credentials required; invite link pending owner input).
+
+## Prior completed tasks (v0.7.2 — Build 27 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure)
 
 - **Universal Tool Finder & Centralized Feature Registry (`UniversalSearchEngine.kt`, `UniversalSearchStore.kt`, `UniversalSearchScreen.kt`, `UniversalSearchEngineTest.kt`):**
   - Implemented KMP-ready pure Kotlin `FeatureRegistry` (`34` implemented features/subtools with `isImplemented` and `EditionAvailability` guardrails) and offline `UniversalSearchEngine` (natural-language intent matching, diacritic folding, synonyms, abbreviations, professional terms, Damerau-Levenshtein typo tolerance, and local launch-frequency tie-breaks).
@@ -80,24 +86,17 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Concurrent physical-device & professional beta testing of **v0.7.2 Build 27** (`mineralatlas-0.7.2-build27-universal-finder-private-debug.apk` for owner internal testing; `mineralatlas-0.7.2-build27-community-beta-debug.apk` redistribution-cleared for invited professional beta testers) per [RELEASE_0.7.2.md](RELEASE_0.7.2.md) and [CLOSED_BETA_TESTING_GUIDE.md](CLOSED_BETA_TESTING_GUIDE.md).
-- Owner confirmation of Telegram Beta channel URL (`ProjectContactConfig.telegramChannelUrl`) and live publish authorization when ready to distribute via `tools/release/telegram_publish.py`.
-- Implement **v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution** on top of the prepared `.local/expansion-staging-v073/jewelry_history.sqlite` once authorized by the owner.
-- Re-run local API 36 emulator screenshots once Windows host WHPX access (`hr=80070005`) is restored.
-- Explicit owner approval before merging stacked PRs (#1 through Draft PR #25 & v0.7.2 Draft PR), publishing externally, or starting `v0.7.3`.
+- Concurrent physical-device & professional beta testing of **v0.7.5 Build 30** (containing all capabilities through `v0.7.5`: `mineralatlas-0.7.5-build30-trade-colors-private-debug.apk` for owner internal use; `mineralatlas-0.7.5-build30-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
+- Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
+- Await explicit owner approval before merging stacked Draft PRs (#21–#29), publishing externally, or starting **`v0.7.6` — Comprehensive Gemstone Encyclopedia & Comparison**.
 
-## Verified test results (`ag/universal-finder-v072`, Build 27)
+## Verified test results (`ag/trade-color-terms-v075`, Build 30)
 
-- **Python unit tests (`tools/science` + `tools/release`):** `42 / 42` passed (`39` science incl. `test_expansion_databases.py` + `3` release).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `89 / 89` passed (`UniversalSearchEngineTest` `4 / 4` + updated `CreatorPortfolioTest` + all existing suites; **131 / 131** combined automated tests passed).
+- **Python unit tests (`tools/science` + `tools/release`):** `42 / 42` passed (`39` science + `3` release).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `94 / 94` passed (`TradeColorEngineTest`, `PeriodAndKnowledgeMapTest`, `JewelryHistoryEngineTest`, updated `UniversalSearchEngineTest` + all prior suites; **136 / 136** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` matches Builds 1–26 across all 3 Build 27 APKs.
-- **Asset Isolation & Local Release Package (`.local/releases/v0.7.2-build27/`):**
-  - Private Scientific Edition: `183,785,466 B` (`SHA-256 fe01595b87f61d30c42b29a8dd89cdd59155fab0b6fb470ecb2b72110ed6aea4`, `7,873` assets, `diamonds.sqlite = 331,776 B`, `pearls.sqlite = 294,912 B`, `science.sqlite = 13,664,256 B`, `eps = 0`, `net = 0`).
-  - Standard Edition (byte-identical to `app-debug.apk`): `13,165,708 B` (`SHA-256 70825633a731124a7dff8acdbcf0a2f857a0255ac431ea5bc1cfab55c90870c0`, `4` public assets, `0` private, `0` eps, `0` net).
-  - Community Beta Edition (redistribution-cleared): `13,165,708 B` (`SHA-256 6e01f0ff4ede8dd302f4382ab8004e326d5f583962ead59d52c1950071731131`, `4` public assets, `0` private, `0` eps, `0` net, Telegram dry-run passed).
-- **Preserved Checkpoints:** Builds 17–26 APKs untouched in `.local/artifacts/`.
-- **Preparatory Expansion DBs (`.local/expansion-staging-v073/`):** `knowledge_maps.sqlite` (`237,568 B`), `jewelry_history.sqlite` (`118,784 B`), `trade_color_terms.sqlite` (`86,016 B`).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–30.
+- **Audited Local Release Packages:** `.local/releases/v0.7.3-build28/`, `.local/releases/v0.7.4-build29/`, and `.local/releases/v0.7.5-build30/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
 
 ## Scientific resource dependencies and local environment
 

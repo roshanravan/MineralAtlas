@@ -549,6 +549,20 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "ref.trade_color_terms",
+            displayName = "Gemstone Trade Color Terminology Atlas",
+            alternativeNames = listOf("Trade Color Terms", "Gemstone Color Nomenclature", "Pigeon's Blood & Royal Blue Guide"),
+            description = "16 documented trade color terms (Pigeon's Blood, Royal Blue, Cornflower Blue, Kashmir Blue, Padparadscha, Paraíba, Mandarin, Santa Maria, Jedi, Tsavorite, Imperial Jade/Topaz, Neon, Peacock, Muzo Green) with lab criteria, origin limits & ethics",
+            keywords = listOf("pigeon blood", "pigeons blood", "royal blue", "cornflower", "kashmir blue", "padparadscha", "paraiba", "mandarin", "santa maria", "jedi", "tsavorite", "imperial jade", "imperial topaz", "neon", "peacock", "muzo green", "trade color"),
+            synonyms = listOf("gemstone trade color terms", "color callouts", "ssef criteria", "gubelin criteria", "lmhc"),
+            abbreviations = listOf("LMHC", "SSEF", "GRS", "CIBJO"),
+            professionalTerms = listOf("ko-twe", "cuprian elbaite", "Type A jadeite", "beryllium diffusion", "origin limitations"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("TradeColorTerms"),
+            relatedFeatureIds = listOf("ref.color_lab", "lab.fancy_diamond", "lab.pearl", "maps.explorer", "ref.dictionary"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "ref.color_lab",
             displayName = "Hue, Tone and Saturation",
             alternativeNames = listOf("ColorLab", "Gemstone Color Reference", "Optical Color Contexts"),
@@ -1112,17 +1126,16 @@ internal object UniversalSearchEngine {
             )
         }
 
-        // 10. Honest implemented fallbacks for upcoming roadmap domains (never fake unimplemented tools!)
-        // Trade color terms -> implemented Research Publication ("Trade Color Terms") + ColorLab + Dictionary
-        if (listOf("pigeon blood", "pigeons blood", "royal blue", "cornflower", "padparadscha", "paraiba", "jedi spinel", "mandarin garnet", "santa maria").any { norm.contains(it) }) {
-            out["pub.research"] = IntentHit(
-                score = 115,
-                reason = "Implemented trade color publication",
-                destination = UniversalDestination.AboutTarget("ResearchPublications", prefillQuery = rawTrimmed),
+        // 10. Trade color terms (v0.7.5 Gemstone Trade Color Terminology Atlas implemented!)
+        if (listOf("pigeon blood", "pigeons blood", "royal blue", "cornflower", "kashmir blue", "padparadscha", "paraiba", "jedi", "mandarin", "santa maria", "imperial jade", "imperial topaz", "muzo green", "tsavorite").any { norm.contains(it) }) {
+            out["ref.trade_color_terms"] = IntentHit(
+                score = 142,
+                reason = "Gemstone Trade Color Terminology match",
+                destination = UniversalDestination.Tool("TradeColorTerms", prefillQuery = rawTrimmed),
             )
             out["ref.color_lab"] = IntentHit(
-                score = 92,
-                reason = "Color reference & contexts",
+                score = 88,
+                reason = "Hue, Tone & Saturation reference",
                 destination = UniversalDestination.Tool("ColorReference"),
             )
         }

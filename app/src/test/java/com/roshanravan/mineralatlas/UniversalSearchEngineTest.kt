@@ -72,8 +72,12 @@ class UniversalSearchEngineTest {
         assertEquals("history.jewelry_atlas", hist1920.feature.id)
         assertEquals("Art Deco", (hist1920.resolvedDestination as UniversalDestination.Tool).prefillQuery)
 
-        // 11. Upcoming roadmap concepts resolve honestly to implemented resources only
-        assertTrue(top("Pigeon blood").feature.isImplemented)
+        // 11. v0.7.5 Gemstone Trade Color Terminology Atlas resolves "Pigeon blood" directly
+        val pb = top("Pigeon blood")
+        assertEquals("ref.trade_color_terms", pb.feature.id)
+        assertEquals("Pigeon blood", (pb.resolvedDestination as UniversalDestination.Tool).prefillQuery)
+
+        // 12. Upcoming roadmap concepts resolve honestly to implemented resources only
         assertTrue(top("What does 750 mean").feature.isImplemented)
     }
 

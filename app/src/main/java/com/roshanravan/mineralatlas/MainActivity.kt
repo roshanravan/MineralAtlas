@@ -403,10 +403,18 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                                 "FancyDiamondLab" -> openTool(Toolkit.FancyDiamondLab, linkId)
                                 "PearlLab" -> openTool(Toolkit.PearlLab, linkId)
                                 "Dictionary" -> openTool(Toolkit.Glossary, linkId)
-                                "TradeColorTerm" -> openTool(Toolkit.ColorReference)
+                                "TradeColorTerm" -> openTool(Toolkit.TradeColorTerms, linkId)
                                 else -> openTool(Toolkit.Glossary, linkId)
                             }
                         },
+                    )
+                    Toolkit.TradeColorTerms -> TradeColorScreen(
+                        initialQuery = value,
+                        onOpenColorLab = { openTool(Toolkit.ColorReference) },
+                        onOpenFancyDiamondLab = { q -> openTool(Toolkit.FancyDiamondLab, q) },
+                        onOpenPearlLab = { q -> openTool(Toolkit.PearlLab, q) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                        onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
                     )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()

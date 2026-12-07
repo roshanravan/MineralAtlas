@@ -80,6 +80,7 @@ internal fun UniversalSearchScreen(
     val pearlLab = remember(context) { PearlStore.loadDataset(context) }
     val historyAtlas = remember(context) { JewelryHistoryStore.loadDataset(context) }
     val knowledgeMaps = remember(context) { KnowledgeMapStore.loadDataset(context) }
+    val tradeColors = remember(context) { TradeColorStore.loadDataset(context) }
     val portfolio = remember(context) { loadCreatorPortfolio(context) }
     val cutManifest by produceState<List<CutReference>>(emptyList(), context) {
         value = withContext(Dispatchers.IO) { runCatching { loadCutManifest(context) }.getOrDefault(emptyList()) }
@@ -238,6 +239,11 @@ internal fun UniversalSearchScreen(
     val mapNodeHits = remember(text, knowledgeMaps, activeFilter) {
         if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Maps)) emptyList()
         else KnowledgeMapEngine.searchAcrossMaps(knowledgeMaps, text, limit = 6)
+    }
+
+    val tradeColorHits = remember(text, tradeColors, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Dictionary && activeFilter != UniversalFilterTab.Tools)) emptyList()
+        else TradeColorEngine.filterTerms(tradeColors, query = text).take(5)
     }
 
     val publicationHits = remember(text, portfolio, activeFilter) {
@@ -482,6 +488,26 @@ internal fun UniversalSearchScreen(
                 }
             }
 
+            // ── Trade Color Terminology Entities ────────────────────────────
+            if (tradeColorHits.isNotEmpty()) {
+                item { Text("Trade Color Terminology", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(tradeColorHits, key = { "tct-${it.id}" }) { term ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.TradeColorTerms, term.term)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text("Trade Color Term · ${term.gemstoneSpecies}") },
+                            headlineContent = { Text(term.term) },
+                            supportingContent = { Text(term.standardizationStatus, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        )
+                    }
+                }
+            }
+
             // ── Dictionary Entries ──────────────────────────────────────────
             if (dictionary.isNotEmpty()) {
                 item { Text("Gem & Mineral Dictionary", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -598,7 +624,7 @@ internal fun UniversalSearchScreen(
             }
 
             val nothingFound = featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
-                pearlHits.isEmpty() && historyHits.isEmpty() && mapNodeHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
+                pearlHits.isEmpty() && historyHits.isEmpty() && mapNodeHits.isEmpty() && tradeColorHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
                 minerals.isEmpty() && publicationHits.isEmpty()
             if (nothingFound) {
                 item {

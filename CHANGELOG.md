@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.5 Gemstone Trade Color Terminology Atlas · Build 30
+
+- **Gemstone Trade Color Terminology Atlas (`TradeColorEngine.kt`, `TradeColorStore.kt`, `TradeColorScreen.kt`, `build_trade_color_dataset.py`):**
+  - Add KMP-ready pure Kotlin engine and 3-tab Compose workspace (**Trade Terms**, **Lab Criteria**, **Ethics & Rules**) covering `16` documented trade color terms (`Pigeon's Blood`, `Royal Blue`, `Cornflower Blue`, `Kashmir Blue`, `Padparadscha`, `Paraíba`, `Mandarin`, `Santa Maria`, `Jedi`, `Tsavorite`, `Imperial Jade`, `Imperial Topaz`, `Neon / Electric`, `Peacock`, `Muzo Green`, `Canary / Argyle Champagne & Cognac`) across all 8 required dimensions with strict no-RGB and no-origin-from-color guardrails.
+  - Build redistribution-cleared `app/src/main/assets/knowledge/trade_color_terms.json` (`32,451 B`) and Private `trade_color_terms.sqlite` (`94,208 B`).
+  - Wire directly into **Gemology**, **Tools**, **Universal Tool Finder** (`"Pigeon blood"` → direct term deep-link), **Knowledge Maps**, **ColorLab**, **Fancy Color Diamond Lab**, **Pearl Lab**, and **Dictionary**, and add `docs/RELEASE_0.7.5.md`.
+
 ## v0.7.4 Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer · Build 29
 
 - **Jewelry Period Identification Assistant (`JewelryPeriodIdEngine.kt`, `JewelryPeriodIdScreen.kt`):**
