@@ -66,6 +66,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("60 validated calculators: precious metals, bracelets, necklaces, earrings, rings, casting, plating & metallurgy") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Scale, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.JewelryDesignAtlas) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Jewelry Design, Settings & Anatomy Atlas", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("208 styles, settings, finishes, chains, clasps, enameling, 10 zoomable anatomy diagrams, 2011 Vintage Deck & Description Builder") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.FancyDiamondLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Fancy Color Diamond Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 27-hue explorer, description builder, compare, types, screening & studies") },

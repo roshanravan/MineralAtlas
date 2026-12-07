@@ -1,5 +1,13 @@
 # Development status
 
+## v0.8.4 Jewelry Design, Styles, Settings & Manufacturing Atlas (Closed & Community Beta)
+
+Build 38 (`versionCode = 38`, `versionName = "0.8.4"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/jewelry-design-settings-atlas-v084` (descended from verified v0.8.3 Build 37 `e513231`, completing Part II of the Professional Jewelry Expansion Master Plan while preserving Builds 17–37 untouched; stopped cleanly awaiting owner approval before `v0.9.0`).
+
+- **Jewelry Design, Styles, Settings & Manufacturing Atlas (`JewelryDesignAtlasEngine.kt`, `JewelryDesignAtlasStore.kt`, `JewelryDesignAtlasScreen.kt`, `build_jewelry_design_atlas_dataset.py`):**
+  - Built KMP-ready atlas, setting-comparison & reusable `JewelryDescriptionRecord` engine (`v0.9.0` foundation) and 5-tab Compose workspace (**Atlas [208]**, **Compare Settings**, **Interactive Anatomy**, **Vintage Deck [2011]**, **Description Builder**) powered by `assets/knowledge/jewelry_design_atlas.json` (`204,603 B`) + Private `jewelry_design_atlas.sqlite` (`499,712 B`, FTS4): `68` styles, `25` settings, `22` finishes, `18` plating/coatings, `21` chains, `24` clasps/findings, `22` manufacturing/decorative techniques, `8` dedicated enameling profiles, `10` pinch-to-zoom anatomy diagrams (`50` Dictionary-linked hotspots), bilingual EN/FA native conversion of Farshid Roshanravan's 2011 *Periods of Vintage and Estate Jewelry* (`25` slides; unverified third-party media excluded from redistributable editions), and offline Professional Jewelry Description Builder. Universal Tool Finder expanded to **`73`** features.
+- **Verification:** `58` Python + `120` JVM (**178 / 178** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 185,938,595 B`, `Standard = 14,754,509 B`, `Community Beta = 14,754,509 B`), local release package `.local/releases/v0.8.4-build38/`, updated local resource archive `.local/scientific-resources/MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip` (`246,732 B`). [v0.8.4 Release notes](docs/RELEASE_0.8.4.md) · [Design Atlas Architecture](docs/JEWELRY_DESIGN_ATLAS_ARCHITECTURE.md)
+
 ## v0.8.3 Precious Metals & Professional Jeweler's Laboratory (Closed & Community Beta)
 
 Build 37 (`versionCode = 37`, `versionName = "0.8.3"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/precious-metals-jewelers-lab-v083` (descended from verified v0.8.2 Build 36 `c01cf14`, preserving Builds 17–36 untouched).
