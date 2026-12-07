@@ -549,6 +549,35 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "ref.origins_atlas",
+            displayName = "Gemstone Origins & Provenance Atlas",
+            alternativeNames = listOf("World Gemstone Deposits", "Power of Provenance Checklist", "Origin Comparison"),
+            description = "36 classic & modern deposits (Mogok, Kashmir, Muzo, Montepuez, Kafubu, Merelani, Nishapur) with geology, inclusions, chemistry, origin limitations & provenance audit",
+            keywords = listOf("origin", "origins", "deposit", "locality", "mogok", "montepuez", "kashmir", "muzo", "kafubu", "panjshir", "ilakaka", "merelani", "lightning ridge", "welo", "nishapur", "badakhshan", "golconda", "provenance", "paperwork"),
+            synonyms = listOf("where do rubies come from", "mogok vs mozambique", "colombian vs zambian emerald", "provenance checklist"),
+            abbreviations = listOf("LA-ICP-MS", "EDXRF"),
+            professionalTerms = listOf("marble-hosted", "basalt-hosted", "Gondwana overlap", "three-phase inclusions", "Power of Provenance"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("OriginsPhenomena"),
+            relatedFeatureIds = listOf("ref.optical_phenomena", "ref.trade_color_terms", "ref.gemstone_encyclopedia"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "ref.optical_phenomena",
+            displayName = "Optical Phenomena Atlas",
+            alternativeNames = listOf("Asterism & Chatoyancy", "Color Change & Play-of-Color", "Gemstone Light Phenomena"),
+            description = "14 documented optical phenomena (Asterism, Chatoyancy, Color Change, Play-of-Color, Adularescence, Labradorescence, Aventurescence, Orient, Dispersion, Pleochroism, Tenebrescence) with visual diagrams",
+            keywords = listOf("asterism", "star ruby", "star sapphire", "chatoyancy", "cats eye", "cat's eye", "color change", "alexandrite effect", "play of color", "opalescence", "adularescence", "labradorescence", "aventurescence", "orient", "iridescence", "schiller", "tenebrescence", "optical phenomenon", "phenomena"),
+            synonyms = listOf("why do star sapphires have stars", "how does opal play of color work", "milk and honey"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("Bragg diffraction", "Bøggild lamellae", "silk scattering", "Cauchy dispersion"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("OriginsPhenomena", subtoolId = "subtool:phenomena"),
+            parentFeatureId = "ref.origins_atlas",
+            relatedFeatureIds = listOf("ref.origins_atlas", "ref.optics", "ref.gemstone_encyclopedia"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "lab.treatments_synthetics",
             displayName = "Treatments & Enhancement Codes",
             alternativeNames = listOf("AGTA Enhancement Codes", "CIBJO Disclosure Builder", "Emerald Fillers Triage"),
@@ -1181,6 +1210,27 @@ internal object UniversalSearchEngine {
                 score = 135,
                 reason = "Historical diamond cut lookup",
                 destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Gemstone Origins & Optical Phenomena intents (v0.7.8)
+        if (listOf("mogok", "montepuez", "kafubu", "panjshir", "ilakaka", "merelani", "lightning ridge", "nishapur", "golconda", "provenance checklist", "gemstone origin", "origin comparison").any { norm.contains(it) }) {
+            val sub = when {
+                norm.contains("provenance") -> "subtool:provenance"
+                norm.contains(" vs ") -> "subtool:compare"
+                else -> null
+            }
+            out["ref.origins_atlas"] = IntentHit(
+                score = 144,
+                reason = "Gemstone origins & provenance intent",
+                destination = UniversalDestination.Tool("OriginsPhenomena", subtoolId = sub, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("asterism", "chatoyancy", "cat's eye", "cats eye", "adularescence", "labradorescence", "aventurescence", "play of color", "tenebrescence", "schiller", "optical phenomena", "star ruby").any { norm.contains(it) }) {
+            out["ref.optical_phenomena"] = IntentHit(
+                score = 144,
+                reason = "Optical phenomena reference intent",
+                destination = UniversalDestination.Tool("OriginsPhenomena", subtoolId = "subtool:phenomena", prefillQuery = rawTrimmed),
             )
         }
 

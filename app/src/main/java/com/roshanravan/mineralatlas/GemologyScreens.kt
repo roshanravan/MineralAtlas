@@ -77,6 +77,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("AGTA/CIBJO code decoder, Emerald fillers (Oil vs. Resin) & Natural/Synthetic separation") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Treatment, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.OriginsPhenomena) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Gemstone Origins & Optical Phenomena", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("36 classic/modern deposits, Provenance checklist & 14 optical phenomena diagrams") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Rays, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.TradeColorTerms) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Gemstone Trade Color Terminology", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("Pigeon's Blood, Royal Blue, Padparadscha, Paraíba · Lab criteria, origin limits & ethics") },

@@ -1,5 +1,13 @@
 # Development status
 
+## v0.7.8 Gemstone Origins & Optical Phenomena (Closed & Community Beta)
+
+Build 33 (`versionCode = 33`, `versionName = "0.7.8"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/origins-phenomena-v078` (descended from verified v0.7.7 Build 32 `7afe799`, preserving Builds 17–32 untouched).
+
+- **Gemstone Origins & Optical Phenomena (`OriginsPhenomenaEngine.kt`, `OriginsPhenomenaStore.kt`, `OriginsPhenomenaScreen.kt`, `build_origins_phenomena_dataset.py`):**
+  - Built KMP-ready origins, provenance & optical phenomena engine and 4-tab Compose workspace (**Gemstone Origins**, **Compare Deposits**, **Optical Phenomena**, **Provenance Audit**) powered by `assets/knowledge/origins_phenomena.json` (`46,193 B`) + Private `origins_phenomena.sqlite` (`155,648 B`): `36` deposits, `4` curated comparison presets, `14` optical phenomena with Compose `Canvas` physics diagrams, `8`-step *Power of Provenance* audit checklist, explicit no-origin-from-color guardrails, and Universal Tool Finder integration (`47` features).
+- **Verification:** `48` Python + `103` JVM (**151 / 151** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,799,082 B`, `Standard = 13,854,137 B`, `Community Beta = 13,854,137 B`), local release package `.local/releases/v0.7.8-build33/`. [v0.7.8 Release notes](docs/RELEASE_0.7.8.md)
+
 ## v0.7.7 Treatments, Enhancement Codes, Natural, Synthetic & Simulants (Closed & Community Beta)
 
 Build 32 (`versionCode = 32`, `versionName = "0.7.7"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/treatments-synthetics-v077` (descended from verified v0.7.6 Build 31 `555db9f`, preserving Builds 17–31 untouched).
