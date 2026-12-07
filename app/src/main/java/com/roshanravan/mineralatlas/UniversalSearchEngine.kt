@@ -18,6 +18,7 @@ internal enum class FeatureCategory(val label: String) {
     CALCULATOR("Calculators"),
     IDENTIFICATION("Identification"),
     REFERENCE_ATLAS("References & Atlases"),
+    JEWELRY_HISTORY("Jewelry History"),
     DICTIONARY_TERMINOLOGY("Dictionary & Terms"),
     PUBLICATIONS("Research & Maps"),
     BETA_FEEDBACK("Beta & Support"),
@@ -631,6 +632,67 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 
+        // ── Jewelry History Atlas & Cut Evolution (v0.7.3) ──────────────────
+        RegisteredFeature(
+            id = "history.jewelry_atlas",
+            displayName = "Jewelry History Atlas",
+            alternativeNames = listOf("Antique & Period Jewelry Atlas", "Jewelry Eras Timeline", "Global Jewelry Traditions"),
+            description = "Interactive timeline, 42 Western & parallel global periods (Egypt, Persia, India, Ottoman, China, Japan, Georgian, Victorian, Art Deco, Retro), comparison & houses",
+            keywords = listOf("jewelry history", "antique jewelry", "vintage jewelry", "estate jewelry", "georgian", "victorian", "edwardian", "art deco", "art nouveau", "belle epoque", "retro", "renaissance", "byzantine", "egyptian", "persian", "mughal", "ottoman", "chinese jade", "japanese", "1920s", "1930s", "1940s", "1800s"),
+            synonyms = listOf("jewelry from the 1920s", "period jewelry", "jewelry eras", "history of jewelry", "revival jewelry"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("Archaeological Revival", "Gothic Revival", "Egyptian Revival", "Arts & Crafts", "Kundan", "Meenakari", "Plique-à-jour", "Guilloché", "Millegrain"),
+            category = FeatureCategory.JEWELRY_HISTORY,
+            destination = UniversalDestination.Tool("JewelryHistory"),
+            relatedFeatureIds = listOf("history.cut_evolution", "history.mourning", "history.houses", "ref.cut_library"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "history.cut_evolution",
+            displayName = "Historical Diamond Cut Evolution",
+            alternativeNames = listOf("Evolution of Diamond Cuts", "Antique Cut Timeline"),
+            description = "10 chronological diamond cutting stages from Point & Table cuts to Rose, Mazarin, Peruzzi, Old Mine, Old European, Transitional & Modern Brilliants",
+            keywords = listOf("cut evolution", "diamond history", "point cut", "table cut", "mazarin", "peruzzi", "old mine history", "old european history", "tolkowsky"),
+            synonyms = listOf("history of diamond cuts", "how diamond cuts evolved"),
+            abbreviations = listOf("OMC", "OEC"),
+            professionalTerms = listOf("open culet", "high crown", "Tolkowsky 1919", "step cuts"),
+            category = FeatureCategory.JEWELRY_HISTORY,
+            destination = UniversalDestination.Tool("JewelryHistory", subtoolId = "subtool:cuts"),
+            parentFeatureId = "history.jewelry_atlas",
+            relatedFeatureIds = listOf("ref.cut_library", "history.jewelry_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "history.mourning",
+            displayName = "Mourning & Sentimental Jewelry",
+            alternativeNames = listOf("Victorian Mourning Jewelry", "Hairwork & Jet Reference"),
+            description = "Filtered historical guide to Georgian & Victorian mourning rings, hairwork, Whitby jet, lover's eyes, acrostic jewels & memento mori",
+            keywords = listOf("mourning", "sentimental", "hairwork", "whitby jet", "gutta-percha", "lover's eye", "acrostic", "regard", "memento mori"),
+            synonyms = listOf("hair jewelry", "memorial jewelry"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("Whitby jet", "sepia ivory miniature", "cannetille"),
+            category = FeatureCategory.JEWELRY_HISTORY,
+            destination = UniversalDestination.Tool("JewelryHistory", subtoolId = "subtool:mourning"),
+            parentFeatureId = "history.jewelry_atlas",
+            relatedFeatureIds = listOf("history.jewelry_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "history.houses",
+            displayName = "Important Jewelry Houses & Designers",
+            alternativeNames = listOf("Signed Jewelry Houses", "Historic Jewelers"),
+            description = "14 factual historical profiles of influential houses (Castellani, Giuliano, Tiffany, Lalique, Fabergé, Cartier, Van Cleef & Arpels, Boucheron, Chaumet, Bulgari, Winston, Belperron, Boivin, Webb)",
+            keywords = listOf("castellani", "giuliano", "tiffany", "lalique", "faberge", "cartier", "van cleef", "boucheron", "chaumet", "bulgari", "harry winston", "belperron", "boivin", "david webb", "signed jewelry"),
+            synonyms = listOf("jewelry designers", "famous jewelers", "maison"),
+            abbreviations = listOf("VCA"),
+            professionalTerms = listOf("Mystery Set", "Tutti Frutti", "Winston Cluster", "Etruscan granulation"),
+            category = FeatureCategory.JEWELRY_HISTORY,
+            destination = UniversalDestination.Tool("JewelryHistory", subtoolId = "subtool:houses"),
+            parentFeatureId = "history.jewelry_atlas",
+            relatedFeatureIds = listOf("history.jewelry_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
         // ── Creator Publications, Mind Maps & Beta Feedback ─────────────────
         RegisteredFeature(
             id = "pub.research",
@@ -1034,20 +1096,22 @@ internal object UniversalSearchEngine {
                 destination = UniversalDestination.Tool("ColorReference"),
             )
         }
-        // Historical jewelry eras (until v0.7.3 Jewelry History Atlas ships) -> implemented Timeline Publication & Cut Library
-        if (listOf("1920s", "art deco", "victorian", "georgian", "edwardian", "art nouveau", "jewelry history", "antique jewelry").any { norm.contains(it) }) {
-            out["pub.research"] = IntentHit(
-                score = 115,
-                reason = "Implemented Jewelry History Timeline publication",
-                destination = UniversalDestination.AboutTarget("ResearchPublications", prefillQuery = "Jewelry"),
-            )
-            if (isPrivateEdition) {
-                out["ref.cut_library"] = IntentHit(
-                    score = 90,
-                    reason = "Antique & Historic diamond cuts",
-                    destination = UniversalDestination.Tool("CutLibrary", prefillQuery = "Old"),
-                )
+        // Historical jewelry eras (v0.7.3 Jewelry History Atlas implemented!)
+        if (listOf("1920s", "1930s", "1940s", "1800s", "art deco", "victorian", "georgian", "edwardian", "art nouveau", "belle epoque", "jewelry history", "antique jewelry", "persian jewelry", "mughal", "ottoman", "mourning jewelry").any { norm.contains(it) }) {
+            val sub = if (norm.contains("mourning")) "subtool:mourning" else null
+            val prefill = when {
+                norm.contains("1920s") || norm.contains("art deco") -> "Art Deco"
+                norm.contains("georgian") -> "Georgian"
+                norm.contains("edwardian") || norm.contains("belle epoque") -> "Belle Époque / Edwardian"
+                norm.contains("art nouveau") -> "Art Nouveau"
+                norm.contains("persia") -> "Persia / Iran"
+                else -> rawTrimmed
             }
+            out["history.jewelry_atlas"] = IntentHit(
+                score = 140,
+                reason = "Jewelry History Atlas match",
+                destination = UniversalDestination.Tool("JewelryHistory", subtoolId = sub, prefillQuery = prefill),
+            )
         }
         // Fineness / precious metal codes (until v0.8.3 Hallmark Lab ships) -> implemented Dictionary & Unit Converter
         if (listOf("750", "585", "925", "950", "hallmark", "karat").any { it in tokens }) {

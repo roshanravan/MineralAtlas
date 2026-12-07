@@ -40,11 +40,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
     CutLibrary("Diamond Shapes & Cuts", "Common diamond shapes, cutting styles, views and table percentages"),
     FancyDiamondLab("Fancy Color Diamond Lab", "GIA 27-hue explorer, description builder, types, screening & G&G studies"),
-    PearlLab("Pearl Laboratory", "GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID")
+    PearlLab("Pearl Laboratory", "GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID"),
+    JewelryHistory("Jewelry History Atlas", "42 Western & global periods, timeline, comparison, historical diamond cut evolution & houses")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab),
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.JewelryHistory),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

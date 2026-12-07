@@ -67,10 +67,14 @@ class UniversalSearchEngineTest {
         assertEquals("lab.fancy_diamond.interpreter", gw.feature.id)
         assertEquals("subtool:interpreter", (gw.resolvedDestination as UniversalDestination.Tool).subtoolId)
 
-        // 10. Upcoming roadmap concepts resolve honestly to implemented resources only
+        // 10. v0.7.3 Jewelry History Atlas resolves directly to Art Deco
+        val hist1920 = top("Jewelry from the 1920s")
+        assertEquals("history.jewelry_atlas", hist1920.feature.id)
+        assertEquals("Art Deco", (hist1920.resolvedDestination as UniversalDestination.Tool).prefillQuery)
+
+        // 11. Upcoming roadmap concepts resolve honestly to implemented resources only
         assertTrue(top("Pigeon blood").feature.isImplemented)
         assertTrue(top("What does 750 mean").feature.isImplemented)
-        assertTrue(top("Jewelry from the 1920s").feature.isImplemented)
     }
 
     @Test

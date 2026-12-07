@@ -262,8 +262,14 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
         NavHost(nav, startDestination = Destination.Discover.name,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Destination.Discover.name) {
-                Discover(repository, preferences, ::open, ::openSearch,
-                    { nav.navigate(COLLECTION) { launchSingleTop = true } })
+                Discover(
+                    repository = repository,
+                    preferences = preferences,
+                    onOpen = ::open,
+                    onAtlasSearch = ::openSearch,
+                    onCollection = { nav.navigate(COLLECTION) { launchSingleTop = true } },
+                    onOpenHistory = { openTool(Toolkit.JewelryHistory) },
+                )
             }
             composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
             composable(Destination.Identify.name) {
@@ -376,6 +382,11 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         initialQuery = value,
                         onOpenColorLab = { openTool(Toolkit.ColorReference) },
                         onOpenUnitConverter = { openTool(Toolkit.Units) },
+                    )
+                    Toolkit.JewelryHistory -> JewelryHistoryScreen(
+                        initialQuery = value,
+                        onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
                     )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution · Build 28
+
+- **Jewelry History Atlas (`JewelryHistoryEngine.kt`, `JewelryHistoryStore.kt`, `JewelryHistoryScreen.kt`):**
+  - Add KMP-ready history engine and 4-tab Compose workspace (**Timeline**, **Browse & Filter**, **Compare**, **Cuts & Houses**) covering `42` documented historical periods (`31` Western eras, artistic movements & revival styles + `11` parallel global traditions: Persia/Iran, South Asia/Mughal, Ottoman, Imperial China, Japan, Korea, Pre-Columbian Americas, Africa, Russian Imperial, Iberian & Colonial, Native American Southwest), Mourning & Sentimental track, `10`-stage Historical Diamond Cut Evolution linked to `CutLibrary`, and `14` Important Jewelry Houses.
+  - Wire into **Discover**, **Gemology**, **Tools**, and **Universal Tool Finder** (`FeatureRegistry` + `"Jewelry from the 1920s"` direct Art Deco intent routing) while preserving all 5 bottom navigation tabs.
+  - Build redistribution-cleared `app/src/main/assets/knowledge/jewelry_history.json` (`114,360 B`) and Private `.local/private-v02/laboratories/jewelry_history.sqlite` (`274,432 B`) via `tools/science/build_jewelry_history_dataset.py`.
+  - Update Telegram Beta wording for single community Releases topic manual upload workflow and add `docs/RELEASE_0.7.3.md`.
+
 ## v0.7.2 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure · Build 27
 
 - **Universal Tool Finder & Centralized Feature Registry (`UniversalSearchEngine.kt`, `UniversalSearchStore.kt`, `UniversalSearchScreen.kt`):**

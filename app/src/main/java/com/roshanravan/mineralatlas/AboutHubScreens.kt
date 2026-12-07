@@ -66,7 +66,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.2"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.3"),
 }
 
 @Composable
@@ -926,6 +926,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v0.7.3 (Closed & Community Beta)" to "Jewelry History Atlas & Historical Diamond Cut Evolution: 42 Western eras, artistic movements, revival styles & 11 parallel global traditions (Persia/Iran, South Asia/Mughal, Ottoman, China, Japan, Korea, Americas, Africa, Russian Imperial), interactive overlap timeline, side-by-side comparison, Mourning & Sentimental track, 10-stage Historical Diamond Cut Evolution linked to Diamond Shapes & Cuts & 14 Important Jewelry Houses.",
                 "v0.7.2 (Closed & Community Beta)" to "Universal Tool Finder & Centralized Feature Registry across Discover, Gemology & Tools with offline natural-language intent matching, typo tolerance, subtool deep-linking, recent/frequent tools, cross-laboratory refinements, structured Beta Testing & Feedback interface, and Community Beta Edition readiness.",
                 "v0.7.1 (Closed Beta)" to "Pearl Laboratory: GIA 7 Value Factors examiner (Classic 2011 + GIA Summer 2025 5-Tier Nacre), 19-hue color wheel & orb, 13 pearl shapes/diagrams, shape-specific Weight Estimator (g/ct/grains/momme/kan), Uniform & Graduated Strand Calculator with graphical preview, side-by-side comparison (zero composite score), 15 mollusk species, X-radiography/micro-CT/SSEF imaging & CIBJO disclosure.",
                 "v0.7.0 (Closed Beta)" to "Fancy Color Diamond Laboratory: interactive 27-hue GIA wheel + 5 special categories, hue-specific grade rules, GIA Description Builder & strictly separated Gemewizard Shorthand Interpreter, side-by-side comparison, 13 causes of color, 6 diamond types (IaA–IIb), screening references, published G&G research statistics & 22 historic colored diamond profiles.",

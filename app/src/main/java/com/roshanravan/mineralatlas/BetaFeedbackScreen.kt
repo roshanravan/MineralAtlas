@@ -252,21 +252,21 @@ internal fun BetaFeedbackScreen(
         // Telegram Community Beta Card (Explicit User Tap Only — Zero Network Permission)
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Telegram Community Beta Channel", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text("Telegram Community Beta (Releases & Feedback)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 val tgUrl = ProjectContactConfig.telegramChannelUrl
                 if (tgUrl != null) {
                     Text(
-                        "Join invited gemologists, jewelers, mineralogists and testers to receive Community Beta APK announcements and discuss scientific feedback.",
+                        "Join the MineralAtlas Telegram community (with dedicated Releases topic) for approved Community Beta APKs and scientific discussion.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     OutlinedButton(onClick = {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(tgUrl))) }
                             .onFailure { Toast.makeText(context, "No app available to open link", Toast.LENGTH_SHORT).show() }
-                    }) { Text("Open Telegram Beta Channel") }
+                    }) { Text("Open Telegram Community") }
                 } else {
                     Text(
-                        "Community Telegram channel link is pending confirmation by the project owner. Use \"Copy report\" above to share feedback via email (${ProjectContactConfig.confirmedEmail ?: "direct message"}) or your invited beta group.",
+                        "Invitation link for the MineralAtlas Telegram community (Releases topic) will be enabled once provided by the project owner. Use \"Copy report\" above to share feedback via email (${ProjectContactConfig.confirmedEmail ?: "direct message"}) or the beta community.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -27,6 +27,7 @@ private enum class UniversalFilterTab(val label: String) {
     Dictionary("Dictionary"),
     Diamonds("Diamonds & Cuts"),
     Pearls("Pearls"),
+    History("Jewelry History"),
     Publications("Publications"),
 }
 
@@ -76,6 +77,7 @@ internal fun UniversalSearchScreen(
     val isPrivateEdition = remember(repository) { repository.gemPropertyAtlas is AtlasData.Ready }
     val diamondLab = remember(context) { FancyDiamondStore.loadDataset(context) }
     val pearlLab = remember(context) { PearlStore.loadDataset(context) }
+    val historyAtlas = remember(context) { JewelryHistoryStore.loadDataset(context) }
     val portfolio = remember(context) { loadCreatorPortfolio(context) }
     val cutManifest by produceState<List<CutReference>>(emptyList(), context) {
         value = withContext(Dispatchers.IO) { runCatching { loadCutManifest(context) }.getOrDefault(emptyList()) }
@@ -138,8 +140,9 @@ internal fun UniversalSearchScreen(
             )
             when (activeFilter) {
                 UniversalFilterTab.All, UniversalFilterTab.Tools -> raw
-                UniversalFilterTab.Diamonds -> raw.filter { it.feature.id.startsWith("lab.fancy_diamond") || it.feature.id == "ref.cut_library" }
+                UniversalFilterTab.Diamonds -> raw.filter { it.feature.id.startsWith("lab.fancy_diamond") || it.feature.id == "ref.cut_library" || it.feature.id == "history.cut_evolution" }
                 UniversalFilterTab.Pearls -> raw.filter { it.feature.id.startsWith("lab.pearl") }
+                UniversalFilterTab.History -> raw.filter { it.feature.category == FeatureCategory.JEWELRY_HISTORY }
                 UniversalFilterTab.Publications -> raw
                 else -> emptyList()
             }
@@ -215,6 +218,18 @@ internal fun UniversalSearchScreen(
                 add("Pearl Term · ${it.term}" to "subtool:terminology|${it.term}")
             }
         }.distinctBy { it.first }.take(8)
+    }
+
+    val historyHits = remember(text, historyAtlas, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.History)) emptyList()
+        else buildList {
+            JewelryHistoryEngine.filterPeriods(historyAtlas, HistoryFilterState(query = text)).take(5).forEach { p ->
+                add(Triple("Jewelry Period · ${p.dateDisplay}", p.name, p.name))
+            }
+            JewelryHistoryEngine.filterHouses(historyAtlas, text).take(3).forEach { h ->
+                add(Triple("Jewelry House · ${h.country}", h.name, "subtool:houses|${h.name}"))
+            }
+        }
     }
 
     val publicationHits = remember(text, portfolio, activeFilter) {
@@ -516,6 +531,25 @@ internal fun UniversalSearchScreen(
                 }
             }
 
+            // ── Jewelry History Atlas Entities ──────────────────────────────
+            if (historyHits.isNotEmpty()) {
+                item { Text("Jewelry History Atlas", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(historyHits, key = { "hist-${it.first}-${it.second}" }) { (badge, title, target) ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.JewelryHistory, target)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text(badge) },
+                            headlineContent = { Text(title) },
+                        )
+                    }
+                }
+            }
+
             // ── Publications & Mind Maps ────────────────────────────────────
             if (publicationHits.isNotEmpty()) {
                 item { Text("Publications & mind maps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -536,7 +570,7 @@ internal fun UniversalSearchScreen(
             }
 
             val nothingFound = featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
-                pearlHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
+                pearlHits.isEmpty() && historyHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
                 minerals.isEmpty() && publicationHits.isEmpty()
             if (nothingFound) {
                 item {
