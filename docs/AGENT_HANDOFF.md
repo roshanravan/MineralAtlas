@@ -4,10 +4,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.1` Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion — **Closed & Community Beta (Build 35**, `versionCode = 35`, `versionName = "0.8.1"`)
-- **Active development agent:** Google Antigravity (proceeding autonomously through authorized sequence `v0.7.6` → `v0.8.2`; preserving all prior checkpoints and Draft PRs untouched)
-- **Current branch:** `ag/diamond-grading-screening-v081` (stacked on `ag/spectroscopy-uv-refractometer-v080` `f550f3d`, Draft PR #33)
-- **Previous stacked bases:** `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28 — untouched), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27 — untouched), `ag/universal-finder-v072` (`31d7540`, Draft PR #26 — untouched), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
+- **Current milestone:** `v0.8.2` Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting — **Closed & Community Beta (Build 36**, `versionCode = 36`, `versionName = "0.8.2"`) — final milestone in authorized `v0.7.6` → `v0.8.2` sequence
+- **Active development agent:** Google Antigravity (awaiting owner approval before merging any Draft PRs, publishing externally, or starting `v0.8.3`)
+- **Current branch:** `ag/colored-stone-clarity-plotting-v082` (stacked on verified `ag/diamond-grading-screening-v081` `35cd48f`, Draft PR #34)
+- **Previous stacked bases:** `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
+
+## Completed tasks (v0.7.6 Build 31 → v0.8.2 Build 36)
+
+- **v0.7.6 Build 31 (`ag/gemstone-encyclopedia-v076`, `555db9f`, Draft PR #30 — CI GREEN):** `GemstoneEncyclopediaEngine/Store/Screen` (`91` verified gemstone species/varieties, RI/SG/DR filtering, 4-stone separation compare w/ `7` presets, Bench & Retail Care Advisor, owner Ruby/Sapphire/Emerald checklists). APKs: Private `184,567,408 B`, Standard `13,693,911 B`, Community Beta `16,229,840 B`.
+- **v0.7.7 Build 32 (`ag/treatments-synthetics-v077`, `7afe799`, Draft PR #31 — CI GREEN):** `TreatmentsSyntheticsEngine/Store/Screen` (`18` AGTA/CIBJO/LMHC codes, `6`-tier Emerald clarity-filler triage, `14` synthetic/simulant profiles, `24` clues, zero invented percentages). APKs: Private `184,678,887 B`, Standard `13,771,676 B`, Community Beta `16,374,200 B`.
+- **v0.7.8 Build 33 (`ag/origins-phenomena-v078`, `9120163`, Draft PR #32 — CI GREEN):** `OriginsPhenomenaEngine/Store/Screen` (`36` world deposits, `4` deposit comparisons, `14` optical phenomena Canvas diagrams, `8`-step *Power of Provenance* audit). APKs: Private `184,799,082 B`, Standard `13,854,137 B`, Community Beta `13,854,137 B`.
+- **v0.8.0 Build 34 (`ag/spectroscopy-uv-refractometer-v080`, `5d9679a`, Draft PR #33 — CI GREEN):** `OpticsLabEngine/Store/Screen` (`30` `400–700 nm` visible spectra w/ Prism/Diffraction Canvas, `32` LWUV/SWUV profiles, interactive `1.30–1.81` Refractometer eyepiece & optic-sign solver). APKs: Private `184,939,915 B`, Standard `13,963,351 B`, Community Beta `16,724,105 B`.
+- **v0.8.1 Build 35 (`ag/diamond-grading-screening-v081`, `35cd48f`, Draft PR #34 — CI GREEN):** `DiamondGradingEngine/Store/Screen` (`23`-grade GIA D–Z scale, `11` clarity grades `FL–I3`, live trigonometric cross-section proportions analyzer w/ `6` presets, `6` Diamond Types `IaA–IIb`, Natural vs. HPHT/CVD screening workflow). APKs: Private `185,026,274 B`, Standard `14,035,432 B`, Community Beta `16,868,255 B`.
+- **v0.8.2 Build 36 (`ag/colored-stone-clarity-plotting-v082`, Draft PR #35):** `ColoredStoneClarityEngine/Store/Screen` (GIA Type I/II/III clarity across `63` mapped gemstones, interactive face-up windowing/extinction/bulge Cutting Quality Evaluator, 100% clean-room Crown/Pavilion Interactive Inclusion Plotter w/ `8` outlines, `14` red/green symbols & offline save/load; zero GPL-2.0 code). Universal Tool Finder expanded to `56` implemented features. APKs: Private `185,184,227 B`, Standard `14,185,970 B`, Community Beta `17,161,474 B`.
 
 ## Completed tasks (v0.7.3 Build 28 · v0.7.4 Build 29 · v0.7.5 Build 30)
 
@@ -86,17 +95,18 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Concurrent physical-device & professional beta testing of **v0.7.5 Build 30** (containing all capabilities through `v0.7.5`: `mineralatlas-0.7.5-build30-trade-colors-private-debug.apk` for owner internal use; `mineralatlas-0.7.5-build30-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
+- Physical-device & professional beta testing of **v0.8.2 Build 36** (cumulative release containing all capabilities through `v0.8.2`: `mineralatlas-0.8.2-build36-colored-stone-clarity-private-debug.apk` for owner internal use; `mineralatlas-0.8.2-build36-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
 - Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
-- Await explicit owner approval before merging stacked Draft PRs (#21–#29), publishing externally, or starting **`v0.7.6` — Comprehensive Gemstone Encyclopedia & Comparison**.
+- Licensing review of `jewelry-client-psychology-and-dealer-strategy` (`CC BY-NC 4.0`) and 13 unlicensed owner repositories prior to `v0.9.5` public Apache-2.0 release (`diamond-plotting-software` `GPL-2.0` remains strictly excluded via clean-room implementation).
+- Await explicit owner approval before merging stacked Draft PRs (#21–#35), publishing externally, or starting **`v0.8.3` — Precious Metal Laboratory, Hallmark & Maker's Mark Atlas**.
 
-## Verified test results (`ag/trade-color-terms-v075`, Build 30)
+## Verified test results (`ag/colored-stone-clarity-plotting-v082`, Build 36)
 
-- **Python unit tests (`tools/science` + `tools/release`):** `42 / 42` passed (`39` science + `3` release).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `94 / 94` passed (`TradeColorEngineTest`, `PeriodAndKnowledgeMapTest`, `JewelryHistoryEngineTest`, updated `UniversalSearchEngineTest` + all prior suites; **136 / 136** combined).
+- **Python unit tests (`tools/science` + `tools/release`):** `54 / 54` passed (`51` science + `3` release).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `113 / 113` passed across `28` suites (**167 / 167** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–30.
-- **Audited Local Release Packages:** `.local/releases/v0.7.3-build28/`, `.local/releases/v0.7.4-build29/`, and `.local/releases/v0.7.5-build30/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–36.
+- **Audited Local Release Packages:** `.local/releases/v0.7.6-build31/` through `.local/releases/v0.8.2-build36/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
 
 ## Scientific resource dependencies and local environment
 

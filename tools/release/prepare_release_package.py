@@ -42,6 +42,7 @@ APPROVED_PUBLIC_ASSETS = {
     "assets/knowledge/origins_phenomena.json",
     "assets/knowledge/optics_lab.json",
     "assets/knowledge/diamond_grading_screening.json",
+    "assets/knowledge/colored_stone_clarity_plotting.json",
 }
 
 FORBIDDEN_PRIVATE_PREFIXES = (

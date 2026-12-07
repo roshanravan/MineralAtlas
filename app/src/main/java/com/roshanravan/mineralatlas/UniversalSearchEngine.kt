@@ -912,6 +912,52 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 
+        // ── Colored Stone Clarity, Cutting Quality & Inclusion Plotter (v0.8.2) ──
+        RegisteredFeature(
+            id = "lab.colored_stone_clarity",
+            displayName = "Colored Stone Clarity Types (Type I / II / III)",
+            alternativeNames = listOf("Gemstone Clarity Types", "Type I Type II Type III Clarity", "Colored Stone Clarity Lab"),
+            description = "GIA colored gemstone clarity classification across 63 mapped gemstones with VVS, VS, SI and I expectations",
+            keywords = listOf("type i", "type ii", "type iii", "clarity type", "colored stone clarity", "eye clean", "emerald clarity", "aquamarine clarity", "ruby clarity", "jardin"),
+            synonyms = listOf("clarity types for colored stones", "what clarity type is emerald", "gemstone clarity guide"),
+            abbreviations = listOf("VVS", "VS", "SI", "I1"),
+            professionalTerms = listOf("Type I usually eye-clean", "Type II normally included", "Type III almost always included", "jardin"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("ColoredStoneClarity"),
+            relatedFeatureIds = listOf("lab.cutting_quality", "lab.inclusion_plotter", "ref.gemstone_encyclopedia"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.cutting_quality",
+            displayName = "Colored Stone Cutting Quality Evaluator",
+            alternativeNames = listOf("Windowing & Extinction Evaluator", "Native Cut vs Precision Cut"),
+            description = "Interactive face-up optical return simulator evaluating windowing %, extinction %, pavilion bulge, symmetry, and polish",
+            keywords = listOf("windowing", "extinction", "pavilion bulge", "cutting quality", "native cut", "commercial cut", "precision cut", "bow tie", "light return"),
+            synonyms = listOf("evaluate gemstone cut", "check windowing and extinction", "colored stone cut quality"),
+            abbreviations = listOf("TIR"),
+            professionalTerms = listOf("critical angle windowing", "pavilion bulge", "weight retention native cut", "optical return"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("ColoredStoneClarity", subtoolId = "subtool:cutting"),
+            parentFeatureId = "lab.colored_stone_clarity",
+            relatedFeatureIds = listOf("lab.colored_stone_clarity", "calc.critical_angle", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.inclusion_plotter",
+            displayName = "Interactive Inclusion Plotter",
+            alternativeNames = listOf("Gemstone Inclusion Plotting Diagram", "Crown & Pavilion Plotter", "Clean-Room Inclusion Map"),
+            description = "Clean-room Crown & Pavilion interactive inclusion plotter with 8 stone outlines, 14 red/green plotting symbols, offline save/load & summary export",
+            keywords = listOf("inclusion plotter", "plot inclusions", "inclusion diagram", "crown pavilion plot", "feather", "crystal", "silk", "fingerprint", "cavity", "chip", "blemish", "color zoning"),
+            synonyms = listOf("draw inclusions", "map gemstone inclusions", "plot emerald inclusions", "clarity plot"),
+            abbreviations = listOf(),
+            professionalTerms = listOf("red internal inclusion", "green external blemish", "red-green surface reaching", "crown and pavilion plot"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("ColoredStoneClarity", subtoolId = "subtool:plotter"),
+            parentFeatureId = "lab.colored_stone_clarity",
+            relatedFeatureIds = listOf("lab.colored_stone_clarity", "lab.treatments_synthetics", "lab.diamond_grading"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+
         // ── Creator Publications, Mind Maps & Beta Feedback ─────────────────
         RegisteredFeature(
             id = "pub.research",
@@ -1321,6 +1367,29 @@ internal object UniversalSearchEngine {
                 score = 145,
                 reason = "Diamond D–Z color & clarity grading intent",
                 destination = UniversalDestination.Tool("DiamondGrading", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Colored Stone Clarity, Cutting Quality & Inclusion Plotter intents (v0.8.2)
+        if (listOf("type i clarity", "type ii clarity", "type iii clarity", "type 1 clarity", "type 2 clarity", "type 3 clarity", "type iii", "colored stone clarity", "jardin").any { norm.contains(it) }) {
+            out["lab.colored_stone_clarity"] = IntentHit(
+                score = 148,
+                reason = "Colored gemstone clarity type lookup",
+                destination = UniversalDestination.Tool("ColoredStoneClarity", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("windowing", "extinction", "pavilion bulge", "cutting quality", "native cut", "windowing extinction").any { norm.contains(it) }) {
+            out["lab.cutting_quality"] = IntentHit(
+                score = 148,
+                reason = "Colored stone cutting quality evaluation intent",
+                destination = UniversalDestination.Tool("ColoredStoneClarity", subtoolId = "subtool:cutting", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("inclusion plotter", "plot inclusions", "plot emerald", "inclusion diagram", "crown pavilion plot", "clarity plot").any { norm.contains(it) }) {
+            out["lab.inclusion_plotter"] = IntentHit(
+                score = 148,
+                reason = "Interactive Crown/Pavilion inclusion plotting intent",
+                destination = UniversalDestination.Tool("ColoredStoneClarity", subtoolId = "subtool:plotter", prefillQuery = rawTrimmed),
             )
         }
 

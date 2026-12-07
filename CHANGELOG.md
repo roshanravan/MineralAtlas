@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.2 Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting · Build 36
+
+- **Colored Stone Clarity, Cutting Quality & Inclusion Plotter (`ColoredStoneClarityEngine.kt`, `ColoredStoneClarityStore.kt`, `ColoredStoneClarityScreen.kt`, `build_colored_stone_clarity_dataset.py`):**
+  - Add KMP-ready GIA Type I/II/III colored gemstone clarity classification across `63` mapped gemstones (`VVS`/`VS`/`SI`/`I` expectations), interactive Colored Stone Cutting Quality Evaluator with live Compose `Canvas` face-up brilliance/windowing/extinction preview, and 100% clean-room Crown & Pavilion Interactive Inclusion Plotter (`8` stone outlines, `14` standard red/green plotting symbols, offline save/load/delete & copyable summary; zero GPL-2.0 code).
+  - Bundle `app/src/main/assets/knowledge/colored_stone_clarity_plotting.json` (`8,854 B`) + Private `colored_stone_clarity_plotting.sqlite` (`61,440 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`56` features), and add `docs/RELEASE_0.8.2.md`.
+
 ## v0.8.1 Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion · Build 35
 
 - **Diamond Grading & Screening Lab (`DiamondGradingEngine.kt`, `DiamondGradingStore.kt`, `DiamondGradingScreen.kt`, `build_diamond_grading_dataset.py`):**
