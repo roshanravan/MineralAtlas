@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 44
+    const val CURRENT_BUILD = 45
 
     private fun tc(
         id: String,
@@ -683,6 +683,24 @@ internal object TestingRegistry {
             listOf("Open Description Builder inside Design Atlas.", "Enter observed stamp '750', style, setting, and estimated stone weight.", "Copy output."),
             "Generates structured wording distinguishing 'stamped/observed' from 'estimated/measured'.",
             "Appraisal preparation best practices", "Clean copyable text", "Full multi-stone dossiers live in Examination Workbench", TestPriority.P2, 38, 42, "JewelryDesignAtlas", "subtool:description"),
+        tc("TC-DES-09", "Birthstone Finder — Modern, Traditional & Regional Variations (US, UK, Japan 2021)", TestCategory.JewelryDesignHistory, "Jewelry", "tool.birthstone_finder", "Jewelry / Gemology → Birthstones, Anniversaries & Traditions → Birthstone Finder",
+            "Verify all 12 months resolve Modern (JA/AGTA/GIA), Traditional, and 4 International variations plus exact birthday zodiac/season & Encyclopedia cross-links.",
+            "Month: October, Day: 15 (Libra); check August Spinel & December Tanzanite", "October → Opal + Tourmaline; Japan April → Diamond + Morganite",
+            listOf("Open Birthstones, Anniversaries & Traditions from Jewelry Workspace.", "Select October (Day 15) and verify Opal & Tourmaline, Regional table, and Care Guidance.", "Tap Encyclopedia on Opal and verify direct handoff to gem_opal."),
+            "Accurate modern/traditional/regional breakdown with clear trade-vs-folklore disclaimer and working Encyclopedia/Glossary links.",
+            "JA/AGTA/GIA, UK NAJ, Japan JJA 2021 & Manutchehr-Danai (2009)", "Zero broken gem cross-links; zero pseudoscientific claims", "Cultural/zodiac entries clearly marked non-scientific", TestPriority.P0, 45, 45, "BirthstonesTraditions", "subtool:birthstone|October"),
+        tc("TC-DES-10", "Wedding Anniversary Finder (Years 1–75) & Precious Metals Lab Cross-Links", TestCategory.JewelryDesignHistory, "Jewelry", "tool.anniversary_finder", "Birthstones, Anniversaries & Traditions → Anniversary Finder",
+            "Verify exact milestone lookup (Years 1–20 + 5-year jubilees to 75th), intermediate-year guidance (e.g., Year 22), and direct Metals Lab / Pearl Lab links.",
+            "Year 20 (Emerald + Platinum), Year 25 (Silver), Year 30 (Pearl), Year 22 (nearest milestones)", "20th → Emerald / Platinum / China; 22nd → nearest 20th & 25th",
+            listOf("Switch to Anniversary Finder tab.", "Test Year 20, Year 30, Year 50, and intermediate Year 22.", "Tap Precious Metals Lab and Gemstone Guide buttons."),
+            "All 31 milestones display accurate gemstones, precious metals, traditional vs. modern gifts, and launch linked tools cleanly.",
+            "JA / AGTA Wedding Anniversary Gemstone & Metal Conventions", "Exact milestone match + graceful intermediate year note", "Regional etiquette lists may vary slightly", TestPriority.P0, 45, 45, "BirthstonesTraditions", "subtool:anniversary|20"),
+        tc("TC-DES-11", "Jewelry Gift Finder, Zodiac/Navaratna Disclaimers, Search & Local Favorites", TestCategory.JewelryDesignHistory, "Jewelry", "tool.jewelry_gift_finder", "Birthstones, Anniversaries & Traditions → Gift Finder / Traditions / Symbolism",
+            "Verify Gift Finder durability filtering, Navaratna 9-gem cultural disclaimer, global search ('Navaratna', 'Platinum'), and offline Favorites persistence.",
+            "Occasion: Engagement + High Everyday Durability; Search 'Navaratna'; star Favorites", "Delicate gems (Opal/Pearl) excluded under High Everyday filter; Favorites survive relaunch",
+            listOf("Open Gift Finder, select Engagement + High Everyday (Mohs 7.5–10), verify Diamond/Sapphire/Ruby/Spinel/Alexandrite rank top.", "Inspect Zodiac, Planetary/Navaratna, and Symbolism tabs and confirm cultural-vs-science separation.", "Star 2 items, filter Favorites, and verify search bar hits."),
+            "Accurate durability filtering, explicit non-scientific distinction on cultural lore, instant global search, and persistent local Favorites.",
+            "Gemological Mohs/toughness guidance + documented cultural history (Kunz 1913, Pavitt 1922)", "100% English, offline, zero pseudoscience", "Does not compute live retail gemstone pricing", TestPriority.P1, 45, 45, "BirthstonesTraditions", "subtool:gift"),
 
         // ── 13. Professional Examination Workbench (7 cases) ──
         tc("TC-WBK-01", "Create multi-gemstone & multi-metal Examination Dossier offline", TestCategory.ExaminationWorkbench, "Jewelry", "lab.examination_workbench", "Jewelry / Gemology → Examination Workbench",

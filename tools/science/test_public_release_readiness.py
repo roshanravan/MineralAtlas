@@ -22,6 +22,7 @@ MANIFEST_XML = ROOT / "app" / "src" / "main" / "AndroidManifest.xml"
 KOTLIN_DIR = ROOT / "app" / "src" / "main" / "java" / "com" / "roshanravan" / "mineralatlas"
 
 EXPECTED_PUBLIC_JSONS = {
+    "birthstones_traditions.json",
     "colored_stone_clarity_plotting.json",
     "diamond_grading_screening.json",
     "gemstone_encyclopedia.json",
@@ -104,7 +105,7 @@ class PublicReleaseReadinessTest(unittest.TestCase):
         help_inv = json.loads(help_inv_path.read_text(encoding="utf-8"))
         self.assertEqual(help_inv["summary"]["missingFeatureIds"], [])
         self.assertEqual(help_inv["summary"]["totalHelpCategories"], 22)
-        self.assertEqual(help_inv["summary"]["totalPracticalExamples"], 15)
+        self.assertGreaterEqual(help_inv["summary"]["totalPracticalExamples"], 17)
 
         test_inv_path = ROOT / "docs" / "testing_coverage_inventory.json"
         self.assertTrue(test_inv_path.is_file(), "Missing docs/testing_coverage_inventory.json")

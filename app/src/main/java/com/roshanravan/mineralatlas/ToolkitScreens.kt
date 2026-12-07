@@ -55,12 +55,13 @@ internal enum class Toolkit(val label: String, val description: String) {
     ExaminationWorkbench("Professional Examination Workbench", "Unified offline multi-stone & multi-metal dossier, condition/damage/repairs log, provenance, attachments, cost worksheet & PDF/JSON export"),
     PreciousMetalsLab("Precious Metals & Jeweler's Lab", "60 validated calculators (precious metals, bracelets, necklaces, earrings, rings, casting, Faraday plating) & metallurgy reference"),
     JewelryDesignAtlas("Jewelry Design, Settings & Anatomy", "208 illustrated profiles (styles, settings, finishes, plating, chains, clasps, techniques & enameling), 10 interactive anatomy diagrams, Periods of Vintage & Estate Jewelry & Description Builder"),
-    HelpCenter("Offline Help Center & User Guide", "22-category searchable offline help, formulas, limitations & 15 verified practical examples"),
-    TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (100+ cases) with status tracking & TXT/CSV/JSON/PDF export")
+    BirthstonesTraditions("Birthstones, Anniversaries & Traditions", "Modern, traditional & regional birthstones, 31 wedding anniversaries, zodiac/planetary/day lore & interactive gift finders"),
+    HelpCenter("Offline Help Center & User Guide", "22-category searchable offline help, formulas, limitations & 17 verified practical examples"),
+    TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (111 cases) with status tracking & TXT/CSV/JSON/PDF export")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.BirthstonesTraditions, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

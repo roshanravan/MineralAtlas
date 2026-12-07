@@ -1287,10 +1287,69 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
         RegisteredFeature(
+            id = "ref.birthstones_traditions",
+            displayName = "Birthstones, Anniversaries & Gemstone Traditions",
+            alternativeNames = listOf("Birthstone Guide", "Gemstone Folklore & Symbolism", "Zodiac & Navaratna Gems", "Seasonal & Planetary Gems"),
+            description = "12 modern, traditional & regional birthstones (JA/AGTA/GIA, UK NAJ, Japan 2021), 31 wedding anniversaries, zodiac, seasonal, Navaratna planetary, days-of-week & historical folklore",
+            keywords = listOf("birthstone", "birthstones", "anniversary", "wedding anniversary", "zodiac", "planetary", "navaratna", "seasonal", "day of week", "symbolism", "folklore", "traditions", "gift"),
+            synonyms = listOf("birth month gem", "gemstone symbolism", "gemstone traditions", "historical birthstones", "regional birthstones"),
+            abbreviations = listOf("JA", "AGTA", "GIA", "NAJ", "JJA"),
+            professionalTerms = listOf("Hoshen", "Navaratna", "Tiffany 1870", "Acrostic REGARD", "JJA 2021 29-gem list"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("BirthstonesTraditions"),
+            relatedFeatureIds = listOf("tool.birthstone_finder", "tool.anniversary_finder", "tool.jewelry_gift_finder", "ref.gemstone_encyclopedia", "history.jewelry_atlas"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "tool.birthstone_finder",
+            displayName = "Interactive Birthstone Finder",
+            alternativeNames = listOf("Birth Month Gemstone Finder", "Regional Birthstone Comparison"),
+            description = "Find modern, traditional, and international (US, UK, Japan 2021, Ayurvedic/Tibetan) birthstones by month, exact birthday, zodiac, season, or day of week",
+            keywords = listOf("birthstone finder", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "birth month", "birthday gem"),
+            synonyms = listOf("what is my birthstone", "find birthstone", "october birthstone", "august spinel", "december tanzanite"),
+            abbreviations = listOf("JA", "AGTA", "NAJ", "JJA"),
+            professionalTerms = listOf("modern birthstone", "traditional birthstone", "international birthstone"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:birthstone"),
+            parentFeatureId = "ref.birthstones_traditions",
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "ref.gemstone_encyclopedia", "tool.jewelry_gift_finder"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "tool.anniversary_finder",
+            displayName = "Interactive Wedding Anniversary Finder",
+            alternativeNames = listOf("Anniversary Gemstone & Metal Guide", "Wedding Jubilee Finder"),
+            description = "Look up official wedding anniversary gemstones, precious metals, and traditional vs. modern gifts across 31 milestones (Years 1–75) with Precious Metals Lab links",
+            keywords = listOf("anniversary", "wedding anniversary", "anniversary gemstone", "anniversary metal", "silver jubilee", "golden jubilee", "diamond jubilee", "platinum jubilee", "25th", "50th", "10th", "20th"),
+            synonyms = listOf("what gem for anniversary", "anniversary gift by year", "wedding year gemstone"),
+            abbreviations = listOf("JA", "AGTA"),
+            professionalTerms = listOf("Silver Jubilee", "Pearl Jubilee", "Ruby Jubilee", "Sapphire Jubilee", "Golden Jubilee", "Diamond Jubilee"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:anniversary"),
+            parentFeatureId = "ref.birthstones_traditions",
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "lab.precious_metals", "tool.jewelry_gift_finder"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "tool.jewelry_gift_finder",
+            displayName = "Interactive Jewelry Gift Finder",
+            alternativeNames = listOf("Gemstone & Jewelry Gift Recommender", "Occasion Gift Advisor"),
+            description = "Filter practical jewelry gift gemstones, metals, and settings by occasion, birth month, anniversary year, everyday durability, and color with care alerts",
+            keywords = listOf("gift finder", "jewelry gift", "gemstone gift", "birthday gift", "anniversary gift", "engagement gift", "push present", "graduation gift", "everyday jewelry"),
+            synonyms = listOf("recommend jewelry gift", "best gem for everyday ring", "what jewelry gift to buy"),
+            abbreviations = listOf("Mohs"),
+            professionalTerms = listOf("everyday durability", "protective bezel setting", "bench care alert"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:gift"),
+            parentFeatureId = "ref.birthstones_traditions",
+            relatedFeatureIds = listOf("ref.birthstones_traditions", "tool.birthstone_finder", "tool.anniversary_finder", "atlas.jewelry_styles"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "help.center",
             displayName = "Offline Help Center & User Guide",
             alternativeNames = listOf("Help Center", "User Guide", "Practical Examples", "How Do I Guides", "FAQ"),
-            description = "Searchable 22-category offline help documentation, scientific formulas, limitations, troubleshooting & 15 verified practical examples",
+            description = "Searchable 22-category offline help documentation, scientific formulas, limitations, troubleshooting & 17 verified practical examples",
             keywords = listOf("help", "help center", "user guide", "guide", "tutorial", "examples", "practical examples", "faq", "troubleshooting", "what's new", "onboarding", "how do i"),
             synonyms = listOf("open help", "how to use mineralatlas", "formula reference", "show examples"),
             abbreviations = listOf("FAQ"),
@@ -1924,6 +1983,44 @@ internal object UniversalSearchEngine {
                 score = 136,
                 reason = "Gemstone care & durability advisor",
                 destination = UniversalDestination.Tool("GemstoneEncyclopedia", subtoolId = "subtool:care"),
+            )
+        }
+
+        // Birthstones, Anniversaries & Gemstone Traditions intents (v1.0.0-rc4)
+        if (listOf("birthstone", "birthstones", "birth month", "january birthstone", "february birthstone", "march birthstone", "april birthstone", "may birthstone", "june birthstone", "july birthstone", "august birthstone", "september birthstone", "october birthstone", "november birthstone", "december birthstone").any { norm.contains(it) }) {
+            out["tool.birthstone_finder"] = IntentHit(
+                score = 152,
+                reason = "Birthstone Finder intent",
+                destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:birthstone", prefillQuery = rawTrimmed),
+            )
+            out["ref.birthstones_traditions"] = IntentHit(
+                score = 132,
+                reason = "Birthstones, Anniversaries & Traditions module",
+                destination = UniversalDestination.Tool("BirthstonesTraditions", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("anniversary", "wedding anniversary", "silver jubilee", "golden jubilee", "diamond jubilee", "platinum jubilee", "pearl jubilee", "ruby jubilee").any { norm.contains(it) }) {
+            out["tool.anniversary_finder"] = IntentHit(
+                score = 152,
+                reason = "Wedding Anniversary Finder intent",
+                destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:anniversary", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("gift finder", "jewelry gift", "gemstone gift", "push present", "birthday gift", "anniversary gift").any { norm.contains(it) }) {
+            out["tool.jewelry_gift_finder"] = IntentHit(
+                score = 150,
+                reason = "Jewelry Gift Finder intent",
+                destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = "subtool:gift", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("navaratna", "zodiac gem", "zodiac gemstone", "planetary gem", "day of week gem", "gemstone folklore", "gemstone symbolism", "hoshen", "acrostic").any { norm.contains(it) }) {
+            val sub = if (norm.contains("navaratna") || norm.contains("planetary")) "subtool:planetary"
+            else if (norm.contains("zodiac")) "subtool:zodiac"
+            else "subtool:folklore"
+            out["ref.birthstones_traditions"] = IntentHit(
+                score = 148,
+                reason = "Gemstone traditions & cultural folklore intent",
+                destination = UniversalDestination.Tool("BirthstonesTraditions", subtoolId = sub, prefillQuery = rawTrimmed),
             )
         }
 
