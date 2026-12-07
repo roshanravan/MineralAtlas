@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.5 Public Release Preparation · Build 41
+
+- **Public Dataset, Routing & Offline Portability Audit (`test_public_release_readiness.py`, `PublicReleaseReadinessTest.kt`, `MainActivity.kt`, `InclusionPlotterStore.kt`):**
+  - Add automated Public Release Readiness verification suite auditing all `11` public scientific JSON datasets, `creator/portfolio.json`, offline manifest rules, private-asset isolation, and `FeatureRegistry`/`Toolkit`/`ScienceGlyph` integrity (fixing 2 dangling `relatedFeatureIds`).
+  - Add **Offline Backup & Data Portability** card in **Settings** supporting local JSON backup and restore of Examination Workbench Dossiers and Saved Inclusion Plots (`FileProvider`/`OpenDocument`, zero cloud/network), and add `docs/RELEASE_0.9.5.md`.
+
 ## v0.9.0 Unified Professional Examination Workbench & Library-Discovered Scientific Enhancements · Build 40
 
 - **Unified Professional Examination Workbench (`ExaminationWorkbenchEngine/Store/Exporter/Screen/Panels.kt`):**

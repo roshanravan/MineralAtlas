@@ -11,6 +11,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
@@ -593,6 +595,9 @@ private fun Settings(
             TextButton(onClick = { personal.update { it.copy(searches = emptyList()) } }) { Text("Clear search history") }
         }
         item {
+            SettingsOfflineBackupCard()
+        }
+        item {
             OutlinedCard(onClick = onBetaFeedback, modifier = Modifier.fillMaxWidth()) {
                 ListItem(
                     headlineContent = { Text("Beta Testing & Feedback") },
@@ -608,6 +613,70 @@ private fun Settings(
                     supportingContent = { Text("Creator, research portfolio, Closed Beta info & licenses") },
                     leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsOfflineBackupCard() {
+    val context = LocalContext.current
+    var backupNote by remember { mutableStateOf<String?>(null) }
+    var importKind by remember { mutableStateOf("dossiers") }
+
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val raw = runCatching { context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()
+            if (!raw.isNullOrBlank()) {
+                if (importKind == "plots") {
+                    val (cnt, _) = InclusionPlotterStore.mergeImportedPlots(context, raw)
+                    backupNote = "Restored $cnt inclusion plot(s) offline."
+                } else {
+                    val (cnt, _) = ExaminationWorkbenchStore.mergeImportedDossiers(context, raw)
+                    backupNote = "Restored $cnt examination dossier(s) offline."
+                }
+            } else {
+                backupNote = "Selected backup file could not be read."
+            }
+        }
+    }
+
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Offline Backup & Data Portability", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Export or restore your Examination Workbench dossiers and Saved Inclusion Plots locally as JSON (zero cloud, zero network permissions).",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    val dossiers = ExaminationWorkbenchStore.loadDossiers(context)
+                    val file = ExaminationWorkbenchExporter.exportJsonBackup(context, dossiers)
+                    ExaminationWorkbenchExporter.shareFile(context, file, "application/json", "MineralAtlas Dossiers Backup")
+                    backupNote = "Exported ${dossiers.size} dossier(s) to ${file.name}."
+                }) { Text("Backup Dossiers") }
+                OutlinedButton(onClick = {
+                    importKind = "dossiers"
+                    importLauncher.launch(arrayOf("application/json", "text/*"))
+                }) { Text("Restore Dossiers") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    val plots = InclusionPlotterStore.loadSavedPlots(context)
+                    val dir = java.io.File(context.cacheDir, "plot_exports").apply { mkdirs() }
+                    val file = java.io.File(dir, "mineralatlas_plots_backup_${System.currentTimeMillis()}.json")
+                    file.writeText(InclusionPlotterStore.serializePlotsJson(plots), Charsets.UTF_8)
+                    InclusionPlotterExporter.shareExportedFile(context, file, "application/json", "MineralAtlas Inclusion Plots Backup")
+                    backupNote = "Exported ${plots.size} inclusion plot(s) to ${file.name}."
+                }) { Text("Backup Plots") }
+                OutlinedButton(onClick = {
+                    importKind = "plots"
+                    importLauncher.launch(arrayOf("application/json", "text/*"))
+                }) { Text("Restore Plots") }
+            }
+            if (backupNote != null) {
+                Text(backupNote.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
         }
     }

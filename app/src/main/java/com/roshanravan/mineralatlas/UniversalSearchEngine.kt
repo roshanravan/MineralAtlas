@@ -982,7 +982,7 @@ internal object FeatureRegistry {
             professionalTerms = listOf("Observed vs Measured", "condition tier", "retipping", "reshanking", "user-supplied provenance"),
             category = FeatureCategory.LABORATORY,
             destination = UniversalDestination.Tool("ExaminationWorkbench"),
-            relatedFeatureIds = listOf("lab.inclusion_plotter", "lab.precious_metals", "ref.jewelry_design_atlas", "history.period_assistant"),
+            relatedFeatureIds = listOf("lab.inclusion_plotter", "lab.precious_metals", "atlas.jewelry_styles", "history.period_assistant"),
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 
@@ -1239,7 +1239,7 @@ internal object FeatureRegistry {
             category = FeatureCategory.LABORATORY,
             destination = UniversalDestination.Tool("JewelryDesignAtlas", subtoolId = "subtool:description"),
             parentFeatureId = "atlas.jewelry_styles",
-            relatedFeatureIds = listOf("lab.pearl.builder", "lab.fancy_diamond.builder", "history.period_assistant"),
+            relatedFeatureIds = listOf("lab.examination_workbench", "lab.pearl", "lab.fancy_diamond.builder", "history.period_assistant"),
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
 

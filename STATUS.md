@@ -1,5 +1,13 @@
 # Development status
 
+## v0.9.5 Public Release Preparation (Build 41)
+
+Build 41 (`versionCode = 41`, `versionName = "0.9.5"`, status: **Public Release Preparation**) is delivered on stacked branch `ag/public-release-prep-v095` (descended from verified v0.9.0 Build 40 `27c19d9`, preserving Builds 17–40 untouched).
+
+- **Public Dataset Verification, Routing Integrity & Offline Portability (`test_public_release_readiness.py`, `PublicReleaseReadinessTest.kt`, `MainActivity.kt`, `InclusionPlotterStore.kt`):**
+  - Verified all `11` public scientific JSON assets + `portfolio.json`, zero private/EPS asset leaks, offline manifest guarantees, and complete `FeatureRegistry` ↔ `Toolkit` ↔ `ScienceGlyph` integrity (caught & repaired 2 dangling `relatedFeatureIds` in `UniversalSearchEngine.kt`). Added **Offline Backup & Data Portability** in **Settings** for local JSON backup/restore of Examination Workbench Dossiers and Saved Inclusion Plots.
+- **Verification:** `62` Python + `136` JVM (**198 / 198** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 186,430,607 B`, `Standard = 15,246,549 B`, `Community Beta = 15,246,549 B`), local release package `.local/releases/v0.9.5-build41/`. [v0.9.5 Release notes](docs/RELEASE_0.9.5.md)
+
 ## v0.9.0 Unified Professional Examination, Description, Condition & Provenance Workbench (Closed & Community Beta)
 
 Build 40 (`versionCode = 40`, `versionName = "0.9.0"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/examination-workbench-v090` (descended from verified v0.8.5 Build 39 `d409e4d`, preserving Builds 17–39 untouched).
