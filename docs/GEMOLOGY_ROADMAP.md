@@ -32,7 +32,7 @@ Gemology presents the Atlas first, followed by Identification, Fancy Color Diamo
 | 0.7.2 | **Laboratory Integration, Corrections, Scientific Refinement, Universal Tool Finder & Community Beta Infrastructure** *(delivered & verified — Closed & Community Beta, Build 27)* |
 | 0.7.3 | **Jewelry History Atlas & Historical Diamond Cut Evolution** *(delivered & verified — Closed & Community Beta, Build 28)* |
 | 0.7.4 | **Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer** *(delivered & verified — Closed & Community Beta, Build 29)* |
-| 0.7.5 | **Gemstone Trade Color Terminology Atlas** *(Pigeon's Blood, Royal Blue, Cornflower Blue, Kashmir Blue, Paraíba, Mandarin, Padparadscha, Santa Maria, Jedi, Neon, Peacock; commercial vs. scientific vs. historical vs. lab criteria; strictly zero RGB assignment or origin inference)* |
+| 0.7.5 | **Gemstone Trade Color Terminology Atlas** *(delivered & verified — Closed & Community Beta, Build 30)* |
 | 0.7.6 | **Comprehensive Gemstone Encyclopedia and Comparison** *(preserved from prior `0.7.3`; incorporates owner's Ruby, Sapphire & Emerald field manuals)* |
 | 0.7.7 | **Treatments, Enhancement Codes, Natural, Synthetic and Simulants** *(preserved from prior `0.7.4`; incorporates owner's Emerald Fillers & LGD screening guides)* |
 | 0.7.8 | **Gemstone Origins and Optical Phenomena** *(preserved from prior `0.7.5`; incorporates owner's `Power-of-Provenance` framework)* |

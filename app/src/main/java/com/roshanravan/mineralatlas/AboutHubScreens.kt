@@ -66,7 +66,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.4"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v0.7.5"),
 }
 
 @Composable
@@ -926,6 +926,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v0.7.5 (Closed & Community Beta)" to "Gemstone Trade Color Terminology Atlas: 16 documented trade color terms (Pigeon's Blood, Royal Blue, Cornflower Blue, Kashmir Blue, Padparadscha, Paraíba, Mandarin, Santa Maria, Jedi, Tsavorite, Imperial Jade/Topaz, Neon, Peacock, Muzo Green, Canary/Champagne) distinguishing commercial usage, scientific description, historical usage, laboratory criteria (SSEF/Gübelin/GIA/GRS/AGL/LMHC/CIBJO), origin limitations, and treatments — strictly zero RGB-to-trade-term assignment.",
                 "v0.7.4 (Closed & Community Beta)" to "Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer: component-level antique/vintage period evaluation with anachronism, revival & composite-assembly alerts (zero invented percentages) + interactive zoomable Graph & collapsible Tree explorer for all 12 original Mermaid mind maps & timelines (748 searchable nodes) linked to MineralAtlas tools.",
                 "v0.7.3 (Closed & Community Beta)" to "Jewelry History Atlas & Historical Diamond Cut Evolution: 42 Western eras, artistic movements, revival styles & 11 parallel global traditions (Persia/Iran, South Asia/Mughal, Ottoman, China, Japan, Korea, Americas, Africa, Russian Imperial), interactive overlap timeline, side-by-side comparison, Mourning & Sentimental track, 10-stage Historical Diamond Cut Evolution linked to Diamond Shapes & Cuts & 14 Important Jewelry Houses.",
                 "v0.7.2 (Closed & Community Beta)" to "Universal Tool Finder & Centralized Feature Registry across Discover, Gemology & Tools with offline natural-language intent matching, typo tolerance, subtool deep-linking, recent/frequent tools, cross-laboratory refinements, structured Beta Testing & Feedback interface, and Community Beta Edition readiness.",

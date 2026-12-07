@@ -1,5 +1,13 @@
 # Development status
 
+## v0.7.5 Gemstone Trade Color Terminology Atlas (Closed & Community Beta)
+
+Build 30 (`versionCode = 30`, `versionName = "0.7.5"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/trade-color-terms-v075` (descended from verified v0.7.4 Build 29 `1c48f9c`, preserving Builds 17–29 untouched).
+
+- **Gemstone Trade Color Terminology Atlas (`TradeColorEngine.kt`, `TradeColorStore.kt`, `TradeColorScreen.kt`, `build_trade_color_dataset.py`):**
+  - Built KMP-ready pure Kotlin engine and 3-tab Compose workspace (**Trade Terms**, **Lab Criteria**, **Ethics & Rules**) powered by redistribution-cleared `assets/knowledge/trade_color_terms.json` (`32,451 B`) + Private `trade_color_terms.sqlite` (`94,208 B`): `16` documented trade color terms across all 8 required dimensions, `5`-institution laboratory criteria matrix (SSEF/Gübelin, GIA, GRS, AGL, LMHC/CIBJO), strict zero-RGB & zero-origin-from-color guardrails, and direct integration with Universal Tool Finder (`"Pigeon blood"`), ColorLab, Fancy Diamond Lab, Pearl Lab, Knowledge Maps & Dictionary.
+- **Verification:** `42` Python + `94` JVM (**136 / 136** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,287,229 B`, `Standard = 13,524,262 B`, `Community Beta = 13,524,262 B`), local release package `.local/releases/v0.7.5-build30/`. [v0.7.5 Release notes](docs/RELEASE_0.7.5.md)
+
 ## v0.7.4 Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer (Closed & Community Beta)
 
 Build 29 (`versionCode = 29`, `versionName = "0.7.4"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/period-id-and-maps-v074` (descended from verified v0.7.3 Build 28 `11b1e5f`, preserving Builds 17–28 untouched).

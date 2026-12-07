@@ -43,11 +43,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     PearlLab("Pearl Laboratory", "GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID"),
     JewelryHistory("Jewelry History Atlas", "42 Western & global periods, timeline, comparison, historical diamond cut evolution & houses"),
     PeriodAssistant("Period Identification Assistant", "Evidence-based historical jewelry period, revival & composite examination assistant"),
-    KnowledgeMaps("Interactive Knowledge Maps", "12 structured interactive mind maps & timelines (748 searchable nodes) with canonical tool links")
+    KnowledgeMaps("Interactive Knowledge Maps", "12 structured interactive mind maps & timelines (748 searchable nodes) with canonical tool links"),
+    TradeColorTerms("Gemstone Trade Color Terminology", "16 documented trade color terms (Pigeon's Blood, Royal Blue, Padparadscha, Paraíba), lab criteria & ethics")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),
