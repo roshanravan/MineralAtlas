@@ -549,6 +549,50 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "lab.diamond_grading",
+            displayName = "Diamond Color (D–Z) & Clarity Reference",
+            alternativeNames = listOf("D-Z Diamond Color", "GIA Diamond Clarity FL-I3", "4Cs Reference"),
+            description = "23-grade GIA D–Z color scale (5 groups + fluorescence interactions), 11 clarity grades (FL–I3), 5 clarity setting factors & 14 clarity characteristics",
+            keywords = listOf("d-z", "d to z", "colorless diamond", "diamond clarity", "fl", "vvs1", "vvs2", "vs1", "vs2", "si1", "si2", "i1", "feather", "pinpoint", "twinning wisp", "4cs", "laser drill"),
+            synonyms = listOf("diamond color scale", "vvs1 vs vs1", "diamond clarity chart"),
+            abbreviations = listOf("D-Z", "FL", "IF", "VVS", "VS", "SI"),
+            professionalTerms = listOf("masterstones", "5 clarity factors", "bearding", "indented natural"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("DiamondGrading"),
+            relatedFeatureIds = listOf("lab.diamond_proportions", "lab.lgd_screening", "lab.fancy_diamond"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.diamond_proportions",
+            displayName = "Diamond Proportions & Cut Geometry Analyzer",
+            alternativeNames = listOf("Round Brilliant Cut Proportions", "Tolkowsky Cut Calculator"),
+            description = "Interactive trigonometric diamond cross-section profile computing crown height %, pavilion depth %, total depth % & leakage/extinction optical balance",
+            keywords = listOf("diamond proportions", "crown angle", "pavilion angle", "table percentage", "total depth", "tolkowsky", "fisheye", "nailhead", "culet", "girdle"),
+            synonyms = listOf("check diamond proportions", "ideal cut angles", "round brilliant depth"),
+            abbreviations = listOf("CA", "PA", "TD%"),
+            professionalTerms = listOf("Tolkowsky 1919", "steep/deep", "fisheye leakage", "nailhead extinction"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("DiamondGrading", subtoolId = "subtool:proportions"),
+            parentFeatureId = "lab.diamond_grading",
+            relatedFeatureIds = listOf("lab.diamond_grading", "ref.cut_library", "history.cut_evolution"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.lgd_screening",
+            displayName = "Diamond Types & LGD Screening Workflow",
+            alternativeNames = listOf("Natural vs Lab-Grown Diamond Screening", "CVD & HPHT Screening"),
+            description = "Interactive Natural vs. HPHT vs. CVD screening disposition engine, 6 Diamond Types (IaA–IIb) & 6 screening instrument technology classes",
+            keywords = listOf("lgd", "lab grown diamond", "lab-grown", "cvd screening", "hpht screening", "type iia detector", "diamondview", "tatami strain", "si-v 737", "diamond screening"),
+            synonyms = listOf("natural vs lab grown diamond", "cvd vs hpht", "screen melee diamonds"),
+            abbreviations = listOf("LGD", "CVD", "HPHT", "FTIR", "PL"),
+            professionalTerms = listOf("Type IIa referral", "UV-transparent", "cuboctahedral", "columnar strain"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Tool("DiamondGrading", subtoolId = "subtool:screening"),
+            parentFeatureId = "lab.diamond_grading",
+            relatedFeatureIds = listOf("lab.diamond_grading", "lab.fancy_diamond", "lab.treatments_synthetics"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "lab.absorption_spectra",
             displayName = "Absorption Spectrum Atlas (400–700 nm)",
             alternativeNames = listOf("Spectroscope Reference", "Gem Absorption Lines", "Visible Spectrum Atlas"),
@@ -1254,6 +1298,29 @@ internal object UniversalSearchEngine {
                 score = 135,
                 reason = "Historical diamond cut lookup",
                 destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Diamond D-Z, Clarity, Proportions & LGD Screening intents (v0.8.1)
+        if (listOf("tolkowsky", "diamond proportion", "crown angle", "pavilion angle", "fisheye", "nailhead").any { norm.contains(it) }) {
+            out["lab.diamond_proportions"] = IntentHit(
+                score = 148,
+                reason = "Diamond cut proportions geometry intent",
+                destination = UniversalDestination.Tool("DiamondGrading", subtoolId = "subtool:proportions", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("cvd vs hpht", "hpht vs cvd", "lgd screening", "diamond screening", "lab grown diamond", "lab-grown diamond", "diamondview", "type iia screener").any { norm.contains(it) }) {
+            out["lab.lgd_screening"] = IntentHit(
+                score = 148,
+                reason = "Natural vs. lab-grown diamond screening intent",
+                destination = UniversalDestination.Tool("DiamondGrading", subtoolId = "subtool:screening", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("d-z", "d to z", "diamond clarity", "vvs1", "vvs2", "vs1", "vs2", "si1", "si2", "4cs").any { norm.contains(it) }) {
+            out["lab.diamond_grading"] = IntentHit(
+                score = 145,
+                reason = "Diamond D–Z color & clarity grading intent",
+                destination = UniversalDestination.Tool("DiamondGrading", prefillQuery = rawTrimmed),
             )
         }
 

@@ -48,11 +48,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     GemstoneEncyclopedia("Gemstone Encyclopedia & Comparison", "91 verified gemstone species & varieties with RI/SG/DR filtering, side-by-side separation & care advisor"),
     TreatmentsSynthetics("Treatments, Synthetics & Simulants", "AGTA/CIBJO enhancement code decoder, Emerald filler triage & Natural vs. Synthetic/Simulant separation"),
     OriginsPhenomena("Gemstone Origins & Optical Phenomena", "36 world deposits, geological comparison, Power of Provenance audit & 14 optical phenomena with diagrams"),
-    OpticsLab("Spectroscopy, UV & Refractometer Lab", "30 visible spectra (400–700 nm), 32 LWUV/SWUV profiles & interactive 1.30–1.81 gemological refractometer")
+    OpticsLab("Spectroscopy, UV & Refractometer Lab", "30 visible spectra (400–700 nm), 32 LWUV/SWUV profiles & interactive 1.30–1.81 gemological refractometer"),
+    DiamondGrading("Diamond Grading & Screening Lab", "D–Z color, FL–I3 clarity, live trigonometric cut proportions cross-section, Types IaA–IIb & LGD screening")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

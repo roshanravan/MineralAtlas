@@ -4,9 +4,9 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.0` Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer — **Closed & Community Beta (Build 34**, `versionCode = 34`, `versionName = "0.8.0"`)
+- **Current milestone:** `v0.8.1` Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion — **Closed & Community Beta (Build 35**, `versionCode = 35`, `versionName = "0.8.1"`)
 - **Active development agent:** Google Antigravity (proceeding autonomously through authorized sequence `v0.7.6` → `v0.8.2`; preserving all prior checkpoints and Draft PRs untouched)
-- **Current branch:** `ag/spectroscopy-uv-refractometer-v080` (stacked on `ag/origins-phenomena-v078` `9120163`, Draft PR #32)
+- **Current branch:** `ag/diamond-grading-screening-v081` (stacked on `ag/spectroscopy-uv-refractometer-v080` `f550f3d`, Draft PR #33)
 - **Previous stacked bases:** `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28 — untouched), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27 — untouched), `ag/universal-finder-v072` (`31d7540`, Draft PR #26 — untouched), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 
 ## Completed tasks (v0.7.3 Build 28 · v0.7.4 Build 29 · v0.7.5 Build 30)

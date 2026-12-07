@@ -454,6 +454,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                             goTo(Destination.Identify)
                         },
                     )
+                    Toolkit.DiamondGrading -> DiamondGradingScreen(
+                        initialQuery = value,
+                        onOpenFancyDiamondLab = { openTool(Toolkit.FancyDiamondLab) },
+                        onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
+                        onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

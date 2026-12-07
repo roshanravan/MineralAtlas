@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.1 Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion · Build 35
+
+- **Diamond Grading & Screening Lab (`DiamondGradingEngine.kt`, `DiamondGradingStore.kt`, `DiamondGradingScreen.kt`, `build_diamond_grading_dataset.py`):**
+  - Add KMP-ready GIA D–Z color (`23` grades / `5` groups), Clarity (`11` grades `FL–I3`, `5` factors, `14` characteristics), live trigonometric Round Brilliant cross-section proportions analyzer (`6` presets incl. Tolkowsky 1919 & historic OEC/OMC), `6` Diamond Types (`IaA–IIb`), `6` screening instrument classes, and interactive Natural vs. HPHT/CVD screening workflow.
+  - Bundle `app/src/main/assets/knowledge/diamond_grading_screening.json` (`18,073 B`) + Private `diamond_grading_screening.sqlite` (`94,208 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`53` features), and add `docs/RELEASE_0.8.1.md`.
+
 ## v0.8.0 Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer · Build 34
 
 - **Spectroscopy, UV & Refractometer Lab (`OpticsLabEngine.kt`, `OpticsLabStore.kt`, `OpticsLabScreen.kt`, `build_optics_lab_dataset.py`):**
