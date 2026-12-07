@@ -46,11 +46,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     KnowledgeMaps("Interactive Knowledge Maps", "12 structured interactive mind maps & timelines (748 searchable nodes) with canonical tool links"),
     TradeColorTerms("Gemstone Trade Color Terminology", "16 documented trade color terms (Pigeon's Blood, Royal Blue, Padparadscha, Paraíba), lab criteria & ethics"),
     GemstoneEncyclopedia("Gemstone Encyclopedia & Comparison", "91 verified gemstone species & varieties with RI/SG/DR filtering, side-by-side separation & care advisor"),
-    TreatmentsSynthetics("Treatments, Synthetics & Simulants", "AGTA/CIBJO enhancement code decoder, Emerald filler triage & Natural vs. Synthetic/Simulant separation")
+    TreatmentsSynthetics("Treatments, Synthetics & Simulants", "AGTA/CIBJO enhancement code decoder, Emerald filler triage & Natural vs. Synthetic/Simulant separation"),
+    OriginsPhenomena("Gemstone Origins & Optical Phenomena", "36 world deposits, geological comparison, Power of Provenance audit & 14 optical phenomena with diagrams")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.8 Gemstone Origins & Optical Phenomena · Build 33
+
+- **Gemstone Origins & Optical Phenomena (`OriginsPhenomenaEngine.kt`, `OriginsPhenomenaStore.kt`, `OriginsPhenomenaScreen.kt`, `build_origins_phenomena_dataset.py`):**
+  - Add KMP-ready origins, provenance & optical phenomena workspace covering `36` classic & modern deposits, `4` curated geological/inclusion comparison presets, `14` optical phenomena with Compose `Canvas` physics diagrams, and an `8`-step *Power of Provenance* paperwork audit checklist.
+  - Bundle `app/src/main/assets/knowledge/origins_phenomena.json` (`46,193 B`) + Private `origins_phenomena.sqlite` (`155,648 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`47` features), and add `docs/RELEASE_0.7.8.md`.
+
 ## v0.7.7 Treatments, Enhancement Codes, Natural, Synthetic & Simulants · Build 32
 
 - **Treatments, Enhancement Codes & Separation Assistant (`TreatmentsSyntheticsEngine.kt`, `TreatmentsSyntheticsStore.kt`, `TreatmentsSyntheticsScreen.kt`, `build_treatments_synthetics_dataset.py`):**

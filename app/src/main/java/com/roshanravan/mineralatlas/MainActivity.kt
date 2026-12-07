@@ -439,6 +439,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
                         onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
                     )
+                    Toolkit.OriginsPhenomena -> OriginsPhenomenaScreen(
+                        initialQuery = value,
+                        onOpenEncyclopedia = { gemId -> openTool(Toolkit.GemstoneEncyclopedia, gemId) },
+                        onOpenTradeColor = { term -> openTool(Toolkit.TradeColorTerms, term) },
+                        onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

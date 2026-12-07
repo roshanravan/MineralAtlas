@@ -35,7 +35,7 @@ Gemology presents the Atlas first, followed by Identification, Fancy Color Diamo
 | 0.7.5 | **Gemstone Trade Color Terminology Atlas** *(delivered & verified — Closed & Community Beta, Build 30)* |
 | 0.7.6 | **Comprehensive Gemstone Encyclopedia and Comparison** *(delivered & verified — Closed & Community Beta, Build 31; 91 gemstone profiles, 4-stone separation compare, Care Advisor & owner Ruby/Sapphire/Emerald checklists)* |
 | 0.7.7 | **Treatments, Enhancement Codes, Natural, Synthetic and Simulants** *(delivered & verified — Closed & Community Beta, Build 32; 18 AGTA/CIBJO codes, Emerald Filler triage, 14 synthetic/simulant profiles & Separation Assistant)* |
-| 0.7.8 | **Gemstone Origins and Optical Phenomena** *(preserved from prior `0.7.5`; incorporates owner's `Power-of-Provenance` framework)* |
+| 0.7.8 | **Gemstone Origins and Optical Phenomena** *(delivered & verified — Closed & Community Beta, Build 33; 36 world deposits, 4 deposit comparisons, 14 optical phenomena diagrams & Power of Provenance checklist)* |
 | 0.8.0 | **Absorption Spectrum Atlas, UV Fluorescence Atlas and Refractometer** *(preserved intact)* |
 | 0.8.1 | **Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types and Screening Expansion** *(preserved intact; integrates owner's LGD Screening & Grading Shift guides)* |
 | 0.8.2 | **Colored Gemstone Clarity, Cutting Quality and Inclusion Plotting** *(preserved intact)* |
