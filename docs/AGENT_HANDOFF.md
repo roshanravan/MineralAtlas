@@ -101,18 +101,19 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Physical-device & professional beta testing of **v0.8.4 Build 38** (cumulative release containing all capabilities through `v0.8.4`: `mineralatlas-0.8.4-build38-jewelry-design-atlas-private-debug.apk` for owner internal use; `mineralatlas-0.8.4-build38-community-beta-debug.apk` redistribution-cleared for manual upload to the Telegram community Releases topic).
+- Physical-device & professional beta testing of **v0.8.5 Build 39** (cumulative release containing all capabilities through `v0.8.5`: `MineralAtlas-v0.8.5-build39-private-scientific.apk` for owner internal use; `MineralAtlas-v0.8.5-build39-community-beta.apk` for manual upload to the Telegram community Releases topic).
 - Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
-- Independent rights clearance for the `26` embedded antique jewelry photographs inside the 2011 `Periods of vintage and estate Jewelry.pptx` (currently excluded from redistributable editions), plus licensing review of `jewelry-client-psychology-and-dealer-strategy` (`CC BY-NC 4.0`) and 13 unlicensed owner repositories prior to `v0.9.5` public Apache-2.0 release.
-- Await explicit owner approval before merging stacked Draft PRs (#21–#37), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
+- **Resource Acquisition & Content Separation Policy (Supersedes Standalone `v0.9.5` Licensing Audit):** Do NOT introduce a separate licensing audit milestone or delay scientific development for a blanket review of data-mined factual records. Continue scientific resource acquisition, extraction, normalization, and integration while maintaining source attribution, normal-workflow separation of restricted original materials from redistributable application assets, and targeted checks for directly reproduced third-party illustrations (e.g., the `26` embedded third-party photos from the 2011 PPTX kept out of redistributable editions), copyrighted passages, and proprietary datasets.
+- Await explicit owner approval before merging stacked Draft PRs (#21–#38), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
 
-## Verified test results (`ag/jewelry-design-settings-atlas-v084`, Build 38)
+## Verified test results (`ag/graph-and-unified-plotter-v085`, Build 39)
 
-- **Python unit tests (`tools/science` + `tools/release`):** `58 / 58` passed (`55` science + `3` release).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `120 / 120` passed across `30` suites (**178 / 178** combined).
+- **Python unit tests (`tools/science`):** `57 / 57` passed (including `test_cut_plotting_templates.py`: `2,297` total cuts, `2,270` plotting-compatible, `392` verified C+P pairs, `27` excluded, `12` maps / `748` nodes).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `128 / 128` passed (**185 / 185** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–38.
-- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/` and `.local/releases/v0.8.4-build38/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions, `redistribution_cleared = true`).
+- **GitHub Actions CI (Draft PR #38, Run `47756597385`):** `debug` = `success`, `dictionary-search` (cloud API 35 emulator) = `success`.
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–39.
+- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/`, `.local/releases/v0.8.4-build38/`, and `.local/releases/v0.8.5-build39/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions).
 
 ## Scientific resource dependencies and local environment
 
