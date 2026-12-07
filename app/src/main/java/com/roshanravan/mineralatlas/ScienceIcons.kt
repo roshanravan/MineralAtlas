@@ -32,6 +32,7 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.GemstoneEncyclopedia -> ScienceGlyph.Book
     Toolkit.TreatmentsSynthetics -> ScienceGlyph.Treatment
     Toolkit.OriginsPhenomena -> ScienceGlyph.Rays
+    Toolkit.OpticsLab -> ScienceGlyph.Spectrum
     Toolkit.Formula -> ScienceGlyph.Molecule
     Toolkit.Units -> ScienceGlyph.Convert
     Toolkit.Index -> ScienceGlyph.Lens

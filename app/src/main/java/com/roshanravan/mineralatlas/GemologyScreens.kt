@@ -67,6 +67,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Pearl, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.OpticsLab) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Spectroscopy, UV & Refractometer Lab", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("400–700 nm Absorption Spectrum Atlas, LWUV/SWUV Atlas & Interactive 1.30–1.81 Refractometer") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Spectrum, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.GemstoneEncyclopedia) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Gemstone Encyclopedia & Comparison", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("91 verified gemstone profiles · RI/SG/DR filter, 4-stone separation & bench care advisor") },

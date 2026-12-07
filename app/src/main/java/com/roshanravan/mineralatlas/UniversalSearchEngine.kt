@@ -549,6 +549,50 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "lab.absorption_spectra",
+            displayName = "Absorption Spectrum Atlas (400–700 nm)",
+            alternativeNames = listOf("Spectroscope Reference", "Gem Absorption Lines", "Visible Spectrum Atlas"),
+            description = "30 verified visible-light spectra with interactive Prism vs. Diffraction spectroscope bar, wavelength finder & side-by-side comparison",
+            keywords = listOf("spectrum", "spectra", "spectroscope", "absorption", "wavelength", "nm", "653.5", "450 nm", "415 nm", "594 nm", "694 nm", "437 nm", "650 nm dye", "didymium", "prism spectroscope"),
+            synonyms = listOf("search absorption line", "gemstone spectrum", "ruby spectrum", "zircon 653.5"),
+            abbreviations = listOf("nm", "Cr3+", "Fe2+", "U4+"),
+            professionalTerms = listOf("organ-pipe emission", "450 nm iron line", "437 nm jadeite", "didymium lines"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:spectra"),
+            relatedFeatureIds = listOf("lab.uv_fluorescence", "lab.refractometer", "ref.gemstone_encyclopedia"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.uv_fluorescence",
+            displayName = "UV Fluorescence Atlas (LWUV 365 / SWUV 254)",
+            alternativeNames = listOf("LWUV & SWUV Reference", "Luminescence & Phosphorescence Atlas"),
+            description = "32 diagnostic LWUV/SWUV & phosphorescence profiles contrasting Natural vs. Synthetic/Treated reactions (Ruby, Sapphire, Diamond, Benitoite, Jadeite, Emerald)",
+            keywords = listOf("uv", "fluorescence", "lwuv", "swuv", "365 nm", "254 nm", "phosphorescence", "chalky", "luminescence", "ultraviolet", "benitoite swuv"),
+            synonyms = listOf("uv lamp test", "chalky blue swuv", "diamond fluorescence", "type b jade uv"),
+            abbreviations = listOf("UV", "LWUV", "SWUV"),
+            professionalTerms = listOf("SWUV > LWUV", "iron quenching", "chalky blue-white", "porphyrin red"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:uv"),
+            parentFeatureId = "lab.absorption_spectra",
+            relatedFeatureIds = listOf("lab.absorption_spectra", "lab.treatments_synthetics"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.refractometer",
+            displayName = "Interactive Gemological Refractometer",
+            alternativeNames = listOf("Refractometer Trainer", "Shadow Edge & Optic Sign Analyzer"),
+            description = "Interactive 1.30–1.81 hemicylinder scale with polarizer 0°/90°, rotation optic-sign solver (SR / Uniaxial ± / Biaxial / Spot / OTL) & live gemstone matcher",
+            keywords = listOf("refractometer", "shadow edge", "optic sign", "uniaxial", "biaxial", "spot reading", "hemicylinder", "contact liquid", "otl"),
+            synonyms = listOf("read refractometer", "uniaxial negative", "uniaxial positive", "cabochon spot ri"),
+            abbreviations = listOf("RI", "DR", "OTL", "nω", "nε"),
+            professionalTerms = listOf("shadow edge motion", "contact liquid 1.81", "spot method", "optic sign"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:refractometer"),
+            parentFeatureId = "lab.absorption_spectra",
+            relatedFeatureIds = listOf("calc.birefringence", "calc.ri_lookup", "identify.gemology"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "ref.origins_atlas",
             displayName = "Gemstone Origins & Provenance Atlas",
             alternativeNames = listOf("World Gemstone Deposits", "Power of Provenance Checklist", "Origin Comparison"),
@@ -1210,6 +1254,29 @@ internal object UniversalSearchEngine {
                 score = 135,
                 reason = "Historical diamond cut lookup",
                 destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Absorption Spectrum, UV Fluorescence & Refractometer intents (v0.8.0)
+        if (Regex("""\b([4-6]\d{2}(?:\.\d)?|700)\s*nm\b""").containsMatchIn(norm) || listOf("spectrum", "spectroscope", "absorption line", "didymium", "653.5").any { norm.contains(it) }) {
+            out["lab.absorption_spectra"] = IntentHit(
+                score = 146,
+                reason = "Absorption spectrum wavelength lookup",
+                destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:spectra", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("lwuv", "swuv", "fluorescence", "phosphorescence", "chalky blue", "uv lamp", "365 nm", "254 nm").any { norm.contains(it) }) {
+            out["lab.uv_fluorescence"] = IntentHit(
+                score = 146,
+                reason = "UV fluorescence diagnostic intent",
+                destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:uv", prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("refractometer", "shadow edge", "spot reading", "uniaxial", "biaxial").any { norm.contains(it) }) {
+            out["lab.refractometer"] = IntentHit(
+                score = 146,
+                reason = "Interactive refractometer & optic sign intent",
+                destination = UniversalDestination.Tool("OpticsLab", subtoolId = "subtool:refractometer", prefillQuery = rawTrimmed),
             )
         }
 
