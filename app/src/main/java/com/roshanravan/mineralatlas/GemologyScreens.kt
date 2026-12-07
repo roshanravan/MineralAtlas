@@ -71,6 +71,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("D–Z scale, FL–I3 clarity, live trigonometric proportions profile & Natural/HPHT/CVD screening") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.ColoredStoneClarity) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Colored Stone Clarity, Cut & Plotter", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Type I/II/III clarity types (63 gems), windowing/extinction cut evaluator & interactive inclusion plotter") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Inclusion, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.PearlLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Pearl Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },

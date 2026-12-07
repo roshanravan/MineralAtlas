@@ -460,6 +460,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenCutLibrary = { cut -> openTool(Toolkit.CutLibrary, cut) },
                         onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
                     )
+                    Toolkit.ColoredStoneClarity -> ColoredStoneClarityScreen(
+                        initialQuery = value,
+                        onOpenCriticalAngle = { openTool(Toolkit.CriticalAngle) },
+                        onOpenWeightEstimator = { openTool(Toolkit.Carats) },
+                        onOpenEncyclopedia = { gem -> openTool(Toolkit.GemstoneEncyclopedia, gem) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

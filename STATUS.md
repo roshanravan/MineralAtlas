@@ -1,5 +1,13 @@
 # Development status
 
+## v0.8.2 Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting (Closed & Community Beta)
+
+Build 36 (`versionCode = 36`, `versionName = "0.8.2"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/colored-stone-clarity-plotting-v082` (descended from verified v0.8.1 Build 35 `35cd48f`, completing the authorized `v0.7.6` → `v0.8.2` sequence while preserving Builds 17–35 untouched).
+
+- **Colored Stone Clarity, Cutting Quality & Clean-Room Inclusion Plotter (`ColoredStoneClarityEngine.kt`, `ColoredStoneClarityStore.kt`, `ColoredStoneClarityScreen.kt`, `build_colored_stone_clarity_dataset.py`):**
+  - Built KMP-ready clarity/cutting/plotting engine and 3-tab Compose workspace (**Clarity Types**, **Cutting Quality**, **Inclusion Plotter**) powered by `assets/knowledge/colored_stone_clarity_plotting.json` (`8,854 B`) + Private `colored_stone_clarity_plotting.sqlite` (`61,440 B`, FTS4): GIA Type I/II/III clarity across `63` mapped gemstones, interactive face-up optical return simulator (windowing, extinction, pavilion bulge, symmetry, polish), 100% clean-room Crown/Pavilion interactive Canvas inclusion plotter (`8` outlines, `14` red/green standard symbols, offline save/load up to `30` plots, formatted copyable summary — zero GPL-2.0 code derived), and Universal Tool Finder integration (`56` implemented features).
+- **Verification:** `54` Python + `113` JVM (**167 / 167** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 185,184,227 B`, `Standard = 14,185,970 B`, `Community Beta = 17,161,474 B`), local release package `.local/releases/v0.8.2-build36/`. [v0.8.2 Release notes](docs/RELEASE_0.8.2.md)
+
 ## v0.8.1 Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion (Closed & Community Beta)
 
 Build 35 (`versionCode = 35`, `versionName = "0.8.1"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/diamond-grading-screening-v081` (descended from verified v0.8.0 Build 34 `f550f3d`, preserving Builds 17–34 untouched).
