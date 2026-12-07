@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.0 Unified Professional Examination Workbench & Library-Discovered Scientific Enhancements · Build 40
+
+- **Unified Professional Examination Workbench (`ExaminationWorkbenchEngine/Store/Exporter/Screen/Panels.kt`):**
+  - Add 6-tab offline multi-gemstone & multi-metal dossier environment supporting Trade Description Builder, linked Unified Inclusion Plots, textual observed purity stamps & signatures, construction/period assessment, component-level Condition/Damage/Repairs logs, user-supplied Provenance, local attachments, Cost & Value Worksheet (Markup vs. Gross Margin), printable multi-page PDF / Text / JSON Backup & Restore, and Universal Tool Finder integration (`81` registered features).
+- **Library-Discovered Scientific Improvements (`ScientificEnhancementsEngine.kt`, `analyze_scientific_library.py`):**
+  - Add Spectroscopy Unit & Raman Shift Converter (`nm`/`cm⁻¹`/`eV`/`THz` + 10 optical centers in `OpticsLab`), Fresnel Reflectance/Brewster Angle/Lapidary Minimum Pavilion Guide (`CriticalAngleTool`), Hydrostatic Water-Temperature (`15–30 °C`) & Heavy-Liquid Presets (`GravityTool`), Knoop Indentation Hardness (`MohsTool`), and Melee Diamond Sieve-Size quick reference (`ParcelTool`).
+  - Deliver persistent 12-state scientific library coverage analyzer (`43,923` live files verified vs. `32,307` indexed / `29,704` unique), [CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md](docs/CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md), [SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md](docs/SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md), [FEATURE_DISCOVERY_REPORT.md](docs/FEATURE_DISCOVERY_REPORT.md), and `docs/RELEASE_0.9.0.md`.
+
 ## v0.8.5 Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter · Build 39
 
 - **Interactive Knowledge Maps — Visual Graph Overhaul (`KnowledgeMapLayoutEngine.kt`, `KnowledgeMapScreen.kt`):**

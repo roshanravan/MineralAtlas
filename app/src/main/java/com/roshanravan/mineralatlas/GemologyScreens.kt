@@ -61,6 +61,11 @@ internal fun GemologyHome(
             ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.ExaminationWorkbench) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Professional Examination Workbench", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Multi-stone & multi-metal dossiers, condition/damage/repairs, provenance, photos, cost worksheet & PDF/JSON export") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.PreciousMetalsLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Precious Metals & Jeweler's Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("60 validated calculators: precious metals, bracelets, necklaces, earrings, rings, casting, plating & metallurgy") },
