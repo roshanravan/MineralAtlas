@@ -44,11 +44,12 @@ internal enum class Toolkit(val label: String, val description: String) {
     JewelryHistory("Jewelry History Atlas", "42 Western & global periods, timeline, comparison, historical diamond cut evolution & houses"),
     PeriodAssistant("Period Identification Assistant", "Evidence-based historical jewelry period, revival & composite examination assistant"),
     KnowledgeMaps("Interactive Knowledge Maps", "12 structured interactive mind maps & timelines (748 searchable nodes) with canonical tool links"),
-    TradeColorTerms("Gemstone Trade Color Terminology", "16 documented trade color terms (Pigeon's Blood, Royal Blue, Padparadscha, Paraíba), lab criteria & ethics")
+    TradeColorTerms("Gemstone Trade Color Terminology", "16 documented trade color terms (Pigeon's Blood, Royal Blue, Padparadscha, Paraíba), lab criteria & ethics"),
+    GemstoneEncyclopedia("Gemstone Encyclopedia & Comparison", "91 verified gemstone species & varieties with RI/SG/DR filtering, side-by-side separation & care advisor")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.FancyDiamondLab, Toolkit.PearlLab, Toolkit.GemstoneEncyclopedia, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

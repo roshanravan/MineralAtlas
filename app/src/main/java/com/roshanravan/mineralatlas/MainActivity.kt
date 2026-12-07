@@ -416,6 +416,23 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
                         onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
                     )
+                    Toolkit.GemstoneEncyclopedia -> GemstoneEncyclopediaScreen(
+                        initialQuery = value,
+                        onOpenIdentify = { color ->
+                            personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
+                            if (color.isNotBlank()) {
+                                transferredReading = Bundle().apply { putString(Diagnostic.Color.name, color) }
+                            }
+                            goTo(Destination.Identify)
+                        },
+                        onOpenWeight = { gem -> openTool(Toolkit.Carats, gem) },
+                        onOpenCalibrated = { gem -> openTool(Toolkit.Calibrated, gem) },
+                        onOpenTradeColor = { term -> openTool(Toolkit.TradeColorTerms, term) },
+                        onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
+                        onOpenPearlLab = { openTool(Toolkit.PearlLab) },
+                        onOpenFancyDiamondLab = { openTool(Toolkit.FancyDiamondLab) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)
