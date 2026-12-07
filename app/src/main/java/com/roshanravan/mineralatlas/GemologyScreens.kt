@@ -72,6 +72,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("91 verified gemstone profiles · RI/SG/DR filter, 4-stone separation & bench care advisor") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.TreatmentsSynthetics) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Treatments, Synthetics & Simulants", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("AGTA/CIBJO code decoder, Emerald fillers (Oil vs. Resin) & Natural/Synthetic separation") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Treatment, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.TradeColorTerms) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Gemstone Trade Color Terminology", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("Pigeon's Blood, Royal Blue, Padparadscha, Paraíba · Lab criteria, origin limits & ethics") },

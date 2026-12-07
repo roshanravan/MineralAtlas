@@ -433,6 +433,12 @@ private fun Atlas(repository: ScienceRepository, personal: PreferencesRepository
                         onOpenFancyDiamondLab = { openTool(Toolkit.FancyDiamondLab) },
                         onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
                     )
+                    Toolkit.TreatmentsSynthetics -> TreatmentsSyntheticsScreen(
+                        initialQuery = value,
+                        onOpenEncyclopedia = { gemId -> openTool(Toolkit.GemstoneEncyclopedia, gemId) },
+                        onOpenKnowledgeMap = { mapId -> openTool(Toolkit.KnowledgeMaps, mapId) },
+                        onOpenDictionary = { term -> openTool(Toolkit.Glossary, term) },
+                    )
                     Toolkit.Formula -> FormulaTool(value)
                     Toolkit.Units -> ConverterTool()
                     Toolkit.Index -> OpticalLookup(repository, value, ::open)

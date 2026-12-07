@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.7 Treatments, Enhancement Codes, Natural, Synthetic & Simulants · Build 32
+
+- **Treatments, Enhancement Codes & Separation Assistant (`TreatmentsSyntheticsEngine.kt`, `TreatmentsSyntheticsStore.kt`, `TreatmentsSyntheticsScreen.kt`, `build_treatments_synthetics_dataset.py`):**
+  - Add KMP-ready AGTA/CIBJO/LMHC enhancement code decoder & disclosure builder (`18` codes), `6`-tier Emerald Clarity-Filler Triage (*2025 Dealer Guide*), and clue-based Natural vs. Synthetic/Simulant Separation Assistant (`14` growth/simulant profiles, `24` clues, zero invented percentages, mandatory advanced-lab referral triggers).
+  - Bundle `app/src/main/assets/knowledge/treatments_synthetics.json` (`35,114 B`) + Private `treatments_synthetics.sqlite` (`147,456 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`45` features), and add `docs/RELEASE_0.7.7.md`.
+
 ## v0.7.6 Comprehensive Gemstone Encyclopedia & Comparison · Build 31
 
 - **Comprehensive Gemstone Encyclopedia & Comparison (`GemstoneEncyclopediaEngine.kt`, `GemstoneEncyclopediaStore.kt`, `GemstoneEncyclopediaScreen.kt`, `build_gemstone_encyclopedia_dataset.py`):**

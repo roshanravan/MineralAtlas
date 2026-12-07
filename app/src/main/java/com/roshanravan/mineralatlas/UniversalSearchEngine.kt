@@ -549,6 +549,35 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.PRIVATE_ENRICHED,
         ),
         RegisteredFeature(
+            id = "lab.treatments_synthetics",
+            displayName = "Treatments & Enhancement Codes",
+            alternativeNames = listOf("AGTA Enhancement Codes", "CIBJO Disclosure Builder", "Emerald Fillers Triage"),
+            description = "18 AGTA/CIBJO/LMHC enhancement codes, disclosure builder, Emerald oil vs. Opticon/ExCel filler triage & treatment care warnings",
+            keywords = listOf("treatment", "treatments", "enhancement", "agta code", "cibjo", "disclosure", "emerald oil", "cedarwood", "opticon", "excel", "permasafe", "lead glass", "beryllium diffusion", "hpht", "irradiation", "type b jade", "fracture filling"),
+            synonyms = listOf("emerald fillers", "oil vs resin", "decode enhancement code", "gemstone treatment disclosure"),
+            abbreviations = listOf("AGTA", "CIBJO", "LMHC", "CE", "HPHT", "F1", "F2", "F3"),
+            professionalTerms = listOf("flash effect", "lattice diffusion", "Special Care", "lead-glass composite"),
+            category = FeatureCategory.LABORATORY,
+            destination = UniversalDestination.Tool("TreatmentsSynthetics"),
+            relatedFeatureIds = listOf("lab.separation_assistant", "ref.gemstone_encyclopedia", "ref.trade_color_terms"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "lab.separation_assistant",
+            displayName = "Natural vs. Synthetic & Simulant Separation",
+            alternativeNames = listOf("Synthetic Separation Assistant", "Simulant & Doublet Identifier"),
+            description = "Evaluate curved striae, gas bubbles, flux veils, chevron zoning, doubling & UV clues across 14 synthetic growth processes & simulants",
+            keywords = listOf("synthetic", "simulant", "verneuil", "flame fusion", "flux", "hydrothermal", "czochralski", "cvd", "hpht diamond", "moissanite", "cubic zirconia", "doublet", "triplet", "curved striae", "gas bubbles", "nail head spicule"),
+            synonyms = listOf("natural vs synthetic", "spot fake gem", "synthetic ruby", "synthetic emerald", "garnet topped doublet"),
+            abbreviations = listOf("CVD", "HPHT", "GTD", "CZ", "ADR"),
+            professionalTerms = listOf("curved striae", "chevron zoning", "tabby extinction", "lizard-skin opal"),
+            category = FeatureCategory.IDENTIFICATION,
+            destination = UniversalDestination.Tool("TreatmentsSynthetics", subtoolId = "subtool:separation"),
+            parentFeatureId = "lab.treatments_synthetics",
+            relatedFeatureIds = listOf("lab.treatments_synthetics", "ref.gemstone_encyclopedia", "identify.gemology"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "ref.gemstone_encyclopedia",
             displayName = "Gemstone Encyclopedia & Comparison",
             alternativeNames = listOf("Gemstone Reference", "Compare Gemstones", "Gemstone Care Advisor"),
@@ -1152,6 +1181,23 @@ internal object UniversalSearchEngine {
                 score = 135,
                 reason = "Historical diamond cut lookup",
                 destination = UniversalDestination.Tool("CutLibrary", prefillQuery = rawTrimmed),
+            )
+        }
+
+        // Treatments, Enhancement Codes & Synthetic Separation intents (v0.7.7)
+        if (listOf("opticon", "cedarwood", "emerald filler", "emerald oil", "oil vs resin", "agta code", "enhancement code", "lead glass", "beryllium diffusion", "type b jade").any { norm.contains(it) }) {
+            val sub = if (listOf("opticon", "cedarwood", "emerald filler", "emerald oil", "oil vs resin").any { norm.contains(it) }) "subtool:emerald" else null
+            out["lab.treatments_synthetics"] = IntentHit(
+                score = 144,
+                reason = "Treatment & enhancement code intent",
+                destination = UniversalDestination.Tool("TreatmentsSynthetics", subtoolId = sub, prefillQuery = rawTrimmed),
+            )
+        }
+        if (listOf("curved striae", "flux veil", "chevron zoning", "nail head", "synthetic ruby", "synthetic sapphire", "synthetic emerald", "garnet topped doublet", "opal doublet", "tabby extinction", "natural vs synthetic").any { norm.contains(it) }) {
+            out["lab.separation_assistant"] = IntentHit(
+                score = 144,
+                reason = "Natural vs. synthetic/simulant separation intent",
+                destination = UniversalDestination.Tool("TreatmentsSynthetics", subtoolId = "subtool:separation", prefillQuery = rawTrimmed),
             )
         }
 

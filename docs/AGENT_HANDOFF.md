@@ -4,9 +4,9 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.7.6` Comprehensive Gemstone Encyclopedia & Comparison — **Closed & Community Beta (Build 31**, `versionCode = 31`, `versionName = "0.7.6"`)
+- **Current milestone:** `v0.7.7` Treatments, Enhancement Codes, Natural, Synthetic & Simulants — **Closed & Community Beta (Build 32**, `versionCode = 32`, `versionName = "0.7.7"`)
 - **Active development agent:** Google Antigravity (proceeding autonomously through authorized sequence `v0.7.6` → `v0.8.2`; preserving all prior checkpoints and Draft PRs untouched)
-- **Current branch:** `ag/gemstone-encyclopedia-v076` (stacked on `ag/trade-color-terms-v075` `85f99b6`, Draft PR #29)
+- **Current branch:** `ag/treatments-synthetics-v077` (stacked on `ag/gemstone-encyclopedia-v076` `555db9f`, Draft PR #30)
 - **Previous stacked bases:** `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28 — untouched), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27 — untouched), `ag/universal-finder-v072` (`31d7540`, Draft PR #26 — untouched), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25 — untouched), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24 — untouched), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23 — untouched), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22 — untouched), `codex/professional-laboratory-v054` (`2ad117b`, PR #21 — untouched)
 
 ## Completed tasks (v0.7.3 Build 28 · v0.7.4 Build 29 · v0.7.5 Build 30)
