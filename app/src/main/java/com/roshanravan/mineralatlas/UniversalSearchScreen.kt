@@ -28,6 +28,7 @@ private enum class UniversalFilterTab(val label: String) {
     Diamonds("Diamonds & Cuts"),
     Pearls("Pearls"),
     History("Jewelry History"),
+    Maps("Knowledge Maps"),
     Publications("Publications"),
 }
 
@@ -78,6 +79,7 @@ internal fun UniversalSearchScreen(
     val diamondLab = remember(context) { FancyDiamondStore.loadDataset(context) }
     val pearlLab = remember(context) { PearlStore.loadDataset(context) }
     val historyAtlas = remember(context) { JewelryHistoryStore.loadDataset(context) }
+    val knowledgeMaps = remember(context) { KnowledgeMapStore.loadDataset(context) }
     val portfolio = remember(context) { loadCreatorPortfolio(context) }
     val cutManifest by produceState<List<CutReference>>(emptyList(), context) {
         value = withContext(Dispatchers.IO) { runCatching { loadCutManifest(context) }.getOrDefault(emptyList()) }
@@ -143,6 +145,7 @@ internal fun UniversalSearchScreen(
                 UniversalFilterTab.Diamonds -> raw.filter { it.feature.id.startsWith("lab.fancy_diamond") || it.feature.id == "ref.cut_library" || it.feature.id == "history.cut_evolution" }
                 UniversalFilterTab.Pearls -> raw.filter { it.feature.id.startsWith("lab.pearl") }
                 UniversalFilterTab.History -> raw.filter { it.feature.category == FeatureCategory.JEWELRY_HISTORY }
+                UniversalFilterTab.Maps -> raw.filter { it.feature.category == FeatureCategory.KNOWLEDGE_MAPS }
                 UniversalFilterTab.Publications -> raw
                 else -> emptyList()
             }
@@ -230,6 +233,11 @@ internal fun UniversalSearchScreen(
                 add(Triple("Jewelry House · ${h.country}", h.name, "subtool:houses|${h.name}"))
             }
         }
+    }
+
+    val mapNodeHits = remember(text, knowledgeMaps, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Maps)) emptyList()
+        else KnowledgeMapEngine.searchAcrossMaps(knowledgeMaps, text, limit = 6)
     }
 
     val publicationHits = remember(text, portfolio, activeFilter) {
@@ -550,6 +558,26 @@ internal fun UniversalSearchScreen(
                 }
             }
 
+            // ── Interactive Knowledge Map Nodes ─────────────────────────────
+            if (mapNodeHits.isNotEmpty()) {
+                item { Text("Interactive Knowledge Maps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(mapNodeHits, key = { "kmap-${it.node.id}" }) { hit ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.KnowledgeMaps, "${hit.map.id}|${hit.node.label}")
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text("Knowledge Map · ${hit.map.category}") },
+                            headlineContent = { Text(hit.node.label) },
+                            supportingContent = { Text(hit.map.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        )
+                    }
+                }
+            }
+
             // ── Publications & Mind Maps ────────────────────────────────────
             if (publicationHits.isNotEmpty()) {
                 item { Text("Publications & mind maps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -570,7 +598,7 @@ internal fun UniversalSearchScreen(
             }
 
             val nothingFound = featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
-                pearlHits.isEmpty() && historyHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
+                pearlHits.isEmpty() && historyHits.isEmpty() && mapNodeHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
                 minerals.isEmpty() && publicationHits.isEmpty()
             if (nothingFound) {
                 item {

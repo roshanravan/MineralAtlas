@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.4 Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer · Build 29
+
+- **Jewelry Period Identification Assistant (`JewelryPeriodIdEngine.kt`, `JewelryPeriodIdScreen.kt`):**
+  - Add KMP-ready evidence-based historical jewelry examination assistant supporting multi-component / composite assembly observations (`Overall`, `Mounting`, `Stones & Cuts`, `Findings`, `Repairs`), chronological anachronism detection, revival alerts, missing-evidence reporting, and copyable summaries (**zero invented probability percentages**).
+- **Interactive Knowledge Map Explorer (`KnowledgeMapEngine.kt`, `KnowledgeMapStore.kt`, `KnowledgeMapScreen.kt`, `build_knowledge_maps_dataset.py`):**
+  - Convert all **12** verified original Mermaid mind maps & timelines (`748` nodes, `61` canonical links) authored by Farshid Roshanravan into redistribution-cleared `app/src/main/assets/knowledge/knowledge_maps.json` (`274,143 B`) and Private `knowledge_maps.sqlite` (`237,568 B`).
+  - Provide zoomable/pannable **Visual Graph** (`Canvas`) + collapsible **Tree & Outline** views, in-map search, offline bookmarks, lineage breadcrumbs, and direct canonical links into MineralAtlas tools.
+  - Wire both tools and all `748` knowledge map nodes into **Discover**, **Gemology**, **Tools**, and **Universal Tool Finder** (preserving 5 bottom navigation tabs) and add `docs/RELEASE_0.7.4.md`.
+
 ## v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution · Build 28
 
 - **Jewelry History Atlas (`JewelryHistoryEngine.kt`, `JewelryHistoryStore.kt`, `JewelryHistoryScreen.kt`):**

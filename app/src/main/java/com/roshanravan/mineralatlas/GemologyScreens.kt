@@ -72,6 +72,16 @@ internal fun GemologyHome(
                 supportingContent = { Text("42 Western & global eras, interactive timeline, comparison, cut evolution & houses") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) })
         }
+        OutlinedCard(onClick = { openTool(Toolkit.PeriodAssistant) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Jewelry Period Identification Assistant") },
+                supportingContent = { Text("Evidence-based antique period, revival & composite examination") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Lens, Modifier.size(28.dp)) })
+        }
+        OutlinedCard(onClick = { openTool(Toolkit.KnowledgeMaps) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Interactive Knowledge Maps") },
+                supportingContent = { Text("12 zoomable mind maps & timelines (748 nodes) linked to MineralAtlas tools") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(28.dp)) })
+        }
         OutlinedCard(onClick = { openTool(Toolkit.Glossary) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text(Toolkit.Glossary.label) },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(24.dp)) })

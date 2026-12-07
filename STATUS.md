@@ -1,5 +1,15 @@
 # Development status
 
+## v0.7.4 Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer (Closed & Community Beta)
+
+Build 29 (`versionCode = 29`, `versionName = "0.7.4"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/period-id-and-maps-v074` (descended from verified v0.7.3 Build 28 `11b1e5f`, preserving Builds 17–28 untouched).
+
+- **Jewelry Period Identification Assistant (`JewelryPeriodIdEngine.kt`, `JewelryPeriodIdScreen.kt`):**
+  - Component-level historical examination (`Overall`, `Mounting`, `Stones & Cuts`, `Clasps & Findings`, `Repairs/Alterations`) with transparent Supporting, Conflicting/Anachronism, Missing Evidence, Overlaps, Revival & Composite Assembly explanations (**zero invented probability percentages**).
+- **Interactive Knowledge Map Explorer (`KnowledgeMapEngine.kt`, `KnowledgeMapStore.kt`, `KnowledgeMapScreen.kt`, `build_knowledge_maps_dataset.py`):**
+  - Converts all **12** original Mermaid mind maps & timelines (`748` hierarchical nodes, `61` canonical MineralAtlas links) authored by Farshid Roshanravan into `assets/knowledge/knowledge_maps.json` (`274,143 B`) + Private `knowledge_maps.sqlite` (`237,568 B`), rendered with dual zoomable/pannable **Visual Graph** and collapsible **Tree & Outline** modes, offline bookmarks, and live Universal Tool Finder node search.
+- **Verification:** `42` Python + `93` JVM (**135 / 135** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 184,187,930 B`, `Standard = 13,447,289 B`, `Community Beta = 13,447,289 B`), local release package `.local/releases/v0.7.4-build29/`. [v0.7.4 Release notes](docs/RELEASE_0.7.4.md)
+
 ## v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution (Closed & Community Beta)
 
 Build 28 (`versionCode = 28`, `versionName = "0.7.3"`, status: **Closed & Community Beta**) is delivered on stacked branch `ag/jewelry-history-v073` (descended from verified v0.7.2 Build 27 `31d7540`, preserving Builds 17–27 untouched).
