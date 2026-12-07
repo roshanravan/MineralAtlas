@@ -4,10 +4,16 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Current state
 
-- **Current milestone:** `v0.8.5` Interactive Knowledge Maps Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter — **Closed & Community Beta (Build 39**, `versionCode = 39`, `versionName = "0.8.5"`) — completes Physical Device Feedback & Corrective Enhancement Addendum
-- **Active development agent:** Google Antigravity (stopped cleanly after `v0.8.5`; awaiting explicit owner approval before merging any Draft PRs, publishing externally, or starting `v0.9.0`)
-- **Current branch:** `ag/graph-and-unified-plotter-v085` (stacked on verified `ag/jewelry-design-settings-atlas-v084` `5697eea`, Draft PR #37)
-- **Previous stacked bases:** `ag/jewelry-design-settings-atlas-v084` (`5697eea`, Draft PR #37), `ag/precious-metals-jewelers-lab-v083` (`e513231`, Draft PR #36), `ag/colored-stone-clarity-plotting-v082` (`c01cf14`, Draft PR #35), `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
+- **Current milestone:** `v1.0.0` Stable Release Candidate (**Build 42**, `versionCode = 42`, `versionName = "1.0.0"`) — completes authorized continuous sequence `v0.9.0` → `v0.9.5` → `v1.0.0` RC
+- **Active development agent:** Google Antigravity (stopped cleanly after `v1.0.0` RC Build 42; awaiting explicit owner approval before merging any Draft PRs #21–#41, publishing externally, or starting post-`v1.0.0` work)
+- **Current branch:** `ag/stable-rc-v100` (stacked on verified `ag/public-release-prep-v095` `0b2a323`, Draft PR #40)
+- **Previous stacked bases:** `ag/public-release-prep-v095` (`0b2a323`, Draft PR #40), `ag/examination-workbench-v090` (`27c19d9`, Draft PR #39), `ag/graph-and-unified-plotter-v085` (`d409e4d`, Draft PR #38), `ag/jewelry-design-settings-atlas-v084` (`5697eea`, Draft PR #37), `ag/precious-metals-jewelers-lab-v083` (`e513231`, Draft PR #36), `ag/colored-stone-clarity-plotting-v082` (`c01cf14`, Draft PR #35), `ag/diamond-grading-screening-v081` (`35cd48f`, Draft PR #34), `ag/spectroscopy-uv-refractometer-v080` (`5d9679a`, Draft PR #33), `ag/origins-phenomena-v078` (`9120163`, Draft PR #32), `ag/treatments-synthetics-v077` (`7afe799`, Draft PR #31), `ag/gemstone-encyclopedia-v076` (`555db9f`, Draft PR #30), `ag/trade-color-terms-v075` (`85f99b6`, Draft PR #29), `ag/period-id-and-maps-v074` (`1c48f9c`, Draft PR #28), `ag/jewelry-history-v073` (`11b1e5f`, Draft PR #27), `ag/universal-finder-v072` (`31d7540`, Draft PR #26), `ag/pearl-lab-v071` (`ce48aa2`, Draft PR #25), `ag/fancy-diamond-lab-v070` (`8596693`, Draft PR #24), `ag/calibrated-reference-v061` (`f901ba4`, Draft PR #23), `ag/professional-core-v060` (`89ca3d5`, Draft PR #22), `codex/professional-laboratory-v054` (`2ad117b`, PR #21)
+
+## Completed tasks (v0.9.0 Build 40 · v0.9.5 Build 41 · v1.0.0 RC Build 42)
+
+- **v1.0.0 RC Build 42 (`ag/stable-rc-v100`, Draft PR #41):** Complete Android-first Stable Release Candidate (`35` tools & laboratories, `81` registered Universal Tool Finder features, `62` Python + `136` JVM = `198 / 198` tests passed, `lintDebug` `0` errors). APKs: Private `186,430,603 B`, Standard `15,246,549 B`, Community Beta `15,246,549 B`.
+- **v0.9.5 Build 41 (`ag/public-release-prep-v095`, `0b2a323`, Draft PR #40):** Public Release Preparation (`test_public_release_readiness.py`, `PublicReleaseReadinessTest.kt`, fixed 2 dangling `relatedFeatureIds`, added Settings Offline Backup & Restore for Dossiers & Inclusion Plots). APKs: Private `186,430,607 B`, Standard `15,246,549 B`, Community Beta `15,246,549 B`.
+- **v0.9.0 Build 40 (`ag/examination-workbench-v090`, `27c19d9`, Draft PR #39 — CI GREEN):** Unified Professional Examination, Description, Condition & Provenance Workbench (`ExaminationWorkbenchEngine/Store/Exporter/Screen/Panels.kt`) + Library-Discovered Scientific Enhancements (`ScientificEnhancementsEngine.kt`: Spectroscopy Units & Raman Shift, Fresnel/Brewster/Lapidary guide, Hydrostatic water-temp SG correction, Knoop hardness, Melee sieve table) + Persistent 12-State Scientific Library Analyzer (`analyze_scientific_library.py`) + Consolidated/Coverage/Feature Discovery reports. APKs: Private `186,430,607 B`, Standard `15,246,549 B`, Community Beta `15,246,549 B`.
 
 ## Completed tasks (v0.8.3 Build 37 · v0.8.4 Build 38 · v0.8.5 Build 39)
 
@@ -101,19 +107,18 @@ Authoritative governance lives in [AGENTS.md](../AGENTS.md), [ROADMAP.md](../ROA
 
 ## Outstanding tasks
 
-- Physical-device & professional beta testing of **v0.8.5 Build 39** (cumulative release containing all capabilities through `v0.8.5`: `MineralAtlas-v0.8.5-build39-private-scientific.apk` for owner internal use; `MineralAtlas-v0.8.5-build39-community-beta.apk` for manual upload to the Telegram community Releases topic).
+- Physical-device acceptance testing of **v1.0.0 Stable Release Candidate (Build 42)** (`.local/releases/v1.0.0-rc-build42/`: Private Scientific for owner internal use; Community Beta for manual Telegram Releases upload).
 - Add the owner's Telegram community invitation link into `ProjectContactConfig.telegramChannelUrl` once provided.
-- **Resource Acquisition & Content Separation Policy (Supersedes Standalone `v0.9.5` Licensing Audit):** Do NOT introduce a separate licensing audit milestone or delay scientific development for a blanket review of data-mined factual records. Continue scientific resource acquisition, extraction, normalization, and integration while maintaining source attribution, normal-workflow separation of restricted original materials from redistributable application assets, and targeted checks for directly reproduced third-party illustrations (e.g., the `26` embedded third-party photos from the 2011 PPTX kept out of redistributable editions), copyrighted passages, and proprietary datasets.
-- Await explicit owner approval before merging stacked Draft PRs (#21–#38), publishing externally, or starting **`v0.9.0` — Unified Professional Examination, Description, Condition & Provenance Workbench**.
+- Review [FEATURE_DISCOVERY_REPORT.md](FEATURE_DISCOVERY_REPORT.md) Tier 4–5 optional post-`v1.0.0` recommendations (Interference-Figure Atlas, Raman/FTIR Peak Lookup, Batch OCR pipeline for `60` scanned historical PDFs).
+- Await explicit owner approval before merging stacked Draft PRs (#21–#41), publishing externally, or starting post-`v1.0.0` phases.
 
-## Verified test results (`ag/graph-and-unified-plotter-v085`, Build 39)
+## Verified test results (`ag/stable-rc-v100`, Build 42)
 
-- **Python unit tests (`tools/science`):** `57 / 57` passed (including `test_cut_plotting_templates.py`: `2,297` total cuts, `2,270` plotting-compatible, `392` verified C+P pairs, `27` excluded, `12` maps / `748` nodes).
-- **Android JVM tests (`gradlew testDebugUnitTest`):** `128 / 128` passed (**185 / 185** combined).
+- **Python unit tests (`tools/science`):** `62 / 62` passed (including `test_public_release_readiness.py`, `test_scientific_library_analysis.py`, `test_cut_plotting_templates.py`).
+- **Android JVM tests (`gradlew testDebugUnitTest`):** `136 / 136` passed (**198 / 198** combined).
 - **Android Lint (`gradlew lintDebug`):** Passed (`0` errors).
-- **GitHub Actions CI (Draft PR #38, Run `47756597385`):** `debug` = `success`, `dictionary-search` (cloud API 35 emulator) = `success`.
-- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–39.
-- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/`, `.local/releases/v0.8.4-build38/`, and `.local/releases/v0.8.5-build39/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions).
+- **Signing certificate continuity (`apksigner verify --print-certs`):** SHA-256 `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` continuous across Builds 1–42.
+- **Audited Local Release Packages:** `.local/releases/v0.8.3-build37/` through `.local/releases/v1.0.0-rc-build42/` (all Standard & Community Beta APKs verified `0` private assets, `0` EPS, `0` network permissions).
 
 ## Scientific resource dependencies and local environment
 

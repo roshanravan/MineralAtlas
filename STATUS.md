@@ -1,5 +1,12 @@
 # Development status
 
+## v1.0.0 Stable Release Candidate (Build 42)
+
+Build 42 (`versionCode = 42`, `versionName = "1.0.0"`, status: **Stable Release Candidate**) is delivered on stacked branch `ag/stable-rc-v100` (descended from verified v0.9.5 Build 41 `0b2a323`, completing the authorized continuous sequence `v0.9.0` → `v0.9.5` → `v1.0.0` RC while preserving Builds 17–41 untouched; stopped cleanly awaiting explicit owner authorization before any PR merges or external publication).
+
+- **Complete Android-First Release Candidate:** Integrates all `35` MineralAtlas tools & laboratories (`81` Universal Tool Finder destinations), `11` verified public scientific JSON datasets, `14` Private Scientific SQLite databases, `2,297` vector diamond cut drawings (`2,270` plotting-compatible / `392` verified C+P pairs), `60` validated Jeweler's Lab calculators, `208` Design & Manufacturing profiles, `12` overhauled Visual Graph Knowledge Maps (`748` nodes), Unified Gemstone & Diamond Inclusion Plotter, Unified Professional Examination Workbench, library-discovered physics enhancements, and Settings Offline Backup & Restore.
+- **Verification:** `62` Python + `136` JVM (**198 / 198** passed), `lintDebug` (`0` errors), signing continuity (`2e2dc04c...2a5ed0c`), `0` network permissions, `0` EPS, strict asset isolation (`Private = 186,430,603 B`, `Standard = 15,246,549 B`, `Community Beta = 15,246,549 B`), local release package `.local/releases/v1.0.0-rc-build42/`. [v1.0.0 RC Release notes](docs/RELEASE_1.0.0_RC.md)
+
 ## v0.9.5 Public Release Preparation (Build 41)
 
 Build 41 (`versionCode = 41`, `versionName = "0.9.5"`, status: **Public Release Preparation**) is delivered on stacked branch `ag/public-release-prep-v095` (descended from verified v0.9.0 Build 40 `27c19d9`, preserving Builds 17–40 untouched).
