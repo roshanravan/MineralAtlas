@@ -86,6 +86,11 @@ internal fun GemologyHome(
                 supportingContent = { Text("Type I/II/III clarity types (63 gems), windowing/extinction cut evaluator & interactive inclusion plotter") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Inclusion, Modifier.size(32.dp)) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.InclusionPlotter) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Gemstone & Diamond Inclusion Plotter", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Unified Diamond, Colored Stone & Custom Crown/Pavilion plotter with 2,270 vector cut templates, freehand & PNG/SVG/PDF export") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Inclusion, Modifier.size(32.dp)) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.PearlLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Pearl Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID") },
