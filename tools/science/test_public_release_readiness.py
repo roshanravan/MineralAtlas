@@ -113,6 +113,39 @@ class PublicReleaseReadinessTest(unittest.TestCase):
         self.assertEqual(test_inv["summary"]["categoriesCovered"], 14)
         self.assertGreaterEqual(test_inv["summary"]["totalTestCases"], 100)
 
+    def test_english_only_standardization_and_zero_internal_dev_notices(self) -> None:
+        non_latin_re = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u0400-\u04FF\u0590-\u05FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]+")
+        banned_ui_phrases = (
+            "Persian /",
+            "English Deck",
+            "Vintage Deck",
+            "Bilingual EN/FA",
+            "Clean-Room Notice",
+            "v0.9.0 Ready",
+            "v0.9.0 Foundation",
+            "v0.8.2 plots are migrated",
+            "Redistribution-cleared offline build",
+            "Do NOT redistribute externally",
+            "pending licensing review",
+        )
+        for kt in sorted(KOTLIN_DIR.glob("*.kt")):
+            text = kt.read_text(encoding="utf-8")
+            self.assertIsNone(non_latin_re.search(text), f"Non-English script found in {kt.name}")
+            for phrase in banned_ui_phrases:
+                self.assertNotIn(phrase, text, f"Internal dev notice or legacy bilingual UI '{phrase}' found in {kt.name}")
+
+        # Verify public JSON datasets contain zero unintended non-Latin script
+        # (only 3 authentic historical hallmark symbols in jewelry_history.json are allowed)
+        allowed_historical_marks = {"۷۵۰", "足金", "ФАБЕРЖЕ"}
+        for p in sorted(KNOWLEDGE_DIR.glob("*.json")):
+            txt = p.read_text(encoding="utf-8")
+            found = set(non_latin_re.findall(txt))
+            if p.name == "jewelry_history.json":
+                unexpected = found - allowed_historical_marks
+                self.assertEqual(unexpected, set(), f"Unexpected non-English tokens in {p.name}: {unexpected}")
+            else:
+                self.assertEqual(found, set(), f"Unexpected non-English tokens in {p.name}: {found}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

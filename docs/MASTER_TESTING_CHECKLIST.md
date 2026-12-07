@@ -1,6 +1,6 @@
-# MineralAtlas — Master Physical-Device Testing Checklist (105 Cases)
+# MineralAtlas — Master Physical-Device Testing Checklist (108 Cases)
 
-**Version:** `v1.0.0-rc2` (Build 43) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
+**Version:** `v1.0.0-rc3` (Build 44) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
 
 > Tip: You can execute every single case below directly inside the app via **Settings → In-App Testing Assistant**, tap **Open Tool**, record Pass/Fail/Notes/Screenshots, and export TXT, CSV, JSON, or PDF offline.
 
@@ -11,7 +11,7 @@
 | `TC-INST-01` | P0 | Discover | Clean APK install & continuous signing upgrade | Standard / Community Beta / Private APK | Installs with zero signature conflict and preserves saved dossiers, plots, favorites, and pins. |
 | `TC-INST-02` | P0 | Discover | Branded splash & startup overlay timing | System / Dark / AMOLED | Shows MineralAtlas logo, 2009–2026 tagline, creator credits without creator photo on regular runs, fades smoothly. |
 | `TC-INST-03` | P0 | Discover | First-launch 5-step onboarding navigation | Steps 1 → 5 → Back → Get Started | All 5 slides render cleanly with progress bar, 2009 Pocket Minerals heritage, 6 workspaces, Telegram button, and exit to Discover. |
-| `TC-INST-04` | P0 | Discover | First-launch immediate Skip button & zero forced What's New | Tap 'Skip' on Slide 1 | Navigates directly to Discover with all 6 workspace tabs visible; What's New dialog does NOT interrupt fresh install. |
+| `TC-INST-04` | P0 | Discover | First-launch immediate Skip button & zero forced What's New | Tap 'Skip' on Step 1 | Navigates directly to Discover with all 6 workspace tabs visible; What's New dialog does NOT interrupt fresh install. |
 | `TC-INST-05` | P1 | Settings | What's New dialog manual launch & version highlights | v1.0.0-rc2 highlights | Displays v1.0.0-rc2 Build 43 changes cleanly and navigates to Help Center on tap. |
 | `TC-INST-06` | P0 | Discover | Airplane-mode 100% offline launch verification | Browse workspaces, tools, help & maps | 100% functional offline with zero spinners, error banners, or network prompts. |
 | `TC-INST-07` | P0 | About | Edition channel badge accuracy (Standard / Community Beta / Private) | Check About header card | Displays 'Version 1.0.0-rc2 (Build 43)' and exact installed edition string. |
@@ -145,7 +145,7 @@
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
-| `TC-DES-01` | P1 | Jewelry | Jewelry Styles Atlas (68 forms) & native 2011 Bilingual Vintage Deck | Toggle EN / FA slides | All 68 illustrated profiles and 25 bilingual presentation slides render cleanly offline. |
+| `TC-DES-01` | P0 | Jewelry | Jewelry Styles Atlas (68 forms) & Periods of Vintage & Estate Jewelry | Search 'Art Nouveau' and tap History Atlas link | All 68 illustrated profiles and 10 English historical sections render cleanly offline with zero language selectors or internal notices. |
 | `TC-DES-02` | P1 | Jewelry | Gemstone Setting Atlas (25 settings) & Bezel vs. Prong Comparison | Inspect retention, durability & resizing warnings | Clearly contrasts stone security, light exposure, wear points, and bench repair hazards. |
 | `TC-DES-03` | P1 | Jewelry | Surface Finishes (22), Plating (18), Chains (21), Clasps (24) & Enameling (30) | Tap linked Plating Calculator | All 208 profiles accessible with bench care warnings and working cross-tool links. |
 | `TC-DES-04` | P1 | Jewelry | Interactive Jewelry Anatomy (10 zoomable diagrams, 50 Dictionary hotspots) | Pinch zoom + tap hotspot 'Gallery' / 'Bearing Seat' | Smooth pinch-to-zoom and accurate Dictionary handoff for all 50 hotspots. |
@@ -166,7 +166,7 @@
 | `TC-WBK-06` | P0 | Jewelry | Export multi-page Examination Dossier PDF & Plain Text via Share | Export PDF and open in device PDF viewer | Clean readable multi-page PDF including metals, gemstones, condition, provenance, and 'NOT an official gemological laboratory certificate' disclaimer. |
 | `TC-WBK-07` | P2 | Jewelry | Workbench cross-tool launches (Identify, Plotter, Metals, Design, Period) | Plotter / Weight / Metals / Period | Each shortcut opens its canonical screen and Back restores the active dossier. |
 
-## 14. Backup, Privacy, Links, Themes & Accessibility (10 cases)
+## 14. Backup, Privacy, Links, Themes & Accessibility (11 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -180,4 +180,5 @@
 | `TC-UX-08` | P1 | Settings | Large OS font scaling (130%–150%) & accessibility touch targets | Check 6-tab bar, Onboarding, Calculators, Help Dialog | No overlapping buttons or unreachable controls; all pages scroll cleanly. |
 | `TC-UX-09` | P0 | Settings | In-App Testing Assistant filtering, direct tool launch & status persistence | Relaunch app and check progress | Statuses, actual results, notes, and tested build code (43) persist cleanly offline. |
 | `TC-UX-10` | P0 | Settings | In-App Testing Assistant Export (TXT, CSV, JSON, PDF) & privacy isolation | Inspect TXT, CSV, JSON, and PDF outputs | All 4 formats generate cleanly via FileProvider; explicit consent respected; strict zero leakage of private dossiers. |
+| `TC-UX-11` | P0 | Jewelry | English-Only Standardization & Zero Internal Development Notices | Verify zero Persian UI, zero clean-room / excluded-photo / .sqlite UI text | All screens use clean professional English with zero internal development notices while preserving scientific limitations and source attribution. |
 

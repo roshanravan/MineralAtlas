@@ -800,7 +800,7 @@ internal object FancyDiamondEngine {
             author = "MineralAtlas Scientific Core",
             publisher = "MineralAtlas",
             year = 2026,
-            notes = "Independently compiled standard nomenclature and diamond physics reference for Standard Edition. Install Private Scientific Edition for full G&G research studies, notable historic profiles, and detailed bibliographic tables.",
+            notes = "Independently compiled standard colored diamond nomenclature and defect physics reference.",
         )
         val hueEntries = listOf(
             Triple(1, "Red", "#B71C1C"),
@@ -937,7 +937,7 @@ internal object FancyDiamondEngine {
                     "Check facet junctions for coatings, naturals for radiation stains, and graining patterns.",
                     "Definitive origin requires FTIR, cryogenic UV-Vis, photoluminescence (PL), and fluorescence imaging.",
                     "MineralAtlas never determines natural vs. treated origin automatically.",
-                    "Install Private Scientific Edition for full treatment & screening monographs.", "public_core", "Public Core"),
+                    "Consult published gemological monographs and certified laboratory reports for full treatment and screening analyses.", "public_core", "Core Reference"),
             ),
             terminology = listOf(
                 DiamondTerminologyRecord("pub.tm.1", "Champagne / Cognac & Canary", "Commercial Trade Terms", "Brown / Intense-Vivid Yellow",

@@ -1,6 +1,6 @@
 {
   "schema": "mineralatlas.jewelry_design_atlas.v1",
-  "generatedUtc": "2026-12-07T04:37:16Z",
+  "generatedUtc": "2026-12-07T14:45:20Z",
   "sources": [
     {
       "id": "mccreight_2004",
@@ -45,8 +45,8 @@
       "tier": "public_domain_and_reference"
     },
     {
-      "id": "roshanravan_2011_pptx",
-      "title": "Periods of Vintage and Estate Jewelry (Original Educational Presentation, EN/FA)",
+      "id": "roshanravan_2011_reference",
+      "title": "Periods of Vintage & Estate Jewelry (Original Educational Reference)",
       "author": "Farshid Roshanravan",
       "year": "2011",
       "tier": "owner_original"
@@ -3717,277 +3717,116 @@
     }
   ],
   "ownerPresentation": {
-    "title": "Periods of Vintage and Estate Jewelry",
+    "title": "Periods of Vintage & Estate Jewelry",
     "author": "Farshid Roshanravan",
     "createdDate": "2011-03-06",
-    "sourceFilenames": [
-      "Periods of vintage and estate Jewelry.pptx",
-      "fa Periods of vintage and estate Jewelry.pptx"
-    ],
-    "embeddedMediaNote": "26 original embedded photographs are excluded from redistributable editions pending third-party image rights clearance; all original text, bilingual English/Persian slides, and educational organization authored by Farshid Roshanravan are preserved natively.",
+    "sourceFilenames": [],
+    "embeddedMediaNote": "Original educational reference authored by Farshid Roshanravan (2011), standardized in English with direct links to the Jewelry History Atlas.",
     "slides": [
       {
         "slideNumber": 1,
-        "englishParagraphs": [
-          "تاریخچه جواهرات آنتیک و قدیمی",
-          "فرشید روشن روان - گوهرشناس"
-        ],
-        "persianParagraphs": [
-          "تاریخچه جواهرات آنتیک و قدیمی",
-          "فرشید روشن روان - گوهرشناس"
+        "heading": "Overview: Antique, Vintage & Estate Jewelry Periods",
+        "dateRange": "1714–1960",
+        "historyPeriodTarget": "",
+        "paragraphs": [
+          "Authored by Farshid Roshanravan, Gemologist (March 6, 2011). Originally compiled as an educational guide to the history of antique and vintage jewelry.",
+          "Jewelry commonly described as antique, vintage, or estate reflects distinct historical eras, each characterized by its own aesthetic motifs, materials, gemstone cuts, and bench craftsmanship.",
+          "Principal recognized periods covered in this guide include Georgian, Early Victorian (Romantic), Mid-Victorian (Grand), Late Victorian (Aesthetic), Arts and Crafts, Art Nouveau, Edwardian, Art Deco, and Retro."
         ]
       },
       {
         "slideNumber": 2,
-        "englishParagraphs": [
-          "تعریف",
-          "جواهراتی که به آنتیک یا وینتیج Vintage معروف هستن در واقع معرف دوران مختلفی هستند. هر دوره طرح ها و مشخصات مربوط به خود را دارد.",
-          "دورانی مثل: جورجین Georgian ٬ اوایل ویکتورین Early Victorian٬ اواسط ویکتورین Mid-Victorian٬ اواخر ویکتورین Late Victorian ٬ هنر و صنایع دستی Arts and Crafts era٬ هنر نوواو Art Nouveau٬ ادواردین Edwardian٬ و هنر دکو و رترو Art Deco and Retro."
-        ],
-        "persianParagraphs": [
-          "تعریف",
-          "جواهراتی که به آنتیک یا وینتیج Vintage معروف هستن در واقع معرف دوران مختلفی هستند. هر دوره طرح ها و مشخصات مربوط به خود را دارد.",
-          "دورانی مثل: جورجین Georgian ٬ اوایل ویکتورین Early Victorian٬ اواسط ویکتورین Mid-Victorian٬ اواخر ویکتورین Late Victorian ٬ هنر و صنایع دستی Arts and Crafts era٬ هنر نوواو Art Nouveau٬ ادواردین Edwardian٬ و هنر دکو و رترو Art Deco and Retro."
+        "heading": "Georgian Jewelry",
+        "dateRange": "1714–1837",
+        "historyPeriodTarget": "Georgian",
+        "paragraphs": [
+          "Georgian-era jewelry was entirely hand-fabricated, making the workmanship and character of each surviving piece distinct. Authentic Georgian jewelry is exceedingly rare today.",
+          "Designs drew heavily from nature—especially leaves, floral sprays, and birds—and frequently incorporated precious gemstones mounted in closed-back or foil-backed settings.",
+          "Memento Mori mourning jewelry (Latin for 'remember you must die') was also prominent during this period, often incorporating solemn motifs such as skulls and coffins."
         ]
       },
       {
         "slideNumber": 3,
-        "englishParagraphs": [
-          "Georgian jewelry (1714-1837)",
-          "Georgian era jewelry is handmade, making the quality of each piece variable. Needless to say, Georgian jewelry  is very rare.",
-          "Often featuring nature-inspired designs such as leaves and birds, Georgian jewelry frequently includes precious stones. Memento Mori jewellery was also popular at the time (meaning 'remember you will  die') and was quite morbid, featuring skull motifs and coffins."
-        ],
-        "persianParagraphs": [
-          "جواهرات جورجینGeorgian jewelry (1714-1837)",
-          "جواهرات دوران جورجین کاملا دست ساز میباشد و کیفیت ساخت هر جواهر متفاوت میباشد٬ جواهرات این دوران به شدت کمیاب میباشد.",
-          "بیشتر طرح های این دوره از طبیعت و برگ و پرندگان الهام گرفته شده است.  جواهرات این دوره معمولا با سنگهای جواهر گرانبها همراه میباشد. جواهرات مربوط به سوگواری یا Memento Mori  نیز در این دوره بسیار باب و محبوب بوده است. در این گونه جواهرات از طرح های تابوت و جمجمه بسیار استفاده میشد."
+        "heading": "Early Victorian — Romantic Jewelry",
+        "dateRange": "1837–1855",
+        "historyPeriodTarget": "Early Victorian",
+        "paragraphs": [
+          "Continuing the Georgian appreciation for natural forms, Early Victorian (Romantic) jewelry featured intricate botanical and sentimental motifs delicately chased and engraved into gold.",
+          "Lockets worn at the neck and brooches were especially popular for daytime wear, while colored gemstones and diamonds were favored for formal evening attire."
         ]
       },
       {
         "slideNumber": 4,
-        "englishParagraphs": [
-          "Georgian"
-        ],
-        "persianParagraphs": [
-          "Georgian"
+        "heading": "Mid-Victorian — Grand Jewelry",
+        "dateRange": "1856–1880",
+        "historyPeriodTarget": "Mid-Victorian",
+        "paragraphs": [
+          "Because the Grand (Mid-Victorian) era coincided with Queen Victoria's mourning following the death of Prince Albert, many jewels featured solemn, stately silhouettes crafted with dark, weighty materials.",
+          "Jet, onyx, amethyst, and garnet appeared extensively in mourning and sentimental pieces. Simultaneously, jewelers expanded creative expression with vibrant shells, micromosaics, and colorful gemstone combinations."
         ]
       },
       {
         "slideNumber": 5,
-        "englishParagraphs": [
-          "Georgian"
-        ],
-        "persianParagraphs": [
-          "Georgian"
+        "heading": "Late Victorian — Aesthetic Jewelry",
+        "dateRange": "1885–1900",
+        "historyPeriodTarget": "Late Victorian",
+        "paragraphs": [
+          "During the Late Victorian (Aesthetic) period, jewelers emphasized diamonds alongside lighter, brighter colored gemstones such as sapphire, star sapphire, peridot, and spinel.",
+          "Celestial star and crescent designs, elaborate hat pins, and delicate feminine brooches enjoyed widespread fashion appeal. Some jewelry historians date the Aesthetic movement slightly earlier, from approximately 1875 to 1890."
         ]
       },
       {
         "slideNumber": 6,
-        "englishParagraphs": [
-          "Early Victorian, romantic jewelry (1837-1855)",
-          "Like jewelry of the Georgian era, early Victorian era jewelry features nature-inspired designs. Frequently, these designs would be delicately and intricately etched into gold. Lockets and brooches were popular everyday jewelry during the early Victorian era whereas colored gemstones and diamonds were worn during the evening."
-        ],
-        "persianParagraphs": [
-          "جواهرات رومانتیک اوایل دوره ویکتورینEarly Victorian (1837-1855)",
-          "طرح های جواهرات این دوره نیز همانند دوره جورجین از طبیعت الهام گرفته است. بیشتر این طرح ها به لطافت و بطور پیچیده در طلا استادانه نقش بسته است٬ قوطی های کوچکی که  به گردن میاویختند و سنجاق سینه در این دوران بسیار محبوب بوده است",
-          "انواع سنگ های رنگی و الماس در این دوران استفاده میشد."
+        "heading": "Arts and Crafts Jewelry",
+        "dateRange": "1894–1923",
+        "historyPeriodTarget": "Arts and Crafts",
+        "paragraphs": [
+          "In reaction against Industrial Revolution mass production, Arts and Crafts jewelers championed skilled hand-fabrication, visible artisan workmanship, and expressive bespoke design.",
+          "Pieces from this movement typically favored clean, unpretentious patterns set with colorful uncut or cabochon-cut gemstones rather than uniform industrial brilliance."
         ]
       },
       {
         "slideNumber": 7,
-        "englishParagraphs": [
-          "Early Victorian"
-        ],
-        "persianParagraphs": [
-          "Early Victorian"
+        "heading": "Art Nouveau Jewelry",
+        "dateRange": "1895–1915",
+        "historyPeriodTarget": "Art Nouveau",
+        "paragraphs": [
+          "Pioneered by René Jules Lalique in France and Louis Comfort Tiffany alongside master artisans in the United States, Art Nouveau celebrated organic natural motifs including flowers, blossoms, and butterflies.",
+          "Although most popular between roughly 1895 and World War I, the movement originated in Paris around 1875 and spread throughout the Western world. While its original commercial peak faded by the end of World War I, Art Nouveau continues to inspire contemporary jewelers and revivals.",
+          "Art Nouveau designs are defined by sinuous whiplash curves and romantic, dreamlike feminine figures with flowing hair transforming seamlessly into botanical, avian, or fairy-like forms.",
+          "Masterpieces of the era showcased intricate floral chasing, engraving, and luminous vitreous enameling; once simplified imitations were mass-produced, the original movement gradually declined."
         ]
       },
       {
         "slideNumber": 8,
-        "englishParagraphs": [
-          "Mid-Victorian, grand jewelry (1856-1880)",
-          "Because the Grand or Mid-Victorian era corresponded with the death of Queen Victoria’s husband, many jewelry pieces have solemn, grave designs. Known as mourning jewelry, the pieces feature heavy, dark stones.",
-          "Jet, onyx, amethyst, and garnet are frequently found in jewelry from this period. The jewelry also became especially creative during this period. More colorful designs were born featuring shells, mosaics and colorful gemstones."
-        ],
-        "persianParagraphs": [
-          "جواهرات با شکوه اواسط دوره ویکتورینMid-Victorian (1856-1880)",
-          "به علت آنکه دوران با شکوه اواسط ویکتورین با مرگ شوهر ملکه ویکتوریا برابر بود بیشتر جواهرات این دوره طرح های رسمی و یا سوگوارانه داشتند. این جواهرات سنگین وزن و دارای سنگ های تیره بودند.",
-          "سنگهای سیاه مانند اونیکس و یا آماتیس و گارنت در جواهرات این دوره بسیار استفاده میشد.",
-          "جواهرات این دوره بسیار خلاقانه میباشد مخصوصا در طرح های رنگی تر که از صدف و موزاییک و دیگر گوهر ها در آنها استفاده میشد."
+        "heading": "Edwardian Jewelry",
+        "dateRange": "1901–1915",
+        "historyPeriodTarget": "Edwardian",
+        "paragraphs": [
+          "Inaugurated following the death of Queen Victoria and the accession of King Edward VII, the Edwardian era prized refined elegance, lacy symmetry, and delicate craftsmanship.",
+          "Precious diamonds, emeralds, and rubies were featured prominently in light, intricate, and symmetrical mountings that showcased gemstones at their highest brilliance."
         ]
       },
       {
         "slideNumber": 9,
-        "englishParagraphs": [
-          "Mid-Victorian"
-        ],
-        "persianParagraphs": [
-          "Mid-Victorian"
+        "heading": "Art Deco Jewelry",
+        "dateRange": "1915–1935",
+        "historyPeriodTarget": "Art Deco",
+        "paragraphs": [
+          "Influenced by African, Egyptian, and Japanese aesthetics, Art Deco jewelry is renowned for bold geometric forms, crisp architectural lines, and vibrant color contrasts. Designers widely regard Art Deco as the signature style between the two world wars.",
+          "Enamel, Bakelite, celluloid, and gemstone doublets appeared more frequently than in earlier eras, alongside extensive diamond utilization and highly polished precious metals.",
+          "Long necklaces, chokers, amber and Murano glass beads, stacked bracelets, and polished metal fashion accessories—such as collectible Whiting & Davis mesh handbags—defined the look of the period.",
+          "Note (2011 Market Observation): High demand and diamond price increases contributed to notable appreciation in fine Art Deco estate jewelry at the time this guide was authored."
         ]
       },
       {
         "slideNumber": 10,
-        "englishParagraphs": [
-          "Late Victorian, aesthetic jewelry (1885-1900)",
-          "During the Late Victorian or Aesthetic period, jewelers used diamonds and feminine, bright gemstones such as sapphire, peridot, and spinel. Star and crescent designs as well as elaborate hat pins were also popular. Some scholars believe the aesthetic era began sooner, in 1875, and ended as early as 1890."
-        ],
-        "persianParagraphs": [
-          "جواهرات زیبای اواخر دوران ویکتورینLate Victorian (1885-1900)",
-          "در طی این دوران جواهرسازها بیشتر از الماس و طرح های زنانه استفاده میکردند. گوهرهای روشنتر مانند یاقوت و زبرجد و لعل٬ و انواع یاقوت های ستاره ای و اشکال حلالی شکل برای ساخت سنجاق کلاه٬ سنجاق سینه بسیار محبوب بوده بعضی از پژوهشگران عقیده دارند که این دوران بین ۱۸۷۵ الی ۱۸۹۰ بوده است."
-        ]
-      },
-      {
-        "slideNumber": 11,
-        "englishParagraphs": [
-          "Georgian Era"
-        ],
-        "persianParagraphs": [
-          "Georgian Era"
-        ]
-      },
-      {
-        "slideNumber": 12,
-        "englishParagraphs": [
-          "Arts and crafts jewelry (1894-1923)",
-          "Due to the Industrial Revolution, many jewelry designers rebelled during the Arts and Crafts movement, returning to intricate jewelry designs and handmade craftsmanship. It was common for jewelry of this era to be simple in pattern, made of colorful, uncut stones."
-        ],
-        "persianParagraphs": [
-          "جواهرات دوران هنر صنایع دستیArts and crafts jewelry (1894-1923)",
-          "به خاطر انقلاب صنعتی بسیار از طرح های جواهر این دوره متحرک بوده و  به دست استاد کاران ماهر و زبر دست ساخته میشد. سادگی طرح و رنگهای مختلف و سنگهای تراش نخورده  در این دوران بسیار معمول بوده."
-        ]
-      },
-      {
-        "slideNumber": 13,
-        "englishParagraphs": [
-          "Arts and crafts"
-        ],
-        "persianParagraphs": [
-          "Arts and crafts"
-        ]
-      },
-      {
-        "slideNumber": 14,
-        "englishParagraphs": [
-          "Art Nouveau jewelry (1895-1915)",
-          "Designed by Rene Jules Lalique in France and other jewelers in America, Art Nouveau jewelry features natural designs such as flowers and butterflies. Louis Comfort Tiffany made archetypal Art Nouveau pieces, and his pieces are highly sought after today.",
-          "Art Nouveau was a style popular from roughly 1895 until World War I. The movement actually began around 1875 in Paris and its influence went throughout the Western world. The movement eventually died out by the end of World War I, but has since continued to be revived throughout the contemporary ages.",
-          "Art Nouveau jewellery follows curves and naturalistic designs, especially depicting long-haired, sensual women sometimes turning into birdlike or flowerlike forms. Overall the Art Nouveau movement was a romantic one, of imaginary dreaminess, with long limbed ethereal beauties.",
-          "Magnificent floral and botanical forms often worked in enamel were inexpensive and became so popular once mass-produced, that the Art Nouveau style declined.",
-          "As an art movement today, the style is still admired and followed by new young jewellers."
-        ],
-        "persianParagraphs": [
-          "جواهرات دوران هنری نوواوArt Nouveau jewelry (1895-1915)",
-          "از طراحان مهم این دوره میتوان به جولز لالیک در فرانسه و دیگر استاد کاران آمریکایی اشاره کرد٬ طرح های این دوره نیز از طبیعت الهام گرفته میشد و استفاده از گل و پروانه بسیار معمول بوده٬ لوییس تیفانی یکی از طراحان دیگر این دوران بوده و شاهکارهای بسیاری خلق کرده است.",
-          "طرح های این دوره بین سالهای ۱۸۹۵ تا جنگ جهانی اول شروع شد ولی در واقع این طرح ها در ۱۸۷۵ در پاریس ابداع شد و سپس به غرب راه یافت. با پایان جنگ جهانی اول این طرح ها نیز محبوبیت خود را از دست داد ولی در طی دوران مختلف تا به امروز همچنان طرح های این دوران جسته گریخته ساخته میشود. طراحان این دوره از طرح های مدور و مخصوصا استفاده از زنان سکسی با موهای بلند که شبیه گل و یا پرنده و یا پری بودند بسیار باب بوده. بطور کلی شروع طرح های انی دوره بسیار رومانتیک و رویایی و زیبا بوده است.",
-          "شاهکار های این دوران طرحهای گلداری بوده که با قلم زنی و میناکاری به آنها شکوه و جلال بیشتری داده میشد. این طرح ها هنوز که هنوزه توسط بسیار از طراحان مدرن اجرا میشود."
-        ]
-      },
-      {
-        "slideNumber": 15,
-        "englishParagraphs": [
-          "Art Nouveau"
-        ],
-        "persianParagraphs": [
-          "Art Nouveau"
-        ]
-      },
-      {
-        "slideNumber": 16,
-        "englishParagraphs": [
-          "Art Nouveau"
-        ],
-        "persianParagraphs": [
-          "Art Nouveau"
-        ]
-      },
-      {
-        "slideNumber": 17,
-        "englishParagraphs": [
-          "Edwardian jewelry (1901-1915)",
-          "The Edwardian period was born when Queen Victoria died and her son Edward became king. During this period, expensive gemstones such as diamonds, emeralds and rubies and elaborate designs were the fashion."
-        ],
-        "persianParagraphs": [
-          "جواهرات دوران ادواردینEdwardian jewelry (1901-1915)",
-          "تولد این دوره وقتی بود که ملکه ویکتوریا دیده از جهان بست و پسر او ادوارد پادشاه شد. در طی این دوران گوهر های بسیار گرانبها همانند الماس٬ و زمرد و یاقوت همراه با طرح های نوین و متقارن استفاده میشد."
-        ]
-      },
-      {
-        "slideNumber": 18,
-        "englishParagraphs": [
-          "Edwardian"
-        ],
-        "persianParagraphs": [
-          "Edwardian"
-        ]
-      },
-      {
-        "slideNumber": 19,
-        "englishParagraphs": [
-          "Edwardian"
-        ],
-        "persianParagraphs": [
-          "Edwardian"
-        ]
-      },
-      {
-        "slideNumber": 20,
-        "englishParagraphs": [
-          "Art Deco jewelry (1915-1935)",
-          "Influenced by African, Egyptian and Japanese themes, Art Deco jewelry is famous for its geometric designs, sharp lines, and bright colors. Bakelite, celluloid, enamel and doublets were used more frequently than previous eras. Necklaces were long and bracelets were worn many at a time.",
-          "Amber and murano beads were worn as well as chokers. Highly polished metals were used for accessories, such as the collectible Whiting & Davis handbags.",
-          "Designers refer to the \"Deco\" era as the time between the two world wars.",
-          "Antique jewelry prices have risen greatly over the past year. This surge in price is due to the increase in cost of diamonds which has been almost 40%."
-        ],
-        "persianParagraphs": [
-          "جواهرات دوران هنری دکوArt Deco jewelry (1915-1935)",
-          "طرح های این دوره با الهام از طرح های آفریقا٬ مصر٬ و ژاپنی بوده و جواهرات این دوره به خاطر شکل های هندسی بسیار معروف هستند. خطهای تیز و رنگهای روشن ٬ مینا بیش از دوران های پیشین استفاده میشد. گردنبند ها بلندتر و دستبند بسیار مد بوده. کهربا و مهره های گرد برای گردن بند استفاده میشد٬ طلا های بسیار پولیش خورده نیز در طرح ها به کار میرفت. این دوران بین دو جنگ جهانی اول و دوم بوده٬ معمولا جواهرات آنتیک این دوره بسیار گرانبها میباشند. و این به خاطر استخراج زیاد الماس در این دوره و کاربرد آن در جواهرات میباشد."
-        ]
-      },
-      {
-        "slideNumber": 21,
-        "englishParagraphs": [
-          "Art Deco"
-        ],
-        "persianParagraphs": [
-          "Art Deco"
-        ]
-      },
-      {
-        "slideNumber": 22,
-        "englishParagraphs": [
-          "Art Deco"
-        ],
-        "persianParagraphs": [
-          "Art Deco"
-        ]
-      },
-      {
-        "slideNumber": 23,
-        "englishParagraphs": [
-          "Retro jewelry (1945-1960)",
-          "Inspired by Hollywood, Retro jewelry is colorful, bold and elaborate. Commonly worn were large cocktail rings, bracelets, watches, necklaces and charm bracelets."
-        ],
-        "persianParagraphs": [
-          "جواهرات دوران رتروRetro jewelry (1945-1960)",
-          "طرح های این دوره با الهام از هالیوود میباشد. جواهرات رنگی تر و استفاده از انگشترهای بزرگ بسیار باب بوده از دستبند ساعت٬ گردنبند و النگو نیز استفاده بسیاری میشد."
-        ]
-      },
-      {
-        "slideNumber": 24,
-        "englishParagraphs": [
-          "Retro"
-        ],
-        "persianParagraphs": [
-          "Retro"
-        ]
-      },
-      {
-        "slideNumber": 25,
-        "englishParagraphs": [
-          "Retro"
-        ],
-        "persianParagraphs": [
-          "Retro"
+        "heading": "Retro Jewelry",
+        "dateRange": "1945–1960",
+        "historyPeriodTarget": "Retro",
+        "paragraphs": [
+          "Inspired by Hollywood glamour, Retro jewelry embraced bold, sculptural, colorful, and dramatic proportions.",
+          "Signature pieces of the era included oversized cocktail rings, wide articulated bracelets, concealed bracelet watches, bold necklaces, bangles, and playful charm bracelets."
         ]
       }
     ]
@@ -4003,7 +3842,7 @@
     "enameling": 8,
     "anatomyDiagrams": 10,
     "anatomyHotspots": 50,
-    "ownerPresentationSlides": 25,
+    "ownerPresentationSlides": 10,
     "totalAtlasEntries": 208
   }
 }

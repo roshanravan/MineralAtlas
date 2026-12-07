@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-rc3 English-Only Content & Interface Standardization · Build 44
+
+- **English-Only Application Standardization:** Standardized all screens, datasets, Help Center guides, Onboarding, Practical Examples, Testing Assistant, Examination Workbench, and Universal Tool Finder in English (retaining 3 authentic historical hallmark notations `۷۵۰`, `足金`, `ФАБЕРЖЕ` inside English historical text).
+- **Periods of Vintage & Estate Jewelry (`JewelryDesignAtlas*`, `build_jewelry_design_atlas_dataset.py`):** Removed Persian/English deck language selectors, translated all Persian educational details into accurate professional English, replaced generic `Slide N` headings with 10 descriptive historical sections preserving Farshid Roshanravan's authorship (`2011-03-06`), search, and History Atlas links, and regenerated both `jewelry_design_atlas.json` and Private `jewelry_design_atlas.sqlite`.
+- **Clean User-Facing Interfaces:** Removed internal development, redistribution-clearance, excluded-photo, clean-room, internal `.sqlite` filename, and milestone-staging notices from normal UI screens while keeping scientific limitations and source attribution intact. Added automated English-only & clean-UI regression tests (`test_public_release_readiness.py`, `HelpAndTestingRegistryTest.kt`), `TC-UX-11` (`108` cases), `docs/ENGLISH_STANDARDIZATION_AUDIT_REPORT.md`, and `docs/RELEASE_1.0.0_RC3.md`.
+
 ## v1.0.0-rc2 Master Enhancement Release Candidate · Build 43
 
 - **Dedicated Jewelry Workspace & 6-Workspace Adaptive Navigation (`JewelryWorkspaceScreen.kt`, `PinnedTools.kt`, `AtlasPreferences.kt`, `MainActivity.kt`, `ScienceIcons.kt`):**

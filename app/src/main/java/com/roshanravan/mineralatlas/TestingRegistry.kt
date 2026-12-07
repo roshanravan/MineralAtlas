@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 43
+    const val CURRENT_BUILD = 44
 
     private fun tc(
         id: String,
@@ -139,10 +139,10 @@ internal object TestingRegistry {
             listOf("Open Replay Intro from Settings → Help & Guidance.", "Step through all 5 pages using Next and Back.", "Tap Get Started on page 5."),
             "All 5 slides render cleanly with progress bar, 2009 Pocket Minerals heritage, 6 workspaces, Telegram button, and exit to Discover.",
             "Guided Experience specification", "Zero clipping in portrait & landscape", "External Telegram link requires browser", TestPriority.P0, 43, 43),
-        tc("TC-INST-04", "First-launch immediate Skip button & zero forced What's New", TestCategory.InstallStartupOnboarding, "Discover", "guide.getting_started", "Fresh install → Slide 1",
-            "Verify Slide 1 shows immediate Skip and dismissing fresh onboarding does NOT pop up What's New.",
-            "Fresh app storage", "Tap 'Skip' on Slide 1",
-            listOf("Clear app data or install fresh.", "Tap 'Skip' immediately on Slide 1."),
+        tc("TC-INST-04", "First-launch immediate Skip button & zero forced What's New", TestCategory.InstallStartupOnboarding, "Discover", "guide.getting_started", "Fresh install → Step 1",
+            "Verify Step 1 shows immediate Skip and dismissing fresh onboarding does NOT pop up What's New.",
+            "Fresh app storage", "Tap 'Skip' on Step 1",
+            listOf("Clear app data or install fresh.", "Tap 'Skip' immediately on Step 1."),
             "Navigates directly to Discover with all 6 workspace tabs visible; What's New dialog does NOT interrupt fresh install.",
             "Upgrade-safe onboarding contract", "Discover interactive immediately after 1 tap", "Upgrade installs show What's New once", TestPriority.P0, 43, 43),
         tc("TC-INST-05", "What's New dialog manual launch & version highlights", TestCategory.InstallStartupOnboarding, "Settings", "help.center", "Settings → Help & Guidance → What's New",
@@ -540,7 +540,7 @@ internal object TestingRegistry {
             "Switch all 3 modes", "Round Brilliant Diamond → Emerald Cut Colored → Custom",
             listOf("Open Inclusion Plotter.", "Switch across Diamond, Colored Gemstone, and Custom modes.", "Verify Crown & Pavilion templates update cleanly."),
             "All 3 modes render sharp outlines with zero crash or stray symbols.",
-            "Unified clean-room plotting architecture", "Smooth mode switching", "Switching template asks/handles cleanly", TestPriority.P0, 39, 42, "InclusionPlotter"),
+            "Unified plotting architecture", "Smooth mode switching", "Switching template asks/handles cleanly", TestPriority.P0, 39, 44, "InclusionPlotter"),
         tc("TC-PLT-02", "Template picker (14 built-in public templates + 2,270 CutLibrary vectors in Private)", TestCategory.InclusionPlotter, "Gemology", "lab.inclusion_plotter", "Inclusion Plotter → Template Picker",
             "Verify searchable template picker, 392 verified C+P pairs (Private), and exclusion of 27 side/unclassified views.",
             "Search 'Emerald', 'Cushion', 'Old European'", "Select Crown + Pavilion pair",
@@ -570,7 +570,7 @@ internal object TestingRegistry {
             "Save 2 plots → Compare", "Plot A vs. Plot B",
             listOf("Save two distinct plots with metadata.", "Kill and relaunch app, reopen Saved Plots, and run Side-by-Side Compare."),
             "Both plots reload identically with all symbols/strokes intact and compare cleanly.",
-            "Local JSON persistence (v0.8.2 migration-safe)", "Zero data loss on restart", "Stored locally only", TestPriority.P0, 39, 42, "InclusionPlotter"),
+            "Local JSON persistence", "Zero data loss on restart", "Stored locally only", TestPriority.P0, 39, 44, "InclusionPlotter"),
         tc("TC-PLT-07", "Export Inclusion Plot to PNG, SVG & Printable PDF via Share", TestCategory.InclusionPlotter, "Gemology", "lab.inclusion_plotter", "Inclusion Plotter → Export → PNG / SVG / PDF",
             "Verify offline export of PNG, crisp vector SVG, and printable PDF with legend and practitioner disclaimer.",
             "Saved plot with ≥ 2 symbols", "Export PNG, SVG, and PDF",
@@ -635,12 +635,12 @@ internal object TestingRegistry {
             "ISO 8653 & metallurgy handbooks", "All conversions & 31 alloys load cleanly", "Zero hallmark image libraries by design", TestPriority.P1, 37, 43, "RingSize"),
 
         // ── 12. Jewelry Design, Settings, Anatomy, History, Period ID & Knowledge Maps (8 cases) ──
-        tc("TC-DES-01", "Jewelry Styles Atlas (68 forms) & native 2011 Bilingual Vintage Deck", TestCategory.JewelryDesignHistory, "Jewelry", "atlas.jewelry_styles", "Jewelry → Design, Settings & Anatomy Atlas",
-            "Verify 68 illustrated styles and Farshid Roshanravan's 25-slide bilingual EN/FA 2011 Vintage Presentation.",
-            "Search 'Lavalier', 'Toi et Moi'; open 2011 Deck", "Toggle EN / FA slides",
-            listOf("Open Jewelry Design Atlas → Styles.", "Search 'Lavalier' and 'Toi et Moi'.", "Open 2011 Vintage Deck and switch between English and Persian slides."),
-            "All 68 illustrated profiles and 25 bilingual presentation slides render cleanly offline.",
-            "Jewelry nomenclature & 2011 original deck", "Zero broken illustrations or RTL clipping", "Offline vector illustrations", TestPriority.P1, 38, 42, "JewelryDesignAtlas", "section:styles"),
+        tc("TC-DES-01", "Jewelry Styles Atlas (68 forms) & Periods of Vintage & Estate Jewelry", TestCategory.JewelryDesignHistory, "Jewelry", "atlas.jewelry_styles", "Jewelry → Design, Settings & Anatomy Atlas",
+            "Verify 68 illustrated styles and Farshid Roshanravan's English-only 'Periods of Vintage & Estate Jewelry' reference (10 descriptive sections).",
+            "Search 'Lavalier', 'Toi et Moi'; open Vintage & Estate tab", "Search 'Art Nouveau' and tap History Atlas link",
+            listOf("Open Jewelry Design Atlas → Styles.", "Search 'Lavalier' and 'Toi et Moi'.", "Open Vintage & Estate tab and confirm 10 English sections with descriptive headings, zero Persian text, zero language toggles, and working History Atlas links."),
+            "All 68 illustrated profiles and 10 English historical sections render cleanly offline with zero language selectors or internal notices.",
+            "Jewelry nomenclature & 2011 original reference", "Zero non-English text or raw Slide N headings", "Offline vector illustrations", TestPriority.P0, 38, 44, "JewelryDesignAtlas", "section:styles"),
         tc("TC-DES-02", "Gemstone Setting Atlas (25 settings) & Bezel vs. Prong Comparison", TestCategory.JewelryDesignHistory, "Jewelry", "atlas.gemstone_settings", "Design Atlas → Settings → Compare",
             "Verify side-by-side comparison of Bezel vs. Prong and Invisible/Tension repair warnings.",
             "Compare Bezel vs. Shared Prong", "Inspect retention, durability & resizing warnings",
@@ -672,7 +672,7 @@ internal object TestingRegistry {
             "Identifies Belle Époque/Edwardian consistency while flagging the modern clasp as probable later alteration—zero invented %.",
             "Component-level antique jewelry forensics", "Accurate candidate + anachronism warning", "Physical tool-mark microscopy still required", TestPriority.P0, 29, 42, "PeriodAssistant"),
         tc("TC-DES-07", "Interactive Knowledge Maps Visual Graph (density-independent legibility, auto-fit, pinch-zoom)", TestCategory.JewelryDesignHistory, "Jewelry", "maps.explorer", "Jewelry / Gemology → Interactive Knowledge Maps",
-            "Verify v0.8.5 Visual Graph overhaul: crisp labeled pills, centered auto-fit, Radial/Tree switch, search/jump, full-screen.",
+            "Verify Visual Graph overhaul: crisp labeled pills, centered auto-fit, Radial/Tree switch, search/jump, full-screen.",
             "Open 'Jewelry History Timeline' & 'Emerald Fillers'", "Pinch-zoom, tap branch collapse, Reset View, Full-Screen",
             listOf("Open Interactive Knowledge Maps.", "Verify graph opens centered and legible (NOT tiny dots in top-left!).", "Test Radial vs. Tree layout, pinch-zoom, search 'Art Deco', and Reset View."),
             "Graph fills canvas cleanly with crisp rounded pills, readable labels, smooth centroid zoom, and working canonical tool links.",
@@ -789,6 +789,12 @@ internal object TestingRegistry {
             listOf("Toggle 'Include device & build info' OFF and export TXT — verify device model omitted.", "Toggle ON and export TXT, CSV, JSON, and PDF.", "Verify zero Examination Workbench dossier/client strings appear in testing exports."),
             "All 4 formats generate cleanly via FileProvider; explicit consent respected; strict zero leakage of private dossiers.",
             "Privacy-isolated QA exporter", "All 4 formats valid + zero client-data leakage", "Never transmits automatically", TestPriority.P0, 43, 43, "TestingAssistant"),
+        tc("TC-UX-11", "English-Only Standardization & Zero Internal Development Notices", TestCategory.BackupPrivacyCommunityUx, "Jewelry", "atlas.jewelry_styles", "All 6 Workspaces, Vintage & Estate, Help, About & Feedback",
+            "Confirm English is the sole application language with zero language toggles, zero untranslated text, and zero internal dev/packaging notices.",
+            "Inspect Vintage & Estate, Colored Stone Clarity, Inclusion Plotter, Beta Feedback & About", "Verify zero Persian UI, zero clean-room / excluded-photo / .sqlite UI text",
+            listOf("Open Jewelry Design Atlas → Vintage & Estate tab and confirm English-only content and zero language selectors.", "Inspect Colored Stone Clarity, Inclusion Plotter, Examination Workbench PDF, Beta Feedback, and About screens."),
+            "All screens use clean professional English with zero internal development notices while preserving scientific limitations and source attribution.",
+            "English-Only Standardization directive", "Zero non-English UI or internal dev jargon", "Authentic international historical hallmark symbols in History Atlas retained where appropriate", TestPriority.P0, 44, 44, "JewelryDesignAtlas", "subtool:presentation"),
     )
 
     val byId: Map<String, ManualTestCase> = allCases.associateBy(ManualTestCase::id)

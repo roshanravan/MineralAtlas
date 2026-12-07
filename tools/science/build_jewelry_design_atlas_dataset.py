@@ -31,7 +31,7 @@ SOURCES = [
     {"id": "cibjo_ftc", "title": "CIBJO Precious Metals Blue Book & US FTC Jewelry Guides (16 CFR Part 23)", "author": "CIBJO / FTC", "year": "2018–2024", "tier": "international_standard"},
     {"id": "jmd_setting", "title": "Gemstone Setting & Bench Goldsmithing Reference Compilation", "author": "MineralAtlas Scientific Compilation", "year": "2026", "tier": "scientific_facts"},
     {"id": "enameling_refs", "title": "The Art of Fine Enameling / European Enamels (Cunynghame 1906, Public Domain)", "author": "Cunynghame / Warg", "year": "1906–2015", "tier": "public_domain_and_reference"},
-    {"id": "roshanravan_2011_pptx", "title": "Periods of Vintage and Estate Jewelry (Original Educational Presentation, EN/FA)", "author": "Farshid Roshanravan", "year": "2011", "tier": "owner_original"},
+    {"id": "roshanravan_2011_reference", "title": "Periods of Vintage & Estate Jewelry (Original Educational Reference)", "author": "Farshid Roshanravan", "year": "2011", "tier": "owner_original"},
 ]
 
 def entry(eid, section, subcat, name, alt, definition, traits, construction, history, inspection, related_calc="", related_period="", diagram_key="generic"):
@@ -409,38 +409,123 @@ ANATOMY_DIAGRAMS = [
 ]
 
 
-def load_owner_presentation() -> dict:
-    if STAGED_PPTX_JSON.is_file():
-        return json.loads(STAGED_PPTX_JSON.read_text(encoding="utf-8"))
-    return {
-        "schema": "mineralatlas.owner_presentation.v1",
-        "title": "Periods of Vintage and Estate Jewelry",
-        "author": "Farshid Roshanravan",
-        "createdDate": "2011-03-06",
-        "licensingNote": "Original text and educational structure authored by Farshid Roshanravan (2011). Embedded third-party slides media excluded from redistributable editions.",
-        "englishDeck": {"found": False, "slideCount": 0, "slides": []},
-        "persianDeck": {"found": False, "slideCount": 0, "slides": []},
-    }
+# Native English-only educational reference faithfully adapted & translated from
+# Farshid Roshanravan's original 2011 Vintage & Estate Jewelry educational material
+# (original bilingual source files remain preserved untouched outside app assets).
+VINTAGE_ESTATE_SECTIONS = [
+    {
+        "slideNumber": 1,
+        "heading": "Overview: Antique, Vintage & Estate Jewelry Periods",
+        "dateRange": "1714–1960",
+        "historyPeriodTarget": "",
+        "paragraphs": [
+            "Authored by Farshid Roshanravan, Gemologist (March 6, 2011). Originally compiled as an educational guide to the history of antique and vintage jewelry.",
+            "Jewelry commonly described as antique, vintage, or estate reflects distinct historical eras, each characterized by its own aesthetic motifs, materials, gemstone cuts, and bench craftsmanship.",
+            "Principal recognized periods covered in this guide include Georgian, Early Victorian (Romantic), Mid-Victorian (Grand), Late Victorian (Aesthetic), Arts and Crafts, Art Nouveau, Edwardian, Art Deco, and Retro.",
+        ],
+    },
+    {
+        "slideNumber": 2,
+        "heading": "Georgian Jewelry",
+        "dateRange": "1714–1837",
+        "historyPeriodTarget": "Georgian",
+        "paragraphs": [
+            "Georgian-era jewelry was entirely hand-fabricated, making the workmanship and character of each surviving piece distinct. Authentic Georgian jewelry is exceedingly rare today.",
+            "Designs drew heavily from nature—especially leaves, floral sprays, and birds—and frequently incorporated precious gemstones mounted in closed-back or foil-backed settings.",
+            "Memento Mori mourning jewelry (Latin for 'remember you must die') was also prominent during this period, often incorporating solemn motifs such as skulls and coffins.",
+        ],
+    },
+    {
+        "slideNumber": 3,
+        "heading": "Early Victorian — Romantic Jewelry",
+        "dateRange": "1837–1855",
+        "historyPeriodTarget": "Early Victorian",
+        "paragraphs": [
+            "Continuing the Georgian appreciation for natural forms, Early Victorian (Romantic) jewelry featured intricate botanical and sentimental motifs delicately chased and engraved into gold.",
+            "Lockets worn at the neck and brooches were especially popular for daytime wear, while colored gemstones and diamonds were favored for formal evening attire.",
+        ],
+    },
+    {
+        "slideNumber": 4,
+        "heading": "Mid-Victorian — Grand Jewelry",
+        "dateRange": "1856–1880",
+        "historyPeriodTarget": "Mid-Victorian",
+        "paragraphs": [
+            "Because the Grand (Mid-Victorian) era coincided with Queen Victoria's mourning following the death of Prince Albert, many jewels featured solemn, stately silhouettes crafted with dark, weighty materials.",
+            "Jet, onyx, amethyst, and garnet appeared extensively in mourning and sentimental pieces. Simultaneously, jewelers expanded creative expression with vibrant shells, micromosaics, and colorful gemstone combinations.",
+        ],
+    },
+    {
+        "slideNumber": 5,
+        "heading": "Late Victorian — Aesthetic Jewelry",
+        "dateRange": "1885–1900",
+        "historyPeriodTarget": "Late Victorian",
+        "paragraphs": [
+            "During the Late Victorian (Aesthetic) period, jewelers emphasized diamonds alongside lighter, brighter colored gemstones such as sapphire, star sapphire, peridot, and spinel.",
+            "Celestial star and crescent designs, elaborate hat pins, and delicate feminine brooches enjoyed widespread fashion appeal. Some jewelry historians date the Aesthetic movement slightly earlier, from approximately 1875 to 1890.",
+        ],
+    },
+    {
+        "slideNumber": 6,
+        "heading": "Arts and Crafts Jewelry",
+        "dateRange": "1894–1923",
+        "historyPeriodTarget": "Arts and Crafts",
+        "paragraphs": [
+            "In reaction against Industrial Revolution mass production, Arts and Crafts jewelers championed skilled hand-fabrication, visible artisan workmanship, and expressive bespoke design.",
+            "Pieces from this movement typically favored clean, unpretentious patterns set with colorful uncut or cabochon-cut gemstones rather than uniform industrial brilliance.",
+        ],
+    },
+    {
+        "slideNumber": 7,
+        "heading": "Art Nouveau Jewelry",
+        "dateRange": "1895–1915",
+        "historyPeriodTarget": "Art Nouveau",
+        "paragraphs": [
+            "Pioneered by René Jules Lalique in France and Louis Comfort Tiffany alongside master artisans in the United States, Art Nouveau celebrated organic natural motifs including flowers, blossoms, and butterflies.",
+            "Although most popular between roughly 1895 and World War I, the movement originated in Paris around 1875 and spread throughout the Western world. While its original commercial peak faded by the end of World War I, Art Nouveau continues to inspire contemporary jewelers and revivals.",
+            "Art Nouveau designs are defined by sinuous whiplash curves and romantic, dreamlike feminine figures with flowing hair transforming seamlessly into botanical, avian, or fairy-like forms.",
+            "Masterpieces of the era showcased intricate floral chasing, engraving, and luminous vitreous enameling; once simplified imitations were mass-produced, the original movement gradually declined.",
+        ],
+    },
+    {
+        "slideNumber": 8,
+        "heading": "Edwardian Jewelry",
+        "dateRange": "1901–1915",
+        "historyPeriodTarget": "Edwardian",
+        "paragraphs": [
+            "Inaugurated following the death of Queen Victoria and the accession of King Edward VII, the Edwardian era prized refined elegance, lacy symmetry, and delicate craftsmanship.",
+            "Precious diamonds, emeralds, and rubies were featured prominently in light, intricate, and symmetrical mountings that showcased gemstones at their highest brilliance.",
+        ],
+    },
+    {
+        "slideNumber": 9,
+        "heading": "Art Deco Jewelry",
+        "dateRange": "1915–1935",
+        "historyPeriodTarget": "Art Deco",
+        "paragraphs": [
+            "Influenced by African, Egyptian, and Japanese aesthetics, Art Deco jewelry is renowned for bold geometric forms, crisp architectural lines, and vibrant color contrasts. Designers widely regard Art Deco as the signature style between the two world wars.",
+            "Enamel, Bakelite, celluloid, and gemstone doublets appeared more frequently than in earlier eras, alongside extensive diamond utilization and highly polished precious metals.",
+            "Long necklaces, chokers, amber and Murano glass beads, stacked bracelets, and polished metal fashion accessories—such as collectible Whiting & Davis mesh handbags—defined the look of the period.",
+            "Note (2011 Market Observation): High demand and diamond price increases contributed to notable appreciation in fine Art Deco estate jewelry at the time this guide was authored.",
+        ],
+    },
+    {
+        "slideNumber": 10,
+        "heading": "Retro Jewelry",
+        "dateRange": "1945–1960",
+        "historyPeriodTarget": "Retro",
+        "paragraphs": [
+            "Inspired by Hollywood glamour, Retro jewelry embraced bold, sculptural, colorful, and dramatic proportions.",
+            "Signature pieces of the era included oversized cocktail rings, wide articulated bracelets, concealed bracelet watches, bold necklaces, bangles, and playful charm bracelets.",
+        ],
+    },
+]
 
 
 def build_datasets() -> None:
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    owner_pptx = load_owner_presentation()
     all_entries = STYLES + SETTINGS + FINISHES + PLATING_COATINGS + CHAINS + CLASPS + TECHNIQUES
-
-    # Compact bilingual slide summaries for native searchable in-app viewer (preserving exact original text)
-    en_slides = owner_pptx.get("englishDeck", {}).get("slides", [])
-    fa_slides = owner_pptx.get("persianDeck", {}).get("slides", [])
-    native_slides = []
-    max_slides = max(len(en_slides), len(fa_slides))
-    for i in range(max_slides):
-        en_p = en_slides[i]["paragraphs"] if i < len(en_slides) else []
-        fa_p = fa_slides[i]["paragraphs"] if i < len(fa_slides) else []
-        native_slides.append({
-            "slideNumber": i + 1,
-            "englishParagraphs": en_p,
-            "persianParagraphs": fa_p,
-        })
+    native_slides = VINTAGE_ESTATE_SECTIONS
 
     payload = {
         "schema": "mineralatlas.jewelry_design_atlas.v1",
@@ -449,14 +534,11 @@ def build_datasets() -> None:
         "entries": all_entries,
         "anatomyDiagrams": ANATOMY_DIAGRAMS,
         "ownerPresentation": {
-            "title": owner_pptx.get("title", "Periods of Vintage and Estate Jewelry"),
-            "author": owner_pptx.get("author", "Farshid Roshanravan"),
-            "createdDate": owner_pptx.get("createdDate", "2011-03-06"),
-            "sourceFilenames": [
-                "Periods of vintage and estate Jewelry.pptx",
-                "fa Periods of vintage and estate Jewelry.pptx",
-            ],
-            "embeddedMediaNote": "26 original embedded photographs are excluded from redistributable editions pending third-party image rights clearance; all original text, bilingual English/Persian slides, and educational organization authored by Farshid Roshanravan are preserved natively.",
+            "title": "Periods of Vintage & Estate Jewelry",
+            "author": "Farshid Roshanravan",
+            "createdDate": "2011-03-06",
+            "sourceFilenames": [],
+            "embeddedMediaNote": "Original educational reference authored by Farshid Roshanravan (2011), standardized in English with direct links to the Jewelry History Atlas.",
             "slides": native_slides,
         },
         "counts": {
@@ -490,7 +572,7 @@ def build_datasets() -> None:
         CREATE TABLE sources (id TEXT PRIMARY KEY, title TEXT, author TEXT, year TEXT, tier TEXT);
         CREATE TABLE entries (id TEXT PRIMARY KEY, section TEXT, sub_category TEXT, name TEXT, payload_json TEXT);
         CREATE TABLE anatomy_diagrams (id TEXT PRIMARY KEY, title TEXT, category TEXT, hotspot_count INTEGER, payload_json TEXT);
-        CREATE TABLE owner_slides (slide_number INTEGER PRIMARY KEY, en_text TEXT, fa_text TEXT);
+        CREATE TABLE owner_slides (slide_number INTEGER PRIMARY KEY, heading TEXT, date_range TEXT, en_text TEXT);
         CREATE VIRTUAL TABLE jewelry_design_fts USING fts4(kind, section, title, body);
         """
     )
@@ -506,10 +588,9 @@ def build_datasets() -> None:
         hs_text = " ".join(f"{h['label']} {h['term']} {h['function']}" for h in d["hotspots"])
         cur.execute("INSERT INTO jewelry_design_fts VALUES (?, ?, ?, ?)", ("anatomy", d["category"], d["title"], f"{d['description']} {hs_text}"))
     for s in native_slides:
-        en_txt = " ".join(s["englishParagraphs"])
-        fa_txt = " ".join(s["persianParagraphs"])
-        cur.execute("INSERT INTO owner_slides VALUES (?, ?, ?)", (s["slideNumber"], en_txt, fa_txt))
-        cur.execute("INSERT INTO jewelry_design_fts VALUES (?, ?, ?, ?)", ("presentation", "Owner 2011 Presentation", f"Slide {s['slideNumber']}", f"{en_txt} {fa_txt}"))
+        en_txt = " ".join(s["paragraphs"])
+        cur.execute("INSERT INTO owner_slides VALUES (?, ?, ?, ?)", (s["slideNumber"], s["heading"], s["dateRange"], en_txt))
+        cur.execute("INSERT INTO jewelry_design_fts VALUES (?, ?, ?, ?)", ("reference", "Periods of Vintage & Estate Jewelry", s["heading"], f"{s['dateRange']} {en_txt}"))
     con.commit()
     con.close()
 

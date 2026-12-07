@@ -37,7 +37,7 @@ private enum class DesignAtlasTab(val label: String) {
     Browse("Atlas (208)"),
     CompareSettings("Compare Settings"),
     Anatomy("Interactive Anatomy"),
-    OwnerDeck("Vintage Deck (2011)"),
+    OwnerDeck("Vintage & Estate"),
     DescriptionBuilder("Description Builder"),
 }
 
@@ -87,7 +87,7 @@ internal fun JewelryDesignAtlasScreen(
             q.startsWith("subtool:compare_settings") || (q.contains("bezel") && q.contains("prong")) -> {
                 activeTab = DesignAtlasTab.CompareSettings
             }
-            q.startsWith("subtool:presentation") || listOf("2011 presentation", "vintage deck", "pptx", "estate jewelry presentation").any { q.contains(it) } -> {
+            q.startsWith("subtool:presentation") || listOf("2011 presentation", "vintage deck", "vintage & estate", "periods of vintage", "estate jewelry presentation").any { q.contains(it) } -> {
                 activeTab = DesignAtlasTab.OwnerDeck
             }
             else -> {
@@ -546,13 +546,16 @@ private fun OwnerPresentationTab(
     deck: OwnerPresentationDeck,
     onOpenHistoryPeriod: (String) -> Unit,
 ) {
-    var showPersian by rememberSaveable { mutableStateOf(false) }
-    var slideQuery by rememberSaveable { mutableStateOf("") }
-    val filteredSlides = remember(deck, slideQuery, showPersian) {
-        val q = slideQuery.trim().lowercase()
+    var sectionQuery by rememberSaveable { mutableStateOf("") }
+    val filteredSections = remember(deck, sectionQuery) {
+        val q = sectionQuery.trim().lowercase()
         deck.slides.filter { s ->
-            val lines = if (showPersian) s.persianParagraphs else s.englishParagraphs
-            lines.isNotEmpty() && (q.isBlank() || lines.any { it.lowercase().contains(q) })
+            s.paragraphs.isNotEmpty() && (
+                q.isBlank() ||
+                    s.heading.lowercase().contains(q) ||
+                    s.dateRange.lowercase().contains(q) ||
+                    s.paragraphs.any { it.lowercase().contains(q) }
+                )
         }
     }
 
@@ -564,39 +567,44 @@ private fun OwnerPresentationTab(
         item {
             ElevatedCard(Modifier.fillMaxWidth(), colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(deck.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text("Original Author: ${deck.author} · Created: ${deck.createdDate} · ${deck.slides.size} Slides (EN / FA)", style = MaterialTheme.typography.labelMedium)
-                    Text(deck.embeddedMediaNote, style = MaterialTheme.typography.bodySmall)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = !showPersian, onClick = { showPersian = false }, label = { Text("English Deck") })
-                        FilterChip(selected = showPersian, onClick = { showPersian = true }, label = { Text("Persian / فارسی") })
+                    Text(deck.title.ifBlank { "Periods of Vintage & Estate Jewelry" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Authored by ${deck.author} · ${deck.createdDate} · ${deck.slides.size} Historical Sections", style = MaterialTheme.typography.labelMedium)
+                    if (deck.embeddedMediaNote.isNotBlank()) {
+                        Text(deck.embeddedMediaNote, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
         }
         item {
             OutlinedTextField(
-                value = slideQuery,
-                onValueChange = { slideQuery = it },
-                label = { Text("Search slides (Georgian, Victorian, Art Nouveau, Edwardian, Art Deco, Retro...)") },
+                value = sectionQuery,
+                onValueChange = { sectionQuery = it },
+                label = { Text("Search periods (Georgian, Victorian, Art Nouveau, Edwardian, Art Deco, Retro...)") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        items(filteredSlides, key = { it.slideNumber }) { slide ->
-            val lines = if (showPersian) slide.persianParagraphs else slide.englishParagraphs
-            val joined = lines.joinToString("\n")
-            val matchedPeriod = listOf("Georgian", "Early Victorian", "Mid-Victorian", "Late Victorian", "Arts and Crafts", "Art Nouveau", "Edwardian", "Art Deco", "Retro")
-                .firstOrNull { joined.contains(it, ignoreCase = true) }
+        items(filteredSections, key = { it.slideNumber }) { section ->
+            val periodTarget = section.historyPeriodTarget.ifBlank {
+                val joined = "${section.heading}\n${section.paragraphs.joinToString("\n")}"
+                listOf("Georgian", "Early Victorian", "Mid-Victorian", "Late Victorian", "Arts and Crafts", "Art Nouveau", "Edwardian", "Art Deco", "Retro")
+                    .firstOrNull { joined.contains(it, ignoreCase = true) }
+                    .orEmpty()
+            }
             OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("Slide ${slide.slideNumber}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-                        if (matchedPeriod != null) {
-                            TextButton(onClick = { onOpenHistoryPeriod(matchedPeriod) }) { Text("Open $matchedPeriod in History Atlas") }
+                        Column(Modifier.weight(1f)) {
+                            Text(section.heading, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                            if (section.dateRange.isNotBlank()) {
+                                Text(section.dateRange, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        if (periodTarget.isNotBlank()) {
+                            TextButton(onClick = { onOpenHistoryPeriod(periodTarget) }) { Text("History Atlas") }
                         }
                     }
-                    lines.forEach { p ->
+                    section.paragraphs.forEach { p ->
                         Text(p, style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -668,7 +676,7 @@ private fun DescriptionBuilderTab(
         item {
             ElevatedCard(Modifier.fillMaxWidth(), colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("Professional Jewelry Description Builder (v0.9.0 Foundation)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text("Professional Jewelry Description Builder", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text("Separates Observed, Measured, Estimated, Reported & Independently Verified details. Never auto-asserts authenticity, origin, age, or treatment status.", style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -777,7 +785,7 @@ private fun DescriptionBuilderTab(
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Saved Offline Descriptions (${savedRecords.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     if (savedRecords.isEmpty()) {
-                        Text("No saved descriptions yet. Records saved here are reusable by the upcoming v0.9.0 Examination Workbench.", style = MaterialTheme.typography.bodySmall)
+                        Text("No saved descriptions yet. Save structured descriptions here or use the Examination Workbench for full multi-stone dossiers.", style = MaterialTheme.typography.bodySmall)
                     } else {
                         savedRecords.forEach { r ->
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {

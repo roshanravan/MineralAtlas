@@ -31,11 +31,20 @@ class JewelryDesignAtlasDatasetTest(unittest.TestCase):
         self.assertGreaterEqual(counts["anatomyHotspots"], 50)
         self.assertEqual(counts["totalAtlasEntries"], len(data["entries"]))
 
-        # Verify Farshid Roshanravan's 2011 presentation metadata preserved cleanly
+        # Verify Farshid Roshanravan's 2011 educational reference is 100% English with descriptive headings
         pres = data["ownerPresentation"]
+        self.assertEqual(pres["title"], "Periods of Vintage & Estate Jewelry")
         self.assertEqual(pres["author"], "Farshid Roshanravan")
         self.assertEqual(pres["createdDate"], "2011-03-06")
-        self.assertIn("excluded", pres["embeddedMediaNote"].lower())
+        self.assertNotIn("excluded", pres["embeddedMediaNote"].lower())
+        self.assertNotIn("redistributable", pres["embeddedMediaNote"].lower())
+        self.assertEqual(len(pres["slides"]), 10)
+        for sec in pres["slides"]:
+            self.assertTrue(sec["heading"].strip(), "Every section must have a descriptive heading")
+            self.assertTrue(sec["paragraphs"], f"Section {sec['heading']} must have English paragraphs")
+            self.assertNotIn("persianParagraphs", sec)
+            combined = sec["heading"] + " " + " ".join(sec["paragraphs"])
+            self.assertFalse(any("\u0600" <= ch <= "\u06FF" for ch in combined), f"Found non-English Arabic/Persian script in {sec['heading']}")
 
     def test_private_sqlite_fts4(self) -> None:
         if not PRIVATE_SQLITE.is_file():

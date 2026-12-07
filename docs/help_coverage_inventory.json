@@ -1,7 +1,7 @@
 {
   "schema": "mineralatlas-help-coverage-v1",
-  "version": "1.0.0-rc2",
-  "buildCode": 43,
+  "version": "1.0.0-rc3",
+  "buildCode": 44,
   "summary": {
     "totalRegisteredFeatures": 83,
     "directlyCoveredFeatures": 83,

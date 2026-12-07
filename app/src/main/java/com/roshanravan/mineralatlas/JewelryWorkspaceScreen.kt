@@ -197,8 +197,8 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
                 "subtool:cuts",
             ),
             JewelryWorkspaceItem(
-                "2011 Vintage & Estate Jewelry Deck (Bilingual EN/FA)",
-                "Original 25-slide presentation by Farshid Roshanravan natively searchable offline",
+                "Periods of Vintage & Estate Jewelry",
+                "Original 2011 educational reference by Farshid Roshanravan covering 9 historical jewelry eras",
                 ScienceGlyph.Book,
                 Toolkit.JewelryDesignAtlas,
                 "subtool:presentation",
