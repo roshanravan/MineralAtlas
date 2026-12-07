@@ -12,12 +12,15 @@ internal object ProjectIdentity {
     const val CREATOR_NAME = "Farshid Roshanravan"
     const val CREATOR_ROLE = "Founder & Creator of MineralAtlas"
     const val CREATOR_STARTUP_ROLES = "Gemologist · Appraiser · Author"
+    const val CREATOR_IDENTITY_LINE = "Gemologist · Appraiser · Author · Independent Developer"
+    const val CREATOR_PERSONAL_TAGLINE = "Jewelry by Profession, Geek by Passion."
     const val CREATOR_FULL_ROLES = "Gemologist · Appraiser · Diamond & Gemstone Dealer · Independent Author & Researcher"
     const val AFFILIATION = "Owner of Rayan Gems Inc."
     const val LOCATION = "New York, USA"
     const val ORIGIN_LINE = "Originally Pocket Minerals"
     const val TIMELINE_LINE = "Established 2009 · Reimagined 2026"
     const val TAGLINE = "Bridging gemological science, professional experience and technological innovation."
+    const val SUPPORT_DESCRIPTION = "MineralAtlas is completely free and developed independently. If you find it useful, you can optionally support its ongoing development by buying the creator a coffee. Supporting is completely voluntary and does not unlock exclusive features."
     const val IDENTITY_NOTE = "Independent Scientific Software"
     const val DEVELOPMENT_STATUS = "Closed Beta"
     const val GITHUB_PROFILE_URL = "https://github.com/roshanravan"
@@ -60,16 +63,22 @@ internal object ProjectIdentity {
 }
 
 /**
- * Centralized project contact configuration.
- * Owner explicitly confirmed and authorized roshanravan@gmail.com for v0.7.0 Build 25+.
+ * Single source of truth for official MineralAtlas links, community channels,
+ * and optional voluntary creator support. Never embeds API tokens, payment SDKs,
+ * analytics, or tracking parameters.
  */
 internal object ProjectContactConfig {
     val confirmedEmail: String? = "roshanravan@gmail.com"
+    val githubProfileUrl: String = "https://github.com/roshanravan"
+    val mineralAtlasRepoUrl: String = "https://github.com/roshanravan/MineralAtlas"
     /**
-     * Optional invited Telegram Community Beta channel URL.
-     * Kept null until explicitly confirmed by the project owner; never embeds tokens or secrets.
+     * Kept false while the MineralAtlas repository remains private so general users
+     * are not directed to a 404/private repository page.
      */
-    val telegramChannelUrl: String? = null
+    val isRepositoryPublic: Boolean = false
+    val telegramChannelUrl: String? = "https://roshanravan.url.lol/mineralatlas"
+    val koFiUrl: String = "https://ko-fi.com/roshanravan"
+    val koFiUsername: String = "roshanravan"
     val contactCategories = listOf(
         "General inquiries",
         "Technical support",

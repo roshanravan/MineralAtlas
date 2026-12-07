@@ -4,49 +4,46 @@
 
 *Bridging gemological science, professional experience and technological innovation.*
 
-MineralAtlas is an independent, offline-first scientific reference and professional gemological toolkit for Android (API 26+). Founded and created by **Farshid Roshanravan** (Owner of Rayan Gems Inc., New York, USA), MineralAtlas is the modern evolution of **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
+MineralAtlas is an independent, 100% offline-first scientific reference and professional workstation for Android (API 26+). Founded and created by **Farshid Roshanravan** (*Gemologist · Appraiser · Author · Independent Developer* — Owner of Rayan Gems Inc., New York, USA — *"Jewelry by Profession, Geek by Passion."*), MineralAtlas is the modern evolution of **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
 
-- **Current Status:** `v0.6.1` Professional Calibrated Gemstone Reference & Interface Refinement (**Closed Beta** — private development)
-- **Key Documentation:** [v0.6.1 Release Notes](docs/RELEASE_0.6.1.md) · [Calibrated Research Report](docs/CALIBRATED_GEMSTONE_RESEARCH.md) · [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md) · [Scientific Toolkit](docs/TOOLKIT.md) · [Weight Estimator & Sources](docs/WEIGHT_ESTIMATOR.md) · [Diamond Cut Graphics](docs/CUT_GRAPHICS_MANIFEST.md)
+- **Current Milestone:** `v1.0.0-rc2` (Build 43) — Dedicated Jewelry Workspace, Guided Help System, Official Community Integration & In-App Testing Assistant
+- **Offline Privacy Guarantee:** Zero Android network permissions (`INTERNET` / `ACCESS_NETWORK_STATE`), zero telemetry, zero ads, zero paywalls, zero cloud lock-in.
+- **Official Community (Telegram):** [Join MineralAtlas Community](https://roshanravan.url.lol/mineralatlas)
+- **Creator & Publications:** [github.com/roshanravan](https://github.com/roshanravan) · `roshanravan@gmail.com`
+- **Optional Voluntary Support:** MineralAtlas is completely free and developed independently. If you find it useful, you may optionally [Buy Me a Coffee on Ko-fi](https://ko-fi.com/roshanravan) (strictly voluntary; unlocks zero exclusive features).
 
-## Build and test
+## Six Purpose-Built Workspaces
 
-Use JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and the Gradle wrapper. Set `ANDROID_HOME` to your SDK directory or use Android Studio's local SDK configuration.
+1. **Discover** — Universal Tool Finder (natural-language intent, typo tolerance, `"How do I ...?"` help search), Collection/Favorites, recently viewed minerals, and curated highlights.
+2. **Explore** — Offline Mineral Encyclopedia with crystallographic, chemical, and property filtering plus Molar Mass, Mohs/Knoop, Periodic Table, and Crystal Systems.
+3. **Identify** — Quick, Gemology, and Mineralogy diagnostic identification engine with Strict/Flexible matching and cross-tool RI/SG handoffs.
+4. **Gemology** — Fancy Color Diamond Lab (27-hue wheel), Diamond D–Z/Clarity/Proportions/LGD Screening, Pearl Lab (7 Value Factors, 19-hue wheel, weight & strands), Optics/Spectra/UV/Refractometer/Raman Lab, 91-Gemstone Encyclopedia & 4-stone Comparison, Treatments/Synthetics, Origins/Phenomena, Trade Color Terminology, Colored Stone Clarity, Unified Inclusion Plotter (PNG/SVG/PDF), and Gem & Mineral Dictionary.
+5. **Jewelry** — Dedicated 6-category workspace uniting Precious Metals & Metallurgy (31 alloys), 60 validated Jeweler's Calculators (alloys, rings, bangles, necklaces, earrings, casting, Faraday plating), Jewelry Design/Settings/Finishes/Chains/Clasps/Enameling/Anatomy Atlas (208 profiles + 10 zoomable diagrams + 2011 Bilingual Deck), Jewelry History (42 global/Western eras, 14 houses), Period Identification Assistant, 12 overhauled Interactive Knowledge Maps (748 nodes), and Unified Professional Examination Workbench (multi-stone/metal dossiers, condition, provenance, cost worksheet & PDF/JSON export).
+6. **Tools** — Complete grouped catalog of all 38 calculators, laboratories, references, the 22-category Offline Help Center, and the 14-category In-App Testing Assistant.
+
+## Key Documentation
+
+- [Release Notes v1.0.0-rc2 (Build 43)](docs/RELEASE_1.0.0_RC2.md) · [Release Readiness Report](docs/RELEASE_READINESS_REPORT.md)
+- [MineralAtlas User Guide](docs/MINERALATLAS_USER_GUIDE.md) · [Help System Architecture](docs/HELP_SYSTEM_ARCHITECTURE.md) · [Help Coverage Report](docs/HELP_COVERAGE_REPORT.md)
+- [Jewelry Workspace Architecture](docs/JEWELRY_WORKSPACE_ARCHITECTURE.md) · [Professional Workbench Architecture](docs/PROFESSIONAL_WORKBENCH_ARCHITECTURE.md)
+- [Physical-Device Testing Guide](docs/PHYSICAL_DEVICE_TESTING_GUIDE.md) · [Master Testing Checklist (105 Cases)](docs/MASTER_TESTING_CHECKLIST.md) · [Feature Test Coverage Report](docs/FEATURE_TEST_COVERAGE_REPORT.md)
+- [Consolidated Feature Inventory](docs/CONSOLIDATED_FEATURE_INVENTORY.md) · [Scientific Validation Report](docs/SCIENTIFIC_VALIDATION_REPORT.md) · [Scientific Extraction Status](docs/SCIENTIFIC_EXTRACTION_STATUS.md)
+- [Community Outreach & Distribution Notes](docs/COMMUNITY_OUTREACH.md) · [Closed Beta Testing Guide](docs/CLOSED_BETA_TESTING_GUIDE.md)
+- [Roadmap](ROADMAP.md) · [Gemology Roadmap](docs/GEMOLOGY_ROADMAP.md) · [Status](STATUS.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [License](LICENSE)
+
+## Build and Automated Verification
+
+Use JDK 17, Android SDK Platform 36, Build Tools 35.0.0, Python 3.13, and the Gradle wrapper:
 
 ```powershell
-.\gradlew.bat assembleDebug testDebugUnitTest lintDebug
-python -m pip install -r tools/science/requirements.txt
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --max-workers=2
 python -m unittest discover -s tools/science -v
-python tools/science/build_foundation.py
 ```
 
-On Linux and macOS use `./gradlew`. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. CI follows this asset-free build path and exercises the pipeline against synthetic records and images.
+### Three-Edition APK Build Discipline
 
-## Private local build
+1. **Standard Edition (public/asset-free):** `.\gradlew.bat :app:clean :app:assembleDebug`
+2. **Community Beta Edition (redistribution-cleared, zero private assets):** `.\gradlew.bat :app:clean :app:assembleDebug -PeditionChannel=community-beta`
+3. **Private Scientific Edition (owner local only, never redistributed):** `.\gradlew.bat :app:clean :app:assembleDebug -PprivateAssets=.local/private-v02`
 
-Use Python 3.13 and the pinned Pillow dependency. The audited workspace has the legacy input files at the project root and JPEGs under `MINdata/`. Adjust the input paths if your copies are under `legacy/`. Use a fresh ignored directory below `.local/` for each import. Keep the report outside the asset directory.
-
-```powershell
-New-Item -ItemType Directory -Force .local/artifacts
-.\gradlew.bat assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.5.0-debug.apk
-python tools/science/pipeline.py minerals.sqlite --photos MINdata --text . --output .local/private-v02/science.sqlite --report .local/audit-v02.json
-python tools/science/private_photos.py .local/private-v02 MINdata --include-originals
-.\gradlew.bat '-PprivateAssets=.local/private-v02' assembleDebug
-Copy-Item app/build/outputs/apk/debug/app-debug.apk .local/artifacts/mineralatlas-0.5.0-private-debug.apk
-.\gradlew.bat assembleDebug
-```
-
-The private APK embeds the migrated database, thumbnails and readable original-resolution photographs. Keep that APK local. The optional Gradle property includes the data in the debug variant only.
-
-- [Database architecture](docs/ARCHITECTURE.md)
-- [Legacy data audit](docs/DATABASE_AUDIT.md)
-- [Scientific presentation review](docs/SCIENTIFIC_REVIEW.md)
-- [Identification methodology and acceptance checklist](docs/IDENTIFICATION.md)
-- [Closed Beta testing guide](docs/CLOSED_BETA_TESTING_GUIDE.md)
-- [Cooperative agent handoff](docs/AGENT_HANDOFF.md)
-- [Development status](STATUS.md)
-- [Roadmap](ROADMAP.md)
-- [Contributing](CONTRIBUTING.md)
-- [Privacy](PRIVACY.md)
-- [Software license](LICENSE), [data licensing](DATA_LICENSE.md) and [attributions](ATTRIBUTIONS.md)
+Always keep private scientific archives strictly under `.local/` (gitignored) and never commit or redistribute private assets.

@@ -26,8 +26,15 @@ internal data class AtlasPreferences(
     val dictionaryBookmarks: Set<String> = emptySet(),
     val identifyMode: IdentifyMode = IdentifyMode.Quick,
     val gemologyPins: List<Toolkit> = PinSurface.Gemology.defaults,
+    val jewelryPins: List<Toolkit> = PinSurface.Jewelry.defaults,
     val toolPins: List<Toolkit> = PinSurface.Tools.defaults,
-    val welcomeCompleted: Boolean = true
+    val welcomeCompleted: Boolean = true,
+    val guidedAssistanceEnabled: Boolean = true,
+    val contextualTipsEnabled: Boolean = true,
+    val practicalExamplesEnabled: Boolean = true,
+    val whatsNewEnabled: Boolean = true,
+    val seenFeatureHints: Set<String> = emptySet(),
+    val lastWhatsNewVersionCode: Int = 0,
 ) {
     fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
         if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
@@ -82,8 +89,15 @@ internal class PreferencesRepository(context: Context) {
         dictionaryBookmarks = readArray("dictionary_bookmarks") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
         identifyMode = IdentifyMode.entries.firstOrNull { it.name == storage.getString("identify_mode", null) } ?: IdentifyMode.Quick,
         gemologyPins = readPins("pinned_gemology", PinSurface.Gemology),
+        jewelryPins = readPins("pinned_jewelry", PinSurface.Jewelry),
         toolPins = readPins("pinned_tools", PinSurface.Tools),
-        welcomeCompleted = initialWelcomeCompleted
+        welcomeCompleted = initialWelcomeCompleted,
+        guidedAssistanceEnabled = storage.getBoolean("guided_assistance", true),
+        contextualTipsEnabled = storage.getBoolean("contextual_tips", true),
+        practicalExamplesEnabled = storage.getBoolean("practical_examples", true),
+        whatsNewEnabled = storage.getBoolean("whats_new_enabled", true),
+        seenFeatureHints = readArray("seen_feature_hints") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
+        lastWhatsNewVersionCode = storage.getInt("last_whats_new_version_code", 0),
     ))
     val state = mutable.asStateFlow()
 
@@ -94,7 +108,18 @@ internal class PreferencesRepository(context: Context) {
         storage.edit {
             if (updated.identifyMode != mutable.value.identifyMode) putString("identify_mode", updated.identifyMode.name)
             if (updated.gemologyPins != mutable.value.gemologyPins) putString("pinned_gemology", JSONArray(updated.gemologyPins.map { it.name }).toString())
+            if (updated.jewelryPins != mutable.value.jewelryPins) putString("pinned_jewelry", JSONArray(updated.jewelryPins.map { it.name }).toString())
             if (updated.toolPins != mutable.value.toolPins) putString("pinned_tools", JSONArray(updated.toolPins.map { it.name }).toString())
+            putBoolean("guided_assistance", updated.guidedAssistanceEnabled)
+            putBoolean("contextual_tips", updated.contextualTipsEnabled)
+            putBoolean("practical_examples", updated.practicalExamplesEnabled)
+            putBoolean("whats_new_enabled", updated.whatsNewEnabled)
+            if (updated.seenFeatureHints != mutable.value.seenFeatureHints) {
+                putString("seen_feature_hints", JSONArray(updated.seenFeatureHints.toList().sorted()).toString())
+            }
+            if (updated.lastWhatsNewVersionCode != mutable.value.lastWhatsNewVersionCode) {
+                putInt("last_whats_new_version_code", updated.lastWhatsNewVersionCode)
+            }
             putString("theme", updated.theme.name)
             putBoolean("dynamic", updated.dynamicColors)
             putString("layout", updated.layout.name)

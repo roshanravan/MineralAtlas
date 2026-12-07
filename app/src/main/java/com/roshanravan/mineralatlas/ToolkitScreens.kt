@@ -54,7 +54,9 @@ internal enum class Toolkit(val label: String, val description: String) {
     InclusionPlotter("Gemstone & Diamond Inclusion Plotter", "Unified Diamond, Colored Stone & Custom Crown/Pavilion plotter with 2,270 vector cut templates (392 pairs), move/resize/rotate, freehand & PNG/SVG/PDF export"),
     ExaminationWorkbench("Professional Examination Workbench", "Unified offline multi-stone & multi-metal dossier, condition/damage/repairs log, provenance, attachments, cost worksheet & PDF/JSON export"),
     PreciousMetalsLab("Precious Metals & Jeweler's Lab", "60 validated calculators (precious metals, bracelets, necklaces, earrings, rings, casting, Faraday plating) & metallurgy reference"),
-    JewelryDesignAtlas("Jewelry Design, Settings & Anatomy", "208 illustrated profiles (styles, settings, finishes, plating, chains, clasps, techniques & enameling), 10 interactive anatomy diagrams, 2011 Vintage Deck & Description Builder")
+    JewelryDesignAtlas("Jewelry Design, Settings & Anatomy", "208 illustrated profiles (styles, settings, finishes, plating, chains, clasps, techniques & enameling), 10 interactive anatomy diagrams, 2011 Vintage Deck & Description Builder"),
+    HelpCenter("Offline Help Center & User Guide", "22-category searchable offline help, formulas, limitations & 15 verified practical examples"),
+    TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (100+ cases) with status tracking & TXT/CSV/JSON/PDF export")
 }
 
 internal val laboratoryGroups = listOf(

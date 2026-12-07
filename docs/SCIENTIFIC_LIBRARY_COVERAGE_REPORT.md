@@ -29,14 +29,14 @@ Tracked persistently per unique resource in `resource_processing_status` (every 
 | 1 | **Discovered** | `29,704` | All unique canonical resources in index |
 | 2 | **Indexed** | `29,704` | SHA-256 deduplicated (`2,603` exact duplicates skipped from redundant reprocessing) |
 | 3 | **Metadata reviewed** | `29,704` | Format, source root, category, authority tier & integration signal classified |
-| 4 | **Content accessible** | `2,342` | Directly opened & verified readable (prior extractions + `520` deep batch reads) |
-| 5 | **Full content analyzed** | `404` | Complete multi-page text/structure/formula parsing completed |
-| 6 | **Relevant scientific information extracted** | `2,294` | Scientific topics, formulas, TOCs, or structured domain data extracted |
+| 4 | **Content accessible** | `2,602` | Directly opened & verified readable (prior extractions + `780` deep batch reads across Batches 1–3) |
+| 5 | **Full content analyzed** | `664` | Complete multi-page text/structure/formula parsing completed (`+260` in Batch 3) |
+| 6 | **Relevant scientific information extracted** | `2,554` | Scientific topics, formulas, TOCs, or structured domain data extracted (`+260` in Batch 3) |
 | 7 | **Scientific information validated** | `2,037` | Cross-checked against authoritative GIA/CIBJO/ASTM/CODATA standards |
-| 8 | **Integrated into MineralAtlas** | `2,037` | Active across `v0.1.0`–`v0.8.5` databases, engines, and laboratories |
+| 8 | **Integrated into MineralAtlas** | `2,037` | Active across `v0.1.0`–`v1.0.0-rc2` databases, engines, and laboratories |
 | 9 | **Reviewed but not relevant** | `0` | Low-relevance non-document images remain separated in `not_yet_processed` for explicit review |
 | 10 | **Partially processed** | `115` | Multi-hundred-page treatises sampled (front/TOC/mid/appendix) or image-only scanned PDFs awaiting OCR |
-| 11 | **Not yet processed** | `27,361` | Includes `11,576` standalone image assets (`JPG`/`PNG`/`BMP`/`TIF`) + remaining indexed PDFs/DOCs/XLSs queued for future incremental batches |
+| 11 | **Not yet processed** | `27,101` | Includes `11,576` standalone image assets (`JPG`/`PNG`/`BMP`/`TIF`) + remaining indexed PDFs/DOCs/XLSs queued for future incremental batches |
 | 12 | **Unreadable, encrypted, corrupted or inaccessible** | `1` | Detected and logged with exact `error_detail` (plus `60` image-only scanned PDFs explicitly flagged `is_scanned_image_only = 1` for OCR queue) |
 
 ---

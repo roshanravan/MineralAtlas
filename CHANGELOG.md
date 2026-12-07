@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.0-rc2 Master Enhancement Release Candidate · Build 43
+
+- **Dedicated Jewelry Workspace & 6-Workspace Adaptive Navigation (`JewelryWorkspaceScreen.kt`, `PinnedTools.kt`, `AtlasPreferences.kt`, `MainActivity.kt`, `ScienceIcons.kt`):**
+  - Introduce **Jewelry** as the 6th primary workspace (`Discover`, `Explore`, `Identify`, `Gemology`, `Jewelry`, `Tools`) with compact portrait `NavigationBar` + adaptive landscape/tablet `NavigationRail` (`screenWidthDp >= 600`), 6 structured categories sharing canonical engines/saved state, independent `PinSurface.Jewelry` pins, and `ScienceGlyph.Ring`.
+- **100% Tool-Specific Offline Help System & Guided Experience (`HelpRegistry.kt`, `HelpAndGuidanceScreens.kt`, `UniversalSearchScreen.kt`):**
+  - Add KMP-ready `HelpRegistry` (`94` bespoke entries covering `83 / 83` registered features across `22` Help Center categories + `15` independently verified Practical Examples), non-destructive toolbar `?` Contextual Help overlay, 5-step First-Launch Onboarding, upgrade-only What's New, natural-language `"How do I ...?"` search integrated directly into `Universal Tool Finder`, and Settings **Help & Guidance** with non-destructive `Reset Hints`.
+- **Official Links, Community & Voluntary Creator Support (`CreatorPortfolio.kt`, `AboutHubScreens.kt`, `BetaFeedbackScreen.kt`, `.github/FUNDING.yml`, `README.md`):**
+  - Centralize official Telegram (`https://roshanravan.url.lol/mineralatlas`), GitHub (`https://github.com/roshanravan`), email (`roshanravan@gmail.com`), private repo visibility guardrail (`isRepositoryPublic = false`), and tasteful voluntary **Buy Me a Coffee** support (`https://ko-fi.com/roshanravan`) inside a reorganized 6-section About Hub (zero ads, pop-ups, payment SDKs, or supporter-only features).
+- **In-App Testing Assistant & Testing Infrastructure (`TestingRegistry.kt`, `TestingAssistantStore.kt`, `TestingAssistantExporter.kt`, `TestingAssistantScreen.kt`):**
+  - Add `107` structured manual test cases across `14` testing categories with direct tool launch, Pass/Fail/Partial/N/A persistence, regression re-testing flags, local screenshot notes, explicit device-info consent, privacy isolation, and offline **TXT / CSV / JSON / multi-page PDF** export via `FileProvider`.
+- **Scientific Continuity, Documentation & Verification:** Run read-only Batch 3 library analysis (`+260` analyzed), generate machine-readable `help_coverage_inventory.json` & `testing_coverage_inventory.json`, author complete User Guide, Testing Guide, Master Checklist, Community Outreach & Release docs, and add `HelpAndTestingRegistryTest.kt`.
+
 ## v1.0.0 Stable Release Candidate · Build 42
 
 - **Stable Release Candidate Packaging (`versionCode = 42`, `versionName = "1.0.0"`):**

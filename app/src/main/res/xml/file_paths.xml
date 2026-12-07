@@ -2,4 +2,5 @@
 <paths>
     <cache-path name="plot_exports" path="plot_exports/" />
     <cache-path name="workbench_exports" path="workbench_exports/" />
+    <cache-path name="testing_exports" path="testing_exports/" />
 </paths>

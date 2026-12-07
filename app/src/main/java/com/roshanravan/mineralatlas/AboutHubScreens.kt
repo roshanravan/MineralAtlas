@@ -1,5 +1,7 @@
 package com.roshanravan.mineralatlas
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -10,6 +12,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,10 +33,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -66,7 +73,7 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
     PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v1.0.0 RC"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v1.0.0-rc2"),
 }
 
 @Composable
@@ -89,7 +96,61 @@ private fun openExternalUrl(context: Context, url: String) {
     try {
         context.startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {
-        Toast.makeText(context, "No browser available", Toast.LENGTH_SHORT).show()
+        context.getSystemService(ClipboardManager::class.java)
+            ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Link", url))
+        Toast.makeText(context, "No browser available — link copied to clipboard", Toast.LENGTH_SHORT).show()
+    }
+}
+
+private fun openEmailClient(context: Context, email: String, subject: String = "MineralAtlas Inquiry") {
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = "mailto:$email?subject=${android.net.Uri.encode(subject)}".toUri()
+    }
+    try {
+        context.startActivity(intent)
+    } catch (_: android.content.ActivityNotFoundException) {
+        context.getSystemService(ClipboardManager::class.java)
+            ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Email", email))
+        Toast.makeText(context, "No email app available — $email copied", Toast.LENGTH_SHORT).show()
+    }
+}
+
+@Composable
+private fun CoffeeCupGlyph(modifier: Modifier = Modifier) {
+    val tint = MaterialTheme.colorScheme.primary
+    Canvas(modifier) {
+        val stroke = 2.dp.toPx()
+        val w = size.width
+        val h = size.height
+        // Cup body
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.16f, h * 0.34f),
+            size = Size(w * 0.54f, h * 0.44f),
+            cornerRadius = CornerRadius(w * 0.10f, w * 0.10f),
+            style = Stroke(width = stroke),
+        )
+        // Handle
+        drawArc(
+            color = tint,
+            startAngle = -90f,
+            sweepAngle = 180f,
+            useCenter = false,
+            topLeft = Offset(w * 0.62f, h * 0.42f),
+            size = Size(w * 0.24f, h * 0.26f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        // Saucer line
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.12f, h * 0.86f),
+            end = Offset(w * 0.78f, h * 0.86f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        // Gentle steam wisps
+        drawLine(tint.copy(alpha = 0.75f), Offset(w * 0.32f, h * 0.24f), Offset(w * 0.35f, h * 0.12f), stroke * 0.85f, StrokeCap.Round)
+        drawLine(tint.copy(alpha = 0.75f), Offset(w * 0.50f, h * 0.24f), Offset(w * 0.53f, h * 0.12f), stroke * 0.85f, StrokeCap.Round)
     }
 }
 
@@ -335,6 +396,7 @@ internal fun AboutHub(
     repository: ScienceRepository,
     onSection: (AboutSection) -> Unit,
     onReplayWelcome: () -> Unit,
+    onOpenTestingAssistant: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val datasetRevision by produceState<String?>(null, repository) {
@@ -352,10 +414,12 @@ internal fun AboutHub(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // 1. Official Application Identity & Closed Beta Build Card
+        // 1. About MineralAtlas
         item {
+            Text("About MineralAtlas", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -390,14 +454,16 @@ internal fun AboutHub(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         CopyValue(deviceInfoText, "Copy version & device info")
-                        TextButton(onClick = onReplayWelcome) { Text("Welcome card") }
+                        TextButton(onClick = onReplayWelcome) { Text("Replay Welcome Intro") }
                     }
                 }
             }
         }
 
-        // 2. Prominent Creator Profile Card
+        // 2. About the Creator
         item {
+            Text("About the Creator", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
             OutlinedCard(onClick = { onSection(AboutSection.AboutCreator) }, modifier = Modifier.fillMaxWidth()) {
                 Row(
                     Modifier.fillMaxWidth().padding(14.dp),
@@ -417,12 +483,12 @@ internal fun AboutHub(
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(ProjectIdentity.CREATOR_NAME, style = MaterialTheme.typography.titleMedium)
-                        Text(ProjectIdentity.CREATOR_ROLE, style = MaterialTheme.typography.labelMedium,
+                        Text(ProjectIdentity.CREATOR_IDENTITY_LINE, style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary)
                         Text("${ProjectIdentity.AFFILIATION} · ${ProjectIdentity.LOCATION}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(ProjectIdentity.TAGLINE, style = MaterialTheme.typography.bodySmall)
+                        Text(ProjectIdentity.CREATOR_PERSONAL_TAGLINE, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                     }
                     Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -430,7 +496,118 @@ internal fun AboutHub(
             }
         }
 
-        // 3. Structured Navigation Rows (compact, non-cluttered!)
+        // 3. Community & Feedback
+        item {
+            Text("Community & Feedback", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Connect with fellow gemologists, jewelers, mineralogists, and beta testers for releases, scientific discussions, and feedback.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ProjectContactConfig.telegramChannelUrl?.let { tgUrl ->
+                        Button(
+                            onClick = { openExternalUrl(context, tgUrl) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("Join the MineralAtlas Community (Telegram)") }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onSection(AboutSection.BetaFeedback) },
+                            modifier = Modifier.weight(1f),
+                        ) { Text("Report a Bug / Suggest") }
+                        OutlinedButton(
+                            onClick = onOpenTestingAssistant,
+                            modifier = Modifier.weight(1f),
+                        ) { Text("Testing Assistant") }
+                    }
+                }
+            }
+        }
+
+        // 4. Developer & Open-Source Projects
+        item {
+            Text("Developer & Open-Source Projects", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Explore verified open-access gemological articles, visual mind maps, and public software projects by ${ProjectIdentity.CREATOR_NAME}.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(
+                        onClick = { openExternalUrl(context, ProjectContactConfig.githubProfileUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Explore My GitHub Projects (github.com/roshanravan)") }
+                    if (ProjectContactConfig.isRepositoryPublic) {
+                        OutlinedButton(
+                            onClick = { openExternalUrl(context, ProjectContactConfig.mineralAtlasRepoUrl) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("View MineralAtlas Source Repository") }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { onSection(AboutSection.ResearchPublications) }, modifier = Modifier.weight(1f)) {
+                            Text("Research & Articles")
+                        }
+                        TextButton(onClick = { onSection(AboutSection.EducationalMindMaps) }, modifier = Modifier.weight(1f)) {
+                            Text("Mind Maps")
+                        }
+                    }
+                }
+            }
+        }
+
+        // 5. Support Independent Development (Tasteful Voluntary Ko-fi Support)
+        item {
+            Text("Support Independent Development", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            ElevatedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        CoffeeCupGlyph(Modifier.size(28.dp))
+                        Text("Optional Creator Support", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    }
+                    Text(
+                        ProjectIdentity.SUPPORT_DESCRIPTION,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(
+                        onClick = { openExternalUrl(context, ProjectContactConfig.koFiUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Buy Me a Coffee (ko-fi.com/${ProjectContactConfig.koFiUsername})") }
+                }
+            }
+        }
+
+        // 6. Contact Information
+        item {
+            Text("Contact Information", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val email = ProjectContactConfig.confirmedEmail.orEmpty()
+                    Text("Direct Developer Email: $email", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(
+                        "For scientific corrections, technical support, research inquiries, or creator correspondence.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(
+                        onClick = { if (email.isNotBlank()) openEmailClient(context, email) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Contact the Developer") }
+                }
+            }
+        }
+
+        // Detailed Reference & Governance Sections
+        item {
+            Text("Documentation, Databases & Legal", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        }
         items(AboutSection.entries, key = { it.name }) { section ->
             OutlinedCard(onClick = { onSection(section) }, modifier = Modifier.fillMaxWidth()) {
                 ListItem(
@@ -448,7 +625,11 @@ internal fun AboutHub(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun AboutDetailScreen(section: AboutSection, repository: ScienceRepository) {
+internal fun AboutDetailScreen(
+    section: AboutSection,
+    repository: ScienceRepository,
+    onOpenTestingAssistant: () -> Unit = {},
+) {
     val context = LocalContext.current
     val portfolio by produceState<CreatorPortfolio?>(null, context) {
         value = withContext(Dispatchers.IO) { loadCreatorPortfolio(context) }
@@ -474,9 +655,9 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
                 Text(para, style = MaterialTheme.typography.bodyMedium)
             }
             HorizontalDivider()
-            Text("Current implemented scope (v0.6.1 Closed Beta)", style = MaterialTheme.typography.titleSmall)
+            Text("Current implemented scope (v${buildInfo.versionName} · Build ${buildInfo.versionCode})", style = MaterialTheme.typography.titleSmall)
             Text(
-                "Offline mineral encyclopedia and search, Quick/Gemology/Mineralogy property-based identification, Gem Property Atlas (private edition), Forward/Reverse/Cabochon Gemstone Weight Calculators, Calibrated Size & Weight (Common Sizes, Published Tables & Compare Gems), Specific Gravity, Birefringence, Critical Angle, Melee & Parcel, Ring Size, Unit Converter, Hue/Tone/Saturation, Optical Spectrum, Diamond Shapes & Cuts (Common Cuts, Antique & Historic, Specialty Cuts & 2,297 drawings in private edition), and offline Gem & Mineral Dictionary.",
+                "6 integrated workspaces (Discover, Explore, Identify, Gemology, Jewelry, Tools), 37 tools & laboratories, 83 registered Universal Tool Finder destinations, offline mineral & 91-gemstone encyclopedias, Quick/Gemology/Mineralogy Identification, Diamond/Fancy Diamond/Pearl/Optics/Spectroscopy/UV/Refractometer/Treatments/Origins/Trade Color Labs, 60 Precious Metals & Jeweler's Calculators, 208 Jewelry Design/Settings/Anatomy profiles, 42 Jewelry History eras & Period Assistant, 12 overhauled Interactive Knowledge Maps, Unified Inclusion Plotter (PNG/SVG/PDF), Unified Examination Workbench (PDF/JSON backup), 22-category Offline Help Center & 14-category In-App Testing Assistant.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -768,7 +949,10 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             }
         }
 
-        AboutSection.BetaFeedback -> BetaFeedbackScreen(buildInfo = buildInfo)
+        AboutSection.BetaFeedback -> BetaFeedbackScreen(
+            buildInfo = buildInfo,
+            onOpenTestingAssistant = onOpenTestingAssistant,
+        )
 
         AboutSection.OpenSource -> ToolPage {
             Text("Open-Source Project", style = MaterialTheme.typography.headlineSmall)
@@ -926,6 +1110,7 @@ internal fun AboutDetailScreen(section: AboutSection, repository: ScienceReposit
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v1.0.0-rc2 (Master Enhancement Release Candidate — Build 43)" to "Dedicated Jewelry Workspace & 6-Workspace Adaptive Navigation (portrait NavigationBar + landscape NavigationRail), 100% tool-specific Offline Help System (HelpRegistry, toolbar '?' Contextual Help, 22-category Help Center integrated into Universal Tool Finder, 15 independently verified Practical Examples, 5-step First-Launch Onboarding, What's New & non-destructive Reset First-Use Guidance), Official Telegram Community (roshanravan.url.lol/mineralatlas) & tasteful voluntary Buy Me a Coffee support (ko-fi.com/roshanravan), and 14-category In-App Testing Assistant (100+ test cases with regression build tracking & TXT/CSV/JSON/PDF export).",
                 "v1.0.0 (Stable Release Candidate)" to "Android-First Stable Release Candidate (Build 42): full milestone integration from v0.1.0 Mineralogy Foundation through v0.9.5 Public Release Preparation — 35 integrated tools & laboratories, 81 registered Universal Tool Finder destinations, 11 verified public scientific JSON datasets, 14 Private Scientific SQLite databases, 2,297 lossless vector diamond cut drawings (2,270 plotting-compatible / 392 verified C+P pairs), 60 validated Jeweler's Lab calculators, 208 Jewelry Design & Manufacturing profiles, 10 interactive Anatomy diagrams, 12 overhauled Visual Graph Knowledge Maps (748 nodes), Unified Gemstone & Diamond Inclusion Plotter (PNG/SVG/PDF export), and Unified Professional Examination Workbench with offline JSON backup/restore.",
                 "v0.9.5 (Public Release Preparation)" to "Standard/Public Dataset Verification, Accessibility & Offline Portability Audit: automated Public Release Readiness verification suite validating all 11 public scientific JSON datasets, zero NaN/corrupt values, zero private/EPS asset leaks, manifest offline guarantees & FeatureRegistry/Toolkit routing integrity; unified Offline Backup & Restore for Examination Workbench Dossiers and Saved Inclusion Plots directly in Settings (local JSON via FileProvider/OpenDocument, zero cloud/network).",
                 "v0.9.0 (Closed & Community Beta)" to "Unified Professional Examination, Description, Condition & Provenance Workbench + Library-Discovered Scientific Enhancements: offline multi-gemstone & multi-metal dossier environment integrating Trade Description Builder, linked Unified Inclusion Plots, observed purity stamps & signatures (text only), construction/period assessment, component-level Condition, Damage & Repairs logs, user-supplied Provenance & local attachments, Cost & Value Calculation Worksheet (Markup vs. Gross Margin), printable multi-page PDF / Text / offline JSON Backup & Restore; plus library-validated Spectroscopy Unit & Raman Shift Converter (nm/cm⁻¹/eV/THz), Fresnel Reflectance/Brewster Angle/Lapidary Minimum Pavilion Angle guide, Hydrostatic SG Water-Temperature (15–30 °C) & Heavy-Liquid presets, Knoop Absolute Hardness in Mohs Scale, and Melee Diamond Sieve-Size quick reference in Parcel Calculator.",
