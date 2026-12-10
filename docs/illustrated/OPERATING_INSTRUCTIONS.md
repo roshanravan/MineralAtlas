@@ -4,6 +4,31 @@
 
 These workflows are drawn from the checked-in offline Help registry. Where a screen was captured, the feature manifest identifies the observed page and result. Check edition-specific access in the [registered feature index](REGISTERED_FEATURE_INDEX.md).
 
+## Chapters
+
+- [Getting Started](#getting-started)
+- [Navigation Workspaces](#navigation-workspaces)
+- [Mineral Encyclopedia](#mineral-encyclopedia)
+- [Identification Engine](#identification-engine)
+- [Gemstone Encyclopedia](#gemstone-encyclopedia)
+- [Jewelry Workspace](#jewelry-workspace)
+- [Exports Backup](#exports-backup)
+- [Settings Customization](#settings-customization)
+- [Troubleshooting Faq](#troubleshooting-faq)
+- [Diamond Labs](#diamond-labs)
+- [Pearl Laboratory](#pearl-laboratory)
+- [Weight Calibrated](#weight-calibrated)
+- [Optical Tools](#optical-tools)
+- [Treatments Synthetics](#treatments-synthetics)
+- [Trade Color Terms](#trade-color-terms)
+- [Jewelry History](#jewelry-history)
+- [Knowledge Maps](#knowledge-maps)
+- [Inclusion Plotter](#inclusion-plotter)
+- [Examination Workbench](#examination-workbench)
+- [Precious Metals](#precious-metals)
+- [Manufacturing Plating](#manufacturing-plating)
+- [Jewelry Design](#jewelry-design)
+
 ## Getting Started
 
 <a id="guide-getting-started"></a>

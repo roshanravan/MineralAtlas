@@ -57,6 +57,8 @@ Compare two fancy colored diamonds side by side with published presets (Hope vs 
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-compare)
 
+[Actual Standard screenshot](screenshots/fancy-diamond-compare.webp)
+
 <a id="lab-fancy-diamond-science"></a>
 ### Diamond Causes of Color, Types & Screening
 
@@ -69,6 +71,8 @@ Compare two fancy colored diamonds side by side with published presets (Hope vs 
 **Parent:** [lab.fancy_diamond](#lab-fancy-diamond).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-science)
+
+[Actual Standard screenshot](screenshots/fancy-diamond-science.webp)
 
 <a id="lab-fancy-diamond-studies"></a>
 ### Historic Colored Diamonds & G&G Studies
@@ -124,6 +128,8 @@ Examine Individual, Pair, Parcel, or Strand pearls across all 7 Value Factors (C
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-color-shapes)
 
+[Actual Standard screenshot](screenshots/pearl-color.webp)
+
 <a id="lab-pearl-weight"></a>
 ### Pearl Weight Estimator
 
@@ -149,6 +155,8 @@ Calculate pearl count, strand length, or average diameter for uniform & graduate
 **Parent:** [lab.pearl](#lab-pearl).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-strand)
+
+[Actual Standard screenshot](screenshots/pearl-strand.webp)
 
 <a id="lab-pearl-compare"></a>
 ### Pearl Quality Comparison
@@ -420,6 +428,8 @@ Interactive trigonometric diamond cross-section profile computing crown height %
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-diamond-proportions)
 
+[Actual Standard screenshot](screenshots/diamond-proportions.webp)
+
 <a id="lab-lgd-screening"></a>
 ### Diamond Types & LGD Screening Workflow
 
@@ -432,6 +442,8 @@ Interactive Natural vs. HPHT vs. CVD screening disposition engine, 6 Diamond Typ
 **Parent:** [lab.diamond_grading](#lab-diamond-grading).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-lgd-screening)
+
+[Actual Standard screenshot](screenshots/diamond-screening.webp)
 
 <a id="lab-absorption-spectra"></a>
 ### Absorption Spectrum Atlas (400–700 nm)
@@ -598,7 +610,7 @@ Offline searchable dictionary of gemological & mineralogical terms, trade misnom
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-dictionary)
 
-[Actual Standard screenshot](screenshots/dictionary-hpht.webp)
+[Actual Standard screenshot](screenshots/dictionary-definition-hydrothermal.webp)
 
 <a id="ref-optics"></a>
 ### Optical Properties Reference
@@ -776,7 +788,7 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-examination-workbench)
 
-[Actual Standard screenshot](screenshots/workbench.webp)
+[Actual Standard screenshot](screenshots/workbench-demo.webp)
 
 <a id="lab-precious-metals"></a>
 ### Precious Metals & Alloy Calculators (15 Tools)
@@ -1047,6 +1059,8 @@ Compose structured Technical Bug, Scientific Inaccuracy, Usability Issue, or Fea
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-birthstones-traditions)
 
+[Actual Standard screenshot](screenshots/traditions.webp)
+
 <a id="tool-birthstone-finder"></a>
 ### Interactive Birthstone Finder
 
@@ -1099,6 +1113,8 @@ Searchable 22-category offline help documentation, scientific formulas, limitati
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#help-center)
 
+[Actual Standard screenshot](screenshots/help-center.webp)
+
 <a id="tool-testing-assistant"></a>
 ### In-App Testing Assistant
 
@@ -1109,3 +1125,5 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-testing-assistant)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)

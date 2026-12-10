@@ -2,8 +2,8 @@
 
 | Inventory | Accounted for in source-based reference | Runtime evidence |
 | --- | --- | --- |
-| Registered feature destinations | 87/87 indexed, with 43 child entries | 19/87 evidenced by Standard capture |
-| Jewelry calculation modes | 60/60 individually listed with inputs and model reference | 1/60 recorded at runtime. See the coverage JSON for form versus result status |
+| Registered feature destinations | 87/87 indexed, with 43 child entries | 28/87 evidenced by Standard capture |
+| Jewelry calculation modes | 60/60 individually listed with inputs and model reference | 42/60 recorded at runtime and 41 with a visible result panel |
 | Professional examples | 23 fictional workflows and 60 independently calculated jewelry benchmarks | 2 Standard screenshot records with captured numerical inputs and outputs |
 | Planned videos | 42 | URLs pending owner publication |
 

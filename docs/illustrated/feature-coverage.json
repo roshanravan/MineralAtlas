@@ -61,9 +61,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-compare",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/fancy-diamond-compare.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-compare"
     },
     {
@@ -76,9 +76,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-science",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/fancy-diamond-science.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-science"
     },
     {
@@ -139,9 +139,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-color-shapes",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/pearl-color.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-color-shapes"
     },
     {
@@ -169,9 +169,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-strand",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/pearl-strand.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-strand"
     },
     {
@@ -514,9 +514,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/diamond-proportions.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-diamond-proportions"
     },
     {
@@ -529,9 +529,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-lgd-screening",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/diamond-screening.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-lgd-screening"
     },
     {
@@ -724,7 +724,7 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-dictionary",
       "example": null,
-      "screenshot": "screenshots/dictionary-hpht.webp",
+      "screenshot": "screenshots/dictionary-definition-hydrothermal.webp",
       "video": "pending",
       "runtime": "search screen captured",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-dictionary"
@@ -940,12 +940,12 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
       "example": "../PRACTICAL_EXAMPLES.md#15-prepare-an-estate-jewelry-dossier",
-      "screenshot": "screenshots/workbench.webp",
+      "screenshot": "screenshots/workbench-demo.webp",
       "video": {
         "number": 42,
         "status": "pending"
       },
-      "runtime": "page opened",
+      "runtime": "fictional dossier saved",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-examination-workbench"
     },
     {
@@ -1261,12 +1261,12 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions",
       "example": "../PRACTICAL_EXAMPLES.md#17-recommend-anniversary-jewelry",
-      "screenshot": null,
+      "screenshot": "screenshots/traditions.webp",
       "video": {
         "number": 41,
         "status": "pending"
       },
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-birthstones-traditions"
     },
     {
@@ -1324,12 +1324,12 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#help-center",
       "example": "../PRACTICAL_EXAMPLES.md#18-learn-test-and-preserve-records",
-      "screenshot": null,
+      "screenshot": "screenshots/help-center.webp",
       "video": {
         "number": 5,
         "status": "pending"
       },
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#help-center"
     },
     {
@@ -1342,9 +1342,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#tool-testing-assistant",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/testing-assistant.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-testing-assistant"
     }
   ],
@@ -1356,16 +1356,25 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-value",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-value",
       "example": "Gross Metal Weight (g) = 10.0 · Fineness (‰, e.g. 750 for 18K, 925 for Sterling) = 750 · Spot Price per Troy Ounce = 2650",
-      "screenshot": "screenshots/precious-metal-value-result.webp",
+      "screenshot": "screenshots/jewelry-pm-value.webp",
       "video": "pending",
-      "runtime": "numerical comparison",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 g, 750‰, USD 2,650/ozt",
         "expected": "638.99609 USD intrinsic value",
         "displayed": [
           "USD 639.00"
         ]
-      }
+      },
+      "default_result_observation": [
+        "7.500 g (0.2411 ozt)",
+        "Price per Fine Gram",
+        "USD 85.20 / g",
+        "Price per Alloy Gram (750.0‰)",
+        "USD 63.90 / g",
+        "Gross Alloy Weight",
+        "10.000 g (6.43 dwt)"
+      ]
     },
     {
       "id": "pm_karat_fineness",
@@ -1374,14 +1383,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-karat-fineness",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-karat-fineness",
       "example": "Enter selected unit value = 18",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-karat-fineness.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "18K",
         "expected": "750 ‰",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18.00 K",
+        "Weight Percentage",
+        "75.00 %",
+        "Historical Russian Zolotnik (96-part)",
+        "72.00 zolotnik",
+        "Historical German/Austrian Loth (16-part)",
+        "12.00 loth"
+      ]
     },
     {
       "id": "pm_pure_content",
@@ -1390,14 +1408,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-pure-content",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-pure-content",
       "example": "Gross Alloy Weight (g) = 10.0 · Fineness (‰, 0.1–1000) = 750",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-pure-content.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "20 g alloy at 750‰",
         "expected": "15 g fine metal",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "7.50 g Fine / 2.50 g Base",
+        "Fine Precious Metal",
+        "7.500 g (0.2411 ozt · 4.823 dwt)",
+        "Non-Precious / Alloying Base",
+        "2.500 g (25.00%)",
+        "Gross Weight",
+        "10.000 g"
+      ]
     },
     {
       "id": "pm_alloy_prep",
@@ -1406,14 +1433,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-prep",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-prep",
       "example": "Target Total Alloy Weight (g) = 20.0 · Target Fineness (‰, e.g. 750) = 750 · Silver Share of Master Alloy (%) = 50",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-alloy-prep.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "20 g target at 750‰",
         "expected": "15 g fine metal, with 5 g base alloy",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "5.000 g",
+        "Example Split — Silver (50% of base)",
+        "2.500 g",
+        "Example Split — Copper/Other (50% of base)",
+        "2.500 g",
+        "Finished Batch Weight",
+        "20.000 g @ 750.0‰"
+      ]
     },
     {
       "id": "pm_alloy_dilution",
@@ -1422,14 +1458,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-dilution",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-dilution",
       "example": "Current Metal Weight (g) = 10.0 · Current Fineness (‰, e.g. 750 for 18K) = 750 · Lower Target Fineness (‰, e.g. 585 for 14K) = 585",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-alloy-dilution.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 g at 750‰, 585‰ target",
         "expected": "2.8205128 g base to add",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "2.821 g",
+        "Final Total Batch Weight",
+        "12.821 g",
+        "Conserved Fine Metal",
+        "7.500 g (585.00‰ verified)",
+        "Target Karat Equivalent",
+        "14.04 K"
+      ]
     },
     {
       "id": "pm_alloy_enrichment",
@@ -1438,14 +1483,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-enrichment",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-enrichment",
       "example": "Current Metal Weight (g) = 10.0 · Current Fineness (‰, e.g. 585) = 585 · Higher Target Fineness (‰, e.g. 750) = 750 · Added Fine Metal Purity (‰, default 999.9) = 999.9",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-alloy-enrichment.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 g at 585‰, 750‰ target, 999.9‰ fine addition",
         "expected": "6.6026411 g fine stock to add",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "Enriched to 750‰",
+        "High-Fineness Metal to Add",
+        "6.603 g @ 999.9‰",
+        "Final Batch Weight",
+        "16.603 g",
+        "Round-Trip Verified Fineness",
+        "750.00 ‰ (18.00 K)"
+      ]
     },
     {
       "id": "pm_mixed_karat",
@@ -1454,14 +1508,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-mixed-karat",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-mixed-karat",
       "example": "Lot 1 (g) = 10.0 · Fineness 1 (‰) = 750 · Lot 2 (g) = 5.0 · Fineness 2 (‰) = 585",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-mixed-karat.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "8 g at 750‰ plus 12 g at 585‰",
         "expected": "651 ‰ mixed fineness",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "16.68 K",
+        "Total Combined Weight",
+        "15.000 g",
+        "Total Fine Precious Metal",
+        "10.425 g",
+        "Lots Combined",
+        "2"
+      ]
     },
     {
       "id": "pm_weight_conv",
@@ -1470,14 +1533,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-weight-conv",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-weight-conv",
       "example": "Weight (selected unit) = 1.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-weight-conv.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "1 troy ounce",
         "expected": "31.103477 g",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "1.00000",
+        "Pennyweights (dwt)",
+        "20.0000",
+        "Troy Grains (gr)",
+        "480.000",
+        "Metric Carats (ct)",
+        "155.517"
+      ]
     },
     {
       "id": "pm_density_est",
@@ -1486,14 +1558,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-density-est",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-density-est",
       "example": "Au % (ρ 19.32) = 75 · Ag % (ρ 10.49) = 12.5 · Cu % (ρ 8.96) = 12.5 · Other % = 0 · 4th Element Density (g/cm³, Pd 12.02, Pt 21.45, Ni 8.91) = 12.02",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-density-est.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "75% gold and 25% silver by mass",
         "expected": "15.961158 g/cm³, ideal additive volumes",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "ρ ≈ 15.46 g/cm³",
+        "Theoretical Alloy Density",
+        "15.459 g/cm³",
+        "Volume per 10 g",
+        "0.647 cm³",
+        "Composition Sum",
+        "100.0% (75.0% Au + 12.5% Ag + 12.5% Cu)"
+      ]
     },
     {
       "id": "pm_replacement",
@@ -1502,14 +1583,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-replacement",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-replacement",
       "example": "Original Piece Weight (g) = 5.0 · Original Alloy Density (g/cm³) = 15.58 · Target Alloy Density (g/cm³) = 20.70",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-replacement.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Existing mass 10 g, original density 15 g/cm³, target density 12 g/cm³",
         "expected": "8 g at same volume",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "6.643 g (4.27 dwt)",
+        "Density Ratio (ρ_new / ρ_old)",
+        "1.3286",
+        "Weight Difference",
+        "+1.643 g",
+        "Model Volume",
+        "0.3209 cm³ (320.9 mm³)"
+      ]
     },
     {
       "id": "pm_scrap_parcel",
@@ -1518,14 +1608,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-scrap-parcel",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-scrap-parcel",
       "example": "Lot 1 (g) = 10.0 · Fineness 1 (‰) = 750 · Lot 2 (g) = 5.0 · Fineness 2 (‰) = 585 · Spot Price per Troy Ounce = 2650",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-scrap-parcel.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "8 g at 750‰ plus 12 g at 585‰, fictional USD 2,500/ozt",
         "expected": "1046.5068 USD intrinsic value",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "15.000 g",
+        "Total Fine Metal Content",
+        "10.425 g (0.3352 ozt)",
+        "Average Parcel Fineness",
+        "695.0 ‰",
+        "Total Intrinsic Melt Value",
+        "USD 888.20"
+      ]
     },
     {
       "id": "pm_refining_return",
@@ -1534,14 +1633,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-refining-return",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-refining-return",
       "example": "Gross Scrap Weight (g) = 10.0 · Expected Fineness (‰) = 750 · Spot Price per Troy Ounce = 2650 · Recovery (%) = 98 · Assay Fee = 35",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-refining-return.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "20 g scrap at 750‰, 90% recovery, USD 2500/ozt and USD 40 fee",
         "expected": "1045.0877 USD net return",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "USD 639.00",
+        "Payable Fine Metal (98.0%)",
+        "7.350 g",
+        "Melt / Assay / Treatment Fee",
+        "USD 35.00",
+        "Estimated Net Refining Payout",
+        "USD 591.22"
+      ]
     },
     {
       "id": "pm_net_weight",
@@ -1550,14 +1658,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-net-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-net-weight",
       "example": "Gross Mounted Weight (g) = 10.0 · Total Gemstone Weight (ct) = 1.50 · Other Non-Metal Weight (g) = 0.15",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-net-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Gross weight 8 g, stones 2.5 ct, other nonmetal 0.1 g",
         "expected": "7.4 g net metal",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "10.000 g",
+        "Gemstone Deduction (1.50 ct)",
+        "−0.300 g",
+        "Non-Metal Deduction (springs, enamel, cement)",
+        "−0.150 g",
+        "Estimated Net Metal Weight",
+        "9.550 g (6.14 dwt)"
+      ]
     },
     {
       "id": "pm_purchase_offer",
@@ -1566,14 +1683,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-purchase-offer",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-purchase-offer",
       "example": "Net Metal Weight (g) = 10.0 · Fineness (‰) = 750 · Spot Price per Troy Ounce = 2650 · Buying Margin (%) = 20 · Fixed Fee = 0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-purchase-offer.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 g at 750‰, USD 2500/ozt, 20% margin and USD 10 fee",
         "expected": "472.2612 USD offer",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "USD 639.00",
+        "Buyer Margin / Spread (20.0%)",
+        "−USD 127.80",
+        "Fixed Handling / Testing Deduction",
+        "−USD 0.00",
+        "Offer Price per Gross Gram",
+        "USD 51.12 / g"
+      ]
     },
     {
       "id": "pm_solder_comp",
@@ -1582,14 +1708,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#pm-solder-comp",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pm-solder-comp",
       "example": "Target Gold Karat (8–22) = 18 · Solder Batch Weight (g) = 5.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pm-solder-comp.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 g of 18K solder",
         "expected": "7.5 g gold before base constituents",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "0.463 g",
+        "Copper (8.8%)",
+        "0.438 g",
+        "Zinc / Indium Flow Depressant (7.0%)",
+        "0.350 g",
+        "Indicative Flow Range",
+        "715–765 °C (approx.)"
+      ]
     },
     {
       "id": "br_size_conv",
@@ -1598,14 +1733,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-size-conv",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-size-conv",
       "example": "Tight Wrist Circumference (mm) = 165",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-size-conv.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "165 mm wrist, Comfort allowance",
         "expected": "184.05 mm finished length",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18.4 cm (7.25 in) · M (7.0–7.5 in)",
+        "Wrist Circumference",
+        "16.5 cm (6.50 in)",
+        "Fit Allowance (Comfort)",
+        "+19.1 mm (+0.75 in)",
+        "Recommended Finished Length",
+        "184.1 mm (7.25 in)"
+      ]
     },
     {
       "id": "br_bangle_size",
@@ -1614,14 +1758,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-bangle-size",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-bangle-size",
       "example": "Inner Minor Axis (mm) = 52",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-bangle-size.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Inner diameter 60 mm, circular bangle",
         "expected": "188.49556 mm inner circumference",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "Oval (62.0 × 52.0 mm ID)",
+        "Inner Circumference",
+        "179.4 mm (17.94 cm)",
+        "Equivalent Round Diameter",
+        "57.11 mm (2.25 in)",
+        "Reference Bangle Size Band",
+        "2-4 (S)"
+      ]
     },
     {
       "id": "br_bangle_weight",
@@ -1630,14 +1783,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-bangle-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-bangle-weight",
       "example": "Inner Major Ø (mm) = 62 · Inner Minor Ø (mm) = 52 · Width (mm) = 5.0 · Thickness (mm) = 3.0 · Hollow Wall (0=Solid) = 0.6 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-bangle-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "60 mm × 60 mm inner axes, flat solid section 5 × 2 mm, density 10.49 g/cm³",
         "expected": "20.43229 g estimated",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18.85 g (12.12 dwt)",
+        "Cross-Section Net Area",
+        "6.41 mm² (D-Shape / Half-Round)",
+        "Mean Path Circumference",
+        "188.8 mm",
+        "Metal Volume",
+        "1.210 cm³"
+      ]
     },
     {
       "id": "br_tennis",
@@ -1646,14 +1808,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-tennis",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-tennis",
       "example": "Length (mm) = 177.8 · Clasp (mm) = 10 · Stone Ø (mm) = 3.0 · Link Gap (mm) = 0.8 · Carat per Stone (ct) = 0.10",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-tennis.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "180 mm finished, 10 mm clasp, 3 mm stones and 0.8 mm gaps",
         "expected": "44 stones",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "44 stones",
+        "Estimated Total Carat Weight",
+        "4.40 ct",
+        "Link Pitch (Stone + Metal Gap)",
+        "3.80 mm",
+        "Actual Fitted Length",
+        "177.2 mm (6.98 in)"
+      ]
     },
     {
       "id": "br_link",
@@ -1662,14 +1833,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-link",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-link",
       "example": "Length (mm) = 177.8 · Clasp (mm) = 10 · Link Pitch (mm) = 8.0 · Weight/Link (g) = 0.65 · Clasp Weight (g) = 1.4",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-link.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "180 mm finished, 12 mm clasp, 7 mm link pitch",
         "expected": "24 links",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "20 links",
+        "Links Metal Weight",
+        "13.00 g",
+        "Total Bracelet Weight (incl. clasp)",
+        "14.40 g",
+        "Finished Length",
+        "170.0 mm (6.69 in)"
+      ]
     },
     {
       "id": "br_resize",
@@ -1678,14 +1858,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-resize",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-resize",
       "example": "Current Length (mm) = 177.8 · Target Length (mm) = 190.5 · Link Pitch (mm) = 6.5 · Weight/Link (g) = 0.55",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-resize.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "170 mm current, 185 mm target, 5 mm pitch",
         "expected": "3 links to add",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "+12.7 mm",
+        "Whole Links to Add / Remove",
+        "+2 links",
+        "Achieved New Length",
+        "190.8 mm (7.51 in)",
+        "Estimated Metal Weight Delta",
+        "+1.10 g"
+      ]
     },
     {
       "id": "br_beaded",
@@ -1694,14 +1883,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#br-beaded",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#br-beaded",
       "example": "Length (mm) = 177.8 · Bead Ø (mm) = 10 · Knot/Spacer (mm) = 0.3 · Clasp (mm) = 10 · Bead Material SG = 2.65",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-beaded.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "180 mm finished, 10 mm clasp, 7 mm beads, 0.3 mm spacing",
         "expected": "23 beads",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "16 beads (10.0 mm)",
+        "Finished Length",
+        "174.5 mm (6.87 in)",
+        "Knot / Spacer Total",
+        "4.5 mm",
+        "Estimated Bead Weight (SG 2.65)",
+        "22.20 g (111.0 ct)"
+      ]
     },
     {
       "id": "nk_length_ref",
@@ -1710,14 +1908,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-length-ref",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-length-ref",
       "example": "Necklace Length (selected unit) = 18",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-length-ref.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "18 in",
         "expected": "45.72 cm",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18.00 in",
+        "Centimeters",
+        "45.72 cm",
+        "Millimeters",
+        "457.2 mm",
+        "Reference Scale",
+        "Collar 12–13\" · Choker 14–16\" · Princess 17–19\" · Matinee 20–24\" · Opera 30–36\" · Rope >36\""
+      ]
     },
     {
       "id": "nk_chain_weight",
@@ -1726,14 +1933,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-chain-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-chain-weight",
       "example": "Length (cm) = 45 · Ref. g/cm = 0.35 · Ref. Alloy ρ = 13.07 · Target Alloy ρ = 15.58 · Solid/Hollow Ratio (1.0=Solid, 0.45=Hollow) = 1.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-chain-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "45 cm, 0.12 g/cm sample, reference density 10 and target density 15 g/cm³, solid factor 1",
         "expected": "8.1 g estimated",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18.77 g (12.07 dwt)",
+        "Adjusted Linear Density",
+        "0.417 g/cm",
+        "Construction Factor",
+        "Solid (100%)",
+        "Chain Length",
+        "45.0 cm (17.7 in)"
+      ]
     },
     {
       "id": "nk_chain_len_wt",
@@ -1742,14 +1958,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-chain-len-wt",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-chain-len-wt",
       "example": "Known Length (cm) = 45 · Known Weight (g) = 14.5",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-chain-len-wt.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "45 cm at 9 g, same chain scaled to 50 cm",
         "expected": "10 g estimated",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "Reset Defaults",
+        "Exact Linear Proportion (Forward / Reverse)",
+        "16.11 g @ 50.0 cm",
+        "Unit Linear Weight",
+        "0.3222 g/cm (0.818 g/in)",
+        "Target Weight",
+        "16.11 g"
+      ]
     },
     {
       "id": "nk_diamond_riviere",
@@ -1758,14 +1983,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-diamond-riviere",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-diamond-riviere",
       "example": "Length (mm) = 406.4 · Clasp (mm) = 12 · Center Ø (mm) = 4.0 · End Ø (mm) = 2.5 · Link Gap per Stone (mm) = 0.8",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-diamond-riviere.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "400 mm, 12 mm clasp, uniform 3 mm stones, 0.8 mm gap",
         "expected": "10.24488 ct estimated total",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "97 stones",
+        "Estimated Total Carat Weight",
+        "~12.97 ct",
+        "Center Stone Est. Carat",
+        "~0.24 ct",
+        "Finished Length",
+        "404.1 mm (15.91 in)"
+      ]
     },
     {
       "id": "nk_graduated_layout",
@@ -1774,14 +2008,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-graduated-layout",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-graduated-layout",
       "example": "Stone Count = 35 · Center Ø (mm) = 5.0 · End Ø (mm) = 2.5 · Gap (mm) = 0.6 · Gemstone SG = 3.52",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-graduated-layout.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Three stones, 3 mm center, 2 mm ends, 0.6 mm gaps",
         "expected": "8.2 mm linear span",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "35 (symmetric graduation)",
+        "Size Progression",
+        "2.50 mm ends → 5.00 mm center",
+        "Total Linear Span (incl. gaps)",
+        "150.4 mm (5.92 in)",
+        "Estimated Faceted Round TCW (SG 3.52)",
+        "~7.89 ct"
+      ]
     },
     {
       "id": "nk_bead_strand",
@@ -1790,14 +2033,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-bead-strand",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-bead-strand",
       "example": "Length (mm) = 457.2 · Center Ø (mm) = 8.0 · End Ø (mm) = 6.0 · Knot (mm) = 0.4 · Clasp (mm) = 12 · Material SG = 2.72",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-bead-strand.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "450 mm length, uniform 7 mm beads, 0.4 mm spacing, 12 mm clasp",
         "expected": "59 beads",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "53 beads",
+        "Finished Length",
+        "45.7 cm (17.98 in)",
+        "Knot / Spacer Allowance",
+        "20.8 mm total",
+        "Estimated Weight (SG 2.72)",
+        "38.65 g (193.2 ct)"
+      ]
     },
     {
       "id": "nk_multi_strand",
@@ -1806,14 +2058,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-multi-strand",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-multi-strand",
       "example": "Inner Strand (mm) = 457.2 · Strands (2–6) = 2 · Outer Step (mm) = 25.4 · Bead Ø (mm) = 7.5 · Knot (mm) = 0.4 · Clasp (mm) = 14 · Material SG = 2.72",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-multi-strand.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Two strands, 400 mm inner plus 25.4 mm step",
         "expected": "425.4 mm outer length",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "45.6 cm (18.0 in · 56 beads)",
+        "Outer Strand Length",
+        "48.1 cm (19.0 in)",
+        "Total Beads Across 2 Strands",
+        "115 beads",
+        "Estimated Total Bead Weight",
+        "69.10 g (345.5 ct)"
+      ]
     },
     {
       "id": "nk_resize",
@@ -1822,14 +2083,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#nk-resize",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#nk-resize",
       "example": "Current Length (mm) = 457.2 · Target Length (mm) = 508.0 · Current Weight (g) = 18.0 · Unit Pitch (mm) = 6.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-resize.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "400 mm current, 450 mm target, 5 mm pitch",
         "expected": "10 units to add",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "+50.8 mm (+2.00 in)",
+        "Estimated Link / Bead Delta",
+        "+8 units @ 6.0 mm pitch",
+        "Estimated Weight Change",
+        "+2.00 g",
+        "New Style Category",
+        "Matinee (20–24 in.)"
+      ]
     },
     {
       "id": "er_diamond_stud",
@@ -1838,14 +2108,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#er-diamond-stud",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#er-diamond-stud",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-diamond-stud.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Pair total 1.2 ct, equal stones",
         "expected": "0.6 ct each",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "1.00 ct",
+        "Single Stud Carat Weight",
+        "0.500 ct",
+        "Approx. Round Brilliant Diameter",
+        "~5.12 mm each",
+        "Approx. 4-Prong Setting Outer Width",
+        "~5.9 mm"
+      ]
     },
     {
       "id": "er_hoop_weight",
@@ -1854,14 +2133,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#er-hoop-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#er-hoop-weight",
       "example": "Outer Ø (mm) = 25 · Tube Ø (mm) = 2.5 · Wall (0=Solid) = 0.4 · Arc (°) = 330 · Alloy Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-hoop-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Full hollow hoop, mean radius 10 mm, outer and inner section radii 1 and 0.5 mm, 10.49 g/cm³",
         "expected": "3.1059645 g per idealized pair",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "2.66 g",
+        "Inner Hoop Diameter",
+        "20.0 mm",
+        "Construction",
+        "Hollow (0.40 mm wall)",
+        "Wear Comfort Note",
+        "Very comfortable everyday ear weight (≤4 g/ear)."
+      ]
     },
     {
       "id": "er_inside_out_hoop",
@@ -1870,14 +2158,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#er-inside-out-hoop",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#er-inside-out-hoop",
       "example": "Outer Ø (mm) = 25 · Hoop Depth (mm) = 2.8 · Stone Ø (mm) = 2.0 · Gap (mm) = 0.5 · Carat per Stone (ct) = 0.03",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-inside-out-hoop.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Outer diameter 30 mm, inner 25 mm, 2 mm stone with 0.5 mm gap",
         "expected": "66 stones per pair",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "15 stones (on Ø25.0 mm outer arc)",
+        "Inner Back Half (per earring)",
+        "12 stones (on Ø19.4 mm inner arc)",
+        "Total Stones per Pair",
+        "54 stones",
+        "Estimated Pair TCW",
+        "1.62 ct"
+      ]
     },
     {
       "id": "er_pair_calc",
@@ -1886,14 +2183,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#er-pair-calc",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#er-pair-calc",
       "example": "Single Earring Metal Weight (g) = 2.4 · Single Earring Gem Weight (ct) = 0.50",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-pair-calc.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Single earring metal mass 2 g and gem mass 0.5 ct",
         "expected": "4.2 g gross pair weight",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "5.00 g (2.50 g per earring)",
+        "Pair Net Metal Weight",
+        "4.80 g (2.40 g each)",
+        "Pair Total Gem Weight",
+        "1.00 ct (0.50 ct each)",
+        "Ear Comfort Guidance",
+        "Light–Medium (comfortable for extended wear)"
+      ]
     },
     {
       "id": "er_matching_assist",
@@ -1902,14 +2208,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#er-matching-assist",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#er-matching-assist",
       "example": "L1 = 6.50 · W1 = 6.48 · D1 = 3.98 · ct1 = 1.01 · L2 = 6.54 · W2 = 6.50 · D2 = 4.02 · ct2 = 1.03",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-matching-assist.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Measured lengths 7.0 and 7.1 mm with 0.2 mm tolerance",
         "expected": "0.1 mm length difference",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "0.02 mm (Within ±0.20 mm)",
+        "Depth Δ",
+        "0.04 mm (Within ±0.30 mm)",
+        "Weight Δ",
+        "0.020 ct (2.0% — Within ±5.0%)",
+        "Pair Combined Weight",
+        "2.04 ct"
+      ]
     },
     {
       "id": "rg_band_weight",
@@ -1918,14 +2233,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-band-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-band-weight",
       "example": "Inner Ø (mm) = 17.35 · Width (mm) = 4.0 · Thickness (mm) = 1.8 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-band-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Flat band, ID 18 mm, width 4 mm, thickness 1.5 mm, 10.49 g/cm³",
         "expected": "3.8557709 g estimated",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "5.74 g (3.69 dwt)",
+        "Inner Circumference",
+        "54.51 mm",
+        "Cross-Section Area (Comfort-Fit / Court)",
+        "6.12 mm²",
+        "Estimated Metal Volume",
+        "0.368 cm³"
+      ]
     },
     {
       "id": "rg_resize",
@@ -1934,14 +2258,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-resize",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-resize",
       "example": "Old Inner Ø (mm) = 17.35 · New Inner Ø (mm) = 18.19 · Width (mm) = 3.0 · Thickness (mm) = 1.8 · Alloy Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-resize.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Change 17 to 18 mm internal diameter",
         "expected": "3.1415927 mm circumference increase",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "54.51 mm → 57.15 mm",
+        "Sizing Strip Length (Neutral Axis)",
+        "+2.64 mm",
+        "Estimated Sizing Metal Weight",
+        "+0.19 g",
+        "Bench Caution",
+        "Standard resize range."
+      ]
     },
     {
       "id": "rg_eternity",
@@ -1950,14 +2283,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-eternity",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-eternity",
       "example": "Ring Inner Ø (mm) = 17.35 · Setting Height (mm) = 1.8 · Stone Ø (mm) = 2.5 · Gap (mm) = 0.35 · Carat per Stone (ct) = 0.06",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-eternity.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "18 mm ID, setting height 1.8 mm, 2 mm stones and 0.35 mm gap",
         "expected": "28 stones",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "23 stones",
+        "Estimated Total Carat Weight",
+        "1.38 ct",
+        "Stone-Girdle Path Circumference",
+        "65.82 mm",
+        "Residual Circumference Spread",
+        "0.27 mm (0.012 mm/stone)"
+      ]
     },
     {
       "id": "rg_half_eternity",
@@ -1966,14 +2308,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-half-eternity",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-half-eternity",
       "example": "Ring Inner Ø (mm) = 17.35 · Coverage (°) = 180 · Stone Ø (mm) = 2.5 · Gap (mm) = 0.35 · Height (mm) = 1.8 · Carat/Stone (ct) = 0.06",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-half-eternity.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "18 mm ID, 1.8 mm setting height, 180° coverage, 2 mm stones and 0.35 mm gap",
         "expected": "14 stones",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "11 stones",
+        "Estimated Total Carat Weight",
+        "0.66 ct",
+        "Set Arc Length",
+        "32.91 mm (180°)",
+        "Plain Sizing-Bar Arc Remaining",
+        "180° (allows conventional resizing)"
+      ]
     },
     {
       "id": "rg_halo",
@@ -1982,14 +2333,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-halo",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-halo",
       "example": "Center L (mm) = 8.0 · Center W (mm) = 6.0 · Airline (mm) = 0.3 · Melee Ø (mm) = 1.3 · Melee Gap (mm) = 0.25 · Melee ct = 0.01",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-halo.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Round center 8 mm, airline 0.3 mm, melee 1.5 mm and 0.25 mm gap",
         "expected": "18 stones",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "18 stones (1.30 mm each)",
+        "Estimated Halo TCW",
+        "0.18 ct",
+        "Melee Centerline Perimeter",
+        "28.05 mm",
+        "Center Stone + Airline",
+        "Oval 8.0×6.0 mm (+0.30 mm gap)"
+      ]
     },
     {
       "id": "rg_pave",
@@ -1998,14 +2358,23 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-pave",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-pave",
       "example": "Zone L (mm) = 18.0 · Zone W (mm) = 4.0 · Melee Ø (mm) = 1.3 · Bead Gap (mm) = 0.25 · Melee Carat (ct) = 0.01",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-pave.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Flat 12 × 6 mm zone, 1.5 mm melee and 0.25 mm gap",
         "expected": "6 stones in each full row",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "33 stones (3 staggered row(s))",
+        "Estimated Pavé TCW",
+        "0.33 ct",
+        "Pavé Zone Area",
+        "72.0 mm² (18.0 × 4.0 mm)",
+        "Center-to-Center Pitch",
+        "1.55 mm (row spacing 1.34 mm)"
+      ]
     },
     {
       "id": "rg_channel",
@@ -2014,9 +2383,9 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-channel",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-channel",
       "example": "Channel L (mm) = 22.0 · Stone L (mm) = 2.5 · Clearance (mm) = 0.1 · Carat/Stone (ct) = 0.10",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-channel.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "independent_example": {
         "inputs": "Channel 20 mm, stones 2.0 mm and clearance 0.1 mm",
         "expected": "9 stones",

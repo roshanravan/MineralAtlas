@@ -8,7 +8,7 @@ p.add_argument('adb',type=Path)
 p.add_argument('serial')
 p.add_argument('folder',type=Path)
 p.add_argument('--edition', choices=['Standard','Private Scientific'],default='Standard')
-p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo'],default='workspaces')
+p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo','dictionary-consecutive','lab-tabs'],default='workspaces')
 p.add_argument('--only', default='')
 p.add_argument('--calculator-catalog',type=Path)
 a=p.parse_args()
@@ -126,6 +126,33 @@ elif a.phase=='calculation':
         if any(re.fullmatch(r'4(?:[.,]0+)? SG', line) for line in current):
             camera('specific-gravity-example','Hydrostatic specific gravity, fictional specimen','Gemology',['Gemology','Specific Gravity Calculator'],
                    feature='tool.sg',inputs=['5.00 g in air','3.75 g immersed'],outputs=[x for x in current if re.fullmatch(r'4(?:[.,]0+)? SG', x)])
+elif a.phase=='dictionary-consecutive':
+    reset()
+    workspace_tab('Gemology')
+    if not seek('Gem & Mineral Dictionary'): raise RuntimeError('Dictionary route unavailable')
+    cases=[
+        ('Diamond','Diamond','tetrahedral bonding'),('Emerald','Emerald','Green gem beryl'),
+        ('Flux growth','Flux growth','molten solvent'),('HPHT','High-pressure high-temperature','pressure and high temperature'),
+        ('CVD','Chemical vapor deposition','gaseous reactants'),('Hydrothermal','Hydrothermal','hot aqueous solutions')]
+    report=[]
+    for term,title,expected in cases:
+        tap('Clear')
+        fields=[node for node in ui() if node.get('class')=='android.widget.EditText']
+        if not fields:
+            report.append({'query':term,'pass':False,'detail':'Dictionary field unavailable'})
+            break
+        type_field(fields[0],term)
+        hit=tap(title)
+        current=labels()
+        match=next((line for line in current if expected.casefold() in line.casefold()),None)
+        report.append({'query':term,'expected_entry':title,'pass':bool(hit and match)})
+        print(report[-1],flush=True)
+        if hit and match:
+            camera('dictionary-definition-'+term.lower().replace(' ','-'),title+' expanded definition','Gemology',
+                   ['Gemology','Gem & Mineral Dictionary',term,title],feature='ref.dictionary',inputs=[term],
+                   inspected_labels=current)
+        if not hit or not match: break
+    (a.folder/'dictionary-consecutive.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
 elif a.phase=='dictionary-terms':
     reset()
     workspace_tab('Gemology')
@@ -206,6 +233,34 @@ elif a.phase=='finder':
             tap('Got it')
             camera(key,title,'Discover',['Discover','Universal Tool Finder',query,title],feature=feature)
         else: print('unobserved',key,labels(),flush=True)
+elif a.phase=='lab-tabs':
+    plan=[
+        ('Fancy Color Diamond Laboratory','fancy-diamond',
+            [('Compare','compare','lab.fancy_diamond.compare'),('Science & Types','science','lab.fancy_diamond.science')]),
+        ('Diamond D–Z, Clarity, Cut & Screening','diamond',
+            [('Cut & Proportions','proportions',None),('Types & LGD Screening','screening',None)]),
+        ('Pearl Laboratory','pearl',
+            [('Color & Shapes','color',None),('Weight & Strand','strand','lab.pearl.strand')]),
+        ('Spectroscopy, UV & Refractometer Lab','optics',
+            [('UV Fluorescence','uv',None),('Refractometer','refractometer',None)]),
+        ('Gemstone Encyclopedia & Comparison','gemstones',
+            [('Compare (3)','compare',None),('Care & Durability','care',None)]),
+        ('Gemstone & Diamond Inclusion Plotter','plotter',
+            [('Colored Gemstone','colored',None),('Custom','custom',None)]),
+        ('Professional Examination Workbench','workbench',
+            [('Gemstones','gemstones',None),('Metals & Build','metals',None),('Condition','condition',None)]),
+    ]
+    for parent,base,tabs in plan:
+        if a.only and base not in a.only.split(','): continue
+        reset()
+        workspace_tab('Gemology')
+        if not seek(parent):
+            print('unobserved',parent,flush=True)
+            continue
+        tap('Got it')
+        for tab,marker,feature in tabs:
+            if tap(tab):
+                camera(base+'-'+marker,parent+' · '+tab,'Gemology',['Gemology',parent,tab],feature=feature)
 elif a.phase=='jewelry-inventory':
     if not a.calculator_catalog: p.error('Supply the checked-out calculator metadata JSON')
     catalog=json.loads(a.calculator_catalog.read_text(encoding='utf8'))['calculators']
@@ -215,7 +270,8 @@ elif a.phase=='jewelry-inventory':
     if not seek("Precious Metals & Jeweler's Lab"): raise RuntimeError('Jewelry calculator entry unavailable')
     tap('Got it')
     cat_alias={'Plating & Surface Treatments':'Plating & Surface'}
-    reports=[]
+    status=a.folder/'jewelry-modes.json'
+    reports=json.loads(status.read_text(encoding='utf8')) if status.is_file() else []
     def slide(y,reverse=False):
         x,X=('175','940') if reverse else ('940','175')
         adb('shell','input','swipe',x,str(y),X,str(y),'350')
@@ -235,6 +291,9 @@ elif a.phase=='jewelry-inventory':
             if not candidates: break
             slide(centerline(candidates[0]))
         for row in (r for r in catalog if r['category']==cat):
+            if any(r['id']==row['id'] and r['opened'] and r.get('result_panel') for r in reports):
+                continue
+            reports[:]=[r for r in reports if r['id']!=row['id']]
             prefix=f"#{row['num']} "
             selected_prefix=f"#{row['num']} ·"
             chosen=False
@@ -274,7 +333,7 @@ elif a.phase=='jewelry-inventory':
                     # Restore the calculator chips for the next selection.
                 adb('shell','input','swipe','540','650','540','1930','300')
                 adb('shell','input','swipe','540','650','540','1930','300')
-        (a.folder/'jewelry-modes.json').write_text(json.dumps(reports,indent=2)+'\n',encoding='utf8')
+            status.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf8')
 else:
     targets=[
         ('Gemology','Gem & Mineral Dictionary','dictionary','ref.dictionary'),

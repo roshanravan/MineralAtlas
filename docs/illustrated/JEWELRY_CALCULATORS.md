@@ -20,9 +20,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 g, 750‰, USD 2,650/ozt → **638.99609 USD intrinsic value**. Application displays **USD 639.00** for the same inputs.
 
+**Default result observation.** 7.500 g (0.2411 ozt) · Price per Fine Gram · USD 85.20 / g · Price per Alloy Gram (750.0‰) · USD 63.90 / g · Gross Alloy Weight · 10.000 g (6.43 dwt)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-value).
 
-[Actual Standard screenshot](screenshots/precious-metal-value-result.webp)
+[Actual Standard screenshot](screenshots/jewelry-pm-value.webp)
 
 <a id="pm-karat-fineness"></a>
 ### Karat & Fineness Converter
@@ -37,7 +39,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 18K → **750 ‰**. Application displays **USD 639.00** for the same inputs.
 
+**Default result observation.** 18.00 K · Weight Percentage · 75.00 % · Historical Russian Zolotnik (96-part) · 72.00 zolotnik · Historical German/Austrian Loth (16-part) · 12.00 loth
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-karat-fineness).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-karat-fineness.webp)
 
 <a id="pm-pure-content"></a>
 ### Pure Metal Content Calculator
@@ -52,7 +58,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 20 g alloy at 750‰ → **15 g fine metal**. Application displays **USD 639.00** for the same inputs.
 
+**Default result observation.** 7.50 g Fine / 2.50 g Base · Fine Precious Metal · 7.500 g (0.2411 ozt · 4.823 dwt) · Non-Precious / Alloying Base · 2.500 g (25.00%) · Gross Weight · 10.000 g
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-pure-content).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-pure-content.webp)
 
 <a id="pm-alloy-prep"></a>
 ### Alloy Preparation Calculator
@@ -67,7 +77,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 20 g target at 750‰ → **15 g fine metal, with 5 g base alloy**. Application result pending capture.
 
+**Default result observation.** 5.000 g · Example Split — Silver (50% of base) · 2.500 g · Example Split — Copper/Other (50% of base) · 2.500 g · Finished Batch Weight · 20.000 g @ 750.0‰
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-prep).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-alloy-prep.webp)
 
 <a id="pm-alloy-dilution"></a>
 ### Alloy Dilution Calculator
@@ -82,7 +96,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 g at 750‰, 585‰ target → **2.8205128 g base to add**. Application result pending capture.
 
+**Default result observation.** 2.821 g · Final Total Batch Weight · 12.821 g · Conserved Fine Metal · 7.500 g (585.00‰ verified) · Target Karat Equivalent · 14.04 K
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-dilution).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-alloy-dilution.webp)
 
 <a id="pm-alloy-enrichment"></a>
 ### Alloy Enrichment Calculator
@@ -97,7 +115,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 g at 585‰, 750‰ target, 999.9‰ fine addition → **6.6026411 g fine stock to add**. Application result pending capture.
 
+**Default result observation.** Enriched to 750‰ · High-Fineness Metal to Add · 6.603 g @ 999.9‰ · Final Batch Weight · 16.603 g · Round-Trip Verified Fineness · 750.00 ‰ (18.00 K)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-alloy-enrichment).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-alloy-enrichment.webp)
 
 <a id="pm-mixed-karat"></a>
 ### Mixed Karat Calculator
@@ -112,7 +134,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 8 g at 750‰ plus 12 g at 585‰ → **651 ‰ mixed fineness**. Application result pending capture.
 
+**Default result observation.** 16.68 K · Total Combined Weight · 15.000 g · Total Fine Precious Metal · 10.425 g · Lots Combined · 2
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-mixed-karat).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-mixed-karat.webp)
 
 <a id="pm-weight-conv"></a>
 ### Metal Weight Converter
@@ -127,7 +153,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 1 troy ounce → **31.103477 g**. Application result pending capture.
 
+**Default result observation.** 1.00000 · Pennyweights (dwt) · 20.0000 · Troy Grains (gr) · 480.000 · Metric Carats (ct) · 155.517
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-weight-conv).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-weight-conv.webp)
 
 <a id="pm-density-est"></a>
 ### Metal Density Estimator
@@ -142,7 +172,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 75% gold and 25% silver by mass → **15.961158 g/cm³, ideal additive volumes**. Application result pending capture.
 
+**Default result observation.** ρ ≈ 15.46 g/cm³ · Theoretical Alloy Density · 15.459 g/cm³ · Volume per 10 g · 0.647 cm³ · Composition Sum · 100.0% (75.0% Au + 12.5% Ag + 12.5% Cu)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-density-est).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-density-est.webp)
 
 <a id="pm-replacement"></a>
 ### Metal Replacement Weight Calculator
@@ -157,7 +191,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Existing mass 10 g, original density 15 g/cm³, target density 12 g/cm³ → **8 g at same volume**. Application result pending capture.
 
+**Default result observation.** 6.643 g (4.27 dwt) · Density Ratio (ρ_new / ρ_old) · 1.3286 · Weight Difference · +1.643 g · Model Volume · 0.3209 cm³ (320.9 mm³)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-replacement).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-replacement.webp)
 
 <a id="pm-scrap-parcel"></a>
 ### Scrap & Parcel Calculator
@@ -172,7 +210,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 8 g at 750‰ plus 12 g at 585‰, fictional USD 2,500/ozt → **1046.5068 USD intrinsic value**. Application result pending capture.
 
+**Default result observation.** 15.000 g · Total Fine Metal Content · 10.425 g (0.3352 ozt) · Average Parcel Fineness · 695.0 ‰ · Total Intrinsic Melt Value · USD 888.20
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-scrap-parcel).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-scrap-parcel.webp)
 
 <a id="pm-refining-return"></a>
 ### Refining Return Calculator
@@ -187,7 +229,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 20 g scrap at 750‰, 90% recovery, USD 2500/ozt and USD 40 fee → **1045.0877 USD net return**. Application result pending capture.
 
+**Default result observation.** USD 639.00 · Payable Fine Metal (98.0%) · 7.350 g · Melt / Assay / Treatment Fee · USD 35.00 · Estimated Net Refining Payout · USD 591.22
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-refining-return).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-refining-return.webp)
 
 <a id="pm-net-weight"></a>
 ### Net Metal Weight Calculator
@@ -202,7 +248,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Gross weight 8 g, stones 2.5 ct, other nonmetal 0.1 g → **7.4 g net metal**. Application result pending capture.
 
+**Default result observation.** 10.000 g · Gemstone Deduction (1.50 ct) · −0.300 g · Non-Metal Deduction (springs, enamel, cement) · −0.150 g · Estimated Net Metal Weight · 9.550 g (6.14 dwt)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-net-weight).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-net-weight.webp)
 
 <a id="pm-purchase-offer"></a>
 ### Purchase Offer Calculator
@@ -217,7 +267,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 g at 750‰, USD 2500/ozt, 20% margin and USD 10 fee → **472.2612 USD offer**. Application result pending capture.
 
+**Default result observation.** USD 639.00 · Buyer Margin / Spread (20.0%) · −USD 127.80 · Fixed Handling / Testing Deduction · −USD 0.00 · Offer Price per Gross Gram · USD 51.12 / g
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-purchase-offer).
+
+[Actual Standard screenshot](screenshots/jewelry-pm-purchase-offer.webp)
 
 <a id="pm-solder-comp"></a>
 ### Solder Composition Calculator
@@ -232,9 +286,13 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 g of 18K solder → **7.5 g gold before base constituents**. Application result pending capture.
 
+**Default result observation.** 0.463 g · Copper (8.8%) · 0.438 g · Zinc / Indium Flow Depressant (7.0%) · 0.350 g · Indicative Flow Range · 715–765 °C (approx.)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pm-solder-comp).
 
 ## Bracelets & Bangles
+
+[Actual Standard screenshot](screenshots/jewelry-pm-solder-comp.webp)
 
 <a id="br-size-conv"></a>
 ### Bracelet Size Converter
@@ -249,7 +307,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 165 mm wrist, Comfort allowance → **184.05 mm finished length**. Application result pending capture.
 
+**Default result observation.** 18.4 cm (7.25 in) · M (7.0–7.5 in) · Wrist Circumference · 16.5 cm (6.50 in) · Fit Allowance (Comfort) · +19.1 mm (+0.75 in) · Recommended Finished Length · 184.1 mm (7.25 in)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-size-conv).
+
+[Actual Standard screenshot](screenshots/jewelry-br-size-conv.webp)
 
 <a id="br-bangle-size"></a>
 ### Bangle Size Calculator
@@ -264,7 +326,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Inner diameter 60 mm, circular bangle → **188.49556 mm inner circumference**. Application result pending capture.
 
+**Default result observation.** Oval (62.0 × 52.0 mm ID) · Inner Circumference · 179.4 mm (17.94 cm) · Equivalent Round Diameter · 57.11 mm (2.25 in) · Reference Bangle Size Band · 2-4 (S)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-bangle-size).
+
+[Actual Standard screenshot](screenshots/jewelry-br-bangle-size.webp)
 
 <a id="br-bangle-weight"></a>
 ### Bangle Metal Weight Estimator
@@ -279,7 +345,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 60 mm × 60 mm inner axes, flat solid section 5 × 2 mm, density 10.49 g/cm³ → **20.43229 g estimated**. Application result pending capture.
 
+**Default result observation.** 18.85 g (12.12 dwt) · Cross-Section Net Area · 6.41 mm² (D-Shape / Half-Round) · Mean Path Circumference · 188.8 mm · Metal Volume · 1.210 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-bangle-weight).
+
+[Actual Standard screenshot](screenshots/jewelry-br-bangle-weight.webp)
 
 <a id="br-tennis"></a>
 ### Tennis Bracelet Calculator
@@ -294,7 +364,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 180 mm finished, 10 mm clasp, 3 mm stones and 0.8 mm gaps → **44 stones**. Application result pending capture.
 
+**Default result observation.** 44 stones · Estimated Total Carat Weight · 4.40 ct · Link Pitch (Stone + Metal Gap) · 3.80 mm · Actual Fitted Length · 177.2 mm (6.98 in)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-tennis).
+
+[Actual Standard screenshot](screenshots/jewelry-br-tennis.webp)
 
 <a id="br-link"></a>
 ### Link Bracelet Calculator
@@ -309,7 +383,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 180 mm finished, 12 mm clasp, 7 mm link pitch → **24 links**. Application result pending capture.
 
+**Default result observation.** 20 links · Links Metal Weight · 13.00 g · Total Bracelet Weight (incl. clasp) · 14.40 g · Finished Length · 170.0 mm (6.69 in)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-link).
+
+[Actual Standard screenshot](screenshots/jewelry-br-link.webp)
 
 <a id="br-resize"></a>
 ### Bracelet Resizing Calculator
@@ -324,7 +402,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 170 mm current, 185 mm target, 5 mm pitch → **3 links to add**. Application result pending capture.
 
+**Default result observation.** +12.7 mm · Whole Links to Add / Remove · +2 links · Achieved New Length · 190.8 mm (7.51 in) · Estimated Metal Weight Delta · +1.10 g
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-resize).
+
+[Actual Standard screenshot](screenshots/jewelry-br-resize.webp)
 
 <a id="br-beaded"></a>
 ### Beaded Bracelet Calculator
@@ -339,9 +421,13 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 180 mm finished, 10 mm clasp, 7 mm beads, 0.3 mm spacing → **23 beads**. Application result pending capture.
 
+**Default result observation.** 16 beads (10.0 mm) · Finished Length · 174.5 mm (6.87 in) · Knot / Spacer Total · 4.5 mm · Estimated Bead Weight (SG 2.65) · 22.20 g (111.0 ct)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#br-beaded).
 
 ## Necklaces & Chains
+
+[Actual Standard screenshot](screenshots/jewelry-br-beaded.webp)
 
 <a id="nk-length-ref"></a>
 ### Necklace Length Reference & Converter
@@ -356,7 +442,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 18 in → **45.72 cm**. Application result pending capture.
 
+**Default result observation.** 18.00 in · Centimeters · 45.72 cm · Millimeters · 457.2 mm · Reference Scale · Collar 12–13" · Choker 14–16" · Princess 17–19" · Matinee 20–24" · Opera 30–36" · Rope >36"
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-length-ref).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-length-ref.webp)
 
 <a id="nk-chain-weight"></a>
 ### Chain Weight Estimator
@@ -371,7 +461,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 45 cm, 0.12 g/cm sample, reference density 10 and target density 15 g/cm³, solid factor 1 → **8.1 g estimated**. Application result pending capture.
 
+**Default result observation.** 18.77 g (12.07 dwt) · Adjusted Linear Density · 0.417 g/cm · Construction Factor · Solid (100%) · Chain Length · 45.0 cm (17.7 in)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-chain-weight).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-chain-weight.webp)
 
 <a id="nk-chain-len-wt"></a>
 ### Chain Length & Weight Calculator
@@ -386,7 +480,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 45 cm at 9 g, same chain scaled to 50 cm → **10 g estimated**. Application result pending capture.
 
+**Default result observation.** Reset Defaults · Exact Linear Proportion (Forward / Reverse) · 16.11 g @ 50.0 cm · Unit Linear Weight · 0.3222 g/cm (0.818 g/in) · Target Weight · 16.11 g
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-chain-len-wt).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-chain-len-wt.webp)
 
 <a id="nk-diamond-riviere"></a>
 ### Diamond Necklace / Rivière Calculator
@@ -401,7 +499,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 400 mm, 12 mm clasp, uniform 3 mm stones, 0.8 mm gap → **10.24488 ct estimated total**. Application result pending capture.
 
+**Default result observation.** 97 stones · Estimated Total Carat Weight · ~12.97 ct · Center Stone Est. Carat · ~0.24 ct · Finished Length · 404.1 mm (15.91 in)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-diamond-riviere).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-diamond-riviere.webp)
 
 <a id="nk-graduated-layout"></a>
 ### Graduated Gemstone Layout Calculator
@@ -416,7 +518,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Three stones, 3 mm center, 2 mm ends, 0.6 mm gaps → **8.2 mm linear span**. Application result pending capture.
 
+**Default result observation.** 35 (symmetric graduation) · Size Progression · 2.50 mm ends → 5.00 mm center · Total Linear Span (incl. gaps) · 150.4 mm (5.92 in) · Estimated Faceted Round TCW (SG 3.52) · ~7.89 ct
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-graduated-layout).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-graduated-layout.webp)
 
 <a id="nk-bead-strand"></a>
 ### Bead Strand Calculator
@@ -431,7 +537,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 450 mm length, uniform 7 mm beads, 0.4 mm spacing, 12 mm clasp → **59 beads**. Application result pending capture.
 
+**Default result observation.** 53 beads · Finished Length · 45.7 cm (17.98 in) · Knot / Spacer Allowance · 20.8 mm total · Estimated Weight (SG 2.72) · 38.65 g (193.2 ct)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-bead-strand).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-bead-strand.webp)
 
 <a id="nk-multi-strand"></a>
 ### Multi-Strand Necklace Calculator
@@ -446,7 +556,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Two strands, 400 mm inner plus 25.4 mm step → **425.4 mm outer length**. Application result pending capture.
 
+**Default result observation.** 45.6 cm (18.0 in · 56 beads) · Outer Strand Length · 48.1 cm (19.0 in) · Total Beads Across 2 Strands · 115 beads · Estimated Total Bead Weight · 69.10 g (345.5 ct)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-multi-strand).
+
+[Actual Standard screenshot](screenshots/jewelry-nk-multi-strand.webp)
 
 <a id="nk-resize"></a>
 ### Necklace Resizing Calculator
@@ -461,9 +575,13 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 400 mm current, 450 mm target, 5 mm pitch → **10 units to add**. Application result pending capture.
 
+**Default result observation.** +50.8 mm (+2.00 in) · Estimated Link / Bead Delta · +8 units @ 6.0 mm pitch · Estimated Weight Change · +2.00 g · New Style Category · Matinee (20–24 in.)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#nk-resize).
 
 ## Earrings
+
+[Actual Standard screenshot](screenshots/jewelry-nk-resize.webp)
 
 <a id="er-diamond-stud"></a>
 ### Diamond Stud Calculator
@@ -476,7 +594,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Pair total 1.2 ct, equal stones → **0.6 ct each**. Application result pending capture.
 
+**Default result observation.** 1.00 ct · Single Stud Carat Weight · 0.500 ct · Approx. Round Brilliant Diameter · ~5.12 mm each · Approx. 4-Prong Setting Outer Width · ~5.9 mm
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#er-diamond-stud).
+
+[Actual Standard screenshot](screenshots/jewelry-er-diamond-stud.webp)
 
 <a id="er-hoop-weight"></a>
 ### Hoop Earring Weight Calculator
@@ -491,7 +613,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Full hollow hoop, mean radius 10 mm, outer and inner section radii 1 and 0.5 mm, 10.49 g/cm³ → **3.1059645 g per idealized pair**. Application result pending capture.
 
+**Default result observation.** 2.66 g · Inner Hoop Diameter · 20.0 mm · Construction · Hollow (0.40 mm wall) · Wear Comfort Note · Very comfortable everyday ear weight (≤4 g/ear).
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#er-hoop-weight).
+
+[Actual Standard screenshot](screenshots/jewelry-er-hoop-weight.webp)
 
 <a id="er-inside-out-hoop"></a>
 ### Inside-Out Hoop Calculator
@@ -506,7 +632,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Outer diameter 30 mm, inner 25 mm, 2 mm stone with 0.5 mm gap → **66 stones per pair**. Application result pending capture.
 
+**Default result observation.** 15 stones (on Ø25.0 mm outer arc) · Inner Back Half (per earring) · 12 stones (on Ø19.4 mm inner arc) · Total Stones per Pair · 54 stones · Estimated Pair TCW · 1.62 ct
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#er-inside-out-hoop).
+
+[Actual Standard screenshot](screenshots/jewelry-er-inside-out-hoop.webp)
 
 <a id="er-pair-calc"></a>
 ### Earring Pair Calculator
@@ -521,7 +651,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Single earring metal mass 2 g and gem mass 0.5 ct → **4.2 g gross pair weight**. Application result pending capture.
 
+**Default result observation.** 5.00 g (2.50 g per earring) · Pair Net Metal Weight · 4.80 g (2.40 g each) · Pair Total Gem Weight · 1.00 ct (0.50 ct each) · Ear Comfort Guidance · Light–Medium (comfortable for extended wear)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#er-pair-calc).
+
+[Actual Standard screenshot](screenshots/jewelry-er-pair-calc.webp)
 
 <a id="er-matching-assist"></a>
 ### Earring Matching Assistant
@@ -536,9 +670,13 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Measured lengths 7.0 and 7.1 mm with 0.2 mm tolerance → **0.1 mm length difference**. Application result pending capture.
 
+**Default result observation.** 0.02 mm (Within ±0.20 mm) · Depth Δ · 0.04 mm (Within ±0.30 mm) · Weight Δ · 0.020 ct (2.0% — Within ±5.0%) · Pair Combined Weight · 2.04 ct
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#er-matching-assist).
 
 ## Rings & Settings
+
+[Actual Standard screenshot](screenshots/jewelry-er-matching-assist.webp)
 
 <a id="rg-band-weight"></a>
 ### Ring Band Weight Calculator
@@ -553,7 +691,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Flat band, ID 18 mm, width 4 mm, thickness 1.5 mm, 10.49 g/cm³ → **3.8557709 g estimated**. Application result pending capture.
 
+**Default result observation.** 5.74 g (3.69 dwt) · Inner Circumference · 54.51 mm · Cross-Section Area (Comfort-Fit / Court) · 6.12 mm² · Estimated Metal Volume · 0.368 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-band-weight).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-band-weight.webp)
 
 <a id="rg-resize"></a>
 ### Ring Resizing Calculator
@@ -568,7 +710,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Change 17 to 18 mm internal diameter → **3.1415927 mm circumference increase**. Application result pending capture.
 
+**Default result observation.** 54.51 mm → 57.15 mm · Sizing Strip Length (Neutral Axis) · +2.64 mm · Estimated Sizing Metal Weight · +0.19 g · Bench Caution · Standard resize range.
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-resize).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-resize.webp)
 
 <a id="rg-eternity"></a>
 ### Eternity Band Calculator
@@ -583,7 +729,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 18 mm ID, setting height 1.8 mm, 2 mm stones and 0.35 mm gap → **28 stones**. Application result pending capture.
 
+**Default result observation.** 23 stones · Estimated Total Carat Weight · 1.38 ct · Stone-Girdle Path Circumference · 65.82 mm · Residual Circumference Spread · 0.27 mm (0.012 mm/stone)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-eternity).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-eternity.webp)
 
 <a id="rg-half-eternity"></a>
 ### Half-Eternity Calculator
@@ -598,7 +748,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 18 mm ID, 1.8 mm setting height, 180° coverage, 2 mm stones and 0.35 mm gap → **14 stones**. Application result pending capture.
 
+**Default result observation.** 11 stones · Estimated Total Carat Weight · 0.66 ct · Set Arc Length · 32.91 mm (180°) · Plain Sizing-Bar Arc Remaining · 180° (allows conventional resizing)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-half-eternity).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-half-eternity.webp)
 
 <a id="rg-halo"></a>
 ### Halo Stone Calculator
@@ -613,7 +767,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Round center 8 mm, airline 0.3 mm, melee 1.5 mm and 0.25 mm gap → **18 stones**. Application result pending capture.
 
+**Default result observation.** 18 stones (1.30 mm each) · Estimated Halo TCW · 0.18 ct · Melee Centerline Perimeter · 28.05 mm · Center Stone + Airline · Oval 8.0×6.0 mm (+0.30 mm gap)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-halo).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-halo.webp)
 
 <a id="rg-pave"></a>
 ### Pavé Stone Calculator
@@ -628,7 +786,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Flat 12 × 6 mm zone, 1.5 mm melee and 0.25 mm gap → **6 stones in each full row**. Application result pending capture.
 
+**Default result observation.** 33 stones (3 staggered row(s)) · Estimated Pavé TCW · 0.33 ct · Pavé Zone Area · 72.0 mm² (18.0 × 4.0 mm) · Center-to-Center Pitch · 1.55 mm (row spacing 1.34 mm)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-pave).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-pave.webp)
 
 <a id="rg-channel"></a>
 ### Channel Setting Calculator
@@ -644,6 +806,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 **Worked benchmark.** Channel 20 mm, stones 2.0 mm and clearance 0.1 mm → **9 stones**. Application result pending capture.
 
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-channel).
+
+[Actual Standard screenshot](screenshots/jewelry-rg-channel.webp)
 
 <a id="rg-bezel"></a>
 ### Bezel Metal Calculator
