@@ -1,5 +1,7 @@
 # MineralAtlas — Feature Catalog
 
+Build 45 is a Release Candidate. Browse the [87-entry registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
+
 [Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md)
 
 This catalog describes the documented RC4 capabilities, grouped by professional task rather than duplicating shortcuts. Expanded private datasets are identified separately. Physical-device verification remains in progress.
