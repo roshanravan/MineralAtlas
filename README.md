@@ -1,8 +1,10 @@
 <div align="center">
 
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MineralAtlas crystal-cluster logo" width="96">
+
 # MineralAtlas
 
-### Mineralogy · Gemology · Jewelry Science
+### Mineralogy · Gemology · Science
 
 **An offline scientific reference and professional workstation for Android.**
 
@@ -30,6 +32,14 @@ MineralAtlas is designed for gemologists, mineralogists, jewelers, appraisers, d
 | **Gemology** | Examine diamonds, colored stones and pearls; explore optical behavior, treatments and inclusions. |
 | **Jewelry** | Calculate alloys and jewelry dimensions, study construction and historical styles, document examinations. |
 | **Tools** | Access calculators, laboratories, reference modules, help and testing utilities. |
+
+## Build 45 in use
+
+<img src="docs/illustrated/screenshots/fancy-diamond.webp" alt="Fancy Color Diamond Lab" width="252">
+<img src="docs/illustrated/screenshots/gemology.webp" alt="Gemology workspace" width="252">
+<img src="docs/illustrated/screenshots/jewelry.webp" alt="Jewelry workspace" width="252">
+
+[Screenshot gallery and capture details](docs/illustrated/screenshots/README.md)
 
 ## A closer look
 
@@ -85,10 +95,14 @@ The application is designed without Android internet or network-state permission
 
 ## Availability
 
-**Current development milestone: v1.0.0-rc4 (Build 45).** The project is undergoing release-candidate testing. No public APK release is announced here. Android 8.0 or later is required. Screenshots and demonstration recordings will be added after actual device or emulator capture.
+**Demonstrated version: MineralAtlas v1.0.0-rc4 (Build 45).** Features, scientific content, calculations and interface may change before official release. The project is undergoing release-candidate testing. No public APK release is announced here. Android 8.0 or later is required. The gallery documents the existing signed Standard APK. See the [installation and editions guide](docs/illustrated/README.md#installation-and-editions).
 
 ## Documentation
 
+- [Illustrated guide](docs/illustrated/README.md) · [Registered feature index](docs/illustrated/REGISTERED_FEATURE_INDEX.md)
+- [Jewelry calculator manual](docs/illustrated/JEWELRY_CALCULATORS.md) · [Formula reference](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md)
+- [YouTube tutorial index](docs/illustrated/YOUTUBE_TUTORIAL_INDEX.md) · [Closed Beta testing guide](docs/CLOSED_BETA_TESTING_GUIDE.md)
+- [Contributing](CONTRIBUTING.md)
 - [Complete feature catalog](docs/FEATURE_CATALOG.md)
 - [Practical professional examples](docs/PRACTICAL_EXAMPLES.md)
 - [User guide](docs/MINERALATLAS_USER_GUIDE.md)
