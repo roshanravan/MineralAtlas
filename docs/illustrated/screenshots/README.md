@@ -712,6 +712,102 @@ A visible Source line remains on the result card. It differs from the contextual
 
 **Navigation:** Discover → Universal Tool Finder → Melee and Parcel → Melee and Parcel Calculator · Dark theme.
 
+## Ring Size Converter
+
+<img src="feature-calc-ring-size.webp" alt="Ring Size Converter" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Ring Size Converter → Ring Size Converter · Dark theme.
+
+## Molar Mass Calculator
+
+<img src="feature-calc-formula.webp" alt="Molar Mass Calculator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Molar Mass Calculator → Molar Mass Calculator · Dark theme.
+
+## Refractive Index Lookup
+
+<img src="feature-calc-ri-lookup.webp" alt="Refractive Index Lookup" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Refractive Index Lookup → Refractive Index Lookup · Dark theme.
+
+## Optical Phenomena Atlas
+
+<img src="feature-ref-optical-phenomena.webp" alt="Optical Phenomena Atlas" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Optical Phenomena Atlas → Optical Phenomena Atlas · Dark theme.
+
+## Natural vs. Synthetic & Simulant Separation
+
+<img src="feature-lab-separation-assistant.webp" alt="Natural vs. Synthetic & Simulant Separation" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Natural vs Synthetic → Natural vs. Synthetic & Simulant Separation · Dark theme.
+
+## Side-by-Side Gemstone Comparison
+
+<img src="feature-ref-gemstone-comparison.webp" alt="Side-by-Side Gemstone Comparison" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Side-by-Side Gemstone Comparison → Side-by-Side Gemstone Comparison · Dark theme.
+
+## Hue, Tone and Saturation
+
+<img src="feature-ref-color-lab.webp" alt="Hue, Tone and Saturation" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Hue Tone and → Hue, Tone and Saturation · Dark theme.
+
+## Optical Properties Reference
+
+<img src="feature-ref-optics.webp" alt="Optical Properties Reference" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Optical Properties Reference → Optical Properties Reference · Dark theme.
+
+## Colored Stone Cutting Quality Evaluator
+
+<img src="feature-lab-cutting-quality.webp" alt="Colored Stone Cutting Quality Evaluator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Colored Stone Cutting → Colored Stone Cutting Quality Evaluator · Dark theme.
+
+## Jewelry History Atlas
+
+<img src="feature-history-jewelry-atlas.webp" alt="Jewelry History Atlas" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Jewelry History Atlas → Jewelry History Atlas · Dark theme.
+
+## Historical Diamond Cut Evolution
+
+<img src="feature-history-cut-evolution.webp" alt="Historical Diamond Cut Evolution" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Historical Diamond Cut → Historical Diamond Cut Evolution · Dark theme.
+
+## Mourning & Sentimental Jewelry
+
+<img src="feature-history-mourning.webp" alt="Mourning & Sentimental Jewelry" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Mourning Sentimental Jewelry → Mourning & Sentimental Jewelry · Dark theme.
+
+## Important Jewelry Houses & Designers
+
+<img src="feature-history-houses.webp" alt="Important Jewelry Houses & Designers" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Important Jewelry Houses → Important Jewelry Houses & Designers · Dark theme.
+
+## Precious Metals Metallurgy & Purity Reference
+
+<img src="feature-ref-precious-metals.webp" alt="Precious Metals Metallurgy & Purity Reference" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Precious Metals Metallurgy → Precious Metals Metallurgy & Purity Reference · Dark theme.
+
+## Research & Publications
+
+<img src="feature-pub-research.webp" alt="Research & Publications" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Research Publications → Research & Publications · Dark theme.
+
+## Gemstone Setting Atlas & Comparison (25 Settings)
+
+<img src="feature-atlas-gemstone-settings.webp" alt="Gemstone Setting Atlas & Comparison (25 Settings)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Gemstone Setting Atlas → Gemstone Setting Atlas & Comparison (25 Settings) · Dark theme.
+
 ## Onboarding first step
 
 <img src="onboarding.webp" alt="Onboarding first step" width="340">
@@ -885,3 +981,171 @@ A visible Source line remains on the result card. It differs from the contextual
 <img src="feature-calc-critical-angle-light.webp" alt="Critical Angle Calculator" width="340">
 
 **Navigation:** Discover → Universal Tool Finder → Critical Angle Calculator → Critical Angle Calculator · Light theme.
+
+## UV Fluorescence Atlas (LWUV 365 / SWUV 254)
+
+<img src="feature-lab-uv-fluorescence-light.webp" alt="UV Fluorescence Atlas (LWUV 365 / SWUV 254)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → UV Fluorescence Atlas → UV Fluorescence Atlas (LWUV 365 / SWUV 254) · Light theme.
+
+## Interactive Gemological Refractometer
+
+<img src="feature-lab-refractometer-light.webp" alt="Interactive Gemological Refractometer" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Interactive Gemological Refractometer → Interactive Gemological Refractometer · Light theme.
+
+## Mohs Hardness Scale
+
+<img src="feature-ref-mohs-light.webp" alt="Mohs Hardness Scale" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Mohs Hardness Scale → Mohs Hardness Scale · Light theme.
+
+## Periodic Table of Elements
+
+<img src="feature-ref-periodic-table-light.webp" alt="Periodic Table of Elements" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Periodic Table of → Periodic Table of Elements · Light theme.
+
+## Crystal Systems
+
+<img src="feature-ref-crystals-light.webp" alt="Crystal Systems" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Crystal Systems → Crystal Systems · Light theme.
+
+## Bracelet Size Converter result
+
+<img src="jewelry-br-size-conv-result.webp" alt="Bracelet Size Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Bracelet Size Converter · Dark theme.
+
+## Bangle Size Calculator result
+
+<img src="jewelry-br-bangle-size-result.webp" alt="Bangle Size Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Bangle Size Calculator · Dark theme.
+
+## Bangle Metal Weight Estimator result
+
+<img src="jewelry-br-bangle-weight-result.webp" alt="Bangle Metal Weight Estimator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Bangle Metal Weight Estimator · Dark theme.
+
+## Tennis Bracelet Calculator result
+
+<img src="jewelry-br-tennis-result.webp" alt="Tennis Bracelet Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Tennis Bracelet Calculator · Dark theme.
+
+## Link Bracelet Calculator result
+
+<img src="jewelry-br-link-result.webp" alt="Link Bracelet Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Link Bracelet Calculator · Dark theme.
+
+## Bracelet Resizing Calculator result
+
+<img src="jewelry-br-resize-result.webp" alt="Bracelet Resizing Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Bracelet Resizing Calculator · Dark theme.
+
+## Beaded Bracelet Calculator result
+
+<img src="jewelry-br-beaded-result.webp" alt="Beaded Bracelet Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Bracelets & Bangles → Beaded Bracelet Calculator · Dark theme.
+
+## Necklace Length Reference & Converter result
+
+<img src="jewelry-nk-length-ref-result.webp" alt="Necklace Length Reference & Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Necklace Length Reference & Converter · Dark theme.
+
+## Chain Weight Estimator result
+
+<img src="jewelry-nk-chain-weight-result.webp" alt="Chain Weight Estimator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Chain Weight Estimator · Dark theme.
+
+## Chain Length & Weight Calculator result
+
+<img src="jewelry-nk-chain-len-wt-result.webp" alt="Chain Length & Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Chain Length & Weight Calculator · Dark theme.
+
+## Diamond Necklace / Rivière Calculator result
+
+<img src="jewelry-nk-diamond-riviere-result.webp" alt="Diamond Necklace / Rivière Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Diamond Necklace / Rivière Calculator · Dark theme.
+
+## Graduated Gemstone Layout Calculator result
+
+<img src="jewelry-nk-graduated-layout-result.webp" alt="Graduated Gemstone Layout Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Graduated Gemstone Layout Calculator · Dark theme.
+
+## Bead Strand Calculator result
+
+<img src="jewelry-nk-bead-strand-result.webp" alt="Bead Strand Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Bead Strand Calculator · Dark theme.
+
+## Multi-Strand Necklace Calculator result
+
+<img src="jewelry-nk-multi-strand-result.webp" alt="Multi-Strand Necklace Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Multi-Strand Necklace Calculator · Dark theme.
+
+## Necklace Resizing Calculator result
+
+<img src="jewelry-nk-resize-result.webp" alt="Necklace Resizing Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Necklaces & Chains → Necklace Resizing Calculator · Dark theme.
+
+## Diamond Stud Calculator result
+
+<img src="jewelry-er-diamond-stud-result.webp" alt="Diamond Stud Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Earrings → Diamond Stud Calculator · Dark theme.
+
+## Hoop Earring Weight Calculator result
+
+<img src="jewelry-er-hoop-weight-result.webp" alt="Hoop Earring Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Earrings → Hoop Earring Weight Calculator · Dark theme.
+
+## Inside-Out Hoop Calculator result
+
+<img src="jewelry-er-inside-out-hoop-result.webp" alt="Inside-Out Hoop Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Earrings → Inside-Out Hoop Calculator · Dark theme.
+
+## Earring Pair Calculator result
+
+<img src="jewelry-er-pair-calc-result.webp" alt="Earring Pair Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Earrings → Earring Pair Calculator · Dark theme.
+
+## Earring Matching Assistant result
+
+<img src="jewelry-er-matching-assist-result.webp" alt="Earring Matching Assistant result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Earrings → Earring Matching Assistant · Dark theme.
+
+## Ring Band Weight Calculator result
+
+<img src="jewelry-rg-band-weight-result.webp" alt="Ring Band Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Ring Band Weight Calculator · Dark theme.
+
+## Ring Resizing Calculator result
+
+<img src="jewelry-rg-resize-result.webp" alt="Ring Resizing Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Ring Resizing Calculator · Dark theme.
+
+## Eternity Band Calculator result
+
+<img src="jewelry-rg-eternity-result.webp" alt="Eternity Band Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Eternity Band Calculator · Dark theme.

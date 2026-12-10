@@ -346,9 +346,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-ring-size",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-ring-size.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ring-size"
     },
     {
@@ -361,9 +361,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-formula",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-formula.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-formula"
     },
     {
@@ -439,9 +439,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-ri-lookup",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-ri-lookup.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ri-lookup"
     },
     {
@@ -559,9 +559,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-uv-fluorescence",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-uv-fluorescence-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-uv-fluorescence"
     },
     {
@@ -574,9 +574,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-refractometer",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-refractometer-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-refractometer"
     },
     {
@@ -619,9 +619,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-optical-phenomena",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-optical-phenomena.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optical-phenomena"
     },
     {
@@ -649,9 +649,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-separation-assistant",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-separation-assistant.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-separation-assistant"
     },
     {
@@ -679,9 +679,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-gemstone-comparison",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-gemstone-comparison.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gemstone-comparison"
     },
     {
@@ -709,9 +709,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-color-lab",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-color-lab.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-color-lab"
     },
     {
@@ -739,9 +739,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-optics",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-optics.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optics"
     },
     {
@@ -754,9 +754,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-mohs",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-mohs-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-mohs"
     },
     {
@@ -769,9 +769,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-periodic-table",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-periodic-table-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-periodic-table"
     },
     {
@@ -784,9 +784,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-crystals",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-crystals-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-crystals"
     },
     {
@@ -799,9 +799,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-history-jewelry-atlas.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-jewelry-atlas"
     },
     {
@@ -814,9 +814,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#history-cut-evolution",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-history-cut-evolution.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-cut-evolution"
     },
     {
@@ -829,9 +829,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#history-mourning",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-history-mourning.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-mourning"
     },
     {
@@ -844,9 +844,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#history-houses",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-history-houses.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-houses"
     },
     {
@@ -907,9 +907,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-cutting-quality",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-cutting-quality.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-cutting-quality"
     },
     {
@@ -945,7 +945,7 @@
         "number": 42,
         "status": "pending"
       },
-      "runtime": "calculated",
+      "runtime": "fictional backup restored into cleared demo app state",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-examination-workbench"
     },
     {
@@ -1066,9 +1066,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-precious-metals",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-ref-precious-metals.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-precious-metals"
     },
     {
@@ -1096,9 +1096,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#atlas-gemstone-settings",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-atlas-gemstone-settings.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-gemstone-settings"
     },
     {
@@ -1216,9 +1216,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#pub-research",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-pub-research.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#pub-research"
     },
     {
@@ -1735,7 +1735,7 @@
       "example": "Tight Wrist Circumference (mm) = 165",
       "screenshot": "screenshots/jewelry-br-size-conv.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "165 mm wrist, Comfort allowance",
         "expected": "184.05 mm finished length",
@@ -1749,7 +1749,13 @@
         "+19.1 mm (+0.75 in)",
         "Recommended Finished Length",
         "184.1 mm (7.25 in)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-size-conv-result.webp",
+      "runtime_comparison": {
+        "inputs": "165 mm wrist plus 0.75 in Comfort allowance",
+        "expected": "184.05 mm before display rounding",
+        "displayed": "184.1 mm"
+      }
     },
     {
       "id": "br_bangle_size",
@@ -1774,7 +1780,8 @@
         "57.11 mm (2.25 in)",
         "Reference Bangle Size Band",
         "2-4 (S)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-bangle-size-result.webp"
     },
     {
       "id": "br_bangle_weight",
@@ -1799,7 +1806,8 @@
         "188.8 mm",
         "Metal Volume",
         "1.210 cm³"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-bangle-weight-result.webp"
     },
     {
       "id": "br_tennis",
@@ -1810,7 +1818,7 @@
       "example": "Length (mm) = 177.8 · Clasp (mm) = 10 · Stone Ø (mm) = 3.0 · Link Gap (mm) = 0.8 · Carat per Stone (ct) = 0.10",
       "screenshot": "screenshots/jewelry-br-tennis.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "180 mm finished, 10 mm clasp, 3 mm stones and 0.8 mm gaps",
         "expected": "44 stones",
@@ -1824,7 +1832,13 @@
         "3.80 mm",
         "Actual Fitted Length",
         "177.2 mm (6.98 in)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-tennis-result.webp",
+      "runtime_comparison": {
+        "inputs": "180 mm finished, 10 mm clasp, 3.0 mm stones, 0.8 mm gap, 0.10 ct each",
+        "expected": "44 stones; 4.40 ct",
+        "displayed": "4.40 ct"
+      }
     },
     {
       "id": "br_link",
@@ -1835,7 +1849,7 @@
       "example": "Length (mm) = 177.8 · Clasp (mm) = 10 · Link Pitch (mm) = 8.0 · Weight/Link (g) = 0.65 · Clasp Weight (g) = 1.4",
       "screenshot": "screenshots/jewelry-br-link.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "180 mm finished, 12 mm clasp, 7 mm link pitch",
         "expected": "24 links",
@@ -1849,7 +1863,13 @@
         "14.40 g",
         "Finished Length",
         "170.0 mm (6.69 in)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-link-result.webp",
+      "runtime_comparison": {
+        "inputs": "20 links at 0.65 g each and a 1.4 g clasp",
+        "expected": "14.40 g",
+        "displayed": "14.40 g"
+      }
     },
     {
       "id": "br_resize",
@@ -1860,7 +1880,7 @@
       "example": "Current Length (mm) = 177.8 · Target Length (mm) = 190.5 · Link Pitch (mm) = 6.5 · Weight/Link (g) = 0.55",
       "screenshot": "screenshots/jewelry-br-resize.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "170 mm current, 185 mm target, 5 mm pitch",
         "expected": "3 links to add",
@@ -1874,7 +1894,13 @@
         "190.8 mm (7.51 in)",
         "Estimated Metal Weight Delta",
         "+1.10 g"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-resize-result.webp",
+      "runtime_comparison": {
+        "inputs": "177.8 mm to 190.5 mm, 6.5 mm pitch, 0.55 g per link",
+        "expected": "2 links; 190.8 mm",
+        "displayed": "190.8 mm"
+      }
     },
     {
       "id": "br_beaded",
@@ -1899,7 +1925,8 @@
         "4.5 mm",
         "Estimated Bead Weight (SG 2.65)",
         "22.20 g (111.0 ct)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-br-beaded-result.webp"
     },
     {
       "id": "nk_length_ref",
@@ -1910,7 +1937,7 @@
       "example": "Necklace Length (selected unit) = 18",
       "screenshot": "screenshots/jewelry-nk-length-ref.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "18 in",
         "expected": "45.72 cm",
@@ -1924,7 +1951,13 @@
         "457.2 mm",
         "Reference Scale",
         "Collar 12–13\" · Choker 14–16\" · Princess 17–19\" · Matinee 20–24\" · Opera 30–36\" · Rope >36\""
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-length-ref-result.webp",
+      "runtime_comparison": {
+        "inputs": "18.00 inches, using 2.54 cm per inch",
+        "expected": "45.72 cm",
+        "displayed": "45.72 cm"
+      }
     },
     {
       "id": "nk_chain_weight",
@@ -1935,7 +1968,7 @@
       "example": "Length (cm) = 45 · Ref. g/cm = 0.35 · Ref. Alloy ρ = 13.07 · Target Alloy ρ = 15.58 · Solid/Hollow Ratio (1.0=Solid, 0.45=Hollow) = 1.0",
       "screenshot": "screenshots/jewelry-nk-chain-weight.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "45 cm, 0.12 g/cm sample, reference density 10 and target density 15 g/cm³, solid factor 1",
         "expected": "8.1 g estimated",
@@ -1949,7 +1982,13 @@
         "Solid (100%)",
         "Chain Length",
         "45.0 cm (17.7 in)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-chain-weight-result.webp",
+      "runtime_comparison": {
+        "inputs": "45 cm, 0.35 g/cm reference, densities 13.07 and 15.58 g/cm³, solid factor 1",
+        "expected": "18.77 g",
+        "displayed": "18.77 g"
+      }
     },
     {
       "id": "nk_chain_len_wt",
@@ -1960,7 +1999,7 @@
       "example": "Known Length (cm) = 45 · Known Weight (g) = 14.5",
       "screenshot": "screenshots/jewelry-nk-chain-len-wt.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "45 cm at 9 g, same chain scaled to 50 cm",
         "expected": "10 g estimated",
@@ -1974,7 +2013,13 @@
         "0.3222 g/cm (0.818 g/in)",
         "Target Weight",
         "16.11 g"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-chain-len-wt-result.webp",
+      "runtime_comparison": {
+        "inputs": "14.5 g per 45 cm, target 50 cm",
+        "expected": "16.11 g",
+        "displayed": "16.11 g"
+      }
     },
     {
       "id": "nk_diamond_riviere",
@@ -1999,7 +2044,8 @@
         "~0.24 ct",
         "Finished Length",
         "404.1 mm (15.91 in)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-diamond-riviere-result.webp"
     },
     {
       "id": "nk_graduated_layout",
@@ -2024,7 +2070,8 @@
         "150.4 mm (5.92 in)",
         "Estimated Faceted Round TCW (SG 3.52)",
         "~7.89 ct"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-graduated-layout-result.webp"
     },
     {
       "id": "nk_bead_strand",
@@ -2049,7 +2096,8 @@
         "20.8 mm total",
         "Estimated Weight (SG 2.72)",
         "38.65 g (193.2 ct)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-bead-strand-result.webp"
     },
     {
       "id": "nk_multi_strand",
@@ -2074,7 +2122,8 @@
         "115 beads",
         "Estimated Total Bead Weight",
         "69.10 g (345.5 ct)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-multi-strand-result.webp"
     },
     {
       "id": "nk_resize",
@@ -2099,7 +2148,8 @@
         "+2.00 g",
         "New Style Category",
         "Matinee (20–24 in.)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-nk-resize-result.webp"
     },
     {
       "id": "er_diamond_stud",
@@ -2110,7 +2160,7 @@
       "example": null,
       "screenshot": "screenshots/jewelry-er-diamond-stud.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Pair total 1.2 ct, equal stones",
         "expected": "0.6 ct each",
@@ -2124,7 +2174,13 @@
         "~5.12 mm each",
         "Approx. 4-Prong Setting Outer Width",
         "~5.9 mm"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-er-diamond-stud-result.webp",
+      "runtime_comparison": {
+        "inputs": "Matched pair totaling 1.00 ct with two equal stones",
+        "expected": "0.500 ct per stone",
+        "displayed": "0.500 ct"
+      }
     },
     {
       "id": "er_hoop_weight",
@@ -2149,7 +2205,8 @@
         "Hollow (0.40 mm wall)",
         "Wear Comfort Note",
         "Very comfortable everyday ear weight (≤4 g/ear)."
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-er-hoop-weight-result.webp"
     },
     {
       "id": "er_inside_out_hoop",
@@ -2174,7 +2231,8 @@
         "54 stones",
         "Estimated Pair TCW",
         "1.62 ct"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-er-inside-out-hoop-result.webp"
     },
     {
       "id": "er_pair_calc",
@@ -2185,7 +2243,7 @@
       "example": "Single Earring Metal Weight (g) = 2.4 · Single Earring Gem Weight (ct) = 0.50",
       "screenshot": "screenshots/jewelry-er-pair-calc.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Single earring metal mass 2 g and gem mass 0.5 ct",
         "expected": "4.2 g gross pair weight",
@@ -2199,7 +2257,13 @@
         "1.00 ct (0.50 ct each)",
         "Ear Comfort Guidance",
         "Light–Medium (comfortable for extended wear)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-er-pair-calc-result.webp",
+      "runtime_comparison": {
+        "inputs": "2.4 g of metal and 0.50 ct of gem mass per earring",
+        "expected": "5.00 g gross",
+        "displayed": "5.00 g"
+      }
     },
     {
       "id": "er_matching_assist",
@@ -2224,7 +2288,8 @@
         "0.020 ct (2.0% — Within ±5.0%)",
         "Pair Combined Weight",
         "2.04 ct"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-er-matching-assist-result.webp"
     },
     {
       "id": "rg_band_weight",
@@ -2249,7 +2314,8 @@
         "6.12 mm²",
         "Estimated Metal Volume",
         "0.368 cm³"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-rg-band-weight-result.webp"
     },
     {
       "id": "rg_resize",
@@ -2274,7 +2340,8 @@
         "+0.19 g",
         "Bench Caution",
         "Standard resize range."
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-rg-resize-result.webp"
     },
     {
       "id": "rg_eternity",
@@ -2299,7 +2366,8 @@
         "65.82 mm",
         "Residual Circumference Spread",
         "0.27 mm (0.012 mm/stone)"
-      ]
+      ],
+      "result_screenshot": "screenshots/jewelry-rg-eternity-result.webp"
     },
     {
       "id": "rg_half_eternity",

@@ -121,6 +121,22 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Calibrated Size & Weight | Page captured |
 | Reverse Weight Calculator | Page captured |
 | Melee and Parcel Calculator | Page captured |
+| Ring Size Converter | Page captured |
+| Molar Mass Calculator | Page captured |
+| Refractive Index Lookup | Page captured |
+| Optical Phenomena Atlas | Page captured |
+| Natural vs. Synthetic & Simulant Separation | Page captured |
+| Side-by-Side Gemstone Comparison | Page captured |
+| Hue, Tone and Saturation | Page captured |
+| Optical Properties Reference | Page captured |
+| Colored Stone Cutting Quality Evaluator | Page captured |
+| Jewelry History Atlas | Page captured |
+| Historical Diamond Cut Evolution | Page captured |
+| Mourning & Sentimental Jewelry | Page captured |
+| Important Jewelry Houses & Designers | Page captured |
+| Precious Metals Metallurgy & Purity Reference | Page captured |
+| Research & Publications | Page captured |
+| Gemstone Setting Atlas & Comparison (25 Settings) | Page captured |
 | Onboarding first step | Page captured |
 | Birthstones, Anniversaries & Gemstone Traditions | Page captured |
 | Offline Help Center & User Guide | Page captured |
@@ -150,6 +166,34 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Workbench JSON restored on clean app state | Imported 2 examination dossier(s) from offline JSON backup. |
 | Birefringence Calculator | Page captured |
 | Critical Angle Calculator | Page captured |
+| UV Fluorescence Atlas (LWUV 365 / SWUV 254) | Page captured |
+| Interactive Gemological Refractometer | Page captured |
+| Mohs Hardness Scale | Page captured |
+| Periodic Table of Elements | Page captured |
+| Crystal Systems | Page captured |
+| Bracelet Size Converter result | 18.4 cm (7.25 in) · M (7.0–7.5 in) / Wrist Circumference / 16.5 cm (6.50 in) / Fit Allowance (Comfort) / +19.1 mm (+0.75 in) / Recommended Finished Length / 184.1 mm (7.25 in) · independent: 184.05 mm before display rounding |
+| Bangle Size Calculator result | Oval (62.0 × 52.0 mm ID) / Inner Circumference / 179.4 mm (17.94 cm) / Equivalent Round Diameter / 57.11 mm (2.25 in) / Reference Bangle Size Band / 2-4 (S) |
+| Bangle Metal Weight Estimator result | 18.85 g (12.12 dwt) / Cross-Section Net Area / 6.41 mm² (D-Shape / Half-Round) / Mean Path Circumference / 188.8 mm / Metal Volume / 1.210 cm³ |
+| Tennis Bracelet Calculator result | 44 stones / Estimated Total Carat Weight / 4.40 ct / Link Pitch (Stone + Metal Gap) / 3.80 mm / Actual Fitted Length / 177.2 mm (6.98 in) · independent: 44 stones; 4.40 ct |
+| Link Bracelet Calculator result | 20 links / Links Metal Weight / 13.00 g / Total Bracelet Weight (incl. clasp) / 14.40 g / Finished Length / 170.0 mm (6.69 in) · independent: 14.40 g |
+| Bracelet Resizing Calculator result | +12.7 mm / Whole Links to Add / Remove / +2 links / Achieved New Length / 190.8 mm (7.51 in) / Estimated Metal Weight Delta / +1.10 g · independent: 2 links; 190.8 mm |
+| Beaded Bracelet Calculator result | 16 beads (10.0 mm) / Finished Length / 174.5 mm (6.87 in) / Knot / Spacer Total / 4.5 mm / Estimated Bead Weight (SG 2.65) / 22.20 g (111.0 ct) |
+| Necklace Length Reference & Converter result | 18.00 in / Centimeters / 45.72 cm / Millimeters / 457.2 mm / Reference Scale / Collar 12–13" · Choker 14–16" · Princess 17–19" · Matinee 20–24" · Opera 30–36" · Rope >36" · independent: 45.72 cm |
+| Chain Weight Estimator result | 18.77 g (12.07 dwt) / Adjusted Linear Density / 0.417 g/cm / Construction Factor / Solid (100%) / Chain Length / 45.0 cm (17.7 in) · independent: 18.77 g |
+| Chain Length & Weight Calculator result | Reset Defaults / Exact Linear Proportion (Forward / Reverse) / 16.11 g @ 50.0 cm / Unit Linear Weight / 0.3222 g/cm (0.818 g/in) / Target Weight / 16.11 g · independent: 16.11 g |
+| Diamond Necklace / Rivière Calculator result | 97 stones / Estimated Total Carat Weight / ~12.97 ct / Center Stone Est. Carat / ~0.24 ct / Finished Length / 404.1 mm (15.91 in) |
+| Graduated Gemstone Layout Calculator result | 35 (symmetric graduation) / Size Progression / 2.50 mm ends → 5.00 mm center / Total Linear Span (incl. gaps) / 150.4 mm (5.92 in) / Estimated Faceted Round TCW (SG 3.52) / ~7.89 ct |
+| Bead Strand Calculator result | 53 beads / Finished Length / 45.7 cm (17.98 in) / Knot / Spacer Allowance / 20.8 mm total / Estimated Weight (SG 2.72) / 38.65 g (193.2 ct) |
+| Multi-Strand Necklace Calculator result | 45.6 cm (18.0 in · 56 beads) / Outer Strand Length / 48.1 cm (19.0 in) / Total Beads Across 2 Strands / 115 beads / Estimated Total Bead Weight / 69.10 g (345.5 ct) |
+| Necklace Resizing Calculator result | +50.8 mm (+2.00 in) / Estimated Link / Bead Delta / +8 units @ 6.0 mm pitch / Estimated Weight Change / +2.00 g / New Style Category / Matinee (20–24 in.) |
+| Diamond Stud Calculator result | 1.00 ct / Single Stud Carat Weight / 0.500 ct / Approx. Round Brilliant Diameter / ~5.12 mm each / Approx. 4-Prong Setting Outer Width / ~5.9 mm · independent: 0.500 ct per stone |
+| Hoop Earring Weight Calculator result | 2.66 g / Inner Hoop Diameter / 20.0 mm / Construction / Hollow (0.40 mm wall) / Wear Comfort Note / Very comfortable everyday ear weight (≤4 g/ear). |
+| Inside-Out Hoop Calculator result | 15 stones (on Ø25.0 mm outer arc) / Inner Back Half (per earring) / 12 stones (on Ø19.4 mm inner arc) / Total Stones per Pair / 54 stones / Estimated Pair TCW / 1.62 ct |
+| Earring Pair Calculator result | 5.00 g (2.50 g per earring) / Pair Net Metal Weight / 4.80 g (2.40 g each) / Pair Total Gem Weight / 1.00 ct (0.50 ct each) / Ear Comfort Guidance / Light–Medium (comfortable for extended wear) · independent: 5.00 g gross |
+| Earring Matching Assistant result | 0.02 mm (Within ±0.20 mm) / Depth Δ / 0.04 mm (Within ±0.30 mm) / Weight Δ / 0.020 ct (2.0% — Within ±5.0%) / Pair Combined Weight / 2.04 ct |
+| Ring Band Weight Calculator result | 5.74 g (3.69 dwt) / Inner Circumference / 54.51 mm / Cross-Section Area (Comfort-Fit / Court) / 6.12 mm² / Estimated Metal Volume / 0.368 cm³ |
+| Ring Resizing Calculator result | 54.51 mm → 57.15 mm / Sizing Strip Length (Neutral Axis) / +2.64 mm / Estimated Sizing Metal Weight / +0.19 g / Bench Caution / Standard resize range. |
+| Eternity Band Calculator result | 23 stones / Estimated Total Carat Weight / 1.38 ct / Stone-Girdle Path Circumference / 65.82 mm / Residual Circumference Spread / 0.27 mm (0.012 mm/stone) |
 
 ## Dictionary evidence
 

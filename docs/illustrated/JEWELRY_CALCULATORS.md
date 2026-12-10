@@ -295,6 +295,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-solder-comp.webp)
 
 <a id="br-size-conv"></a>
+
+[Captured result panel](screenshots/jewelry-br-size-conv-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-size-conv-result.webp)
 ### Bracelet Size Converter
 
 `br_size_conv` · Exact + Fit Allowance
@@ -314,6 +318,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-size-conv.webp)
 
 <a id="br-bangle-size"></a>
+
+[Captured result panel](screenshots/jewelry-br-bangle-size-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-bangle-size-result.webp)
 ### Bangle Size Calculator
 
 `br_bangle_size` · Geometric Formula
@@ -333,6 +341,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-bangle-size.webp)
 
 <a id="br-bangle-weight"></a>
+
+[Captured result panel](screenshots/jewelry-br-bangle-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-bangle-weight-result.webp)
 ### Bangle Metal Weight Estimator
 
 `br_bangle_weight` · Geometric Estimate
@@ -352,6 +364,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-bangle-weight.webp)
 
 <a id="br-tennis"></a>
+
+[Captured result panel](screenshots/jewelry-br-tennis-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-tennis-result.webp)
 ### Tennis Bracelet Calculator
 
 `br_tennis` · Geometric Estimate
@@ -371,6 +387,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-tennis.webp)
 
 <a id="br-link"></a>
+
+[Captured result panel](screenshots/jewelry-br-link-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-link-result.webp)
 ### Link Bracelet Calculator
 
 `br_link` · Geometric Estimate
@@ -390,6 +410,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-link.webp)
 
 <a id="br-resize"></a>
+
+[Captured result panel](screenshots/jewelry-br-resize-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-resize-result.webp)
 ### Bracelet Resizing Calculator
 
 `br_resize` · Geometric Formula
@@ -409,6 +433,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-resize.webp)
 
 <a id="br-beaded"></a>
+
+[Captured result panel](screenshots/jewelry-br-beaded-result.webp)
+
+[Captured result panel](screenshots/jewelry-br-beaded-result.webp)
 ### Beaded Bracelet Calculator
 
 `br_beaded` · Reuses PearlEngine Strand Core
@@ -430,6 +458,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-br-beaded.webp)
 
 <a id="nk-length-ref"></a>
+
+[Captured result panel](screenshots/jewelry-nk-length-ref-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-length-ref-result.webp)
 ### Necklace Length Reference & Converter
 
 `nk_length_ref` · Exact Conversion + Standards
@@ -449,6 +481,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-length-ref.webp)
 
 <a id="nk-chain-weight"></a>
+
+[Captured result panel](screenshots/jewelry-nk-chain-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-chain-weight-result.webp)
 ### Chain Weight Estimator
 
 `nk_chain_weight` · Empirical / Solid-Hollow Ratio
@@ -468,6 +504,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-chain-weight.webp)
 
 <a id="nk-chain-len-wt"></a>
+
+[Captured result panel](screenshots/jewelry-nk-chain-len-wt-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-chain-len-wt-result.webp)
 ### Chain Length & Weight Calculator
 
 `nk_chain_len_wt` · Exact Proportional (Forward/Reverse)
@@ -487,6 +527,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-chain-len-wt.webp)
 
 <a id="nk-diamond-riviere"></a>
+
+[Captured result panel](screenshots/jewelry-nk-diamond-riviere-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-diamond-riviere-result.webp)
 ### Diamond Necklace / Rivière Calculator
 
 `nk_diamond_riviere` · Geometric Estimate
@@ -506,6 +550,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-diamond-riviere.webp)
 
 <a id="nk-graduated-layout"></a>
+
+[Captured result panel](screenshots/jewelry-nk-graduated-layout-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-graduated-layout-result.webp)
 ### Graduated Gemstone Layout Calculator
 
 `nk_graduated_layout` · Reuses PearlEngine Graduated Series
@@ -525,6 +573,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-graduated-layout.webp)
 
 <a id="nk-bead-strand"></a>
+
+[Captured result panel](screenshots/jewelry-nk-bead-strand-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-bead-strand-result.webp)
 ### Bead Strand Calculator
 
 `nk_bead_strand` · Reuses PearlEngine Strand Core
@@ -544,6 +596,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-bead-strand.webp)
 
 <a id="nk-multi-strand"></a>
+
+[Captured result panel](screenshots/jewelry-nk-multi-strand-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-multi-strand-result.webp)
 ### Multi-Strand Necklace Calculator
 
 `nk_multi_strand` · Reuses PearlEngine Strand Core
@@ -563,6 +619,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-multi-strand.webp)
 
 <a id="nk-resize"></a>
+
+[Captured result panel](screenshots/jewelry-nk-resize-result.webp)
+
+[Captured result panel](screenshots/jewelry-nk-resize-result.webp)
 ### Necklace Resizing Calculator
 
 `nk_resize` · Exact Proportional / Pitch
@@ -584,6 +644,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-nk-resize.webp)
 
 <a id="er-diamond-stud"></a>
+
+[Captured result panel](screenshots/jewelry-er-diamond-stud-result.webp)
 ### Diamond Stud Calculator
 
 `er_diamond_stud` · Exact + Geometric Estimate
@@ -601,6 +663,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-diamond-stud.webp)
 
 <a id="er-hoop-weight"></a>
+
+[Captured result panel](screenshots/jewelry-er-hoop-weight-result.webp)
 ### Hoop Earring Weight Calculator
 
 `er_hoop_weight` · Geometric Estimate
@@ -620,6 +684,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-hoop-weight.webp)
 
 <a id="er-inside-out-hoop"></a>
+
+[Captured result panel](screenshots/jewelry-er-inside-out-hoop-result.webp)
 ### Inside-Out Hoop Calculator
 
 `er_inside_out_hoop` · Geometric Estimate
@@ -639,6 +705,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-inside-out-hoop.webp)
 
 <a id="er-pair-calc"></a>
+
+[Captured result panel](screenshots/jewelry-er-pair-calc-result.webp)
 ### Earring Pair Calculator
 
 `er_pair_calc` · Exact Mathematical
@@ -658,6 +726,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-pair-calc.webp)
 
 <a id="er-matching-assist"></a>
+
+[Captured result panel](screenshots/jewelry-er-matching-assist-result.webp)
 ### Earring Matching Assistant
 
 `er_matching_assist` · User-Tolerance Comparison (Zero Universal Score)
@@ -679,6 +749,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-matching-assist.webp)
 
 <a id="rg-band-weight"></a>
+
+[Captured result panel](screenshots/jewelry-rg-band-weight-result.webp)
 ### Ring Band Weight Calculator
 
 `rg_band_weight` · Geometric Estimate (Pappus)
@@ -698,6 +770,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-band-weight.webp)
 
 <a id="rg-resize"></a>
+
+[Captured result panel](screenshots/jewelry-rg-resize-result.webp)
 ### Ring Resizing Calculator
 
 `rg_resize` · Exact Circumference Delta
@@ -717,6 +791,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-resize.webp)
 
 <a id="rg-eternity"></a>
+
+[Captured result panel](screenshots/jewelry-rg-eternity-result.webp)
 ### Eternity Band Calculator
 
 `rg_eternity` · Geometric Estimate
@@ -1228,5 +1304,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 **Default result observation.** 43.6 seconds (0.73 minutes) · Target Deposited Metal Mass · 6.205 mg · Electrochemical Equivalent (ECE) · 0.3555 mg/C (M=102.91, n=3) · Cathode Current Efficiency (η) · 80.0% at 0.500 A
 
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-deposition-time).
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
 [Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
 [Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)

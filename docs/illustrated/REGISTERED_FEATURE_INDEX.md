@@ -317,6 +317,8 @@ Convert ring sizes across US/Canada, UK/Australia, EU/ISO, Japan/China, and insi
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-ring-size)
 
+[Actual Standard screenshot](screenshots/feature-calc-ring-size.webp)
+
 <a id="calc-formula"></a>
 ### Molar Mass Calculator
 
@@ -327,6 +329,8 @@ Parse mineral chemical formulas to compute molar mass and elemental weight perce
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-formula)
+
+[Actual Standard screenshot](screenshots/feature-calc-formula.webp)
 
 <a id="calc-units"></a>
 ### Unit Converter
@@ -390,6 +394,8 @@ Find candidate gemstones and minerals matching a measured refractive index readi
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-ri-lookup)
+
+[Actual Standard screenshot](screenshots/feature-calc-ri-lookup.webp)
 
 <a id="calc-compare-minerals"></a>
 ### Mineral Comparison
@@ -493,6 +499,8 @@ Interactive Natural vs. HPHT vs. CVD screening disposition engine, 6 Diamond Typ
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-uv-fluorescence)
 
+[Actual Standard screenshot](screenshots/feature-lab-uv-fluorescence-light.webp)
+
 <a id="lab-refractometer"></a>
 ### Interactive Gemological Refractometer
 
@@ -505,6 +513,8 @@ Interactive 1.30–1.81 hemicylinder scale with polarizer 0°/90°, rotation opt
 **Parent:** [lab.absorption_spectra](#lab-absorption-spectra).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-refractometer)
+
+[Actual Standard screenshot](screenshots/feature-lab-refractometer-light.webp)
 
 <a id="lab-spectroscopy-units"></a>
 ### Spectroscopy Unit & Raman Shift Converter
@@ -545,6 +555,8 @@ Exact CODATA conversion between wavelength (nm), wavenumber (cm⁻¹), photon en
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-optical-phenomena)
 
+[Actual Standard screenshot](screenshots/feature-ref-optical-phenomena.webp)
+
 <a id="lab-treatments-synthetics"></a>
 ### Treatments & Enhancement Codes
 
@@ -570,6 +582,8 @@ Evaluate curved striae, gas bubbles, flux veils, chevron zoning, doubling & UV c
 **Parent:** [lab.treatments_synthetics](#lab-treatments-synthetics).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-separation-assistant)
+
+[Actual Standard screenshot](screenshots/feature-lab-separation-assistant.webp)
 
 <a id="ref-gemstone-encyclopedia"></a>
 ### Gemstone Encyclopedia & Comparison
@@ -597,6 +611,8 @@ Compare up to 4 gemstones side by side with automated RI/SG/optic/durability sep
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-gemstone-comparison)
 
+[Actual Standard screenshot](screenshots/feature-ref-gemstone-comparison.webp)
+
 <a id="ref-trade-color-terms"></a>
 ### Gemstone Trade Color Terminology Atlas
 
@@ -620,6 +636,8 @@ Illustrative Hue, Tone & Saturation progressions with searchable local gemstone 
 **Edition registry:** Private Enriched.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-color-lab)
+
+[Actual Standard screenshot](screenshots/feature-ref-color-lab.webp)
 
 <a id="ref-dictionary"></a>
 ### Gem & Mineral Dictionary
@@ -645,6 +663,8 @@ Focused offline reference of optical properties, refraction, dispersion, pleochr
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-optics)
 
+[Actual Standard screenshot](screenshots/feature-ref-optics.webp)
+
 <a id="ref-mohs"></a>
 ### Mohs Hardness Scale
 
@@ -655,6 +675,8 @@ Interactive 10-step Mohs hardness scale linking reference minerals from Talc (1)
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-mohs)
+
+[Actual Standard screenshot](screenshots/feature-ref-mohs-light.webp)
 
 <a id="ref-periodic-table"></a>
 ### Periodic Table of Elements
@@ -667,6 +689,8 @@ Browse all 118 elements, atomic weights, and discover minerals by chemical compo
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-periodic-table)
 
+[Actual Standard screenshot](screenshots/feature-ref-periodic-table-light.webp)
+
 <a id="ref-crystals"></a>
 ### Crystal Systems
 
@@ -678,6 +702,8 @@ Compare the seven crystal systems, axial relationships, symmetry, and linked min
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-crystals)
 
+[Actual Standard screenshot](screenshots/feature-ref-crystals-light.webp)
+
 <a id="history-jewelry-atlas"></a>
 ### Jewelry History Atlas
 
@@ -688,6 +714,8 @@ Interactive timeline, 42 Western & parallel global periods (Egypt, Persia, India
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#history-jewelry-atlas)
+
+[Actual Standard screenshot](screenshots/feature-history-jewelry-atlas.webp)
 
 <a id="history-cut-evolution"></a>
 ### Historical Diamond Cut Evolution
@@ -702,6 +730,8 @@ Interactive timeline, 42 Western & parallel global periods (Egypt, Persia, India
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#history-cut-evolution)
 
+[Actual Standard screenshot](screenshots/feature-history-cut-evolution.webp)
+
 <a id="history-mourning"></a>
 ### Mourning & Sentimental Jewelry
 
@@ -715,6 +745,8 @@ Filtered historical guide to Georgian & Victorian mourning rings, hairwork, Whit
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#history-mourning)
 
+[Actual Standard screenshot](screenshots/feature-history-mourning.webp)
+
 <a id="history-houses"></a>
 ### Important Jewelry Houses & Designers
 
@@ -727,6 +759,8 @@ Filtered historical guide to Georgian & Victorian mourning rings, hairwork, Whit
 **Parent:** [history.jewelry_atlas](#history-jewelry-atlas).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#history-houses)
+
+[Actual Standard screenshot](screenshots/feature-history-houses.webp)
 
 <a id="history-period-assistant"></a>
 ### Jewelry Period Identification Assistant
@@ -781,6 +815,8 @@ Interactive face-up optical return simulator evaluating windowing %, extinction 
 **Parent:** [lab.colored_stone_clarity](#lab-colored-stone-clarity).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-cutting-quality)
+
+[Actual Standard screenshot](screenshots/feature-lab-cutting-quality.webp)
 
 <a id="lab-inclusion-plotter"></a>
 ### Gemstone & Diamond Inclusion Plotter
@@ -930,6 +966,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#ref-precious-metals)
 
+[Actual Standard screenshot](screenshots/feature-ref-precious-metals.webp)
+
 <a id="atlas-jewelry-styles"></a>
 ### Jewelry Styles & Models Atlas (68 Forms)
 
@@ -955,6 +993,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [atlas.jewelry_styles](#atlas-jewelry-styles).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-gemstone-settings)
+
+[Actual Standard screenshot](screenshots/feature-atlas-gemstone-settings.webp)
 
 <a id="atlas-surface-finishes"></a>
 ### Metal Surface Finishes Reference (22 Finishes)
@@ -1058,6 +1098,8 @@ Structured offline description builder separating observed, measured, estimated,
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#pub-research)
 
+[Actual Standard screenshot](screenshots/feature-pub-research.webp)
+
 <a id="pub-mind-maps"></a>
 ### Educational Mind Maps
 
@@ -1159,6 +1201,11 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-testing-assistant)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
