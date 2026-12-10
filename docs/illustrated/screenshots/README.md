@@ -808,6 +808,102 @@ A visible Source line remains on the result card. It differs from the contextual
 
 **Navigation:** Discover → Universal Tool Finder → Gemstone Setting Atlas → Gemstone Setting Atlas & Comparison (25 Settings) · Dark theme.
 
+## Metal Surface Finishes Reference (22 Finishes)
+
+<img src="feature-atlas-surface-finishes.webp" alt="Metal Surface Finishes Reference (22 Finishes)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Metal Surface Finishes → Metal Surface Finishes Reference (22 Finishes) · Dark theme.
+
+## Plating, Coatings & Surface Treatments (18 Profiles)
+
+<img src="feature-atlas-plating-coatings.webp" alt="Plating, Coatings & Surface Treatments (18 Profiles)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Plating Coatings Surface → Plating, Coatings & Surface Treatments (18 Profiles) · Dark theme.
+
+## Chain Styles & Link Construction Atlas (21 Chains)
+
+<img src="feature-atlas-chain-constructions.webp" alt="Chain Styles & Link Construction Atlas (21 Chains)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Chain Styles Link → Chain Styles & Link Construction Atlas (21 Chains) · Dark theme.
+
+## Clasps, Findings & Mechanisms Atlas (24 Mechanisms)
+
+<img src="feature-atlas-clasps-findings.webp" alt="Clasps, Findings & Mechanisms Atlas (24 Mechanisms)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Clasps Findings Mechanisms → Clasps, Findings & Mechanisms Atlas (24 Mechanisms) · Dark theme.
+
+## Decorative, Manufacturing & Enameling Techniques (30 Profiles)
+
+<img src="feature-atlas-decorative-enameling.webp" alt="Decorative, Manufacturing & Enameling Techniques (30 Profiles)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Decorative Manufacturing Enameling → Decorative, Manufacturing & Enameling Techniques (30 Profiles) · Dark theme.
+
+## Interactive Jewelry Anatomy (10 Zoomable Diagrams)
+
+<img src="feature-atlas-jewelry-anatomy.webp" alt="Interactive Jewelry Anatomy (10 Zoomable Diagrams)" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Interactive Jewelry Anatomy → Interactive Jewelry Anatomy (10 Zoomable Diagrams) · Dark theme.
+
+## Professional Jewelry Description Builder
+
+<img src="feature-tool-jewelry-description-builder.webp" alt="Professional Jewelry Description Builder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Professional Jewelry Description → Professional Jewelry Description Builder · Dark theme.
+
+## Educational Mind Maps
+
+<img src="feature-pub-mind-maps.webp" alt="Educational Mind Maps" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Educational Mind Maps → Educational Mind Maps · Dark theme.
+
+## Beta Testing & Feedback
+
+<img src="feature-beta-feedback.webp" alt="Beta Testing & Feedback" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Beta Testing Feedback → Beta Testing & Feedback · Dark theme.
+
+## Interactive Birthstone Finder
+
+<img src="feature-tool-birthstone-finder.webp" alt="Interactive Birthstone Finder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Interactive Birthstone Finder → Interactive Birthstone Finder · Dark theme.
+
+## Interactive Wedding Anniversary Finder
+
+<img src="feature-tool-anniversary-finder.webp" alt="Interactive Wedding Anniversary Finder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Interactive Wedding Anniversary → Interactive Wedding Anniversary Finder · Dark theme.
+
+## Interactive Jewelry Gift Finder
+
+<img src="feature-tool-jewelry-gift-finder.webp" alt="Interactive Jewelry Gift Finder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Interactive Jewelry Gift → Interactive Jewelry Gift Finder · Dark theme.
+
+## Mineral Comparison
+
+<img src="feature-calc-compare-minerals.webp" alt="Mineral Comparison" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Mineral Comparison → Mineral Comparison · Dark theme.
+
+The form opens in Standard. Mineral records require the Private Scientific reference catalogue.
+
+## Diamond Shapes & Cuts
+
+<img src="feature-ref-cut-library.webp" alt="Diamond Shapes & Cuts" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Diamond Shapes Cuts → Diamond Shapes & Cuts · Dark theme.
+
+The Standard route opens, but the extended cut diagrams are not packaged in this edition.
+
+## Mineral comparison · Standard catalog availability
+
+<img src="mineral-comparison-standard-query.webp" alt="Mineral comparison · Standard catalog availability" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Mineral Comparison → Diamond · Dark theme.
+
+The comparison form is available. Standard Build 45 lacks the private mineral catalogue needed to populate it.
+
 ## Onboarding first step
 
 <img src="onboarding.webp" alt="Onboarding first step" width="340">
@@ -1149,3 +1245,117 @@ A visible Source line remains on the result card. It differs from the contextual
 <img src="jewelry-rg-eternity-result.webp" alt="Eternity Band Calculator result" width="340">
 
 **Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Eternity Band Calculator · Dark theme.
+
+## Half-Eternity Calculator result
+
+<img src="jewelry-rg-half-eternity-result.webp" alt="Half-Eternity Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Half-Eternity Calculator · Dark theme.
+
+## Halo Stone Calculator result
+
+<img src="jewelry-rg-halo-result.webp" alt="Halo Stone Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Halo Stone Calculator · Dark theme.
+
+## Pavé Stone Calculator result
+
+<img src="jewelry-rg-pave-result.webp" alt="Pavé Stone Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Pavé Stone Calculator · Dark theme.
+
+## Karat & Fineness Converter result
+
+<img src="jewelry-pm-karat-fineness-result.webp" alt="Karat & Fineness Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Karat & Fineness Converter · Dark theme.
+
+## Pure Metal Content Calculator result
+
+<img src="jewelry-pm-pure-content-result.webp" alt="Pure Metal Content Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Pure Metal Content Calculator · Dark theme.
+
+## Alloy Preparation Calculator result
+
+<img src="jewelry-pm-alloy-prep-result.webp" alt="Alloy Preparation Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Alloy Preparation Calculator · Dark theme.
+
+## Alloy Dilution Calculator result
+
+<img src="jewelry-pm-alloy-dilution-result.webp" alt="Alloy Dilution Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Alloy Dilution Calculator · Dark theme.
+
+## Alloy Enrichment Calculator result
+
+<img src="jewelry-pm-alloy-enrichment-result.webp" alt="Alloy Enrichment Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Alloy Enrichment Calculator · Dark theme.
+
+## Mixed Karat Calculator result
+
+<img src="jewelry-pm-mixed-karat-result.webp" alt="Mixed Karat Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Mixed Karat Calculator · Dark theme.
+
+## Metal Weight Converter result
+
+<img src="jewelry-pm-weight-conv-result.webp" alt="Metal Weight Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Metal Weight Converter · Dark theme.
+
+## Metal Density Estimator result
+
+<img src="jewelry-pm-density-est-result.webp" alt="Metal Density Estimator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Metal Density Estimator · Dark theme.
+
+## Metal Replacement Weight Calculator result
+
+<img src="jewelry-pm-replacement-result.webp" alt="Metal Replacement Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Metal Replacement Weight Calculator · Dark theme.
+
+## Scrap & Parcel Calculator result
+
+<img src="jewelry-pm-scrap-parcel-result.webp" alt="Scrap & Parcel Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Scrap & Parcel Calculator · Dark theme.
+
+## Refining Return Calculator result
+
+<img src="jewelry-pm-refining-return-result.webp" alt="Refining Return Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Refining Return Calculator · Dark theme.
+
+## Net Metal Weight Calculator result
+
+<img src="jewelry-pm-net-weight-result.webp" alt="Net Metal Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Net Metal Weight Calculator · Dark theme.
+
+## Purchase Offer Calculator result
+
+<img src="jewelry-pm-purchase-offer-result.webp" alt="Purchase Offer Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Purchase Offer Calculator · Dark theme.
+
+## Solder Composition Calculator result
+
+<img src="jewelry-pm-solder-comp-result.webp" alt="Solder Composition Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Precious Metals → Solder Composition Calculator · Dark theme.
+
+## Spectroscopy units and Raman shift
+
+<img src="optics-raman-detail.webp" alt="Spectroscopy units and Raman shift" width="340">
+
+**Navigation:** Gemology → Spectroscopy, UV & Refractometer Lab → Units & Raman · Dark theme.
+
+## Description and shorthand interpreter
+
+<img src="fancy-interpreter-detail.webp" alt="Description and shorthand interpreter" width="340">
+
+**Navigation:** Gemology → Fancy Color Diamond Laboratory → Description Interpreter · Dark theme.

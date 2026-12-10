@@ -1,9 +1,9 @@
 # Screenshot coverage
 
-190 Standard captures (181 dark, 9 light). 3 private captures retained locally (3 dark, 0 light).
+224 Standard captures (215 dark, 9 light). 3 private captures retained locally (3 dark, 0 light).
 
 The capture environment used disposable Pixel 6 profiles with API 36 x86-64 at 1080 × 2400 and 420 dpi. Original PNGs and logs are retained locally. The repository contains lossless WebP captures from Standard only. The status bar retains the airplane-mode indicator. No device capture is treated as a complete acceptance result.
 
-The public manifest maps **66/87** registered feature IDs (75.9%) to observed pages or a result. Workspace screens and edition-availability screens do not count toward the feature denominator. Individual calculator mode screenshots record a form opened. The form and a numerical result are separate observations. **60/60** modes have recorded runtime evidence. **60** have an observed default or benchmark result panel, including **42** with separate result screenshots.
+The public manifest maps **81/87** registered feature IDs (93.1%) to observed pages or a result. Workspace screens and edition-availability screens do not count toward the feature denominator. Individual calculator mode screenshots record a form opened. The form and a numerical result are separate observations. **60/60** modes have recorded runtime evidence. **60** have an observed default or benchmark result panel, including **60** with separate result screenshots.
 
 [Gallery and edition notes](screenshots/README.md) · [Machine-readable screenshot metadata](screenshots/manifest.json) · [Feature coverage manifest](feature-coverage.json)

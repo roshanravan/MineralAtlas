@@ -2,7 +2,7 @@
 
 | Inventory | Accounted for in source-based reference | Runtime evidence |
 | --- | --- | --- |
-| Registered feature destinations | 87/87 indexed, with 43 child entries | 66/87 evidenced by Standard capture |
+| Registered feature destinations | 87/87 indexed, with 43 child entries | 81/87 evidenced by Standard capture |
 | Jewelry calculation modes | 60/60 individually listed with inputs and model reference | 60/60 recorded at runtime and 60 with a visible result panel |
 | Professional examples | 23 fictional workflows and 60 independently calculated jewelry benchmarks | 27 Standard screenshot records with captured numerical inputs and outputs |
 | Planned videos | 42 | URLs pending owner publication |
@@ -15,44 +15,15 @@ Index coverage is **100%** across both registries. Full feature-level documentat
 
 | Feature ID | Destination | Status |
 | --- | --- | --- |
-| lab.fancy_diamond.interpreter | GIA & Gemewizard Shorthand Interpreter | Opened the shared parent screen. The individual subtool needs verification. |
-| lab.fancy_diamond.studies | Historic Colored Diamonds & G&G Studies | Requires the Private Scientific reference dataset |
+| lab.fancy_diamond.studies | Historic Colored Diamonds & G&G Studies | Requires the Private Scientific reference dataset; Standard reports zero research and historical records |
 | identify.gemology | Gemstone Identification (Gemology Mode) | Requires the Private Scientific reference dataset |
 | identify.quick | Quick Identification | Requires the Private Scientific reference dataset |
 | identify.mineralogy | Mineral Identification (Mineralogy Mode) | Requires the Private Scientific reference dataset |
-| calc.compare_minerals | Mineral Comparison | Pending a verified capture |
 | ref.gem_atlas | Gem Property Atlas | Requires the Private Scientific reference dataset |
-| ref.cut_library | Diamond Shapes & Cuts | Pending a verified capture |
-| lab.spectroscopy_units | Spectroscopy Unit & Raman Shift Converter | Pending a verified capture |
-| atlas.surface_finishes | Metal Surface Finishes Reference (22 Finishes) | Pending a verified capture |
-| atlas.plating_coatings | Plating, Coatings & Surface Treatments (18 Profiles) | Pending a verified capture |
-| atlas.chain_constructions | Chain Styles & Link Construction Atlas (21 Chains) | Pending a verified capture |
-| atlas.clasps_findings | Clasps, Findings & Mechanisms Atlas (24 Mechanisms) | Pending a verified capture |
-| atlas.decorative_enameling | Decorative, Manufacturing & Enameling Techniques (30 Profiles) | Pending a verified capture |
-| atlas.jewelry_anatomy | Interactive Jewelry Anatomy (10 Zoomable Diagrams) | Pending a verified capture |
-| tool.jewelry_description_builder | Professional Jewelry Description Builder | Pending a verified capture |
-| pub.mind_maps | Educational Mind Maps | Pending a verified capture |
-| beta.feedback | Beta Testing & Feedback | Pending a verified capture |
-| tool.birthstone_finder | Interactive Birthstone Finder | Pending a verified capture |
-| tool.anniversary_finder | Interactive Wedding Anniversary Finder | Pending a verified capture |
-| tool.jewelry_gift_finder | Interactive Jewelry Gift Finder | Pending a verified capture |
+| ref.cut_library | Diamond Shapes & Cuts | Requires the Private Scientific reference dataset; the Standard availability screen is in the gallery |
 
-## Calculator modes without separate result screenshots
+Mineral Comparison is counted as a captured Standard interface. Its search showed **Search requires the private catalog** when queried for Diamond. No populated comparison was demonstrated.
 
-- Karat & Fineness Converter (pm_karat_fineness)
-- Pure Metal Content Calculator (pm_pure_content)
-- Alloy Preparation Calculator (pm_alloy_prep)
-- Alloy Dilution Calculator (pm_alloy_dilution)
-- Alloy Enrichment Calculator (pm_alloy_enrichment)
-- Mixed Karat Calculator (pm_mixed_karat)
-- Metal Weight Converter (pm_weight_conv)
-- Metal Density Estimator (pm_density_est)
-- Metal Replacement Weight Calculator (pm_replacement)
-- Scrap & Parcel Calculator (pm_scrap_parcel)
-- Refining Return Calculator (pm_refining_return)
-- Net Metal Weight Calculator (pm_net_weight)
-- Purchase Offer Calculator (pm_purchase_offer)
-- Solder Composition Calculator (pm_solder_comp)
-- Half-Eternity Calculator (rg_half_eternity)
-- Halo Stone Calculator (rg_halo)
-- Pavé Stone Calculator (rg_pave)
+## Calculator result screenshot coverage
+
+All 60 modes have a separate captured result panel.

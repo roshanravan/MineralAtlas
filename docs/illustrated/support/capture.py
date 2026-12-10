@@ -8,7 +8,7 @@ p.add_argument('adb',type=Path)
 p.add_argument('serial')
 p.add_argument('folder',type=Path)
 p.add_argument('--edition', choices=['Standard','Private Scientific'],default='Standard')
-p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo','dictionary-consecutive','lab-tabs','remaining-features'],default='workspaces')
+p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo','dictionary-consecutive','lab-tabs','remaining-features','specific-views'],default='workspaces')
 p.add_argument('--only', default='')
 p.add_argument('--calculator-catalog',type=Path)
 p.add_argument('--coverage',type=Path)
@@ -230,6 +230,32 @@ elif a.phase=='workbench-demo':
                            ['Gemology','Professional Examination Workbench','Save Dossier'],
                            feature='lab.examination_workbench',
                            inputs=['DEMO-045','Demo oval sapphire ring'],inspected_labels=shown)
+elif a.phase=='specific-views':
+    reset()
+    workspace_tab('Gemology')
+    if seek('Fancy Color Diamond Laboratory') and seek('Description Interpreter'):
+        shown=labels()
+        if any('Shorthand Interpreter' in text or 'Nomenclature system' in text for text in shown):
+            camera('fancy-interpreter-detail','Description and shorthand interpreter','Gemology',
+                ['Gemology','Fancy Color Diamond Laboratory','Description Interpreter'],
+                feature='lab.fancy_diamond.interpreter',inspected_labels=shown)
+    reset()
+    workspace_tab('Gemology')
+    if seek('Spectroscopy, UV & Refractometer Lab'):
+        for _ in range(3):
+            nodes=ui()
+            if tap('Units & Raman',nodes=nodes):
+                shown=labels()
+                if any('Raman Shift' in text or 'Spectroscopy Unit' in text for text in shown):
+                    camera('optics-raman-detail','Spectroscopy units and Raman shift','Gemology',
+                        ['Gemology','Spectroscopy, UV & Refractometer Lab','Units & Raman'],
+                        feature='lab.spectroscopy_units',inspected_labels=shown)
+                break
+            anchor=next((n for n in nodes if n.get('text') in ('Absorption Spectra','UV Fluorescence','Refractometer')),None)
+            if anchor is None: break
+            g=list(map(int,re.findall(r'\d+',anchor.get('bounds'))))
+            y=(g[1]+g[3])//2
+            adb('shell','input','swipe','940',str(y),'175',str(y),'350')
 elif a.phase=='remaining-features':
     if not a.coverage: p.error('Supply the published feature coverage manifest')
     if a.edition!='Standard': p.error('This capture phase is for Standard Edition only')

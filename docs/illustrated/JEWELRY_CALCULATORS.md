@@ -8,6 +8,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 ## Precious Metals
 
 <a id="pm-value"></a>
+
+[Captured result panel](screenshots/precious-metal-value-result.webp)
+
+[Captured result panel](screenshots/precious-metal-value-result.webp)
 ### Precious Metal Value Calculator
 
 `pm_value` · Exact Mathematical
@@ -27,6 +31,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-value.webp)
 
 <a id="pm-karat-fineness"></a>
+
+[Captured result panel](screenshots/jewelry-pm-karat-fineness-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-karat-fineness-result.webp)
 ### Karat & Fineness Converter
 
 `pm_karat_fineness` · Exact Mathematical
@@ -46,6 +54,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-karat-fineness.webp)
 
 <a id="pm-pure-content"></a>
+
+[Captured result panel](screenshots/jewelry-pm-pure-content-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-pure-content-result.webp)
 ### Pure Metal Content Calculator
 
 `pm_pure_content` · Exact Mathematical
@@ -65,6 +77,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-pure-content.webp)
 
 <a id="pm-alloy-prep"></a>
+
+[Captured result panel](screenshots/jewelry-pm-alloy-prep-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-alloy-prep-result.webp)
 ### Alloy Preparation Calculator
 
 `pm_alloy_prep` · Exact Mathematical
@@ -84,6 +100,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-alloy-prep.webp)
 
 <a id="pm-alloy-dilution"></a>
+
+[Captured result panel](screenshots/jewelry-pm-alloy-dilution-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-alloy-dilution-result.webp)
 ### Alloy Dilution Calculator
 
 `pm_alloy_dilution` · Exact Mathematical
@@ -103,6 +123,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-alloy-dilution.webp)
 
 <a id="pm-alloy-enrichment"></a>
+
+[Captured result panel](screenshots/jewelry-pm-alloy-enrichment-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-alloy-enrichment-result.webp)
 ### Alloy Enrichment Calculator
 
 `pm_alloy_enrichment` · Exact Mathematical
@@ -122,6 +146,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-alloy-enrichment.webp)
 
 <a id="pm-mixed-karat"></a>
+
+[Captured result panel](screenshots/jewelry-pm-mixed-karat-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-mixed-karat-result.webp)
 ### Mixed Karat Calculator
 
 `pm_mixed_karat` · Exact Mathematical
@@ -141,6 +169,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-mixed-karat.webp)
 
 <a id="pm-weight-conv"></a>
+
+[Captured result panel](screenshots/jewelry-pm-weight-conv-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-weight-conv-result.webp)
 ### Metal Weight Converter
 
 `pm_weight_conv` · Exact Mathematical
@@ -160,6 +192,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-weight-conv.webp)
 
 <a id="pm-density-est"></a>
+
+[Captured result panel](screenshots/jewelry-pm-density-est-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-density-est-result.webp)
 ### Metal Density Estimator
 
 `pm_density_est` · Theoretical Harmonic Rule
@@ -179,6 +215,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-density-est.webp)
 
 <a id="pm-replacement"></a>
+
+[Captured result panel](screenshots/jewelry-pm-replacement-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-replacement-result.webp)
 ### Metal Replacement Weight Calculator
 
 `pm_replacement` · Exact Volume Ratio
@@ -198,6 +238,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-replacement.webp)
 
 <a id="pm-scrap-parcel"></a>
+
+[Captured result panel](screenshots/jewelry-pm-scrap-parcel-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-scrap-parcel-result.webp)
 ### Scrap & Parcel Calculator
 
 `pm_scrap_parcel` · Exact Mathematical
@@ -217,6 +261,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-scrap-parcel.webp)
 
 <a id="pm-refining-return"></a>
+
+[Captured result panel](screenshots/jewelry-pm-refining-return-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-refining-return-result.webp)
 ### Refining Return Calculator
 
 `pm_refining_return` · Commercial Formula
@@ -236,6 +284,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-refining-return.webp)
 
 <a id="pm-net-weight"></a>
+
+[Captured result panel](screenshots/jewelry-pm-net-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-net-weight-result.webp)
 ### Net Metal Weight Calculator
 
 `pm_net_weight` · Exact / Estimated Gem Deduction
@@ -255,6 +307,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-net-weight.webp)
 
 <a id="pm-purchase-offer"></a>
+
+[Captured result panel](screenshots/jewelry-pm-purchase-offer-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-purchase-offer-result.webp)
 ### Purchase Offer Calculator
 
 `pm_purchase_offer` · Commercial Formula
@@ -274,6 +330,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pm-purchase-offer.webp)
 
 <a id="pm-solder-comp"></a>
+
+[Captured result panel](screenshots/jewelry-pm-solder-comp-result.webp)
+
+[Captured result panel](screenshots/jewelry-pm-solder-comp-result.webp)
 ### Solder Composition Calculator
 
 `pm_solder_comp` · Metallurgical Estimate
@@ -646,6 +706,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="er-diamond-stud"></a>
 
 [Captured result panel](screenshots/jewelry-er-diamond-stud-result.webp)
+
+[Captured result panel](screenshots/jewelry-er-diamond-stud-result.webp)
 ### Diamond Stud Calculator
 
 `er_diamond_stud` · Exact + Geometric Estimate
@@ -663,6 +725,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-diamond-stud.webp)
 
 <a id="er-hoop-weight"></a>
+
+[Captured result panel](screenshots/jewelry-er-hoop-weight-result.webp)
 
 [Captured result panel](screenshots/jewelry-er-hoop-weight-result.webp)
 ### Hoop Earring Weight Calculator
@@ -686,6 +750,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="er-inside-out-hoop"></a>
 
 [Captured result panel](screenshots/jewelry-er-inside-out-hoop-result.webp)
+
+[Captured result panel](screenshots/jewelry-er-inside-out-hoop-result.webp)
 ### Inside-Out Hoop Calculator
 
 `er_inside_out_hoop` · Geometric Estimate
@@ -707,6 +773,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="er-pair-calc"></a>
 
 [Captured result panel](screenshots/jewelry-er-pair-calc-result.webp)
+
+[Captured result panel](screenshots/jewelry-er-pair-calc-result.webp)
 ### Earring Pair Calculator
 
 `er_pair_calc` · Exact Mathematical
@@ -726,6 +794,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-er-pair-calc.webp)
 
 <a id="er-matching-assist"></a>
+
+[Captured result panel](screenshots/jewelry-er-matching-assist-result.webp)
 
 [Captured result panel](screenshots/jewelry-er-matching-assist-result.webp)
 ### Earring Matching Assistant
@@ -751,6 +821,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="rg-band-weight"></a>
 
 [Captured result panel](screenshots/jewelry-rg-band-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-band-weight-result.webp)
 ### Ring Band Weight Calculator
 
 `rg_band_weight` · Geometric Estimate (Pappus)
@@ -770,6 +842,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-band-weight.webp)
 
 <a id="rg-resize"></a>
+
+[Captured result panel](screenshots/jewelry-rg-resize-result.webp)
 
 [Captured result panel](screenshots/jewelry-rg-resize-result.webp)
 ### Ring Resizing Calculator
@@ -793,6 +867,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="rg-eternity"></a>
 
 [Captured result panel](screenshots/jewelry-rg-eternity-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-eternity-result.webp)
 ### Eternity Band Calculator
 
 `rg_eternity` · Geometric Estimate
@@ -812,6 +888,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-eternity.webp)
 
 <a id="rg-half-eternity"></a>
+
+[Captured result panel](screenshots/jewelry-rg-half-eternity-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-half-eternity-result.webp)
 ### Half-Eternity Calculator
 
 `rg_half_eternity` · Geometric Estimate
@@ -831,6 +911,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-half-eternity.webp)
 
 <a id="rg-halo"></a>
+
+[Captured result panel](screenshots/jewelry-rg-halo-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-halo-result.webp)
 ### Halo Stone Calculator
 
 `rg_halo` · Geometric Estimate
@@ -850,6 +934,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-halo.webp)
 
 <a id="rg-pave"></a>
+
+[Captured result panel](screenshots/jewelry-rg-pave-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-pave-result.webp)
 ### Pavé Stone Calculator
 
 `rg_pave` · Geometric Packing Estimate
@@ -1304,6 +1392,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 **Default result observation.** 43.6 seconds (0.73 minutes) · Target Deposited Metal Mass · 6.205 mg · Electrochemical Equivalent (ECE) · 0.3555 mg/C (M=102.91, n=3) · Cathode Current Efficiency (η) · 80.0% at 0.500 A
 
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-deposition-time).
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
 [Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
 [Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
 [Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)

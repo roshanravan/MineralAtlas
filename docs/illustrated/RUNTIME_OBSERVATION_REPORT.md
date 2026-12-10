@@ -137,6 +137,21 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Precious Metals Metallurgy & Purity Reference | Page captured |
 | Research & Publications | Page captured |
 | Gemstone Setting Atlas & Comparison (25 Settings) | Page captured |
+| Metal Surface Finishes Reference (22 Finishes) | Page captured |
+| Plating, Coatings & Surface Treatments (18 Profiles) | Page captured |
+| Chain Styles & Link Construction Atlas (21 Chains) | Page captured |
+| Clasps, Findings & Mechanisms Atlas (24 Mechanisms) | Page captured |
+| Decorative, Manufacturing & Enameling Techniques (30 Profiles) | Page captured |
+| Interactive Jewelry Anatomy (10 Zoomable Diagrams) | Page captured |
+| Professional Jewelry Description Builder | Page captured |
+| Educational Mind Maps | Page captured |
+| Beta Testing & Feedback | Page captured |
+| Interactive Birthstone Finder | Page captured |
+| Interactive Wedding Anniversary Finder | Page captured |
+| Interactive Jewelry Gift Finder | Page captured |
+| Mineral Comparison | The form opens in Standard. Mineral records require the Private Scientific reference catalogue. |
+| Diamond Shapes & Cuts | The Standard route opens, but the extended cut diagrams are not packaged in this edition. |
+| Mineral comparison · Standard catalog availability | The comparison form is available. Standard Build 45 lacks the private mineral catalogue needed to populate it. |
 | Onboarding first step | Page captured |
 | Birthstones, Anniversaries & Gemstone Traditions | Page captured |
 | Offline Help Center & User Guide | Page captured |
@@ -194,6 +209,25 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Ring Band Weight Calculator result | 5.74 g (3.69 dwt) / Inner Circumference / 54.51 mm / Cross-Section Area (Comfort-Fit / Court) / 6.12 mm² / Estimated Metal Volume / 0.368 cm³ |
 | Ring Resizing Calculator result | 54.51 mm → 57.15 mm / Sizing Strip Length (Neutral Axis) / +2.64 mm / Estimated Sizing Metal Weight / +0.19 g / Bench Caution / Standard resize range. |
 | Eternity Band Calculator result | 23 stones / Estimated Total Carat Weight / 1.38 ct / Stone-Girdle Path Circumference / 65.82 mm / Residual Circumference Spread / 0.27 mm (0.012 mm/stone) |
+| Half-Eternity Calculator result | 11 stones / Estimated Total Carat Weight / 0.66 ct / Set Arc Length / 32.91 mm (180°) / Plain Sizing-Bar Arc Remaining / 180° (allows conventional resizing) |
+| Halo Stone Calculator result | 18 stones (1.30 mm each) / Estimated Halo TCW / 0.18 ct / Melee Centerline Perimeter / 28.05 mm / Center Stone + Airline / Oval 8.0×6.0 mm (+0.30 mm gap) |
+| Pavé Stone Calculator result | 33 stones (3 staggered row(s)) / Estimated Pavé TCW / 0.33 ct / Pavé Zone Area / 72.0 mm² (18.0 × 4.0 mm) / Center-to-Center Pitch / 1.55 mm (row spacing 1.34 mm) |
+| Karat & Fineness Converter result | 18.00 K / Weight Percentage / 75.00 % / Historical Russian Zolotnik (96-part) / 72.00 zolotnik / Historical German/Austrian Loth (16-part) / 12.00 loth |
+| Pure Metal Content Calculator result | 7.50 g Fine / 2.50 g Base / Fine Precious Metal / 7.500 g (0.2411 ozt · 4.823 dwt) / Non-Precious / Alloying Base / 2.500 g (25.00%) / Gross Weight / 10.000 g |
+| Alloy Preparation Calculator result | 5.000 g / Example Split — Silver (50% of base) / 2.500 g / Example Split — Copper/Other (50% of base) / 2.500 g / Finished Batch Weight / 20.000 g @ 750.0‰ |
+| Alloy Dilution Calculator result | 2.821 g / Final Total Batch Weight / 12.821 g / Conserved Fine Metal / 7.500 g (585.00‰ verified) / Target Karat Equivalent / 14.04 K |
+| Alloy Enrichment Calculator result | Enriched to 750‰ / High-Fineness Metal to Add / 6.603 g @ 999.9‰ / Final Batch Weight / 16.603 g / Round-Trip Verified Fineness / 750.00 ‰ (18.00 K) |
+| Mixed Karat Calculator result | 16.68 K / Total Combined Weight / 15.000 g / Total Fine Precious Metal / 10.425 g / Lots Combined / 2 |
+| Metal Weight Converter result | 1.00000 / Pennyweights (dwt) / 20.0000 / Troy Grains (gr) / 480.000 / Metric Carats (ct) / 155.517 |
+| Metal Density Estimator result | ρ ≈ 15.46 g/cm³ / Theoretical Alloy Density / 15.459 g/cm³ / Volume per 10 g / 0.647 cm³ / Composition Sum / 100.0% (75.0% Au + 12.5% Ag + 12.5% Cu) |
+| Metal Replacement Weight Calculator result | 6.643 g (4.27 dwt) / Density Ratio (ρ_new / ρ_old) / 1.3286 / Weight Difference / +1.643 g / Model Volume / 0.3209 cm³ (320.9 mm³) |
+| Scrap & Parcel Calculator result | 15.000 g / Total Fine Metal Content / 10.425 g (0.3352 ozt) / Average Parcel Fineness / 695.0 ‰ / Total Intrinsic Melt Value / USD 888.20 |
+| Refining Return Calculator result | USD 639.00 / Payable Fine Metal (98.0%) / 7.350 g / Melt / Assay / Treatment Fee / USD 35.00 / Estimated Net Refining Payout / USD 591.22 |
+| Net Metal Weight Calculator result | 10.000 g / Gemstone Deduction (1.50 ct) / −0.300 g / Non-Metal Deduction (springs, enamel, cement) / −0.150 g / Estimated Net Metal Weight / 9.550 g (6.14 dwt) |
+| Purchase Offer Calculator result | USD 639.00 / Buyer Margin / Spread (20.0%) / −USD 127.80 / Fixed Handling / Testing Deduction / −USD 0.00 / Offer Price per Gross Gram / USD 51.12 / g |
+| Solder Composition Calculator result | 0.463 g / Copper (8.8%) / 0.438 g / Zinc / Indium Flow Depressant (7.0%) / 0.350 g / Indicative Flow Range / 715–765 °C (approx.) |
+| Spectroscopy units and Raman shift | Page captured |
+| Description and shorthand interpreter | Page captured |
 
 ## Dictionary evidence
 
@@ -207,6 +241,6 @@ On the second disposable emulator, the Workbench captured a saved overview for a
 
 ## Limits of this observation
 
-The capture helper occasionally received a missing accessibility root during transitions. A missing capture does not establish an application crash. The host ended both disposable emulator sessions during the later coverage pass. A recovery launch reported working WHPX but the sessions disappeared again before more captures were recorded. The melt-value result displays a visible Source line, while the project presentation standard places ordinary source citations behind the contextual information control. A page opening does not verify deep links, calculations, exports, restore, persistence or scientific correctness. Build 45 exposes the private-catalog availability screens in Standard Explore and Identify. The navigation labels alone should not be used to advertise Standard access to the private mineral catalog.
+The capture helper occasionally received a missing accessibility root during transitions. A missing capture does not establish an application crash. The original coverage pass stopped when the host ended the disposable sessions. Resumed sessions preserved images and results incrementally. Some ADB commands required retries after intermittent daemon disconnections. The melt-value result displays a visible Source line, while the project presentation standard places ordinary source citations behind the contextual information control. A page opening does not verify deep links, calculations, exports, restore, persistence or scientific correctness. Build 45 exposes the private-catalog availability screens in Standard Explore and Identify. The navigation labels alone should not be used to advertise Standard access to the private mineral catalog.
 
 [Capture coverage](SCREENSHOT_COVERAGE_REPORT.md) · [Machine-readable feature and calculator status](feature-coverage.json)

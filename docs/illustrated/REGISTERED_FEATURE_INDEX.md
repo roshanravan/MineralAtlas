@@ -46,6 +46,8 @@ Interpret GIA colored diamond descriptions strictly separated from Gemewizard sh
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-interpreter)
 
+[Actual Standard screenshot](screenshots/fancy-interpreter-detail.webp)
+
 <a id="lab-fancy-diamond-compare"></a>
 ### Fancy Diamond Color Comparison
 
@@ -408,6 +410,8 @@ Compare up to four mineral profiles side by side across physical, optical, and c
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-compare-minerals)
 
+[Actual Standard screenshot](screenshots/feature-calc-compare-minerals.webp)
+
 <a id="ref-gem-atlas"></a>
 ### Gem Property Atlas
 
@@ -528,6 +532,8 @@ Exact CODATA conversion between wavelength (nm), wavenumber (cm⁻¹), photon en
 **Parent:** [lab.absorption_spectra](#lab-absorption-spectra).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-spectroscopy-units)
+
+[Actual Standard screenshot](screenshots/optics-raman-detail.webp)
 
 <a id="ref-origins-atlas"></a>
 ### Gemstone Origins & Provenance Atlas
@@ -1009,6 +1015,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-surface-finishes)
 
+[Actual Standard screenshot](screenshots/feature-atlas-surface-finishes.webp)
+
 <a id="atlas-plating-coatings"></a>
 ### Plating, Coatings & Surface Treatments (18 Profiles)
 
@@ -1021,6 +1029,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [atlas.jewelry_styles](#atlas-jewelry-styles).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-plating-coatings)
+
+[Actual Standard screenshot](screenshots/feature-atlas-plating-coatings.webp)
 
 <a id="atlas-chain-constructions"></a>
 ### Chain Styles & Link Construction Atlas (21 Chains)
@@ -1035,6 +1045,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-chain-constructions)
 
+[Actual Standard screenshot](screenshots/feature-atlas-chain-constructions.webp)
+
 <a id="atlas-clasps-findings"></a>
 ### Clasps, Findings & Mechanisms Atlas (24 Mechanisms)
 
@@ -1047,6 +1059,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [atlas.jewelry_styles](#atlas-jewelry-styles).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-clasps-findings)
+
+[Actual Standard screenshot](screenshots/feature-atlas-clasps-findings.webp)
 
 <a id="atlas-decorative-enameling"></a>
 ### Decorative, Manufacturing & Enameling Techniques (30 Profiles)
@@ -1061,6 +1075,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-decorative-enameling)
 
+[Actual Standard screenshot](screenshots/feature-atlas-decorative-enameling.webp)
+
 <a id="atlas-jewelry-anatomy"></a>
 ### Interactive Jewelry Anatomy (10 Zoomable Diagrams)
 
@@ -1074,6 +1090,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#atlas-jewelry-anatomy)
 
+[Actual Standard screenshot](screenshots/feature-atlas-jewelry-anatomy.webp)
+
 <a id="tool-jewelry-description-builder"></a>
 ### Professional Jewelry Description Builder
 
@@ -1086,6 +1104,8 @@ Structured offline description builder separating observed, measured, estimated,
 **Parent:** [atlas.jewelry_styles](#atlas-jewelry-styles).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-jewelry-description-builder)
+
+[Actual Standard screenshot](screenshots/feature-tool-jewelry-description-builder.webp)
 
 <a id="pub-research"></a>
 ### Research & Publications
@@ -1111,6 +1131,8 @@ Structured offline description builder separating observed, measured, estimated,
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#pub-mind-maps)
 
+[Actual Standard screenshot](screenshots/feature-pub-mind-maps.webp)
+
 <a id="beta-feedback"></a>
 ### Beta Testing & Feedback
 
@@ -1121,6 +1143,8 @@ Compose structured Technical Bug, Scientific Inaccuracy, Usability Issue, or Fea
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#beta-feedback)
+
+[Actual Standard screenshot](screenshots/feature-beta-feedback.webp)
 
 <a id="ref-birthstones-traditions"></a>
 ### Birthstones, Anniversaries & Gemstone Traditions
@@ -1150,6 +1174,8 @@ Find modern, traditional, and international (US, UK, Japan 2021, Ayurvedic/Tibet
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-birthstone-finder)
 
+[Actual Standard screenshot](screenshots/feature-tool-birthstone-finder.webp)
+
 <a id="tool-anniversary-finder"></a>
 ### Interactive Wedding Anniversary Finder
 
@@ -1163,6 +1189,8 @@ Look up official wedding anniversary gemstones, precious metals, and traditional
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-anniversary-finder)
 
+[Actual Standard screenshot](screenshots/feature-tool-anniversary-finder.webp)
+
 <a id="tool-jewelry-gift-finder"></a>
 ### Interactive Jewelry Gift Finder
 
@@ -1175,6 +1203,8 @@ Filter practical jewelry gift gemstones, metals, and settings by occasion, birth
 **Parent:** [ref.birthstones_traditions](#ref-birthstones-traditions).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-jewelry-gift-finder)
+
+[Actual Standard screenshot](screenshots/feature-tool-jewelry-gift-finder.webp)
 
 <a id="help-center"></a>
 ### Offline Help Center & User Guide
@@ -1201,6 +1231,12 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-testing-assistant)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
