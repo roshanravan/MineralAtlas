@@ -2853,7 +2853,9 @@
       "Plating & Surface Treatments",
       "Coating Thickness Converter"
     ],
-    "inputs": [],
+    "inputs": [
+      "2.5 µm to nm and µin"
+    ],
     "outputs": [
       "2500.0",
       "Millimeters (mm)",
@@ -2868,7 +2870,8 @@
     "observed_issue": null,
     "image": "jewelry-pl-thickness-conv-result.webp",
     "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
-    "calculation_mode_id": "pl_thickness_conv"
+    "calculation_mode_id": "pl_thickness_conv",
+    "expected_output": "2500 nm; 98.43 µin"
   },
   {
     "id": "jewelry-pl-metal-qty",
@@ -2915,7 +2918,9 @@
       "Plating & Surface Treatments",
       "Plating Metal Quantity Estimator"
     ],
-    "inputs": [],
+    "inputs": [
+      "10 cm², thickness 0.50 µm, density 12.41 g/cm³"
+    ],
     "outputs": [
       "6.2 mg @ 0.50 µm",
       "Theoretical Deposited Metal Mass",
@@ -2930,7 +2935,8 @@
     "observed_issue": null,
     "image": "jewelry-pl-metal-qty-result.webp",
     "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
-    "calculation_mode_id": "pl_metal_qty"
+    "calculation_mode_id": "pl_metal_qty",
+    "expected_output": "6.205 mg"
   },
   {
     "id": "jewelry-pl-surface-area",
@@ -2977,7 +2983,9 @@
       "Plating & Surface Treatments",
       "Surface Area Estimator"
     ],
-    "inputs": [],
+    "inputs": [
+      "Ring band with 17.35 mm ID, 4.0 mm width, 1.8 mm thickness and complexity 1.20"
+    ],
     "outputs": [
       "8.37 cm²",
       "Electroplating Area (dm²)",
@@ -2992,7 +3000,281 @@
     "observed_issue": null,
     "image": "jewelry-pl-surface-area-result.webp",
     "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
-    "calculation_mode_id": "pl_surface_area"
+    "calculation_mode_id": "pl_surface_area",
+    "expected_output": "8.37 cm²"
+  },
+  {
+    "id": "jewelry-pl-material-cost",
+    "title": "Theoretical Plating Material Cost Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Theoretical Plating Material Cost Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:21:37-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-material-cost.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_material_cost"
+  },
+  {
+    "id": "jewelry-pl-material-cost-result",
+    "title": "Theoretical Plating Material Cost Calculator result",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Theoretical Plating Material Cost Calculator"
+    ],
+    "inputs": [
+      "10 cm², 0.50 µm, density 12.41 g/cm³, 15% allowance and USD 210/g"
+    ],
+    "outputs": [
+      "USD 1.499 (7.14 mg metal)",
+      "Theoretical Deposited Mass",
+      "6.205 mg",
+      "Allowance for Drag-Out / Rack (+15%)",
+      "7.136 mg total",
+      "Theoretical Metal Cost",
+      "USD 1.499"
+    ],
+    "captured": "2026-12-10T11:21:42-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-material-cost-result.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_material_cost",
+    "expected_output": "USD 1.499"
+  },
+  {
+    "id": "jewelry-pl-current-density",
+    "title": "Electroplating Current Density Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Electroplating Current Density Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:21:51-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-current-density.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_current_density"
+  },
+  {
+    "id": "jewelry-pl-current-density-result",
+    "title": "Electroplating Current Density Calculator result",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Electroplating Current Density Calculator"
+    ],
+    "inputs": [
+      "0.50 A over 10.0 cm²"
+    ],
+    "outputs": [
+      "5.000 A/dm²",
+      "Current Density (A/ft² · ASF)",
+      "46.45 ASF",
+      "Total DC Current (I)",
+      "0.500 A",
+      "Immersed Cathode Area",
+      "10.00 cm² (0.1000 dm²)"
+    ],
+    "captured": "2026-12-10T11:21:54-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-current-density-result.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_current_density",
+    "expected_output": "5.000 A/dm²"
+  },
+  {
+    "id": "jewelry-pl-deposition-time",
+    "title": "Theoretical Electroplating Deposition Time Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Theoretical Electroplating Deposition Time Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:22:00-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-deposition-time.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_deposition_time"
+  },
+  {
+    "id": "jewelry-pl-deposition-time-result",
+    "title": "Theoretical Electroplating Deposition Time Calculator result",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.plating_surface",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Jeweler's Lab",
+      "Plating & Surface Treatments",
+      "Theoretical Electroplating Deposition Time Calculator"
+    ],
+    "inputs": [
+      "6.205 mg rhodium, n=3, M=102.9055 g/mol, 0.50 A, efficiency 80%"
+    ],
+    "outputs": [
+      "43.6 seconds (0.73 minutes)",
+      "Target Deposited Metal Mass",
+      "6.205 mg",
+      "Electrochemical Equivalent (ECE)",
+      "0.3555 mg/C (M=102.91, n=3)",
+      "Cathode Current Efficiency (η)",
+      "80.0% at 0.500 A"
+    ],
+    "captured": "2026-12-10T11:22:05-05:00",
+    "documentation": "../JEWELRY_CALCULATORS.md",
+    "observed_issue": null,
+    "image": "jewelry-pl-deposition-time-result.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd",
+    "calculation_mode_id": "pl_deposition_time",
+    "expected_output": "43.6 seconds"
+  },
+  {
+    "id": "feature-calc-calibrated",
+    "title": "Calibrated Size & Weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "calc.calibrated",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder",
+      "Calibrated Size Weight",
+      "Calibrated Size & Weight"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:22:57-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "feature-calc-calibrated.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "feature-calc-reverse-weight",
+    "title": "Reverse Weight Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "calc.reverse_weight",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder",
+      "Reverse Weight Calculator",
+      "Reverse Weight Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:23:48-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "feature-calc-reverse-weight.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "feature-calc-parcel",
+    "title": "Melee and Parcel Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "calc.parcel",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder",
+      "Melee and Parcel",
+      "Melee and Parcel Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:24:13-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "feature-calc-parcel.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
   },
   {
     "id": "onboarding",
@@ -3607,6 +3889,182 @@
     "documentation": "../REGISTERED_FEATURE_INDEX.md",
     "observed_issue": null,
     "image": "feature-calc-cabochon.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "workbench-export-pdf",
+    "title": "Workbench pdf export",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Gemology",
+      "Professional Examination Workbench",
+      "Worksheet & Report",
+      "Export PDF"
+    ],
+    "inputs": [
+      "DEMO-045-RESTORE",
+      "Illustration restore sample"
+    ],
+    "outputs": [
+      "Exported PDF (DEMO-045-RESTORE_1796919717033.pdf). Tap Share to send."
+    ],
+    "captured": "2026-12-10T11:22:00-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "workbench-export-pdf.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "workbench-export-text",
+    "title": "Workbench text export",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Gemology",
+      "Professional Examination Workbench",
+      "Worksheet & Report",
+      "Export Text"
+    ],
+    "inputs": [
+      "DEMO-045-RESTORE",
+      "Illustration restore sample"
+    ],
+    "outputs": [
+      "Exported Text Report (DEMO-045-RESTORE_1796919722528.txt). Tap Share to send."
+    ],
+    "captured": "2026-12-10T11:22:05-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "workbench-export-text.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "workbench-export-backup",
+    "title": "Workbench backup export",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Gemology",
+      "Professional Examination Workbench",
+      "Worksheet & Report",
+      "Backup JSON"
+    ],
+    "inputs": [
+      "DEMO-045-RESTORE",
+      "Illustration restore sample"
+    ],
+    "outputs": [
+      "Exported JSON Backup (2 dossier(s)). Tap Share to save externally."
+    ],
+    "captured": "2026-12-10T11:22:14-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "workbench-export-backup.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "workbench-restore",
+    "title": "Workbench JSON restored on clean app state",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Gemology",
+      "Professional Examination Workbench",
+      "Worksheet & Report",
+      "Restore JSON",
+      "Downloads"
+    ],
+    "inputs": [
+      "Fictional backup JSON"
+    ],
+    "outputs": [
+      "Imported 2 examination dossier(s) from offline JSON backup."
+    ],
+    "captured": "2026-12-10T11:22:56-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "workbench-restore.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "feature-calc-birefringence-light",
+    "title": "Birefringence Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Light",
+    "workspace": "Discover",
+    "feature_id": "calc.birefringence",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder",
+      "Birefringence Calculator",
+      "Birefringence Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:23:45-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "feature-calc-birefringence-light.webp",
+    "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "feature-calc-critical-angle-light",
+    "title": "Critical Angle Calculator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Light",
+    "workspace": "Discover",
+    "feature_id": "calc.critical_angle",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder",
+      "Critical Angle Calculator",
+      "Critical Angle Calculator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "captured": "2026-12-10T11:24:10-05:00",
+    "documentation": "../REGISTERED_FEATURE_INDEX.md",
+    "observed_issue": null,
+    "image": "feature-calc-critical-angle-light.webp",
     "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
   }
 ]

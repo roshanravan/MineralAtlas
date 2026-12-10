@@ -658,6 +658,60 @@ A visible Source line remains on the result card. It differs from the contextual
 
 **Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Surface Area Estimator · Dark theme.
 
+## Theoretical Plating Material Cost Calculator
+
+<img src="jewelry-pl-material-cost.webp" alt="Theoretical Plating Material Cost Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Theoretical Plating Material Cost Calculator · Dark theme.
+
+## Theoretical Plating Material Cost Calculator result
+
+<img src="jewelry-pl-material-cost-result.webp" alt="Theoretical Plating Material Cost Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Theoretical Plating Material Cost Calculator · Dark theme.
+
+## Electroplating Current Density Calculator
+
+<img src="jewelry-pl-current-density.webp" alt="Electroplating Current Density Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Electroplating Current Density Calculator · Dark theme.
+
+## Electroplating Current Density Calculator result
+
+<img src="jewelry-pl-current-density-result.webp" alt="Electroplating Current Density Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Electroplating Current Density Calculator · Dark theme.
+
+## Theoretical Electroplating Deposition Time Calculator
+
+<img src="jewelry-pl-deposition-time.webp" alt="Theoretical Electroplating Deposition Time Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Theoretical Electroplating Deposition Time Calculator · Dark theme.
+
+## Theoretical Electroplating Deposition Time Calculator result
+
+<img src="jewelry-pl-deposition-time-result.webp" alt="Theoretical Electroplating Deposition Time Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Theoretical Electroplating Deposition Time Calculator · Dark theme.
+
+## Calibrated Size & Weight
+
+<img src="feature-calc-calibrated.webp" alt="Calibrated Size & Weight" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Calibrated Size Weight → Calibrated Size & Weight · Dark theme.
+
+## Reverse Weight Calculator
+
+<img src="feature-calc-reverse-weight.webp" alt="Reverse Weight Calculator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Reverse Weight Calculator → Reverse Weight Calculator · Dark theme.
+
+## Melee and Parcel Calculator
+
+<img src="feature-calc-parcel.webp" alt="Melee and Parcel Calculator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Melee and Parcel → Melee and Parcel Calculator · Dark theme.
+
 ## Onboarding first step
 
 <img src="onboarding.webp" alt="Onboarding first step" width="340">
@@ -795,3 +849,39 @@ A visible Source line remains on the result card. It differs from the contextual
 <img src="feature-calc-cabochon.webp" alt="Cabochon Weight Estimator" width="340">
 
 **Navigation:** Discover → Universal Tool Finder → Cabochon Weight Estimator → Cabochon Weight Estimator · Dark theme.
+
+## Workbench pdf export
+
+<img src="workbench-export-pdf.webp" alt="Workbench pdf export" width="340">
+
+**Navigation:** Gemology → Professional Examination Workbench → Worksheet & Report → Export PDF · Dark theme.
+
+## Workbench text export
+
+<img src="workbench-export-text.webp" alt="Workbench text export" width="340">
+
+**Navigation:** Gemology → Professional Examination Workbench → Worksheet & Report → Export Text · Dark theme.
+
+## Workbench backup export
+
+<img src="workbench-export-backup.webp" alt="Workbench backup export" width="340">
+
+**Navigation:** Gemology → Professional Examination Workbench → Worksheet & Report → Backup JSON · Dark theme.
+
+## Workbench JSON restored on clean app state
+
+<img src="workbench-restore.webp" alt="Workbench JSON restored on clean app state" width="340">
+
+**Navigation:** Gemology → Professional Examination Workbench → Worksheet & Report → Restore JSON → Downloads · Dark theme.
+
+## Birefringence Calculator
+
+<img src="feature-calc-birefringence-light.webp" alt="Birefringence Calculator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Birefringence Calculator → Birefringence Calculator · Light theme.
+
+## Critical Angle Calculator
+
+<img src="feature-calc-critical-angle-light.webp" alt="Critical Angle Calculator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Critical Angle Calculator → Critical Angle Calculator · Light theme.

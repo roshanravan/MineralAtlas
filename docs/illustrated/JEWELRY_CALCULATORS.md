@@ -1096,6 +1096,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="pl-thickness-conv"></a>
 
 [Captured result panel](screenshots/jewelry-pl-thickness-conv-result.webp)
+
+[Captured result panel](screenshots/jewelry-pl-thickness-conv-result.webp)
 ### Coating Thickness Converter
 
 `pl_thickness_conv` · Exact Unit Conversion
@@ -1115,6 +1117,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pl-thickness-conv.webp)
 
 <a id="pl-metal-qty"></a>
+
+[Captured result panel](screenshots/jewelry-pl-metal-qty-result.webp)
 
 [Captured result panel](screenshots/jewelry-pl-metal-qty-result.webp)
 ### Plating Metal Quantity Estimator
@@ -1138,6 +1142,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 <a id="pl-surface-area"></a>
 
 [Captured result panel](screenshots/jewelry-pl-surface-area-result.webp)
+
+[Captured result panel](screenshots/jewelry-pl-surface-area-result.webp)
 ### Surface Area Estimator
 
 `pl_surface_area` · Geometric Estimate
@@ -1157,6 +1163,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-pl-surface-area.webp)
 
 <a id="pl-material-cost"></a>
+
+[Captured result panel](screenshots/jewelry-pl-material-cost-result.webp)
+
+[Captured result panel](screenshots/jewelry-pl-material-cost-result.webp)
 ### Theoretical Plating Material Cost Calculator
 
 `pl_material_cost` · Theoretical Material Cost Only
@@ -1169,9 +1179,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 cm², 0.5 µm, 12.41 g/cm³, 15% allowance and USD 210/g → **1.4985075 USD theoretical material cost**. Application result pending capture.
 
+**Default result observation.** USD 1.499 (7.14 mg metal) · Theoretical Deposited Mass · 6.205 mg · Allowance for Drag-Out / Rack (+15%) · 7.136 mg total · Theoretical Metal Cost · USD 1.499
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-material-cost).
 
+[Actual Standard screenshot](screenshots/jewelry-pl-material-cost.webp)
+
 <a id="pl-current-density"></a>
+
+[Captured result panel](screenshots/jewelry-pl-current-density-result.webp)
+
+[Captured result panel](screenshots/jewelry-pl-current-density-result.webp)
 ### Electroplating Current Density Calculator
 
 `pl_current_density` · Exact Electrical Formula
@@ -1184,9 +1202,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 1 A over 20 cm² of immersed area → **5 A/dm²**. Application result pending capture.
 
+**Default result observation.** 5.000 A/dm² · Current Density (A/ft² · ASF) · 46.45 ASF · Total DC Current (I) · 0.500 A · Immersed Cathode Area · 10.00 cm² (0.1000 dm²)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-current-density).
 
+[Actual Standard screenshot](screenshots/jewelry-pl-current-density.webp)
+
 <a id="pl-deposition-time"></a>
+
+[Captured result panel](screenshots/jewelry-pl-deposition-time-result.webp)
+
+[Captured result panel](screenshots/jewelry-pl-deposition-time-result.webp)
 ### Theoretical Electroplating Deposition Time Calculator
 
 `pl_deposition_time` · Faraday's Law of Electrolysis
@@ -1199,4 +1225,8 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 cm², 0.5 µm, 12.41 g/cm³, 102.9055 g/mol, n = 3, 0.5 A, 80% efficiency → **43.634073 seconds, theoretical**. Application result pending capture.
 
+**Default result observation.** 43.6 seconds (0.73 minutes) · Target Deposited Metal Mass · 6.205 mg · Electrochemical Equivalent (ECE) · 0.3555 mg/C (M=102.91, n=3) · Cathode Current Efficiency (η) · 80.0% at 0.500 A
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-deposition-time).
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)
+[Actual Standard screenshot](screenshots/jewelry-pl-deposition-time.webp)

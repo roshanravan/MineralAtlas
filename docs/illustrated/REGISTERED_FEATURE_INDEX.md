@@ -233,6 +233,8 @@ Common calibrated millimeter sizes, published commercial weight tables & gemston
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-calibrated)
 
+[Actual Standard screenshot](screenshots/feature-calc-calibrated.webp)
+
 <a id="calc-reverse-weight"></a>
 ### Reverse Weight Calculator
 
@@ -246,6 +248,8 @@ Estimate expected L × W × D dimensions or solve a missing axis from target car
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-reverse-weight)
 
+[Actual Standard screenshot](screenshots/feature-calc-reverse-weight.webp)
+
 <a id="calc-parcel"></a>
 ### Melee and Parcel Calculator
 
@@ -256,6 +260,8 @@ Calculate total carat weight across stone groups, matched pairs, or estimate sto
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-parcel)
+
+[Actual Standard screenshot](screenshots/feature-calc-parcel.webp)
 
 <a id="calc-specific-gravity"></a>
 ### Specific Gravity Calculator
@@ -285,6 +291,8 @@ Calculate birefringence (DR) from paired refractive index readings and look up m
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-birefringence)
 
+[Actual Standard screenshot](screenshots/feature-calc-birefringence-light.webp)
+
 <a id="calc-critical-angle"></a>
 ### Critical Angle Calculator
 
@@ -295,6 +303,8 @@ Calculate the critical angle for total internal reflection between a gemstone an
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-critical-angle)
+
+[Actual Standard screenshot](screenshots/feature-calc-critical-angle-light.webp)
 
 <a id="calc-ring-size"></a>
 ### Ring Size Converter
@@ -800,7 +810,7 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-examination-workbench)
 
-[Actual Standard screenshot](screenshots/workbench-demo.webp)
+[Actual Standard screenshot](screenshots/workbench-restore.webp)
 
 <a id="lab-precious-metals"></a>
 ### Precious Metals & Alloy Calculators (15 Tools)
@@ -1149,6 +1159,8 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-testing-assistant)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)

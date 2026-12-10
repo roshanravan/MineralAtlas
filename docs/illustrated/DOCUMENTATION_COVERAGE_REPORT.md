@@ -2,9 +2,9 @@
 
 | Inventory | Accounted for in source-based reference | Runtime evidence |
 | --- | --- | --- |
-| Registered feature destinations | 87/87 indexed, with 43 child entries | 40/87 evidenced by Standard capture |
-| Jewelry calculation modes | 60/60 individually listed with inputs and model reference | 57/60 recorded at runtime and 57 with a visible result panel |
-| Professional examples | 23 fictional workflows and 60 independently calculated jewelry benchmarks | 12 Standard screenshot records with captured numerical inputs and outputs |
+| Registered feature destinations | 87/87 indexed, with 43 child entries | 45/87 evidenced by Standard capture |
+| Jewelry calculation modes | 60/60 individually listed with inputs and model reference | 60/60 recorded at runtime and 60 with a visible result panel |
+| Professional examples | 23 fictional workflows and 60 independently calculated jewelry benchmarks | 18 Standard screenshot records with captured numerical inputs and outputs |
 | Planned videos | 42 | URLs pending owner publication |
 
 Index coverage is **100%** across both registries. Full feature-level documentation requires successful operation, real device outputs, reviewed illustrations and workflow examples. Entries with a blank image, example or runtime state in the manifest still need that evidence. Range checks and displayed rounding can be inspected in the [formula reference](SCIENTIFIC_FORMULA_REFERENCE.md). The registry edition label describes a route’s declared availability or enrichment and may differ from availability of every dataset in that route.
@@ -17,11 +17,6 @@ Index coverage is **100%** across both registries. Full feature-level documentat
 | --- | --- | --- |
 | lab.fancy_diamond.interpreter | GIA & Gemewizard Shorthand Interpreter | Opened the shared parent screen. The individual subtool needs verification. |
 | lab.fancy_diamond.studies | Historic Colored Diamonds & G&G Studies | Requires the Private Scientific reference dataset |
-| calc.calibrated | Calibrated Size & Weight | Pending a verified capture |
-| calc.reverse_weight | Reverse Weight Calculator | Pending a verified capture |
-| calc.parcel | Melee and Parcel Calculator | Pending a verified capture |
-| calc.birefringence | Birefringence Calculator | Pending a verified capture |
-| calc.critical_angle | Critical Angle Calculator | Pending a verified capture |
 | calc.ring_size | Ring Size Converter | Pending a verified capture |
 | calc.formula | Molar Mass Calculator | Pending a verified capture |
 | identify.gemology | Gemstone Identification (Gemology Mode) | Requires the Private Scientific reference dataset |
@@ -105,6 +100,3 @@ Index coverage is **100%** across both registries. Full feature-level documentat
 - Half-Eternity Calculator (rg_half_eternity)
 - Halo Stone Calculator (rg_halo)
 - Pavé Stone Calculator (rg_pave)
-- Theoretical Plating Material Cost Calculator (pl_material_cost)
-- Electroplating Current Density Calculator (pl_current_density)
-- Theoretical Electroplating Deposition Time Calculator (pl_deposition_time)

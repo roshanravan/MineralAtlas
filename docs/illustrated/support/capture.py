@@ -22,7 +22,17 @@ a.folder.mkdir(parents=True,exist_ok=True)
 meta=a.folder/'capture.json'
 shots=json.loads(meta.read_text(encoding='utf8')) if meta.exists() else []
 def adb(*args):
-    return subprocess.check_output([str(a.adb),'-s',a.serial,*args],timeout=24)
+    command=[str(a.adb),'-s',a.serial,*args]
+    for retry in range(3):
+        result=subprocess.run(command,capture_output=True,timeout=24)
+        if result.returncode==0:
+            return result.stdout
+        if retry==2 or not any(t in result.stderr for t in
+            (b'cannot connect to daemon',b'device offline',b'device not found',b'no devices/emulators')):
+            sys.stderr.write(result.stderr.decode(errors='replace'))
+            result.check_returncode()
+        time.sleep(1+retry)
+
 def ui():
     for _ in range(3):
         try:
@@ -336,6 +346,11 @@ elif a.phase=='jewelry-inventory':
     def find_text(nodes, cond):
         return [n for n in nodes if n.get('package')==pkg and cond(n.get('text') or '')]
     remaining=a.limit
+    other_ids=set()
+    if a.folder.name in ('standard','standard-extras'):
+        sibling=a.folder.parent/('standard-extras' if a.folder.name=='standard' else 'standard')/'capture.json'
+        if sibling.is_file():
+            other_ids={s['id'] for s in json.loads(sibling.read_text(encoding='utf8'))}
     for cat in dict.fromkeys(row['category'] for row in catalog):
         if a.only and cat not in a.only.split(','): continue
         target=cat_alias.get(cat,cat)
@@ -347,7 +362,8 @@ elif a.phase=='jewelry-inventory':
             slide(centerline(candidates[0]))
         for row in (r for r in catalog if r['category']==cat):
             key='jewelry-'+row['id'].replace('_','-')
-            if any(i['id']==key+'-result' for i in shots): continue
+            if key+'-result' in other_ids or any(i['id']==key+'-result' for i in shots): continue
+            if row['id']=='pm_value' and ('precious-metal-value-result' in other_ids or any(i['id']=='precious-metal-value-result' for i in shots)): continue
             if not a.panels and any(i['id']==key for i in shots) and any(r['id']==row['id'] and r.get('result_panel') for r in reports): continue
             if remaining<=0: sys.exit(0)
             remaining-=1
@@ -375,7 +391,7 @@ elif a.phase=='jewelry-inventory':
             if verified:
                 key='jewelry-'+row['id'].replace('_','-')
                 path=['Jewelry',"Precious Metals & Jeweler's Lab",cat,row['name']]
-                if not any(i['id']==key for i in shots):
+                if key not in other_ids and not any(i['id']==key for i in shots):
                     camera(key,row['name'],'Jewelry',path,inspected_labels=visible)
                 for _ in range(3):
                     if 'Copy Result' in visible: break

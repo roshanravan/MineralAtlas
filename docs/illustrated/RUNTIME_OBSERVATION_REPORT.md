@@ -107,11 +107,20 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Jewelry Pricing Calculator | Page captured |
 | Jewelry Pricing Calculator result | USD 675.00 (Markup 50.0% · Gross Margin 33.3%) / Retail Price (×2.20 over WS) / USD 1485.00 (Retailer Gross Margin 54.5%) / Direct-to-Consumer vs. Cost / Markup 230.0% · Gross Margin 69.7% / Key Distinction / 100% Markup (×2.0) = 50.0% Gross Margin; never confuse Markup% with Margin%. |
 | Coating Thickness Converter | Page captured |
-| Coating Thickness Converter result | 2500.0 / Millimeters (mm) / 0.002500 / Microinches (µin / millionths of an inch) / 98.43 / Regulatory Context (US FTC) / ≥2.5 µm (≈100 µin): Meets US FTC minimum thickness for Heavy Gold Electroplate / Vermeil (if ≥10K over sterling). |
+| Coating Thickness Converter result | 2500.0 / Millimeters (mm) / 0.002500 / Microinches (µin / millionths of an inch) / 98.43 / Regulatory Context (US FTC) / ≥2.5 µm (≈100 µin): Meets US FTC minimum thickness for Heavy Gold Electroplate / Vermeil (if ≥10K over sterling). · independent: 2500 nm; 98.43 µin |
 | Plating Metal Quantity Estimator | Page captured |
-| Plating Metal Quantity Estimator result | 6.2 mg @ 0.50 µm / Theoretical Deposited Metal Mass / 6.205 mg (0.00621 g) / Deposited Film Volume / 0.5000 mm³ / Coverage Rate / 0.621 mg/cm² |
+| Plating Metal Quantity Estimator result | 6.2 mg @ 0.50 µm / Theoretical Deposited Metal Mass / 6.205 mg (0.00621 g) / Deposited Film Volume / 0.5000 mm³ / Coverage Rate / 0.621 mg/cm² · independent: 6.205 mg |
 | Surface Area Estimator | Page captured |
-| Surface Area Estimator result | 8.37 cm² / Electroplating Area (dm²) / 0.0837 dm² (1 dm² = 100 cm²) / Surface Area (mm²) / 837.4 mm² / Applied Complexity Factor / ×1.20 |
+| Surface Area Estimator result | 8.37 cm² / Electroplating Area (dm²) / 0.0837 dm² (1 dm² = 100 cm²) / Surface Area (mm²) / 837.4 mm² / Applied Complexity Factor / ×1.20 · independent: 8.37 cm² |
+| Theoretical Plating Material Cost Calculator | Page captured |
+| Theoretical Plating Material Cost Calculator result | USD 1.499 (7.14 mg metal) / Theoretical Deposited Mass / 6.205 mg / Allowance for Drag-Out / Rack (+15%) / 7.136 mg total / Theoretical Metal Cost / USD 1.499 · independent: USD 1.499 |
+| Electroplating Current Density Calculator | Page captured |
+| Electroplating Current Density Calculator result | 5.000 A/dm² / Current Density (A/ft² · ASF) / 46.45 ASF / Total DC Current (I) / 0.500 A / Immersed Cathode Area / 10.00 cm² (0.1000 dm²) · independent: 5.000 A/dm² |
+| Theoretical Electroplating Deposition Time Calculator | Page captured |
+| Theoretical Electroplating Deposition Time Calculator result | 43.6 seconds (0.73 minutes) / Target Deposited Metal Mass / 6.205 mg / Electrochemical Equivalent (ECE) / 0.3555 mg/C (M=102.91, n=3) / Cathode Current Efficiency (η) / 80.0% at 0.500 A · independent: 43.6 seconds |
+| Calibrated Size & Weight | Page captured |
+| Reverse Weight Calculator | Page captured |
+| Melee and Parcel Calculator | Page captured |
 | Onboarding first step | Page captured |
 | Birthstones, Anniversaries & Gemstone Traditions | Page captured |
 | Offline Help Center & User Guide | Page captured |
@@ -135,6 +144,12 @@ The existing signed Standard APK opened on a disposable emulator. WHPX reported 
 | Pearl Quality Comparison | Page captured |
 | Pearl Species, X-Ray ID & Treatments | Page captured |
 | Cabochon Weight Estimator | Page captured |
+| Workbench pdf export | Exported PDF (DEMO-045-RESTORE_1796919717033.pdf). Tap Share to send. |
+| Workbench text export | Exported Text Report (DEMO-045-RESTORE_1796919722528.txt). Tap Share to send. |
+| Workbench backup export | Exported JSON Backup (2 dossier(s)). Tap Share to save externally. |
+| Workbench JSON restored on clean app state | Imported 2 examination dossier(s) from offline JSON backup. |
+| Birefringence Calculator | Page captured |
+| Critical Angle Calculator | Page captured |
 
 ## Dictionary evidence
 
@@ -144,7 +159,7 @@ The owner reported consecutive physical-device passes for Diamond, Emerald, Flux
 
 ## Fictional dossier
 
-On the second disposable emulator, the Workbench captured a saved overview for a fictional oval sapphire ring. That observation covers dossier creation and saving. See the recorded export and restore captures below and in the gallery. The demonstration does not verify photo attachment backup.
+On the second disposable emulator, the Workbench captured a saved overview for a fictional oval sapphire ring. That observation covers dossier creation and saving. The follow-up emulator run generated valid PDF, text, and JSON files and Imported 2 examination dossier(s) from offline JSON backup. The demonstration does not verify photo attachment backup.
 
 ## Limits of this observation
 

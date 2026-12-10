@@ -247,9 +247,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-calibrated",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-calibrated.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-calibrated"
     },
     {
@@ -262,12 +262,12 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-reverse-weight",
       "example": "../PRACTICAL_EXAMPLES.md#2-plan-a-replacement-gemstone",
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-reverse-weight.webp",
       "video": {
         "number": 14,
         "status": "pending"
       },
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-reverse-weight"
     },
     {
@@ -280,9 +280,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-parcel",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-parcel.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-parcel"
     },
     {
@@ -313,12 +313,12 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-birefringence",
       "example": "../PRACTICAL_EXAMPLES.md#5-interpret-optical-properties",
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-birefringence-light.webp",
       "video": {
         "number": 17,
         "status": "pending"
       },
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-birefringence"
     },
     {
@@ -331,9 +331,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-critical-angle",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-critical-angle-light.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-critical-angle"
     },
     {
@@ -940,12 +940,12 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
       "example": "../PRACTICAL_EXAMPLES.md#15-prepare-an-estate-jewelry-dossier",
-      "screenshot": "screenshots/workbench-demo.webp",
+      "screenshot": "screenshots/workbench-restore.webp",
       "video": {
         "number": 42,
         "status": "pending"
       },
-      "runtime": "fictional dossier saved",
+      "runtime": "calculated",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-examination-workbench"
     },
     {
@@ -2759,7 +2759,7 @@
       "example": "Coating Thickness (selected unit) = 2.5",
       "screenshot": "screenshots/jewelry-pl-thickness-conv.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "0.5 µm",
         "expected": "5e-05 cm",
@@ -2774,7 +2774,12 @@
         "Regulatory Context (US FTC)",
         "≥2.5 µm (≈100 µin): Meets US FTC minimum thickness for Heavy Gold Electroplate / Vermeil (if ≥10K over sterling)."
       ],
-      "result_screenshot": "screenshots/jewelry-pl-thickness-conv-result.webp"
+      "result_screenshot": "screenshots/jewelry-pl-thickness-conv-result.webp",
+      "runtime_comparison": {
+        "inputs": "2.5 µm to nm and µin",
+        "expected": "2500 nm; 98.43 µin",
+        "displayed": "98.43"
+      }
     },
     {
       "id": "pl_metal_qty",
@@ -2785,7 +2790,7 @@
       "example": "Surface Area (cm²) = 10.0 · Target Coating Thickness (µm) = 0.5 · Plating Metal Density (g/cm³) = 12.41",
       "screenshot": "screenshots/jewelry-pl-metal-qty.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Area 10 cm², thickness 0.5 µm, density 12.41 g/cm³",
         "expected": "0.006205 g deposited",
@@ -2800,7 +2805,12 @@
         "Coverage Rate",
         "0.621 mg/cm²"
       ],
-      "result_screenshot": "screenshots/jewelry-pl-metal-qty-result.webp"
+      "result_screenshot": "screenshots/jewelry-pl-metal-qty-result.webp",
+      "runtime_comparison": {
+        "inputs": "10 cm², thickness 0.50 µm, density 12.41 g/cm³",
+        "expected": "6.205 mg",
+        "displayed": "6.205 mg"
+      }
     },
     {
       "id": "pl_surface_area",
@@ -2811,7 +2821,7 @@
       "example": "Dim 1 (mm) = 17.35 · Dim 2 (mm) = 4.0 · Dim 3 (mm) = 1.8 · Complexity × = 1.2",
       "screenshot": "screenshots/jewelry-pl-surface-area.webp",
       "video": "pending",
-      "runtime": "default result panel visible",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Sphere diameter 10 mm, complexity 1",
         "expected": "3.1415927 cm² ideal surface area",
@@ -2826,7 +2836,12 @@
         "Applied Complexity Factor",
         "×1.20"
       ],
-      "result_screenshot": "screenshots/jewelry-pl-surface-area-result.webp"
+      "result_screenshot": "screenshots/jewelry-pl-surface-area-result.webp",
+      "runtime_comparison": {
+        "inputs": "Ring band with 17.35 mm ID, 4.0 mm width, 1.8 mm thickness and complexity 1.20",
+        "expected": "8.37 cm²",
+        "displayed": "8.37 cm²"
+      }
     },
     {
       "id": "pl_material_cost",
@@ -2835,13 +2850,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-material-cost",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-material-cost",
       "example": "Area (cm²) = 10.0 · Thickness (µm) = 0.5 · Metal ρ = 12.41 · Metal Cost / g = 210 · Drag-Out / Rack Allowance (%) = 15",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-material-cost.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "10 cm², 0.5 µm, 12.41 g/cm³, 15% allowance and USD 210/g",
         "expected": "1.4985075 USD theoretical material cost",
         "displayed": null
+      },
+      "default_result_observation": [
+        "USD 1.499 (7.14 mg metal)",
+        "Theoretical Deposited Mass",
+        "6.205 mg",
+        "Allowance for Drag-Out / Rack (+15%)",
+        "7.136 mg total",
+        "Theoretical Metal Cost",
+        "USD 1.499"
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-material-cost-result.webp",
+      "runtime_comparison": {
+        "inputs": "10 cm², 0.50 µm, density 12.41 g/cm³, 15% allowance and USD 210/g",
+        "expected": "USD 1.499",
+        "displayed": "USD 1.499"
       }
     },
     {
@@ -2851,13 +2881,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-current-density",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-current-density",
       "example": "Immersed Surface Area (cm²) = 10.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-current-density.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "1 A over 20 cm² of immersed area",
         "expected": "5 A/dm²",
         "displayed": null
+      },
+      "default_result_observation": [
+        "5.000 A/dm²",
+        "Current Density (A/ft² · ASF)",
+        "46.45 ASF",
+        "Total DC Current (I)",
+        "0.500 A",
+        "Immersed Cathode Area",
+        "10.00 cm² (0.1000 dm²)"
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-current-density-result.webp",
+      "runtime_comparison": {
+        "inputs": "0.50 A over 10.0 cm²",
+        "expected": "5.000 A/dm²",
+        "displayed": "5.000 A/dm²"
       }
     },
     {
@@ -2867,13 +2912,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-deposition-time",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-deposition-time",
       "example": "Area (cm²) = 10.0 · Thick (µm) = 0.5 · ρ (g/cm³) = 12.41 · Molar Mass = 102.9055 · Valence n = 3 · DC Current (A) = 0.5 · Efficiency η (%) = 80",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-deposition-time.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "10 cm², 0.5 µm, 12.41 g/cm³, 102.9055 g/mol, n = 3, 0.5 A, 80% efficiency",
         "expected": "43.634073 seconds, theoretical",
         "displayed": null
+      },
+      "default_result_observation": [
+        "43.6 seconds (0.73 minutes)",
+        "Target Deposited Metal Mass",
+        "6.205 mg",
+        "Electrochemical Equivalent (ECE)",
+        "0.3555 mg/C (M=102.91, n=3)",
+        "Cathode Current Efficiency (η)",
+        "80.0% at 0.500 A"
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-deposition-time-result.webp",
+      "runtime_comparison": {
+        "inputs": "6.205 mg rhodium, n=3, M=102.9055 g/mol, 0.50 A, efficiency 80%",
+        "expected": "43.6 seconds",
+        "displayed": "43.6 seconds"
       }
     }
   ]
