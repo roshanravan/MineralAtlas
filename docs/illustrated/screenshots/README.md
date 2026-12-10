@@ -472,6 +472,192 @@ A visible Source line remains on the result card. It differs from the contextual
 
 **Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Channel Setting Calculator · Dark theme.
 
+## Channel Setting Calculator result
+
+<img src="jewelry-rg-channel-result.webp" alt="Channel Setting Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Channel Setting Calculator · Dark theme.
+
+## Bezel Metal Calculator
+
+<img src="jewelry-rg-bezel.webp" alt="Bezel Metal Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Bezel Metal Calculator · Dark theme.
+
+## Bezel Metal Calculator result
+
+<img src="jewelry-rg-bezel-result.webp" alt="Bezel Metal Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Rings & Settings → Bezel Metal Calculator · Dark theme.
+
+## Wire Weight Calculator
+
+<img src="jewelry-mf-wire-weight.webp" alt="Wire Weight Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wire Weight Calculator · Dark theme.
+
+## Wire Weight Calculator result
+
+<img src="jewelry-mf-wire-weight-result.webp" alt="Wire Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wire Weight Calculator · Dark theme.
+
+## Wire Gauge Converter
+
+<img src="jewelry-mf-wire-gauge.webp" alt="Wire Gauge Converter" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wire Gauge Converter · Dark theme.
+
+## Wire Gauge Converter result
+
+<img src="jewelry-mf-wire-gauge-result.webp" alt="Wire Gauge Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wire Gauge Converter · Dark theme.
+
+## Sheet Metal Weight Calculator
+
+<img src="jewelry-mf-sheet-weight.webp" alt="Sheet Metal Weight Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Sheet Metal Weight Calculator · Dark theme.
+
+## Sheet Metal Weight Calculator result
+
+<img src="jewelry-mf-sheet-weight-result.webp" alt="Sheet Metal Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Sheet Metal Weight Calculator · Dark theme.
+
+## Metal Tube Weight Calculator
+
+<img src="jewelry-mf-tube-weight.webp" alt="Metal Tube Weight Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Metal Tube Weight Calculator · Dark theme.
+
+## Metal Tube Weight Calculator result
+
+<img src="jewelry-mf-tube-weight-result.webp" alt="Metal Tube Weight Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Metal Tube Weight Calculator · Dark theme.
+
+## Wax-to-Metal Calculator
+
+<img src="jewelry-mf-wax-to-metal.webp" alt="Wax-to-Metal Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wax-to-Metal Calculator · Dark theme.
+
+## Wax-to-Metal Calculator result
+
+<img src="jewelry-mf-wax-to-metal-result.webp" alt="Wax-to-Metal Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Wax-to-Metal Calculator · Dark theme.
+
+## Casting Shrinkage Calculator
+
+<img src="jewelry-mf-casting-shrink.webp" alt="Casting Shrinkage Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Casting Shrinkage Calculator · Dark theme.
+
+## Casting Shrinkage Calculator result
+
+<img src="jewelry-mf-casting-shrink-result.webp" alt="Casting Shrinkage Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Casting Shrinkage Calculator · Dark theme.
+
+## Casting Yield Calculator
+
+<img src="jewelry-mf-casting-yield.webp" alt="Casting Yield Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Casting Yield Calculator · Dark theme.
+
+## Casting Yield Calculator result
+
+<img src="jewelry-mf-casting-yield-result.webp" alt="Casting Yield Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Casting Yield Calculator · Dark theme.
+
+## Metal Volume Calculator
+
+<img src="jewelry-mf-metal-volume.webp" alt="Metal Volume Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Metal Volume Calculator · Dark theme.
+
+## Metal Volume Calculator result
+
+<img src="jewelry-mf-metal-volume-result.webp" alt="Metal Volume Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Metal Volume Calculator · Dark theme.
+
+## Jump Ring Calculator
+
+<img src="jewelry-mf-jump-ring.webp" alt="Jump Ring Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Jump Ring Calculator · Dark theme.
+
+## Jump Ring Calculator result
+
+<img src="jewelry-mf-jump-ring-result.webp" alt="Jump Ring Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Jump Ring Calculator · Dark theme.
+
+## Material Cost Calculator
+
+<img src="jewelry-mf-material-cost.webp" alt="Material Cost Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Material Cost Calculator · Dark theme.
+
+## Material Cost Calculator result
+
+<img src="jewelry-mf-material-cost-result.webp" alt="Material Cost Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Material Cost Calculator · Dark theme.
+
+## Jewelry Pricing Calculator
+
+<img src="jewelry-mf-jewelry-pricing.webp" alt="Jewelry Pricing Calculator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Jewelry Pricing Calculator · Dark theme.
+
+## Jewelry Pricing Calculator result
+
+<img src="jewelry-mf-jewelry-pricing-result.webp" alt="Jewelry Pricing Calculator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Manufacturing → Jewelry Pricing Calculator · Dark theme.
+
+## Coating Thickness Converter
+
+<img src="jewelry-pl-thickness-conv.webp" alt="Coating Thickness Converter" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Coating Thickness Converter · Dark theme.
+
+## Coating Thickness Converter result
+
+<img src="jewelry-pl-thickness-conv-result.webp" alt="Coating Thickness Converter result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Coating Thickness Converter · Dark theme.
+
+## Plating Metal Quantity Estimator
+
+<img src="jewelry-pl-metal-qty.webp" alt="Plating Metal Quantity Estimator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Plating Metal Quantity Estimator · Dark theme.
+
+## Plating Metal Quantity Estimator result
+
+<img src="jewelry-pl-metal-qty-result.webp" alt="Plating Metal Quantity Estimator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Plating Metal Quantity Estimator · Dark theme.
+
+## Surface Area Estimator
+
+<img src="jewelry-pl-surface-area.webp" alt="Surface Area Estimator" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Surface Area Estimator · Dark theme.
+
+## Surface Area Estimator result
+
+<img src="jewelry-pl-surface-area-result.webp" alt="Surface Area Estimator result" width="340">
+
+**Navigation:** Jewelry → Precious Metals & Jeweler's Lab → Plating & Surface Treatments → Surface Area Estimator · Dark theme.
+
 ## Onboarding first step
 
 <img src="onboarding.webp" alt="Onboarding first step" width="340">
@@ -573,3 +759,39 @@ A visible Source line remains on the result card. It differs from the contextual
 <img src="pearl-strand.webp" alt="Pearl Laboratory · Weight & Strand" width="340">
 
 **Navigation:** Gemology → Pearl Laboratory → Weight & Strand · Dark theme.
+
+## Fancy Diamond Description Builder
+
+<img src="feature-lab-fancy-diamond-builder.webp" alt="Fancy Diamond Description Builder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Fancy Diamond Description → Fancy Diamond Description Builder · Dark theme.
+
+## Pearl Examination & Description Builder
+
+<img src="feature-lab-pearl-examine.webp" alt="Pearl Examination & Description Builder" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Pearl Examination Description → Pearl Examination & Description Builder · Dark theme.
+
+## Pearl Weight Estimator
+
+<img src="feature-lab-pearl-weight.webp" alt="Pearl Weight Estimator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Pearl Weight Estimator → Pearl Weight Estimator · Dark theme.
+
+## Pearl Quality Comparison
+
+<img src="feature-lab-pearl-compare.webp" alt="Pearl Quality Comparison" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Pearl Quality Comparison → Pearl Quality Comparison · Dark theme.
+
+## Pearl Species, X-Ray ID & Treatments
+
+<img src="feature-lab-pearl-encyclopedia.webp" alt="Pearl Species, X-Ray ID & Treatments" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Pearl Species X-Ray → Pearl Species, X-Ray ID & Treatments · Dark theme.
+
+## Cabochon Weight Estimator
+
+<img src="feature-calc-cabochon.webp" alt="Cabochon Weight Estimator" width="340">
+
+**Navigation:** Discover → Universal Tool Finder → Cabochon Weight Estimator → Cabochon Weight Estimator · Dark theme.

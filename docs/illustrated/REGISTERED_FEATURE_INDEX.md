@@ -31,6 +31,8 @@ Build and save verified GIA fancy colored diamond descriptions with hue-specific
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-builder)
 
+[Actual Standard screenshot](screenshots/feature-lab-fancy-diamond-builder.webp)
+
 <a id="lab-fancy-diamond-interpreter"></a>
 ### GIA & Gemewizard Shorthand Interpreter
 
@@ -115,6 +117,8 @@ Examine Individual, Pair, Parcel, or Strand pearls across all 7 Value Factors (C
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-examine)
 
+[Actual Standard screenshot](screenshots/feature-lab-pearl-examine.webp)
+
 <a id="lab-pearl-color-shapes"></a>
 ### Pearl Color Lab & Shapes Diagrams
 
@@ -142,6 +146,8 @@ Shape-specific pearl weight estimator with adjustable SG presets, forward/revers
 **Parent:** [lab.pearl](#lab-pearl).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-weight)
+
+[Actual Standard screenshot](screenshots/feature-lab-pearl-weight.webp)
 
 <a id="lab-pearl-strand"></a>
 ### Pearl Strand Calculator
@@ -171,6 +177,8 @@ Compare two pearls across all 7 GIA Value Factors side by side without invented 
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-compare)
 
+[Actual Standard screenshot](screenshots/feature-lab-pearl-compare.webp)
+
 <a id="lab-pearl-encyclopedia"></a>
 ### Pearl Species, X-Ray ID & Treatments
 
@@ -183,6 +191,8 @@ Compare two pearls across all 7 GIA Value Factors side by side without invented 
 **Parent:** [lab.pearl](#lab-pearl).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-pearl-encyclopedia)
+
+[Actual Standard screenshot](screenshots/feature-lab-pearl-encyclopedia.webp)
 
 <a id="calc-weight-estimator"></a>
 ### Gemstone Weight Estimator
@@ -209,6 +219,8 @@ Estimate carat weight for round and oval cabochons and double cabochons using ge
 **Edition registry:** Private Enriched.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#calc-cabochon)
+
+[Actual Standard screenshot](screenshots/feature-calc-cabochon.webp)
 
 <a id="calc-calibrated"></a>
 ### Calibrated Size & Weight
@@ -818,6 +830,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-bracelets-bangles)
 
+[Actual Standard screenshot](screenshots/jewelry-br-size-conv.webp)
+
 <a id="lab-necklaces-chains"></a>
 ### Necklace & Chain Calculators (8 Tools)
 
@@ -830,6 +844,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [lab.precious_metals](#lab-precious-metals).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-necklaces-chains)
+
+[Actual Standard screenshot](screenshots/jewelry-nk-length-ref.webp)
 
 <a id="lab-earrings"></a>
 ### Earring Calculators & Matching Assistant (5 Tools)
@@ -844,6 +860,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-earrings)
 
+[Actual Standard screenshot](screenshots/jewelry-er-diamond-stud.webp)
+
 <a id="lab-rings-settings"></a>
 ### Ring & Setting Calculators (8 Tools)
 
@@ -856,6 +874,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [lab.precious_metals](#lab-precious-metals).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-rings-settings)
+
+[Actual Standard screenshot](screenshots/jewelry-rg-band-weight.webp)
 
 <a id="lab-manufacturing-bench"></a>
 ### Manufacturing & Bench Jeweler Calculators (11 Tools)
@@ -870,6 +890,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-manufacturing-bench)
 
+[Actual Standard screenshot](screenshots/jewelry-mf-wire-weight.webp)
+
 <a id="lab-plating-surface"></a>
 ### Plating & Surface Treatment Calculators (6 Tools)
 
@@ -882,6 +904,8 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 **Parent:** [lab.precious_metals](#lab-precious-metals).
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#lab-plating-surface)
+
+[Actual Standard screenshot](screenshots/jewelry-pl-thickness-conv.webp)
 
 <a id="ref-precious-metals"></a>
 ### Precious Metals Metallurgy & Purity Reference
@@ -1125,5 +1149,8 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 **Edition registry:** All Editions.
 
 [Purpose, inputs, procedure and scientific limits](OPERATING_INSTRUCTIONS.md#tool-testing-assistant)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
+[Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)

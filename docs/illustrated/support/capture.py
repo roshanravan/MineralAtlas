@@ -8,9 +8,13 @@ p.add_argument('adb',type=Path)
 p.add_argument('serial')
 p.add_argument('folder',type=Path)
 p.add_argument('--edition', choices=['Standard','Private Scientific'],default='Standard')
-p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo','dictionary-consecutive','lab-tabs'],default='workspaces')
+p.add_argument('--phase',choices=['workspaces','targets','light','onboarding','calculation','dictionary-terms','jewelry-modes','jewelry-inventory','finder','workbench-demo','dictionary-consecutive','lab-tabs','remaining-features'],default='workspaces')
 p.add_argument('--only', default='')
 p.add_argument('--calculator-catalog',type=Path)
+p.add_argument('--coverage',type=Path)
+p.add_argument('--color-scheme',choices=['Dark','Light'],default='Dark')
+p.add_argument('--panels',action='store_true')
+p.add_argument('--limit',type=int,default=200)
 a=p.parse_args()
 if not re.fullmatch(r'emulator-\d+',a.serial): p.error('Select a disposable emulator explicitly')
 pkg='com.roshanravan.mineralatlas'
@@ -74,7 +78,9 @@ def camera(key, title, workspace, route, theme='Dark', feature=None, inputs=None
            navigation_path=route,inputs=inputs or [],outputs=outputs or [],captured=datetime.now().astimezone().isoformat(timespec='seconds'),
            documentation='README.md',observed_issue=None,image=dst.name)
     shots[:]=[s for s in shots if s['id']!=key]+[m]
-    meta.write_text(json.dumps(shots,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    temp=meta.with_suffix('.tmp')
+    temp.write_text(json.dumps(shots,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    temp.replace(meta)
     print(key, lab[:25],flush=True)
 def type_field(node, value):
     x,y,X,Y=map(int,re.findall(r'\d+',node.get('bounds')))
@@ -214,6 +220,54 @@ elif a.phase=='workbench-demo':
                            ['Gemology','Professional Examination Workbench','Save Dossier'],
                            feature='lab.examination_workbench',
                            inputs=['DEMO-045','Demo oval sapphire ring'],inspected_labels=shown)
+elif a.phase=='remaining-features':
+    if not a.coverage: p.error('Supply the published feature coverage manifest')
+    if a.edition!='Standard': p.error('This capture phase is for Standard Edition only')
+    index=json.loads(a.coverage.read_text(encoding='utf8'))['features']
+    attempt=a.folder/'feature-attempts.json'
+    history=json.loads(attempt.read_text(encoding='utf8')) if attempt.exists() else []
+    confirmed_private={'ref.gem_atlas','identify.gemology','identify.quick','identify.mineralogy'}
+    adb('shell','cmd','uimode','night','yes' if a.color_scheme=='Dark' else 'no')
+    count=0
+    for f in index:
+        fid=f['id']
+        if a.only and not any(fid.startswith(part) for part in a.only.split(',')): continue
+        key='feature-'+fid.replace('.','-').replace('_','-')+('-light' if a.color_scheme=='Light' else '')
+        if any(q['id']==key for q in shots): continue
+        if a.color_scheme=='Dark' and f['screenshot']: continue
+        if any(r['id']==key for r in history): continue
+        if count>=a.limit: break
+        count+=1
+        row={'id':key,'feature_id':fid,'result':'unverified'}
+        if fid in confirmed_private:
+            row['result']='Private scientific data required in Build 45'
+        else:
+            reset()
+            workspace_tab('Discover')
+            if tap('Search tools, gems & atlas'):
+                fields=[n for n in ui() if n.get('class')=='android.widget.EditText']
+                title=f['displayName']
+                words=re.findall(r'[A-Za-z][A-Za-z-]*', title.split('(')[0])
+                for query in (' '.join(words[:3]),' '.join(words[:1])):
+                    if not fields or not query: break
+                    type_field(fields[0],query)
+                    before=labels()
+                    if tap(title):
+                        tap('Got it')
+                        after=labels()
+                        row['screen']=after[:24]
+                        if after!=before and len(after)>3 and any('Back'==x for x in after):
+                            camera(key,title,'Discover',['Discover','Universal Tool Finder',query,title],
+                                theme=a.color_scheme,feature=fid,inspected_labels=after)
+                            row['result']='page captured'
+                        break
+                    tap('Clear')
+                    fields=[n for n in ui() if n.get('class')=='android.widget.EditText']
+        history.append(row)
+        temp=attempt.with_suffix('.tmp')
+        temp.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        temp.replace(attempt)
+        print(fid,row['result'],row.get('screen',[])[:5],flush=True)
 elif a.phase=='finder':
     plan=[
         ('Birthstones','Birthstones, Anniversaries & Gemstone Traditions','traditions','ref.birthstones_traditions'),
@@ -281,6 +335,7 @@ elif a.phase=='jewelry-inventory':
         return (g[1]+g[3])//2
     def find_text(nodes, cond):
         return [n for n in nodes if n.get('package')==pkg and cond(n.get('text') or '')]
+    remaining=a.limit
     for cat in dict.fromkeys(row['category'] for row in catalog):
         if a.only and cat not in a.only.split(','): continue
         target=cat_alias.get(cat,cat)
@@ -291,8 +346,11 @@ elif a.phase=='jewelry-inventory':
             if not candidates: break
             slide(centerline(candidates[0]))
         for row in (r for r in catalog if r['category']==cat):
-            if any(r['id']==row['id'] and r['opened'] and r.get('result_panel') for r in reports):
-                continue
+            key='jewelry-'+row['id'].replace('_','-')
+            if any(i['id']==key+'-result' for i in shots): continue
+            if not a.panels and any(i['id']==key for i in shots) and any(r['id']==row['id'] and r.get('result_panel') for r in reports): continue
+            if remaining<=0: sys.exit(0)
+            remaining-=1
             reports[:]=[r for r in reports if r['id']!=row['id']]
             prefix=f"#{row['num']} "
             selected_prefix=f"#{row['num']} ·"
@@ -317,7 +375,8 @@ elif a.phase=='jewelry-inventory':
             if verified:
                 key='jewelry-'+row['id'].replace('_','-')
                 path=['Jewelry',"Precious Metals & Jeweler's Lab",cat,row['name']]
-                camera(key,row['name'],'Jewelry',path,inspected_labels=visible)
+                if not any(i['id']==key for i in shots):
+                    camera(key,row['name'],'Jewelry',path,inspected_labels=visible)
                 for _ in range(3):
                     if 'Copy Result' in visible: break
                     if any('valid measurements' in text.lower() for text in visible): break
@@ -329,11 +388,14 @@ elif a.phase=='jewelry-inventory':
                     observed=visible[max(0,formula-7):formula]
                     reports[-1]['result_panel']=True
                     reports[-1]['visible_result_text']=observed
+                    camera(key+'-result',row['name']+' result','Jewelry',path,outputs=observed,inspected_labels=visible)
                     print(row['id'],'result panel',observed,flush=True)
                     # Restore the calculator chips for the next selection.
                 adb('shell','input','swipe','540','650','540','1930','300')
                 adb('shell','input','swipe','540','650','540','1930','300')
-            status.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf8')
+            pending=status.with_suffix('.tmp')
+            pending.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf8')
+            pending.replace(status)
 else:
     targets=[
         ('Gemology','Gem & Mineral Dictionary','dictionary','ref.dictionary'),

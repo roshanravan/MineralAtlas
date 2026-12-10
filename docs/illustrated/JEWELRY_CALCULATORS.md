@@ -793,6 +793,10 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 [Actual Standard screenshot](screenshots/jewelry-rg-pave.webp)
 
 <a id="rg-channel"></a>
+
+[Captured result panel](screenshots/jewelry-rg-channel-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-channel-result.webp)
 ### Channel Setting Calculator
 
 `rg_channel` · Geometric Estimate
@@ -805,11 +809,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Channel 20 mm, stones 2.0 mm and clearance 0.1 mm → **9 stones**. Application result pending capture.
 
+**Default result observation.** 8 stones · Estimated TCW · 0.80 ct · Occupied Channel Length · 20.80 mm of 22.00 mm · Residual End Gap · 1.20 mm (adjust channel length or stone size!)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-channel).
 
 [Actual Standard screenshot](screenshots/jewelry-rg-channel.webp)
 
 <a id="rg-bezel"></a>
+
+[Captured result panel](screenshots/jewelry-rg-bezel-result.webp)
+
+[Captured result panel](screenshots/jewelry-rg-bezel-result.webp)
 ### Bezel Metal Calculator
 
 `rg_bezel` · Exact Neutral-Axis Strip Formula
@@ -822,11 +832,19 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Round stone 8 mm, strip thickness 0.4 mm → **26.389378 mm strip length**. Application result pending capture.
 
+**Default result observation.** 22.10 mm · Required Blank Strip Length · 23.99 mm (includes +π·t = +1.88 mm bending allowance) · Strip Dimensions · 23.99 × 2.50 × 0.60 mm · Estimated Bezel Strip Weight · 0.561 g
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#rg-bezel).
 
 ## Manufacturing
 
+[Actual Standard screenshot](screenshots/jewelry-rg-bezel.webp)
+
 <a id="mf-wire-weight"></a>
+
+[Captured result panel](screenshots/jewelry-mf-wire-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-wire-weight-result.webp)
 ### Wire Weight Calculator
 
 `mf_wire_weight` · Exact Geometric Formula
@@ -839,9 +857,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Round wire 1 mm diameter and 100 mm length, density 10.49 g/cm³ → **0.82388267 g**. Application result pending capture.
 
+**Default result observation.** 2.753 g (1.770 dwt) · Cross-Section Area (Round) · 1.767 mm² · Length · 100.0 mm (3.94 in) · Metal Volume · 0.1767 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-wire-weight).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-wire-weight.webp)
+
 <a id="mf-wire-gauge"></a>
+
+[Captured result panel](screenshots/jewelry-mf-wire-gauge-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-wire-gauge-result.webp)
 ### Wire Gauge Converter
 
 `mf_wire_gauge` · Exact ASTM B258 / BSI SWG
@@ -856,7 +882,13 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-wire-gauge).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-wire-gauge.webp)
+
 <a id="mf-sheet-weight"></a>
+
+[Captured result panel](screenshots/jewelry-mf-sheet-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-sheet-weight-result.webp)
 ### Sheet Metal Weight Calculator
 
 `mf_sheet_weight` · Exact Geometric Formula
@@ -869,9 +901,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Sheet 20 × 10 × 1 mm, density 10.49 g/cm³ → **2.098 g**. Application result pending capture.
 
+**Default result observation.** 15.580 g (10.02 dwt) · Sheet Weight · 15.580 g (0.5009 ozt) · Area (one side) · 10.00 cm² · Volume · 1.0000 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-sheet-weight).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-sheet-weight.webp)
+
 <a id="mf-tube-weight"></a>
+
+[Captured result panel](screenshots/jewelry-mf-tube-weight-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-tube-weight-result.webp)
 ### Metal Tube Weight Calculator
 
 `mf_tube_weight` · Exact Geometric Formula
@@ -884,9 +924,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Outer diameter 8 mm, wall 1 mm, length 20 mm, density 10.49 g/cm³ → **4.613743 g**. Application result pending capture.
 
+**Default result observation.** 8.566 g (5.508 dwt) · Inner Diameter (ID) · 3.00 mm · Annular Wall Area · 5.498 mm² · Metal Volume · 0.5498 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-tube-weight).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-tube-weight.webp)
+
 <a id="mf-wax-to-metal"></a>
+
+[Captured result panel](screenshots/jewelry-mf-wax-to-metal-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-wax-to-metal-result.webp)
 ### Wax-to-Metal Calculator
 
 `mf_wax_to_metal` · Exact Density Ratio + Button
@@ -899,9 +947,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 2 g wax, densities 0.95 and 15 g/cm³, plus 8 g reserve → **39.578947 g total metal charge**. Application result pending capture.
 
+**Default result observation.** 19.08 g (ratio ×15.90) · Casting Button Reserve (user-defined) · +8.00 g · Total Crucible Metal Charge · 27.08 g (17.41 dwt) · Wax / Resin Volume · 1.224 cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-wax-to-metal).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-wax-to-metal.webp)
+
 <a id="mf-casting-shrink"></a>
+
+[Captured result panel](screenshots/jewelry-mf-casting-shrink-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-casting-shrink-result.webp)
 ### Casting Shrinkage Calculator
 
 `mf_casting_shrink` · User-Defined Linear Scaling
@@ -914,9 +970,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 20 mm finished size, 2% linear shrinkage → **20.408163 mm master**. Application result pending capture.
 
+**Default result observation.** 17.350 mm · Required Pre-Shrinkage CAD / Master · 17.795 mm · Applied Linear Shrinkage (user-defined) · 2.50 % · Equivalent Volumetric Shrinkage · 7.31 %
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-casting-shrink).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-casting-shrink.webp)
+
 <a id="mf-casting-yield"></a>
+
+[Captured result panel](screenshots/jewelry-mf-casting-yield-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-casting-yield-result.webp)
 ### Casting Yield Calculator
 
 `mf_casting_yield` · Exact Mass Balance
@@ -929,9 +993,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 40 g charge, 28 g castings, 10 g recoverable sprue → **70 % yield**. Application result pending capture.
 
+**Default result observation.** 52.9% Net Yield · 0.70 g Unrecovered (2.00%) · Finished Castings Yield · 18.50 g (52.9%) · Recoverable Sprues & Button · 15.80 g (45.1%) · Process / Polishing / Grinding Loss · 0.70 g (2.00%)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-casting-yield).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-casting-yield.webp)
+
 <a id="mf-metal-volume"></a>
+
+[Captured result panel](screenshots/jewelry-mf-metal-volume-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-metal-volume-result.webp)
 ### Metal Volume Calculator
 
 `mf_metal_volume` · Exact Physical Relation
@@ -944,9 +1016,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Mass 15 g and density 15 g/cm³ → **1 cm³**. Application result pending capture.
 
+**Default result observation.** 8.000 g · Volume (cm³ / mL) · 0.5135 cm³ · Volume (mm³ — CAD output) · 513.5 mm³ · Density Used · 15.58 g/cm³
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-metal-volume).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-metal-volume.webp)
+
 <a id="mf-jump-ring"></a>
+
+[Captured result panel](screenshots/jewelry-mf-jump-ring-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-jump-ring-result.webp)
 ### Jump Ring Calculator
 
 `mf_jump_ring` · Exact Mandrel & Aspect Ratio
@@ -959,9 +1039,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 10 rings, inside diameter 5 mm and wire diameter 1 mm → **188.49556 mm wire before cut losses**. Application result pending capture.
 
+**Default result observation.** 7.40 mm · Wire per Single Ring (Neutral Axis) · 19.48 mm · Total Wire Needed (50 rings) · 973.9 mm (97.4 cm) · Estimated Metal Weight · 17.161 g (0.3432 g/ring)
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-jump-ring).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-jump-ring.webp)
+
 <a id="mf-material-cost"></a>
+
+[Captured result panel](screenshots/jewelry-mf-material-cost-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-material-cost-result.webp)
 ### Material Cost Calculator
 
 `mf_material_cost` · Commercial Costing
@@ -974,9 +1062,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 5 g at USD 10/g, 10% loss allowance, USD 20 gems, USD 5 findings, 2 h at USD 30 and USD 10 overhead → **150 USD total cost**. Application result pending capture.
 
+**Default result observation.** USD 25.00 · Bench Labor (3.5 h × USD 65.00) · USD 227.50 · Overhead / Assay / Packaging · USD 40.00 · Total Landed Cost · USD 1089.86
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-material-cost).
 
+[Actual Standard screenshot](screenshots/jewelry-mf-material-cost.webp)
+
 <a id="mf-jewelry-pricing"></a>
+
+[Captured result panel](screenshots/jewelry-mf-jewelry-pricing-result.webp)
+
+[Captured result panel](screenshots/jewelry-mf-jewelry-pricing-result.webp)
 ### Jewelry Pricing Calculator
 
 `mf_jewelry_pricing` · Exact Markup vs. Gross Margin
@@ -989,11 +1085,17 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Cost USD 100 and wholesale multiplier 1.5 → **150 USD wholesale**. Application result pending capture.
 
+**Default result observation.** USD 675.00 (Markup 50.0% · Gross Margin 33.3%) · Retail Price (×2.20 over WS) · USD 1485.00 (Retailer Gross Margin 54.5%) · Direct-to-Consumer vs. Cost · Markup 230.0% · Gross Margin 69.7% · Key Distinction · 100% Markup (×2.0) = 50.0% Gross Margin; never confuse Markup% with Margin%.
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#mf-jewelry-pricing).
 
 ## Plating & Surface Treatments
 
+[Actual Standard screenshot](screenshots/jewelry-mf-jewelry-pricing.webp)
+
 <a id="pl-thickness-conv"></a>
+
+[Captured result panel](screenshots/jewelry-pl-thickness-conv-result.webp)
 ### Coating Thickness Converter
 
 `pl_thickness_conv` · Exact Unit Conversion
@@ -1006,9 +1108,15 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** 0.5 µm → **5e-05 cm**. Application result pending capture.
 
+**Default result observation.** 2500.0 · Millimeters (mm) · 0.002500 · Microinches (µin / millionths of an inch) · 98.43 · Regulatory Context (US FTC) · ≥2.5 µm (≈100 µin): Meets US FTC minimum thickness for Heavy Gold Electroplate / Vermeil (if ≥10K over sterling).
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-thickness-conv).
 
+[Actual Standard screenshot](screenshots/jewelry-pl-thickness-conv.webp)
+
 <a id="pl-metal-qty"></a>
+
+[Captured result panel](screenshots/jewelry-pl-metal-qty-result.webp)
 ### Plating Metal Quantity Estimator
 
 `pl_metal_qty` · Exact Geometric Film Mass
@@ -1021,9 +1129,15 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Area 10 cm², thickness 0.5 µm, density 12.41 g/cm³ → **0.006205 g deposited**. Application result pending capture.
 
+**Default result observation.** 6.2 mg @ 0.50 µm · Theoretical Deposited Metal Mass · 6.205 mg (0.00621 g) · Deposited Film Volume · 0.5000 mm³ · Coverage Rate · 0.621 mg/cm²
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-metal-qty).
 
+[Actual Standard screenshot](screenshots/jewelry-pl-metal-qty.webp)
+
 <a id="pl-surface-area"></a>
+
+[Captured result panel](screenshots/jewelry-pl-surface-area-result.webp)
 ### Surface Area Estimator
 
 `pl_surface_area` · Geometric Estimate
@@ -1036,7 +1150,11 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 **Worked benchmark.** Sphere diameter 10 mm, complexity 1 → **3.1415927 cm² ideal surface area**. Application result pending capture.
 
+**Default result observation.** 8.37 cm² · Electroplating Area (dm²) · 0.0837 dm² (1 dm² = 100 cm²) · Surface Area (mm²) · 837.4 mm² · Applied Complexity Factor · ×1.20
+
 **Formula and limits:** [See the calculation reference](SCIENTIFIC_FORMULA_REFERENCE.md#pl-surface-area).
+
+[Actual Standard screenshot](screenshots/jewelry-pl-surface-area.webp)
 
 <a id="pl-material-cost"></a>
 ### Theoretical Plating Material Cost Calculator

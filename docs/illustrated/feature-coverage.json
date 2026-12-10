@@ -31,9 +31,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-builder",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-fancy-diamond-builder.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-builder"
     },
     {
@@ -124,9 +124,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-examine",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-pearl-examine.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-examine"
     },
     {
@@ -154,9 +154,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-weight",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-pearl-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-weight"
     },
     {
@@ -184,9 +184,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-compare",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-pearl-compare.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-compare"
     },
     {
@@ -199,9 +199,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-encyclopedia",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-lab-pearl-encyclopedia.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-encyclopedia"
     },
     {
@@ -232,9 +232,9 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-cabochon",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/feature-calc-cabochon.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-cabochon"
     },
     {
@@ -976,9 +976,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-br-size-conv.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-bracelets-bangles"
     },
     {
@@ -991,9 +991,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-nk-length-ref.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-necklaces-chains"
     },
     {
@@ -1006,9 +1006,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-earrings",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-er-diamond-stud.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-earrings"
     },
     {
@@ -1021,9 +1021,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-rings-settings",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-band-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-rings-settings"
     },
     {
@@ -1036,9 +1036,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-manufacturing-bench",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-wire-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-manufacturing-bench"
     },
     {
@@ -1051,9 +1051,9 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-plating-surface",
       "example": null,
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-thickness-conv.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "category form opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-plating-surface"
     },
     {
@@ -2385,11 +2385,26 @@
       "example": "Channel L (mm) = 22.0 · Stone L (mm) = 2.5 · Clearance (mm) = 0.1 · Carat/Stone (ct) = 0.10",
       "screenshot": "screenshots/jewelry-rg-channel.webp",
       "video": "pending",
-      "runtime": "page opened",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Channel 20 mm, stones 2.0 mm and clearance 0.1 mm",
         "expected": "9 stones",
         "displayed": null
+      },
+      "default_result_observation": [
+        "8 stones",
+        "Estimated TCW",
+        "0.80 ct",
+        "Occupied Channel Length",
+        "20.80 mm of 22.00 mm",
+        "Residual End Gap",
+        "1.20 mm (adjust channel length or stone size!)"
+      ],
+      "result_screenshot": "screenshots/jewelry-rg-channel-result.webp",
+      "runtime_comparison": {
+        "inputs": "22 mm channel / (2.50 mm stone + 0.10 mm clearance), 0.10 ct each",
+        "expected": "8 stones; 0.80 ct",
+        "displayed": "0.80 ct"
       }
     },
     {
@@ -2399,13 +2414,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#rg-bezel",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#rg-bezel",
       "example": "Stone L/Ø (mm) = 8.0 · Stone W (mm) = 6.0 · Bezel Height (mm) = 2.5 · Strip Thick (mm) = 0.6 · Alloy Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-rg-bezel.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Round stone 8 mm, strip thickness 0.4 mm",
         "expected": "26.389378 mm strip length",
         "displayed": null
+      },
+      "default_result_observation": [
+        "22.10 mm",
+        "Required Blank Strip Length",
+        "23.99 mm (includes +π·t = +1.88 mm bending allowance)",
+        "Strip Dimensions",
+        "23.99 × 2.50 × 0.60 mm",
+        "Estimated Bezel Strip Weight",
+        "0.561 g"
+      ],
+      "result_screenshot": "screenshots/jewelry-rg-bezel-result.webp",
+      "runtime_comparison": {
+        "inputs": "8 × 6 mm oval, 0.6 mm thick, 2.5 mm high, density 15.58 g/cm³",
+        "expected": "0.561 g",
+        "displayed": "0.561 g"
       }
     },
     {
@@ -2415,13 +2445,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-wire-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-wire-weight",
       "example": "Dim A / Ø (mm) = 1.5 · Dim B (mm) = 1.0 · Length (mm) = 100 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-wire-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Round wire 1 mm diameter and 100 mm length, density 10.49 g/cm³",
         "expected": "0.82388267 g",
         "displayed": null
+      },
+      "default_result_observation": [
+        "2.753 g (1.770 dwt)",
+        "Cross-Section Area (Round)",
+        "1.767 mm²",
+        "Length",
+        "100.0 mm (3.94 in)",
+        "Metal Volume",
+        "0.1767 cm³"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-wire-weight-result.webp",
+      "runtime_comparison": {
+        "inputs": "Circular wire 1.50 mm diameter, 100 mm long, density 15.58 g/cm³",
+        "expected": "2.753 g",
+        "displayed": "2.753 g"
       }
     },
     {
@@ -2431,14 +2476,15 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-wire-gauge",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-wire-gauge",
       "example": "Wire Dimension (selected unit) = 18",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-wire-gauge.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "AWG 20",
         "expected": "0.81182097 mm nominal diameter",
         "displayed": null
-      }
+      },
+      "result_screenshot": "screenshots/jewelry-mf-wire-gauge-result.webp"
     },
     {
       "id": "mf_sheet_weight",
@@ -2447,13 +2493,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-sheet-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-sheet-weight",
       "example": "Length (mm) = 50 · Width (mm) = 20 · Thick (mm) = 1.0 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-sheet-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Sheet 20 × 10 × 1 mm, density 10.49 g/cm³",
         "expected": "2.098 g",
         "displayed": null
+      },
+      "default_result_observation": [
+        "15.580 g (10.02 dwt)",
+        "Sheet Weight",
+        "15.580 g (0.5009 ozt)",
+        "Area (one side)",
+        "10.00 cm²",
+        "Volume",
+        "1.0000 cm³"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-sheet-weight-result.webp",
+      "runtime_comparison": {
+        "inputs": "50 × 20 × 1.0 mm, density 15.58 g/cm³",
+        "expected": "15.580 g",
+        "displayed": "15.580 g"
       }
     },
     {
@@ -2463,13 +2524,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-tube-weight",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-tube-weight",
       "example": "Outer Ø (mm) = 4.0 · Wall (mm) = 0.5 · Length (mm) = 100 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-tube-weight.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Outer diameter 8 mm, wall 1 mm, length 20 mm, density 10.49 g/cm³",
         "expected": "4.613743 g",
         "displayed": null
+      },
+      "default_result_observation": [
+        "8.566 g (5.508 dwt)",
+        "Inner Diameter (ID)",
+        "3.00 mm",
+        "Annular Wall Area",
+        "5.498 mm²",
+        "Metal Volume",
+        "0.5498 cm³"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-tube-weight-result.webp",
+      "runtime_comparison": {
+        "inputs": "4.0 mm outer diameter, 0.5 mm wall, length 100 mm, density 15.58 g/cm³",
+        "expected": "8.566 g",
+        "displayed": "8.566 g"
       }
     },
     {
@@ -2479,13 +2555,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-wax-to-metal",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-wax-to-metal",
       "example": "Wax/Resin (g) = 1.2 · Wax ρ = 0.98 · Metal ρ = 15.58 · Button (g) = 8.0",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-wax-to-metal.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "2 g wax, densities 0.95 and 15 g/cm³, plus 8 g reserve",
         "expected": "39.578947 g total metal charge",
         "displayed": null
+      },
+      "default_result_observation": [
+        "19.08 g (ratio ×15.90)",
+        "Casting Button Reserve (user-defined)",
+        "+8.00 g",
+        "Total Crucible Metal Charge",
+        "27.08 g (17.41 dwt)",
+        "Wax / Resin Volume",
+        "1.224 cm³"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-wax-to-metal-result.webp",
+      "runtime_comparison": {
+        "inputs": "1.2 g wax, wax density 0.98 g/cm³, metal density 15.58 g/cm³, 8 g reserve",
+        "expected": "27.08 g",
+        "displayed": "27.08 g"
       }
     },
     {
@@ -2495,13 +2586,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-casting-shrink",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-casting-shrink",
       "example": "Target Finished Dimension (mm) = 17.35 · Shop Measured Linear Shrinkage (%) = 2.5",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-casting-shrink.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "20 mm finished size, 2% linear shrinkage",
         "expected": "20.408163 mm master",
         "displayed": null
+      },
+      "default_result_observation": [
+        "17.350 mm",
+        "Required Pre-Shrinkage CAD / Master",
+        "17.795 mm",
+        "Applied Linear Shrinkage (user-defined)",
+        "2.50 %",
+        "Equivalent Volumetric Shrinkage",
+        "7.31 %"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-casting-shrink-result.webp",
+      "runtime_comparison": {
+        "inputs": "17.35 mm finished, 2.5% shop-measured linear shrinkage",
+        "expected": "17.795 mm",
+        "displayed": "17.795 mm"
       }
     },
     {
@@ -2511,13 +2617,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-casting-yield",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-casting-yield",
       "example": "Total Crucible Metal Charge (g) = 35.0 · Finished Castings Weight (g) = 18.5 · Recoverable Sprue + Button (g) = 15.8",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-casting-yield.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "40 g charge, 28 g castings, 10 g recoverable sprue",
         "expected": "70 % yield",
         "displayed": null
+      },
+      "default_result_observation": [
+        "52.9% Net Yield · 0.70 g Unrecovered (2.00%)",
+        "Finished Castings Yield",
+        "18.50 g (52.9%)",
+        "Recoverable Sprues & Button",
+        "15.80 g (45.1%)",
+        "Process / Polishing / Grinding Loss",
+        "0.70 g (2.00%)"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-casting-yield-result.webp",
+      "runtime_comparison": {
+        "inputs": "35.0 g charge, 18.5 g finished and 15.8 g recovered",
+        "expected": "52.9% yield; 0.70 g loss",
+        "displayed": "0.70 g"
       }
     },
     {
@@ -2527,13 +2648,28 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-metal-volume",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-metal-volume",
       "example": "Alloy Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-metal-volume.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "numerical comparison",
       "independent_example": {
         "inputs": "Mass 15 g and density 15 g/cm³",
         "expected": "1 cm³",
         "displayed": null
+      },
+      "default_result_observation": [
+        "8.000 g",
+        "Volume (cm³ / mL)",
+        "0.5135 cm³",
+        "Volume (mm³ — CAD output)",
+        "513.5 mm³",
+        "Density Used",
+        "15.58 g/cm³"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-metal-volume-result.webp",
+      "runtime_comparison": {
+        "inputs": "8.0 g metal at 15.58 g/cm³",
+        "expected": "0.5135 cm³",
+        "displayed": "0.5135 cm³"
       }
     },
     {
@@ -2543,14 +2679,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-jump-ring",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-jump-ring",
       "example": "Mandrel ID (mm) = 5.0 · Wire Ø (mm) = 1.2 · Ring Count = 50 · Density (g/cm³) = 15.58",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-jump-ring.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "10 rings, inside diameter 5 mm and wire diameter 1 mm",
         "expected": "188.49556 mm wire before cut losses",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "7.40 mm",
+        "Wire per Single Ring (Neutral Axis)",
+        "19.48 mm",
+        "Total Wire Needed (50 rings)",
+        "973.9 mm (97.4 cm)",
+        "Estimated Metal Weight",
+        "17.161 g (0.3432 g/ring)"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-jump-ring-result.webp"
     },
     {
       "id": "mf_material_cost",
@@ -2559,14 +2705,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-material-cost",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-material-cost",
       "example": "Metal (g) = 6.5 · Price/g = 68 · Loss % = 8 · Gems Cost = 320 · Findings = 25 · Labor hrs = 3.5 · Rate/hr = 65 · Overhead = 40",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-material-cost.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "5 g at USD 10/g, 10% loss allowance, USD 20 gems, USD 5 findings, 2 h at USD 30 and USD 10 overhead",
         "expected": "150 USD total cost",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "USD 25.00",
+        "Bench Labor (3.5 h × USD 65.00)",
+        "USD 227.50",
+        "Overhead / Assay / Packaging",
+        "USD 40.00",
+        "Total Landed Cost",
+        "USD 1089.86"
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-material-cost-result.webp"
     },
     {
       "id": "mf_jewelry_pricing",
@@ -2575,14 +2731,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#mf-jewelry-pricing",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#mf-jewelry-pricing",
       "example": "Total Unit Landed Cost = 450 · Wholesale Mult. = 1.5 · Retail Mult. = 2.2",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-mf-jewelry-pricing.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Cost USD 100 and wholesale multiplier 1.5",
         "expected": "150 USD wholesale",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "USD 675.00 (Markup 50.0% · Gross Margin 33.3%)",
+        "Retail Price (×2.20 over WS)",
+        "USD 1485.00 (Retailer Gross Margin 54.5%)",
+        "Direct-to-Consumer vs. Cost",
+        "Markup 230.0% · Gross Margin 69.7%",
+        "Key Distinction",
+        "100% Markup (×2.0) = 50.0% Gross Margin; never confuse Markup% with Margin%."
+      ],
+      "result_screenshot": "screenshots/jewelry-mf-jewelry-pricing-result.webp"
     },
     {
       "id": "pl_thickness_conv",
@@ -2591,14 +2757,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-thickness-conv",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-thickness-conv",
       "example": "Coating Thickness (selected unit) = 2.5",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-thickness-conv.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "0.5 µm",
         "expected": "5e-05 cm",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "2500.0",
+        "Millimeters (mm)",
+        "0.002500",
+        "Microinches (µin / millionths of an inch)",
+        "98.43",
+        "Regulatory Context (US FTC)",
+        "≥2.5 µm (≈100 µin): Meets US FTC minimum thickness for Heavy Gold Electroplate / Vermeil (if ≥10K over sterling)."
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-thickness-conv-result.webp"
     },
     {
       "id": "pl_metal_qty",
@@ -2607,14 +2783,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-metal-qty",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-metal-qty",
       "example": "Surface Area (cm²) = 10.0 · Target Coating Thickness (µm) = 0.5 · Plating Metal Density (g/cm³) = 12.41",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-metal-qty.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Area 10 cm², thickness 0.5 µm, density 12.41 g/cm³",
         "expected": "0.006205 g deposited",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "6.2 mg @ 0.50 µm",
+        "Theoretical Deposited Metal Mass",
+        "6.205 mg (0.00621 g)",
+        "Deposited Film Volume",
+        "0.5000 mm³",
+        "Coverage Rate",
+        "0.621 mg/cm²"
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-metal-qty-result.webp"
     },
     {
       "id": "pl_surface_area",
@@ -2623,14 +2809,24 @@
       "documentation": "JEWELRY_CALCULATORS.md#pl-surface-area",
       "formula": "SCIENTIFIC_FORMULA_REFERENCE.md#pl-surface-area",
       "example": "Dim 1 (mm) = 17.35 · Dim 2 (mm) = 4.0 · Dim 3 (mm) = 1.8 · Complexity × = 1.2",
-      "screenshot": null,
+      "screenshot": "screenshots/jewelry-pl-surface-area.webp",
       "video": "pending",
-      "runtime": "unverified",
+      "runtime": "default result panel visible",
       "independent_example": {
         "inputs": "Sphere diameter 10 mm, complexity 1",
         "expected": "3.1415927 cm² ideal surface area",
         "displayed": null
-      }
+      },
+      "default_result_observation": [
+        "8.37 cm²",
+        "Electroplating Area (dm²)",
+        "0.0837 dm² (1 dm² = 100 cm²)",
+        "Surface Area (mm²)",
+        "837.4 mm²",
+        "Applied Complexity Factor",
+        "×1.20"
+      ],
+      "result_screenshot": "screenshots/jewelry-pl-surface-area-result.webp"
     },
     {
       "id": "pl_material_cost",
