@@ -55,16 +55,16 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Edited recording preview · full tutorial pending",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished",
+    "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-04.webp",
     "preview": "previews/video-04.gif",
-    "duration": 10,
+    "duration": 107.53,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:12:57.083985-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "scientific_verification": "Opened an offline guide and a testing case, reviewed report controls, and verified the generated TXT report reached the local Android share sheet without sending it.",
     "file_size": 611317
   },
   {
@@ -196,16 +196,16 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Edited recording preview · full tutorial pending",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished",
+    "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-12.webp",
     "preview": "previews/video-12.gif",
-    "duration": 10,
+    "duration": 74.3,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:09:11.770168-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "scientific_verification": "Independently calculated 3.36 ct and 3.528 ct at +5 percent using the oval model. Verified Build 45 displayed 3.36 ct and 3.53 ct, with the correct gram equivalents.",
     "file_size": 700639
   },
   {
@@ -219,9 +219,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 60.13,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified inverse oval examples: 3.80 mm at 1.532 ct and 5.00 mm at 3.36 ct. Both forward checks matched the original targets."
   },
   {
     "id": "14",
@@ -234,9 +237,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 66.5,
+    "resolution": "1920x1080",
+    "scientific_verification": "Independently calculated 2.862 ct for an oval cabochon and verified 2.86 ct displayed. Confirmed the double-cabochon option reports an unverified calculation method."
   },
   {
     "id": "15",

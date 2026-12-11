@@ -254,6 +254,12 @@ Estimate expected L × W × D dimensions or solve a missing axis from target car
 
 <a id="calc-parcel"></a>
 ### Melee and Parcel Calculator
+<!-- verified-youtube-inline -->
+
+- [Melee & Parcel Calculator](https://www.youtube.com/watch?v=GJeDZrWZ1IA)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.parcel` · `Parcel`
 
@@ -267,6 +273,12 @@ Calculate total carat weight across stone groups, matched pairs, or estimate sto
 
 <a id="calc-specific-gravity"></a>
 ### Specific Gravity Calculator
+<!-- verified-youtube-inline -->
+
+- [Hydrostatic Specific Gravity](https://www.youtube.com/watch?v=CoaLQjDxClk)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.specific_gravity` · `Gravity`
 
@@ -282,6 +294,12 @@ Calculate hydrostatic specific gravity (weight in air vs water) and match agains
 
 <a id="calc-birefringence"></a>
 ### Birefringence Calculator
+<!-- verified-youtube-inline -->
+
+- [Optical Science Calculators](https://www.youtube.com/watch?v=08aCi48B-gg)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.birefringence` · `Birefringence`
 
@@ -323,6 +341,12 @@ Convert ring sizes across US/Canada, UK/Australia, EU/ISO, Japan/China, and insi
 
 <a id="calc-formula"></a>
 ### Molar Mass Calculator
+<!-- verified-youtube-inline -->
+
+- [Scientific Mineralogy Tools](https://www.youtube.com/watch?v=VV6Zyk9cvIc)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.formula` · `Formula`
 
@@ -647,6 +671,12 @@ Illustrative Hue, Tone & Saturation progressions with searchable local gemstone 
 
 <a id="ref-dictionary"></a>
 ### Gem & Mineral Dictionary
+<!-- verified-youtube-inline -->
+
+- [Gem & Mineral Dictionary](https://www.youtube.com/watch?v=-yJdc3zRTcw)
+
+<!-- /verified-youtube-inline -->
+
 
 `ref.dictionary` · `Glossary`
 
@@ -770,6 +800,12 @@ Filtered historical guide to Georgian & Victorian mourning rings, hairwork, Whit
 
 <a id="history-period-assistant"></a>
 ### Jewelry Period Identification Assistant
+<!-- verified-youtube-inline -->
+
+- [Antique & Estate Jewelry Period Identification](https://www.youtube.com/watch?v=uwbOAi0gwjM)
+
+<!-- /verified-youtube-inline -->
+
 
 `history.period_assistant` · `PeriodAssistant`
 
@@ -841,6 +877,13 @@ Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 
 
 <a id="lab-examination-workbench"></a>
 ### Unified Professional Examination Workbench
+<!-- verified-youtube-inline -->
+
+- [Complete Estate Jewelry Examination](https://www.youtube.com/watch?v=9hX6oceN01Y)
+- [Backup, Restore & Data Portability](https://www.youtube.com/watch?v=tXmRv07T3Uw)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.examination_workbench` · `ExaminationWorkbench`
 
@@ -856,6 +899,13 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="lab-precious-metals"></a>
 ### Precious Metals & Alloy Calculators (15 Tools)
+<!-- verified-youtube-inline -->
+
+- [Precious Metal Purity & Melt Value](https://www.youtube.com/watch?v=URSWhB3Awig)
+- [Gold Alloy Preparation & Karat Calculations](https://www.youtube.com/watch?v=3xk9yVdKDBU)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.precious_metals` · `PreciousMetalsLab`
 
@@ -871,6 +921,12 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="lab-bracelets-bangles"></a>
 ### Bracelet & Bangle Calculators (7 Tools)
+<!-- verified-youtube-inline -->
+
+- [Tennis Bracelet Engineering](https://www.youtube.com/watch?v=tB8GBPL5Jkc)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.bracelets_bangles` · `PreciousMetalsLab` · `calc:br_bangle_weight`
 
@@ -886,6 +942,12 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="lab-necklaces-chains"></a>
 ### Necklace & Chain Calculators (8 Tools)
+<!-- verified-youtube-inline -->
+
+- [Necklace & Chain Engineering](https://www.youtube.com/watch?v=8CgmsW6Ix5g)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.necklaces_chains` · `PreciousMetalsLab` · `calc:nk_bead_strand`
 
@@ -901,6 +963,12 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="lab-earrings"></a>
 ### Earring Calculators & Matching Assistant (5 Tools)
+<!-- verified-youtube-inline -->
+
+- [Earring Engineering](https://www.youtube.com/watch?v=MlFeamwTxs4)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.earrings` · `PreciousMetalsLab` · `calc:er_diamond_stud`
 
@@ -946,6 +1014,12 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="lab-plating-surface"></a>
 ### Plating & Surface Treatment Calculators (6 Tools)
+<!-- verified-youtube-inline -->
+
+- [Jewelry Casting & Electroplating](https://www.youtube.com/watch?v=NQP486c1fhg)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.plating_surface` · `PreciousMetalsLab` · `calc:pl_thickness_conv`
 
@@ -1079,6 +1153,12 @@ Offline multi-gemstone & multi-metal examination environment combining trade des
 
 <a id="atlas-jewelry-anatomy"></a>
 ### Interactive Jewelry Anatomy (10 Zoomable Diagrams)
+<!-- verified-youtube-inline -->
+
+- [Jewelry Anatomy & Construction Atlas](https://www.youtube.com/watch?v=IF17yJVY_g0)
+
+<!-- /verified-youtube-inline -->
+
 
 `atlas.jewelry_anatomy` · `JewelryDesignAtlas` · `subtool:anatomy`
 
@@ -1148,6 +1228,12 @@ Compose structured Technical Bug, Scientific Inaccuracy, Usability Issue, or Fea
 
 <a id="ref-birthstones-traditions"></a>
 ### Birthstones, Anniversaries & Gemstone Traditions
+<!-- verified-youtube-inline -->
+
+- [Birthstones, Anniversaries & Gift Finder](https://www.youtube.com/watch?v=Are7jQ6ZL4U)
+
+<!-- /verified-youtube-inline -->
+
 
 `ref.birthstones_traditions` · `BirthstonesTraditions`
 
@@ -1249,23 +1335,3 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
-
-<!-- verified-youtube-start -->
-## Video tutorials
-
-- [Scientific Mineralogy Tools](https://www.youtube.com/watch?v=VV6Zyk9cvIc)
-- [Gem & Mineral Dictionary](https://www.youtube.com/watch?v=-yJdc3zRTcw)
-- [Hydrostatic Specific Gravity](https://www.youtube.com/watch?v=CoaLQjDxClk)
-- [Optical Science Calculators](https://www.youtube.com/watch?v=08aCi48B-gg)
-- [Melee & Parcel Calculator](https://www.youtube.com/watch?v=GJeDZrWZ1IA)
-- [Precious Metal Purity & Melt Value](https://www.youtube.com/watch?v=URSWhB3Awig)
-- [Gold Alloy Preparation & Karat Calculations](https://www.youtube.com/watch?v=3xk9yVdKDBU)
-- [Tennis Bracelet Engineering](https://www.youtube.com/watch?v=tB8GBPL5Jkc)
-- [Necklace & Chain Engineering](https://www.youtube.com/watch?v=8CgmsW6Ix5g)
-- [Earring Engineering](https://www.youtube.com/watch?v=MlFeamwTxs4)
-- [Jewelry Casting & Electroplating](https://www.youtube.com/watch?v=NQP486c1fhg)
-- [Jewelry Anatomy & Construction Atlas](https://www.youtube.com/watch?v=IF17yJVY_g0)
-- [Antique & Estate Jewelry Period Identification](https://www.youtube.com/watch?v=uwbOAi0gwjM)
-- [Birthstones, Anniversaries & Gift Finder](https://www.youtube.com/watch?v=Are7jQ6ZL4U)
-- [Complete Estate Jewelry Examination](https://www.youtube.com/watch?v=9hX6oceN01Y)
-- [Backup, Restore & Data Portability](https://www.youtube.com/watch?v=tXmRv07T3Uw)
