@@ -101,13 +101,13 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Standard review cut · regional chart owner-only |
 | 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=MlFeamwTxs4) |
 | 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=NQP486c1fhg) |
-| 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Completed primary tutorial · local owner copy |
-| 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Completed primary tutorial · local owner copy |
+| 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=IF17yJVY_g0) |
+| 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=uwbOAi0gwjM) |
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Completed primary tutorial · local owner copy |
-| 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Completed primary tutorial · local owner copy |
-| 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
-| 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
-| 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
+| 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=Are7jQ6ZL4U) |
+| 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=9hX6oceN01Y) |
+| 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
+| 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=tXmRv07T3Uw) |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
 | pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Precious Metals | Completed calculator demonstration · local owner copy |
 | pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Precious Metals | Completed calculator demonstration · local owner copy |

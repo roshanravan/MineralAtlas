@@ -636,11 +636,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "IF17yJVY_g0",
+    "publication": "Public",
     "duration": 164.14,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified eleven settings and construction queries and opened a numbered Center Gemstone hotspot in the interactive Ring Anatomy diagram."
+    "scientific_verification": "Verified eleven settings and construction queries and opened a numbered Center Gemstone hotspot in the interactive Ring Anatomy diagram.",
+    "youtube_playlist": "PLMmy4-G0hsk8",
+    "playlist_title": "MineralAtlas — Jewelry Design & History"
   },
   {
     "id": "37",
@@ -654,11 +656,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "uwbOAi0gwjM",
+    "publication": "Public",
     "duration": 129.87,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified the Edwardian and Art Deco candidate cards for two fictional examples, including supporting observations and missing evidence."
+    "scientific_verification": "Verified the Edwardian and Art Deco candidate cards for two fictional examples, including supporting observations and missing evidence.",
+    "youtube_playlist": "PLMmy4-G0hsk8",
+    "playlist_title": "MineralAtlas — Jewelry Design & History"
   },
   {
     "id": "38",
@@ -690,11 +694,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "Are7jQ6ZL4U",
+    "publication": "Public",
     "duration": 167.94,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified the three June birthstones, six anniversary associations, the Gift Finder durability selection and an actual Taurus reference card."
+    "scientific_verification": "Verified the three June birthstones, six anniversary associations, the Gift Finder durability selection and an actual Taurus reference card.",
+    "youtube_playlist": "PLMmy4-G0hsk8",
+    "playlist_title": "MineralAtlas — Jewelry Design & History"
   },
   {
     "id": "40",
@@ -708,8 +714,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "9hX6oceN01Y",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-40.webp",
     "preview": "previews/video-40.gif",
     "duration": 243.47,
@@ -717,7 +723,9 @@
     "recording_date": "2026-12-10T23:12:27.101767-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Verified fictional dimensions and the 3.800 ct total, linked an inclusion plot, documented unverified metal and condition, attached a synthetic image, and exported PDF and text.",
-    "file_size": 557794
+    "file_size": 557794,
+    "youtube_playlist": "PLLch36TIgShY",
+    "playlist_title": "MineralAtlas — Professional Examination Workbench"
   },
   {
     "id": "41",
@@ -730,9 +738,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 104.27,
+    "resolution": "1920x1080",
+    "scientific_verification": "Independently verified the 750.00 USD cost basis, 937.50 USD with 20.0% gross margin at 25% markup, and 1,125.00 USD with 33.3% gross margin at 50% markup."
   },
   {
     "id": "42",
@@ -746,11 +757,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "tXmRv07T3Uw",
+    "publication": "Public",
     "duration": 228.0,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified PDF and text report exports, restored fictional Workbench dossiers from JSON, and separately saved a one-symbol inclusion plot and exported PNG."
+    "scientific_verification": "Verified PDF and text report exports, restored fictional Workbench dossiers from JSON, and separately saved a one-symbol inclusion plot and exported PNG.",
+    "youtube_playlist": "PLLch36TIgShY",
+    "playlist_title": "MineralAtlas — Professional Examination Workbench"
   },
   {
     "id": "Preview",

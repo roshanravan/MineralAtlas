@@ -1264,3 +1264,8 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 - [Necklace & Chain Engineering](https://www.youtube.com/watch?v=8CgmsW6Ix5g)
 - [Earring Engineering](https://www.youtube.com/watch?v=MlFeamwTxs4)
 - [Jewelry Casting & Electroplating](https://www.youtube.com/watch?v=NQP486c1fhg)
+- [Jewelry Anatomy & Construction Atlas](https://www.youtube.com/watch?v=IF17yJVY_g0)
+- [Antique & Estate Jewelry Period Identification](https://www.youtube.com/watch?v=uwbOAi0gwjM)
+- [Birthstones, Anniversaries & Gift Finder](https://www.youtube.com/watch?v=Are7jQ6ZL4U)
+- [Complete Estate Jewelry Examination](https://www.youtube.com/watch?v=9hX6oceN01Y)
+- [Backup, Restore & Data Portability](https://www.youtube.com/watch?v=tXmRv07T3Uw)
