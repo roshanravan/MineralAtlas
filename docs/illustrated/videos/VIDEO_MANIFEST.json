@@ -656,6 +656,26 @@
     "file_size": 557794
   },
   {
+    "id": "40-companion",
+    "title": "Workbench: PDF and text export, JSON backup and restore",
+    "category": "Examination workbench",
+    "feature_ids": [
+      "lab.examination_workbench"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Completed tutorial · local owner copy",
+    "youtube_id": null,
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 166.97,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:12:27.101767-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "Verified PDF, plain text and JSON exports and restored three fictional dossiers on a clean Standard Edition test installation."
+  },
+  {
     "id": "41",
     "title": "Jewelry Cost, Value & Profitability",
     "category": "Examination workbench",

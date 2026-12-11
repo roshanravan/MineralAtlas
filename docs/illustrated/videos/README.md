@@ -4,6 +4,12 @@ Demonstrated version: **v1.0.0-rc4 (Build 45), Release Candidate**. Features, sc
 
 The primary series preserves the original 42 IDs. Two owner-produced entries await their URLs. Short recorded previews are listed as previews. Full tutorials and the supplementary modes have separate production status.
 
+## Completed tutorials
+
+### 40-companion · Workbench export, backup and restoration
+
+This 2:47 Standard Edition tutorial shows how to create a fictional dossier, export PDF and plain text, create a JSON backup and import it on a clean test installation. It verified the import of three fictional dossiers. The MP4 is available in the local owner pack. The full estate examination for Video 40 remains in production.
+
 ## Recorded previews
 
 ### 04 · Interactive Help & Testing Assistant
@@ -98,6 +104,7 @@ The primary series preserves the original 42 IDs. Two owner-produced entries awa
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Planned |
 | 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Edited recording preview · full tutorial pending |
+| 40-companion | [Workbench export, backup and restoration](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed tutorial · local owner copy |
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
