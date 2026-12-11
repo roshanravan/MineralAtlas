@@ -132,14 +132,14 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | br_beaded | Completed calculator demonstration · local owner copy |
 | nk_length_ref | Completed calculator demonstration · local owner copy |
 | nk_chain_weight | Completed calculator demonstration · local owner copy |
-| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Completed calculator demonstration · local owner copy |
-| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Completed calculator demonstration · local owner copy |
-| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Completed calculator demonstration · local owner copy |
-| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Completed calculator demonstration · local owner copy |
-| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Planned |
-| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Planned |
-| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Planned |
-| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Planned |
+| nk_chain_len_wt | Completed calculator demonstration · local owner copy |
+| nk_diamond_riviere | Completed calculator demonstration · local owner copy |
+| nk_graduated_layout | Completed calculator demonstration · local owner copy |
+| nk_bead_strand | Completed calculator demonstration · local owner copy |
+| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Completed calculator demonstration · local owner copy |
+| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Completed calculator demonstration · local owner copy |
+| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Completed calculator demonstration · local owner copy |
+| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Completed calculator demonstration · local owner copy |
 | er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Planned |
 | er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Planned |
 | er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Planned |
