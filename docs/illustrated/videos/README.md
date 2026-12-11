@@ -112,19 +112,19 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | pm_karat_fineness | Completed calculator demonstration · local owner copy |
 | pm_pure_content | Completed calculator demonstration · local owner copy |
 | pm_alloy_prep | Completed calculator demonstration · local owner copy |
-| pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Completed calculator demonstration · local owner copy |
-| pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Completed calculator demonstration · local owner copy |
-| pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Completed calculator demonstration · local owner copy |
-| pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Completed calculator demonstration · local owner copy |
-| pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Completed calculator demonstration · local owner copy |
-| pm_replacement | [Metal Replacement Weight Calculator](../JEWELRY_CALCULATORS.md#pm-replacement) | Completed calculator demonstration · local owner copy |
-| pm_scrap_parcel | [Scrap & Parcel Calculator](../JEWELRY_CALCULATORS.md#pm-scrap-parcel) | Completed calculator demonstration · local owner copy |
-| pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Precious Metals | Planned |
-| pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Precious Metals | Planned |
-| pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Precious Metals | Planned |
-| pm_solder_comp | [Solder Composition Calculator](../JEWELRY_CALCULATORS.md#pm-solder-comp) | Precious Metals | Planned |
-| br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Bracelets & Bangles | Planned |
-| br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Bracelets & Bangles | Planned |
+| pm_alloy_dilution | Completed calculator demonstration · local owner copy |
+| pm_alloy_enrichment | Completed calculator demonstration · local owner copy |
+| pm_mixed_karat | Completed calculator demonstration · local owner copy |
+| pm_weight_conv | Completed calculator demonstration · local owner copy |
+| pm_density_est | Completed calculator demonstration · local owner copy |
+| pm_replacement | Completed calculator demonstration · local owner copy |
+| pm_scrap_parcel | Completed calculator demonstration · local owner copy |
+| pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Completed calculator demonstration · local owner copy |
+| pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Completed calculator demonstration · local owner copy |
+| pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Completed calculator demonstration · local owner copy |
+| pm_solder_comp | [Solder Composition Calculator](../JEWELRY_CALCULATORS.md#pm-solder-comp) | Completed calculator demonstration · local owner copy |
+| br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Completed calculator demonstration · local owner copy |
+| br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Completed calculator demonstration · local owner copy |
 | br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Planned |
 | br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Planned |
 | br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Planned |

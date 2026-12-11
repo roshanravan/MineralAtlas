@@ -927,9 +927,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 30.37,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 591.22."
   },
   {
     "id": "pm_net_weight",
@@ -942,9 +945,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 25.03,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 9.550 g net metal."
   },
   {
     "id": "pm_purchase_offer",
@@ -957,9 +963,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 38.37,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 511.20 before other costs."
   },
   {
     "id": "pm_solder_comp",
@@ -972,9 +981,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 38.43,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 3.750 g fine gold in a 5.000 g 18K batch."
   },
   {
     "id": "br_size_conv",
@@ -987,9 +999,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 18.2,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.25 in finished length."
   },
   {
     "id": "br_bangle_size",
@@ -1002,9 +1017,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 28.63,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 179.4 mm inner circumference."
   },
   {
     "id": "br_bangle_weight",
