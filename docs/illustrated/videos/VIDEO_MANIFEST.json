@@ -507,7 +507,8 @@
     "publication": "Owner copy available; YouTube URL pending",
     "duration": 142.87,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified 20 g master alloy preparation, 2.857 g dilution to exact 14K, a 20 g equal-lot 16K mix, and alloy enrichment in Build 45."
+    "scientific_verification": "Verified 20 g master alloy preparation, 2.857 g dilution to exact 14K, a 20 g equal-lot 16K mix, and alloy enrichment in Build 45.",
+    "thumbnail": "thumbnails/video-30.webp"
   },
   {
     "id": "31",
@@ -525,7 +526,8 @@
     "publication": "Owner copy available; YouTube URL pending",
     "duration": 77.03,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified 48 stones and 4.80 ct for the target layout, 45 stones and 4.50 ct after widening the gap, and 42 stones and 4.20 ct after increasing diameter."
+    "scientific_verification": "Verified 48 stones and 4.80 ct for the target layout, 45 stones and 4.50 ct after widening the gap, and 42 stones and 4.20 ct after increasing diameter.",
+    "thumbnail": "thumbnails/video-31.webp"
   },
   {
     "id": "32",
@@ -538,9 +540,13 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 90.5,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified 11.25 g at 45.0 cm for a 2.5 g / 10 cm reference and included verified construction and clasp examples.",
+    "thumbnail": "thumbnails/video-32.webp"
   },
   {
     "id": "33",
@@ -569,9 +575,13 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 89.8,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified the approximately 7.04 g ideal solid hoop pair and demonstrated findings, pair totals and dimensional comparisons.",
+    "thumbnail": "thumbnails/video-34.webp"
   },
   {
     "id": "35",
@@ -584,9 +594,13 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 123.3,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified 31.58 g ideal cast metal, casting yield, 6.205 mg deposited mass and 43.6 s theoretical deposition in Build 45.",
+    "thumbnail": "thumbnails/video-35.webp"
   },
   {
     "id": "36",

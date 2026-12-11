@@ -113,7 +113,7 @@ function init({features,modes,screens,videos,docs}) {
     get('video-count').textContent=list.length+' matching tutorials and demonstrations';
     get('video-list').replaceChildren(...list.map(v=>{
       const el=card(v.id+' · '+v.title);
-      if(v.thumbnail)el.append(image(v.thumbnail,v.title+' preview'));
+      if(v.thumbnail)el.append(image(v.thumbnail,v.title+' tutorial thumbnail'));
       el.append(node('p',v.category+' · '+v.status+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
       if(v.preview)el.append(' · ',link('Recorded preview',v.preview));
       if(v.publication === 'Public' && v.youtube_id&&/^[A-Za-z0-9_-]{11}$/.test(v.youtube_id)){

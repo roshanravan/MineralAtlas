@@ -97,10 +97,10 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Planned |
+| 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Standard review cut · regional chart owner-only |
-| 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Planned |
-| 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Planned |
+| 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Completed primary tutorial · local owner copy |
+| 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Planned |
 | 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Planned |
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
