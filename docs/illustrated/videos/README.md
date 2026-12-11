@@ -83,7 +83,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Planned |
 | 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=CoaLQjDxClk) |
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
-| 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy |
+| 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=GJeDZrWZ1IA) |
 | 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Edited recording preview · full tutorial pending |
 | 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Planned |
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
@@ -94,16 +94,16 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Planned |
 | 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Edited recording preview · full tutorial pending |
 | 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Planned |
-| 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Completed primary tutorial · local owner copy |
+| 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=URSWhB3Awig) |
+| 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=3xk9yVdKDBU) |
+| 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=tB8GBPL5Jkc) |
+| 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=8CgmsW6Ix5g) |
 | 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Standard review cut · regional chart owner-only |
-| 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy |
+| 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=MlFeamwTxs4) |
+| 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=NQP486c1fhg) |
 | 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Completed primary tutorial · local owner copy |
 | 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Completed primary tutorial · local owner copy |
-| 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
+| 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Completed primary tutorial · local owner copy |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Completed primary tutorial · local owner copy |
 | 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |

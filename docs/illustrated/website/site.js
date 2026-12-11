@@ -140,6 +140,7 @@ function init({features,modes,screens,videos,docs}) {
         el.append(poster);
       } else if (v.thumbnail) el.append(image(v.thumbnail,v.title+' tutorial thumbnail'));
       el.append(node('p',v.category+' · '+(published?'Public on YouTube':v.status)+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
+      if(published && v.scientific_verification)el.append(node('p',v.scientific_verification));
       if(v.preview)el.append(' · ',link('Recorded preview',v.preview));
       if(published)el.append(' · ',link('Watch on YouTube',url));
       if(published && /^[A-Za-z0-9_-]+$/.test(v.youtube_playlist || ''))el.append(' · ',link(v.playlist_title,'https://www.youtube.com/playlist?list='+v.youtube_playlist));

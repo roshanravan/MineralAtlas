@@ -106,7 +106,7 @@
     "duration": 196.4,
     "resolution": "1920x1080",
     "scientific_verification": "Verified Standard Edition molar masses for SiO2, Al2O3, CaCO3 and FeS2, and filmed the periodic table, crystal systems and Mohs/Knoop reference.",
-    "youtube_playlist": null,
+    "youtube_playlist": "PLTc7J6wPWYXw",
     "playlist_title": "MineralAtlas — Mineralogy"
   },
   {
@@ -131,7 +131,7 @@
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Expanded ten planned dictionary results and demonstrated partial-word search and bookmarking in Standard Build 45.",
     "file_size": 980284,
-    "youtube_playlist": null,
+    "youtube_playlist": "PLTc7J6wPWYXw",
     "playlist_title": "MineralAtlas — Mineralogy"
   },
   {
@@ -269,7 +269,7 @@
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Independently calculated an uncorrected hydrostatic ratio of 4.00 and a 20 °C corrected value of 3.9928 before rounding. Verified the displayed comparison in Build 45.",
     "file_size": 1070810,
-    "youtube_playlist": null,
+    "youtube_playlist": "PLbfLDe3-V5gU",
     "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
@@ -289,7 +289,7 @@
     "duration": 167.07,
     "resolution": "1920x1080",
     "scientific_verification": "Verified birefringence, diamond and quartz critical angles, normal Fresnel reflectance, the air-to-diamond Brewster value, the Raman inverse check and wavelength conversions in Build 45.",
-    "youtube_playlist": null,
+    "youtube_playlist": "PLbfLDe3-V5gU",
     "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
@@ -304,11 +304,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "GJeDZrWZ1IA",
+    "publication": "Public",
     "duration": 93.1,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified 3 ct total for 120 stones at 0.025 ct and a count of 200 for 5.00 ct divided by 0.025 ct."
+    "scientific_verification": "Verified 3 ct total for 120 stones at 0.025 ct and a count of 200 for 5.00 ct divided by 0.025 ct.",
+    "youtube_playlist": "PLbfLDe3-V5gU",
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "19",
@@ -488,8 +490,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "URSWhB3Awig",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-29.webp",
     "preview": "previews/video-29.gif",
     "duration": 145.33,
@@ -497,7 +499,9 @@
     "recording_date": "2026-12-10T23:11:49.231387-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Verified 18K to 750 fineness, 18.750 g fine metal, USD 1,808.48 hypothetical melt value and USD 1,446.78 example offer in Build 45.",
-    "file_size": 490604
+    "file_size": 490604,
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "30",
@@ -511,12 +515,14 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "3xk9yVdKDBU",
+    "publication": "Public",
     "duration": 142.87,
     "resolution": "1920x1080",
     "scientific_verification": "Verified 20 g master alloy preparation, 2.857 g dilution to exact 14K, a 20 g equal-lot 16K mix, and alloy enrichment in Build 45.",
-    "thumbnail": "thumbnails/video-30.webp"
+    "thumbnail": "thumbnails/video-30.webp",
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "31",
@@ -530,12 +536,14 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "tB8GBPL5Jkc",
+    "publication": "Public",
     "duration": 77.03,
     "resolution": "1920x1080",
     "scientific_verification": "Verified 48 stones and 4.80 ct for the target layout, 45 stones and 4.50 ct after widening the gap, and 42 stones and 4.20 ct after increasing diameter.",
-    "thumbnail": "thumbnails/video-31.webp"
+    "thumbnail": "thumbnails/video-31.webp",
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "32",
@@ -549,12 +557,14 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "8CgmsW6Ix5g",
+    "publication": "Public",
     "duration": 90.5,
     "resolution": "1920x1080",
     "scientific_verification": "Verified 11.25 g at 45.0 cm for a 2.5 g / 10 cm reference and included verified construction and clasp examples.",
-    "thumbnail": "thumbnails/video-32.webp"
+    "thumbnail": "thumbnails/video-32.webp",
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "33",
@@ -584,12 +594,14 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "MlFeamwTxs4",
+    "publication": "Public",
     "duration": 89.8,
     "resolution": "1920x1080",
     "scientific_verification": "Verified the approximately 7.04 g ideal solid hoop pair and demonstrated findings, pair totals and dimensional comparisons.",
-    "thumbnail": "thumbnails/video-34.webp"
+    "thumbnail": "thumbnails/video-34.webp",
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "35",
@@ -603,12 +615,14 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "NQP486c1fhg",
+    "publication": "Public",
     "duration": 123.3,
     "resolution": "1920x1080",
     "scientific_verification": "Verified 31.58 g ideal cast metal, casting yield, 6.205 mg deposited mass and 43.6 s theoretical deposition in Build 45.",
-    "thumbnail": "thumbnails/video-35.webp"
+    "thumbnail": "thumbnails/video-35.webp",
+    "youtube_playlist": "PLW8YHq2QSgLM",
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
   },
   {
     "id": "36",
@@ -657,9 +671,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 178.5,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified six period searches, Georgian and early Victorian comparison, historical cuts, important houses, the vintage reference, and map layout, outline, Fit and node search."
   },
   {
     "id": "39",
