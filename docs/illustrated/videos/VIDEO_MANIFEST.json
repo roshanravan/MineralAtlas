@@ -481,16 +481,16 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Edited recording preview · full tutorial pending",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished",
+    "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-27.webp",
     "preview": "previews/video-27.gif",
-    "duration": 10,
+    "duration": 73.03,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:11:09.659325-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "scientific_verification": "Captured a fictional matched 8.0 mm pearl pair and the Standard Seven Value Factors and description workflow.",
     "file_size": 889945
   },
   {
@@ -504,9 +504,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 79.6,
+    "resolution": "1920x1080",
+    "scientific_verification": "Independently verified the 8.0 mm spherical estimate of 0.732 g and 3.66 ct, plus 53 pearls for the 18-inch strand example."
   },
   {
     "id": "29",
