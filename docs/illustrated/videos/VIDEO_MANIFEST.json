@@ -277,9 +277,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 167.07,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified birefringence, diamond and quartz critical angles, normal Fresnel reflectance, the air-to-diamond Brewster value, the Raman inverse check and wavelength conversions in Build 45."
   },
   {
     "id": "18",
