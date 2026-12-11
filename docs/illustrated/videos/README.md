@@ -80,7 +80,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 12 | [Gemstone Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) | Gemological calculators | Completed primary tutorial · local owner copy |
 | 13 | [Reverse Weight & Dimension Calculator](../REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) | Gemological calculators | Completed primary tutorial · local owner copy |
 | 14 | [Cabochon Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-cabochon) | Gemological calculators | Completed primary tutorial · local owner copy |
-| 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Planned |
+| 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Completed primary tutorial · local owner copy |
 | 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=CoaLQjDxClk) |
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
 | 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=GJeDZrWZ1IA) |

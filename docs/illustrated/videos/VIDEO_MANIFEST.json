@@ -255,9 +255,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 42.27,
+    "resolution": "1920x1080",
+    "scientific_verification": "Captured nominal oval 8 x 6 mm search, comparison controls and published-table navigation in Standard Build 45."
   },
   {
     "id": "16",
