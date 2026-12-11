@@ -101,7 +101,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Standard review cut · regional chart owner-only |
 | 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Planned |
+| 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Completed primary tutorial · local owner copy |
 | 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Planned |
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Planned |
