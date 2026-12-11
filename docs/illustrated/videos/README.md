@@ -62,6 +62,8 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 
 [Operating documentation](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
+Video 17 completed a private YouTube test. Viewing remains limited to the authorized owner.
+
 ## Complete production index
 
 | ID | Tutorial | Category | Status |
@@ -105,7 +107,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Completed primary tutorial · local owner copy |
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Completed primary tutorial · local owner copy |
-| 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Owner review cut · approved photograph chapter pending |
+| 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
