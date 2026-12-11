@@ -123,7 +123,7 @@
     "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-08.webp",
     "preview": "previews/video-08.gif",
-    "duration": 215.67000000000002,
+    "duration": 215.67,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:08:33.905582-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
@@ -484,7 +484,7 @@
     "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-29.webp",
     "preview": "previews/video-29.gif",
-    "duration": 145.32999999999998,
+    "duration": 145.33,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:11:49.231387-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
@@ -502,9 +502,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 142.87,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified 20 g master alloy preparation, 2.857 g dilution to exact 14K, a 20 g equal-lot 16K mix, and alloy enrichment in Build 45."
   },
   {
     "id": "31",
@@ -547,9 +550,10 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Standard review cut · regional chart owner-only",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner-only full workflow; no public player",
+    "scientific_verification": "Standard review footage verifies 8.37 g for the flat band and 0.80 ct for the example channel. US 7 regional conversion requires private chart access."
   },
   {
     "id": "34",

@@ -95,10 +95,10 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Edited recording preview · full tutorial pending |
 | 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Planned |
 | 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
-| 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Planned |
+| 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Planned |
 | 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Planned |
-| 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Planned |
+| 33 | [Ring Sizing & Manufacturing](../REGISTERED_FEATURE_INDEX.md#lab-rings-settings) | Jewelry engineering | Standard review cut · regional chart owner-only |
 | 34 | [Earring Engineering](../REGISTERED_FEATURE_INDEX.md#lab-earrings) | Jewelry engineering | Planned |
 | 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Planned |
 | 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Planned |
