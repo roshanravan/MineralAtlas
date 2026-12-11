@@ -394,9 +394,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 67.53,
+    "resolution": "1920x1080",
+    "scientific_verification": "Opened D–Z and clarity references, verified the lab-referral result for a fictional UV-transparent screening signal, and reviewed the instrument limitations."
   },
   {
     "id": "23",
