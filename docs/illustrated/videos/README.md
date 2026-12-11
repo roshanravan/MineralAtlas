@@ -68,7 +68,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | --- | --- | --- | --- |
 | 01 | [Introducing MineralAtlas](../README.md) | Getting started | Owner-produced |
 | 02 | [Settings, Customization & Offline Functionality](../README.md) | Getting started | Completed primary tutorial · local owner copy |
-| 03 | [Universal Tool Finder, Search & Favorites](../README.md) | Getting started | Planned |
+| 03 | [Universal Tool Finder, Search & Favorites](../README.md) | Getting started | Completed primary tutorial · local owner copy |
 | 04 | [Interactive Help & Testing Assistant](../REGISTERED_FEATURE_INDEX.md#help-center) | Getting started | Edited recording preview · full tutorial pending |
 | 05 | [Mineral Encyclopedia & Gemstone Varieties](../README.md) | Mineralogy | Private data or artwork needed for full workflow |
 | 06 | [Mineral Comparison](../REGISTERED_FEATURE_INDEX.md#calc-compare-minerals) | Mineralogy | Private data or artwork needed for full workflow |
