@@ -125,17 +125,17 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | pm_solder_comp | Completed calculator demonstration · local owner copy |
 | br_size_conv | Completed calculator demonstration · local owner copy |
 | br_bangle_size | Completed calculator demonstration · local owner copy |
-| br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Completed calculator demonstration · local owner copy |
-| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Completed calculator demonstration · local owner copy |
-| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Completed calculator demonstration · local owner copy |
-| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Completed calculator demonstration · local owner copy |
-| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Completed calculator demonstration · local owner copy |
-| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Completed calculator demonstration · local owner copy |
-| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Completed calculator demonstration · local owner copy |
-| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Planned |
-| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Planned |
-| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Planned |
-| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Planned |
+| br_bangle_weight | Completed calculator demonstration · local owner copy |
+| br_tennis | Completed calculator demonstration · local owner copy |
+| br_link | Completed calculator demonstration · local owner copy |
+| br_resize | Completed calculator demonstration · local owner copy |
+| br_beaded | Completed calculator demonstration · local owner copy |
+| nk_length_ref | Completed calculator demonstration · local owner copy |
+| nk_chain_weight | Completed calculator demonstration · local owner copy |
+| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Completed calculator demonstration · local owner copy |
+| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Completed calculator demonstration · local owner copy |
+| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Completed calculator demonstration · local owner copy |
+| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Completed calculator demonstration · local owner copy |
 | nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Planned |
 | nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Planned |
 | er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Planned |

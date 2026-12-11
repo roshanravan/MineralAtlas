@@ -1167,9 +1167,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.97,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 16.11 g at 50.0 cm."
   },
   {
     "id": "nk_diamond_riviere",
@@ -1182,9 +1185,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.53,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 404.1 mm includes a 12 mm clasp; modeled stone path 392.1 mm."
   },
   {
     "id": "nk_graduated_layout",
@@ -1197,9 +1203,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.8,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 34 gaps × 0.6 mm = 20.4 mm."
   },
   {
     "id": "nk_bead_strand",
@@ -1212,9 +1221,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 23.63,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 52 spaces × 0.4 mm = 20.8 mm."
   },
   {
     "id": "nk_multi_strand",
