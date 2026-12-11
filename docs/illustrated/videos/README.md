@@ -108,17 +108,17 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
-| pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Completed calculator demonstration · local owner copy |
-| pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Completed calculator demonstration · local owner copy |
-| pm_pure_content | [Pure Metal Content Calculator](../JEWELRY_CALCULATORS.md#pm-pure-content) | Completed calculator demonstration · local owner copy |
-| pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Completed calculator demonstration · local owner copy |
-| pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Precious Metals | Planned |
-| pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Precious Metals | Planned |
-| pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Precious Metals | Planned |
-| pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Precious Metals | Planned |
-| pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Precious Metals | Planned |
-| pm_replacement | [Metal Replacement Weight Calculator](../JEWELRY_CALCULATORS.md#pm-replacement) | Precious Metals | Planned |
-| pm_scrap_parcel | [Scrap & Parcel Calculator](../JEWELRY_CALCULATORS.md#pm-scrap-parcel) | Precious Metals | Planned |
+| pm_value | Completed calculator demonstration · local owner copy |
+| pm_karat_fineness | Completed calculator demonstration · local owner copy |
+| pm_pure_content | Completed calculator demonstration · local owner copy |
+| pm_alloy_prep | Completed calculator demonstration · local owner copy |
+| pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Completed calculator demonstration · local owner copy |
+| pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Completed calculator demonstration · local owner copy |
+| pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Completed calculator demonstration · local owner copy |
+| pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Completed calculator demonstration · local owner copy |
+| pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Completed calculator demonstration · local owner copy |
+| pm_replacement | [Metal Replacement Weight Calculator](../JEWELRY_CALCULATORS.md#pm-replacement) | Completed calculator demonstration · local owner copy |
+| pm_scrap_parcel | [Scrap & Parcel Calculator](../JEWELRY_CALCULATORS.md#pm-scrap-parcel) | Completed calculator demonstration · local owner copy |
 | pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Precious Metals | Planned |
 | pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Precious Metals | Planned |
 | pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Precious Metals | Planned |

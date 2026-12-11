@@ -801,9 +801,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 22.4,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.821 g base metal."
   },
   {
     "id": "pm_alloy_enrichment",
@@ -816,9 +819,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 29.73,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.603 g added."
   },
   {
     "id": "pm_mixed_karat",
@@ -831,9 +837,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 22.83,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10.425 g fine; 695 per thousand."
   },
   {
     "id": "pm_weight_conv",
@@ -846,9 +855,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 20.93,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 1 ozt = 20 dwt = 480 grains."
   },
   {
     "id": "pm_density_est",
@@ -861,9 +873,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 25.43,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.459 g/cm³."
   },
   {
     "id": "pm_replacement",
@@ -876,9 +891,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 22.57,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.643 g."
   },
   {
     "id": "pm_scrap_parcel",
@@ -891,9 +909,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 25.97,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 888.20."
   },
   {
     "id": "pm_refining_return",
