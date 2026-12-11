@@ -1,0 +1,1601 @@
+[
+  {
+    "id": "01",
+    "title": "Introducing MineralAtlas",
+    "category": "Getting started",
+    "feature_ids": [],
+    "documentation": "README.md",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Owner edition unverified",
+    "status": "Owner-produced",
+    "youtube_id": null,
+    "publication": "URL pending owner"
+  },
+  {
+    "id": "02",
+    "title": "Settings, Customization & Offline Functionality",
+    "category": "Getting started",
+    "feature_ids": [],
+    "documentation": "README.md",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "03",
+    "title": "Universal Tool Finder, Search & Favorites",
+    "category": "Getting started",
+    "feature_ids": [],
+    "documentation": "README.md",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "04",
+    "title": "Interactive Help & Testing Assistant",
+    "category": "Getting started",
+    "feature_ids": [
+      "help.center"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#help-center",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-04.webp",
+    "preview": "previews/video-04.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:12:57.083985-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 611317
+  },
+  {
+    "id": "05",
+    "title": "Mineral Encyclopedia & Gemstone Varieties",
+    "category": "Mineralogy",
+    "feature_ids": [],
+    "documentation": "README.md",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "06",
+    "title": "Mineral Comparison",
+    "category": "Mineralogy",
+    "feature_ids": [
+      "calc.compare_minerals"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-compare-minerals",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "07",
+    "title": "Scientific Mineralogy Tools",
+    "category": "Mineralogy",
+    "feature_ids": [
+      "calc.formula"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-formula",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "08",
+    "title": "Gem & Mineral Dictionary",
+    "category": "Mineralogy",
+    "feature_ids": [
+      "ref.dictionary"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#ref-dictionary",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-08.webp",
+    "preview": "previews/video-08.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:08:33.905582-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 980284
+  },
+  {
+    "id": "09",
+    "title": "Identifying an Unknown Ruby",
+    "category": "Identification",
+    "feature_ids": [
+      "identify.gemology"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#identify-gemology",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "10",
+    "title": "Separating Sapphire, Spinel & Topaz",
+    "category": "Identification",
+    "feature_ids": [
+      "identify.gemology"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#identify-gemology",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "11",
+    "title": "Gem Property Atlas",
+    "category": "Identification",
+    "feature_ids": [
+      "ref.gem_atlas"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#ref-gem-atlas",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "12",
+    "title": "Gemstone Weight Estimator",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.weight_estimator"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-weight-estimator",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-12.webp",
+    "preview": "previews/video-12.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:09:11.770168-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 700639
+  },
+  {
+    "id": "13",
+    "title": "Reverse Weight & Dimension Calculator",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.reverse_weight"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-reverse-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "14",
+    "title": "Cabochon Weight Estimator",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.cabochon"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-cabochon",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "15",
+    "title": "Calibrated Gemstone Sizes & Weights",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.calibrated"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-calibrated",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "16",
+    "title": "Hydrostatic Specific Gravity",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.specific_gravity"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-specific-gravity",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-16.webp",
+    "preview": "previews/video-16.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:09:50.750525-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 1070810
+  },
+  {
+    "id": "17",
+    "title": "Optical Science Calculators",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.birefringence"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-birefringence",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "18",
+    "title": "Melee & Parcel Calculator",
+    "category": "Gemological calculators",
+    "feature_ids": [
+      "calc.parcel"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#calc-parcel",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "19",
+    "title": "Fancy Color Diamond Laboratory",
+    "category": "Diamond science",
+    "feature_ids": [
+      "lab.fancy_diamond"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-19.webp",
+    "preview": "previews/video-19.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:10:29.911469-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 547641
+  },
+  {
+    "id": "20",
+    "title": "Diamond Proportions & Cut Geometry",
+    "category": "Diamond science",
+    "feature_ids": [
+      "lab.diamond_proportions"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "21",
+    "title": "Diamond Shapes & Historical Cuts",
+    "category": "Diamond science",
+    "feature_ids": [
+      "ref.cut_library"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#ref-cut-library",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Private Scientific review",
+    "status": "Private data or artwork needed for full workflow",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "22",
+    "title": "Diamond Grading, Types & Screening",
+    "category": "Diamond science",
+    "feature_ids": [
+      "lab.diamond_grading"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-diamond-grading",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "23",
+    "title": "Hue, Tone & Saturation",
+    "category": "Colored gemstones",
+    "feature_ids": [
+      "ref.color_lab"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#ref-color-lab",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "24",
+    "title": "Absorption Spectra, UV & Refractometer",
+    "category": "Colored gemstones",
+    "feature_ids": [
+      "lab.absorption_spectra"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "25",
+    "title": "Treatments, Synthetics & Geographic Origins",
+    "category": "Colored gemstones",
+    "feature_ids": [
+      "lab.treatments_synthetics"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "26",
+    "title": "Unified Inclusion Plotter",
+    "category": "Colored gemstones",
+    "feature_ids": [
+      "lab.inclusion_plotter"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "27",
+    "title": "Pearl Examination & Seven Value Factors",
+    "category": "Pearl laboratory",
+    "feature_ids": [
+      "lab.pearl.examine"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-examine",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-27.webp",
+    "preview": "previews/video-27.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:11:09.659325-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 889945
+  },
+  {
+    "id": "28",
+    "title": "Pearl Weight & Strand Calculations",
+    "category": "Pearl laboratory",
+    "feature_ids": [
+      "lab.pearl.weight"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-pearl-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "29",
+    "title": "Precious Metal Purity & Melt Value",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-precious-metals",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-29.webp",
+    "preview": "previews/video-29.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:11:49.231387-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 490604
+  },
+  {
+    "id": "30",
+    "title": "Gold Alloy Preparation & Karat Calculations",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-precious-metals",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "31",
+    "title": "Tennis Bracelet Engineering",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.bracelets_bangles"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "32",
+    "title": "Necklace & Chain Engineering",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.necklaces_chains"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "33",
+    "title": "Ring Sizing & Manufacturing",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.rings_settings"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-rings-settings",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "34",
+    "title": "Earring Engineering",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.earrings"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-earrings",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "35",
+    "title": "Jewelry Casting & Electroplating",
+    "category": "Jewelry engineering",
+    "feature_ids": [
+      "lab.plating_surface"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-plating-surface",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "36",
+    "title": "Jewelry Anatomy & Construction Atlas",
+    "category": "Jewelry history",
+    "feature_ids": [
+      "atlas.jewelry_anatomy"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "37",
+    "title": "Antique & Estate Jewelry Period Identification",
+    "category": "Jewelry history",
+    "feature_ids": [
+      "history.period_assistant"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#history-period-assistant",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "38",
+    "title": "Jewelry History & Knowledge Maps",
+    "category": "Jewelry history",
+    "feature_ids": [
+      "history.jewelry_atlas"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "39",
+    "title": "Birthstones, Anniversaries & Gift Finder",
+    "category": "Jewelry history",
+    "feature_ids": [
+      "ref.birthstones_traditions"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "40",
+    "title": "Complete Estate Jewelry Examination",
+    "category": "Examination workbench",
+    "feature_ids": [
+      "lab.examination_workbench"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Edited recording preview · full tutorial pending",
+    "youtube_id": null,
+    "publication": "Unpublished",
+    "thumbnail": "thumbnails/video-40.webp",
+    "preview": "previews/video-40.gif",
+    "duration": 10,
+    "resolution": "1920x1080",
+    "recording_date": "2026-12-10T23:12:27.101767-05:00",
+    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
+    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "file_size": 557794
+  },
+  {
+    "id": "41",
+    "title": "Jewelry Cost, Value & Profitability",
+    "category": "Examination workbench",
+    "feature_ids": [
+      "lab.examination_workbench"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "42",
+    "title": "Backup, Restore & Data Portability",
+    "category": "Examination workbench",
+    "feature_ids": [
+      "lab.examination_workbench"
+    ],
+    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "Preview",
+    "title": "MineralAtlas 10-Minute Hands-On Preview",
+    "category": "Getting started",
+    "feature_ids": [],
+    "documentation": "README.md",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Owner edition unverified",
+    "status": "Owner-produced",
+    "youtube_id": null,
+    "publication": "URL pending owner"
+  },
+  {
+    "id": "pm_value",
+    "title": "Precious Metal Value Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-value",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_karat_fineness",
+    "title": "Karat & Fineness Converter",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-karat-fineness",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_pure_content",
+    "title": "Pure Metal Content Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-pure-content",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_alloy_prep",
+    "title": "Alloy Preparation Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-prep",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_alloy_dilution",
+    "title": "Alloy Dilution Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-dilution",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_alloy_enrichment",
+    "title": "Alloy Enrichment Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-alloy-enrichment",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_mixed_karat",
+    "title": "Mixed Karat Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-mixed-karat",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_weight_conv",
+    "title": "Metal Weight Converter",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-weight-conv",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_density_est",
+    "title": "Metal Density Estimator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-density-est",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_replacement",
+    "title": "Metal Replacement Weight Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-replacement",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_scrap_parcel",
+    "title": "Scrap & Parcel Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-scrap-parcel",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_refining_return",
+    "title": "Refining Return Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-refining-return",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_net_weight",
+    "title": "Net Metal Weight Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-net-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_purchase_offer",
+    "title": "Purchase Offer Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-purchase-offer",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pm_solder_comp",
+    "title": "Solder Composition Calculator",
+    "category": "Precious Metals",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pm-solder-comp",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_size_conv",
+    "title": "Bracelet Size Converter",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-size-conv",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_bangle_size",
+    "title": "Bangle Size Calculator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-bangle-size",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_bangle_weight",
+    "title": "Bangle Metal Weight Estimator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-bangle-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_tennis",
+    "title": "Tennis Bracelet Calculator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-tennis",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_link",
+    "title": "Link Bracelet Calculator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-link",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_resize",
+    "title": "Bracelet Resizing Calculator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-resize",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "br_beaded",
+    "title": "Beaded Bracelet Calculator",
+    "category": "Bracelets & Bangles",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#br-beaded",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_length_ref",
+    "title": "Necklace Length Reference & Converter",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-length-ref",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_chain_weight",
+    "title": "Chain Weight Estimator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-chain-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_chain_len_wt",
+    "title": "Chain Length & Weight Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-chain-len-wt",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_diamond_riviere",
+    "title": "Diamond Necklace / Rivière Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-diamond-riviere",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_graduated_layout",
+    "title": "Graduated Gemstone Layout Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-graduated-layout",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_bead_strand",
+    "title": "Bead Strand Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-bead-strand",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_multi_strand",
+    "title": "Multi-Strand Necklace Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-multi-strand",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "nk_resize",
+    "title": "Necklace Resizing Calculator",
+    "category": "Necklaces & Chains",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#nk-resize",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "er_diamond_stud",
+    "title": "Diamond Stud Calculator",
+    "category": "Earrings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#er-diamond-stud",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "er_hoop_weight",
+    "title": "Hoop Earring Weight Calculator",
+    "category": "Earrings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#er-hoop-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "er_inside_out_hoop",
+    "title": "Inside-Out Hoop Calculator",
+    "category": "Earrings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#er-inside-out-hoop",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "er_pair_calc",
+    "title": "Earring Pair Calculator",
+    "category": "Earrings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#er-pair-calc",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "er_matching_assist",
+    "title": "Earring Matching Assistant",
+    "category": "Earrings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#er-matching-assist",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_band_weight",
+    "title": "Ring Band Weight Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-band-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_resize",
+    "title": "Ring Resizing Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-resize",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_eternity",
+    "title": "Eternity Band Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-eternity",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_half_eternity",
+    "title": "Half-Eternity Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-half-eternity",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_halo",
+    "title": "Halo Stone Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-halo",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_pave",
+    "title": "Pavé Stone Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-pave",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_channel",
+    "title": "Channel Setting Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-channel",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "rg_bezel",
+    "title": "Bezel Metal Calculator",
+    "category": "Rings & Settings",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#rg-bezel",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_wire_weight",
+    "title": "Wire Weight Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-wire-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_wire_gauge",
+    "title": "Wire Gauge Converter",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-wire-gauge",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_sheet_weight",
+    "title": "Sheet Metal Weight Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-sheet-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_tube_weight",
+    "title": "Metal Tube Weight Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-tube-weight",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_wax_to_metal",
+    "title": "Wax-to-Metal Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-wax-to-metal",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_casting_shrink",
+    "title": "Casting Shrinkage Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-casting-shrink",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_casting_yield",
+    "title": "Casting Yield Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-casting-yield",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_metal_volume",
+    "title": "Metal Volume Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-metal-volume",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_jump_ring",
+    "title": "Jump Ring Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-jump-ring",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_material_cost",
+    "title": "Material Cost Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-material-cost",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "mf_jewelry_pricing",
+    "title": "Jewelry Pricing Calculator",
+    "category": "Manufacturing",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#mf-jewelry-pricing",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_thickness_conv",
+    "title": "Coating Thickness Converter",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-thickness-conv",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_metal_qty",
+    "title": "Plating Metal Quantity Estimator",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-metal-qty",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_surface_area",
+    "title": "Surface Area Estimator",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-surface-area",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_material_cost",
+    "title": "Theoretical Plating Material Cost Calculator",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-material-cost",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_current_density",
+    "title": "Electroplating Current Density Calculator",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-current-density",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  },
+  {
+    "id": "pl_deposition_time",
+    "title": "Theoretical Electroplating Deposition Time Calculator",
+    "category": "Plating & Surface Treatments",
+    "feature_ids": [
+      "lab.precious_metals"
+    ],
+    "documentation": "JEWELRY_CALCULATORS.md#pl-deposition-time",
+    "version": "1.0.0-rc4",
+    "build": 45,
+    "edition": "Standard",
+    "status": "Planned",
+    "youtube_id": null,
+    "publication": "Unpublished"
+  }
+]

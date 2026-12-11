@@ -1,0 +1,59 @@
+"""Build the public Pages bundle from the documentation manifests."""
+from pathlib import Path
+from PIL import Image
+import argparse,json,re,shutil
+p=argparse.ArgumentParser()
+p.add_argument('repo',type=Path)
+p.add_argument('output',type=Path)
+a=p.parse_args()
+docs=a.repo/'docs/illustrated'
+site=docs/'website'
+out=a.output
+out.mkdir(parents=True,exist_ok=True)
+for n in ('index.html','site.css','site.js'):
+ shutil.copyfile(site/n,out/n)
+for sub in ('assets/screens','assets/thumbs','thumbnails','previews'):
+ (out/sub).mkdir(parents=True,exist_ok=True)
+shutil.copyfile(docs/'mineralatlas-logo.png',out/'assets/logo.png')
+shutil.copyfile(docs/'videos/social-preview.png',out/'assets/social-preview.png')
+coverage=json.loads((docs/'feature-coverage.json').read_text(encoding='utf8'))
+screens=json.loads((docs/'screenshots/manifest.json').read_text(encoding='utf8'))
+videos=json.loads((docs/'videos/VIDEO_MANIFEST.json').read_text(encoding='utf8'))
+manual=(docs/'JEWELRY_CALCULATORS.md').read_text(encoding='utf8')
+for m in coverage['calculation_modes']:
+ anchor=m['id'].replace('_','-')
+ detail=manual.split('<a id="'+anchor+'"></a>',1)[1].split('<a id=',1)[0]
+ for key,label in [('inputs','Inputs and controls'),('outputs','Outputs')]:
+  found=re.search(r'\*\*'+label+r':\*\*\s*(.+)',detail)
+  m[key]=found[1] if found else ''
+ if m.get('independent_example'):
+  m['independent_example'].pop('displayed',None)
+for s in screens:
+ name=s['image']
+ if s['edition']!='Standard' or s['build']!=45 or not re.fullmatch('[a-z-]+[.]webp',name):
+  raise RuntimeError('Unapproved gallery record')
+ p=docs/'screenshots'/name
+ shutil.copyfile(p,out/'assets/screens'/name)
+ with Image.open(p) as im:
+  im.thumbnail((95,211))
+  im.save(out/'assets/thumbs'/name,format='WEBP',quality=76)
+for v in videos:
+ for key in ('thumbnail','preview'):
+  if not v.get(key): continue
+  directory='thumbnails' if key=='thumbnail' else 'previews'
+  if not re.fullmatch(directory+r'/video-\d\d\.(webp|gif)',v[key]):
+   raise RuntimeError('Unapproved video asset path')
+  shutil.copyfile(docs/'videos'/v[key],out/v[key])
+base='https://github.com/roshanravan/MineralAtlas/blob/main/'
+links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manual','docs/illustrated/README.md'),
+ ('Feature catalog','docs/FEATURE_CATALOG.md'),('Operating instructions','docs/illustrated/OPERATING_INSTRUCTIONS.md'),
+ ('Scientific formulas','docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md'),('Practical examples','docs/PRACTICAL_EXAMPLES.md'),
+ ('Workspaces and scientific tools','docs/illustrated/REGISTERED_FEATURE_INDEX.md'),
+ ('Examination Workbench','docs/illustrated/REGISTERED_FEATURE_INDEX.md#lab-examination-workbench'),
+ ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('License','LICENSE')]
+revision='529d6f1c41c4d80a13b1902ae44592e7fb2e7568'
+docs_links=[[name,(base if (a.repo/path.split('#')[0]).exists() else base.replace('/main/','/'+revision+'/'))+path] for name,path in links]
+payload={'features':coverage['features'],'modes':coverage['calculation_modes'],'screens':screens,'videos':videos,'docs':docs_links}
+(out/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+(out/'.nojekyll').touch()
+print(f"{len(payload['features'])} features, {len(payload['modes'])} calculation modes, {len(screens)} screenshots, {len(videos)} video entries")
