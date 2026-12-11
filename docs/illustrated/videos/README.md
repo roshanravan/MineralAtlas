@@ -70,7 +70,7 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | 04 | [Interactive Help & Testing Assistant](../REGISTERED_FEATURE_INDEX.md#help-center) | Getting started | Edited recording preview · full tutorial pending |
 | 05 | [Mineral Encyclopedia & Gemstone Varieties](../README.md) | Mineralogy | Private data or artwork needed for full workflow |
 | 06 | [Mineral Comparison](../REGISTERED_FEATURE_INDEX.md#calc-compare-minerals) | Mineralogy | Private data or artwork needed for full workflow |
-| 07 | [Scientific Mineralogy Tools](../REGISTERED_FEATURE_INDEX.md#calc-formula) | Mineralogy | Planned |
+| 07 | [Scientific Mineralogy Tools](../REGISTERED_FEATURE_INDEX.md#calc-formula) | Completed primary tutorial · local owner copy |
 | 08 | [Gem & Mineral Dictionary](../REGISTERED_FEATURE_INDEX.md#ref-dictionary) | Mineralogy | Edited recording preview · full tutorial pending |
 | 09 | [Identifying an Unknown Ruby](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 10 | [Separating Sapphire, Spinel & Topaz](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
@@ -81,7 +81,7 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Planned |
 | 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Edited recording preview · full tutorial pending |
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Planned |
-| 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Planned |
+| 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Completed primary tutorial · local owner copy |
 | 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Edited recording preview · full tutorial pending |
 | 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Planned |
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
@@ -119,19 +119,19 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | pm_density_est | Completed calculator demonstration · local owner copy |
 | pm_replacement | Completed calculator demonstration · local owner copy |
 | pm_scrap_parcel | Completed calculator demonstration · local owner copy |
-| pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Completed calculator demonstration · local owner copy |
-| pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Completed calculator demonstration · local owner copy |
-| pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Completed calculator demonstration · local owner copy |
-| pm_solder_comp | [Solder Composition Calculator](../JEWELRY_CALCULATORS.md#pm-solder-comp) | Completed calculator demonstration · local owner copy |
-| br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Completed calculator demonstration · local owner copy |
-| br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Completed calculator demonstration · local owner copy |
-| br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Planned |
-| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Planned |
-| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Planned |
-| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Planned |
-| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Bracelets & Bangles | Planned |
-| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Necklaces & Chains | Planned |
-| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Necklaces & Chains | Planned |
+| pm_refining_return | Completed calculator demonstration · local owner copy |
+| pm_net_weight | Completed calculator demonstration · local owner copy |
+| pm_purchase_offer | Completed calculator demonstration · local owner copy |
+| pm_solder_comp | Completed calculator demonstration · local owner copy |
+| br_size_conv | Completed calculator demonstration · local owner copy |
+| br_bangle_size | Completed calculator demonstration · local owner copy |
+| br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Completed calculator demonstration · local owner copy |
+| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Completed calculator demonstration · local owner copy |
+| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Completed calculator demonstration · local owner copy |
+| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Completed calculator demonstration · local owner copy |
+| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Completed calculator demonstration · local owner copy |
+| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Completed calculator demonstration · local owner copy |
+| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Completed calculator demonstration · local owner copy |
 | nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Planned |
 | nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Planned |
 | nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Planned |
