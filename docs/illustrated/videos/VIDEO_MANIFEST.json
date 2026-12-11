@@ -662,26 +662,6 @@
     "file_size": 557794
   },
   {
-    "id": "40-companion",
-    "title": "Workbench: PDF and text export, JSON backup and restore",
-    "category": "Examination workbench",
-    "feature_ids": [
-      "lab.examination_workbench"
-    ],
-    "documentation": "REGISTERED_FEATURE_INDEX.md#lab-examination-workbench",
-    "version": "1.0.0-rc4",
-    "build": 45,
-    "edition": "Standard",
-    "status": "Completed tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
-    "duration": 166.97,
-    "resolution": "1920x1080",
-    "recording_date": "2026-12-10T23:12:27.101767-05:00",
-    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "Verified PDF, plain text and JSON exports and restored three fictional dossiers on a clean Standard Edition test installation."
-  },
-  {
     "id": "41",
     "title": "Jewelry Cost, Value & Profitability",
     "category": "Examination workbench",
@@ -707,9 +687,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 228.0,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified PDF and text report exports, restored fictional Workbench dossiers from JSON, and separately saved a one-symbol inclusion plot and exported PNG."
   },
   {
     "id": "Preview",
@@ -1311,9 +1294,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 20.93,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 54 stones and 1.62 ct per pair."
   },
   {
     "id": "er_pair_calc",
@@ -1326,9 +1312,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.6,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 4.80 g metal, 1.00 ct gems and 5.00 g gross."
   },
   {
     "id": "er_matching_assist",
@@ -1341,9 +1330,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.13,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 0.04 mm depth and 0.020 ct weight differences."
   },
   {
     "id": "rg_band_weight",
@@ -1356,9 +1348,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 22.87,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 5.74 g."
   },
   {
     "id": "rg_resize",
@@ -1371,9 +1366,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.13,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.64 mm added circumference."
   },
   {
     "id": "rg_eternity",
@@ -1386,9 +1384,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 23.47,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 23 stones and 1.38 ct."
   },
   {
     "id": "rg_half_eternity",
@@ -1401,9 +1402,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 26.4,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 11 stones and 0.66 ct."
   },
   {
     "id": "rg_halo",
@@ -1416,9 +1420,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 23.37,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 18 stones and 0.18 ct."
   },
   {
     "id": "rg_pave",
@@ -1431,9 +1438,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 20.97,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 33 stones and 0.33 ct."
   },
   {
     "id": "rg_channel",
@@ -1446,9 +1456,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 23.77,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 8 stones and 0.80 ct."
   },
   {
     "id": "rg_bezel",
@@ -1461,9 +1474,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.0,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 0.561 g at 15.58 g/cm³."
   },
   {
     "id": "mf_wire_weight",
@@ -1476,9 +1492,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 20.13,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.753 g."
   },
   {
     "id": "mf_wire_gauge",
@@ -1491,9 +1510,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 26.77,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 1.024 mm for 18 AWG."
   },
   {
     "id": "mf_sheet_weight",
@@ -1506,9 +1528,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.73,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.580 g."
   },
   {
     "id": "mf_tube_weight",
@@ -1521,9 +1546,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.77,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 8.566 g."
   },
   {
     "id": "mf_wax_to_metal",
@@ -1536,9 +1564,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.43,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 27.08 g including reserve."
   },
   {
     "id": "mf_casting_shrink",
@@ -1551,9 +1582,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.0,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 17.795 mm master dimension."
   },
   {
     "id": "mf_casting_yield",
@@ -1566,9 +1600,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.13,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 52.9% finished yield and 0.70 g unrecovered."
   },
   {
     "id": "mf_metal_volume",
@@ -1581,9 +1618,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.0,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 513.5 mm³."
   },
   {
     "id": "mf_jump_ring",
@@ -1596,9 +1636,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 23.97,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 973.9 mm for 50 rings."
   },
   {
     "id": "mf_material_cost",
@@ -1611,9 +1654,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.47,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 1,089.86 landed cost."
   },
   {
     "id": "mf_jewelry_pricing",
@@ -1626,9 +1672,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.37,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 675 wholesale and USD 1,485 retail."
   },
   {
     "id": "pl_thickness_conv",
@@ -1641,9 +1690,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 20.63,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.5 µm = 0.0025 mm."
   },
   {
     "id": "pl_metal_qty",
@@ -1656,9 +1708,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 29.67,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.205 mg."
   },
   {
     "id": "pl_surface_area",
@@ -1671,9 +1726,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.23,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: ring circumference about 54.51 mm."
   },
   {
     "id": "pl_material_cost",
@@ -1686,9 +1744,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 27.07,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about USD 1.50 with allowance."
   },
   {
     "id": "pl_current_density",
@@ -1701,9 +1762,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.33,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10 cm² = 0.10 dm²."
   },
   {
     "id": "pl_deposition_time",
@@ -1716,8 +1780,11 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.43,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: approximately 43.6 seconds."
   }
 ]

@@ -6,9 +6,9 @@ The primary series preserves the original 42 IDs. Two owner-produced entries awa
 
 ## Completed tutorials
 
-### 40-companion · Workbench export, backup and restoration
+### 42 · Backup, Restore & Data Portability
 
-This 2:47 Standard Edition tutorial shows how to create a fictional dossier, export PDF and plain text, create a JSON backup and import it on a clean test installation. It verified the import of three fictional dossiers. The MP4 is available in the local owner pack. The full estate examination for Video 40 remains in production.
+Video 42 incorporates the previous Workbench backup and restore companion. It adds a separate saved inclusion plot and PNG export. The Workbench JSON restores dossier records. Plot references and attachment metadata may survive, while editable plots and attachment files require separate handling. The original footage is preserved in the local owner pack. Video 40 remains the separate estate jewelry examination.
 
 ## Recorded previews
 
@@ -104,9 +104,8 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Planned |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Planned |
 | 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Edited recording preview · full tutorial pending |
-| 40-companion | [Workbench export, backup and restoration](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed tutorial · local owner copy |
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
-| 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
+| 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Completed primary tutorial · local owner copy |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
 | pm_value | Completed calculator demonstration · local owner copy |
 | pm_karat_fineness | Completed calculator demonstration · local owner copy |
@@ -136,35 +135,35 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | nk_diamond_riviere | Completed calculator demonstration · local owner copy |
 | nk_graduated_layout | Completed calculator demonstration · local owner copy |
 | nk_bead_strand | Completed calculator demonstration · local owner copy |
-| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Completed calculator demonstration · local owner copy |
-| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Completed calculator demonstration · local owner copy |
-| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Completed calculator demonstration · local owner copy |
-| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Completed calculator demonstration · local owner copy |
-| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Planned |
-| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Planned |
-| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Planned |
-| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Rings & Settings | Planned |
-| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Rings & Settings | Planned |
-| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Rings & Settings | Planned |
-| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Rings & Settings | Planned |
-| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Planned |
-| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Planned |
-| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Planned |
-| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Planned |
-| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Planned |
-| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Planned |
-| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Manufacturing | Planned |
-| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Manufacturing | Planned |
-| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Manufacturing | Planned |
-| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Manufacturing | Planned |
-| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Manufacturing | Planned |
-| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Manufacturing | Planned |
-| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Manufacturing | Planned |
-| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Manufacturing | Planned |
-| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Manufacturing | Planned |
-| pl_thickness_conv | [Coating Thickness Converter](../JEWELRY_CALCULATORS.md#pl-thickness-conv) | Plating & Surface Treatments | Planned |
-| pl_metal_qty | [Plating Metal Quantity Estimator](../JEWELRY_CALCULATORS.md#pl-metal-qty) | Plating & Surface Treatments | Planned |
-| pl_surface_area | [Surface Area Estimator](../JEWELRY_CALCULATORS.md#pl-surface-area) | Plating & Surface Treatments | Planned |
-| pl_material_cost | [Theoretical Plating Material Cost Calculator](../JEWELRY_CALCULATORS.md#pl-material-cost) | Plating & Surface Treatments | Planned |
-| pl_current_density | [Electroplating Current Density Calculator](../JEWELRY_CALCULATORS.md#pl-current-density) | Plating & Surface Treatments | Planned |
-| pl_deposition_time | [Theoretical Electroplating Deposition Time Calculator](../JEWELRY_CALCULATORS.md#pl-deposition-time) | Plating & Surface Treatments | Planned |
+| nk_multi_strand | Completed calculator demonstration · local owner copy |
+| nk_resize | Completed calculator demonstration · local owner copy |
+| er_diamond_stud | Completed calculator demonstration · local owner copy |
+| er_hoop_weight | Completed calculator demonstration · local owner copy |
+| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Completed calculator demonstration · local owner copy |
+| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Completed calculator demonstration · local owner copy |
+| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Completed calculator demonstration · local owner copy |
+| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Completed calculator demonstration · local owner copy |
+| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Completed calculator demonstration · local owner copy |
+| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Completed calculator demonstration · local owner copy |
+| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Completed calculator demonstration · local owner copy |
+| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Completed calculator demonstration · local owner copy |
+| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Completed calculator demonstration · local owner copy |
+| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Completed calculator demonstration · local owner copy |
+| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Completed calculator demonstration · local owner copy |
+| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Completed calculator demonstration · local owner copy |
+| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Completed calculator demonstration · local owner copy |
+| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Completed calculator demonstration · local owner copy |
+| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Completed calculator demonstration · local owner copy |
+| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Completed calculator demonstration · local owner copy |
+| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Completed calculator demonstration · local owner copy |
+| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Completed calculator demonstration · local owner copy |
+| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Completed calculator demonstration · local owner copy |
+| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Completed calculator demonstration · local owner copy |
+| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Completed calculator demonstration · local owner copy |
+| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Completed calculator demonstration · local owner copy |
+| pl_thickness_conv | [Coating Thickness Converter](../JEWELRY_CALCULATORS.md#pl-thickness-conv) | Completed calculator demonstration · local owner copy |
+| pl_metal_qty | [Plating Metal Quantity Estimator](../JEWELRY_CALCULATORS.md#pl-metal-qty) | Completed calculator demonstration · local owner copy |
+| pl_surface_area | [Surface Area Estimator](../JEWELRY_CALCULATORS.md#pl-surface-area) | Completed calculator demonstration · local owner copy |
+| pl_material_cost | [Theoretical Plating Material Cost Calculator](../JEWELRY_CALCULATORS.md#pl-material-cost) | Completed calculator demonstration · local owner copy |
+| pl_current_density | [Electroplating Current Density Calculator](../JEWELRY_CALCULATORS.md#pl-current-density) | Completed calculator demonstration · local owner copy |
+| pl_deposition_time | [Theoretical Electroplating Deposition Time Calculator](../JEWELRY_CALCULATORS.md#pl-deposition-time) | Completed calculator demonstration · local owner copy |
