@@ -85,13 +85,13 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
 | 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=GJeDZrWZ1IA) |
 | 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Edited recording preview · full tutorial pending |
-| 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Planned |
+| 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Completed primary tutorial · local owner copy |
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
 | 22 | [Diamond Grading, Types & Screening](../REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) | Diamond science | Planned |
 | 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Planned |
 | 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Planned |
 | 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Planned |
-| 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Planned |
+| 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Edited recording preview · full tutorial pending |
 | 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Planned |
 | 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=URSWhB3Awig) |

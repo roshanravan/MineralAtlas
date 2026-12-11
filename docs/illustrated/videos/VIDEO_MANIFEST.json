@@ -361,9 +361,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 41.27,
+    "resolution": "1920x1080",
+    "scientific_verification": "Independently verified crown height, pavilion depth and total depth for the benchmark and shallow presets. The app displayed 61.7 percent benchmark total depth and labels the optical feedback educational."
   },
   {
     "id": "21",
@@ -451,9 +454,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 134.37,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified the symbol count after placement, Undo and Redo, and checked SVG, PDF and PNG exports. Video 42 remains the separate backup and restoration workflow."
   },
   {
     "id": "27",
