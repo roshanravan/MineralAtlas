@@ -104,6 +104,10 @@ function init({features,modes,screens,videos,docs}) {
   }
   get('calc-query').oninput=calcRender;get('calc-filter').onchange=calcRender;
   options(get('video-filter'),videos.map(v=>v.category));
+  const completedPrimary = videos.filter(v => v.status.startsWith('Completed primary tutorial')).length;
+  const completedModes = videos.filter(v => v.status.startsWith('Completed calculator demonstration')).length;
+  const publicTutorials = videos.filter(v => v.publication === 'Public' && v.youtube_id).length;
+  get('production-status').textContent = `${completedPrimary} of 41 assigned primary tutorials · ${completedModes} of 60 calculator demonstrations complete · ${publicTutorials} public YouTube videos. Full completed files are in the local owner pack.`;
   function videoRender(){
     const list=videos.filter(v=>(!get('video-filter').value||v.category===get('video-filter').value)&&matches(query('video-query'),v.title,v.category,v.id));
     get('video-count').textContent=list.length+' matching tutorials and demonstrations';
@@ -112,7 +116,7 @@ function init({features,modes,screens,videos,docs}) {
       if(v.thumbnail)el.append(image(v.thumbnail,v.title+' preview'));
       el.append(node('p',v.category+' · '+v.status+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
       if(v.preview)el.append(' · ',link('Recorded preview',v.preview));
-      if(v.youtube_id&&/^[A-Za-z0-9_-]{11}$/.test(v.youtube_id)){
+      if(v.publication === 'Public' && v.youtube_id&&/^[A-Za-z0-9_-]{11}$/.test(v.youtube_id)){
         const b=node('button','Load YouTube video');b.onclick=()=>{const player=node('iframe');player.title=v.title;player.src='https://www.youtube-nocookie.com/embed/'+v.youtube_id;player.allowFullscreen=true;b.replaceWith(player);};el.append(b);
       }
       return el;
