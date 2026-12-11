@@ -89,8 +89,8 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
 | 22 | [Diamond Grading, Types & Screening](../REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) | Diamond science | Completed primary tutorial · local owner copy |
 | 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Planned |
-| 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Planned |
-| 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Planned |
+| 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Completed primary tutorial · local owner copy |
+| 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Edited recording preview · full tutorial pending |
 | 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Planned |

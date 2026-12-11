@@ -427,9 +427,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 86.87,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified side-by-side ruby and spinel reference spectra with a 694 nm marker, benitoite UV lookup, and simulated refractometer output of 0.008 birefringence."
   },
   {
     "id": "25",
@@ -442,9 +445,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 117.53,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified a fictional ruby heat-treatment disclosure, reviewed emerald filler and synthetic references, and captured geographic context in the origin atlas."
   },
   {
     "id": "26",
