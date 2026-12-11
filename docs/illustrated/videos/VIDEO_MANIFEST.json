@@ -729,9 +729,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.07,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 639.00."
   },
   {
     "id": "pm_karat_fineness",
@@ -744,9 +747,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 21.73,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 750.00 ‰."
   },
   {
     "id": "pm_pure_content",
@@ -759,9 +765,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 25.23,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.500 g Fine."
   },
   {
     "id": "pm_alloy_prep",
@@ -774,9 +783,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed calculator demonstration · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 24.93,
+    "resolution": "1920x1080",
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.000 g Fine + 5.000 g Master Alloy."
   },
   {
     "id": "pm_alloy_dilution",

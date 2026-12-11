@@ -108,10 +108,10 @@ This 2:47 Standard Edition tutorial shows how to create a fictional dossier, exp
 | 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Planned |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
-| pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Precious Metals | Planned |
-| pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Precious Metals | Planned |
-| pm_pure_content | [Pure Metal Content Calculator](../JEWELRY_CALCULATORS.md#pm-pure-content) | Precious Metals | Planned |
-| pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Precious Metals | Planned |
+| pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Completed calculator demonstration · local owner copy |
+| pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Completed calculator demonstration · local owner copy |
+| pm_pure_content | [Pure Metal Content Calculator](../JEWELRY_CALCULATORS.md#pm-pure-content) | Completed calculator demonstration · local owner copy |
+| pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Completed calculator demonstration · local owner copy |
 | pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Precious Metals | Planned |
 | pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Precious Metals | Planned |
 | pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Precious Metals | Planned |
