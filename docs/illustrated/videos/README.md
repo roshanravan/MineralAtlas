@@ -84,11 +84,11 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=CoaLQjDxClk) |
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
 | 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=GJeDZrWZ1IA) |
-| 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Edited recording preview · full tutorial pending |
+| 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Completed primary tutorial · local owner copy |
 | 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Completed primary tutorial · local owner copy |
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
 | 22 | [Diamond Grading, Types & Screening](../REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) | Diamond science | Completed primary tutorial · local owner copy |
-| 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Planned |
+| 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Completed primary tutorial · local owner copy |
 | 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Completed primary tutorial · local owner copy |

@@ -338,16 +338,16 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Edited recording preview · full tutorial pending",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished",
+    "publication": "Owner copy available; YouTube URL pending",
     "thumbnail": "thumbnails/video-19.webp",
     "preview": "previews/video-19.gif",
-    "duration": 10,
+    "duration": 67.3,
     "resolution": "1920x1080",
     "recording_date": "2026-12-10T23:10:29.911469-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "See operating instructions and runtime evidence. Preview workflow is incomplete.",
+    "scientific_verification": "Captured the Standard hue builder, verified Hope and Blue Heart preset labels and swap, and documented Standard Edition study-data limits.",
     "file_size": 547641
   },
   {
@@ -412,9 +412,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 70.1,
+    "resolution": "1920x1080",
+    "scientific_verification": "Verified two pinned faceted examples, the Dark tone and Vivid saturation controls, and a ruby search in Standard Edition foundation contexts."
   },
   {
     "id": "24",
