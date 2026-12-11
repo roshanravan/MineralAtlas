@@ -1249,3 +1249,11 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
+
+<!-- verified-youtube-start -->
+## Video tutorials
+
+- [Scientific Mineralogy Tools](https://www.youtube.com/watch?v=VV6Zyk9cvIc)
+- [Gem & Mineral Dictionary](https://www.youtube.com/watch?v=-yJdc3zRTcw)
+- [Hydrostatic Specific Gravity](https://www.youtube.com/watch?v=CoaLQjDxClk)
+- [Optical Science Calculators](https://www.youtube.com/watch?v=08aCi48B-gg)

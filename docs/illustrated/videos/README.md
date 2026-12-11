@@ -62,8 +62,6 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 
 [Operating documentation](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
-Video 17 completed a private YouTube test. Viewing remains limited to the authorized owner.
-
 ## Complete production index
 
 | ID | Tutorial | Category | Status |
@@ -74,8 +72,8 @@ Video 17 completed a private YouTube test. Viewing remains limited to the author
 | 04 | [Interactive Help & Testing Assistant](../REGISTERED_FEATURE_INDEX.md#help-center) | Getting started | Edited recording preview · full tutorial pending |
 | 05 | [Mineral Encyclopedia & Gemstone Varieties](../README.md) | Mineralogy | Private data or artwork needed for full workflow |
 | 06 | [Mineral Comparison](../REGISTERED_FEATURE_INDEX.md#calc-compare-minerals) | Mineralogy | Private data or artwork needed for full workflow |
-| 07 | [Scientific Mineralogy Tools](../REGISTERED_FEATURE_INDEX.md#calc-formula) | Mineralogy | Completed primary tutorial · local owner copy |
-| 08 | [Gem & Mineral Dictionary](../REGISTERED_FEATURE_INDEX.md#ref-dictionary) | Mineralogy | Completed primary tutorial · local owner copy |
+| 07 | [Scientific Mineralogy Tools](../REGISTERED_FEATURE_INDEX.md#calc-formula) | Mineralogy | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=VV6Zyk9cvIc) |
+| 08 | [Gem & Mineral Dictionary](../REGISTERED_FEATURE_INDEX.md#ref-dictionary) | Mineralogy | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=-yJdc3zRTcw) |
 | 09 | [Identifying an Unknown Ruby](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 10 | [Separating Sapphire, Spinel & Topaz](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 11 | [Gem Property Atlas](../REGISTERED_FEATURE_INDEX.md#ref-gem-atlas) | Identification | Private data or artwork needed for full workflow |
@@ -83,8 +81,8 @@ Video 17 completed a private YouTube test. Viewing remains limited to the author
 | 13 | [Reverse Weight & Dimension Calculator](../REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) | Gemological calculators | Planned |
 | 14 | [Cabochon Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-cabochon) | Gemological calculators | Planned |
 | 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Planned |
-| 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy |
-| 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy |
+| 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=CoaLQjDxClk) |
+| 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
 | 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy |
 | 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Edited recording preview · full tutorial pending |
 | 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Planned |

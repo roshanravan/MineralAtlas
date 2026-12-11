@@ -101,11 +101,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "VV6Zyk9cvIc",
+    "publication": "Public",
     "duration": 196.4,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified Standard Edition molar masses for SiO2, Al2O3, CaCO3 and FeS2, and filmed the periodic table, crystal systems and Mohs/Knoop reference."
+    "scientific_verification": "Verified Standard Edition molar masses for SiO2, Al2O3, CaCO3 and FeS2, and filmed the periodic table, crystal systems and Mohs/Knoop reference.",
+    "youtube_playlist": null,
+    "playlist_title": "MineralAtlas — Mineralogy"
   },
   {
     "id": "08",
@@ -119,8 +121,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "-yJdc3zRTcw",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-08.webp",
     "preview": "previews/video-08.gif",
     "duration": 215.67,
@@ -128,7 +130,9 @@
     "recording_date": "2026-12-10T23:08:33.905582-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Expanded ten planned dictionary results and demonstrated partial-word search and bookmarking in Standard Build 45.",
-    "file_size": 980284
+    "file_size": 980284,
+    "youtube_playlist": null,
+    "playlist_title": "MineralAtlas — Mineralogy"
   },
   {
     "id": "09",
@@ -255,8 +259,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "CoaLQjDxClk",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-16.webp",
     "preview": "previews/video-16.gif",
     "duration": 63.8,
@@ -264,7 +268,9 @@
     "recording_date": "2026-12-10T23:09:50.750525-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Independently calculated an uncorrected hydrostatic ratio of 4.00 and a 20 °C corrected value of 3.9928 before rounding. Verified the displayed comparison in Build 45.",
-    "file_size": 1070810
+    "file_size": 1070810,
+    "youtube_playlist": null,
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "17",
@@ -278,11 +284,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Private YouTube test verified; owner access only",
+    "youtube_id": "08aCi48B-gg",
+    "publication": "Public",
     "duration": 167.07,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified birefringence, diamond and quartz critical angles, normal Fresnel reflectance, the air-to-diamond Brewster value, the Raman inverse check and wavelength conversions in Build 45."
+    "scientific_verification": "Verified birefringence, diamond and quartz critical angles, normal Fresnel reflectance, the air-to-diamond Brewster value, the Raman inverse check and wavelength conversions in Build 45.",
+    "youtube_playlist": null,
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "18",

@@ -104,24 +104,49 @@ function init({features,modes,screens,videos,docs}) {
   }
   get('calc-query').oninput=calcRender;get('calc-filter').onchange=calcRender;
   options(get('video-filter'),videos.map(v=>v.category));
+  const tutorialWorkspace = category => ({
+    'Getting started':'Discover', 'Mineralogy':'Explore', 'Identification':'Identify',
+    'Gemological calculators':'Tools', 'Diamond science':'Gemology',
+    'Colored gemstones':'Gemology', 'Pearl laboratory':'Gemology',
+    'Examination workbench':'Gemology'
+  })[category] || 'Jewelry';
+  options(get('video-workspace'),videos.map(v=>tutorialWorkspace(v.category)));
+  options(get('video-playlist'),videos.filter(v=>v.youtube_playlist).map(v=>v.playlist_title));
   const completedPrimary = videos.filter(v => v.status.startsWith('Completed primary tutorial')).length;
   const completedModes = videos.filter(v => v.status.startsWith('Completed calculator demonstration')).length;
   const publicTutorials = videos.filter(v => v.publication === 'Public' && v.youtube_id).length;
   get('production-status').textContent = `${completedPrimary} of 41 primary tutorials complete in Standard Edition · ${completedModes} of 60 calculator demonstrations complete · ${publicTutorials} public YouTube videos. Full completed files are in the local owner pack.`;
   function videoRender(){
-    const list=videos.filter(v=>(!get('video-filter').value||v.category===get('video-filter').value)&&matches(query('video-query'),v.title,v.category,v.id));
+    const list=videos.filter(v=>(!get('video-filter').value||v.category===get('video-filter').value)&&(!get('video-workspace').value||tutorialWorkspace(v.category)===get('video-workspace').value)&&(!get('video-playlist').value||v.playlist_title===get('video-playlist').value)&&matches(query('video-query'),v.title,v.category,v.id,v.scientific_verification||''));
     get('video-count').textContent=list.length+' matching tutorials and demonstrations';
     get('video-list').replaceChildren(...list.map(v=>{
       const el=card(v.id+' · '+v.title);
-      if(v.thumbnail)el.append(image(v.thumbnail,v.title+' tutorial thumbnail'));
-      el.append(node('p',v.category+' · '+v.status+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
+      const published = v.publication === 'Public' && /^[A-Za-z0-9_-]{11}$/.test(v.youtube_id || '');
+      const url = published ? 'https://www.youtube.com/watch?v=' + v.youtube_id : '';
+      if (published) {
+        const poster = node('button');
+        poster.className = 'video-poster';
+        poster.setAttribute('aria-label', 'Play ' + v.title);
+        poster.append(image(v.thumbnail || 'https://i.ytimg.com/vi/' + v.youtube_id + '/hqdefault.jpg', v.title));
+        poster.onclick = () => {
+          const player = node('iframe');
+          player.className = 'video-player';
+          player.title = v.title;
+          player.loading = 'lazy';
+          player.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube_id;
+          player.allowFullscreen = true;
+          poster.replaceWith(player);
+        };
+        el.append(poster);
+      } else if (v.thumbnail) el.append(image(v.thumbnail,v.title+' tutorial thumbnail'));
+      el.append(node('p',v.category+' · '+(published?'Public on YouTube':v.status)+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
       if(v.preview)el.append(' · ',link('Recorded preview',v.preview));
-      if(v.publication === 'Public' && v.youtube_id&&/^[A-Za-z0-9_-]{11}$/.test(v.youtube_id)){
-        const b=node('button','Load YouTube video');b.onclick=()=>{const player=node('iframe');player.title=v.title;player.src='https://www.youtube-nocookie.com/embed/'+v.youtube_id;player.allowFullscreen=true;b.replaceWith(player);};el.append(b);
-      }
+      if(published)el.append(' · ',link('Watch on YouTube',url));
+      if(published && /^[A-Za-z0-9_-]+$/.test(v.youtube_playlist || ''))el.append(' · ',link(v.playlist_title,'https://www.youtube.com/playlist?list='+v.youtube_playlist));
       return el;
     }));
   }
+  get('video-workspace').onchange=videoRender;get('video-playlist').onchange=videoRender;
   get('video-query').oninput=videoRender;get('video-filter').onchange=videoRender;
   get('doc-links').replaceChildren(...docs.map(([title,url])=>{const a=link(title,url);a.className='card';return a;}));
   featureRender();filter();calcRender();videoRender();

@@ -29,6 +29,8 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 
 ## Video tutorials
 
+[Watch Optical Science Calculators on YouTube](https://www.youtube.com/watch?v=08aCi48B-gg)
+
 [Open the video library](docs/illustrated/videos/README.md) for recorded Standard Edition previews, the original 42-part tutorial plan and the 60 supplementary calculator entries. Owner-produced entries await their actual YouTube links.
 
 ## Documentation
