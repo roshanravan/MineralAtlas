@@ -21,9 +21,12 @@
     "version": "1.0.0-rc4",
     "build": 45,
     "edition": "Standard",
-    "status": "Planned",
+    "status": "Completed primary tutorial · local owner copy",
     "youtube_id": null,
-    "publication": "Unpublished"
+    "publication": "Owner copy available; YouTube URL pending",
+    "duration": 71.8,
+    "resolution": "1920x1080",
+    "scientific_verification": "Demonstrated four theme selections, dynamic color, Explore layout and guidance controls. Restarted Build 45 with airplane mode enabled and opened Unit Converter."
   },
   {
     "id": "03",
