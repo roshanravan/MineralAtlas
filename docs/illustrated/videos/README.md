@@ -94,7 +94,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Planned |
 | 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Edited recording preview · full tutorial pending |
 | 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Planned |
-| 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Edited recording preview · full tutorial pending |
+| 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy |
 | 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Planned |
 | 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Planned |
 | 32 | [Necklace & Chain Engineering](../REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) | Jewelry engineering | Planned |
