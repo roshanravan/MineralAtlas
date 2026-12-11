@@ -4,8 +4,8 @@ Demonstration build **v1.0.0-rc4 (Build 45)**. Full completed MP4s are in the lo
 
 | Production inventory | Count |
 | --- | ---: |
-| Assigned primary tutorials completed | 8 of 41 |
-| Assigned primary tutorials outstanding | 33 |
+| Complete Standard Edition primary tutorials | 9 of 41 |
+| Primary entries without a complete Standard Edition package | 32 |
 | Individual calculator demonstrations completed | 60 of 60 |
 | Standard Edition preview clips linked from the library | 8 |
 | Public YouTube videos verified | 0 |

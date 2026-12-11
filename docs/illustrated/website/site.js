@@ -107,7 +107,7 @@ function init({features,modes,screens,videos,docs}) {
   const completedPrimary = videos.filter(v => v.status.startsWith('Completed primary tutorial')).length;
   const completedModes = videos.filter(v => v.status.startsWith('Completed calculator demonstration')).length;
   const publicTutorials = videos.filter(v => v.publication === 'Public' && v.youtube_id).length;
-  get('production-status').textContent = `${completedPrimary} of 41 assigned primary tutorials · ${completedModes} of 60 calculator demonstrations complete · ${publicTutorials} public YouTube videos. Full completed files are in the local owner pack.`;
+  get('production-status').textContent = `${completedPrimary} of 41 primary tutorials complete in Standard Edition · ${completedModes} of 60 calculator demonstrations complete · ${publicTutorials} public YouTube videos. Full completed files are in the local owner pack.`;
   function videoRender(){
     const list=videos.filter(v=>(!get('video-filter').value||v.category===get('video-filter').value)&&matches(query('video-query'),v.title,v.category,v.id));
     get('video-count').textContent=list.length+' matching tutorials and demonstrations';
