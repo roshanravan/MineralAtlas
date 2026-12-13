@@ -152,20 +152,15 @@ class Device:
             nodes, field = self._ensure_dictionary_field()
         self.click(field)
         self.run("shell", "input", "text", query.replace(" ", "%s"))
-        time.sleep(0.45)
-        # Check whether the target result is already visible before ever touching BACK (keyevent 4),
-        # because pressing BACK while the soft keyboard is already closing can pop the screen.
-        if expected_title is not None:
-            visible = self.nodes()
-            if any(n.get("text") == expected_title and n.get("class") != "android.widget.EditText" for n in visible):
-                return
-        if "mInputShown=true" in self.run("shell", "dumpsys", "input_method"):
-            self.run("shell", "input", "keyevent", "4")
-            time.sleep(0.3)
+        # Trigger IME Search (KEYCODE_ENTER = 66) so DictionaryScreen hides the soft keyboard
+        # cleanly via LocalSoftwareKeyboardController without ever sending Android BACK (keyevent 4).
+        self.run("shell", "input", "keyevent", "66")
+        time.sleep(0.5)
 
     def definition(self, query, title, expected):
         self.enter(query, expected_title=title)
         self.click(self.text(title))
+        time.sleep(0.4)
         self.node(lambda n: expected.casefold() in n.get("text", "").casefold())
 
 

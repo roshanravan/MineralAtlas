@@ -30,9 +30,9 @@
 
 | Edition | Path | Size | SHA-256 |
 |---|---|---|---|
-| **Standard Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-standard.apk` | `16,215,299 B` (`15.46 MB`) | `22f3060df11221b19b8c3c868a50d3d74cf06411c6bb04f95cad2bfc02400d33` |
-| **Community Beta Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-community-beta.apk` | `16,215,299 B` (`15.46 MB`) | `f14b9b7b1ee1ca1aa488a15186a54d12892e6e293ced41c91d55db9bff52cf4c` |
-| **Private Scientific Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-private-scientific.apk` | `187,433,704 B` (`178.75 MB`) | `72c13fa4d6462fe9fcd752e247414bd527e277e759a3081d70f4d0ccbcf7529d` |
+| **Standard Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-standard.apk` | `21,131,024 B` (`20.15 MB`) | `0df16b60ca3e54a4961078e5fa88407f995fbf84fdff43f9d5b5052698a261cc` |
+| **Community Beta Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-community-beta.apk` | `16,215,299 B` (`15.46 MB`) | `63b607aa618cd8e108917ed3f324f0c1d2bd44d53c3c091fc5065e6beb1c47b2` |
+| **Private Scientific Edition** | `.local/releases/v1.0.0-build46/MineralAtlas-v1.0.0-build46-private-scientific.apk` | `187,433,264 B` (`178.75 MB`) | `b414cf3cb8288740a5f576e11e2b891391f483559b81e1a844be62fb07cf1eac` |
 
 - **Signing Identity:** Continuous Build 17–46 acceptance certificate `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` (`com.roshanravan.mineralatlas`). **Owner Decision Required:** Generate and back up a dedicated owner-controlled production release keystore before public distribution.
 - **Automated Verification:** `66 / 66` Python + `157 / 157` JVM (**223 / 223** passed), `:app:lintDebug` `0` errors, `0` EPS, strict edition isolation, strictly scoped optional networking permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, `usesCleartextTraffic="false"`).
