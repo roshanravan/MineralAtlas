@@ -1,5 +1,14 @@
 # Development status
 
+## v1.0.0 Official Stable Release — Standard & Full Editions (Build 49)
+
+Build 49 (`versionCode = 49`, `versionName = "1.0.0"`) publishes both the **Standard Edition** (`11.09 MiB`) and the complete **Full Edition** (`174.48 MiB` / `183.0 MB`, all `7,897` assets / `6,244` extended scientific archive resources intact) on the official GitHub Release `v1.0.0` page, signed with the permanent owner-controlled production key (`81:57:30:C6:...:8E:71:CE`).
+
+- **Edition-Aware Update Checker (`AppUpdateChecker.kt`, `app/build.gradle.kts`, `CreatorPortfolio.kt`):**
+  - Standard Edition (`standard`) matches strictly `*-standard.apk`; Full Edition (`full` and legacy `private`) matches strictly `*-full.apk`; zero cross-edition fallback; per-asset SHA-256 extraction; Obtainium regex support (`MineralAtlas-.*-standard\.apk$` and `MineralAtlas-.*-full\.apk$`).
+  - Updated `ProjectIdentity.DEVELOPMENT_STATUS = "Official Release"` and Full Edition display label `"Full Edition"`.
+- **Verification:** `66` Python + `162` JVM (**228 / 228** passed), `:app:lintDebug` (`0` errors), `0` Kotlin warnings, Build 48 → Build 49 production in-place upgrade & Airplane Mode cold-launch verified on Android 36 emulator, all 3 production APKs independently audited (`Standard = 11,633,841 B`, `Full = 182,955,403 B`, local `Community Beta = 11,633,834 B`), and temporary `.local\release-signing-v49.properties` wiped & deleted cleanly. [v1.0.0 Release notes](docs/RELEASE_1.0.0.md)
+
 ## v1.0.0 Official Stable Release (Build 48)
 
 Build 48 (`versionCode = 48`, `versionName = "1.0.0"`) is the final official `v1.0.0` release build consolidating all Android application milestones into `main` while preserving 100% of Codex's GitHub README presentation, interactive GitHub Pages website, 224 screenshots, 94 educational video packages, YouTube catalog/workflows, and illustrated operating guides.

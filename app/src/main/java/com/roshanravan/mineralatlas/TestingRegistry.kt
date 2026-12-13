@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 48
+    const val CURRENT_BUILD = 49
 
     private fun tc(
         id: String,

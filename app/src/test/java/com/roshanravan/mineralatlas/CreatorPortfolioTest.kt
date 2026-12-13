@@ -19,7 +19,7 @@ class CreatorPortfolioTest {
             "Bridging gemological science, professional experience and technological innovation.",
             ProjectIdentity.TAGLINE,
         )
-        assertEquals("Closed Beta", ProjectIdentity.DEVELOPMENT_STATUS)
+        assertEquals("Official Release", ProjectIdentity.DEVELOPMENT_STATUS)
         assertEquals(9, ProjectIdentity.professionalExpertise.size)
         assertEquals(
             listOf(
@@ -57,7 +57,7 @@ class CreatorPortfolioTest {
         val diag = formatDiagnosticDeviceInfo(info, "Google", "Pixel 9", "16", 36)
         assertTrue(diag.contains("Application: MineralAtlas"))
         assertTrue(diag.contains("Version: 0.6.0 (Build 21)"))
-        assertTrue(diag.contains("Status: Closed Beta"))
+        assertTrue(diag.contains("Status: Official Release"))
         assertTrue(diag.contains("Edition: Private Scientific Edition"))
         assertTrue(diag.contains("Scientific database revision: 2026.03"))
         assertTrue(diag.contains("Device: Google Pixel 9"))

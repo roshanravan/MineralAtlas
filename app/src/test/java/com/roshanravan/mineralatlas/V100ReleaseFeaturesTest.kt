@@ -172,31 +172,31 @@ class V100ReleaseFeaturesTest {
             tagName = "v1.0.1",
             name = "MineralAtlas v1.0.1",
             htmlUrl = "https://github.com/roshanravan/MineralAtlas/releases/tag/v1.0.1",
-            body = "Bug fixes.\nMineralAtlas-v1.0.1-standard.apk SHA-256: abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+            body = "Bug fixes.\nMineralAtlas-v1.0.1-standard.apk SHA-256: abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\nMineralAtlas-v1.0.1-full.apk SHA-256: 1111222233334444555566667777888899990000aaaabbbbccccddddeeeeffff",
             isPrerelease = false,
             isDraft = false,
             publishedAt = "2026-12-20T00:00:00Z",
             assets = listOf(
                 ReleaseAssetCandidate(
-                    name = "MineralAtlas-v1.0.1-private-scientific.apk",
-                    downloadUrl = "https://github.com/roshanravan/MineralAtlas/releases/download/v1.0.1/MineralAtlas-v1.0.1-private-scientific.apk",
-                    sizeBytes = 180_000_000L,
+                    name = "MineralAtlas-v1.0.1-full.apk",
+                    downloadUrl = "https://github.com/roshanravan/MineralAtlas/releases/download/v1.0.1/MineralAtlas-v1.0.1-full.apk",
+                    sizeBytes = 183_000_000L,
                     updatedAt = "2026-12-20T00:00:00Z",
                 ),
                 ReleaseAssetCandidate(
                     name = "MineralAtlas-v1.0.1-standard.apk",
                     downloadUrl = "https://github.com/roshanravan/MineralAtlas/releases/download/v1.0.1/MineralAtlas-v1.0.1-standard.apk",
-                    sizeBytes = 19_500_000L,
+                    sizeBytes = 11_650_000L,
                     updatedAt = "2026-12-20T00:00:00Z",
                 ),
             ),
         )
 
-        // Newer release detected for Standard Edition, strictly excluding private-scientific APK
+        // Newer release detected for Standard Edition — strictly selects *-standard.apk (never *-full.apk)
         val stdEval = AppUpdateEngine.evaluateReleases(
             releases = listOf(release),
             installedVersionName = "1.0.0",
-            installedBuildCode = 46,
+            installedBuildCode = 49,
             editionChannel = "standard",
             includePrereleases = false,
             checkedAtUtc = "2026-12-20 01:00 UTC",
@@ -205,17 +205,46 @@ class V100ReleaseFeaturesTest {
         assertEquals("MineralAtlas-v1.0.1-standard.apk", stdEval.compatibleAsset?.name)
         assertEquals("abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789", stdEval.expectedSha256)
 
-        // Private Edition never receives public APK as direct download
-        val privEval = AppUpdateEngine.evaluateReleases(
-            releases = listOf(release),
+        // Newer release detected for Full Edition (both "full" and legacy "private" channels) — strictly selects *-full.apk
+        for (ch in listOf("full", "private")) {
+            val fullEval = AppUpdateEngine.evaluateReleases(
+                releases = listOf(release),
+                installedVersionName = "1.0.0",
+                installedBuildCode = 49,
+                editionChannel = ch,
+                includePrereleases = false,
+                checkedAtUtc = "2026-12-20 01:00 UTC",
+            )
+            assertEquals(UpdateAvailabilityStatus.UpdateAvailable, fullEval.status)
+            assertEquals("MineralAtlas-v1.0.1-full.apk", fullEval.compatibleAsset?.name)
+            assertEquals("1111222233334444555566667777888899990000aaaabbbbccccddddeeeeffff", fullEval.expectedSha256)
+        }
+
+        // Full Edition NEVER falls back to Standard Edition APK if a release omits *-full.apk
+        val stdOnlyRelease = release.copy(assets = release.assets.filter { it.name.contains("standard") })
+        val fullMissing = AppUpdateEngine.evaluateReleases(
+            releases = listOf(stdOnlyRelease),
             installedVersionName = "1.0.0",
-            installedBuildCode = 46,
-            editionChannel = "private",
+            installedBuildCode = 49,
+            editionChannel = "full",
             includePrereleases = false,
             checkedAtUtc = "2026-12-20 01:00 UTC",
         )
-        assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, privEval.status)
-        assertNull(privEval.compatibleAsset)
+        assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, fullMissing.status)
+        assertNull(fullMissing.compatibleAsset)
+
+        // Standard Edition NEVER falls back to Full Edition APK if a release omits *-standard.apk
+        val fullOnlyRelease = release.copy(assets = release.assets.filter { it.name.contains("full") })
+        val stdMissing = AppUpdateEngine.evaluateReleases(
+            releases = listOf(fullOnlyRelease),
+            installedVersionName = "1.0.0",
+            installedBuildCode = 49,
+            editionChannel = "standard",
+            includePrereleases = false,
+            checkedAtUtc = "2026-12-20 01:00 UTC",
+        )
+        assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, stdMissing.status)
+        assertNull(stdMissing.compatibleAsset)
 
         // Never offers downgrade
         val noDowngrade = AppUpdateEngine.evaluateReleases(

@@ -130,7 +130,7 @@ internal enum class UpdateAvailabilityStatus(val label: String) {
     NotChecked("Not Checked Yet"),
     UpToDate("Up to Date"),
     UpdateAvailable("Update Available"),
-    PrivateManualNotice("Private Edition (Owner Update)"),
+    PrivateManualNotice("Edition Asset Pending"),
     NoPublicReleases("No Public Releases Yet"),
     OfflineOrUnavailable("Offline / Check Unavailable"),
 }
@@ -157,13 +157,25 @@ internal object AppUpdateEngine {
 
     /**
      * Pure Kotlin evaluation of GitHub Releases metadata against the installed build,
-     * edition channel, and prerelease preference.
+     * edition channel (`standard`, `full` / legacy `private`, `community-beta`), and
+     * prerelease preference.
      *
      * Guardrails:
      * - Never offers drafts or downgrades.
-     * - Never offers any Private Scientific APK asset publicly.
-     * - Clearly separates Stable vs. Prerelease and checks signing compatibility notes.
+     * - Standard Edition matches ONLY `*-standard.apk` (never `*-full.apk`).
+     * - Full Edition (`full` / legacy `private`) matches ONLY `*-full.apk` (never `*-standard.apk`).
+     * - If a release lacks a matching APK for the installed edition, never cross-installs another edition.
      */
+    fun isFullEditionChannel(editionChannel: String): Boolean =
+        editionChannel.equals("full", ignoreCase = true) ||
+            editionChannel.equals("private", ignoreCase = true)
+
+    fun displayEditionLabel(editionChannel: String): String = when {
+        isFullEditionChannel(editionChannel) -> "Full Edition"
+        editionChannel.equals("community-beta", ignoreCase = true) -> "Community Beta"
+        else -> "Standard Edition"
+    }
+
     fun evaluateReleases(
         releases: List<GitHubReleaseRecord>,
         installedVersionName: String,
@@ -208,30 +220,33 @@ internal object AppUpdateEngine {
                 publishedAt = latestRel.publishedAt,
                 releasePageUrl = latestRel.htmlUrl,
                 checkedAtUtc = checkedAtUtc,
-                signingCompatibilityNote = "Installed version is current (no downgrade offered).",
+                signingCompatibilityNote = "Installed ${displayEditionLabel(editionChannel)} is current (no downgrade offered).",
             )
         }
 
-        val isPrivate = editionChannel.equals("private", ignoreCase = true)
+        val isFull = isFullEditionChannel(editionChannel)
+        val missingCompatible = compatibleAsset == null
         val signingNote = when {
-            isPrivate ->
-                "Private Scientific Edition updates are supplied directly by the project owner; public APKs do not include private archives."
+            missingCompatible && isFull ->
+                "A newer release (${latestRel.tagName}) is published, but no Full Edition APK (*-full.apk) is attached yet. Standard Edition APKs are never offered to replace a Full Edition installation."
+            missingCompatible ->
+                "A newer release (${latestRel.tagName}) is published, but no matching ${displayEditionLabel(editionChannel)} APK was found."
             latestRel.body.contains("new release signing key", ignoreCase = true) ||
                 latestRel.body.contains("fresh install", ignoreCase = true) ->
                 "Signing notice: This release uses a dedicated production signing key—export your local backup before upgrading."
             else ->
-                "Verify release SHA-256 and package ID (com.roshanravan.mineralatlas) before installing through Android's standard installer."
+                "Matched ${displayEditionLabel(editionChannel)} asset (${compatibleAsset?.name}). Verify SHA-256 and package ID (com.roshanravan.mineralatlas) before installing."
         }
 
         return AppUpdateEvaluation(
-            status = if (isPrivate) UpdateAvailabilityStatus.PrivateManualNotice else UpdateAvailabilityStatus.UpdateAvailable,
+            status = if (missingCompatible) UpdateAvailabilityStatus.PrivateManualNotice else UpdateAvailabilityStatus.UpdateAvailable,
             installedVersion = installedVersionName,
             installedBuildCode = installedBuildCode,
             availableVersion = latestRel.tagName,
             isPrerelease = latestRel.isPrerelease,
             releaseNotes = latestRel.body.trim().take(1200),
             releasePageUrl = latestRel.htmlUrl,
-            compatibleAsset = if (isPrivate) null else compatibleAsset,
+            compatibleAsset = compatibleAsset,
             publishedAt = latestRel.publishedAt,
             expectedSha256 = sha256,
             signingCompatibilityNote = signingNote,
@@ -240,27 +255,34 @@ internal object AppUpdateEngine {
     }
 
     /**
-     * Selects only a compatible public APK asset. Strictly excludes any asset mentioning
-     * "private" or "scientific" so private assets are NEVER offered publicly.
+     * Strict edition-aware APK matcher compatible with GitHub Releases and Obtainium filename patterns:
+     * - Full Edition (`full` / legacy `private`): matches ONLY `*-full.apk` (never `*-standard.apk` or `*-community-beta.apk`).
+     * - Standard Edition (`standard`): matches ONLY `*-standard.apk` (never `*-full.apk`, `*-private*`, or `*-community-beta.apk`).
+     * - Community Beta (`community-beta`): matches `*-community-beta.apk` or `*-standard.apk` (never `*-full.apk` or `*-private*`).
      */
     fun selectCompatiblePublicAsset(
         assets: List<ReleaseAssetCandidate>,
         editionChannel: String,
     ): ReleaseAssetCandidate? {
-        if (editionChannel.equals("private", ignoreCase = true)) return null
-        val publicApks = assets.filter { a ->
-            val n = a.name.lowercase(Locale.US)
-            n.endsWith(".apk") && !n.contains("private") && !n.contains("scientific")
-        }
-        if (publicApks.isEmpty()) return null
-        return if (editionChannel.equals("community-beta", ignoreCase = true)) {
-            publicApks.firstOrNull { it.name.contains("community-beta", ignoreCase = true) }
-                ?: publicApks.firstOrNull { it.name.contains("standard", ignoreCase = true) }
-                ?: publicApks.first()
-        } else {
-            publicApks.firstOrNull { it.name.contains("standard", ignoreCase = true) }
-                ?: publicApks.firstOrNull { !it.name.contains("community-beta", ignoreCase = true) }
-                ?: publicApks.first()
+        val apkAssets = assets.filter { it.name.lowercase(Locale.US).endsWith(".apk") }
+        if (apkAssets.isEmpty()) return null
+        return when {
+            isFullEditionChannel(editionChannel) -> apkAssets.firstOrNull { a ->
+                val n = a.name.lowercase(Locale.US)
+                n.contains("-full.apk") && !n.contains("standard") && !n.contains("community-beta")
+            }
+            editionChannel.equals("community-beta", ignoreCase = true) -> {
+                val betaSafe = apkAssets.filter { a ->
+                    val n = a.name.lowercase(Locale.US)
+                    !n.contains("-full.apk") && !n.contains("private") && !n.contains("scientific")
+                }
+                betaSafe.firstOrNull { it.name.contains("community-beta", ignoreCase = true) }
+                    ?: betaSafe.firstOrNull { it.name.contains("standard", ignoreCase = true) }
+            }
+            else -> apkAssets.firstOrNull { a ->
+                val n = a.name.lowercase(Locale.US)
+                n.contains("-standard.apk") && !n.contains("-full") && !n.contains("private") && !n.contains("scientific") && !n.contains("community-beta")
+            }
         }
     }
 
@@ -495,7 +517,7 @@ internal fun AppUpdateCheckerSettingsCard() {
                 )
             }
             Text(
-                "Installed: v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE}) · Channel: ${BuildConfig.EDITION_CHANNEL} · Cert: $certPrefix",
+                "Installed: v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE}) · ${AppUpdateEngine.displayEditionLabel(BuildConfig.EDITION_CHANNEL)} · Cert: $certPrefix",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Medium,
             )

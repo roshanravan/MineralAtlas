@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0 Official Dual-Edition Release (Standard & Full) · Build 49
+
+- **Edition-Aware Update Checker & Obtainium Support (`AppUpdateChecker.kt`, `app/build.gradle.kts`, `CreatorPortfolio.kt`):**
+  - Updated `AppUpdateEngine` so Standard Edition (`standard`) matches strictly `*-standard.apk` and Full Edition (`full` / legacy `private`) matches strictly `*-full.apk`, with zero cross-edition fallback and per-asset SHA-256 matching.
+  - Published both production-signed `MineralAtlas-v1.0.0-standard.apk` (`11.09 MiB`) and complete `MineralAtlas-v1.0.0-full.apk` (`174.48 MiB` / `183.0 MB`, preserving all `7,897` assets / `6,244` extended scientific archive resources) with SHA-256 checksums on the official GitHub Release `v1.0.0` page (keeping Community Beta local only).
+  - Updated `ProjectIdentity.DEVELOPMENT_STATUS` to `"Official Release"`, bumped `versionCode = 49` (`versionName = "1.0.0"`), verified `228/228` automated tests (`0` Lint errors, `0` warnings) and Build 48 → Build 49 production in-place upgrade.
+
 ## v1.0.0 Official Stable Release · Build 48
 
 - **Diamond Price Calculator — Login to Rapaport (`DiamondPriceCalculatorEngine/ProviderClient/Store/Screen.kt`):**

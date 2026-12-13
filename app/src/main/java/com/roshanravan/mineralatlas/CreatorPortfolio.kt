@@ -22,7 +22,7 @@ internal object ProjectIdentity {
     const val TAGLINE = "Bridging gemological science, professional experience and technological innovation."
     const val SUPPORT_DESCRIPTION = "MineralAtlas is completely free and developed independently. If you find it useful, you can optionally support its ongoing development by buying the creator a coffee. Supporting is completely voluntary and does not unlock exclusive features."
     const val IDENTITY_NOTE = "Independent Scientific Software"
-    const val DEVELOPMENT_STATUS = "Closed Beta"
+    const val DEVELOPMENT_STATUS = "Official Release"
     const val GITHUB_PROFILE_URL = "https://github.com/roshanravan"
 
     val aboutMineralAtlasParagraphs = listOf(
@@ -168,7 +168,7 @@ internal fun readInstalledBuildInfo(context: Context, isPrivateEdition: Boolean,
     else if (Build.VERSION.SDK_INT >= 28) pkgInfo.longVersionCode
     else @Suppress("DEPRECATION") pkgInfo.versionCode.toLong()
     val edition = when {
-        isPrivateEdition -> "Private Scientific Edition"
+        isPrivateEdition || BuildConfig.EDITION_CHANNEL.equals("full", ignoreCase = true) -> "Full Edition"
         BuildConfig.EDITION_CHANNEL.equals("community-beta", ignoreCase = true) -> "Community Beta Edition"
         else -> "Standard Edition"
     }

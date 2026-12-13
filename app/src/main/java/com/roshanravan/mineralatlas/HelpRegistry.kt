@@ -411,6 +411,22 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 49,
+            versionName = "1.0.0",
+            headline = "MineralAtlas v1.0.0 — Standard & Full Edition Release",
+            summary = "Official stable v1.0.0 release with edition-aware GitHub Releases & Obtainium update tracking for both Standard Edition and Full Edition.",
+            highlights = listOf(
+                "Edition-Aware Update Checker: Standard Edition tracks *-standard.apk and Full Edition tracks *-full.apk independently, preventing cross-edition replacement.",
+                "Diamond Price Calculator (Login to Rapaport): streamlined 4-provider setup (Login to Rapaport [default], Manual Pricing, CSV Import, Demo Pricing) with verified Rapaport subscriber Round & Pear CSV downloads and Android Keystore encryption.",
+                "Application-Wide Responsive Layouts & Diamond-First Inclusion Plotter: zero vertical button wrapping across 85%–150% font scales and Round Brilliant 57% None-Culet side-by-side Crown & Pavilion default.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 48,
             versionName = "1.0.0",
             headline = "MineralAtlas v1.0.0 — Official Stable Release",
