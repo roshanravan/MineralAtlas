@@ -90,7 +90,10 @@ internal fun AdaptiveHeaderActionRow(
                         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Box(modifier = Modifier.wrapContentWidth(Alignment.End)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     action()
                 }
             }
@@ -321,28 +324,26 @@ internal fun computeAdaptiveTilePlan(
     val safeWord = longestWordWidthDp.coerceAtLeast(16f)
     val safeLabel = longestLabelWidthDp.coerceAtLeast(safeWord)
 
-    // 1. Prefer inline [Icon Label] multi-column tiles when full labels fit cleanly on 1 line.
     val requiredInlineTileWidth = safeLabel + inlineChromeDp
-    for (cols in clampedMax downTo 2) {
-        val needed = cols * requiredInlineTileWidth + (cols - 1) * spacingDp
-        if (availableWidthDp >= needed) {
-            return AdaptiveTilePlan(columns = cols, presentation = AdaptiveTilePresentation.InlineColumns)
-        }
-    }
-
-    // 2. Otherwise try stacked [Icon / Word-wrapped label] tiles where NO individual word can ever break.
     val requiredStackedTileWidth = max(
         minComfortableStackedWidthDp,
         max(safeWord + stackedChromeDp, safeLabel * 0.56f + stackedChromeDp),
     )
+
+    // Prefer balanced higher column counts (Inline first, then Stacked) before dropping columns,
+    // guaranteeing no individual word can ever break character-by-character.
     for (cols in clampedMax downTo 2) {
-        val needed = cols * requiredStackedTileWidth + (cols - 1) * spacingDp
-        if (availableWidthDp >= needed) {
+        val neededInline = cols * requiredInlineTileWidth + (cols - 1) * spacingDp
+        if (availableWidthDp >= neededInline) {
+            return AdaptiveTilePlan(columns = cols, presentation = AdaptiveTilePresentation.InlineColumns)
+        }
+        val neededStacked = cols * requiredStackedTileWidth + (cols - 1) * spacingDp
+        if (availableWidthDp >= neededStacked) {
             return AdaptiveTilePlan(columns = cols, presentation = AdaptiveTilePresentation.StackedColumns)
         }
     }
 
-    // 3. Narrow width or large accessibility scaling: stack cleanly as full-width horizontal tiles.
+    // Narrow width or large accessibility scaling: stack cleanly as full-width horizontal tiles.
     return AdaptiveTilePlan(columns = 1, presentation = AdaptiveTilePresentation.FullWidthList)
 }
 
@@ -573,17 +574,17 @@ private fun StackedNavTileCard(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.heightIn(min = 64.dp),
+        modifier = modifier.heightIn(min = 58.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 8.dp, vertical = 10.dp),
+                .padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            AdaptiveTileLeadingIcon(tile, 22.dp)
-            Spacer(Modifier.height(6.dp))
+            AdaptiveTileLeadingIcon(tile, 20.dp)
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = tile.label,
                 style = labelStyle,

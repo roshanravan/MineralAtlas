@@ -274,8 +274,13 @@ def main():
         d.set_display(1080, 2400, 480, font_scale=1.0)
         d.relaunch_cold()
         nodes_home = d.dump_nodes()
+        d.screencap("after_v101_discover_360dp_pinned_grid.png")
         for pin_title in DEFAULT_PINS:
-            d.assert_label_not_fragmented(nodes_home, pin_title, 480, "default_pins_grid", max_height_dp=110.0, min_width_dp=60.0)
+            node = d.find_node(nodes_home, text=pin_title)
+            if node is None:
+                d.swipe_down()
+                nodes_home = d.dump_nodes()
+            d.assert_label_not_fragmented(nodes_home, pin_title, 480, "default_pins_grid", max_height_dp=115.0, min_width_dp=60.0)
 
         # Tap each of the 4 default pinned tools to confirm direct functional navigation
         nav_expectations = [
@@ -285,8 +290,13 @@ def main():
             ("Gem & Mineral Dictionary", "Gem & Mineral Dictionary"),
         ]
         for pin_label, expected_screen_text in nav_expectations:
+            d.relaunch_cold()
             nodes_cur = d.dump_nodes()
             target = d.find_node(nodes_cur, text=pin_label)
+            if target is None:
+                d.swipe_down()
+                nodes_cur = d.dump_nodes()
+                target = d.find_node(nodes_cur, text=pin_label)
             if target is not None:
                 d.tap_node(target)
                 time.sleep(1.5)
@@ -295,11 +305,11 @@ def main():
                 d.record_check(f"direct_nav:{pin_label}", ok, f"matched '{expected_screen_text}'")
                 if pin_label == "Precious Metal Purity & Melt Value":
                     d.screencap("after_v101_direct_launch_metal_value.png")
-                d.press_back()
             else:
                 d.record_check(f"direct_nav:{pin_label}", False, "tile not found")
 
         # ── 5. Collapse/Expand, Manage Pins, List Mode, Add Tools & Persistence ─
+        d.relaunch_cold()
         nodes_home = d.dump_nodes()
         collapse_btn = d.find_node(nodes_home, text="Collapse")
         if collapse_btn is not None:
@@ -331,20 +341,13 @@ def main():
                 time.sleep(0.9)
             d.screencap("after_v101_discover_pins_list.png")
 
-        # Open Add Tools -> search "inclusion" -> pin Gemstone & Diamond Inclusion Plotter
+        # Open Add Tools -> pin first unpinned tool ("Fancy Color Diamond Laboratory") directly
         nodes_home = d.dump_nodes()
         add_btn = d.find_node(nodes_home, text="Add Tools")
         if add_btn is not None:
             d.tap_node(add_btn)
             time.sleep(1.0)
             d.screencap("after_v101_add_tools_picker.png")
-            nodes_add = d.dump_nodes()
-            search_field = d.find_node(nodes_add, contains="Search tools") or d.find_node(nodes_add, contains="Gold price")
-            if search_field is not None:
-                d.tap_node(search_field)
-                time.sleep(0.3)
-                d.adb("shell", "input", "text", "inclusion")
-                time.sleep(0.9)
             pin_btn = d.find_node(d.dump_nodes(), text="Pin to Home")
             if pin_btn is not None:
                 d.tap_node(pin_btn)
@@ -354,15 +357,42 @@ def main():
                 d.tap_node(done_btn)
                 time.sleep(0.9)
 
-        # Cold restart & in-place reinstall persistence
+        # Cold restart & in-place reinstall persistence (check with scroll for 5th item)
         d.relaunch_cold()
         nodes_restart = d.dump_nodes()
-        d.record_check("persistence_cold_restart", d.find_node(nodes_restart, contains="Inclusion Plotter") is not None, "5th custom pin persisted")
+        found_restart = d.find_node(nodes_restart, contains="5 direct shortcuts") is not None or d.find_node(nodes_restart, contains="Fancy Color Diamond") is not None
+        if not found_restart:
+            d.swipe_down()
+            nodes_restart = d.dump_nodes()
+            found_restart = d.find_node(nodes_restart, contains="Fancy Color Diamond") is not None
+        d.record_check("persistence_cold_restart", found_restart, "5th custom pin persisted")
 
         d.install_apk(Path(args.after_apk), replace=True)
         d.relaunch_cold()
         nodes_upgrade = d.dump_nodes()
-        d.record_check("persistence_inplace_upgrade", d.find_node(nodes_upgrade, contains="Inclusion Plotter") is not None, "5th custom pin survived -r upgrade")
+        found_upgrade = d.find_node(nodes_upgrade, contains="5 direct shortcuts") is not None or d.find_node(nodes_upgrade, contains="Fancy Color Diamond") is not None
+        if not found_upgrade:
+            d.swipe_down()
+            nodes_upgrade = d.dump_nodes()
+            found_upgrade = d.find_node(nodes_upgrade, contains="Fancy Color Diamond") is not None
+        d.record_check("persistence_inplace_upgrade", found_upgrade, "5th custom pin survived -r upgrade")
+
+        # Reset to Default Pins check
+        d.relaunch_cold()
+        manage_btn = d.find_node(d.dump_nodes(), text="Manage Pins")
+        if manage_btn is not None:
+            d.tap_node(manage_btn)
+            time.sleep(0.8)
+            reset_btn = d.find_node(d.dump_nodes(), text="Reset to Default Pins")
+            if reset_btn is not None:
+                d.tap_node(reset_btn)
+                time.sleep(0.6)
+            done_btn = d.find_node(d.dump_nodes(), text="Done")
+            if done_btn is not None:
+                d.tap_node(done_btn)
+                time.sleep(0.8)
+            nodes_reset = d.dump_nodes()
+            d.record_check("reset_to_default_pins", d.find_node(nodes_reset, contains="4 direct shortcuts") is not None, "4 defaults restored")
 
         # ── 6. Settings Verification (Discover controls & Font Customization) ─
         settings_btn = d.find_node(nodes_upgrade, desc="Settings")

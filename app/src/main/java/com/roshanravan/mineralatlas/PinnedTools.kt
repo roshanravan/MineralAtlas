@@ -280,8 +280,7 @@ internal fun PinToggleIconButton(
 // ═════════════════════════════════════════════════════════════════════════════
 
 internal fun preferredHomePinColumns(screenWidthDp: Int): Int = when {
-    screenWidthDp >= 840 -> 4
-    screenWidthDp >= 600 -> 3
+    screenWidthDp >= 720 -> 4
     else -> 2
 }
 
@@ -307,7 +306,7 @@ internal fun HomePinnedToolsSection(
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         AdaptiveHeaderActionRow(
             title = "Pinned Tools",
@@ -317,32 +316,36 @@ internal fun HomePinnedToolsSection(
                 pinnedEntries.isNotEmpty() -> "${pinnedEntries.size} direct shortcut${if (pinnedEntries.size == 1) "" else "s"}"
                 else -> "Customizable direct shortcuts"
             },
+            inlineThresholdDp = 240.dp,
         ) {
             TextButton(
                 onClick = onToggleCollapsed,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 NoWrapLabel(if (collapsed) "Expand" else "Collapse")
             }
-            if (!collapsed) {
+        }
+
+        if (!collapsed) {
+            ResponsiveActionRow(horizontalSpacing = 8.dp, verticalSpacing = 4.dp) {
+                FilledTonalButton(
+                    onClick = { showAddDialog = true },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    NoWrapLabel("Add Tools")
+                }
                 OutlinedButton(
                     onClick = { showManageDialog = true },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     NoWrapLabel("Manage Pins")
                 }
-                FilledTonalButton(
-                    onClick = { showAddDialog = true },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(4.dp))
-                    NoWrapLabel("Add Tools")
-                }
             }
-        }
-
-        if (!collapsed) {
             if (pinnedEntries.isEmpty()) {
                 OutlinedCard(modifier = Modifier.fillMaxWidth()) {
                     Column(

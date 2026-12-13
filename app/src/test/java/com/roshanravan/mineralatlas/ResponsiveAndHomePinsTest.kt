@@ -107,13 +107,13 @@ class ResponsiveAndHomePinsTest {
     }
 
     @Test
-    fun preferredHomePinColumns_usesTwoOnPhonesThreeOnSmallTabletsFourOnLargeTablets() {
+    fun preferredHomePinColumns_usesTwoOnPhonesAndCompactTabletsFourOnWideTablets() {
         assertEquals(2, preferredHomePinColumns(320))
         assertEquals(2, preferredHomePinColumns(360))
         assertEquals(2, preferredHomePinColumns(393))
         assertEquals(2, preferredHomePinColumns(412))
         assertEquals(2, preferredHomePinColumns(480))
-        assertEquals(3, preferredHomePinColumns(600))
+        assertEquals(2, preferredHomePinColumns(600))
         assertEquals(4, preferredHomePinColumns(840))
     }
 
