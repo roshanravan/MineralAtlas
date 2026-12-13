@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
@@ -25,23 +26,51 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
+/**
+ * MA-001 Exact Category Order:
+ * All Archive Cuts, Favorites, Combined, Crown, Pavilion, Historic, Recent,
+ * Paired Crown & Pavilion, Built-In, Custom.
+ */
 private enum class TemplatePickerFilter(val label: String) {
-    BuiltIn("Built-In (14)"),
-    VerifiedPairs("Paired C+P"),
-    AllVectors("All Archive Cuts"),
-    CrownOnly("Crown"),
-    PavilionOnly("Pavilion"),
-    CombinedOnly("Combined"),
-    Historic("Historic"),
+    AllArchive("All Archive Cuts"),
     Favorites("Favorites"),
+    Combined("Combined"),
+    Crown("Crown"),
+    Pavilion("Pavilion"),
+    Historic("Historic"),
     Recent("Recent"),
+    Paired("Paired Crown & Pavilion"),
+    BuiltIn("Built-In"),
+    Custom("Custom"),
 }
 
+private enum class TemplatePickerSort(val label: String) {
+    NameAsc("A–Z"),
+    NameDesc("Z–A"),
+    Shape("Shape"),
+    TablePct("Table %"),
+}
+
+private enum class TemplateBrowserLayout(val label: String) {
+    Detailed("Detailed"),
+    Compact("Compact"),
+    Grid("Grid"),
+}
+
+private sealed interface PreviewTemplateTarget {
+    data class BuiltIn(val tpl: BuiltInOutlineTemplate) : PreviewTemplateTarget
+    data class Cut(val cut: CutReference) : PreviewTemplateTarget
+    data class PairTarget(val pair: VerifiedCutTemplatePair, val crown: CutReference?, val pav: CutReference?) : PreviewTemplateTarget
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PlotterTemplatePickerDialog(
     cutReferences: List<CutReference>,
@@ -54,20 +83,28 @@ internal fun PlotterTemplatePickerDialog(
     onSelectCut: (CutReference) -> Unit,
     onSelectPair: (VerifiedCutTemplatePair) -> Unit,
     onImportCustomDiagram: () -> Unit,
+    onSelectSavedCustomFile: (String) -> Unit = {},
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val presentation = remember(context) { CutPresentationPrefs.read(context) }
+    val hasArchive = audit.compatibleCount > 0
 
     var searchQuery by remember { mutableStateOf("") }
-    var activeFilter by remember {
-        mutableStateOf(
-            if (audit.verifiedPairs.isNotEmpty()) TemplatePickerFilter.VerifiedPairs else TemplatePickerFilter.BuiltIn
-        )
+    // MA-001: Default filter is All Archive Cuts in Private Edition; Built-In in Standard Edition
+    var activeFilter by remember(hasArchive) {
+        mutableStateOf(if (hasArchive) TemplatePickerFilter.AllArchive else TemplatePickerFilter.BuiltIn)
     }
     var outlineFilter by remember { mutableStateOf<Outline?>(null) }
+    var culetFilter by remember { mutableStateOf<VerifiedCuletSize?>(null) }
+    var tableBandFilter by remember { mutableStateOf<VerifiedTableBand?>(null) }
+    var sortMode by remember { mutableStateOf(TemplatePickerSort.NameAsc) }
+    var browserLayout by remember { mutableStateOf(TemplateBrowserLayout.Detailed) }
+    var showSecondaryFilters by remember { mutableStateOf(false) }
+    var previewTarget by remember { mutableStateOf<PreviewTemplateTarget?>(null) }
 
+    val customFiles = remember(context) { InclusionPlotterStore.listCustomDiagramFiles(context) }
     val cutsById = remember(cutReferences) { cutReferences.associateBy { it.id } }
     val compatibleCuts = remember(cutReferences) {
         cutReferences.filter { InclusionPlotterEngine.evaluateCutCompatibility(it).compatible }
@@ -75,11 +112,24 @@ internal fun PlotterTemplatePickerDialog(
     val availableOutlines = remember(compatibleCuts) {
         compatibleCuts.map { it.family }.distinct().filter { it != Outline.Custom }.sortedBy { it.name }
     }
+    val verifiedCuletsPresent = remember(compatibleCuts) {
+        compatibleCuts.map { InclusionPlotterEngine.verifiedCuletSize(it) }
+            .distinct()
+            .sortedBy { it.ordinal }
+    }
 
     val normQuery = InclusionPlotterEngine.normalizeSearch(searchQuery)
+    val hasActiveSecondaryFilter = outlineFilter != null || culetFilter != null || tableBandFilter != null || searchQuery.isNotBlank()
 
-    val filteredBuiltIn = remember(normQuery, activeFilter, favoriteKeys, recentKeys) {
-        InclusionPlotterEngine.BUILT_IN_TEMPLATES.filter { tpl ->
+    fun clearAllFilters() {
+        searchQuery = ""
+        outlineFilter = null
+        culetFilter = null
+        tableBandFilter = null
+    }
+
+    val filteredBuiltIn = remember(normQuery, activeFilter, favoriteKeys, recentKeys, sortMode) {
+        val raw = InclusionPlotterEngine.BUILT_IN_TEMPLATES.filter { tpl ->
             val key = "builtin:${tpl.id}"
             val filterMatch = when (activeFilter) {
                 TemplatePickerFilter.BuiltIn -> true
@@ -92,11 +142,17 @@ internal fun PlotterTemplatePickerDialog(
             if (normQuery.isBlank()) true
             else "${tpl.label} ${tpl.shapeGroup} ${tpl.description}".lowercase().contains(normQuery)
         }
+        when (sortMode) {
+            TemplatePickerSort.NameAsc -> raw.sortedBy { it.label.lowercase() }
+            TemplatePickerSort.NameDesc -> raw.sortedByDescending { it.label.lowercase() }
+            TemplatePickerSort.Shape -> raw.sortedBy { it.shapeGroup.lowercase() }
+            TemplatePickerSort.TablePct -> raw
+        }
     }
 
-    val filteredPairs = remember(audit, normQuery, activeFilter, outlineFilter, favoriteKeys, recentKeys) {
+    val filteredPairs = remember(audit, normQuery, activeFilter, outlineFilter, culetFilter, tableBandFilter, favoriteKeys, recentKeys, sortMode) {
         if (activeFilter !in setOf(
-                TemplatePickerFilter.VerifiedPairs,
+                TemplatePickerFilter.Paired,
                 TemplatePickerFilter.Historic,
                 TemplatePickerFilter.Favorites,
                 TemplatePickerFilter.Recent,
@@ -104,10 +160,10 @@ internal fun PlotterTemplatePickerDialog(
         ) {
             emptyList()
         } else {
-            audit.verifiedPairs.filter { pair ->
+            val raw = audit.verifiedPairs.filter { pair ->
                 val key = "pair:${pair.pairId}"
                 val filterMatch = when (activeFilter) {
-                    TemplatePickerFilter.VerifiedPairs -> true
+                    TemplatePickerFilter.Paired -> true
                     TemplatePickerFilter.Historic -> pair.isHistoric
                     TemplatePickerFilter.Favorites -> key in favoriteKeys
                     TemplatePickerFilter.Recent -> key in recentKeys
@@ -115,26 +171,34 @@ internal fun PlotterTemplatePickerDialog(
                 }
                 if (!filterMatch) return@filter false
                 if (outlineFilter != null && pair.family != outlineFilter) return@filter false
+                if (culetFilter != null && pair.culetSize != culetFilter) return@filter false
+                if (tableBandFilter != null && InclusionPlotterEngine.verifiedTableBand(pair.tablePercent) != tableBandFilter) return@filter false
                 if (normQuery.isBlank()) true
-                else "${pair.displayTitle} ${pair.family.name} ${pair.group} ${pair.cuttingStyle.orEmpty()}"
+                else "${pair.displayTitle} ${pair.family.name} ${pair.group} ${pair.cuttingStyle.orEmpty()} ${pair.culetSize.label}"
                     .lowercase()
                     .contains(normQuery)
+            }
+            when (sortMode) {
+                TemplatePickerSort.NameAsc -> raw.sortedBy { it.displayTitle.lowercase() }
+                TemplatePickerSort.NameDesc -> raw.sortedByDescending { it.displayTitle.lowercase() }
+                TemplatePickerSort.Shape -> raw.sortedWith(compareBy<VerifiedCutTemplatePair> { it.family.name }.thenBy { it.displayTitle.lowercase() })
+                TemplatePickerSort.TablePct -> raw.sortedBy { it.tablePercent ?: 999 }
             }
         }
     }
 
-    val filteredCuts = remember(compatibleCuts, normQuery, activeFilter, outlineFilter, favoriteKeys, recentKeys) {
-        if (activeFilter in setOf(TemplatePickerFilter.BuiltIn, TemplatePickerFilter.VerifiedPairs)) {
+    val filteredCuts = remember(compatibleCuts, normQuery, activeFilter, outlineFilter, culetFilter, tableBandFilter, favoriteKeys, recentKeys, sortMode) {
+        if (activeFilter in setOf(TemplatePickerFilter.BuiltIn, TemplatePickerFilter.Paired, TemplatePickerFilter.Custom)) {
             emptyList()
         } else {
-            compatibleCuts.filter { cut ->
+            val raw = compatibleCuts.filter { cut ->
                 val view = cut.illustrations.firstOrNull()?.view ?: CutView.Unknown
                 val key = "cut:${cut.id}"
                 val filterMatch = when (activeFilter) {
-                    TemplatePickerFilter.AllVectors -> true
-                    TemplatePickerFilter.CrownOnly -> view == CutView.Crown
-                    TemplatePickerFilter.PavilionOnly -> view == CutView.Pavilion
-                    TemplatePickerFilter.CombinedOnly -> view == CutView.Combined
+                    TemplatePickerFilter.AllArchive -> true
+                    TemplatePickerFilter.Crown -> view == CutView.Crown
+                    TemplatePickerFilter.Pavilion -> view == CutView.Pavilion
+                    TemplatePickerFilter.Combined -> view == CutView.Combined
                     TemplatePickerFilter.Historic -> cut.isHistoricCategory
                     TemplatePickerFilter.Favorites -> key in favoriteKeys
                     TemplatePickerFilter.Recent -> key in recentKeys
@@ -142,92 +206,256 @@ internal fun PlotterTemplatePickerDialog(
                 }
                 if (!filterMatch) return@filter false
                 if (outlineFilter != null && cut.family != outlineFilter) return@filter false
+                if (culetFilter != null && InclusionPlotterEngine.verifiedCuletSize(cut) != culetFilter) return@filter false
+                if (tableBandFilter != null && InclusionPlotterEngine.verifiedTableBand(cut.tablePercent) != tableBandFilter) return@filter false
                 if (normQuery.isBlank()) true else cut.matches(normQuery)
-            }.take(160)
+            }
+            val sorted = when (sortMode) {
+                TemplatePickerSort.NameAsc -> raw.sortedBy { it.displayName.lowercase() }
+                TemplatePickerSort.NameDesc -> raw.sortedByDescending { it.displayName.lowercase() }
+                TemplatePickerSort.Shape -> raw.sortedWith(compareBy<CutReference> { it.family.name }.thenBy { it.displayName.lowercase() })
+                TemplatePickerSort.TablePct -> raw.sortedBy { it.tablePercent ?: 999 }
+            }
+            sorted.take(250)
         }
     }
 
-    AlertDialog(
+    val totalShown = filteredBuiltIn.size + filteredPairs.size + filteredCuts.size +
+        if (activeFilter == TemplatePickerFilter.Custom) customFiles.size else 0
+
+    // Full-Screen Template Preview Dialog (renders BOTH Crown & Pavilion for pairs!)
+    previewTarget?.let { target ->
+        TemplateFullScreenPreviewDialog(
+            target = target,
+            presentation = presentation,
+            isDark = isDark,
+            onSelect = {
+                when (target) {
+                    is PreviewTemplateTarget.BuiltIn -> onSelectBuiltIn(target.tpl)
+                    is PreviewTemplateTarget.Cut -> onSelectCut(target.cut)
+                    is PreviewTemplateTarget.PairTarget -> onSelectPair(target.pair)
+                }
+                previewTarget = null
+            },
+            onDismiss = { previewTarget = null },
+        )
+    }
+
+    Dialog(
         onDismissRequest = onDismiss,
-        title = {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Select Plotting Template", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    if (audit.compatibleCount > 0) {
-                        "${InclusionPlotterEngine.BUILT_IN_TEMPLATES.size} public + ${audit.compatibleCount} verified archive diagrams (${audit.verifiedPairs.size} Crown+Pavilion pairs · ${audit.excludedTotal} side/unclassified excluded)"
-                    } else {
-                        "${InclusionPlotterEngine.BUILT_IN_TEMPLATES.size} built-in public templates · Private Edition adds 2,270 vector archive cuts"
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        text = {
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.95f)
+                .fillMaxHeight(0.90f),
+            shape = MaterialTheme.shapes.large,
+            tonalElevation = 6.dp,
+        ) {
             Column(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp, max = 470.dp),
+                modifier = Modifier.fillMaxSize().padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Select Plotting Template", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            if (hasArchive) {
+                                "${audit.compatibleCount} archive cuts (${audit.compatibleCombinedCount} Combined · ${audit.verifiedPairs.size} Paired C+P) · ${InclusionPlotterEngine.BUILT_IN_TEMPLATES.size} Built-In"
+                            } else {
+                                "${InclusionPlotterEngine.BUILT_IN_TEMPLATES.size} Authorized Built-In Templates + Custom Local Import"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    TextButton(onClick = onDismiss) { Text("Close") }
+                }
+
+                // Search + Clear
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    label = { Text("Search shape, cut, table %, historic style...") },
+                    label = { Text("Search full cut name, shape, culet, table %, historic style...") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            TextButton(onClick = { searchQuery = "" }) { Text("Clear") }
+                        }
+                    },
                 )
 
+                // MA-001 Exact Category Order chips
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     TemplatePickerFilter.entries.forEach { f ->
                         val enabled = f in setOf(
-                            TemplatePickerFilter.BuiltIn,
-                            TemplatePickerFilter.Historic,
                             TemplatePickerFilter.Favorites,
+                            TemplatePickerFilter.Historic,
                             TemplatePickerFilter.Recent,
-                        ) || audit.compatibleCount > 0
+                            TemplatePickerFilter.BuiltIn,
+                            TemplatePickerFilter.Custom,
+                        ) || hasArchive
                         if (enabled) {
+                            val badgeCount = when (f) {
+                                TemplatePickerFilter.AllArchive -> audit.compatibleCount
+                                TemplatePickerFilter.Favorites -> favoriteKeys.size
+                                TemplatePickerFilter.Combined -> audit.compatibleCombinedCount
+                                TemplatePickerFilter.Crown -> audit.compatibleCrownCount
+                                TemplatePickerFilter.Pavilion -> audit.compatiblePavilionCount
+                                TemplatePickerFilter.Paired -> audit.verifiedPairs.size
+                                TemplatePickerFilter.BuiltIn -> InclusionPlotterEngine.BUILT_IN_TEMPLATES.size
+                                TemplatePickerFilter.Custom -> customFiles.size
+                                TemplatePickerFilter.Recent -> recentKeys.size
+                                TemplatePickerFilter.Historic -> null
+                            }
                             FilterChip(
                                 selected = activeFilter == f,
                                 onClick = { activeFilter = f },
-                                label = { Text(f.label, style = MaterialTheme.typography.labelSmall) },
+                                label = {
+                                    Text(
+                                        if (badgeCount != null) "${f.label} ($badgeCount)" else f.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                    )
+                                },
                             )
                         }
                     }
                 }
 
-                if (audit.compatibleCount > 0 && activeFilter != TemplatePickerFilter.BuiltIn && availableOutlines.isNotEmpty()) {
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        FilterChip(
-                            selected = outlineFilter == null,
-                            onClick = { outlineFilter = null },
-                            label = { Text("All Shapes", style = MaterialTheme.typography.labelSmall) },
-                        )
-                        availableOutlines.forEach { out ->
-                            FilterChip(
-                                selected = outlineFilter == out,
-                                onClick = { outlineFilter = if (outlineFilter == out) null else out },
-                                label = { Text(out.name, style = MaterialTheme.typography.labelSmall) },
-                            )
-                        }
-                    }
-                }
-
-                OutlinedButton(
-                    onClick = onImportCustomDiagram,
-                    modifier = Modifier.fillMaxWidth(),
+                // Layout, Sort, Secondary Filters toggle & Clear Filters bar
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Import Custom Diagram Image (Offline Local Copy)")
+                    TemplateBrowserLayout.entries.forEach { lay ->
+                        FilterChip(
+                            selected = browserLayout == lay,
+                            onClick = { browserLayout = lay },
+                            label = { Text(lay.label, style = MaterialTheme.typography.labelSmall) },
+                        )
+                    }
+                    AssistChip(
+                        onClick = {
+                            val vals = TemplatePickerSort.entries
+                            sortMode = vals[(sortMode.ordinal + 1) % vals.size]
+                        },
+                        label = { Text("Sort: ${sortMode.label}", style = MaterialTheme.typography.labelSmall) },
+                    )
+                    if (hasArchive && activeFilter !in setOf(TemplatePickerFilter.BuiltIn, TemplatePickerFilter.Custom)) {
+                        FilterChip(
+                            selected = showSecondaryFilters || outlineFilter != null || culetFilter != null || tableBandFilter != null,
+                            onClick = { showSecondaryFilters = !showSecondaryFilters },
+                            label = { Text("Shape / Culet / Table %", style = MaterialTheme.typography.labelSmall) },
+                        )
+                    }
+                    if (hasActiveSecondaryFilter) {
+                        TextButton(onClick = ::clearAllFilters) {
+                            Text("Clear Filters", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
                 }
 
+                // Secondary Verified Metadata Filters (Shape, Culet Size, Table %)
+                if (showSecondaryFilters && hasArchive && activeFilter !in setOf(TemplatePickerFilter.BuiltIn, TemplatePickerFilter.Custom)) {
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Shape", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                FilterChip(selected = outlineFilter == null, onClick = { outlineFilter = null }, label = { Text("All", style = MaterialTheme.typography.labelSmall) })
+                                availableOutlines.forEach { out ->
+                                    FilterChip(
+                                        selected = outlineFilter == out,
+                                        onClick = { outlineFilter = if (outlineFilter == out) null else out },
+                                        label = { Text(out.name, style = MaterialTheme.typography.labelSmall) },
+                                    )
+                                }
+                            }
+                            Text("Verified Culet Size (Unknown remains Unknown)", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                FilterChip(selected = culetFilter == null, onClick = { culetFilter = null }, label = { Text("All", style = MaterialTheme.typography.labelSmall) })
+                                verifiedCuletsPresent.forEach { c ->
+                                    FilterChip(
+                                        selected = culetFilter == c,
+                                        onClick = { culetFilter = if (culetFilter == c) null else c },
+                                        label = { Text(c.label, style = MaterialTheme.typography.labelSmall) },
+                                    )
+                                }
+                            }
+                            Text("Verified Table %", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                FilterChip(selected = tableBandFilter == null, onClick = { tableBandFilter = null }, label = { Text("All", style = MaterialTheme.typography.labelSmall) })
+                                VerifiedTableBand.entries.forEach { tb ->
+                                    FilterChip(
+                                        selected = tableBandFilter == tb,
+                                        onClick = { tableBandFilter = if (tableBandFilter == tb) null else tb },
+                                        label = { Text(tb.label, style = MaterialTheme.typography.labelSmall) },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    "Showing $totalShown matching template(s) · Tap any item to load or Preview for full-screen inspection",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                // Results list / grid
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    // Custom tab: Import action + previously imported local custom diagrams
+                    if (activeFilter == TemplatePickerFilter.Custom) {
+                        item {
+                            FilledTonalButton(
+                                onClick = onImportCustomDiagram,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text("Import Custom Diagram Image (Offline Local Copy)")
+                            }
+                        }
+                        if (customFiles.isEmpty()) {
+                            item {
+                                Text(
+                                    "No custom diagrams imported yet. Tap the button above to import any local PNG, JPG, or WebP faceting outline offline.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(8.dp),
+                                )
+                            }
+                        } else {
+                            items(customFiles, key = { "cust_$it" }) { fname ->
+                                OutlinedCard(onClick = { onSelectSavedCustomFile(fname) }, modifier = Modifier.fillMaxWidth()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth().padding(10.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(fname, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                            Text("Saved Local Custom Diagram", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                        TextButton(onClick = { onSelectSavedCustomFile(fname) }) { Text("Use") }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Built-In Public Templates (both Crown & Pavilion previews)
                     if (filteredBuiltIn.isNotEmpty()) {
                         items(filteredBuiltIn, key = { "bi_${it.id}" }) { tpl ->
                             val favKey = "builtin:${tpl.id}"
@@ -239,118 +467,216 @@ internal fun PlotterTemplatePickerDialog(
                                     if (selected) 2.dp else 1.dp,
                                     if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                                 ),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
-                                    BuiltInOutlineThumbnail(tpl.id, isDark, Modifier.size(44.dp))
-                                    Column(Modifier.weight(1f)) {
-                                        Text(tpl.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        Text(
-                                            "${tpl.shapeGroup}${if (tpl.isHistorical) " · Historic" else ""} · Public Template",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                    val thumbSize = if (browserLayout == TemplateBrowserLayout.Compact) 48.dp else 64.dp
+                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        BuiltInOutlineThumbnail(tpl.id, isDark, Modifier.size(thumbSize), isPavilion = false)
+                                        if (browserLayout != TemplateBrowserLayout.Compact) {
+                                            BuiltInOutlineThumbnail(tpl.id, isDark, Modifier.size(thumbSize), isPavilion = true)
+                                        }
                                     }
-                                    IconButton(onClick = { onToggleFavorite(favKey) }) {
-                                        Icon(
-                                            Icons.Filled.Star,
-                                            contentDescription = "Favorite template",
-                                            tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(tpl.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                        Text(
+                                            "Built-In Crown & Pavilion · ${tpl.shapeGroup}${if (tpl.isHistorical) " · Historic" else ""}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.primary,
                                         )
+                                        if (browserLayout == TemplateBrowserLayout.Detailed) {
+                                            Text(tpl.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                    Column(horizontalAlignment = Alignment.End) {
+                                        IconButton(onClick = { onToggleFavorite(favKey) }, modifier = Modifier.size(36.dp)) {
+                                            Icon(
+                                                Icons.Filled.Star,
+                                                contentDescription = "Favorite template",
+                                                tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                            )
+                                        }
+                                        TextButton(
+                                            onClick = { previewTarget = PreviewTemplateTarget.BuiltIn(tpl) },
+                                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
+                                        ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
                                     }
                                 }
                             }
                         }
                     }
 
+                    // Paired Crown & Pavilion (renders BOTH Crown AND Pavilion thumbnails side-by-side!)
                     if (filteredPairs.isNotEmpty()) {
                         items(filteredPairs, key = { "pair_${it.pairId}" }) { pair ->
                             val favKey = "pair:${pair.pairId}"
                             val crownCut = cutsById[pair.crownCutId]
-                            val selected = currentSelection.isVerifiedPair && currentSelection.crownCutId == pair.crownCutId
+                            val pavCut = cutsById[pair.pavilionCutId]
+                            val selected = currentSelection.isVerifiedPair &&
+                                currentSelection.crownCutId == pair.crownCutId &&
+                                currentSelection.pavilionCutId == pair.pavilionCutId
                             OutlinedCard(
                                 onClick = { onSelectPair(pair) },
                                 border = BorderStroke(
                                     if (selected) 2.dp else 1.dp,
                                     if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                                 ),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    if (crownCut != null) {
-                                        CutArtworkView(crownCut, crownCut.illustrations.first(), presentation, Modifier.size(48.dp), thumbnail = true)
-                                    }
-                                    Column(Modifier.weight(1f)) {
-                                        Text(pair.displayTitle, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        Text(
-                                            "Verified Crown + Pavilion Pair · ${pair.family.name} · ${pair.group}",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                    IconButton(onClick = { onToggleFavorite(favKey) }) {
-                                        Icon(
-                                            Icons.Filled.Star,
-                                            contentDescription = "Favorite pair",
-                                            tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                        )
+                                Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        val thumbSize = if (browserLayout == TemplateBrowserLayout.Compact) 52.dp else 68.dp
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            if (crownCut != null) {
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    CutArtworkView(crownCut, crownCut.illustrations.first(), presentation, Modifier.size(thumbSize), thumbnail = true)
+                                                    Text("Crown", style = MaterialTheme.typography.labelSmall)
+                                                }
+                                            }
+                                            if (pavCut != null) {
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    CutArtworkView(pavCut, pavCut.illustrations.first(), presentation, Modifier.size(thumbSize), thumbnail = true)
+                                                    Text("Pavilion", style = MaterialTheme.typography.labelSmall)
+                                                }
+                                            }
+                                        }
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            Text(pair.displayTitle, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                            Text(
+                                                buildList {
+                                                    add("Paired Crown & Pavilion (2 Files)")
+                                                    add(pair.family.name)
+                                                    pair.tablePercent?.let { add("Table $it%") }
+                                                    if (pair.culetSize != VerifiedCuletSize.Unknown) add("Culet: ${pair.culetSize.label}")
+                                                }.joinToString(" · "),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        }
+                                        Column(horizontalAlignment = Alignment.End) {
+                                            IconButton(onClick = { onToggleFavorite(favKey) }, modifier = Modifier.size(36.dp)) {
+                                                Icon(
+                                                    Icons.Filled.Star,
+                                                    contentDescription = "Favorite pair",
+                                                    tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = { previewTarget = PreviewTemplateTarget.PairTarget(pair, crownCut, pavCut) },
+                                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
+                                            ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
+                                        }
                                     }
                                 }
                             }
                         }
                     }
 
+                    // Individual Archive Cuts (Grid 2-column OR Compact/Detailed full-name cards!)
                     if (filteredCuts.isNotEmpty()) {
-                        items(filteredCuts, key = { "cut_${it.id}" }) { cut ->
-                            val favKey = "cut:${cut.id}"
-                            val ill = cut.illustrations.first()
-                            val hasPair = audit.pairByCutId.containsKey(cut.id)
-                            OutlinedCard(onClick = { onSelectCut(cut) }) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    CutArtworkView(cut, ill, presentation, Modifier.size(48.dp), thumbnail = true)
-                                    Column(Modifier.weight(1f)) {
-                                        Text(cut.displayName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        Text(
-                                            buildList {
-                                                add(ill.view.label)
-                                                add(cut.family.name)
-                                                cut.tablePercent?.let { add("T $it%") }
-                                                if (hasPair) add("Auto-Pairs C+P")
-                                            }.joinToString(" · "),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
+                        if (browserLayout == TemplateBrowserLayout.Grid) {
+                            val rows = filteredCuts.chunked(2)
+                            items(rows, key = { "grid_${it.first().id}" }) { rowCuts ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    rowCuts.forEach { cut ->
+                                        val ill = cut.illustrations.first()
+                                        val favKey = "cut:${cut.id}"
+                                        OutlinedCard(
+                                            onClick = { onSelectCut(cut) },
+                                            modifier = Modifier.weight(1f),
+                                        ) {
+                                            Column(
+                                                Modifier.fillMaxWidth().padding(8.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                CutArtworkView(cut, ill, presentation, Modifier.size(84.dp), thumbnail = true)
+                                                Text(cut.displayName, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                                                Text(
+                                                    "${ill.view.label} · ${cut.family.name}",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                                    TextButton(
+                                                        onClick = { previewTarget = PreviewTemplateTarget.Cut(cut) },
+                                                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                                                    ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
+                                                    IconButton(onClick = { onToggleFavorite(favKey) }, modifier = Modifier.size(28.dp)) {
+                                                        Icon(
+                                                            Icons.Filled.Star,
+                                                            contentDescription = "Favorite cut",
+                                                            tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
-                                    IconButton(onClick = { onToggleFavorite(favKey) }) {
-                                        Icon(
-                                            Icons.Filled.Star,
-                                            contentDescription = "Favorite cut",
-                                            tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                        )
+                                    if (rowCuts.size == 1) Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        } else {
+                            items(filteredCuts, key = { "cut_${it.id}" }) { cut ->
+                                val favKey = "cut:${cut.id}"
+                                val ill = cut.illustrations.first()
+                                val culet = InclusionPlotterEngine.verifiedCuletSize(cut)
+                                val hasPair = ill.view != CutView.Combined && audit.pairByCutId.containsKey(cut.id)
+                                OutlinedCard(onClick = { onSelectCut(cut) }, modifier = Modifier.fillMaxWidth()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth().padding(10.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    ) {
+                                        val thumbSize = if (browserLayout == TemplateBrowserLayout.Compact) 52.dp else 72.dp
+                                        CutArtworkView(cut, ill, presentation, Modifier.size(thumbSize), thumbnail = true)
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            // MA-001: Complete multiline display name (never truncated to 1 line!)
+                                            Text(cut.displayName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                            Text(
+                                                buildList {
+                                                    add(if (ill.view == CutView.Combined) "Combined (1 Artwork)" else ill.view.label)
+                                                    add(cut.family.name)
+                                                    cut.tablePercent?.let { add("Table $it%") }
+                                                    if (culet != VerifiedCuletSize.Unknown) add("Culet: ${culet.label}")
+                                                    if (hasPair) add("Pairs C+P")
+                                                }.joinToString(" · "),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = if (hasPair) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                        Column(horizontalAlignment = Alignment.End) {
+                                            IconButton(onClick = { onToggleFavorite(favKey) }, modifier = Modifier.size(36.dp)) {
+                                                Icon(
+                                                    Icons.Filled.Star,
+                                                    contentDescription = "Favorite cut",
+                                                    tint = if (favKey in favoriteKeys) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = { previewTarget = PreviewTemplateTarget.Cut(cut) },
+                                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
+                                            ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
+                                        }
                                     }
                                 }
                             }
                         }
                     }
 
-                    if (filteredBuiltIn.isEmpty() && filteredPairs.isEmpty() && filteredCuts.isEmpty()) {
+                    if (totalShown == 0 && activeFilter != TemplatePickerFilter.Custom) {
                         item {
                             Text(
-                                "No templates match the current filter or search.",
+                                "No templates match the current filter or search. Tap Clear Filters to view all available templates.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(12.dp),
@@ -359,11 +685,93 @@ internal fun PlotterTemplatePickerDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
-        },
-    )
+        }
+    }
+}
+
+@Composable
+private fun TemplateFullScreenPreviewDialog(
+    target: PreviewTemplateTarget,
+    presentation: CutPresentationState,
+    isDark: Boolean,
+    onSelect: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(0.94f).wrapContentHeight(),
+            shape = MaterialTheme.shapes.large,
+            tonalElevation = 8.dp,
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                when (target) {
+                    is PreviewTemplateTarget.BuiltIn -> {
+                        Text(target.tpl.label, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                BuiltInOutlineThumbnail(target.tpl.id, isDark, Modifier.size(148.dp), isPavilion = false)
+                                Text("Crown View", style = MaterialTheme.typography.labelMedium)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                BuiltInOutlineThumbnail(target.tpl.id, isDark, Modifier.size(148.dp), isPavilion = true)
+                                Text("Pavilion View", style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                        Text(target.tpl.description, style = MaterialTheme.typography.bodySmall)
+                    }
+                    is PreviewTemplateTarget.PairTarget -> {
+                        Text(target.pair.displayTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            "Paired Crown & Pavilion (2 Matched Files) · ${target.pair.family.name}" +
+                                (target.pair.tablePercent?.let { " · Table $it%" } ?: "") +
+                                (if (target.pair.culetSize != VerifiedCuletSize.Unknown) " · Culet: ${target.pair.culetSize.label}" else ""),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            target.crown?.let { c ->
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    CutArtworkView(c, c.illustrations.first(), presentation, Modifier.size(152.dp), thumbnail = false)
+                                    Text("Crown", style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                            target.pav?.let { p ->
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    CutArtworkView(p, p.illustrations.first(), presentation, Modifier.size(152.dp), thumbnail = false)
+                                    Text("Pavilion", style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                        }
+                    }
+                    is PreviewTemplateTarget.Cut -> {
+                        val ill = target.cut.illustrations.first()
+                        val culet = InclusionPlotterEngine.verifiedCuletSize(target.cut)
+                        Text(target.cut.displayName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            "${ill.view.label} · ${target.cut.family.name}" +
+                                (target.cut.tablePercent?.let { " · Table $it%" } ?: "") +
+                                (if (culet != VerifiedCuletSize.Unknown) " · Culet: ${culet.label}" else ""),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        CutArtworkView(target.cut, ill, presentation, Modifier.size(260.dp), thumbnail = false)
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    Spacer(Modifier.width(8.dp))
+                    Button(onClick = onSelect) { Text("Use This Template") }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -371,6 +779,7 @@ internal fun BuiltInOutlineThumbnail(
     builtInId: String,
     isDark: Boolean,
     modifier: Modifier = Modifier,
+    isPavilion: Boolean = false,
 ) {
     val lineColor = if (isDark) Color(0xFF93C5FD) else Color(0xFF1E3A5F)
     val bgColor = if (isDark) Color(0xFF12161E) else Color(0xFFF3F6FA)
@@ -383,7 +792,7 @@ internal fun BuiltInOutlineThumbnail(
         Canvas(Modifier.fillMaxSize().padding(4.dp)) {
             drawBuiltInOutlineCompose(
                 builtInId = builtInId,
-                isPavilion = false,
+                isPavilion = isPavilion,
                 lineColor = lineColor,
                 strokePx = 1.4.dp.toPx(),
                 boxOrigin = Offset.Zero,
@@ -483,9 +892,15 @@ internal fun DrawScope.drawBuiltInOutlineCompose(
             val ry = r * 0.88f
             val corner = if (builtInId == "princess") 2f else rx * 0.34f
             drawRoundRect(lineColor, Offset(cx - rx, cy - ry), Size(rx * 2f, ry * 2f), CornerRadius(corner, corner), style = mainStroke)
-            drawRoundRect(fineColor, Offset(cx - rx * 0.56f, cy - ry * 0.56f), Size(rx * 1.12f, ry * 1.12f), CornerRadius(corner * 0.5f, corner * 0.5f), style = fineStroke)
+            if (!isPavilion) {
+                drawRoundRect(fineColor, Offset(cx - rx * 0.56f, cy - ry * 0.56f), Size(rx * 1.12f, ry * 1.12f), CornerRadius(corner * 0.5f, corner * 0.5f), style = fineStroke)
+            }
             drawLine(fineColor, Offset(cx - rx, cy - ry), Offset(cx + rx, cy + ry), strokeWidth = strokePx * 0.55f)
             drawLine(fineColor, Offset(cx + rx, cy - ry), Offset(cx - rx, cy + ry), strokeWidth = strokePx * 0.55f)
+            if (isPavilion) {
+                drawLine(fineColor, Offset(cx, cy - ry), Offset(cx, cy + ry), strokeWidth = strokePx * 0.55f)
+                drawLine(fineColor, Offset(cx - rx, cy), Offset(cx + rx, cy), strokeWidth = strokePx * 0.55f)
+            }
         }
         "trillion" -> {
             val outer = Path().apply {
@@ -550,12 +965,12 @@ internal fun PlotComparisonDialog(
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(diff.leftTitle, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(diff.leftTitle, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                         BuiltInOutlineThumbnail(left.template.builtInId, isDark, Modifier.size(64.dp))
                         Text("C: ${diff.leftCrownCount} · P: ${diff.leftPavilionCount}", style = MaterialTheme.typography.labelSmall)
                     }
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(diff.rightTitle, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(diff.rightTitle, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                         BuiltInOutlineThumbnail(right.template.builtInId, isDark, Modifier.size(64.dp))
                         Text("C: ${diff.rightCrownCount} · P: ${diff.rightPavilionCount}", style = MaterialTheme.typography.labelSmall)
                     }

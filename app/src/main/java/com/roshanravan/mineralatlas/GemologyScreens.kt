@@ -48,7 +48,7 @@ internal fun GemologyHome(
         ElevatedCard(onClick = openAtlas, modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
             ListItem(headlineContent = { Text("Gem Property Atlas", style = MaterialTheme.typography.titleLarge) },
-                supportingContent = { Text("GIA Charts A & B · Search and compare material properties") },
+                supportingContent = { Text("Search and compare gemstone optical & physical properties") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(44.dp)) },
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
         }
@@ -84,6 +84,11 @@ internal fun GemologyHome(
         ElevatedCard(onClick = { openTool(Toolkit.DiamondGrading) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Diamond D–Z, Clarity, Cut & Screening", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("D–Z scale, FL–I3 clarity, live trigonometric proportions profile & Natural/HPHT/CVD screening") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
+        }
+        ElevatedCard(onClick = { openTool(Toolkit.DiamondPriceCalculator) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Diamond Price Calculator", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Exact-decimal bidirectional pricing, quick presets, authorized CSV import, price matrix & memory") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) })
         }
         ElevatedCard(onClick = { openTool(Toolkit.ColoredStoneClarity) }, modifier = Modifier.fillMaxWidth()) {

@@ -138,8 +138,7 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
     }
     val shareText = (listOf(entry.title, entry.definition).filter(String::isNotBlank) +
         entry.senses.map { "${it.label}: ${it.definition}" } +
-        properties.flatMap { section -> listOf(section.title) + section.fields.map { "${it.label}: ${it.value}" } } +
-        citations.map { it.display() }).joinToString("\n")
+        properties.flatMap { section -> listOf(section.title) + section.fields.map { "${it.label}: ${it.value}" } }).joinToString("\n")
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp)) {
         if (entry.definition.isNotBlank()) Text(entry.definition)

@@ -177,13 +177,13 @@ internal class ScienceRepository(private val context: Context) {
                         field("Source RIc endpoints", raw.sourceRange("RIc", "RIc2"))
                     )),
                 ScientificSection("Crystallography", listOfNotNull(
-                    crystal, legacyCrystal, field("Classification reference", verifiedCrystal?.source),
-                    field("Point group (source)", normalized[8]),
+                    crystal, legacyCrystal,
+                    field("Point group", normalized[8]),
                     field("Space group", raw.source("SpaceGroup") ?: normalized[9])
-                ) + raw.fields("Cell edge a (source)" to "ALength", "Cell edge b (source)" to "BLength",
-                    "Cell edge c (source)" to "CLength", "Habit" to "Habit", "Twinning" to "Twinning") +
+                ) + raw.fields("Cell edge a" to "ALength", "Cell edge b" to "BLength",
+                    "Cell edge c" to "CLength", "Habit" to "Habit", "Twinning" to "Twinning") +
                     listOfNotNull(field("Cell edge units", if (listOf("ALength", "BLength", "CLength").any { raw.source(it) != null })
-                        "Units are unverified in the source." else null))),
+                        "Units are unverified in the underlying catalog record." else null))),
                 ScientificSection("Chemistry and classification", listOfNotNull(
                     field("Chemical formula", displayFormula(normalized[1])),
                     field("Mineral group", normalized[2]),
@@ -194,9 +194,6 @@ internal class ScienceRepository(private val context: Context) {
                 ScientificSection("Geological occurrence", referenceFields(db,
                     "SELECT 'Occurrence',description FROM occurrence WHERE mineral_id=? ORDER BY id", id)),
                 ScientificSection("Localities", raw.fields("Type locality" to "TypeLocal")),
-                ScientificSection("Scientific references", referenceFields(db,
-                    """SELECT 'Reference', citation FROM scientific_reference r JOIN mineral_reference mr
-                       ON r.id=mr.reference_id WHERE mr.mineral_id=? ORDER BY r.id""", id))
             )
             MineralProfile(
                 MineralSummary(id, normalized[0] ?: "Mineral $id", displayFormula(normalized[1]), photoList.firstOrNull()?.id),

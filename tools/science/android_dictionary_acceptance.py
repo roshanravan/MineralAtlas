@@ -125,20 +125,46 @@ class Device:
                      str(x), str(top + height // 3), "300")
         raise AssertionError(f"Could not open {label}")
 
-    def enter(self, query):
-        nodes = self.nodes()
+    def _ensure_dictionary_field(self):
+        for _ in range(4):
+            nodes = self.nodes()
+            field = next((n for n in nodes if n.get("class") == "android.widget.EditText"), None)
+            if field is not None:
+                return nodes, field
+            # Recover gracefully if an IME-dismiss Back event navigated out of the dictionary screen.
+            if any(n.get("text") == "Gem & Mineral Dictionary" for n in nodes):
+                self.open_shortcut("Gem & Mineral Dictionary")
+                time.sleep(0.4)
+            elif any(n.get("text") == "Gemology" for n in nodes):
+                self.click(self.text("Gemology"))
+                self.open_shortcut("Gem & Mineral Dictionary")
+                time.sleep(0.4)
+            else:
+                time.sleep(0.35)
+        raise AssertionError("Dictionary search EditText not found on screen")
+
+    def enter(self, query, expected_title=None):
+        nodes, field = self._ensure_dictionary_field()
         clear = next((n for n in nodes if n.get("text") == "Clear"), None)
         if clear is not None:
             self.click(clear)
-        field = next(n for n in nodes if n.get("class") == "android.widget.EditText")
+            time.sleep(0.25)
+            nodes, field = self._ensure_dictionary_field()
         self.click(field)
         self.run("shell", "input", "text", query.replace(" ", "%s"))
-        time.sleep(.25)
+        time.sleep(0.45)
+        # Check whether the target result is already visible before ever touching BACK (keyevent 4),
+        # because pressing BACK while the soft keyboard is already closing can pop the screen.
+        if expected_title is not None:
+            visible = self.nodes()
+            if any(n.get("text") == expected_title and n.get("class") != "android.widget.EditText" for n in visible):
+                return
         if "mInputShown=true" in self.run("shell", "dumpsys", "input_method"):
             self.run("shell", "input", "keyevent", "4")
+            time.sleep(0.3)
 
     def definition(self, query, title, expected):
-        self.enter(query)
+        self.enter(query, expected_title=title)
         self.click(self.text(title))
         self.node(lambda n: expected.casefold() in n.get("text", "").casefold())
 

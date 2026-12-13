@@ -387,6 +387,21 @@ internal object HelpRegistry {
             launchToolkit = "BirthstonesTraditions",
             launchQuery = "subtool:anniversary|20",
         ),
+        PracticalExample(
+            id = "ex.diamond_price_150_f_vs1",
+            title = "Bidirectional Diamond Price Calculation [FICTIONAL DEMO]",
+            domain = "Diamond Pricing & Commercial Math",
+            featureId = "calc.diamond_price_calculator",
+            scenario = "Computing net price per carat and net total for a 1.50 ct F VS1 Round diamond at -25% off a fictional $10,000/ct reference.",
+            inputs = listOf(
+                "Specification" to "Round · 1.50 ct · Color F · Clarity VS1",
+                "Reference Price/ct [Fictional]" to "$10,000/ct (Benchmark Total: $15,000)",
+                "Adjustment" to "-25%",
+            ),
+            expectedOutput = "Net $7,500/ct · Net Total $11,250 (exact BigDecimal arithmetic)",
+            interpretation = "Editing Discount %, Net $/ct, or Net Total immediately recalculates the other two fields without rounding drift. Always use Manual Pricing for fancy-colored or lab-grown diamonds.",
+            launchToolkit = "DiamondPriceCalculator",
+        ),
     )
 
     val examplesById: Map<String, PracticalExample> = practicalExamples.associateBy(PracticalExample::id)
@@ -395,6 +410,26 @@ internal object HelpRegistry {
      * Version-aware offline What's New records.
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
+        WhatsNewRelease(
+            versionCode = 46,
+            versionName = "1.0.0",
+            headline = "MineralAtlas v1.0.0 — Official Release Candidate",
+            summary = "Major professional upgrades across Inclusion Plotting, Diamond Pricing, Precious Metal Market References, Font & Accessibility Customization, Optional Update Checking, and UI polish.",
+            highlights = listOf(
+                "Inclusion Plotter Overhaul: verified Round Brilliant (57% Table, None/Pointed Culet) & Cushion Brilliant defaults, dual side-by-side Crown + Pavilion plotting with independent coordinates, 446 verified pairs, culet/table filters, full-screen preview, and personal defaults.",
+                "Professional Diamond Price Calculator: exact BigDecimal bidirectional Discount % / Net $/ct / Net Total solver, 19 shapes, Price Matrix (Full USD / Hundreds), M+/MR/MC Memory, authorized SAF CSV import with 100× protection, and Android Keystore credential storage.",
+                "Precious Metal Market Price References: one-tap Kitco external browser links, explicit Paste/Copy, shared USD/ozt storage with automatic unit conversions across all 6 metal price calculators.",
+                "Font Customization & Accessibility: Font Scale (85%–150%), Sans/Serif/Monospace families, Boldness, High Contrast & ink presets, and Live Scientific Preview in Settings.",
+                "Manual & Opt-In Application Update Checker: checks official GitHub Releases metadata only when requested (Automatic checks OFF by default) with strict exclusion of private assets.",
+                "Clean, decluttered ordinary UI with optional bibliographic citation badges removed while preserving scientific accuracy, limitations, and legal attributions.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Precious Metals Lab" to Toolkit.PreciousMetalsLab,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
         WhatsNewRelease(
             versionCode = 45,
             versionName = "1.0.0-rc4",
@@ -2413,6 +2448,44 @@ internal object HelpRegistry {
             howDoIQueries = listOf("Where are the original GitHub mind maps?"),
         ),
         FeatureHelpEntry(
+            featureId = "calc.diamond_price_calculator",
+            title = "Diamond Price Calculator",
+            category = HelpCategory.DiamondLabs,
+            briefSummary = "Exact-decimal bidirectional diamond price calculator supporting manual pricing, authorized CSV import, price matrix, memory (M+/MR/MC), and dealer copy formats.",
+            whatItDoes = "Calculates benchmark total, signed discount/premium percentage, net USD/ct, and net total using exact BigDecimal arithmetic. Supports 19 shapes (separating actual shape from Round/Pear reference), D–Z color, FL–I3 clarity, lock modes, quick presets (-5% to -50%), incremental steps, authorized local CSV import with 100× unit protection, price matrix viewing, and M+/MR/MC memory.",
+            whenToUse = "When pricing natural colorless diamonds offline with manual references or an authorized locally imported price list, or computing exact net/ct and discount percentages from negotiated totals.",
+            requiredInputs = listOf("Carat Weight (> 0, up to 3+ decimals)", "Manual Reference or Active Benchmark USD/ct (optional for direct Net pricing)"),
+            optionalInputs = listOf("Shape, Color (D–Z), Clarity (FL–I3), Adjustment %, Lock Mode, Authorized CSV file"),
+            inputUnits = "Carats (ct) · USD/ct · Signed % (negative = discount, positive = premium)",
+            howToUseSteps = listOf(
+                "Select Shape, Carat Weight, Color, and Clarity.",
+                "Enter a Manual Reference USD/ct (works 100% offline) or import an authorized CSV in Setup & Settings.",
+                "Edit Discount %, Net $/ct, or Net Total—the other two fields update immediately.",
+                "Use Lock Mode, Quick Presets, M+ Memory, or Copy (Compact / Detailed / Dealer Memo).",
+            ),
+            howToInterpret = "Negative percentages represent discounts below reference; positive percentages represent premiums. Pear list is a reference benchmark for fancy shapes only—never an automatic shape discount.",
+            assumptions = listOf(
+                "Exact decimal arithmetic prevents floating-point rounding errors.",
+                "MineralAtlas never bundles proprietary Rapaport price lists; eligible subscribers must supply their own authorized data.",
+            ),
+            scientificLimitations = listOf(
+                "Natural colorless (D–Z) benchmarks do not apply automatically to fancy-colored or laboratory-grown diamonds—use Manual Pricing.",
+                "SI3 is a commercial trade designation, not a GIA clarity grade.",
+                "Rapaport pricing data is proprietary and requires authorized access. MineralAtlas is an independent application and is not affiliated with or endorsed by Rapaport.",
+            ),
+            formulaSummary = "Benchmark Total = W × R · Net/ct (P) = R × (1 + D/100) · Net Total (T) = W × P · D = (P/R − 1) × 100",
+            variableDefinitions = listOf("W = carat weight", "R = reference USD/ct", "D = signed adjustment % (>= -100%)", "P = net USD/ct", "T = net total USD"),
+            precisionNote = "Computed in full DECIMAL128 precision; displayed currency rounds HALF_UP without intermediate drift.",
+            scientificReferences = listOf("Rapaport Pricing Disclosure (Proprietary Provider)"),
+            relatedFeatureIds = listOf("lab.diamond_grading", "lab.fancy_diamond", "calc.weight_estimator"),
+            exampleIds = listOf("ex.diamond_price_150_f_vs1"),
+            firstUseHint = "Manual Pricing works completely offline with zero account setup. Edit any of Discount %, Net $/ct, or Net Total to solve the other two instantly.",
+            howDoIQueries = listOf(
+                "How do I calculate diamond price per carat and discount?",
+                "How do I import an authorized diamond price CSV?",
+            ),
+        ),
+        FeatureHelpEntry(
             featureId = "ref.birthstones_traditions",
             title = "Birthstones, Anniversaries & Gemstone Traditions",
             category = HelpCategory.JewelryHistory,
@@ -2596,6 +2669,7 @@ internal object HelpRegistry {
             Toolkit.OriginsPhenomena -> "ref.origins_atlas"
             Toolkit.OpticsLab -> "lab.absorption_spectra"
             Toolkit.DiamondGrading -> "lab.diamond_grading"
+            Toolkit.DiamondPriceCalculator -> "calc.diamond_price_calculator"
             Toolkit.ColoredStoneClarity -> "lab.colored_stone_clarity"
             Toolkit.InclusionPlotter -> "lab.inclusion_plotter"
             Toolkit.ExaminationWorkbench -> "lab.examination_workbench"

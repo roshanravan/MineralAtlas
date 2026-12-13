@@ -70,16 +70,26 @@ class MainActivity : ComponentActivity() {
                 AtlasTheme.Dark, AtlasTheme.Amoled -> true
                 AtlasTheme.Light -> false
             }
-            val colors = atlasColors(dark, preferences)
+            val colors = applyAccessibilityColors(atlasColors(dark, preferences), preferences.typographyConfig.contrast, dark)
+            val systemFontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            val typography = buildAccessibleTypography(Typography(), preferences.typographyConfig, systemFontScale)
             SideEffect {
                 val transparent = android.graphics.Color.TRANSPARENT
                 val style = if (dark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            MaterialTheme(colorScheme = colors) {
+            MaterialTheme(colorScheme = colors, typography = typography) {
                 var showStartup by rememberSaveable { mutableStateOf(true) }
                 var showWelcomeReplay by rememberSaveable { mutableStateOf(false) }
                 var pendingOpenHelpCenter by rememberSaveable { mutableStateOf(false) }
+                // MA-003: Opt-in automatic update check (OFF by default; never blocks startup or runs offline)
+                LaunchedEffect(Unit) {
+                    val freq = AppUpdateCheckerStore.loadFrequency(applicationContext)
+                    val lastMs = AppUpdateCheckerStore.loadLastCheckEpochMs(applicationContext)
+                    if (AppUpdateEngine.shouldRunAutomaticCheck(freq, lastMs, System.currentTimeMillis())) {
+                        runCatching { AppUpdateCheckerStore.checkNow(applicationContext) }
+                    }
+                }
                 Box(Modifier.fillMaxSize()) {
                     Atlas(
                         repository = repository,
@@ -817,6 +827,10 @@ private fun ToolRouteContent(
             onOpenKnowledgeMap = { mapId -> onOpenTool(Toolkit.KnowledgeMaps, mapId) },
             onOpenInclusionPlotter = { onOpenTool(Toolkit.InclusionPlotter, "mode:diamond") },
         )
+        Toolkit.DiamondPriceCalculator -> DiamondPriceCalculatorScreen(
+            initialQuery = value,
+            onOpenWeightEstimator = { onOpenTool(Toolkit.Carats, "Diamond") },
+        )
         Toolkit.ColoredStoneClarity -> ColoredStoneClarityScreen(
             initialQuery = value,
             onOpenCriticalAngle = { onOpenTool(Toolkit.CriticalAngle, "") },
@@ -936,6 +950,9 @@ private fun Settings(
             TextButton(onClick = { personal.update { it.copy(searches = emptyList()) } }) { Text("Clear search history") }
         }
         item {
+            FontAndAccessibilitySettingsCard(preferences = preferences, personal = personal)
+        }
+        item {
             HelpAndGuidanceSettingsSection(
                 preferences = preferences,
                 personal = personal,
@@ -948,10 +965,13 @@ private fun Settings(
             SettingsOfflineBackupCard()
         }
         item {
+            AppUpdateCheckerSettingsCard()
+        }
+        item {
             OutlinedCard(onClick = onOpenTestingAssistant, modifier = Modifier.fillMaxWidth()) {
                 ListItem(
                     headlineContent = { Text("In-App Testing Assistant") },
-                    supportingContent = { Text("14-category physical-device checklist (105 cases) & TXT/CSV/JSON/PDF export") },
+                    supportingContent = { Text("14-category physical-device checklist (${TestingRegistry.allCases.size} cases) & TXT/CSV/JSON/PDF export") },
                     leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
                 )
             }
@@ -1004,7 +1024,7 @@ private fun SettingsOfflineBackupCard() {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Offline Backup & Data Portability", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Export or restore your Examination Workbench dossiers and Saved Inclusion Plots locally as JSON (zero cloud, zero network permissions).",
+                "Scoped offline backup: exports or restores your Examination Workbench dossiers and Saved Inclusion Plots locally as JSON. Favorites, pins, history, and preferences persist across upgrades on the same signing key; linked external photo URIs may need re-attachment on a different device.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

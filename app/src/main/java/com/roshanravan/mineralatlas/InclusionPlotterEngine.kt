@@ -117,6 +117,23 @@ internal data class CutTemplateCompatibilityResult(
     val view: CutView,
 )
 
+internal enum class VerifiedCuletSize(val label: String) {
+    NonePointed("None (Pointed)"),
+    VerySmall("Very Small"),
+    Small("Small"),
+    Medium("Medium"),
+    Large("Large"),
+    Unknown("Unknown"),
+}
+
+internal enum class VerifiedTableBand(val label: String) {
+    Under55("< 55%"),
+    Standard55To60("55–60%"),
+    Wide61To65("61–65%"),
+    Over65("> 65%"),
+    Unknown("Unknown"),
+}
+
 internal data class VerifiedCutTemplatePair(
     val pairId: String,
     val crownCutId: String,
@@ -126,6 +143,8 @@ internal data class VerifiedCutTemplatePair(
     val group: String,
     val cuttingStyle: String?,
     val isHistoric: Boolean,
+    val tablePercent: Int? = null,
+    val culetSize: VerifiedCuletSize = VerifiedCuletSize.Unknown,
 )
 
 internal data class CutLibraryPlottingAudit(
@@ -177,6 +196,7 @@ internal data class PlotTemplateSelection(
     val displayLabel: String = "Round Brilliant",
     val customImageFilename: String? = null,
     val isVerifiedPair: Boolean = false,
+    val isCombinedSingleArtwork: Boolean = false,
 )
 
 internal data class PlotExaminationMetadata(
@@ -417,8 +437,136 @@ internal object InclusionPlotterEngine {
     }
 
     /**
-     * Audits the full `CutReference` list and builds strictly verified 1-to-1 Crown ↔ Pavilion pairs.
-     * Never invents or guesses ambiguous matches.
+     * Verified archive factory-default asset IDs resolved from `.local/private-v02/cuts/manifest.json`:
+     * - Diamond: Round Brilliant Crown (Table 57%, `RdBrill/Crown/Rb57.wmf`) + Round Brilliant Pavilion
+     *   (Culet: None / Pointed, `RdBrill/Pavilion/RBpavP.wmf`). Never uses Large Culet.
+     * - Colored Gemstone: Cushion Brilliant Crown (`Cushion/Crown/CushbrilCrn.wmf`) + Cushion Brilliant
+     *   Pavilion (`Cushion/Pavilion/CushbrilPav.wmf`).
+     */
+    const val DIAMOND_DEFAULT_CROWN_ID = "asset_2c9190ac788972542d21958e27ee9e4be4bf3365672725b7346669d351f200f0"
+    const val DIAMOND_DEFAULT_PAVILION_ID = "asset_6e2c730926aaab657461462d8bb5b1e559789cc80bd1a0a1d59b3e2a510ddb85"
+    const val DIAMOND_FALLBACK_COMBINED_ID = "asset_ef434bbc9479a10258251a9b87120ea025f8863c5913b1b11560849526bcd6ee"
+    const val COLORED_GEM_DEFAULT_CROWN_ID = "asset_61db5dbd4cc23365fc26d3a3aecc73a9844976911115e51ea38bf6143ddb8893"
+    const val COLORED_GEM_DEFAULT_PAVILION_ID = "asset_a888139d835d37bb6262f317f42907ec89c3415976601f44fd8e052e976848c4"
+    const val COLORED_GEM_FALLBACK_COMBINED_ID = "asset_73cbe87229ac8be9639e347ef1cc68b09417fd88a6f4e9d96d71c93c9712c5ed"
+
+    fun verifiedCuletSize(cut: CutReference): VerifiedCuletSize {
+        val text = "${cut.displayName} ${cut.originalFilename.orEmpty()}".lowercase(Locale.US)
+        return when {
+            text.contains("very small culet") -> VerifiedCuletSize.VerySmall
+            text.contains("pointed culet") || text.contains("none culet") ||
+                text.contains("rbpavp.wmf") || Regex("""rb\d{2}p\.wmf""").containsMatchIn(text) ->
+                VerifiedCuletSize.NonePointed
+            text.contains("small culet") || text.contains("rbpavs.wmf") ||
+                Regex("""rb\d{2}s\.wmf""").containsMatchIn(text) ->
+                VerifiedCuletSize.Small
+            text.contains("medium culet") || text.contains("rbpavm.wmf") ||
+                Regex("""rb\d{2}m\.wmf""").containsMatchIn(text) ->
+                VerifiedCuletSize.Medium
+            text.contains("large culet") || text.contains("rbpavl.wmf") ||
+                Regex("""rb\d{2}l\.wmf""").containsMatchIn(text) ->
+                VerifiedCuletSize.Large
+            else -> VerifiedCuletSize.Unknown
+        }
+    }
+
+    fun verifiedTableBand(tablePercent: Int?): VerifiedTableBand = when {
+        tablePercent == null -> VerifiedTableBand.Unknown
+        tablePercent < 55 -> VerifiedTableBand.Under55
+        tablePercent in 55..60 -> VerifiedTableBand.Standard55To60
+        tablePercent in 61..65 -> VerifiedTableBand.Wide61To65
+        else -> VerifiedTableBand.Over65
+    }
+
+    /**
+     * Resolves the verified factory default template for Diamond, Colored Gemstone, or Custom mode.
+     * Uses exact verified Private archive Crown+Pavilion pairs when present, and authorized
+     * Built-In public templates in Standard Edition. Never selects Large Culet for Diamond.
+     */
+    fun factoryDefaultTemplate(
+        mode: PlotterMode,
+        cutReferences: List<CutReference>,
+    ): PlotTemplateSelection {
+        val byId = cutReferences.associateBy { it.id }
+        return when (mode) {
+            PlotterMode.Diamond -> {
+                val crown = byId[DIAMOND_DEFAULT_CROWN_ID]
+                val pav = byId[DIAMOND_DEFAULT_PAVILION_ID]
+                val combined = byId[DIAMOND_FALLBACK_COMBINED_ID]
+                when {
+                    crown != null && pav != null -> PlotTemplateSelection(
+                        source = PlotTemplateSource.CutLibraryVector,
+                        builtInId = "round_brilliant",
+                        crownCutId = crown.id,
+                        pavilionCutId = pav.id,
+                        displayLabel = "Round Brilliant — Crown & Pavilion · Table 57% · Culet: None (Pointed)",
+                        isVerifiedPair = true,
+                        isCombinedSingleArtwork = false,
+                    )
+                    combined != null -> PlotTemplateSelection(
+                        source = PlotTemplateSource.CutLibraryVector,
+                        builtInId = "round_brilliant",
+                        crownCutId = combined.id,
+                        pavilionCutId = combined.id,
+                        displayLabel = "Round Brilliant (Culet: None) — Crown & Pavilion · Table 57%",
+                        isVerifiedPair = false,
+                        isCombinedSingleArtwork = true,
+                    )
+                    else -> PlotTemplateSelection(
+                        source = PlotTemplateSource.BuiltIn,
+                        builtInId = "round_brilliant",
+                        displayLabel = "Round Brilliant (Built-In Crown & Pavilion)",
+                        isVerifiedPair = false,
+                        isCombinedSingleArtwork = false,
+                    )
+                }
+            }
+            PlotterMode.ColoredGemstone -> {
+                val crown = byId[COLORED_GEM_DEFAULT_CROWN_ID]
+                val pav = byId[COLORED_GEM_DEFAULT_PAVILION_ID]
+                val combined = byId[COLORED_GEM_FALLBACK_COMBINED_ID]
+                when {
+                    crown != null && pav != null -> PlotTemplateSelection(
+                        source = PlotTemplateSource.CutLibraryVector,
+                        builtInId = "cushion",
+                        crownCutId = crown.id,
+                        pavilionCutId = pav.id,
+                        displayLabel = "Cushion Brilliant — Crown & Pavilion",
+                        isVerifiedPair = true,
+                        isCombinedSingleArtwork = false,
+                    )
+                    combined != null -> PlotTemplateSelection(
+                        source = PlotTemplateSource.CutLibraryVector,
+                        builtInId = "cushion",
+                        crownCutId = combined.id,
+                        pavilionCutId = combined.id,
+                        displayLabel = "Cushion Brilliant — Crown & Pavilion",
+                        isVerifiedPair = false,
+                        isCombinedSingleArtwork = true,
+                    )
+                    else -> PlotTemplateSelection(
+                        source = PlotTemplateSource.BuiltIn,
+                        builtInId = "cushion",
+                        displayLabel = "Cushion Brilliant (Built-In Crown & Pavilion)",
+                        isVerifiedPair = false,
+                        isCombinedSingleArtwork = false,
+                    )
+                }
+            }
+            PlotterMode.Custom -> PlotTemplateSelection(
+                source = PlotTemplateSource.BuiltIn,
+                builtInId = "round_brilliant",
+                displayLabel = "Round Brilliant (Built-In — Import Custom Diagram Anytime)",
+                isVerifiedPair = false,
+                isCombinedSingleArtwork = false,
+            )
+        }
+    }
+
+    /**
+     * Audits the full `CutReference` list and builds strictly verified 1-to-1 Crown ↔ Pavilion pairs,
+     * splitting deduplicated multi-path `originalFilename` entries (` · `) so shared crowns/pavilions
+     * such as Cushion Brilliant pair cleanly without inventing or guessing ambiguous matches.
      */
     fun auditCutLibraryForPlotting(references: List<CutReference>): CutLibraryPlottingAudit {
         var compatibleCrown = 0
@@ -431,6 +579,7 @@ internal object InclusionPlotterEngine {
 
         val crownBuckets = mutableMapOf<String, MutableList<CutReference>>()
         val pavilionBuckets = mutableMapOf<String, MutableList<CutReference>>()
+        val byId = references.associateBy { it.id }
 
         references.forEach { cut ->
             val res = evaluateCutCompatibility(cut)
@@ -445,11 +594,15 @@ internal object InclusionPlotterEngine {
             when (res.view) {
                 CutView.Crown -> {
                     compatibleCrown++
-                    pairMatchKey(cut)?.let { crownBuckets.getOrPut(it) { mutableListOf() }.add(cut) }
+                    pairMatchKeys(cut).forEach { key ->
+                        crownBuckets.getOrPut(key) { mutableListOf() }.add(cut)
+                    }
                 }
                 CutView.Pavilion -> {
                     compatiblePavilion++
-                    pairMatchKey(cut)?.let { pavilionBuckets.getOrPut(it) { mutableListOf() }.add(cut) }
+                    pairMatchKeys(cut).forEach { key ->
+                        pavilionBuckets.getOrPut(key) { mutableListOf() }.add(cut)
+                    }
                 }
                 CutView.Combined -> compatibleCombined++
                 CutView.FaceUp -> compatibleFaceUp++
@@ -459,32 +612,62 @@ internal object InclusionPlotterEngine {
 
         val pairs = mutableListOf<VerifiedCutTemplatePair>()
         val pairByCutId = mutableMapOf<String, VerifiedCutTemplatePair>()
+        val seenPairs = mutableSetOf<Pair<String, String>>()
+
+        // Canonical verified Round Brilliant Crown (57% table) + Pointed/None Culet Pavilion pair
+        val rbCrown = byId[DIAMOND_DEFAULT_CROWN_ID]
+        val rbPav = byId[DIAMOND_DEFAULT_PAVILION_ID]
+        if (rbCrown != null && rbPav != null) {
+            val canonicalRb = VerifiedCutTemplatePair(
+                pairId = "pair_${rbCrown.id}_${rbPav.id}",
+                crownCutId = rbCrown.id,
+                pavilionCutId = rbPav.id,
+                displayTitle = "Round Brilliant · Table 57% · Culet: None (Pointed)",
+                family = Outline.Round,
+                group = "Round Brilliant",
+                cuttingStyle = "Round Brilliant",
+                isHistoric = false,
+                tablePercent = 57,
+                culetSize = VerifiedCuletSize.NonePointed,
+            )
+            pairs.add(canonicalRb)
+            seenPairs.add(rbCrown.id to rbPav.id)
+            pairByCutId[rbCrown.id] = canonicalRb
+            pairByCutId[rbPav.id] = canonicalRb
+        }
 
         for ((key, crowns) in crownBuckets) {
             val pavs = pavilionBuckets[key] ?: continue
-            // Strict 1-to-1 unambiguous pairing only!
             if (crowns.size == 1 && pavs.size == 1) {
                 val c = crowns.first()
                 val p = pavs.first()
-                if (c.family == p.family && c.group == p.group) {
-                    val cleanLabel = c.displayName
-                        .replace(Regex("""\s*[—–\-]\s*Crown$""", RegexOption.IGNORE_CASE), "")
-                        .replace(Regex("""\s*\(Crown\)$""", RegexOption.IGNORE_CASE), "")
-                        .trim()
-                        .ifBlank { c.cleanTitle }
+                if (c.family == p.family && seenPairs.add(c.id to p.id)) {
+                    val baseTitle = if (key.endsWith("|cushbril")) {
+                        "Cushion Brilliant"
+                    } else {
+                        c.displayName
+                            .replace(Regex("""\s*[—–\-]\s*Crown(?:\s+View)?$""", RegexOption.IGNORE_CASE), "")
+                            .replace(Regex("""\s*\(Crown\)$""", RegexOption.IGNORE_CASE), "")
+                            .trim()
+                            .ifBlank { c.cleanTitle }
+                    }
+                    val culet = verifiedCuletSize(p).takeIf { it != VerifiedCuletSize.Unknown }
+                        ?: verifiedCuletSize(c)
                     val pair = VerifiedCutTemplatePair(
                         pairId = "pair_${c.id}_${p.id}",
                         crownCutId = c.id,
                         pavilionCutId = p.id,
-                        displayTitle = cleanLabel,
+                        displayTitle = baseTitle,
                         family = c.family,
                         group = c.group,
-                        cuttingStyle = c.cuttingStyle ?: p.cuttingStyle,
+                        cuttingStyle = p.cuttingStyle ?: c.cuttingStyle,
                         isHistoric = c.isHistoricCategory || p.isHistoricCategory,
+                        tablePercent = c.tablePercent ?: p.tablePercent,
+                        culetSize = culet,
                     )
                     pairs.add(pair)
-                    pairByCutId[c.id] = pair
-                    pairByCutId[p.id] = pair
+                    pairByCutId.putIfAbsent(c.id, pair)
+                    pairByCutId.putIfAbsent(p.id, pair)
                 }
             }
         }
@@ -510,39 +693,61 @@ internal object InclusionPlotterEngine {
         )
     }
 
-    internal fun pairMatchKey(cut: CutReference): String? {
+    internal fun pairMatchKeys(cut: CutReference): Set<String> {
         val raw = cut.originalFilename?.replace('\\', '/')?.trim().orEmpty()
         if (raw.isNotBlank()) {
-            val parts = raw.split('/').filter(String::isNotBlank)
-            val filename = parts.lastOrNull() ?: return null
-            val dirNorm = parts.dropLast(1)
-                .map { seg ->
-                    when (seg.lowercase(Locale.US)) {
-                        "crown", "pavilion", "pavillion" -> "_view_"
-                        else -> seg.lowercase(Locale.US)
+            val out = linkedSetOf<String>()
+            raw.split(" · ").forEach { path ->
+                val clean = path.trim()
+                if (clean.isEmpty()) return@forEach
+                val parts = clean.split('/').filter(String::isNotBlank)
+                val filename = parts.lastOrNull() ?: return@forEach
+                val dirNorm = parts.dropLast(1)
+                    .map { seg ->
+                        when (seg.lowercase(Locale.US)) {
+                            "crown", "pavilion", "pavillion" -> "_view_"
+                            else -> seg.lowercase(Locale.US)
+                        }
                     }
+                    .joinToString("/")
+                val stemNoExt = filename.substringBeforeLast('.').lowercase(Locale.US)
+                val normalizedStem = stemNoExt
+                    .replace(Regex("""(crn|crown|pav|pavilion)$"""), "")
+                    .replace(Regex("""[_-]+$"""), "")
+                if (normalizedStem.length >= 2) {
+                    out += "${cut.family.name}|$dirNorm|$normalizedStem"
                 }
-                .joinToString("/")
-            val stemNoExt = filename.substringBeforeLast('.').lowercase(Locale.US)
-            val normalizedStem = stemNoExt
-                .replace(Regex("""(crn|crown|pav|pavilion)$"""), "")
-                .replace(Regex("""[_-]+$"""), "")
-            if (normalizedStem.length < 2) return null
-            return "${cut.family.name}|${cut.group.lowercase(Locale.US)}|$dirNorm|$normalizedStem"
+            }
+            if (out.isNotEmpty()) return out
         }
         val stem = cutStemKey(cut.name)
-        if (stem.length < 2) return null
-        return "${cut.family.name}|${cut.group.lowercase(Locale.US)}|name|$stem"
+        if (stem.length < 2) return emptySet()
+        return setOf("${cut.family.name}|name|$stem")
     }
+
+    internal fun pairMatchKey(cut: CutReference): String? = pairMatchKeys(cut).firstOrNull()
 
     /**
      * Resolves a `CutReference` (and its verified Crown/Pavilion pair, if any) into a
-     * `PlotTemplateSelection` for the unified plotter.
+     * `PlotTemplateSelection` for the unified plotter, distinguishing Combined single-file
+     * artworks from Paired two-file Crown+Pavilion templates.
      */
     fun templateSelectionFromCut(
         cut: CutReference,
         audit: CutLibraryPlottingAudit,
     ): PlotTemplateSelection {
+        val view = cut.illustrations.firstOrNull()?.view ?: CutView.Combined
+        if (view == CutView.Combined) {
+            return PlotTemplateSelection(
+                source = PlotTemplateSource.CutLibraryVector,
+                builtInId = builtInFallbackForOutline(cut.family),
+                crownCutId = cut.id,
+                pavilionCutId = cut.id,
+                displayLabel = cut.displayName,
+                isVerifiedPair = false,
+                isCombinedSingleArtwork = true,
+            )
+        }
         val pair = audit.pairByCutId[cut.id]
         if (pair != null) {
             return PlotTemplateSelection(
@@ -552,9 +757,9 @@ internal object InclusionPlotterEngine {
                 pavilionCutId = pair.pavilionCutId,
                 displayLabel = "${pair.displayTitle} (Paired Crown & Pavilion)",
                 isVerifiedPair = true,
+                isCombinedSingleArtwork = false,
             )
         }
-        val view = cut.illustrations.firstOrNull()?.view ?: CutView.Combined
         return when (view) {
             CutView.Crown -> PlotTemplateSelection(
                 source = PlotTemplateSource.CutLibraryVector,
@@ -563,6 +768,7 @@ internal object InclusionPlotterEngine {
                 pavilionCutId = null,
                 displayLabel = cut.displayName,
                 isVerifiedPair = false,
+                isCombinedSingleArtwork = false,
             )
             CutView.Pavilion -> PlotTemplateSelection(
                 source = PlotTemplateSource.CutLibraryVector,
@@ -571,6 +777,7 @@ internal object InclusionPlotterEngine {
                 pavilionCutId = cut.id,
                 displayLabel = cut.displayName,
                 isVerifiedPair = false,
+                isCombinedSingleArtwork = false,
             )
             else -> PlotTemplateSelection(
                 source = PlotTemplateSource.CutLibraryVector,
@@ -579,6 +786,7 @@ internal object InclusionPlotterEngine {
                 pavilionCutId = cut.id,
                 displayLabel = cut.displayName,
                 isVerifiedPair = false,
+                isCombinedSingleArtwork = true,
             )
         }
     }

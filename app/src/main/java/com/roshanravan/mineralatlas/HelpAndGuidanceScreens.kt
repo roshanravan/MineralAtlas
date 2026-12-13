@@ -463,8 +463,6 @@ internal fun ContextualHelpDialog(
                                 entry.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                                 Text("Scientific Limitations:", style = MaterialTheme.typography.labelMedium)
                                 entry.scientificLimitations.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
-                                Text("References:", style = MaterialTheme.typography.labelMedium)
-                                entry.scientificReferences.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             }
                         }
                     }

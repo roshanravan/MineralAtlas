@@ -530,8 +530,6 @@ internal fun ColorLab(
     }
     Text(when {
         contexts == null -> "Loading local gemstone color contexts…"
-        repository.gemPropertyAtlas !is AtlasData.Ready ->
-            "${matches.size} of ${allContexts.size} foundation contexts (full GIA Chart and Lab Manual color contexts are available in the private build)"
         else -> "${matches.size} of ${allContexts.size} local gemstone contexts"
     }, style = MaterialTheme.typography.bodySmall)
     val active = allContexts.firstOrNull { it.id == selectedId }
