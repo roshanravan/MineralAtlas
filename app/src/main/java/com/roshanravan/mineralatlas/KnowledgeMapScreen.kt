@@ -357,19 +357,28 @@ internal fun KnowledgeMapScreen(
                 Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(path, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(selectedNode.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AdaptiveHeaderActionRow(
+                            title = selectedNode.label,
+                            titleStyle = MaterialTheme.typography.titleSmall,
+                            titleFontWeight = FontWeight.SemiBold,
+                        ) {
+                            ResponsiveActionRow(horizontalSpacing = 6.dp) {
                                 if (childCount > 0 && selectedNode.depth >= 1) {
-                                    OutlinedButton(onClick = {
-                                        collapsedIds = if (isSelectedCollapsed) collapsedIds - selectedNode.id else collapsedIds + selectedNode.id
-                                    }) {
-                                        Text(if (isSelectedCollapsed) "Expand (+$childCount)" else "Collapse")
+                                    OutlinedButton(
+                                        onClick = {
+                                            collapsedIds = if (isSelectedCollapsed) collapsedIds - selectedNode.id else collapsedIds + selectedNode.id
+                                        },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) {
+                                        NoWrapLabel(if (isSelectedCollapsed) "Expand (+$childCount)" else "Collapse")
                                     }
                                 }
                                 if (selectedNode.linkType != null && selectedNode.linkId != null) {
-                                    Button(onClick = { onOpenCanonicalLink(selectedNode.linkType, selectedNode.linkId) }) {
-                                        Text("Open ${selectedNode.linkType}")
+                                    Button(
+                                        onClick = { onOpenCanonicalLink(selectedNode.linkType, selectedNode.linkId) },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) {
+                                        NoWrapLabel("Open ${selectedNode.linkType}")
                                     }
                                 }
                             }

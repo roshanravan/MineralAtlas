@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 46
+    const val CURRENT_BUILD = 47
 
     private fun tc(
         id: String,
@@ -850,6 +850,25 @@ internal object TestingRegistry {
             listOf("Open Gem Property Atlas, Precious Metals Lab result, and Contextual Help — confirm zero visible (i) source popups or 'Source:' / 'Chart A · Row' clutter.", "Open Birthstones → select April and enter day 31 — verify error message appears.", "Select February and enter day 29 — verify accepted cleanly as leap-year birthday."),
             "Ordinary UI stays crisp and uncluttered while legal attributions remain in About; impossible calendar dates show clear validation error while Feb 29 works.",
             "MA-007 UI decluttering + calendar day validation", "Zero citation clutter in ordinary UI; April 31 rejected & Feb 29 valid", "Legal copyright/Apache 2.0/NHMLA/Kitco/Rapaport notices intentionally preserved in About", TestPriority.P0, 46, 46, "BirthstonesTraditions"),
+        // ── v1.0.0 (Build 47) Physical Acceptance Corrections (3 cases) ──
+        tc("TC-UX-15", "Application-wide responsive button & header layout at 85%–150% font scales", TestCategory.BackupPrivacyCommunityUx, "Settings", "guide.settings_themes", "Settings (Font, Updates), Diamond Price Calculator, Inclusion Plotter & all 6 Workspaces",
+            "Verify ZERO character-by-character button wrapping, excessive empty vertical space, or clipped controls across 85%, 100%, 105%, 115%, 125%, 130%, and 150% font scales.",
+            "Test 105%, 115%, 130%, 150% font scales in Portrait & Landscape", "Reset button, Update status chip, Disconnect/Remove, Plotter Custom chip",
+            listOf("Set font scale to 115% and 130% in Settings → Font Customization & Accessibility.", "Verify Reset to Default, Application Updates status/buttons, Diamond Calculator Disconnect/Remove, and Plotter mode chips never wrap vertically letter-by-letter."),
+            "All action buttons stay intact on clean single lines (stacking cleanly below headings when width is tight) with >= 48dp touch targets.",
+            "ResponsiveLayout.kt adaptive container rules", "Zero character-by-character button wrapping across 85%–150%", "Combined OS+App scaling capped safely at 2.0×", TestPriority.P0, 47, 47),
+        tc("TC-DIA-13", "Diamond Price Calculator opt-in Live Subscriber Connectivity & Dealer Grid UI (MA-008)", TestCategory.DiamondLabs, "Gemology", "calc.diamond_price_calculator", "Gemology → Diamond Price Calculator → Setup & Settings / Calculator",
+            "Verify Modern API default mode (no auto-send), unified 19-shape selector, adaptive Color/Clarity grids, and opt-in subscriber authentication / Test Connection / Download Round & Pear lists.",
+            "Owner authorized Rapaport subscriber credentials (entered strictly on physical device)", "Modern API or Legacy CSV Test Connection + Download Round & Pear",
+            listOf("Open Diamond Price Calculator and verify unified 19-shape strip + compact Color (D–Z) & Clarity (FL–I3) grids.", "Open Setup & Settings: verify provider order (Modern API default, Legacy CSV, Manual, Authorized CSV, Fictional Demo) and Disconnect/Remove below status text.", "Enable Authorize Live Connection, enter authorized subscriber credentials locally, and run Test Connection + Download / Update Lists."),
+            "Zero automatic requests before explicit opt-in; valid Round & Pear lists commit independently with dates & freshness; prior valid list preserved if update fails.",
+            "Appendix A authorized HTTPS endpoints + runtime-verified Android Keystore AES-256-GCM", "Live subscriber auth & Round/Pear validation succeeds on device", "Requires owner's active authorized Rapaport subscription; never bundled in APK", TestPriority.P0, 47, 47, "DiamondPriceCalculator"),
+        tc("TC-PLT-11", "Inclusion Plotter Diamond-first opening default & compact canvas layout (MA-001)", TestCategory.InclusionPlotter, "Gemology", "lab.inclusion_plotter", "Gemology → Gemstone & Diamond Inclusion Plotter",
+            "Verify general Inclusion Plotter opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · Crown & Pavilion side by side), switches to Cushion Brilliant side by side in Colored Gemstone mode, and keeps Custom chip intact.",
+            "Cold-open Inclusion Plotter from Gemology / Tools", "Diamond default → Switch Colored Gemstone → Switch back to Diamond",
+            listOf("Open Inclusion Plotter from Gemology.", "Confirm mode is Diamond, template is Round Brilliant (57% Table, None/Pointed Culet), Crown & Pavilion display side by side, and Custom chip stays on one line.", "Switch to Colored Gemstone and verify Cushion Brilliant loads side by side; verify compact header keeps canvas immediately visible."),
+            "Opens in Diamond mode with verified Round Brilliant None-Culet paired views side by side; Colored Gemstone loads Cushion Brilliant side by side; annotations never silently lost.",
+            "MA-001 Build 47 physical acceptance specification", "Diamond default + side-by-side canvas + zero Custom wrapping", "Private archive cuts require Private edition; Standard uses Built-In vectors", TestPriority.P0, 47, 47, "InclusionPlotter"),
     )
 
     val byId: Map<String, ManualTestCase> = allCases.associateBy(ManualTestCase::id)

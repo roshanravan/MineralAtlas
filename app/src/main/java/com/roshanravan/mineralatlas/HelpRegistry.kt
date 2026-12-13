@@ -411,6 +411,22 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 47,
+            versionName = "1.0.0",
+            headline = "MineralAtlas v1.0.0 (Build 47) — Responsive UI, Live Diamond Connectivity & Plotter Polish",
+            summary = "Physical-device acceptance corrections across application-wide responsive layouts, live opt-in Diamond Price Calculator connectivity & dealer interface, and Diamond-first Inclusion Plotter defaults.",
+            highlights = listOf(
+                "Application-Wide Responsive Layout System: eliminated character-by-character button wrapping across Diamond Price Calculator, Application Update Checker, Font Customization, Inclusion Plotter, Help, and all 6 workspaces at 85%–150% font scales.",
+                "Diamond Price Calculator (MA-008): enabled explicit opt-in live Modern API (Client ID/Secret) and Legacy CSV Endpoint (Username/Password) authentication, Test Connection, Round & Pear downloads, optional Auto-Sync (default Off), unified 19-shape selector, and compact adaptive Color/Clarity grids.",
+                "Inclusion Plotter (MA-001): opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · side-by-side Crown & Pavilion), loads Cushion Brilliant side by side in Colored Gemstone mode, and features a compact upper bar giving primary space to the plotting canvas.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 46,
             versionName = "1.0.0",
             headline = "MineralAtlas v1.0.0 — Official Release Candidate",

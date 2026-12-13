@@ -305,13 +305,12 @@ private fun PearlExamineAndBuildTab(
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (editingId != null) "Editing Saved Examination" else "New Pearl Examination",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
+                    AdaptiveHeaderActionRow(
+                        title = if (editingId != null) "Editing Saved Examination" else "New Pearl Examination",
+                        titleStyle = MaterialTheme.typography.titleMedium,
+                    ) {
                         if (editingId != null) {
-                            TextButton(onClick = { editingId = null }) { Text("New blank") }
+                            TextButton(onClick = { editingId = null }) { NoWrapLabel("New blank") }
                         }
                     }
 
@@ -1371,21 +1370,21 @@ private fun PearlCompareTab(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Side-by-Side Pearl Comparison", style = MaterialTheme.typography.titleMedium)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = {
+            AdaptiveHeaderActionRow(
+                title = "Side-by-Side Pearl Comparison",
+                titleStyle = MaterialTheme.typography.titleMedium,
+            ) {
+                TextButton(
+                    onClick = {
                         val tmp = left
                         onLeftChange(right)
                         onRightChange(tmp)
-                    }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("Swap")
-                    }
-                    ContextualSourceInfoIcon(
-                        references = listOf(PearlStore.toSourceReference(dataset, "gia11", "Assignment 1, pp. 19–37")),
-                    )
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(4.dp))
+                    NoWrapLabel("Swap")
                 }
             }
         }

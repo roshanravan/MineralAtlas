@@ -93,15 +93,16 @@ internal fun FirstLaunchOnboardingScreen(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         "Step ${step + 1} of $totalSteps",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = onComplete) { Text("Skip") }
+                    TextButton(onClick = onComplete) { NoWrapLabel("Skip") }
                 }
                 LinearProgressIndicator(
                     progress = { (step + 1).toFloat() / totalSteps.toFloat() },
@@ -439,14 +440,15 @@ internal fun ContextualHelpDialog(
                     // Expandable Scientific Details, Formulas, Assumptions & Limitations
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
+                            AdaptiveHeaderActionRow(
+                                title = "Scientific Basis, Formulas & Limitations",
+                                titleStyle = MaterialTheme.typography.titleSmall,
                             ) {
-                                Text("Scientific Basis, Formulas & Limitations", style = MaterialTheme.typography.titleSmall)
-                                TextButton(onClick = { showScientificDetails = !showScientificDetails }) {
-                                    Text(if (showScientificDetails) "Hide" else "Expand")
+                                TextButton(
+                                    onClick = { showScientificDetails = !showScientificDetails },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                ) {
+                                    NoWrapLabel(if (showScientificDetails) "Hide" else "Expand")
                                 }
                             }
                             if (showScientificDetails) {
@@ -502,12 +504,17 @@ internal fun ContextualHelpDialog(
                 }
 
                 HorizontalDivider()
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                ResponsiveActionRow(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                 ) {
-                    TextButton(onClick = { onDismiss(); onOpenHelpCenter() }) { Text("Open Help Center") }
-                    Button(onClick = onDismiss) { Text("Back to Tool") }
+                    TextButton(
+                        onClick = { onDismiss(); onOpenHelpCenter() },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Open Help Center") }
+                    Button(
+                        onClick = onDismiss,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Back to Tool") }
                 }
             }
         }
@@ -522,9 +529,11 @@ internal fun PracticalExampleCard(
 ) {
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(example.domain, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                SuggestionChip(onClick = {}, label = { Text("Demo Example") })
+            AdaptiveHeaderActionRow(
+                title = example.domain,
+                titleStyle = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.primary),
+            ) {
+                SuggestionChip(onClick = {}, label = { NoWrapLabel("Demo Example") })
             }
             Text(example.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(example.scenario, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -533,10 +542,16 @@ internal fun PracticalExampleCard(
             }
             Text("Verified Output: ${example.expectedOutput}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
             Text(example.interpretation, style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onCopy) { Text("Copy Inputs") }
+            ResponsiveActionRow {
+                OutlinedButton(
+                    onClick = onCopy,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { NoWrapLabel("Copy Inputs") }
                 if (onLoadExample != null && example.launchToolkit != null) {
-                    Button(onClick = onLoadExample) { Text("Load Example") }
+                    Button(
+                        onClick = onLoadExample,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Load Example") }
                 }
             }
         }

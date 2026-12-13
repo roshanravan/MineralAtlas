@@ -132,18 +132,17 @@ internal fun TreatmentsSyntheticsScreen(
                             ),
                         ) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        if (disclosure.specialCareRequired) "Disclosure Draft · SPECIAL CARE" else "Disclosure Draft",
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                    )
+                                AdaptiveHeaderActionRow(
+                                    title = if (disclosure.specialCareRequired) "Disclosure Draft · SPECIAL CARE" else "Disclosure Draft",
+                                    titleStyle = MaterialTheme.typography.titleSmall,
+                                    titleFontWeight = FontWeight.Bold,
+                                ) {
                                     TextButton(onClick = {
                                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                         cm?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Disclosure", disclosure.disclosureText))
                                         copiedNotice = true
                                     }) {
-                                        Text(if (copiedNotice) "Copied" else "Copy")
+                                        NoWrapLabel(if (copiedNotice) "Copied" else "Copy")
                                     }
                                 }
                                 Text(disclosure.disclosureText, style = MaterialTheme.typography.bodySmall)
@@ -198,9 +197,9 @@ internal fun TreatmentsSyntheticsScreen(
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("Emerald Clarity-Filler Triage (2025 Dealer Guide)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 Text("Compares Untreated, Cedarwood Oil, Mineral Oil, Opticon, Hardened Epoxy (ExCel/Permasafe), and Dyed Fillers across RI match, flash effects, UV, reversibility & care.", style = MaterialTheme.typography.bodySmall)
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    AssistChip(onClick = { onOpenKnowledgeMap("kmap_dealer_s_guide_to_emerald_fillers_2025") }, label = { Text("Open Emerald Fillers Mind Map") })
-                                    AssistChip(onClick = { onOpenEncyclopedia("gem_emerald") }, label = { Text("Emerald Profile") })
+                                ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+                                    AssistChip(onClick = { onOpenKnowledgeMap("kmap_dealer_s_guide_to_emerald_fillers_2025") }, label = { NoWrapLabel("Open Emerald Fillers Mind Map") })
+                                    AssistChip(onClick = { onOpenEncyclopedia("gem_emerald") }, label = { NoWrapLabel("Emerald Profile") })
                                 }
                             }
                         }
@@ -252,10 +251,13 @@ internal fun TreatmentsSyntheticsScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("Select Observed Clues (${selectedClues.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        AdaptiveHeaderActionRow(
+                            title = "Select Observed Clues (${selectedClues.size})",
+                            titleStyle = MaterialTheme.typography.titleSmall,
+                            titleFontWeight = FontWeight.SemiBold,
+                        ) {
                             if (selectedClues.isNotEmpty()) {
-                                TextButton(onClick = { selectedClues = emptySet() }) { Text("Clear Clues") }
+                                TextButton(onClick = { selectedClues = emptySet() }) { NoWrapLabel("Clear Clues") }
                             }
                         }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -879,25 +879,21 @@ private fun CompareTab(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            AdaptiveHeaderActionRow(
+                title = "Side-by-Side Comparison",
+                titleStyle = MaterialTheme.typography.titleMedium,
             ) {
-                Text("Side-by-Side Comparison", style = MaterialTheme.typography.titleMedium)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = {
+                TextButton(
+                    onClick = {
                         val tmp = left
                         onLeftChange(right)
                         onRightChange(tmp)
-                    }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("Swap")
-                    }
-                    ContextualSourceInfoIcon(
-                        references = listOf(FancyDiamondStore.toSourceReference(dataset, "gg", "pp. 50–52, 144–146, Figs. 22–23")),
-                    )
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(4.dp))
+                    NoWrapLabel("Swap")
                 }
             }
         }

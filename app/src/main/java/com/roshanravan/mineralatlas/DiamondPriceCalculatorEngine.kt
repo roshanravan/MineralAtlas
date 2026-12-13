@@ -65,15 +65,15 @@ internal enum class DiamondCalcShape(
 }
 
 internal enum class DiamondPriceProviderMode(val key: String, val label: String, val requiresNetwork: Boolean) {
-    Manual("manual", "Manual Pricing (Offline & Free)", false),
-    AuthorizedCsv("authorized_csv", "Authorized CSV Import (Local)", false),
-    FictionalFixture("fictional_fixture", "Fictional Demo Fixtures (Testing)", false),
-    LegacyApi("legacy_api", "Legacy CSV Endpoint (Authorized Testing)", true),
-    ModernApi("modern_api", "Modern API (Authorized Testing)", true);
+    ModernApi("modern_api", "Modern API", true),
+    LegacyApi("legacy_api", "Legacy CSV Endpoint", true),
+    Manual("manual", "Manual Pricing", false),
+    AuthorizedCsv("authorized_csv", "Authorized CSV Import", false),
+    FictionalFixture("fictional_fixture", "Fictional Demo Pricing", false);
 
     companion object {
         fun fromKey(raw: String?): DiamondPriceProviderMode =
-            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: Manual
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: ModernApi
     }
 }
 
@@ -186,11 +186,15 @@ internal data class DiamondMemoryItem(
 internal data class DiamondSyncMetadata(
     val lastSuccessfulSyncUtc: String = "",
     val lastAttemptedSyncUtc: String = "",
-    val lastSyncStatus: String = "Never synced",
+    val lastAttemptEpochMs: Long = 0L,
+    val lastSyncStatus: String = "Not connected yet — Manual Pricing active",
     val lastSyncError: String = "",
     val roundPublicationDate: String = "None",
     val pearPublicationDate: String = "None",
-    val activeProvider: DiamondPriceProviderMode = DiamondPriceProviderMode.Manual,
+    val roundRecordCount: Int = 0,
+    val pearRecordCount: Int = 0,
+    val activeProvider: DiamondPriceProviderMode = DiamondPriceProviderMode.ModernApi,
+    val isConnected: Boolean = false,
 )
 
 internal object DiamondPriceEngine {

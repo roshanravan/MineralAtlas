@@ -1,6 +1,6 @@
-# MineralAtlas — Master Physical-Device Testing Checklist (117 Cases)
+# MineralAtlas — Master Physical-Device Testing Checklist (120 Cases)
 
-**Version:** `v1.0.0` (Build 46) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
+**Version:** `v1.0.0` (Build 47) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
 
 > Tip: You can execute every single case below directly inside the app via **Settings → In-App Testing Assistant**, tap **Open Tool**, record Pass/Fail/Notes/Screenshots, and export TXT, CSV, JSON, or PDF offline.
 
@@ -90,7 +90,7 @@
 | `TC-WGT-06` | P0 | Tools | Specific Gravity Calculator water-temperature presets (15–30 °C) & heavy liquids | SG = 3.993 (20 °C) / 4.000 (nominal) | Exact temperature-corrected SG and clear validation guard when immersed ≥ dry mass. |
 | `TC-WGT-07` | P1 | Tools | Unit Converter BigDecimal precision (ct, g, ozt, dwt, mm, in, °C/°F) | 31.103477 g, 20 dwt, 1 g, 1 in | Exact conversions with zero floating-point drift. |
 
-## 8. Diamond D–Z, Clarity, Proportions, LGD & FCD (9 cases)
+## 8. Diamond D–Z, Clarity, Proportions, LGD & FCD (10 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -103,6 +103,7 @@
 | `TC-DIA-07` | P0 | Gemology | Natural vs. HPHT/CVD LGD Screening Disposition Workflow | Disposition = Refer (Natural IIa / HPHT / CVD) | Correctly outputs Refer disposition noting natural Type IIa diamonds also test UV-transparent. |
 | `TC-DIA-08` | P0 | Gemology | Diamond Shapes & Cuts Library & 'Use as Plotting Template' handoff | Tap 'Use as Plotting Template' | Launches Unified Inclusion Plotter pre-loaded with that exact cut template (2,270 compatible cuts in Private Edition). |
 | `TC-DIA-12` | P0 | Gemology | Professional Diamond Price Calculator exact BigDecimal math, Matrix & CSV import (MA-008) | Benchmark $15,000 · Net $7,500/ct · Net Total $11,250 | Exact BigDecimal math with zero rounding drift; exact bracket boundaries without 0.99→1.00 rounding; clear fictional demo badge and Rapaport attribution. |
+| `TC-DIA-13` | P0 | Gemology | Diamond Price Calculator opt-in Live Subscriber Connectivity & Dealer Grid UI (MA-008) | Modern API or Legacy CSV Test Connection + Download Round & Pear | Zero automatic requests before explicit opt-in; valid Round & Pear lists commit independently with dates & freshness; prior valid list preserved if update fails. |
 
 ## 9. Pearl Lab (7VF, Color, Weight & Strands) (7 cases)
 
@@ -116,7 +117,7 @@
 | `TC-PRL-06` | P2 | Gemology | Pearl Side-by-Side Quality Comparison (zero composite score) | Akoya vs. Freshwater | Contrasts each Value Factor clearly with zero fabricated numeric score. |
 | `TC-PRL-07` | P1 | Gemology | Pearl Species (15 mollusks), X-Ray/Micro-CT ID & CIBJO Treatments | Pinctada maxima, Conch, Melo, X-radiography | All 15 species and radiography/treatment references load accurately. |
 
-## 10. Unified Inclusion Plotter & Exports (9 cases)
+## 10. Unified Inclusion Plotter & Exports (10 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -129,6 +130,7 @@
 | `TC-PLT-07` | P0 | Gemology | Export Inclusion Plot to PNG, SVG & Printable PDF via Share | Export PNG, SVG, and PDF | All 3 formats generate valid readable files showing Crown/Pavilion, symbol legend, metadata, and 'NOT an official laboratory certificate' disclaimer. |
 | `TC-PLT-08` | P1 | Gemology | Colored Stone Clarity Types (63 gems) & Cutting Quality Windowing/Extinction | Live Canvas optical return | Accurate GIA Clarity Type classification and responsive face-up light-return preview. |
 | `TC-PLT-10` | P0 | Gemology | Inclusion Plotter verified defaults, Dual C+P view & template filters (MA-001) | Diamond: Round Brilliant 57% None Culet; Colored: Cushion Brilliant | Correct verified defaults load automatically; annotations stay strictly isolated between Crown and Pavilion; personal default persists across relaunch. |
+| `TC-PLT-11` | P0 | Gemology | Inclusion Plotter Diamond-first opening default & compact canvas layout (MA-001) | Diamond default → Switch Colored Gemstone → Switch back to Diamond | Opens in Diamond mode with verified Round Brilliant None-Culet paired views side by side; Colored Gemstone loads Cushion Brilliant side by side; annotations never silently lost. |
 
 ## 11. Jewelry Workspace & 60 Jeweler's Calculators (9 cases)
 
@@ -172,7 +174,7 @@
 | `TC-WBK-06` | P0 | Jewelry | Export multi-page Examination Dossier PDF & Plain Text via Share | Export PDF and open in device PDF viewer | Clean readable multi-page PDF including metals, gemstones, condition, provenance, and 'NOT an official gemological laboratory certificate' disclaimer. |
 | `TC-WBK-07` | P2 | Jewelry | Workbench cross-tool launches (Identify, Plotter, Metals, Design, Period) | Plotter / Weight / Metals / Period | Each shortcut opens its canonical screen and Back restores the active dossier. |
 
-## 14. Backup, Privacy, Links, Themes & Accessibility (14 cases)
+## 14. Backup, Privacy, Links, Themes & Accessibility (15 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -190,4 +192,5 @@
 | `TC-UX-12` | P1 | Settings | Font Customization, High Contrast & Live Scientific Preview (MA-004) | Inspect preview card, Weight Estimator & Dictionary | Readable typography across light/dark/AMOLED themes without runaway double-scaling or clipped buttons; Reset restores defaults immediately. |
 | `TC-UX-13` | P0 | Settings | Manual & Opt-In Application Update Checker & offline safety (MA-003) | Defaults OFF; clean offline notice | Defaults OFF; zero background network requests when disabled; graceful offline handling; manual download opens official GitHub Releases in browser. |
 | `TC-UX-14` | P0 | Gemology | Clean Ordinary UI without Source/Citation Clutter & Birthstone Date Validation (MA-006/MA-007) | April 31 → error; Feb 29 → valid Pisces | Ordinary UI stays crisp and uncluttered while legal attributions remain in About; impossible calendar dates show clear validation error while Feb 29 works. |
+| `TC-UX-15` | P0 | Settings | Application-wide responsive button & header layout at 85%–150% font scales | Reset button, Update status chip, Disconnect/Remove, Plotter Custom chip | All action buttons stay intact on clean single lines (stacking cleanly below headings when width is tight) with >= 48dp touch targets. |
 

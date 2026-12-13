@@ -150,18 +150,21 @@ internal fun JewelryPeriodIdScreen(
             )
         }
         item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = makersMarkObserved, onCheckedChange = { makersMarkObserved = it })
-                    Text("Maker's mark / signature observed", style = MaterialTheme.typography.bodyMedium)
+                    Text("Maker's mark / signature observed", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 }
                 if (observations.isNotEmpty() || hallmarksNote.isNotBlank()) {
-                    TextButton(onClick = {
-                        observations = emptyList()
-                        hallmarksNote = ""
-                        makersMarkObserved = false
-                        provenanceNote = ""
-                    }) { Text("Reset all") }
+                    TextButton(
+                        onClick = {
+                            observations = emptyList()
+                            hallmarksNote = ""
+                            makersMarkObserved = false
+                            provenanceNote = ""
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Reset all") }
                 }
             }
         }
@@ -195,14 +198,20 @@ internal fun JewelryPeriodIdScreen(
         // Evaluation Results
         if (results.isNotEmpty()) {
             item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Candidate Historical Periods (${results.size})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    TextButton(onClick = {
-                        val txt = JewelryPeriodIdEngine.formatExaminationSummary(input, results)
-                        context.getSystemService(ClipboardManager::class.java)
-                            ?.setPrimaryClip(ClipData.newPlainText("Jewelry Period Examination", txt))
-                        Toast.makeText(context, "Examination summary copied", Toast.LENGTH_SHORT).show()
-                    }) { Text("Copy summary") }
+                AdaptiveHeaderActionRow(
+                    title = "Candidate Historical Periods (${results.size})",
+                    titleStyle = MaterialTheme.typography.titleMedium,
+                    titleFontWeight = FontWeight.SemiBold,
+                ) {
+                    TextButton(
+                        onClick = {
+                            val txt = JewelryPeriodIdEngine.formatExaminationSummary(input, results)
+                            context.getSystemService(ClipboardManager::class.java)
+                                ?.setPrimaryClip(ClipData.newPlainText("Jewelry Period Examination", txt))
+                            Toast.makeText(context, "Examination summary copied", Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Copy summary") }
                 }
             }
             items(results, key = { it.period.id }) { res ->

@@ -485,9 +485,14 @@ internal fun AppUpdateCheckerSettingsCard() {
 
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Application Updates (GitHub Releases)", style = MaterialTheme.typography.titleMedium)
-                AssistChip(onClick = {}, label = { Text(eval.status.label, style = MaterialTheme.typography.labelSmall) })
+            AdaptiveHeaderActionRow(
+                title = "Application Updates (GitHub Releases)",
+                titleStyle = MaterialTheme.typography.titleMedium,
+            ) {
+                AssistChip(
+                    onClick = {},
+                    label = { NoWrapLabel(eval.status.label, style = MaterialTheme.typography.labelSmall) },
+                )
             }
             Text(
                 "Installed: v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE}) · Channel: ${BuildConfig.EDITION_CHANNEL} · Cert: $certPrefix",
@@ -503,9 +508,10 @@ internal fun AppUpdateCheckerSettingsCard() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            ResponsiveActionRow {
                 Button(
                     enabled = !checking,
+                    modifier = Modifier.heightIn(min = 48.dp),
                     onClick = {
                         checking = true
                         scope.launch {
@@ -514,12 +520,15 @@ internal fun AppUpdateCheckerSettingsCard() {
                         }
                     },
                 ) {
-                    Text(if (checking) "Checking..." else "Check for Updates")
+                    NoWrapLabel(if (checking) "Checking..." else "Check for Updates")
                 }
                 if (eval.status == UpdateAvailabilityStatus.UpdateAvailable) {
                     val targetUrl = eval.compatibleAsset?.downloadUrl ?: eval.releasePageUrl ?: AppUpdateEngine.RELEASES_WEB_URL
-                    FilledTonalButton(onClick = { openExternal(targetUrl) }) {
-                        Text("Download via Browser")
+                    FilledTonalButton(
+                        onClick = { openExternal(targetUrl) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        NoWrapLabel("Download via Browser")
                     }
                 }
             }
@@ -551,7 +560,7 @@ internal fun AppUpdateCheckerSettingsCard() {
 
             HorizontalDivider()
             Text("Automatic Check Schedule (Optional)", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ResponsiveChipFlow {
                 UpdateCheckFrequency.entries.forEach { freq ->
                     FilterChip(
                         selected = frequency == freq,
@@ -559,12 +568,12 @@ internal fun AppUpdateCheckerSettingsCard() {
                             frequency = freq
                             AppUpdateCheckerStore.saveFrequency(context, freq)
                         },
-                        label = { Text(freq.label, style = MaterialTheme.typography.labelSmall) },
+                        label = { NoWrapLabel(freq.label, style = MaterialTheme.typography.labelSmall) },
                     )
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Include prerelease builds (RC / Beta)", style = MaterialTheme.typography.bodySmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Include prerelease builds (RC / Beta)", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 Switch(
                     checked = includePre,
                     onCheckedChange = {

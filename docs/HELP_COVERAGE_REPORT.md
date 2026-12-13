@@ -1,6 +1,6 @@
 # MineralAtlas — Help System Coverage Report
 
-**Version:** `v1.0.0` (Build 46) · **Machine-Readable Inventory:** `docs/help_coverage_inventory.json`
+**Version:** `v1.0.0` (Build 47) · **Machine-Readable Inventory:** `docs/help_coverage_inventory.json`
 
 ## 1. Executive Coverage Summary
 

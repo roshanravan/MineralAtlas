@@ -768,14 +768,20 @@ private fun DescriptionBuilderTab(
                     }
                     HorizontalDivider()
                     Text(generatedText, style = MaterialTheme.typography.bodySmall)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = {
-                            val toSave = currentRecord.copy(title = title.ifBlank { "$styleModel ($metalFineness)" })
-                            onSave(toSave)
-                            banner = "Saved '${toSave.title}' offline."
-                        }) { Text("Save Description") }
+                    ResponsiveActionRow {
+                        Button(
+                            onClick = {
+                                val toSave = currentRecord.copy(title = title.ifBlank { "$styleModel ($metalFineness)" })
+                                onSave(toSave)
+                                banner = "Saved '${toSave.title}' offline."
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Save Description") }
                         CopyValue(value = generatedText, label = "Copy Description")
-                        OutlinedButton(onClick = { recId = "desc_${System.currentTimeMillis()}"; title = ""; banner = "Started new draft." }) { Text("New") }
+                        OutlinedButton(
+                            onClick = { recId = "desc_${System.currentTimeMillis()}"; title = ""; banner = "Started new draft." },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("New") }
                     }
                 }
             }

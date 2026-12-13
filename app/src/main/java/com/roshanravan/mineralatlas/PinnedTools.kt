@@ -27,9 +27,11 @@ internal fun List<Toolkit>.movePin(tool: Toolkit, delta: Int): List<Toolkit> {
 @Composable
 internal fun PinnedTools(surface: PinSurface, pins: List<Toolkit>, onChange: (List<Toolkit>) -> Unit, open: (Toolkit) -> Unit) {
     var manage by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text("Pinned Tools", Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall)
-        TextButton(onClick = { manage = true }) { Text("Manage Pinned Tools") }
+    AdaptiveHeaderActionRow(
+        title = "Pinned Tools",
+        titleStyle = MaterialTheme.typography.titleSmall,
+    ) {
+        TextButton(onClick = { manage = true }) { NoWrapLabel("Manage Pinned Tools") }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         pins.forEach { tool -> AssistChip(onClick = { open(tool) }, label = { Text(tool.label) }) }

@@ -149,14 +149,12 @@ internal fun TradeColorScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                if (filtered.size == 1) "1 documented term" else "${filtered.size} documented trade terms",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
+                        AdaptiveHeaderActionRow(
+                            title = if (filtered.size == 1) "1 documented term" else "${filtered.size} documented trade terms",
+                            titleStyle = MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.primary),
+                        ) {
                             TextButton(onClick = { onOpenKnowledgeMap("kmap_gemstone_color_terms") }) {
-                                Text("Open Mind Map")
+                                NoWrapLabel("Open Mind Map")
                             }
                         }
                     }
