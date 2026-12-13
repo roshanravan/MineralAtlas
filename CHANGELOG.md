@@ -1,0 +1,389 @@
+# Changelog
+
+## v1.0.0 Official Stable Release · Build 48
+
+- **Diamond Price Calculator — Login to Rapaport (`DiamondPriceCalculatorEngine/ProviderClient/Store/Screen.kt`):**
+  - Renamed Legacy CSV Endpoint to **Login to Rapaport** and made it the #1 default provider (`1. Login to Rapaport`, `2. Manual Pricing`, `3. CSV Import`, `4. Demo Pricing`).
+  - Removed Modern API from the UI, settings, authentication workflow, networking client, and help documentation after physical-device testing confirmed regular Rapaport subscriber username/password CSV login works cleanly.
+  - Added sanitized connection diagnostics (endpoint host/path, HTTP status, error kind — never exposing secrets or pricing data), distinct credential/entitlement/network/HTML/`100×` error messages, and clean `Login / Test Connection`, `Download / Update Price Lists`, `Disconnect`, and `Remove Saved Credentials` controls backed by Android Keystore AES-256-GCM.
+- **Production Release Signing & GitHub Consolidation (`app/build.gradle.kts`, `main`):**
+  - Added opt-in environment-backed `release` signing config (`MINERALATLAS_RELEASE_*` / `.local/release-signing.properties`) keeping secrets strictly outside Git while preserving the separate debug/acceptance keystore.
+  - Consolidated the Android `v1.0.0` codebase cleanly into `main` while preserving Codex's README presentation, GitHub Pages website, 224 screenshots, 94 videos, YouTube publisher workflows, and MA-007 cleaned operating instructions.
+- **Verification:** `66` Python + `162` JVM (**228 / 228** passed), `:app:lintDebug` `0` errors, `0` Kotlin compiler warnings, `88 / 88` Help coverage, `120` manual test cases.
+
+## v1.0.0 Physical Acceptance Corrections & Final Release Prep · Build 47
+
+- **Application-Wide Responsive Layout System (`ResponsiveLayout.kt` + 15 audited UI screens):**
+  - Added reusable `AdaptiveHeaderActionRow`, `AdaptiveStatusActionBlock`, `ResponsiveActionRow`, `ResponsiveChipFlow`, `AdaptiveCompactTileGrid`, and `NoWrapLabel` eliminating horizontal button compression and character-by-character wrapping at `85%–150%` font scales across Diamond Price Calculator (`Disconnect` / `Remove Saved Credentials` below status), Application Update Checker, Font Customization (`Reset to Default`), Inclusion Plotter (`Diamond` / `Colored Gemstone` / `Custom`), Settings Backup, Help, Search, and all 6 workspaces.
+- **MA-008 — Diamond Price Calculator Live Opt-In Connectivity & Everyday Dealer UI (`DiamondPriceProviderClient.kt`, `DiamondPriceStore.kt`, `DiamondPriceCalculatorScreen.kt`):**
+  - Reordered providers with **Modern API** as factory default (zero auto-send; Manual Pricing stays immediately usable offline), followed by **Legacy CSV Endpoint**, **Manual Pricing**, **Authorized CSV Import**, and **Fictional Demo Pricing**.
+  - Implemented opt-in live Modern API (Client ID/Secret Bearer token) and Legacy CSV (Username/Password HTTPS POST) authentication, Test Connection, Connect, independent Round & Pear downloads, strict HTTPS redirect rejection, runtime-verified Android Keystore hardware-backing status, optional Automatic Sync (`Off` default), unified 19-shape selector, and compact adaptive Color (`D–Z`) & Clarity (`FL–I3`) grids.
+- **MA-001 — Inclusion Plotter Default Mode & Compact Header (`InclusionPlotterScreen.kt`):**
+  - Changed general Inclusion Plotter factory default mode to **Diamond** (`Round Brilliant — Table 57% · Culet: None (Pointed)` · Crown & Pavilion side by side), preserved Colored Gemstone **Cushion Brilliant** side-by-side switching and annotation-safe confirmations, and made the upper configuration bar compact/collapsible so the plotting canvas gets viewport priority.
+- **Verification & Release Prep:** Added `Build47AcceptanceTest.kt` (`228/228` tests passing, `0` Lint errors), verified Build 46 → Build 47 upgrade + rendered before/after screenshots on Android 36 emulator (`85%–150%` scales, Portrait/Landscape, Light/Dark), updated `TestingRegistry` (`120` cases), and authored `docs/PRODUCTION_RELEASE_PROCEDURE.md`.
+
+## v1.0.0 Official Release Candidate · Build 46
+
+- **MA-001 — Inclusion Plotter Overhaul (`InclusionPlotterEngine/Store/Screen.kt`, `PlotterTemplatePicker.kt`):**
+  - Verified factory defaults: Diamond opens with paired Crown + Pavilion `Round Brilliant — Table 57% · Culet: None (Pointed)` (**never Large Culet**); Colored Gemstone opens with paired `Cushion Brilliant` (Standard Edition falls back to authorized Built-In vectors).
+  - Fixed multi-path pairing (`446` verified strict 1-to-1 Crown+Pavilion pairs cleanly separated from Combined cuts), added Dual Side-by-Side (`Both | Crown | Pavilion`) canvas with independent normalized coordinates, 10-category browser order, Shape/Culet/Table filters, Detailed/Compact/Grid layouts, Full-Screen Preview, annotation-preserving mode/template confirmation, and persistent Personal Defaults per mode.
+- **MA-002 — Precious Metal Market Price References (`PreciousMetalPriceRef.kt`, `JewelerFormCalculators.kt`):**
+  - Added Kitco external browser links (`Au`, `Ag`, `Pt`, `Pd`), optional validated HTTPS custom URL, explicit Paste/Copy, shared USD/troy oz storage with timestamps/tags, exact `/g`, `/dwt`, `/gr`, `/kg` conversions, and calculation-local overrides across all 6 metal price calculators (zero scraping).
+- **MA-003 — Manual & Opt-In Application Update Checker (`AppUpdateChecker.kt`, `AndroidManifest.xml`, `MainActivity.kt`):**
+  - Added Settings **Application Updates** querying official GitHub Releases metadata only on manual tap or opt-in schedule (Automatic check **OFF by default**), with SemVer anti-downgrade, strict exclusion of Private/Scientific assets publicly, SHA-256 display, and offline resilience.
+- **MA-004 — Font Customization & Accessibility (`FontAccessibility.kt`, `AtlasPreferences.kt`, `MainActivity.kt`):**
+  - Added Settings **Font & Accessibility** with 85%–150% font scale (2.0× combined safety cap), 4 font families, 3 weights, 3 spacings, WCAG 2.1 AAA High Contrast & ink presets, Live Scientific Preview, and Reset.
+- **MA-008 — Professional Diamond Price Calculator (`DiamondPriceCalculatorEngine.kt`, `DiamondPriceStore.kt`, `DiamondPriceCalculatorScreen.kt`):**
+  - Added exact `BigDecimal` (`DECIMAL128`) bidirectional Discount/Net/Total calculator, 19 shapes, D–Z colors, FL–I3 clarities (`FL→IF` optional toggle, `SI3` commercial note), exact carat bracket lookup, Price Matrix (Full USD / Hundreds), `M+/MR/MC` Memory, SAF CSV + Modern JSON validation with 100× protection, hardware-backed `AndroidKeyStore` AES-256-GCM credential store, fictional synthetic demo fixtures, and required Rapaport disclosure (zero real Rapaport data bundled; live API sync disabled pending subscriber verification).
+- **MA-007 — UI Source-Citation Cleanup:** Removed optional visible `(i)` bibliographic popups, `Chart/Row` tags, inline `Source:` lines, Help `References:`, and mineral bibliography clutter from ordinary UI while preserving internal metadata and legally required copyright, Apache 2.0, NHMLA, Kitco, and Rapaport notices.
+- **MA-006 — Stabilization & Verification:** Fixed impossible calendar dates in Birthstone Finder (`April 31`, `Feb 30` rejected; `Feb 29` valid), stabilized `android_dictionary_acceptance.py` against IME Back pops on `HPHT`, added `V100ReleaseFeaturesTest.kt` (`223/223` automated tests passing, `0` Lint errors), updated registries (`88` features, `99` help entries, `18` verified Practical Examples, `117` manual test cases), and authored `docs/RELEASE_1.0.0.md`.
+
+## v1.0.0-rc4 Birthstones, Anniversaries & Gemstone Traditions · Build 45
+
+- **Birthstones, Anniversaries & Gemstone Traditions (`BirthstonesTraditionsEngine/Store/Screen.kt`, `build_birthstones_traditions_dataset.py`):**
+  - Introduce a comprehensive 100% offline, 100% English module covering **12 calendar months** (Modern JA/AGTA/GIA incl. 2002 Tanzanite & 2016 Spinel, Traditional/Historical lists, and 4 International/Regional conventions: US, UK NAJ, Japan JJA 2021 29-gem list, Ayurvedic/Tibetan historical), **31 wedding anniversary milestones** (Years 1–75) with precious metals and traditional vs. modern gifts, **12 zodiac signs**, **4 seasons**, **9 planetary & Vedic Navaratna traditions**, **7 days-of-the-week gemstone associations**, **16 historical symbolism profiles** (contrasting etymology/lore vs. mineralogical science), **12 cultural & folklore traditions**, and **7 gift occasions** (`110` structured records + `8` verified sources).
+  - Add **Interactive Birthstone Finder** (month, exact birthday → zodiac/season, and weekday), **Interactive Wedding Anniversary Finder** (Years 1–75 + nearest-milestone guidance for intermediate years), **Interactive Jewelry Gift Finder** (occasion, birth month, anniversary year, everyday durability filter, color & metal with honest Mohs/care alerts), global offline search, and local persistent **Favorites**.
+  - Maintain strict scientific integrity distinguishing modern jewelry trade conventions from cultural/historical/astrological traditions—never presenting folklore or astrology as scientifically established physical or medical properties.
+  - Wire a single canonical `Toolkit.BirthstonesTraditions` implementation across **Jewelry Workspace**, **Gemology Workspace**, **Tools Workspace**, **Universal Tool Finder** (`87` features + natural-language intents), **HelpRegistry** (`98` entries, `100%` feature coverage, `17` verified Practical Examples), and **In-App Testing Assistant** (`111` structured test cases across `14` categories) with direct cross-links to `GemstoneEncyclopedia`, `PearlLab`, `FancyDiamondLab`, `PreciousMetalsLab`, `JewelryDesignAtlas`, `JewelryHistory`, `Dictionary`, and `Calibrated Size & Weight`.
+  - Bundle `assets/knowledge/birthstones_traditions.json` (`71,887 B`, 12th public dataset) + Private FTS4 `birthstones_traditions.sqlite` (`159,744 B`), add `BirthstonesTraditionsEngineTest.kt` + `test_birthstones_traditions.py`, and author `docs/RELEASE_1.0.0_RC4.md`.
+
+## v1.0.0-rc3 English-Only Content & Interface Standardization · Build 44
+
+- **English-Only Application Standardization:** Standardized all screens, datasets, Help Center guides, Onboarding, Practical Examples, Testing Assistant, Examination Workbench, and Universal Tool Finder in English (retaining 3 authentic historical hallmark notations `۷۵۰`, `足金`, `ФАБЕРЖЕ` inside English historical text).
+- **Periods of Vintage & Estate Jewelry (`JewelryDesignAtlas*`, `build_jewelry_design_atlas_dataset.py`):** Removed Persian/English deck language selectors, translated all Persian educational details into accurate professional English, replaced generic `Slide N` headings with 10 descriptive historical sections preserving Farshid Roshanravan's authorship (`2011-03-06`), search, and History Atlas links, and regenerated both `jewelry_design_atlas.json` and Private `jewelry_design_atlas.sqlite`.
+- **Clean User-Facing Interfaces:** Removed internal development, redistribution-clearance, excluded-photo, clean-room, internal `.sqlite` filename, and milestone-staging notices from normal UI screens while keeping scientific limitations and source attribution intact. Added automated English-only & clean-UI regression tests (`test_public_release_readiness.py`, `HelpAndTestingRegistryTest.kt`), `TC-UX-11` (`108` cases), `docs/ENGLISH_STANDARDIZATION_AUDIT_REPORT.md`, and `docs/RELEASE_1.0.0_RC3.md`.
+
+## v1.0.0-rc2 Master Enhancement Release Candidate · Build 43
+
+- **Dedicated Jewelry Workspace & 6-Workspace Adaptive Navigation (`JewelryWorkspaceScreen.kt`, `PinnedTools.kt`, `AtlasPreferences.kt`, `MainActivity.kt`, `ScienceIcons.kt`):**
+  - Introduce **Jewelry** as the 6th primary workspace (`Discover`, `Explore`, `Identify`, `Gemology`, `Jewelry`, `Tools`) with compact portrait `NavigationBar` + adaptive landscape/tablet `NavigationRail` (`screenWidthDp >= 600`), 6 structured categories sharing canonical engines/saved state, independent `PinSurface.Jewelry` pins, and `ScienceGlyph.Ring`.
+- **100% Tool-Specific Offline Help System & Guided Experience (`HelpRegistry.kt`, `HelpAndGuidanceScreens.kt`, `UniversalSearchScreen.kt`):**
+  - Add KMP-ready `HelpRegistry` (`94` bespoke entries covering `83 / 83` registered features across `22` Help Center categories + `15` independently verified Practical Examples), non-destructive toolbar `?` Contextual Help overlay, 5-step First-Launch Onboarding, upgrade-only What's New, natural-language `"How do I ...?"` search integrated directly into `Universal Tool Finder`, and Settings **Help & Guidance** with non-destructive `Reset Hints`.
+- **Official Links, Community & Voluntary Creator Support (`CreatorPortfolio.kt`, `AboutHubScreens.kt`, `BetaFeedbackScreen.kt`, `.github/FUNDING.yml`, `README.md`):**
+  - Centralize official Telegram (`https://roshanravan.url.lol/mineralatlas`), GitHub (`https://github.com/roshanravan`), email (`roshanravan@gmail.com`), private repo visibility guardrail (`isRepositoryPublic = false`), and tasteful voluntary **Buy Me a Coffee** support (`https://ko-fi.com/roshanravan`) inside a reorganized 6-section About Hub (zero ads, pop-ups, payment SDKs, or supporter-only features).
+- **In-App Testing Assistant & Testing Infrastructure (`TestingRegistry.kt`, `TestingAssistantStore.kt`, `TestingAssistantExporter.kt`, `TestingAssistantScreen.kt`):**
+  - Add `107` structured manual test cases across `14` testing categories with direct tool launch, Pass/Fail/Partial/N/A persistence, regression re-testing flags, local screenshot notes, explicit device-info consent, privacy isolation, and offline **TXT / CSV / JSON / multi-page PDF** export via `FileProvider`.
+- **Scientific Continuity, Documentation & Verification:** Run read-only Batch 3 library analysis (`+260` analyzed), generate machine-readable `help_coverage_inventory.json` & `testing_coverage_inventory.json`, author complete User Guide, Testing Guide, Master Checklist, Community Outreach & Release docs, and add `HelpAndTestingRegistryTest.kt`.
+
+## v1.0.0 Stable Release Candidate · Build 42
+
+- **Stable Release Candidate Packaging (`versionCode = 42`, `versionName = "1.0.0"`):**
+  - Complete Android-first scientific platform integrating all `35` tools & laboratories (`81` registered Universal Tool Finder destinations), `62 / 62` Python verification tests, `136 / 136` JVM unit tests (**198 / 198** passed), `0`-error Android Lint, continuous signing certificate, and audited Standard / Community Beta / Private Scientific RC APKs in `.local/releases/v1.0.0-rc-build42/`. Added `docs/RELEASE_1.0.0_RC.md`.
+
+## v0.9.5 Public Release Preparation · Build 41
+
+- **Public Dataset, Routing & Offline Portability Audit (`test_public_release_readiness.py`, `PublicReleaseReadinessTest.kt`, `MainActivity.kt`, `InclusionPlotterStore.kt`):**
+  - Add automated Public Release Readiness verification suite auditing all `11` public scientific JSON datasets, `creator/portfolio.json`, offline manifest rules, private-asset isolation, and `FeatureRegistry`/`Toolkit`/`ScienceGlyph` integrity (fixing 2 dangling `relatedFeatureIds`).
+  - Add **Offline Backup & Data Portability** card in **Settings** supporting local JSON backup and restore of Examination Workbench Dossiers and Saved Inclusion Plots (`FileProvider`/`OpenDocument`, zero cloud/network), and add `docs/RELEASE_0.9.5.md`.
+
+## v0.9.0 Unified Professional Examination Workbench & Library-Discovered Scientific Enhancements · Build 40
+
+- **Unified Professional Examination Workbench (`ExaminationWorkbenchEngine/Store/Exporter/Screen/Panels.kt`):**
+  - Add 6-tab offline multi-gemstone & multi-metal dossier environment supporting Trade Description Builder, linked Unified Inclusion Plots, textual observed purity stamps & signatures, construction/period assessment, component-level Condition/Damage/Repairs logs, user-supplied Provenance, local attachments, Cost & Value Worksheet (Markup vs. Gross Margin), printable multi-page PDF / Text / JSON Backup & Restore, and Universal Tool Finder integration (`81` registered features).
+- **Library-Discovered Scientific Improvements (`ScientificEnhancementsEngine.kt`, `analyze_scientific_library.py`):**
+  - Add Spectroscopy Unit & Raman Shift Converter (`nm`/`cm⁻¹`/`eV`/`THz` + 10 optical centers in `OpticsLab`), Fresnel Reflectance/Brewster Angle/Lapidary Minimum Pavilion Guide (`CriticalAngleTool`), Hydrostatic Water-Temperature (`15–30 °C`) & Heavy-Liquid Presets (`GravityTool`), Knoop Indentation Hardness (`MohsTool`), and Melee Diamond Sieve-Size quick reference (`ParcelTool`).
+  - Deliver persistent 12-state scientific library coverage analyzer (`43,923` live files verified vs. `32,307` indexed / `29,704` unique), [CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md](docs/CONSOLIDATED_REPORT_v0.8.2_to_v0.8.5.md), [SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md](docs/SCIENTIFIC_LIBRARY_COVERAGE_REPORT.md), [FEATURE_DISCOVERY_REPORT.md](docs/FEATURE_DISCOVERY_REPORT.md), and `docs/RELEASE_0.9.0.md`.
+
+## v0.8.5 Visual Graph Overhaul & Unified Gemstone & Diamond Inclusion Plotter · Build 39
+
+- **Interactive Knowledge Maps — Visual Graph Overhaul (`KnowledgeMapLayoutEngine.kt`, `KnowledgeMapScreen.kt`):**
+  - Root-cause overhaul replacing tiny unlabeled pixel dots and upper-left clipping with density-independent `dp` **Radial Mind Map** & **Hierarchical Tree** layouts, automatic portrait/landscape centering & fit, crisp rounded labeled pills via `TextMeasurer`, 8 branch color families, smooth cubic Bézier edges, progressive collapse (`> 18` nodes) with `(+N)` descendant count badges, centroid pinch-to-zoom, Zoom `−`/`+`, Fit, Reset, Full-Screen mode, and Search & Jump to Node.
+- **Unified Gemstone & Diamond Inclusion Plotter (`InclusionPlotterEngine.kt`, `InclusionPlotterStore.kt`, `InclusionPlotterExporter.kt`, `PlotterTemplatePicker.kt`, `InclusionPlotterScreen.kt`):**
+  - Single shared plotting engine supporting **Diamond**, **Colored Gemstone**, and **Custom** modes, reusing `2,270` validated plotting-compatible vector diagrams (`392` strict 1-to-1 verified Crown+Pavilion pairs; `27` side-profile/unclassified views excluded) from `CutLibrary` (`assets/cuts/vectors.bin`) with zero artwork duplication, plus `14` built-in public outlines and local custom diagram import.
+  - Added `"Use as Plotting Template"` button in `CutLibrary.kt`, *Diamond Plotter* launch in `DiamondGradingScreen.kt`, shared Tab 3 embedding in `ColoredStoneClarityScreen.kt`, move/resize/rotate/delete symbols, freehand/line/curve drawing, Undo/Redo, plot comparison, automatic zero-loss `v0.8.2` migration, `v0.9.0`-ready examination metadata, offline **PNG / SVG / printable PDF export + Android Share** (`FileProvider`, zero network permissions), and `docs/RELEASE_0.8.5.md`.
+
+## v0.8.4 Jewelry Design, Styles, Settings & Manufacturing Atlas · Build 38
+
+- **Jewelry Design, Styles, Settings & Manufacturing Atlas (`JewelryDesignAtlasEngine.kt`, `JewelryDesignAtlasStore.kt`, `JewelryDesignAtlasScreen.kt`, `build_jewelry_design_atlas_dataset.py`):**
+  - Add `208` searchable illustrated profiles across Styles (`68`), Settings (`25` + side-by-side comparison), Metal Surface Finishes (`22`), Plating/Coatings (`18`), Chains (`21`), Clasps & Findings (`24`), Decorative & Manufacturing Techniques (`22`), and dedicated Enameling (`8`).
+  - Add `10` interactive pinch-to-zoom/pan Jewelry Anatomy diagrams (`50` clickable hotspots linked to Gem & Mineral Dictionary), native bilingual EN/FA conversion of Farshid Roshanravan's original 2011 *Periods of Vintage and Estate Jewelry* presentation (`25` slides; unverified third-party photos excluded from redistributable APKs), and offline Professional Jewelry Description Builder (`JewelryDescriptionRecord` foundation for `v0.9.0`).
+  - Bundle `assets/knowledge/jewelry_design_atlas.json` (`204,603 B`) + Private `jewelry_design_atlas.sqlite` (`499,712 B`), refresh `MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip` (`246,732 B`), expand Universal Tool Finder to **`73`** features, and add `docs/JEWELRY_DESIGN_ATLAS_ARCHITECTURE.md` & `docs/RELEASE_0.8.4.md`.
+
+## v0.8.3 Precious Metals & Professional Jeweler's Laboratory · Build 37
+
+- **Precious Metals & Professional Jeweler's Laboratory (`PreciousMetalsEngine.kt`, `PreciousMetalsStore.kt`, `PreciousMetalsLabScreen.kt`, `JewelerFormCalculators.kt`):**
+  - Implement all **60** scientifically validated calculators across 7 categories (`15` Precious Metals, `7` Bracelets & Bangles, `8` Necklaces & Chains reusing `PearlEngine`, `5` Earrings, `8` Rings & Settings, `11` Manufacturing & Bench, `6` Plating & Faraday Electrochemistry) with live vector `Canvas` diagrams, Reset, Copy, and local offline calculation history.
+  - Add searchable `31`-alloy Precious Metals Scientific Reference, `4` fineness systems (`Karat`, `Millesimal`, `Zolotnik`, `Loth`), compact `16`-entry numerical purity stamp guide (hallmark image databases intentionally out of scope per owner Master Plan), and XRF/acid/fire-assay testing limits.
+  - Bundle `assets/knowledge/precious_metals_lab.json` (`55,329 B`) + Private `precious_metals_lab.sqlite` (`143,360 B`), stage `MineralAtlas-Jewelry-Scientific-Resources-v0.1.0.zip`, expand Universal Tool Finder to **`64`** features, and add `docs/JEWELERS_LAB_ARCHITECTURE.md` & `docs/RELEASE_0.8.3.md`.
+
+## v0.8.2 Colored Gemstone Clarity, Cutting Quality & Clean-Room Inclusion Plotting · Build 36
+
+- **Colored Stone Clarity, Cutting Quality & Inclusion Plotter (`ColoredStoneClarityEngine.kt`, `ColoredStoneClarityStore.kt`, `ColoredStoneClarityScreen.kt`, `build_colored_stone_clarity_dataset.py`):**
+  - Add KMP-ready GIA Type I/II/III colored gemstone clarity classification across `63` mapped gemstones (`VVS`/`VS`/`SI`/`I` expectations), interactive Colored Stone Cutting Quality Evaluator with live Compose `Canvas` face-up brilliance/windowing/extinction preview, and 100% clean-room Crown & Pavilion Interactive Inclusion Plotter (`8` stone outlines, `14` standard red/green plotting symbols, offline save/load/delete & copyable summary; zero GPL-2.0 code).
+  - Bundle `app/src/main/assets/knowledge/colored_stone_clarity_plotting.json` (`8,854 B`) + Private `colored_stone_clarity_plotting.sqlite` (`61,440 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`56` features), and add `docs/RELEASE_0.8.2.md`.
+
+## v0.8.1 Diamond Color (D–Z), Clarity, Proportions, Cut Reference, Types & Screening Expansion · Build 35
+
+- **Diamond Grading & Screening Lab (`DiamondGradingEngine.kt`, `DiamondGradingStore.kt`, `DiamondGradingScreen.kt`, `build_diamond_grading_dataset.py`):**
+  - Add KMP-ready GIA D–Z color (`23` grades / `5` groups), Clarity (`11` grades `FL–I3`, `5` factors, `14` characteristics), live trigonometric Round Brilliant cross-section proportions analyzer (`6` presets incl. Tolkowsky 1919 & historic OEC/OMC), `6` Diamond Types (`IaA–IIb`), `6` screening instrument classes, and interactive Natural vs. HPHT/CVD screening workflow.
+  - Bundle `app/src/main/assets/knowledge/diamond_grading_screening.json` (`18,073 B`) + Private `diamond_grading_screening.sqlite` (`94,208 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`53` features), and add `docs/RELEASE_0.8.1.md`.
+
+## v0.8.0 Absorption Spectrum Atlas, UV Fluorescence Atlas & Interactive Refractometer · Build 34
+
+- **Spectroscopy, UV & Refractometer Lab (`OpticsLabEngine.kt`, `OpticsLabStore.kt`, `OpticsLabScreen.kt`, `build_optics_lab_dataset.py`):**
+  - Add KMP-ready `400–700 nm` Absorption Spectrum Atlas (`30` verified spectra with Prism vs. Diffraction Compose `Canvas` spectroscope, wavelength search & side-by-side comparison), LWUV/SWUV Fluorescence Atlas (`32` diagnostic profiles with chalky/phosphorescence filters), and Interactive `1.30–1.81` Gemological Refractometer with polarizer, rotation optic-sign solver, birefringence calculation & live candidate matcher.
+  - Bundle `app/src/main/assets/knowledge/optics_lab.json` (`48,013 B`) + Private `optics_lab.sqlite` (`139,264 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`50` features), and add `docs/RELEASE_0.8.0.md`.
+
+## v0.7.8 Gemstone Origins & Optical Phenomena · Build 33
+
+- **Gemstone Origins & Optical Phenomena (`OriginsPhenomenaEngine.kt`, `OriginsPhenomenaStore.kt`, `OriginsPhenomenaScreen.kt`, `build_origins_phenomena_dataset.py`):**
+  - Add KMP-ready origins, provenance & optical phenomena workspace covering `36` classic & modern deposits, `4` curated geological/inclusion comparison presets, `14` optical phenomena with Compose `Canvas` physics diagrams, and an `8`-step *Power of Provenance* paperwork audit checklist.
+  - Bundle `app/src/main/assets/knowledge/origins_phenomena.json` (`46,193 B`) + Private `origins_phenomena.sqlite` (`155,648 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`47` features), and add `docs/RELEASE_0.7.8.md`.
+
+## v0.7.7 Treatments, Enhancement Codes, Natural, Synthetic & Simulants · Build 32
+
+- **Treatments, Enhancement Codes & Separation Assistant (`TreatmentsSyntheticsEngine.kt`, `TreatmentsSyntheticsStore.kt`, `TreatmentsSyntheticsScreen.kt`, `build_treatments_synthetics_dataset.py`):**
+  - Add KMP-ready AGTA/CIBJO/LMHC enhancement code decoder & disclosure builder (`18` codes), `6`-tier Emerald Clarity-Filler Triage (*2025 Dealer Guide*), and clue-based Natural vs. Synthetic/Simulant Separation Assistant (`14` growth/simulant profiles, `24` clues, zero invented percentages, mandatory advanced-lab referral triggers).
+  - Bundle `app/src/main/assets/knowledge/treatments_synthetics.json` (`35,114 B`) + Private `treatments_synthetics.sqlite` (`147,456 B`, FTS4), wire into **Gemology**, **Tools**, and **Universal Tool Finder** (`45` features), and add `docs/RELEASE_0.7.7.md`.
+
+## v0.7.6 Comprehensive Gemstone Encyclopedia & Comparison · Build 31
+
+- **Comprehensive Gemstone Encyclopedia & Comparison (`GemstoneEncyclopediaEngine.kt`, `GemstoneEncyclopediaStore.kt`, `GemstoneEncyclopediaScreen.kt`, `build_gemstone_encyclopedia_dataset.py`):**
+  - Add KMP-ready encyclopedia & diagnostic comparison engine covering `91` verified gemstone species, varieties & diagnostic benchmarks (`assets/knowledge/gemstone_encyclopedia.json` `208,966 B` + Private `gemstone_encyclopedia.sqlite` `413,696 B`, FTS4), incorporating Farshid Roshanravan's Ruby, Sapphire & Emerald field evaluation checklists.
+  - Provide 3-tab Compose UI (**Encyclopedia** with RI/SG/DR/color/group filters, **Compare** up to 4 gems with automated RI/SG/optic/durability separation diagnostics & `7` look-alike presets, and **Care & Durability Advisor**).
+  - Register `ref.gemstone_encyclopedia` & `ref.gemstone_comparison` in `FeatureRegistry` (`43` total features) with live monograph search and intent routing (`"compare ruby and spinel"`, `"ultrasonic safe gemstones"`), and add `docs/RELEASE_0.7.6.md`.
+
+## v0.7.5 Gemstone Trade Color Terminology Atlas · Build 30
+
+- **Gemstone Trade Color Terminology Atlas (`TradeColorEngine.kt`, `TradeColorStore.kt`, `TradeColorScreen.kt`, `build_trade_color_dataset.py`):**
+  - Add KMP-ready pure Kotlin engine and 3-tab Compose workspace (**Trade Terms**, **Lab Criteria**, **Ethics & Rules**) covering `16` documented trade color terms (`Pigeon's Blood`, `Royal Blue`, `Cornflower Blue`, `Kashmir Blue`, `Padparadscha`, `Paraíba`, `Mandarin`, `Santa Maria`, `Jedi`, `Tsavorite`, `Imperial Jade`, `Imperial Topaz`, `Neon / Electric`, `Peacock`, `Muzo Green`, `Canary / Argyle Champagne & Cognac`) across all 8 required dimensions with strict no-RGB and no-origin-from-color guardrails.
+  - Build redistribution-cleared `app/src/main/assets/knowledge/trade_color_terms.json` (`32,451 B`) and Private `trade_color_terms.sqlite` (`94,208 B`).
+  - Wire directly into **Gemology**, **Tools**, **Universal Tool Finder** (`"Pigeon blood"` → direct term deep-link), **Knowledge Maps**, **ColorLab**, **Fancy Color Diamond Lab**, **Pearl Lab**, and **Dictionary**, and add `docs/RELEASE_0.7.5.md`.
+
+## v0.7.4 Jewelry Period Identification Assistant & Interactive Knowledge Map Explorer · Build 29
+
+- **Jewelry Period Identification Assistant (`JewelryPeriodIdEngine.kt`, `JewelryPeriodIdScreen.kt`):**
+  - Add KMP-ready evidence-based historical jewelry examination assistant supporting multi-component / composite assembly observations (`Overall`, `Mounting`, `Stones & Cuts`, `Findings`, `Repairs`), chronological anachronism detection, revival alerts, missing-evidence reporting, and copyable summaries (**zero invented probability percentages**).
+- **Interactive Knowledge Map Explorer (`KnowledgeMapEngine.kt`, `KnowledgeMapStore.kt`, `KnowledgeMapScreen.kt`, `build_knowledge_maps_dataset.py`):**
+  - Convert all **12** verified original Mermaid mind maps & timelines (`748` nodes, `61` canonical links) authored by Farshid Roshanravan into redistribution-cleared `app/src/main/assets/knowledge/knowledge_maps.json` (`274,143 B`) and Private `knowledge_maps.sqlite` (`237,568 B`).
+  - Provide zoomable/pannable **Visual Graph** (`Canvas`) + collapsible **Tree & Outline** views, in-map search, offline bookmarks, lineage breadcrumbs, and direct canonical links into MineralAtlas tools.
+  - Wire both tools and all `748` knowledge map nodes into **Discover**, **Gemology**, **Tools**, and **Universal Tool Finder** (preserving 5 bottom navigation tabs) and add `docs/RELEASE_0.7.4.md`.
+
+## v0.7.3 Jewelry History Atlas & Historical Diamond Cut Evolution · Build 28
+
+- **Jewelry History Atlas (`JewelryHistoryEngine.kt`, `JewelryHistoryStore.kt`, `JewelryHistoryScreen.kt`):**
+  - Add KMP-ready history engine and 4-tab Compose workspace (**Timeline**, **Browse & Filter**, **Compare**, **Cuts & Houses**) covering `42` documented historical periods (`31` Western eras, artistic movements & revival styles + `11` parallel global traditions: Persia/Iran, South Asia/Mughal, Ottoman, Imperial China, Japan, Korea, Pre-Columbian Americas, Africa, Russian Imperial, Iberian & Colonial, Native American Southwest), Mourning & Sentimental track, `10`-stage Historical Diamond Cut Evolution linked to `CutLibrary`, and `14` Important Jewelry Houses.
+  - Wire into **Discover**, **Gemology**, **Tools**, and **Universal Tool Finder** (`FeatureRegistry` + `"Jewelry from the 1920s"` direct Art Deco intent routing) while preserving all 5 bottom navigation tabs.
+  - Build redistribution-cleared `app/src/main/assets/knowledge/jewelry_history.json` (`114,360 B`) and Private `.local/private-v02/laboratories/jewelry_history.sqlite` (`274,432 B`) via `tools/science/build_jewelry_history_dataset.py`.
+  - Update Telegram Beta wording for single community Releases topic manual upload workflow and add `docs/RELEASE_0.7.3.md`.
+
+## v0.7.2 Universal Tool Finder, Laboratory Integration & Community Beta Infrastructure · Build 27
+
+- **Universal Tool Finder & Centralized Feature Registry (`UniversalSearchEngine.kt`, `UniversalSearchStore.kt`, `UniversalSearchScreen.kt`):**
+  - Add KMP-ready pure Kotlin `FeatureRegistry` (`34` implemented tools, labs, subtools, references, publications & Beta Feedback with strict `isImplemented` and edition-availability gating) and offline `UniversalSearchEngine` supporting natural-language intent detection (`"8x6 oval sapphire"`, `"How many pearls in a necklace"`, `"Calculate sapphire weight"`, `"Identify a blue stone"`, `"Fancy Vivid Pink"`, `"Old Mine"`, `"Calculate density"`, `"Convert ring size"`), diacritic folding, abbreviations, professional terminology, and bounded Damerau-Levenshtein typo tolerance.
+  - Upgrade global Atlas Search into one unified `UniversalSearchScreen` with consistent access bars across **Discover**, **Gemology**, and **Tools** (5 bottom tabs preserved), adding Recent Searches (clearable), Frequently Used Tools, Pinned Tools, Quick Intent Suggestions, 7 Category Filter Chips, Result-Type Badges, direct subtool deep-linking, and Related Tools chips.
+- **Fancy Color Diamond & Pearl Laboratory Integration & Bug Fixes:**
+  - Wire direct `subtool:*` and prefilled query deep-linking into `FancyDiamondLabScreen`, `PearlLabScreen`, `WeightWorkflow` (`CalibratedSizeAndWeightScreen`, `ProfessionalWeightTool`), and `IdentificationScreen`, plus cross-lab links to ColorLab, CutLibrary, and Unit Converter.
+  - Enable `BuildConfig.EDITION_CHANNEL` (`private` / `standard` / `community-beta` with hard Gradle guard forbidding `privateAssets` in Community Beta), fix stale fallback version string in `CreatorPortfolio.kt`, and update About Hub `VersionHistory` through `v0.7.2`.
+- **Beta Testing & Feedback UI + Telegram Community Beta Distribution Infrastructure:**
+  - Add offline `BetaFeedbackScreen.kt` (Settings, About Hub & Universal Tool Finder) distinguishing Technical Bug (`[BUG]`), Scientific Inaccuracy (`[SCIENCE]`), Usability Issue (`[UX]`), and Feature Suggestion (`[FEATURE]`), with Edition/Redistribution notice, copy/email (`roshanravan@gmail.com`), and optional external Telegram link (zero `INTERNET` permission).
+  - Add `tools/release/prepare_release_package.py`, `telegram_publish.py` (env-var credentials only, safe dry-run default, hard private/EPS/network-permission blocker), `test_release_tools.py`, `docs/TELEGRAM_BETA_DISTRIBUTION.md`, `docs/BETA_FEEDBACK_TRIAGE.md`, and `docs/RELEASE_0.7.2.md`.
+- **Concurrent Preparatory Expansion Databases (`tools/science/build_expansion_databases.py`, `test_expansion_databases.py`):**
+  - Build and verify preparatory SQLite databases under `.local/expansion-staging-v073/` (`knowledge_maps.sqlite` `12` maps / `748` nodes, `jewelry_history.sqlite` `39` Western & global periods / `107` traits / `8` houses, `trade_color_terms.sqlite` `13` terms) ready for `v0.7.3`–`v0.7.5` without bloating Build 27 APKs.
+
+## v0.7.1 Pearl Laboratory (Closed Beta) · Build 26
+
+- **Pearl Laboratory (`PearlEngine.kt`, `PearlStore.kt`, `PearlLabScreen.kt`):**
+  - Add KMP-ready pure Kotlin Pearl Laboratory engine (`PearlEngine.kt`, zero Android imports), SQLite/SharedPreferences adapter (`PearlStore.kt`) with clean Standard Edition public core fallback, and interactive 5-tab Material 3 Compose workspace (**Examine & Build**, **Color & Shapes**, **Weight & Strand**, **Compare**, **Encyclopedia & ID**) wired into **Gemology**, **Tools**, Pinned Tools, **Gem & Mineral Dictionary**, and global **Atlas Search**.
+  - Implement **Pearl Examination & Seven Value Factors** supporting Individual, Pair, Parcel, and Strand formats, `"Unknown"` / `"Not examined"` / `"Not applicable"` states, both **Classic 2011** and **GIA Summer 2025 5-Tier Nacre** classification scales side by side, structured **Inventory / Examination / Appraisal** Description Builder (never automatically claiming Natural origin or Untreated status without explicit laboratory verification), and offline Save/Edit/Copy/Delete persistence.
+  - Implement **Pearl Color Laboratory** (tappable 19-hue GIA pearl wheel [10 Warm + 9 Cool] + 3 Neutrals + 3 Near-Neutrals + layered Bodycolor/Overtone/Orient illustrative orb preview) and **Pearl Shapes & Measurements** (all 7 official GIA shapes + 6 documented modifiers/forms [`Circled`, `Keshi`, `Coin`, `Blister`, `Mabe`, `Stick / Biwa`] with interactive Canvas measurement diagrams).
+  - Implement **Pearl Weight Estimator** (shape-specific geometry, adjustable SG presets, `g` / `ct` / `pearl grains` / `momme` / `kan`, forward & reverse solvers, individual & parcel, explicit Estimated vs. Measured distinction) and **Professional Strand Calculator** (uniform & graduated strands, 3 forward/reverse solve modes, knot spacing, clasp length, multi-strand 1–5, metric/imperial units, total weight estimate, CIBJO Clause 4.1.6 uniform rounding-down guidance, and interactive graphical Canvas strand preview).
+  - Implement **Side-by-Side Pearl Quality Comparison** across all 7 GIA Value Factors (strictly zero invented composite numeric quality score) and **Pearl Encyclopedia & Identification** covering **15** searchable mollusk species (adding Pipi, Quahog, Pen Shell, Giant Clam alongside Akoya, South Sea, Tahitian, Freshwater, Biwa, Sea of Cortez, Mabe, Gulf/Basra, Abalone, Conch, Melo), X-radiography, micro-CT, SSEF phase-contrast/darkfield imaging, treatments, imitations, CIBJO 2020/2021 Special Care `(SC)` disclosure, Dictionary-linked terminology, and research reference tables.
+- **Enriched `pearls.sqlite` (Schema v3, Private Scientific Edition only):**
+  - Upgrade `tools/science/build_laboratories_db.py` & `test_laboratories_db.py` to build schema-v3 `pearls.sqlite` (`294,912` bytes: `7` sources, `25` pearl hues, `34` value factors, `15` mollusk species, `13` pearl shapes, `9` overtones, `9` treatments/testing records, `8` strand standards, `14` terminology entries, `2` studies / `10` series, `127` FTS4 references) packaged alongside `diamonds.sqlite` (`331,776` bytes) exclusively in Private Build 26 while Standard Build 26 ships cleanly with `0` private assets.
+- **Documentation & Governance:**
+  - Add `docs/RELEASE_0.7.1.md` and update `ROADMAP.md`, `docs/GEMOLOGY_ROADMAP.md`, `docs/LABORATORIES_ARCHITECTURE.md`, `docs/CLOSED_BETA_TESTING_GUIDE.md`, `STATUS.md`, `AGENTS.md`, and `docs/AGENT_HANDOFF.md` while preserving `v0.7.0` Build 25 and all earlier checkpoints untouched.
+
+## v0.7.0 Fancy Color Diamond Laboratory (Closed Beta) · Build 25
+
+- **Fancy Color Diamond Laboratory (`FancyDiamondEngine.kt`, `FancyDiamondStore.kt`, `FancyDiamondLabScreen.kt`):**
+  - Add KMP-ready pure Kotlin Fancy Color Diamond engine (`FancyDiamondEngine.kt`) and interactive 4-tab laboratory workspace (**Hue & Builder**, **Compare**, **Science & Types**, **Studies & Icons**) integrated into **Gemology**, **Tools**, Pinned Tools, **Diamond Shapes & Cuts**, and global **Atlas Search**.
+  - Implement interactive 27-hue GIA clockwise color wheel + 5 special non-hue categories (`Pink`, `Brown`, `Gray`, `White`, `Black`), hue-specific GIA Fancy-grade rules, low-saturation consolidation guidance, GIA Description Builder (with `"Unknown / Not examined"`, mounted diamond grade ranges, and offline saved notebook), strictly separated GIA vs. Gemewizard Shorthand Interpreter (`slpP`, `stpR`, `GY/YG`), and Side-by-Side Color Comparison with 5 published presets (*Hope vs. Blue Heart*, *Blue Heart vs. Heart of Eternity*, *Yellow vs. Blue Grade Space*, *Argyle vs. Golconda Pink*, *Classic vs. Reverse Chameleon*).
+  - Add searchable laboratory references for **13** causes of color, **6** diamond types (`IaA–IIb`), **7** origin & treatment screening guides (educational only — no automatic RGB grading or origin inference), **10** historical & commercial terminology guides (`Argyle C1–C7` Champagne/Cognac, `Canary`, `Cape`, `Chameleon`, etc.), interactive published G&G study bar charts (**Blue `n=462`**, **Pink `n=1,490`/`972`**, **Yellow `n=24,668`/`17,152`/`10,399`**, **Chameleon `n=39`**), and **18** notable historic colored diamond profiles with favorites and cut/compare links.
+- **Permanent Scientific Resource Library Index (`tools/science/index_scientific_library.py`, `test_scientific_library_index.py`, `docs/SCIENTIFIC_RESOURCE_INDEX.md`):**
+  - Add reusable read-only library indexer across authorized backup roots (`D:\BACKUP\E-Books\GIA` & `D:\BACKUP\E-Books\Gemology`) building `.local/scientific-resources/scientific_library_index.sqlite` (`32,307` files, `29,704` canonical, `2,603` exact SHA-256 duplicates, `24` multi-label categories, FTS4 search, persistent checkpoints) for shared Codex & Antigravity reuse.
+- **Deterministic Laboratory Database Pipeline (`tools/science/build_laboratories_db.py`, `test_laboratories_db.py`):**
+  - Build enriched `diamonds.sqlite` (`331,776` bytes, `12` sources including 2009–2025 peer-reviewed *Gems & Gemology* monographs, `6` studies / `74` series rows, `22` notable diamonds including Winston Red 2025 & Gaillou 2010 Wittelsbach-Graff, `112` FTS4 references) strictly inside `.local/private-v02/laboratories/` (Private Scientific Edition only; Standard Edition uses clean public core with zero private extracts) and concurrently prepare verified `pearls.sqlite` (`208,896` bytes, `7` sources including CIBJO 2020/2021, GIA Summer 2025 5-Tier Nacre Update alongside 2011 classic terms, and SSEF 2017 X-ray imaging, `96` FTS4 references) for `v0.7.1`.
+- **Confirmed Contact Email & Roadmap Revision:**
+  - Enable owner-confirmed creator contact email `roshanravan@gmail.com` (`ProjectContactConfig.confirmedEmail`) while preserving the legacy About Hub and Branded Startup splash screen unchanged.
+  - Revise `ROADMAP.md` and `docs/GEMOLOGY_ROADMAP.md` for `v0.7.0`–`v0.7.2` while preserving all previously approved deferred commitments (`v0.7.3`–`v1.0.0`), and add `docs/LABORATORIES_ARCHITECTURE.md` and `docs/RELEASE_0.7.0.md`.
+
+## v0.6.1 Professional Calibrated Gemstone Reference & Interface Refinement (Closed Beta) · Build 24
+
+- **Identification Interface Refinement (Build 24):**
+  - Remove `Catalog coverage` from the Identification interface across **Quick**, **Gemology**, and **Mineralogy** modes; relocate offline dataset and diagnostic property coverage summaries to **About MineralAtlas → Scientific Database Information** (`15` About Hub sections).
+  - Reorganize **Gemology** mode into the 7-section examination workflow (**Visual observations** first and expanded by default for new users, **Optical properties** second, **Physical properties**, **Spectroscopic properties**, **Fluorescence**, **Microscopic observations**, **Crystallographic properties**) preserving all `21` diagnostic properties, existing saved sessions, remembered section states, and distinct **Quick** and **Mineralogy** mode workflows.
+- **Diamond Artwork Preservation & Classification Correction (Build 23):**
+  - Preserve `100%` of all `2,297` individual WMF diamond drawings (`2,301 − 4` excluded composite EPS reference sheets) with unchanged original facet geometry and stable asset IDs, while restoring verified **Old Mine Cut** (`9` drawings in `Old Cuts/Mine/`) and `19` additional verified historical cutting styles (`164` drawings total in **Antique & Historic**, including Old European `26`, Transitional `23`, Antique Cushion `6`, Rose `39`, Double Rose `1`, Single `6`, Swiss `3`, Table `6`, Mazarin `3`, Peruzzi `3`, Lisbon `3`, Pendeloque `3`, Antique Marquise `3`, Early Brilliant `9`, 20th-Century `3`, English Round `9`, Half Brilliant `2`, French `3`, Carré `3`; Point Cut transparently documented as absent from individual WMF archive).
+  - Separate verified `cuttingStyle` (`1,414`) from outline shape, shared template geometry (`25`), and unresolved catalog/patent drawings (`858`), replacing misleading outline-family variation totals (`154`, `529`, `212`, `245`, `72`) with exact cutting-style variation counts (`Old Mine Cut variations (9)`, `Old European Cut variations (26)`, `Transitional Cut variations (23)`, `Round Brilliant variations (103)`, `Oval Brilliant variations (132)`, `Princess Cut (Square) variations (73)`, `Emerald Cut variations (62)`) alongside explicit outline-family links (`Explore related round cuts (585)`).
+  - Add 5 browsing categories (**All Cuts**, **Common Cuts** [`27` curated individual drawings], **Antique & Historic**, **Specialty Cuts**, **Favorites**), unrestricted **global search across all 2,297 drawings** from any tab, and non-conflating historical search aliases (`OMC`, `OEC`, `Transitional`, `Antique Cushion`, `Rose Cut`, `Single Cut`, `Swiss Cut`, `Table Cut`, partial `"old"`).
+- Redesign **Calibrated Size & Weight** into a 3-mode professional reference (**Common Sizes**, **Published Tables**, **Compare Gems**) backed by an independently compiled factual catalog (`app/src/main/assets/calibrated/calibrated_catalog.json`: `38` gemstones, `23` species, `10` outline shapes, `18` cutting styles, `4` strictly separated cutting types, `133` commercial sizes, `1,301` gemstone-specific records, `87` transparently flagged reference conflicts, documented supplier tolerances, and `553` preserved historical Miller 1988 appraisal rows in Private Scientific Edition).
+- Add natural-language dimension search, custom matching tolerances, vector shape icons, two-mode gemstone comparison (Published Commercial vs. Scientific Calculated via shared `WeightEstimator.kt`), direct transfers into Forward/Cabochon Weight, Reverse Weight, and enhanced **Melee & Parcel** (single, matched pair, multi-group total, and parcel-weight-to-stone-count estimation).
+- Exclude all four composite EPS reference sheets (*Plate I*, *Plate II*, *Technical Chart 1*, *Technical Chart 2*) and derived EPS cells from all app assets, search, favorites, categories, and counts while preserving original EPS files in `.local/cut-artwork-v060/originals/`, and remove unnecessary technical UI labels (`WMF`, `EPS`, `lossless vector rendering`, `Other cuts`, raw filenames).
+- Replace visible `"Source: <title>"` attribution lines globally with an unobtrusive contextual `ⓘ` information icon opening a compact offline **Reference Information** dialog preserving all 12 internal provenance fields; retain **Scientific Acknowledgments** and **Licenses & Copyright** in About.
+- Refine screen titles (`Calibrated Size & Weight`, `Ring Size Converter`, `Diamond Shapes & Cuts`), singular/plural counts, conditional pagination, roadmap (`v0.6.1` recorded, deferred modules shifted to `v0.6.2–v0.6.4`), and documentation (`docs/CALIBRATED_GEMSTONE_RESEARCH.md`, `docs/CUT_GRAPHICS_MANIFEST.md`, `docs/RELEASE_0.6.1.md`, `docs/CLOSED_BETA_TESTING_GUIDE.md`).
+
+## v0.6.0 Professional Gemology Core (Closed Beta) · Build 21
+
+- Establish official MineralAtlas project identity (`Mineralogy · Gemology · Science`), creator attribution (**Farshid Roshanravan**, Owner of Rayan Gems Inc., New York, USA), heritage (`Originally Pocket Minerals — Established 2009 · Reimagined 2026`), and tagline (`Bridging gemological science, professional experience and technological innovation.`) while preserving the approved crystal-cluster emblem and application ID.
+- Add theme-aware **Branded Startup** screen (deep navy Dark / pure black AMOLED / Light, non-blocking `1.35s` auto-fade, tap to skip, no creator photo on regular launches) and one-time skippable **First-Launch Welcome** screen shown exclusively on fresh installs (upgrading users from Builds 1–20 automatically skip forced onboarding).
+- Replace the flat About page with a structured **About Hub** and 14 dedicated screens (`About MineralAtlas`, `About the Creator` with EXIF-stripped waist-up portrait + tappable full-size pinch-to-zoom photograph + approved biography/expertise/DDC+WFDB memberships, `Research & Publications` with `15` strictly public GitHub publications and offline search/filtering, `Educational Mind Maps` with `11` verified interactive Mermaid maps/timelines, `Software & Technology Projects`, `Project History`, `Mission & Philosophy`, `Contact & Support` + `Scientific Corrections & Contributions` with centralized `ProjectContactConfig.confirmedEmail = null`, `Open-Source Project`, `Scientific Acknowledgments`, `Licenses & Copyright`, `Privacy & Offline Architecture`, and `Version History`).
+- Add Closed Beta readiness: dynamic `PackageManager` version/build (`0.6.0`, Build `21`), `Closed Beta` & edition labels, voluntary non-sensitive `"Copy version & device info"` and `"Copy bug report template"` utilities (zero analytics/telemetry/network permission), complete [docs/CLOSED_BETA_TESTING_GUIDE.md](docs/CLOSED_BETA_TESTING_GUIDE.md), and post-`v1.0.0` KMP/CMP cross-platform strategy documentation in [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md).
+- Expand verification to `68` Kotlin JVM tests + `27` Python tests (`95` total), updated on-device `IdentificationVerification`, fresh-install & Build 20 → Build 21 upgrade emulator tests, 15 multi-theme screenshots, and updated fresh-install handling in `android_dictionary_acceptance.py`.
+
+## v0.6.0 Professional Gemology Core · Build 20
+
+- Replace all dedicated expandable `"Sources & References"` sections across MineralAtlas with a single compact, unobtrusive source attribution line (`Source: <Clean Title> ⓘ` for a single publication; `Sources (N) ⓘ` for multiple distinct publications) backed by a compact offline **Source Information** bibliographic dialog (author/institution, publisher, edition, year, page/chart references, applicability notes, and internal provenance).
+- Remove repeated inline bibliographic citations from Calibrated Size rows, Ring Size cards, Reverse/Forward Weight SG headers, ColorLab absorption bullets, Optical Spectrum rows, SG matches, Identification match explanations, and Foundation reference cards while preserving complete internal provenance and license attributions.
+- Replace raw non-table-% WMF technical filenames in `CutLibrary` display headers with clean shape, subgroup, view, and variation labels while keeping all original archive filenames and asset IDs searchable and accessible inside the `ⓘ` Source Information dialog.
+
+## v0.6.0 Professional Gemology Core · Build 19
+
+- Add conservative, geometrically verified diamond table-percentage extraction (`810` Crown/Combined drawings across 12 verified series in `build_cut_artwork.py`), leaving catalog/patent/sequential IDs and `Pavilion`/`Unknown` views unannotated; add table-% display, range filters, sorting, search, and side-by-side table-% variation comparison in `CutLibrary`.
+- Reorganize `CutLibrary` into **Common Shapes** (prioritizing `50` individual 300-DPI transparent multi-view cells extracted cleanly from `DiamondSketchShapes` Parts 1 & 2, with `20` primary common shapes linked to matching technical WMF variations) and **Advanced Archive** (`2,301` unique WMF+EPS archive drawings), preserving all existing IDs, favorites, and full EPS sheets in one shared manifest.
+- Extract 100% lossless vector polylines and pen styles for all `2,297` WMF files into `assets/cuts/vectors.bin` (`MAV1`, `2.88 MB`) and render both thumbnails and pinch-to-zoom/pan views natively on Compose `Canvas` with **Monochrome**, **Professional blue**, and **Bright cyan** styles, **Fine / Standard / Bold** line thickness presets, theme-appropriate defaults, **Original** restore option, and persisted `cut_artwork_prefs`.
+- Implement shared `SourceAttribution.kt` presentation standard across Mineral Profiles, Gem Property Atlas, Advanced Identification, Dictionary, Hue/Tone/Saturation, Diamond Shapes & Cutting Styles, Forward/Reverse/Cabochon/Calibrated Weight, Ring Size, SG, and Optical references—replacing raw filenames, extensions, `PDF p.`, and internal IDs with clean human-readable publication titles and consistent expandable **Sources & References** sections.
+- Expand automated verification to `61` Kotlin JVM tests + `27` Python tests (`88` total) and Build 19 emulator instrumentation, upgrade persistence, and before/after visual checks.
+
+## v0.6.0 Professional Gemology Core · Build 18
+
+- Resolve evidence-backed diamond cut artwork anomalies (`build_cut_artwork.py --manifest-only`): classify 4 multi-cut EPS sheets (`Reference sheets (EPS)` / `Combined`), 3 `Bead/Both` paired drawings (`Combined`), and 34 multi-source duplicates into verified shape families (`25 Round`, `6 Cushion`, `3 Shield`), reducing `Unknown` views from 31 → 24, `Multiple source groups` from 34 → 0, and `Unclassified EPS` from 4 → 0 without re-converting any WebP assets.
+- Upgrade `CutLibrary` browsing with a default primary-shape-first **Grouped** view (26 source groups), sibling-view navigation inside the detail dialog, white rounded image frames for AMOLED/dark/light legibility, and `FlowRow` shape-labeled `CutReferenceLink` controls in `CalibratedWeightTool`.
+- Enrich shared gemstone weight estimator materials from the local private Gem Property Atlas (`enrichEstimatorGemsFromAtlas`), increasing sourced SG coverage from 43 → 117 of 138 entries in private builds while keeping standard builds asset-free; add mode descriptions, cabochon-only toggle propagation, unverified-cut labels, and up to 4 pinned reverse material comparisons.
+- Filter low-value `Pleochroism = none`-only noise records from `ColorLab` (243 clean local contexts), add `Common gemstones (31)` quick filter and clear section separation, remove the permanent top link on `Identify`, add color/streak swatches to `Identify` chips, and add an IMA CNMNC local bibliographic citation for `type locality` (`DictionaryStore` v9 → 100.0% verified coverage, 0 incomplete definitions).
+- Add worked-example calculator tests, active laboratory diagnostic scoring tests, SG enrichment/cut-grouping/color-filter JVM tests, and anomaly-classification Python tests (59 Kotlin + 25 Python = 84 tests).
+
+## v0.6.0 Professional Gemology Core · Build 17
+
+- Consolidate forward estimation, reverse dimensions, and calibrated lookup under `WeightWorkflow`, expanding Reverse Weight to solve overall dimensions (`L × W × D`) or individual missing axes with target-weight and dimension locks, editable L:W ratio and depth percentage, reset proportions, profile corrections, diamond-safe SG handling, and forward-consistency verification.
+- Restore independently created outline measurement schematics (Length/Diameter, Width, and Total Depth axes without invented facet geometry) in the weight calculators and fix a duplicate `Notes:` line in copied weight summaries.
+- Expand Hue, Tone and Saturation with an optional searchable library of 252 locally sourced gemstone color contexts (integrating GIA Charts A & B, GIA Lab Manual absorption/pleochroism/fluorescence observations, and Foundation UV–Vis studies) while keeping the general color reference independent.
+- Integrate the local diamond cut artwork pipeline (`build_cut_artwork.py`, `render_cut_metafiles.ps1`) and manifest-backed `CutLibrary` with thumbnails, zoom, favorites, shape/style/available-view filters, relevance-gated cross-links, and clean UTF-8 typography; update `docs/CUT_GRAPHICS_MANIFEST.md`.
+- Add mode-specific Identification headings/actions, persisted section states (`identify_sections`), per-section criteria counts, normalized property dictionary links, About version `0.6.0`, and cooperative `docs/AGENT_HANDOFF.md`.
+
+## v0.5.4 Professional Gemology Laboratory
+
+- Add Quick, Gemology and Mineralogy modes, compact evidence views, conditional gemstone varieties and independent pinned tools.
+- Add shared cabochon, appraisal, reverse weight, parcel, critical angle and ring-size workflows.
+- Add an illustrative hue, tone and saturation reference and a reusable cut graphics manifest.
+
+## v0.5.1 Advanced Gemstone Identification
+
+- Use source-scoped observations from the private GIA manual, GIA charts and Gemmo.eu in the existing matcher.
+- Show supporting and conflicting readings, local citations, follow-up observations and Atlas links.
+- Pin the Atlas material column, add removable filters and share measured ranges with Identify and the SG calculator.
+
+## v0.5.0 dictionary keyword verification · Build 14
+
+- Add an offline Android dictionary verification pipeline and standard-build regression baseline.
+- Add missing foundational scientific terminology and reviewed local references.
+- Correct similar-spelling search for mineral profiles and aliases with stable IDs.
+
+## v0.5.0 dictionary scientific presentation · Build 13
+
+- Replace the online source action with expandable offline bibliographic references and retain Copy, Share and Bookmark.
+- Read structured scientific properties directly from the existing mineral catalog and cite scoped GIA chart values separately.
+- Distinguish direct name, related-term and definition matches. Give Bort and Carbonado their own entries and preserve historical search names.
+
+## v0.5.0 private mineral dictionary integration
+
+- Add a private, provenance-labeled search projection covering all 4,144 mineral profiles and 949 legacy names.
+- Preserve existing dictionary definitions and links, add interior-fragment fallback and advance Android version code to 12.
+
+
+## v0.5.0 dictionary acceptance correction
+
+- Bump Android version code to 11 and migrate the dictionary reference index without modifying user stores.
+- Add 95 independently worded fundamental terms and a real-world Android dictionary acceptance suite.
+
+
+## Dictionary production architecture
+
+- Use disk-backed SQLite FTS for paged search results and load details on demand.
+- Add 118 independently worded chemical element facts from the existing distributable periodic-table data.
+- Checkpoint private PDF extraction, cross-edition staging decisions and tentative relationships. Keep scale fixtures and research sources out of releases.
+
+
+## Dictionary v0.3 work for the next full candidate
+
+- Add reviewed terms, edition-specific citations, distinct meanings, status filtering and bookmarks. Add spelling tolerance and indexed matching.
+- Keep all v0.3 original materials, raw candidate records and appendix captions outside artifacts and Git.
+
+
+## Dictionary work for the next full candidate
+
+- Replace the glossary presentation with a compact offline dictionary, ranked search, alphabet and category filters, and curated source and profile links.
+- Keep the historical staging archive and raw text outside APKs and Git.
+
+
+## v0.5.0 corrected candidate
+
+- Add the offline private GIA Charts A and B Gem Property Atlas with searchable cards and configurable tables, numerical and categorical filters, source attribution, and links into existing profiles and Identify.
+- Keep all 127 chart rows scoped to the private projection. Keep restricted data outside Git and the standard APK.
+- Remove experimental Gemology routes from production navigation, preserve stable tools, and adopt the owner-approved scope and schedule.
+- Advance Android version code to 10 for in-place installation over the previous candidate.
+
+## 0.5.0 — Gemology Foundation
+
+- Revise the release candidate after physical-device feedback. Add a dedicated Gemology tab, Discover shortcut for Collection, adaptive lab cards and original scientific icons.
+- Add scoped published band overlays, precise wavelength entry, separate absorbance and transmission simulations, faceted color comparison and precise diamond controls.
+
+- Complete the Gemology workspace with Atlas search, source-aware evidence and cross-links to existing profiles, laboratory tools and calculators.
+- Add the first versioned Foundation reference snapshot and a deterministic SQLite builder with a validated Android projection.
+- Add diamond proportion comparison deltas. Preserve legacy IDs, databases, user records and APK signing compatibility.
+
+## 0.4.1
+
+- Expand gemstone weight estimation with a searchable SG registry, visual cut picker, interactive measurement profiles and local calculation history.
+- Add sourced SG ranges, round diameter pairs, bead and pearl geometry, formula and source details, and estimate sharing.
+- Preserve the v0.4.0 database, identification engine, user data and signing configuration.
+
+## 0.4.0
+
+- Add an offline Tools suite with five calculators, optical lookup, mineral comparison and five scientific reference screens.
+- Reuse the accepted identification engine. Add result thumbnails, separate evidence counts, clearer Strict wording and comparison links.
+- Add independently sourced specific-gravity and gemstone-cut references and element data with scopes and attribution.
+- Preserve the v0.3.1 update path, preferences, sessions, historical values and original catalog revision.
+
+## 0.3.1
+
+- Classify identification by weighted agreement and comparable coverage. Keep low-evidence candidates available in their own results view.
+- Match measured points within tolerance against independent RI slots and distinguish partial overlap for observed ranges.
+- Add individually sourced crystal-system classifications and measured, sample-scoped birefringence. Preserve historical values and database revision 1.
+- Keep Find Matching Minerals visible, support clearing individual criteria, and open scientific explanations from a compact responsive grid.
+- Standardize formula presentation across encyclopedia and identification cards.
+
+## 0.3.0
+
+- Add offline Quick and Advanced identification, optional criteria and measurement tolerances, Strict and Flexible matching, and explainable candidate results.
+- Add locally saved identification sessions and profile and favorite actions from results.
+- Document supported source properties, catalog coverage and known limitations.
+
+## 0.2.1
+
+- Separate name and variety matches from contextual matches and show explanations in list and grid modes.
+- Start new searches at the first result and retain the scroll position when returning from a profile.
+- Use branded photo placeholders and fit photographs to the viewing area while retaining pinch, double-tap and panning gestures.
+- Apply emerald and teal to non-dynamic controls, retain black AMOLED surfaces, and tighten card and profile spacing.
+- Keep the mineral name in the profile toolbar, add a scientific Identify icon, and clarify historical variety links.
+- Display refractive indices by their source field keys and document unresolved scientific mappings and nomenclature.
+
+## 0.2.0
+
+- The creator reported all 24 manual checks passed on a physical Android device.
+
+- Added offline alphabetical browsing, ranked search, autocomplete, typo tolerance and labels for contextual matches.
+- Added expandable mineral profiles, linked legacy varieties and an original-resolution private gallery with zoom and panning.
+- Added mineral of the day, featured specimens, favorites, recently viewed records, search history, list and grid layouts, and appearance settings.
+- Added MineralAtlas crystal-cluster adaptive, round, legacy and themed assets, a branded splash, a recent-apps icon and a notification silhouette.
+- Added signed standard APK and private-asset exclusion checks in CI.
+
+## 0.1.0
+
+- Established the read-only legacy audit and versioned scientific SQLite migration.
+- Added an Android Material 3 shell with five destinations and system theme support.
+- Added private offline search and WebP thumbnails.
+- Added synthetic migration tests, a search query unit test and a CI workflow for tests, lint and debug artifacts.
+- Added accessible thumbnail descriptions and explicit backup exclusions for Android 8–11. Lint reports zero errors and seven dependency update advisories.
+- Reconciled all 34 missing photo references with mineral names in a private local report. Recovered a partial review image from one of nine damaged JPEGs and verified the original file hashes.
+- Verified offline startup, all five destinations, and light and dark themes on an API 36 emulator for both debug variants. The private variant also passed database loading, prefix search and thumbnail rendering checks.

@@ -1,0 +1,5 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/mineralatlas_graphite" />
+    <item android:drawable="@drawable/mineralatlas_crystal" android:gravity="center"
+        android:width="144dp" android:height="144dp" />
+</layer-list>

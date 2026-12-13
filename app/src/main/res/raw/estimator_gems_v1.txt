@@ -1,0 +1,138 @@
+Agate|Quartz|Agate|Aggregate|-|-|-|-|-|-
+Alexandrite|Chrysoberyl|Alexandrite|Natural|3.73|3.73|https://www.gia.edu/alexandrite|GIA Gem Encyclopedia: Alexandrite|Gemological Institute of America|Nominal published reference for this gem material.
+Almandine|Almandine|-|Natural|-|-|-|-|-|-
+Amazonite|Microcline|Amazonite|Natural|-|-|-|-|-|-
+Amber|-|-|Organic|1.08|1.08|https://www.gia.edu/amber|GIA Gem Encyclopedia: Amber|Gemological Institute of America|Nominal published reference for this gem material.
+Amethyst|Quartz|Amethyst|Natural|2.66|2.66|https://www.gia.edu/amethyst|GIA Gem Encyclopedia: Amethyst|Gemological Institute of America|Nominal published reference for this gem material.
+Ametrine|Quartz|Ametrine|Natural|2.64|2.69|https://www.gia.edu/ametrine|GIA Gem Encyclopedia: Ametrine|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Andalusite|Andalusite|-|Natural|-|-|-|-|-|-
+Andradite|Andradite|-|Natural|-|-|-|-|-|-
+Apatite|-|-|Natural|-|-|-|-|-|-
+Aquamarine|Beryl|Aquamarine|Natural|2.72|2.72|https://www.gia.edu/aquamarine|GIA Gem Encyclopedia: Aquamarine|Gemological Institute of America|Nominal published reference for this gem material.
+Assembled Doublet|-|-|Composite|-|-|-|-|-|-
+Axinite|-|-|Natural|-|-|-|-|-|-
+Azurite|Azurite|-|Natural|-|-|-|-|-|-
+Benitoite|Benitoite|-|Natural|3.65|3.8|https://cms.gia.edu/dam/jcr%3A83c99228-e5e4-4b38-85c0-5df118af2a1c/FA97.pdf#page=21|Benitoite, Table 1|Gems & Gemology|Fall 1997;Measured specimens in the study.
+Beryl|Beryl|-|Natural|-|-|-|-|-|-
+Bloodstone|Quartz|Bloodstone|Aggregate|-|-|-|-|-|-
+Carnelian|Quartz|Carnelian|Aggregate|-|-|-|-|-|-
+Cassiterite|Cassiterite|-|Natural|-|-|-|-|-|-
+Chalcedony|Quartz|Chalcedony|Aggregate|-|-|-|-|-|-
+Charoite|Charoite|-|Natural|-|-|-|-|-|-
+Chrome Diopside|Diopside|Chrome Diopside|Natural|-|-|-|-|-|-
+Chrysoberyl|Chrysoberyl|-|Natural|-|-|-|-|-|-
+Chrysoprase|Quartz|Chrysoprase|Aggregate|-|-|-|-|-|-
+Citrine|Quartz|Citrine|Natural|2.64|2.69|https://www.gia.edu/citrine|GIA Gem Encyclopedia: Citrine|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Clinohumite|Clinohumite|-|Natural|-|-|-|-|-|-
+Color-change Garnet|-|-|Natural|-|-|-|-|-|-
+Common Opal|Opal|Common Opal|Amorphous|-|-|-|-|-|-
+Coral|-|-|Biogenic|-|-|-|-|-|-
+Corundum|Corundum|-|Natural|4.0|4.03|https://www.gia.edu/doc/Winter-2008-Gems-Gemology-Rubies-Sapphire-Winza-Tanzania.pdf|Rubies and Sapphires from Winza|Gems & Gemology|2008;Measured Winza ruby and sapphire samples only.
+Cubic Zirconia|-|-|Synthetic|-|-|-|-|-|-
+Danburite|Danburite|-|Natural|-|-|-|-|-|-
+Datolite|Datolite|-|Natural|-|-|-|-|-|-
+Demantoid|Andradite|Demantoid|Natural|3.84|3.84|https://www.gia.edu/doc/WN11.pdf#page=19|Magnetic Susceptibility of Garnet|Gems & Gemology|Winter 2011;Measured specimens in the comparison table. Limited to study samples.
+Diamond|Diamond|-|Natural|3.51|3.53|https://www.gia.edu/diamond|GIA Gem Encyclopedia: Diamond|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Diaspore|Diaspore|-|Natural|-|-|-|-|-|-
+Diopside|Diopside|-|Natural|-|-|-|-|-|-
+Dravite|Dravite|-|Natural|-|-|-|-|-|-
+Elbaite|Elbaite|-|Natural|-|-|-|-|-|-
+Emerald|Beryl|Emerald|Natural|2.72|2.72|https://www.gia.edu/emerald|GIA Gem Encyclopedia: Emerald|Gemological Institute of America|Nominal published reference for this gem material.
+Enstatite|Enstatite|-|Natural|-|-|-|-|-|-
+Euclase|Euclase|-|Natural|-|-|-|-|-|-
+Fire Opal|Opal|Fire Opal|Amorphous|-|-|-|-|-|-
+Fluorite|Fluorite|-|Natural|-|-|-|-|-|-
+Garnet|-|-|Natural|3.47|4.15|https://www.gia.edu/garnet|GIA Gem Encyclopedia: Garnet|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+GGG|-|-|Synthetic|-|-|-|-|-|-
+Glass|-|-|Amorphous|-|-|-|-|-|-
+Goshenite|Beryl|Goshenite|Natural|-|-|-|-|-|-
+Grandidierite|Grandidierite|-|Natural|2.91|2.91|https://www.gia.edu/dam/jcr%3Aad496826-dc24-4ade-94c9-5a4944a1e400/Winter-2015-Gems-Gemology.pdf#page=106|Grandidierite comparison, Table 1|Gems & Gemology|Winter 2015;Measured Madagascar rough specimen only.
+Grossular|Grossular|-|Natural|-|-|-|-|-|-
+Hackmanite|Sodalite|Hackmanite|Natural|-|-|-|-|-|-
+Hambergite|Hambergite|-|Natural|-|-|-|-|-|-
+Heliodor|Beryl|Heliodor|Natural|2.68|2.74|https://gem-a.com/wp-content/uploads/2023/11/JoG-34-1-LR.pdf#page=31|Table I: gem materials studied by Galileo|The Journal of Gemmology|2014;Comparative reported range in table I.
+Hematite|Hematite|-|Natural|-|-|-|-|-|-
+Hessonite|Grossular|Hessonite|Natural|3.65|3.65|https://www.gia.edu/doc/WN11.pdf#page=19|Magnetic Susceptibility of Garnet|Gems & Gemology|Winter 2011;Measured specimens in the comparison table. Limited to study samples.
+Hiddenite|Spodumene|Hiddenite|Natural|-|-|-|-|-|-
+Indicolite|-|-|Natural|-|-|-|-|-|-
+Iolite|Cordierite|Iolite|Natural|2.61|2.61|https://www.gia.edu/iolite|GIA Gem Encyclopedia: Iolite|Gemological Institute of America|Nominal published reference for this gem material.
+Jadeite|Jadeite|-|Natural|3.34|3.34|https://www.gia.edu/jade|GIA Gem Encyclopedia: Jade|Gemological Institute of America|Nominal published reference for this gem material.
+Jasper|Quartz|Jasper|Aggregate|-|-|-|-|-|-
+Jeremejevite|Jeremejevite|-|Natural|-|-|-|-|-|-
+Jet|-|-|Organic|-|-|-|-|-|-
+Kornerupine|Kornerupine|-|Natural|-|-|-|-|-|-
+Kunzite|Spodumene|Kunzite|Natural|3.18|3.18|https://www.gia.edu/kunzite|GIA Gem Encyclopedia: Kunzite|Gemological Institute of America|Nominal published reference for this gem material.
+Kyanite|Kyanite|-|Natural|-|-|-|-|-|-
+Laboratory-grown Diamond|Diamond|Laboratory-grown Diamond|Synthetic|-|-|-|-|-|-
+Labradorite|Labradorite|-|Natural|2.7|2.7|https://www.gia.edu/sunstone|GIA Gem Encyclopedia: Sunstone|Gemological Institute of America|Published nominal value for labradorite sunstone. Use for a specimen of comparable composition.
+Lapis Lazuli|-|-|Aggregate|-|-|-|-|-|-
+Larimar|Pectolite|Larimar|Natural|-|-|-|-|-|-
+Malachite|Malachite|-|Natural|-|-|-|-|-|-
+Malaya Garnet|-|-|Natural|3.9|3.9|https://www.gia.edu/doc/WN11.pdf#page=19|Magnetic Susceptibility of Garnet|Gems & Gemology|Winter 2011;Measured specimens in the comparison table. Limited to study samples.
+Moissanite|Moissanite|-|Synthetic|3.22|3.22|https://www.gia.edu/gems-gemology/winter-1997-synthetic-moissanite-nassau|Synthetic Moissanite: A New Diamond Substitute|Kurt Nassau et al.|Winter 1997;Synthetic material examined in this study.
+Moonstone|-|-|Natural|2.58|2.58|https://www.gia.edu/moonstone|GIA Gem Encyclopedia: Moonstone|Gemological Institute of America|Nominal published reference for this gem material.
+Morganite|Beryl|Morganite|Natural|2.8|2.91|https://www.gia.edu/morganite|GIA Gem Encyclopedia: Morganite|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Musgravite|-|-|Natural|-|-|-|-|-|-
+Nephrite|-|-|Aggregate|2.95|2.95|https://www.gia.edu/jade|GIA Gem Encyclopedia: Jade|Gemological Institute of America|Nominal published reference for this gem material.
+Obsidian|-|-|Amorphous|-|-|-|-|-|-
+Onyx|Quartz|Onyx|Aggregate|-|-|-|-|-|-
+Opal|-|-|Amorphous|2.15|2.15|https://www.gia.edu/opal|GIA Gem Encyclopedia: Opal|Gemological Institute of America|GIA nominal SG for general opal. Variety ranges are unavailable here.
+Orthoclase|Orthoclase|-|Natural|2.58|2.58|https://www.gia.edu/sunstone|GIA Gem Encyclopedia: Sunstone|Gemological Institute of America|Published nominal value for orthoclase sunstone. Use for an orthoclase specimen of comparable composition.
+Painite|Painite|-|Natural|-|-|-|-|-|-
+Paraíba Tourmaline|-|-|Natural|-|-|-|-|-|-
+Pearl|-|-|Biogenic|2.6|2.85|https://www.gia.edu/pearl|GIA Gem Encyclopedia: Pearl|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Peridot|Forsterite|Peridot|Natural|3.34|3.34|https://www.gia.edu/peridot|GIA Gem Encyclopedia: Peridot|Gemological Institute of America|Nominal published reference for this gem material.
+Petalite|Petalite|-|Natural|-|-|-|-|-|-
+Pezzottaite|Pezzottaite|-|Natural|3.09|3.11|https://www.gia.edu/gems-gemology/winter-2003-pezzottaite-madagascar-laurs|Pezzottaite from Ambatovita, Madagascar|Brendan M. Laurs et al.|Winter 2003;Typical values from the reported material.
+Phenakite|Phenakite|-|Natural|-|-|-|-|-|-
+Poudretteite|Poudretteite|-|Natural|-|-|-|-|-|-
+Prasiolite|Quartz|Prasiolite|Natural|-|-|-|-|-|-
+Precious Coral|-|-|Biogenic|2.8|2.8|https://cibjo.org/wp-content/uploads/2024/04/CIBJO-Coral-Blue-Book-2024.pdf#page=9|Coral Blue Book|CIBJO|2024;Approximate value for precious coral in the Corallidae group.
+Precious Opal|Opal|Precious Opal|Amorphous|-|-|-|-|-|-
+Prehnite|Prehnite|-|Natural|-|-|-|-|-|-
+Pyrope|Pyrope|-|Natural|-|-|-|-|-|-
+Rainbow Moonstone|Labradorite|Rainbow Moonstone|Natural|-|-|-|-|-|-
+Red Beryl|Beryl|Red Beryl|Natural|-|-|-|-|-|-
+Rhodochrosite|Rhodochrosite|-|Natural|-|-|-|-|-|-
+Rhodolite|-|-|Natural|3.83|3.85|https://www.gia.edu/doc/WN11.pdf#page=19|Magnetic Susceptibility of Garnet|Gems & Gemology|Winter 2011;Measured specimens in the comparison table. Limited to study samples.
+Rhodonite|Rhodonite|-|Natural|-|-|-|-|-|-
+Rock Crystal|Quartz|Rock Crystal|Natural|-|-|-|-|-|-
+Rose Quartz|Quartz|Rose Quartz|Natural|2.64|2.69|https://www.gia.edu/rose-quartz|GIA Gem Encyclopedia: Rose Quartz|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Rubellite|-|-|Natural|-|-|-|-|-|-
+Ruby|Corundum|Ruby|Natural|3.95|4.05|https://www.gia.edu/ruby|GIA Gem Encyclopedia: Ruby|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Rutile|Rutile|-|Natural|-|-|-|-|-|-
+Sapphire|Corundum|Sapphire|Natural|4.0|4.0|https://www.gia.edu/sapphire|GIA Gem Encyclopedia: Sapphire|Gemological Institute of America|Nominal published reference for this gem material.
+Scapolite|-|-|Natural|-|-|-|-|-|-
+Scheelite|Scheelite|-|Natural|-|-|-|-|-|-
+Schorl|Schorl|-|Natural|-|-|-|-|-|-
+Serendibite|Serendibite|-|Natural|-|-|-|-|-|-
+Serpentine|-|-|Natural|-|-|-|-|-|-
+Shell|-|-|Biogenic|-|-|-|-|-|-
+Sillimanite|Sillimanite|-|Natural|-|-|-|-|-|-
+Sinhalite|Sinhalite|-|Natural|-|-|-|-|-|-
+Smoky Quartz|Quartz|Smoky Quartz|Natural|-|-|-|-|-|-
+Sodalite|Sodalite|-|Natural|-|-|-|-|-|-
+Spessartine|Spessartine|-|Natural|-|-|-|-|-|-
+Sphalerite|Sphalerite|-|Natural|-|-|-|-|-|-
+Sphene (Titanite)|Titanite|Sphene (Titanite)|Natural|-|-|-|-|-|-
+Spinel|Spinel|-|Natural|3.6|3.6|https://www.gia.edu/spinel|GIA Gem Encyclopedia: Spinel|Gemological Institute of America|Nominal published reference for this gem material.
+Spodumene|Spodumene|-|Natural|-|-|-|-|-|-
+Sugilite|Sugilite|-|Natural|-|-|-|-|-|-
+Sunstone|-|-|Natural|-|-|-|-|-|-
+Synthetic Corundum|Corundum|Synthetic Corundum|Synthetic|3.99|3.99|https://gem-a.com/wp-content/uploads/2023/11/JoG1970_12_4.pdf#page=45|Table of constants of synthetic crystals|The Journal of Gemmology|1970;Reported materials and growth compositions in this table.
+Synthetic Emerald|Beryl|Synthetic Emerald|Synthetic|2.65|2.71|https://gem-a.com/wp-content/uploads/2023/11/JoG1970_12_4.pdf#page=45|Table of constants of synthetic crystals|The Journal of Gemmology|1970;Reported materials and growth compositions in this table.
+Synthetic Spinel|Spinel|Synthetic Spinel|Synthetic|-|-|-|-|-|-
+Taaffeite|-|-|Natural|-|-|-|-|-|-
+Tanzanite|Zoisite|Tanzanite|Natural|3.35|3.35|https://www.gia.edu/tanzanite|GIA Gem Encyclopedia: Tanzanite|Gemological Institute of America|Nominal published reference for this gem material.
+Tiger’s Eye|Quartz|Tiger’s Eye|Aggregate|-|-|-|-|-|-
+Topaz|Topaz|-|Natural|3.53|3.53|https://www.gia.edu/topaz|GIA Gem Encyclopedia: Topaz|Gemological Institute of America|Nominal published reference for this gem material.
+Tourmaline|-|-|Natural|3.0|3.26|https://www.gia.edu/tourmaline|GIA Gem Encyclopedia: Tourmaline|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Tsavorite|Grossular|Tsavorite|Natural|-|-|-|-|-|-
+Turquoise|Turquoise|-|Natural|2.4|2.9|https://www.gia.edu/turquoise|GIA Gem Encyclopedia: Turquoise|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Uvarovite|Uvarovite|-|Natural|-|-|-|-|-|-
+Verdelite|-|-|Natural|-|-|-|-|-|-
+Vesuvianite|Vesuvianite|-|Natural|-|-|-|-|-|-
+Watermelon Tourmaline|-|-|Natural|-|-|-|-|-|-
+YAG|-|-|Synthetic|4.57|4.57|https://gem-a.com/wp-content/uploads/2023/11/JoG1970_12_4.pdf#page=45|Table of constants of synthetic crystals|The Journal of Gemmology|1970;Reported materials and growth compositions in this table.
+Zircon|Zircon|-|Natural|3.9|4.73|https://www.gia.edu/zircon|GIA Gem Encyclopedia: Zircon|Gemological Institute of America|Published range or bounds expanded from the reported nominal value and variation.
+Zoisite|Zoisite|-|Natural|-|-|-|-|-|-

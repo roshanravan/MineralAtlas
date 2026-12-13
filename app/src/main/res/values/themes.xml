@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.MineralAtlas.Base" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@drawable/mineralatlas_launch</item>
+    </style>
+    <style name="Theme.MineralAtlas" parent="Theme.MineralAtlas.Base" />
+</resources>

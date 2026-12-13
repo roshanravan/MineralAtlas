@@ -1,0 +1,854 @@
+{
+  "schema": "mineralatlas.origins_phenomena.v1",
+  "generatedUtc": "2026-12-07T02:43:29Z",
+  "sources": [
+    {
+      "id": "roshanravan_provenance",
+      "title": "Power of Provenance: Story, Origin & Paperwork That Move Prices",
+      "author": "Farshid Roshanravan",
+      "year": "2025",
+      "tier": "owner_original"
+    },
+    {
+      "id": "origin_geology_facts",
+      "title": "Gemstone Deposit Geology, Inclusion Suites & Trace-Element Signatures (Factual Compilation)",
+      "author": "MineralAtlas Scientific Compilation",
+      "year": "2026",
+      "tier": "scientific_facts"
+    },
+    {
+      "id": "optical_phenomena_physics",
+      "title": "Optical Mineralogy & Gemological Phenomena Physics Reference",
+      "author": "MineralAtlas Scientific Compilation",
+      "year": "2026",
+      "tier": "scientific_facts"
+    }
+  ],
+  "depositComparisonPresets": [
+    {
+      "id": "dcmp_ruby",
+      "title": "Mogok vs. Mozambique vs. Thai Ruby",
+      "depositIds": [
+        "org_mogok_ruby",
+        "org_montepuez_ruby",
+        "org_thai_cambodia_ruby"
+      ]
+    },
+    {
+      "id": "dcmp_sapphire",
+      "title": "Kashmir vs. Sri Lanka vs. Madagascar vs. Montana Sapphire",
+      "depositIds": [
+        "org_kashmir_sapphire",
+        "org_sri_lanka_sapphire",
+        "org_madagascar_sapphire",
+        "org_montana_sapphire"
+      ]
+    },
+    {
+      "id": "dcmp_emerald",
+      "title": "Colombia (Muzo) vs. Zambia (Kafubu) vs. Panjshir vs. Ethiopia",
+      "depositIds": [
+        "org_muzo_colombia",
+        "org_kafubu_zambia",
+        "org_panjshir_emerald",
+        "org_shakiso_emerald"
+      ]
+    },
+    {
+      "id": "dcmp_paraiba",
+      "title": "Brazil (Paraíba) vs. Mozambique vs. Nigeria",
+      "depositIds": [
+        "org_paraiba_brazil",
+        "org_mavuco_mozambique",
+        "org_nigeria_paraiba"
+      ]
+    }
+  ],
+  "deposits": [
+    {
+      "id": "org_mogok_ruby",
+      "name": "Mogok (Ruby & Sapphire)",
+      "country": "Myanmar (Burma)",
+      "primaryGems": [
+        "Ruby",
+        "Blue Sapphire",
+        "Spinel",
+        "Peridot"
+      ],
+      "geology": "Marble-Hosted (Metamorphic) & Alluvial",
+      "inclusions": "Dense nested patches of short rutile silk ('treacle' / swirling growth), rounded calcite, dolomite, apatite, sphene, hexagonal growth zoning.",
+      "chemistry": "Very low Iron (Fe), elevated Chromium (Cr), low Vanadium (V) — marble-type chemistry.",
+      "opticalUv": "Strong to very strong red LWUV fluorescence (minimal iron quenching).",
+      "limitations": "Overlaps chemically with Vietnam (Luc Yen) & Tajikistan marble rubies; trace-element LA-ICP-MS + inclusion microscopy required."
+    },
+    {
+      "id": "org_mong_hsu_ruby",
+      "name": "Mong Hsu",
+      "country": "Myanmar (Burma)",
+      "primaryGems": [
+        "Ruby"
+      ],
+      "geology": "Marble-Hosted (Metamorphic)",
+      "inclusions": "Dark violet-blue central core (usually dissolved by heat), white cloud/snowflake boehmite-rutile clusters, fluorite, flux-healed fractures common.",
+      "chemistry": "Low Fe, elevated Cr & Ti (Ti produces dark central core prior to heating).",
+      "opticalUv": "Moderate to strong red LWUV (slightly lower than classic Mogok).",
+      "limitations": "Most commercial stones are heated (often with flux residue H(a)–H(c)); verify unheated claims strictly."
+    },
+    {
+      "id": "org_montepuez_ruby",
+      "name": "Montepuez (Cabo Delgado)",
+      "country": "Mozambique",
+      "primaryGems": [
+        "Ruby"
+      ],
+      "geology": "Amphibole-Related Metamorphic & Secondary Gravel",
+      "inclusions": "Greenish/brownish amphibole needles, reflective iridescent mica platelets, hexagonal/pseudo-hexagonal rutile platelets, dark opaque sulfide/pyrite crystals with tension halos.",
+      "chemistry": "Low-to-moderate Fe (higher than Mogok, lower than Thai basaltic) — wide overlap from marble-like fluorescence to iron-rich.",
+      "opticalUv": "Weak to strong red LWUV depending on Fe content (low-Fe 'Maninge Nice' vs. higher-Fe 'Mugloto').",
+      "limitations": "Low-Fe Mozambique rubies can visually rival Mogok rubies; color NEVER separates Mozambique from Myanmar — amphibole/mica inclusions & LA-ICP-MS are decisive."
+    },
+    {
+      "id": "org_thai_cambodia_ruby",
+      "name": "Chanthaburi / Trat & Pailin",
+      "country": "Thailand / Cambodia",
+      "primaryGems": [
+        "Ruby",
+        "Blue Sapphire"
+      ],
+      "geology": "Basalt-Hosted (Alkali Basalt)",
+      "inclusions": "Distinct dark opaque pyrrhotite/garnet/plagioclase crystals surrounded by circular 'saturn-ring' tension discs, complete absence of rutile silk, twin planes.",
+      "chemistry": "High Iron (Fe), low Vanadium (V) — classic basaltic trace signature.",
+      "opticalUv": "Weak to inert LWUV (high iron strongly quenches red fluorescence); darker purplish/brownish-red tone.",
+      "limitations": "High-Fe basaltic rubies from Thailand/Cambodia overlap with some Madagascar/Australian basaltic corundum; heat treatment is routine."
+    },
+    {
+      "id": "org_winza_ruby",
+      "name": "Winza",
+      "country": "Tanzania",
+      "primaryGems": [
+        "Ruby",
+        "Sapphire"
+      ],
+      "geology": "Metamorphic (Mafic / Amphibolite)",
+      "inclusions": "Long orange-brown hair-like fibers, bluish color zones inside red crystals, angular growth bands.",
+      "chemistry": "Moderate Fe, low Ga, distinctive Cr/Fe ratio.",
+      "opticalUv": "Weak to moderate red LWUV.",
+      "limitations": "Can overlap with Mozambique; microscopy + LA-ICP-MS required."
+    },
+    {
+      "id": "org_luc_yen_ruby_spinel",
+      "name": "Luc Yen",
+      "country": "Vietnam",
+      "primaryGems": [
+        "Ruby",
+        "Cobalt Spinel",
+        "Red/Pink Spinel"
+      ],
+      "geology": "Marble-Hosted (Metamorphic)",
+      "inclusions": "Calcite, phlogopite, boehmite needles, blue color clouds in ruby; octahedral negative crystals in neon/cobalt spinel.",
+      "chemistry": "Marble-type low Fe ruby; Co2+-bearing vivid blue spinel with low Fe.",
+      "opticalUv": "Strong red LWUV in ruby & red spinel; Chelsea filter flashes red on cobalt spinel.",
+      "limitations": "Marble rubies overlap with Mogok; cobalt spinel must be lab-verified to exclude Verneuil synthesis or Co-diffusion."
+    },
+    {
+      "id": "org_kashmir_sapphire",
+      "name": "Paddar Valley (Kashmir)",
+      "country": "India (Jammu & Kashmir)",
+      "primaryGems": [
+        "Blue Sapphire"
+      ],
+      "geology": "Metamorphic / Pegmatite-Skarn Contact",
+      "inclusions": "Diagnostic ultra-fine milky 'velvety' dust/silk bands, snowballs/streamers, tourmaline, pargasite needles, zircon crystals without dark halos.",
+      "chemistry": "Distinctive low Fe, low Ga, elevated Ti/Mg/Be-free metamorphic signature.",
+      "opticalUv": "Inert to weak reddish-orange LWUV; legendary sleepy velvety dispersion without dark extinction.",
+      "limitations": "Madagascar (Ilakaka/Bemainty) & Sri Lankan velvety sapphires closely mimic Kashmir visually! 'Kashmir' is STRICTLY a multi-analytical origin opinion, NEVER a color grade."
+    },
+    {
+      "id": "org_sri_lanka_sapphire",
+      "name": "Ratnapura / Elahera (Ceylon)",
+      "country": "Sri Lanka",
+      "primaryGems": [
+        "Blue Sapphire",
+        "Padparadscha",
+        "Fancy Sapphire",
+        "Alexandrite",
+        "Cat's Eye",
+        "Spinel"
+      ],
+      "geology": "Metamorphic Alluvial Gravels ('Illam')",
+      "inclusions": "Long slender intact rutile silk needles (broken/dotted if heated), zircon crystals with dark brown 'halo' stress discs, negative crystals with CO2 bubbles, fingerprints.",
+      "chemistry": "Low-to-moderate Fe, low Ga (classic metamorphic signature).",
+      "opticalUv": "Often glows weak orange-red/apricot LWUV (especially low-Fe Ceylon blue & yellow sapphires).",
+      "limitations": "Strong overlap with Madagascar (Ilakaka) due to shared Gondwana geology! Labs require detailed LA-ICP-MS + inclusions and sometimes report 'Sri Lanka or Madagascar'."
+    },
+    {
+      "id": "org_madagascar_sapphire",
+      "name": "Ilakaka, Didy & Bemainty",
+      "country": "Madagascar",
+      "primaryGems": [
+        "Blue Sapphire",
+        "Padparadscha",
+        "Pink Sapphire",
+        "Ruby",
+        "Demantoid"
+      ],
+      "geology": "Metamorphic Alluvial & Basaltic",
+      "inclusions": "Dense velvety dust clouds (Bemainty can mimic Kashmir!), zircon halos, fingerprints, monazite/apatite crystals, angular zoning.",
+      "chemistry": "Metamorphic low-to-moderate Fe (Ilakaka/Bemainty) OR high-Fe basaltic (northern Madagascar).",
+      "opticalUv": "Variable LWUV (inert to weak orange-red in metamorphic stones).",
+      "limitations": "Geologically linked to Sri Lanka (Gondwana); origin calls require full trace-element & microscopic analysis."
+    },
+    {
+      "id": "org_montana_sapphire",
+      "name": "Yogo Gulch & Rock Creek (Montana)",
+      "country": "United States",
+      "primaryGems": [
+        "Blue Sapphire",
+        "Teal / Parti Sapphire"
+      ],
+      "geology": "Igneous Lamprophyre (Yogo) & Alluvial Secondary (Rock Creek)",
+      "inclusions": "Yogo: flat tabular crystals, very clean, rutile silk rare; Rock Creek: fine silk, rutile needles, negative crystals, subtle teal/greenish-blue zoning.",
+      "chemistry": "Moderate-to-high Fe, intermediate Ga (distinct magmatic/hybrid signature).",
+      "opticalUv": "Usually inert LWUV; Yogo sapphires are famously unheated cornflower blue.",
+      "limitations": "Rock Creek stones are frequently heat-treated; verify unheated status via intact silk/microscopy."
+    },
+    {
+      "id": "org_australia_sapphire",
+      "name": "Anakie / New England",
+      "country": "Australia",
+      "primaryGems": [
+        "Blue Sapphire",
+        "Parti Green/Yellow Sapphire"
+      ],
+      "geology": "Basalt-Hosted Alluvial",
+      "inclusions": "Dense angular hexagonal color banding, dark iron-rich greenish-blue dichroism, plagioclase/columbite/uranpyrochlore crystals, strong rutile silk.",
+      "chemistry": "High Iron (Fe) & elevated Gallium (Ga) — classic magmatic basalt signature.",
+      "opticalUv": "Inert LWUV; strong 450 nm Fe absorption band.",
+      "limitations": "Overlaps chemically with basaltic sapphires from Thailand, Cambodia, Nigeria, and China."
+    },
+    {
+      "id": "org_muzo_colombia",
+      "name": "Muzo, Chivor & Coscuez (Boyacá)",
+      "country": "Colombia",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Hydrothermal Black Shale / Carbonate Veins (Sedimentary-Hydrothermal!)",
+      "inclusions": "Diagnostic JAGGED / SPINY THREE-PHASE INCLUSIONS (brine liquid + CO2/CH4 gas bubble + halite cube!), parisite (Muzo), pyrite (Chivor), calcite rhombs, 'gota de aceite' (oil-drop) optical effect.",
+      "chemistry": "Very low Iron (Fe), elevated Cr & V, distinctive oxygen isotope & Li/Cs/Rb trace signature.",
+      "opticalUv": "Inert to weak red LWUV (low iron quenching); vivid bluish-green to pure green.",
+      "limitations": "Jagged three-phase inclusions also occur in Afghanistan (Panjshir) & China (Davdar)! Confirm via trace chemistry (LA-ICP-MS) + oxygen isotopes."
+    },
+    {
+      "id": "org_kafubu_zambia",
+      "name": "Kafubu Area (Kagem / Grizzly)",
+      "country": "Zambia",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Metamorphic-Hydrothermal (Pegmatite / Talc-Magnetite Schist)",
+      "inclusions": "Rectangular/blocky two-phase fluid inclusions, dark brown biotite/phlogopite mica platelets, tremolite/actinolite needles, magnetite.",
+      "chemistry": "Higher Iron (Fe), elevated Cs & Li — schist-hosted signature.",
+      "opticalUv": "Inert LWUV (iron-quenched); slightly cooler bluish-green tone and typically higher clarity than Colombian.",
+      "limitations": "Overlaps with Brazilian (Itabira/Bahia) & Ethiopian schist-hosted emeralds; LA-ICP-MS Li/Cs/Fe ratios distinguish reliably."
+    },
+    {
+      "id": "org_brazil_emerald",
+      "name": "Bahia, Itabira & Goiás (Santa Terezinha)",
+      "country": "Brazil",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Schist-Hosted Metamorphic & Pegmatite",
+      "inclusions": "Biotite mica platelets, talc, carbonate rhombs, dolomite, pyrite, two-phase cavities.",
+      "chemistry": "Moderate-to-high Fe, variable V/Cr ratio (some Bahia stones are V-dominant!).",
+      "opticalUv": "Inert LWUV.",
+      "limitations": "Overlaps with Zambia & Madagascar; trace chemistry required for definitive origin calls."
+    },
+    {
+      "id": "org_panjshir_emerald",
+      "name": "Panjshir Valley",
+      "country": "Afghanistan",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Hydrothermal Shear-Zone Metamorphic",
+      "inclusions": "Elongated jagged multiphase inclusions (with multiple daughter salt crystals — can resemble Colombian three-phase!), fine needles, pyrite.",
+      "chemistry": "Low-to-moderate Fe, distinct Sc/Cr/V/Li trace pattern.",
+      "opticalUv": "Inert to weak red LWUV.",
+      "limitations": "Multiphase inclusions closely mimic Colombian emeralds — trace chemistry is essential."
+    },
+    {
+      "id": "org_shakiso_emerald",
+      "name": "Shakiso (Sebadu)",
+      "country": "Ethiopia",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Schist-Hosted Metamorphic",
+      "inclusions": "Rectangular/blocky two-phase inclusions, mica platelets, wispy growth tubes — often very clean with vivid color.",
+      "chemistry": "Low-to-moderate Fe, elevated alkali (Cs/Rb/Na) profile distinct from Zambia & Brazil.",
+      "opticalUv": "Inert LWUV.",
+      "limitations": "Can closely mimic Zambian and Brazilian emeralds visually; LA-ICP-MS separates cleanly."
+    },
+    {
+      "id": "org_sandawana_emerald",
+      "name": "Sandawana",
+      "country": "Zimbabwe",
+      "primaryGems": [
+        "Emerald"
+      ],
+      "geology": "Schist-Hosted Pegmatite Contact",
+      "inclusions": "Diagnostic tangled fibrous tremolite/actinolite needles ('hair-like fibers'), albite, intense saturated green even in small melee sizes.",
+      "chemistry": "High Cr, elevated Li/Cs/Na.",
+      "opticalUv": "Inert LWUV.",
+      "limitations": "Mostly small sizes (<1 ct); classic tremolite needle mats are highly characteristic."
+    },
+    {
+      "id": "org_paraiba_brazil",
+      "name": "São José da Batalha (Paraíba & Rio Grande do Norte)",
+      "country": "Brazil",
+      "primaryGems": [
+        "Paraíba Tourmaline"
+      ],
+      "geology": "Granitic Pegmatite (Cu-bearing)",
+      "inclusions": "Liquid-filled trichites, hollow growth tubes, microscopic native copper platelets/dendrites (classic Brazilian diagnostic!).",
+      "chemistry": "High Copper (Cu) & Manganese (Mn), elevated Zn/Bi/Pb trace ratios compared to African deposits.",
+      "opticalUv": "Inert LWUV; intense neon glow from Cu2+.",
+      "limitations": "LMHC IS #6 defines Paraíba by Cu content regardless of origin; LA-ICP-MS Bi/Pb/Ga/Sr ratios separate Brazil vs. Mozambique vs. Nigeria."
+    },
+    {
+      "id": "org_mavuco_mozambique",
+      "name": "Mavuco (Alto Ligonha)",
+      "country": "Mozambique",
+      "primaryGems": [
+        "Paraíba Tourmaline",
+        "Morganite",
+        "Aquamarine"
+      ],
+      "geology": "Alluvial & Granitic Pegmatite",
+      "inclusions": "Liquid feathers, growth tubes, occasional copper platelets, larger clean crystals than Brazil.",
+      "chemistry": "Cu + Mn bearing; trace Ga/Sr/Pb ratios distinguish from Paraíba State (Brazil).",
+      "opticalUv": "Inert LWUV; routinely heated to remove purple Mn3+ tone.",
+      "limitations": "Often requires LA-ICP-MS to separate Mozambique from Brazil when high Cu saturation is present."
+    },
+    {
+      "id": "org_nigeria_paraiba",
+      "name": "Oyo State (Edeko)",
+      "country": "Nigeria",
+      "primaryGems": [
+        "Paraíba Tourmaline",
+        "Blue Sapphire",
+        "Aquamarine"
+      ],
+      "geology": "Pegmatite",
+      "inclusions": "Trichites, liquid veils, clean medium-to-pastel neon blue/violetish crystals.",
+      "chemistry": "Cu + Mn bearing; distinct Pb/Bi/Ga trace signature.",
+      "opticalUv": "Inert LWUV.",
+      "limitations": "Overlaps visually with pale Brazilian & Mozambican stones; LA-ICP-MS required for origin."
+    },
+    {
+      "id": "org_mahenge_spinel",
+      "name": "Mahenge (Ipanko)",
+      "country": "Tanzania",
+      "primaryGems": [
+        "Red/Neon Pink Spinel",
+        "Ruby"
+      ],
+      "geology": "Marble-Hosted (Metamorphic)",
+      "inclusions": "Octahedral negative crystals, iron-stained fissures, dolomitic marble host.",
+      "chemistry": "Very low Fe, elevated Cr & Zn — produces vivid neon pink/red glow.",
+      "opticalUv": "Strong red LWUV fluorescence.",
+      "limitations": "Visually rivals Myanmar (Namya/Man Sin) 'Jedi' spinels; origin requires trace-element LA-ICP-MS."
+    },
+    {
+      "id": "org_pamir_spinel",
+      "name": "Kuhi-i-Lal (Pamir Mountains)",
+      "country": "Tajikistan",
+      "primaryGems": [
+        "Pink/Red Spinel ('Balas Ruby')"
+      ],
+      "geology": "Marble-Hosted (High-Grade Metamorphic)",
+      "inclusions": "Large historic crystals (crown-jewel 'Balas rubies' such as Timur Ruby!), octahedral negative crystals, calcite/forsterite.",
+      "chemistry": "Low Fe, moderate Cr, characteristic trace Mg/Zn/V ratios.",
+      "opticalUv": "Strong red LWUV.",
+      "limitations": "Historic provenance milestone; overlaps with Mogok/Mahenge without trace chemistry."
+    },
+    {
+      "id": "org_merelani_tanzanite",
+      "name": "Merelani Hills (Manyara)",
+      "country": "Tanzania",
+      "primaryGems": [
+        "Tanzanite",
+        "Tsavorite Garnet",
+        "Green Grossular"
+      ],
+      "geology": "Graphitic Gneiss / Hydrothermal Metamorphic",
+      "inclusions": "Graphite platelets, actinolite/tremolite needles, fluid feathers — SOLE commercial deposit of Tanzanite worldwide!",
+      "chemistry": "Vanadium (V3+) chromophore in Zoisite & Tsavorite.",
+      "opticalUv": "Inert LWUV; extreme pleochroism (blue/violet/burgundy unheated; blue/violet heated).",
+      "limitations": "Single known commercial origin for Tanzanite; Tsavorite also occurs across the border in Kenya (Tsavo) & Madagascar."
+    },
+    {
+      "id": "org_tsavo_kenya",
+      "name": "Tsavo / Taita-Taveta",
+      "country": "Kenya",
+      "primaryGems": [
+        "Tsavorite Garnet",
+        "Ruby",
+        "Sapphire"
+      ],
+      "geology": "Graphitic Metamorphic Belt (Mozambique Belt)",
+      "inclusions": "Fine silk needles, graphite, pyrite, calcite crystals.",
+      "chemistry": "Vanadium (V) +/- Chromium (Cr) in calcium-aluminum grossular.",
+      "opticalUv": "Inert LWUV; isotropic SR.",
+      "limitations": "Shares Mozambique Belt geology with Merelani (Tanzania) & Madagascar."
+    },
+    {
+      "id": "org_urals_demantoid_alex",
+      "name": "Ural Mountains (Bobrovka / Tokovaya)",
+      "country": "Russia",
+      "primaryGems": [
+        "Demantoid Garnet",
+        "Alexandrite",
+        "Emerald"
+      ],
+      "geology": "Ultramafic Serpentinite (Demantoid) & Mica Schist (Alexandrite)",
+      "inclusions": "Classic radiating golden chrysotile 'horsetail' inclusions in Demantoid; fine fingerprints & dramatic daylight-green to incandescent-red shift in Alexandrite.",
+      "chemistry": "Cr-bearing andradite (Demantoid); Cr-bearing chrysoberyl with low Fe (Alexandrite).",
+      "opticalUv": "Demantoid: inert + 0.057 dispersion; Alexandrite: strong red LWUV/SWUV.",
+      "limitations": "Horsetail inclusions also occur in Italy & Iran — verify trace chemistry for Russian origin calls."
+    },
+    {
+      "id": "org_namibia_mandarin_demantoid",
+      "name": "Kunene River & Erongo",
+      "country": "Namibia",
+      "primaryGems": [
+        "Mandarin Spessartine Garnet",
+        "Demantoid Garnet",
+        "Tourmaline"
+      ],
+      "geology": "Metamorphic Skarn & Pegmatite",
+      "inclusions": "Shredded-veil liquid inclusions in Mandarin Spessartine; Namibian Demantoid is clean and typically LACKS horsetail inclusions.",
+      "chemistry": "High Mn2+ / very low Fe in Kunene Mandarin garnet.",
+      "opticalUv": "Inert LWUV; vivid pure orange.",
+      "limitations": "Nigerian & Mozambican spessartines overlap visually — geographic origin is rarely verifiable for spessartine."
+    },
+    {
+      "id": "org_lightning_ridge_opal",
+      "name": "Lightning Ridge (NSW)",
+      "country": "Australia",
+      "primaryGems": [
+        "Black Opal",
+        "Dark Opal"
+      ],
+      "geology": "Sedimentary (Cretaceous Claystone / Sandstone)",
+      "inclusions": "Dark natural potch backing, vibrant stable play-of-color (non-hydrophane — ~5–6% water, high stability!).",
+      "chemistry": "Amorphous hydrated silica (SiO2·nH2O) with uniform 150–300 nm spheres.",
+      "opticalUv": "Often shows weak-to-strong white/greenish LWUV + short phosphorescence.",
+      "limitations": "Verify solid natural backing vs. opal doublet/triplet and smoke-treated Ethiopian black opal."
+    },
+    {
+      "id": "org_welo_opal",
+      "name": "Welo (Wollo Province)",
+      "country": "Ethiopia",
+      "primaryGems": [
+        "Hydrophane Precious Opal",
+        "Crystal Opal",
+        "Play-of-Color Opal"
+      ],
+      "geology": "Volcanic Rhyolitic Tuff (Nodular)",
+      "inclusions": "Digit/honeycomb play-of-color patterns; HYDROPHANE (absorbs water/oils and can turn temporarily transparent!).",
+      "chemistry": "Volcanic hydrated silica spheres (distinct trace Ba/Sr/Ca vs. Australian sedimentary opal).",
+      "opticalUv": "Often strong chalky white/greenish LWUV.",
+      "limitations": "Smoke- or sugar-treated Ethiopian opals imitate Australian Black Opal — verify natural bodytone & hydrophane behavior."
+    },
+    {
+      "id": "org_hpakan_jadeite",
+      "name": "Hpakan (Kachin State)",
+      "country": "Myanmar (Burma)",
+      "primaryGems": [
+        "Imperial Jadeite Jade",
+        "Lavender Jadeite",
+        "Maw-Sit-Sit"
+      ],
+      "geology": "High-Pressure / Low-Temperature Subduction Serpentinite",
+      "inclusions": "Interlocking fibrous-to-granular NaAlSi2O6 mosaic, Cr-rich vivid translucent 'Imperial' green veins.",
+      "chemistry": "Pure jadeite end-member + Cr3+ (classic 437 nm Fe + Cr doublet).",
+      "opticalUv": "Type A untreated is inert; Type B polymer-impregnated glows chalky blue-white LWUV.",
+      "limitations": "Guatemala (Motagua Valley) also yields fine green/blue-green jadeite; FTIR is MANDATORY to separate Type A from Type B/C."
+    },
+    {
+      "id": "org_nishapur_turquoise",
+      "name": "Nishapur (Khorasan)",
+      "country": "Iran (Persia)",
+      "primaryGems": [
+        "Turquoise"
+      ],
+      "geology": "Hydrothermal / Supergene Altered Trachyte",
+      "inclusions": "Dense, fine-grained, high-polish robin's-egg blue to sky-blue nodules with minimal or delicate dark brown/black limonite matrix — 2,000+ year historical benchmark.",
+      "chemistry": "Low-iron copper aluminum phosphate (CuAl6(PO4)4(OH)8·4H2O).",
+      "opticalUv": "Weak greenish-yellow to pale blue LWUV.",
+      "limitations": "Visually overlaps with Sleeping Beauty (Arizona) & Hubei (China); origin determination is rarely offered by major labs without rock matrix."
+    },
+    {
+      "id": "org_badakhshan_lapis",
+      "name": "Sar-e-Sang (Badakhshan)",
+      "country": "Afghanistan",
+      "primaryGems": [
+        "Lapis Lazuli"
+      ],
+      "geology": "Contact-Metamorphic Marble",
+      "inclusions": "Intense deep royal ultramarine lazurite with fine golden pyrite flecks and minimal white calcite — mined continuously for >6,000 years.",
+      "chemistry": "Sulfur-rich lazurite + pyrite + minor calcite/diopside.",
+      "opticalUv": "Calcite specks glow bright orange-pink LWUV.",
+      "limitations": "Verify against dyed calcite-rich Chilean/Russian material and synthetic Gilson lapis."
+    },
+    {
+      "id": "org_san_benito_benitoite",
+      "name": "San Benito County (Dallas Gem Mine)",
+      "country": "United States (California)",
+      "primaryGems": [
+        "Benitoite"
+      ],
+      "geology": "Hydrothermal Natrolite Veins in Blueschist/Serpentinite",
+      "inclusions": "White natrolite matrix, crossite/neptunite needles — sole gem-quality deposit worldwide.",
+      "chemistry": "Barium titanium ring silicate (BaTiSi3O9).",
+      "opticalUv": "LWUV: Inert; SWUV: INTENSE electric chalky blue + 0.046 fire!",
+      "limitations": "Single known commercial gem locality."
+    },
+    {
+      "id": "org_argyle_diamond",
+      "name": "Argyle Mine (Historic, 1983–2020)",
+      "country": "Australia (Western Australia)",
+      "primaryGems": [
+        "Pink Diamond",
+        "Red Diamond",
+        "Champagne / Cognac Diamond"
+      ],
+      "geology": "Lamproite Pipe (High-Pressure Deformation)",
+      "inclusions": "Dense brown/pink planar plastic-deformation graining lamellae (550 nm absorption band), Type IaAB.",
+      "chemistry": "Aggregated nitrogen + plastic-deformation vacancy clusters (pink/red/brown); hydrogen-rich grays.",
+      "opticalUv": "Often moderate-to-strong blue LWUV.",
+      "limitations": "Mine closed in November 2020; authentic Argyle provenance relies on original Argyle Tender/lot documentation & laser inscription — pink color alone NEVER proves Argyle origin."
+    },
+    {
+      "id": "org_golconda_diamond",
+      "name": "Golconda / Kollur (Historic)",
+      "country": "India",
+      "primaryGems": [
+        "Type IIa Colorless Diamond",
+        "Historic Blue/Pink Diamonds"
+      ],
+      "geology": "Alluvial River Gravels (Krishna River)",
+      "inclusions": "Historically celebrated for ultra-pure nitrogen-free Type IIa limpid transparency (e.g., Koh-i-Noor, Hope, Regent, Wittelsbach).",
+      "chemistry": "Type IIa (nitrogen-free) or Type IIb (boron-bearing blue).",
+      "opticalUv": "Type IIa often inert or faint blue; Type IIb blue shows red/blue phosphorescence.",
+      "limitations": "CRITICAL GUARDRAIL: Type IIa purity occurs globally (Botswana, Lesotho, South Africa, Russia, Canada) AND in CVD/HPHT lab-grown diamonds! Type IIa NEVER proves historic Golconda origin without documented archival provenance."
+    },
+    {
+      "id": "org_hematita_alexandrite",
+      "name": "Hematita (Minas Gerais)",
+      "country": "Brazil",
+      "primaryGems": [
+        "Alexandrite"
+      ],
+      "geology": "Pegmatite-Schist Metamorphic Contact",
+      "inclusions": "Clean high-clarity crystals with vivid bluish-green (daylight) to purplish-red (incandescent) shift, fingerprints, two-phase inclusions.",
+      "chemistry": "Balanced Cr3+ with low Fe3+.",
+      "opticalUv": "Strong red LWUV & SWUV.",
+      "limitations": "Overlaps with Russian Ural & Sri Lankan alexandrite; trace chemistry (Ga/Ge/Sn/Fe) required for origin opinion."
+    },
+    {
+      "id": "org_ouro_preto_topaz",
+      "name": "Ouro Preto (Minas Gerais)",
+      "country": "Brazil",
+      "primaryGems": [
+        "Imperial Topaz",
+        "Euclase"
+      ],
+      "geology": "Hydrothermal Kaolinized Quartz Veins",
+      "inclusions": "Elongated two-phase liquid inclusions, tubular cavities, rich sherry/reddish-orange/pink-orange OH-rich topaz.",
+      "chemistry": "Elevated Hydroxyl (OH-) relative to Fluorine (F-) raises RI (~1.63) & yields Imperial colors.",
+      "opticalUv": "Weak to moderate orange-yellow LWUV.",
+      "limitations": "Primary classic source of Imperial Topaz; pink Cr-topaz also occurs in Katlang (Pakistan)."
+    }
+  ],
+  "opticalPhenomena": [
+    {
+      "id": "ph_asterism",
+      "name": "Asterism (4-, 6- & 12-Ray Stars)",
+      "diagramKey": "asterism",
+      "mechanism": "Reflection/scattering of directional light off two, three, or six intersecting sets of fine oriented needle inclusions ('silk').",
+      "structuralCause": "Trigonal/hexagonal rutile needles at 60°/120° produce 6-ray stars (star ruby/sapphire/rose quartz); two intersecting needle sets at 90° produce 4-ray stars (star garnet/diopside); dual rutile + hematite sets produce 12-ray stars.",
+      "cuttingRequirement": "High-dome cabochon cut precisely perpendicular to the crystal c-axis (basal plane) so the star centers cleanly on the dome apex.",
+      "viewingProtocol": "Single pinpoint incandescent/LED light overhead — star legs glide smoothly across the dome as the stone tilts.",
+      "classicGems": [
+        "Star Ruby",
+        "Star Sapphire",
+        "Star Rose Quartz",
+        "Star Almandine Garnet (4/6-ray)",
+        "Black Star Diopside (4-ray)"
+      ],
+      "caution": "Beware Linde/Verneuil synthetic star corundum (overly sharp painted-on rays, curved striae, flat matte unpolished base) and titanium surface-diffused stars."
+    },
+    {
+      "id": "ph_chatoyancy",
+      "name": "Chatoyancy (Cat's Eye Effect)",
+      "diagramKey": "chatoyancy",
+      "mechanism": "Reflection of light perpendicular to a single dense parallel array of microscopic needles, fibers, or hollow growth tubes.",
+      "structuralCause": "Fine parallel silk channels/needles (cymophane chrysoberyl), fibrous quartz pseudomorph after crocidolite (tiger's eye), or hollow tubes (tourmaline/apatite/aquamarine).",
+      "cuttingRequirement": "High-dome oval or round cabochon with base parallel to the needle direction so the crisp bright band runs perpendicular to the needles.",
+      "viewingProtocol": "Single overhead pinpoint light; side-lighting a fine chrysoberyl reveals the 'milk-and-honey' contrast (one half milky, one half honey-colored).",
+      "classicGems": [
+        "Cat's Eye Chrysoberyl (Cymophane)",
+        "Tiger's Eye / Hawk's Eye",
+        "Cat's Eye Tourmaline",
+        "Cat's Eye Apatite",
+        "Cat's Eye Scapolite",
+        "Cat's Eye Alexandrite"
+      ],
+      "caution": "Separate from synthetic fiber-optic glass ('Cathay stone') which shows honeycomb fiber cross-section along the base/girdle and low RI/SG."
+    },
+    {
+      "id": "ph_color_change",
+      "name": "Color Change (Alexandrite Effect)",
+      "diagramKey": "color_change",
+      "mechanism": "Selective spectral absorption creating TWO balanced transmission windows (one in blue-green ~500 nm, one in red ~650 nm) separated by a strong ~580 nm yellow-orange absorption band.",
+      "structuralCause": "Chromium (Cr3+) and/or Vanadium (V3+) ions in specific crystal-field environments. Daylight (blue-green rich) shifts appearance to green/teal; incandescent light (red-rich) shifts it to purplish-red.",
+      "cuttingRequirement": "Faceted to optimize path length and pleochroism without dark extinction.",
+      "viewingProtocol": "Compare under standardized Daylight-equivalent (~5500–6500K) vs. Incandescent (~2700K) illumination — NOT cool white LEDs!",
+      "classicGems": [
+        "Alexandrite (Chrysoberyl)",
+        "Color-Change Garnet (Pyrope–Spessartine)",
+        "Color-Change Sapphire",
+        "Color-Change Diaspore (Zultanite)",
+        "Color-Change Spinel",
+        "Color-Change Fluorite"
+      ],
+      "caution": "Do NOT confuse true Color Change (illumination shift) with Pleochroism (viewing-angle shift) or synthetic Vanadium flame-fusion 'alexandrite-like' sapphire!"
+    },
+    {
+      "id": "ph_play_of_color",
+      "name": "Play-of-Color (Opalescence / Diffraction)",
+      "diagramKey": "play_of_color",
+      "mechanism": "3D Bragg optical diffraction of white light by orderly stacked layers of uniform sub-microscopic amorphous silica spheres (150–300 nm diameter).",
+      "structuralCause": "Sphere diameter governs maximum diffracted wavelength: smaller spheres (~150 nm) diffract violet/blue; larger spheres (~250–300 nm) diffract prized spectral red!",
+      "cuttingRequirement": "Cabochon or freeform cut parallel to the precious opal color bar.",
+      "viewingProtocol": "Observe under gentle directional light while rocking the stone through 360° to check rolling flash, directional dead zones, and pattern (harlequin, pinfire, broadflash).",
+      "classicGems": [
+        "Australian Black / White / Boulder Opal",
+        "Ethiopian Welo Opal",
+        "Mexican Fire Opal (play-of-color)"
+      ],
+      "caution": "Distinct from simple milky 'opalescence' (Rayleigh scattering); inspect girdle for doublet/triplet seams and lizard-skin synthetic patterns."
+    },
+    {
+      "id": "ph_adularescence",
+      "name": "Adularescence (Floating Moonstone Sheen)",
+      "diagramKey": "adularescence",
+      "mechanism": "Rayleigh/Mie scattering and thin-film interference of light across alternating ultra-thin exsolution lamellae of orthoclase and albite feldspar.",
+      "structuralCause": "Thin lamellae (<100 nm) scatter electric blue light ('blue sheen moonstone'); thicker lamellae scatter silvery-white sheen.",
+      "cuttingRequirement": "High-dome cabochon oriented carefully relative to the lamellar exsolution plane so the glowing billow floats across the apex.",
+      "viewingProtocol": "View under soft directional light while tilting; true adularescence appears to hover just beneath the polished surface.",
+      "classicGems": [
+        "Orthoclase Moonstone (Adularia)",
+        "Rainbow Moonstone (Transparent Labradorite)"
+      ],
+      "caution": "Do NOT confuse with artificial 'Opalite' man-made glass (shows isotropic orange glow in transmitted light & gas bubbles)."
+    },
+    {
+      "id": "ph_labradorescence",
+      "name": "Labradorescence (Schiller Interference)",
+      "diagramKey": "labradorescence",
+      "mechanism": "Constructive thin-film optical interference from sub-microscopic Bøggild exsolution lamellae in intermediate plagioclase feldspar (~An50–An60).",
+      "structuralCause": "Regular lamellar spacing (~100–250 nm) creates vivid metallic flashes of blue, green, gold, orange, or violet at specific critical reflection angles.",
+      "cuttingRequirement": "Flat-to-low-dome cabochon or tablet cut parallel to the lamellar reflection plane.",
+      "viewingProtocol": "Tilt gently under diffused light to catch the sharp angular flash.",
+      "classicGems": [
+        "Labradorite",
+        "Spectrolite (Finland)",
+        "Rainbow Moonstone (White Labradorite)"
+      ],
+      "caution": "Color flashes vanish completely when viewed outside the reflection plane."
+    },
+    {
+      "id": "ph_aventurescence",
+      "name": "Aventurescence (Metallic Spangle)",
+      "diagramKey": "aventurescence",
+      "mechanism": "Specular glitter/sparkle reflected from oriented flat microscopic metallic or mica platelets suspended inside a transparent/translucent host.",
+      "structuralCause": "Copper platelets (Oregon sunstone), hematite/goethite platelets (Indian/Norwegian sunstone), or green Cr-fuchsite mica platelets (green aventurine quartz).",
+      "cuttingRequirement": "Faceted or cabochon oriented so the flat faces of the platelets face up toward the viewer.",
+      "viewingProtocol": "Oblique overhead light + 10× loupe reveals individual glistening metallic discs.",
+      "classicGems": [
+        "Oregon Copper Sunstone",
+        "Hematite Sunstone",
+        "Aventurine Quartz",
+        "Bloodshot Iolite"
+      ],
+      "caution": "Goldstone glass imitates sunstone using synthetic triangular copper crystals in isotropic glass."
+    },
+    {
+      "id": "ph_iridescence_orient",
+      "name": "Iridescence & Pearl Orient",
+      "diagramKey": "iridescence",
+      "mechanism": "Thin-film optical interference & diffraction across stacked translucent microscopic aragonite platelets (nacre) or ultra-thin internal cleavage films.",
+      "structuralCause": "Concentric ~300–500 nm aragonite nacre tablets in pearls & ammolite shells; micro-layered iron oxides in fire agate.",
+      "cuttingRequirement": "Natural spherical/baroque pearl surface or thin shell cabochon (ammolite, fire agate).",
+      "viewingProtocol": "Diffused daylight or daylight-balanced fluorescent light reveals shimmering rainbow overtones.",
+      "classicGems": [
+        "Natural & Cultured Pearls (Orient)",
+        "Ammolite",
+        "Fire Agate",
+        "Iris Quartz / Rainbow Obsidian"
+      ],
+      "caution": "Do NOT confuse genuine nacre orient with artificial titanium-vapor PVD coatings ('Mystic Topaz')."
+    },
+    {
+      "id": "ph_dispersion",
+      "name": "Dispersion (Spectral Fire)",
+      "diagramKey": "dispersion",
+      "mechanism": "Refractive index varies by wavelength (blue light bends more steeply than red light — Cauchy dispersion), splitting white light into spectral flashes.",
+      "structuralCause": "Quantified as n(B, 686.7 nm) − n(G, 430.8 nm): Sphalerite (0.156), Synthetic Moissanite (0.104), CZ (0.060), Demantoid (0.057), Sphene (0.051), Benitoite (0.046), Diamond (0.044), Zircon (0.039).",
+      "cuttingRequirement": "Precision-proportioned crown angles & facet geometry returning dispersed rays through the crown facets.",
+      "viewingProtocol": "Spotlighting / pinpoint lights maximize crisp spectral fire; diffused light emphasizes brilliance/bodycolor.",
+      "classicGems": [
+        "Diamond",
+        "Demantoid Garnet",
+        "Sphene (Titanite)",
+        "Benitoite",
+        "Zircon",
+        "Sphalerite",
+        "Synthetic Moissanite"
+      ],
+      "caution": "Excessive rainbow fire in a colorless stone with back-facet doubling is a red flag for Synthetic Moissanite (0.104 vs. Diamond 0.044)."
+    },
+    {
+      "id": "ph_pleochroism",
+      "name": "Pleochroism (Dichroism & Trichroism)",
+      "diagramKey": "pleochroism",
+      "mechanism": "Differential absorption of polarized light vibrating along distinct crystallographic axes in anisotropic (doubly refractive) crystals.",
+      "structuralCause": "Uniaxial crystals (trigonal/tetragonal/hexagonal) show up to 2 colors (dichroism); biaxial crystals (orthorhombic/monoclinic/triclinic) show up to 3 colors (trichroism). Isotropic (cubic/amorphous) gems NEVER show pleochroism!",
+      "cuttingRequirement": "Cutters orient tables perpendicular or parallel to the optic axis to showcase the richest hue (e.g., orienting sapphire away from greenish axis; tourmaline parallel to c-axis).",
+      "viewingProtocol": "Examine through a calcite or polarizing dichroscope while rotating the stone through all orientations.",
+      "classicGems": [
+        "Andalusite (naked-eye mosaic!)",
+        "Iolite",
+        "Tanzanite",
+        "Alexandrite",
+        "Kunzite",
+        "Tourmaline",
+        "Ruby & Sapphire"
+      ],
+      "caution": "Strong pleochroism immediately rules out isotropic gems (Garnet, Spinel, Diamond, Glass, CZ)."
+    },
+    {
+      "id": "ph_tenebrescence",
+      "name": "Tenebrescence (Reversible Photochromism)",
+      "diagramKey": "tenebrescence",
+      "mechanism": "Reversible color change triggered by exposure to UV light (trapping electrons at vacancy centers) and reversed by visible light or gentle heat.",
+      "structuralCause": "Sulfur-chlorine defect centers in Hackmanite (sodalite) and certain Tugtupite / Chameleon diamonds (thermochromic/photochromic).",
+      "cuttingRequirement": "Faceted or cabochon; display in dark box before UV demonstration.",
+      "viewingProtocol": "Expose to SWUV/LWUV for 30–60 seconds to watch pale gray/pink deepen to rich raspberry-purple, then slowly fade under daylight.",
+      "classicGems": [
+        "Hackmanite (Sodalite)",
+        "Tugtupite",
+        "Chameleon Diamond (thermo/photochromic)",
+        "Rare Unstable Orange Sapphire"
+      ],
+      "caution": "In commercial sapphires/topaz, undesirable fading under light is a stability defect — labs perform formal fade tests on Padparadscha & yellow sapphires."
+    },
+    {
+      "id": "ph_luminescence",
+      "name": "Fluorescence & Phosphorescence",
+      "diagramKey": "luminescence",
+      "mechanism": "Absorption of high-energy UV photons (LWUV 365 nm / SWUV 254 nm) followed by emission of lower-energy visible light (fluorescence = instant; phosphorescence = continues after UV off).",
+      "structuralCause": "Activator ions/defects (Cr3+ red in ruby/spinel/alexandrite; Eu2+ blue in fluorite; N3 blue in diamond; B/defect phosphorescence in Type IIb & HPHT diamonds); Iron (Fe) acts as a strong fluorescence quencher!",
+      "cuttingRequirement": "Any cut or rough specimen.",
+      "viewingProtocol": "Examine in a dark viewing cabinet under calibrated LWUV (365 nm) and SWUV (254 nm) with UV-protective eyewear; switch UV off to check phosphorescence.",
+      "classicGems": [
+        "Benitoite (blazing SWUV blue)",
+        "Fluorite (LWUV blue-violet)",
+        "Marble Ruby & Spinel (LWUV red)",
+        "Diamond (N3 blue; Type IIb/HPHT phosphorescence)",
+        "Kunzite"
+      ],
+      "caution": "See v0.8.0 UV Fluorescence Atlas for full LWUV/SWUV diagnostic matrix."
+    },
+    {
+      "id": "ph_schiller",
+      "name": "Schiller (Directional Internal Sheen)",
+      "diagramKey": "schiller",
+      "mechanism": "Bronze, silvery, or pearly metallic luster reflected from parallel sub-microscopic exsolution lamellae or oriented cleavage/twinning planes.",
+      "structuralCause": "Oriented microscopic inclusions or exsolution lamellae in hypersthene, bronzite, sunstone, and moonstone.",
+      "cuttingRequirement": "Cabochon cut parallel to the reflective plane.",
+      "viewingProtocol": "Rock gently under overhead light to see metallic shimmer glide across the surface.",
+      "classicGems": [
+        "Bronzite / Hypersthene",
+        "Sunstone",
+        "Moonstone",
+        "Labradorite",
+        "Pietersite"
+      ],
+      "caution": "Distinct from sharp linear chatoyancy (broader metallic flash across whole plane)."
+    },
+    {
+      "id": "ph_silk_velvet",
+      "name": "Silk Scattering & Milk-and-Honey Velvet",
+      "diagramKey": "silk_velvet",
+      "mechanism": "Soft internal Mie scattering from dense ultra-fine sub-microscopic rutile needles ('silk') or cloud bands diffusing light gently throughout the crystal.",
+      "structuralCause": "Intact ultra-fine rutile needles/dust in unheated Kashmir & Ceylon sapphires and fine Burmese rubies soften harsh extinction without turning the stone opaque.",
+      "cuttingRequirement": "Balanced pavilion depth allowing scattered light to illuminate dark zones.",
+      "viewingProtocol": "Diffuse brightfield light + fiber-optic side light reveals delicate silky glow.",
+      "classicGems": [
+        "Kashmir Blue Sapphire",
+        "Unheated Mogok Ruby",
+        "Sri Lankan Velvety Sapphire",
+        "Cymophane Chrysoberyl (Milk-and-Honey)"
+      ],
+      "caution": "Excessive coarse silk reduces transparency and value; heating dissolves fine silk into dotted remnants."
+    }
+  ],
+  "provenanceChecklist": [
+    {
+      "id": "prov_lab_tier",
+      "title": "1. Verify Independent Laboratory Tier & Currency",
+      "detail": "Confirm report originates from a recognized gemological lab (GIA, SSEF, Gübelin, AGL, GRS) with matching report number, carat weight (to 0.01 ct), and millimeter dimensions."
+    },
+    {
+      "id": "prov_separate_claims",
+      "title": "2. Separate Color, Treatment & Origin Claims",
+      "detail": "Never accept a trade color label ('Pigeon's Blood', 'Royal Blue', 'Paraíba') as proof of geographic origin or unheated status — verify all three lines independently on the certificate."
+    },
+    {
+      "id": "prov_match_stone",
+      "title": "3. Physically Match Stone to Report Plot / Photo",
+      "detail": "Verify actual weight, L × W × D dimensions, cut shape, and internal inclusion landmarks against the certificate — switched stones are a classic fraud vector."
+    },
+    {
+      "id": "prov_historic_chain",
+      "title": "4. Audit Archival Provenance Chain (Estate / Signed / Historic)",
+      "detail": "For claims like 'Golconda', 'Old Mine Kashmir', 'Argyle Tender', or signed houses (Cartier/VCA/Tiffany), require contemporaneous invoices, auction records, house archives, or laser inscriptions."
+    },
+    {
+      "id": "prov_disclosure_match",
+      "title": "5. Confirm Disclosure Completeness on Invoice",
+      "detail": "Ensure the sales invoice explicitly states natural vs. lab-grown, all enhancements (H, F1–F3 oil/resin, Be-diffusion, HPHT), and any Special Care mandates."
+    },
+    {
+      "id": "prov_retest_old",
+      "title": "6. Recheck Outdated Reports (>5–10 Years Old)",
+      "detail": "Older certificates predate modern beryllium diffusion, HPHT annealing, CVD diamond, and low-temperature heat detection protocols — re-verification protects high-value purchases."
+    },
+    {
+      "id": "prov_origin_overlap",
+      "title": "7. Respect Overlapping Origin Realities",
+      "detail": "Understand that Gondwana sapphires (Sri Lanka vs. Madagascar) or marble rubies can overlap; reputable labs occasionally issue dual-origin or 'undetermined' opinions honestly."
+    },
+    {
+      "id": "prov_red_flags",
+      "title": "8. Screen for Paperwork Red Flags",
+      "detail": "Watch for unverifiable in-house 'appraisals' substituting for lab reports, inflated retail replacement valuations used to imply wholesale bargain pricing, or missing online report lookup."
+    }
+  ]
+}
