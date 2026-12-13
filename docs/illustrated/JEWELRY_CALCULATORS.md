@@ -13,6 +13,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/precious-metal-value-result.webp)
 ### Precious Metal Value Calculator
+<!-- verified-youtube-inline -->
+
+- [Precious Metal Value Calculator](https://www.youtube.com/watch?v=2nQ_3sgrPP8)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_value` · Exact Mathematical
 
@@ -36,6 +42,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-karat-fineness-result.webp)
 ### Karat & Fineness Converter
+<!-- verified-youtube-inline -->
+
+- [Karat & Fineness Converter](https://www.youtube.com/watch?v=ylodu0REijg)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_karat_fineness` · Exact Mathematical
 
@@ -59,6 +71,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-pure-content-result.webp)
 ### Pure Metal Content Calculator
+<!-- verified-youtube-inline -->
+
+- [Pure Metal Content Calculator](https://www.youtube.com/watch?v=Mdi9nTcOCt4)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_pure_content` · Exact Mathematical
 
@@ -82,6 +100,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-alloy-prep-result.webp)
 ### Alloy Preparation Calculator
+<!-- verified-youtube-inline -->
+
+- [Alloy Preparation Calculator](https://www.youtube.com/watch?v=4dZJ6LqzxE4)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_alloy_prep` · Exact Mathematical
 
@@ -105,6 +129,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-alloy-dilution-result.webp)
 ### Alloy Dilution Calculator
+<!-- verified-youtube-inline -->
+
+- [Alloy Dilution Calculator](https://www.youtube.com/watch?v=TFhB7KRmXAY)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_alloy_dilution` · Exact Mathematical
 
@@ -128,6 +158,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-alloy-enrichment-result.webp)
 ### Alloy Enrichment Calculator
+<!-- verified-youtube-inline -->
+
+- [Alloy Enrichment Calculator](https://www.youtube.com/watch?v=1ZZOi-u-M0Y)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_alloy_enrichment` · Exact Mathematical
 

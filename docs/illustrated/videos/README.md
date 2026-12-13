@@ -67,9 +67,9 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | ID | Tutorial | Category | Status |
 | --- | --- | --- | --- |
 | 01 | [Introducing MineralAtlas](../README.md) | Getting started | Owner-produced |
-| 02 | [Settings, Customization & Offline Functionality](../README.md) | Getting started | Completed primary tutorial · local owner copy |
-| 03 | [Universal Tool Finder, Search & Favorites](../README.md) | Getting started | Completed primary tutorial · local owner copy |
-| 04 | [Interactive Help & Testing Assistant](../REGISTERED_FEATURE_INDEX.md#help-center) | Getting started | Completed primary tutorial · local owner copy |
+| 02 | [Settings, Customization & Offline Functionality](../README.md) | Getting started | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=uv62W09lvhs) |
+| 03 | [Universal Tool Finder, Search & Favorites](../README.md) | Getting started | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=96rimh5N8mA) |
+| 04 | [Interactive Help & Testing Assistant](../REGISTERED_FEATURE_INDEX.md#help-center) | Getting started | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=gmtbYvjjgpo) |
 | 05 | [Mineral Encyclopedia & Gemstone Varieties](../README.md) | Mineralogy | Private data or artwork needed for full workflow |
 | 06 | [Mineral Comparison](../REGISTERED_FEATURE_INDEX.md#calc-compare-minerals) | Mineralogy | Private data or artwork needed for full workflow |
 | 07 | [Scientific Mineralogy Tools](../REGISTERED_FEATURE_INDEX.md#calc-formula) | Mineralogy | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=VV6Zyk9cvIc) |
@@ -77,23 +77,23 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 09 | [Identifying an Unknown Ruby](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 10 | [Separating Sapphire, Spinel & Topaz](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 11 | [Gem Property Atlas](../REGISTERED_FEATURE_INDEX.md#ref-gem-atlas) | Identification | Private data or artwork needed for full workflow |
-| 12 | [Gemstone Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) | Gemological calculators | Completed primary tutorial · local owner copy |
-| 13 | [Reverse Weight & Dimension Calculator](../REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) | Gemological calculators | Completed primary tutorial · local owner copy |
-| 14 | [Cabochon Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-cabochon) | Gemological calculators | Completed primary tutorial · local owner copy |
-| 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Completed primary tutorial · local owner copy |
+| 12 | [Gemstone Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=bmF28wKm96M) |
+| 13 | [Reverse Weight & Dimension Calculator](../REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=gRJQkZlB_oM) |
+| 14 | [Cabochon Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-cabochon) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=uBOVpBdPrZg) |
+| 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=ce4ICfZ8NMc) |
 | 16 | [Hydrostatic Specific Gravity](../REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=CoaLQjDxClk) |
 | 17 | [Optical Science Calculators](../REGISTERED_FEATURE_INDEX.md#calc-birefringence) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=08aCi48B-gg) |
 | 18 | [Melee & Parcel Calculator](../REGISTERED_FEATURE_INDEX.md#calc-parcel) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=GJeDZrWZ1IA) |
-| 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Completed primary tutorial · local owner copy |
-| 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Completed primary tutorial · local owner copy |
+| 19 | [Fancy Color Diamond Laboratory](../REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) | Diamond science | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=OSoECh__32M) |
+| 20 | [Diamond Proportions & Cut Geometry](../REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) | Diamond science | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=cnR-WGwuy7U) |
 | 21 | [Diamond Shapes & Historical Cuts](../REGISTERED_FEATURE_INDEX.md#ref-cut-library) | Diamond science | Private data or artwork needed for full workflow |
-| 22 | [Diamond Grading, Types & Screening](../REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) | Diamond science | Completed primary tutorial · local owner copy |
-| 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Completed primary tutorial · local owner copy |
-| 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Completed primary tutorial · local owner copy |
-| 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Completed primary tutorial · local owner copy |
-| 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Completed primary tutorial · local owner copy |
-| 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Completed primary tutorial · local owner copy |
-| 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Completed primary tutorial · local owner copy |
+| 22 | [Diamond Grading, Types & Screening](../REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) | Diamond science | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=WoudDfVzQHw) |
+| 23 | [Hue, Tone & Saturation](../REGISTERED_FEATURE_INDEX.md#ref-color-lab) | Colored gemstones | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=b3mLUgwAZ1E) |
+| 24 | [Absorption Spectra, UV & Refractometer](../REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) | Colored gemstones | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=vHZ1ai4-MJk) |
+| 25 | [Treatments, Synthetics & Geographic Origins](../REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) | Colored gemstones | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=_ZJmBAQFs_w) |
+| 26 | [Unified Inclusion Plotter](../REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) | Colored gemstones | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=RjlRmVHo7uA) |
+| 27 | [Pearl Examination & Seven Value Factors](../REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) | Pearl laboratory | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=LNH_P4nkUXY) |
+| 28 | [Pearl Weight & Strand Calculations](../REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) | Pearl laboratory | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=1CyouyhgiiY) |
 | 29 | [Precious Metal Purity & Melt Value](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=URSWhB3Awig) |
 | 30 | [Gold Alloy Preparation & Karat Calculations](../REGISTERED_FEATURE_INDEX.md#lab-precious-metals) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=3xk9yVdKDBU) |
 | 31 | [Tennis Bracelet Engineering](../REGISTERED_FEATURE_INDEX.md#lab-bracelets-bangles) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=tB8GBPL5Jkc) |
@@ -103,18 +103,18 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 35 | [Jewelry Casting & Electroplating](../REGISTERED_FEATURE_INDEX.md#lab-plating-surface) | Jewelry engineering | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=NQP486c1fhg) |
 | 36 | [Jewelry Anatomy & Construction Atlas](../REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=IF17yJVY_g0) |
 | 37 | [Antique & Estate Jewelry Period Identification](../REGISTERED_FEATURE_INDEX.md#history-period-assistant) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=uwbOAi0gwjM) |
-| 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Completed primary tutorial · local owner copy |
+| 38 | [Jewelry History & Knowledge Maps](../REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=zD7AoWLXeJ8) |
 | 39 | [Birthstones, Anniversaries & Gift Finder](../REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) | Jewelry history | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=Are7jQ6ZL4U) |
 | 40 | [Complete Estate Jewelry Examination](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=9hX6oceN01Y) |
-| 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy |
+| 41 | [Jewelry Cost, Value & Profitability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=jDvIvKX2RZ8) |
 | 42 | [Backup, Restore & Data Portability](../REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) | Examination workbench | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=tXmRv07T3Uw) |
 | Preview | [MineralAtlas 10-Minute Hands-On Preview](../README.md) | Getting started | Owner-produced |
-| pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_pure_content | [Pure Metal Content Calculator](../JEWELRY_CALCULATORS.md#pm-pure-content) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Precious Metals | Completed calculator demonstration · local owner copy |
+| pm_value | [Precious Metal Value Calculator](../JEWELRY_CALCULATORS.md#pm-value) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=2nQ_3sgrPP8) |
+| pm_karat_fineness | [Karat & Fineness Converter](../JEWELRY_CALCULATORS.md#pm-karat-fineness) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=ylodu0REijg) |
+| pm_pure_content | [Pure Metal Content Calculator](../JEWELRY_CALCULATORS.md#pm-pure-content) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Mdi9nTcOCt4) |
+| pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=4dZJ6LqzxE4) |
+| pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=TFhB7KRmXAY) |
+| pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=1ZZOi-u-M0Y) |
 | pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Precious Metals | Completed calculator demonstration · local owner copy |
 | pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Precious Metals | Completed calculator demonstration · local owner copy |
 | pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Precious Metals | Completed calculator demonstration · local owner copy |

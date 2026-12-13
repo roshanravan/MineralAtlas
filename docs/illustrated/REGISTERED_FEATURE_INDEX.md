@@ -5,6 +5,12 @@ Select **Discover → Universal Tool Finder** and search by the listed title. Sh
 
 <a id="lab-fancy-diamond"></a>
 ### Fancy Color Diamond Laboratory
+<!-- verified-youtube-inline -->
+
+- [Fancy Color Diamond Laboratory](https://www.youtube.com/watch?v=OSoECh__32M)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.fancy_diamond` · `FancyDiamondLab`
 
@@ -108,6 +114,12 @@ GIA 7 Value Factors examiner, 19-hue color lab, shapes, weight & strand calculat
 
 <a id="lab-pearl-examine"></a>
 ### Pearl Examination & Description Builder
+<!-- verified-youtube-inline -->
+
+- [Pearl Examination & Seven Value Factors](https://www.youtube.com/watch?v=LNH_P4nkUXY)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.pearl.examine` · `PearlLab` · `subtool:examine`
 
@@ -138,6 +150,12 @@ Examine Individual, Pair, Parcel, or Strand pearls across all 7 Value Factors (C
 
 <a id="lab-pearl-weight"></a>
 ### Pearl Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Pearl Weight & Strand Calculations](https://www.youtube.com/watch?v=1CyouyhgiiY)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.pearl.weight` · `PearlLab` · `subtool:weight`
 
@@ -198,6 +216,12 @@ Compare two pearls across all 7 GIA Value Factors side by side without invented 
 
 <a id="calc-weight-estimator"></a>
 ### Gemstone Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Gemstone Weight Estimator](https://www.youtube.com/watch?v=bmF28wKm96M)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.weight_estimator` · `Carats`
 
@@ -213,6 +237,12 @@ Estimate carat weight from millimeter dimensions, cutting shape, profile correct
 
 <a id="calc-cabochon"></a>
 ### Cabochon Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Cabochon Weight Estimator](https://www.youtube.com/watch?v=uBOVpBdPrZg)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.cabochon` · `Cabochon`
 
@@ -226,6 +256,12 @@ Estimate carat weight for round and oval cabochons and double cabochons using ge
 
 <a id="calc-calibrated"></a>
 ### Calibrated Size & Weight
+<!-- verified-youtube-inline -->
+
+- [Calibrated Gemstone Sizes & Weights](https://www.youtube.com/watch?v=ce4ICfZ8NMc)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.calibrated` · `Calibrated`
 
@@ -239,6 +275,12 @@ Common calibrated millimeter sizes, published commercial weight tables & gemston
 
 <a id="calc-reverse-weight"></a>
 ### Reverse Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Reverse Weight & Dimension Calculator](https://www.youtube.com/watch?v=gRJQkZlB_oM)
+
+<!-- /verified-youtube-inline -->
+
 
 `calc.reverse_weight` · `ReverseWeight`
 
@@ -460,6 +502,12 @@ Searchable GIA Charts A & B property atlas with pinned-column comparison table a
 
 <a id="lab-diamond-grading"></a>
 ### Diamond Color (D–Z) & Clarity Reference
+<!-- verified-youtube-inline -->
+
+- [Diamond Grading, Types & Screening](https://www.youtube.com/watch?v=WoudDfVzQHw)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.diamond_grading` · `DiamondGrading`
 
@@ -473,6 +521,12 @@ Searchable GIA Charts A & B property atlas with pinned-column comparison table a
 
 <a id="lab-diamond-proportions"></a>
 ### Diamond Proportions & Cut Geometry Analyzer
+<!-- verified-youtube-inline -->
+
+- [Diamond Proportions & Cut Geometry](https://www.youtube.com/watch?v=cnR-WGwuy7U)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.diamond_proportions` · `DiamondGrading` · `subtool:proportions`
 
@@ -503,6 +557,12 @@ Interactive Natural vs. HPHT vs. CVD screening disposition engine, 6 Diamond Typ
 
 <a id="lab-absorption-spectra"></a>
 ### Absorption Spectrum Atlas (400–700 nm)
+<!-- verified-youtube-inline -->
+
+- [Absorption Spectra, UV & Refractometer](https://www.youtube.com/watch?v=vHZ1ai4-MJk)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.absorption_spectra` · `OpticsLab` · `subtool:spectra`
 
@@ -589,6 +649,12 @@ Exact CODATA conversion between wavelength (nm), wavenumber (cm⁻¹), photon en
 
 <a id="lab-treatments-synthetics"></a>
 ### Treatments & Enhancement Codes
+<!-- verified-youtube-inline -->
+
+- [Treatments, Synthetics & Geographic Origins](https://www.youtube.com/watch?v=_ZJmBAQFs_w)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.treatments_synthetics` · `TreatmentsSynthetics`
 
@@ -658,6 +724,12 @@ Compare up to 4 gemstones side by side with automated RI/SG/optic/durability sep
 
 <a id="ref-color-lab"></a>
 ### Hue, Tone and Saturation
+<!-- verified-youtube-inline -->
+
+- [Hue, Tone & Saturation](https://www.youtube.com/watch?v=b3mLUgwAZ1E)
+
+<!-- /verified-youtube-inline -->
+
 
 `ref.color_lab` · `ColorReference`
 
@@ -742,6 +814,12 @@ Compare the seven crystal systems, axial relationships, symmetry, and linked min
 
 <a id="history-jewelry-atlas"></a>
 ### Jewelry History Atlas
+<!-- verified-youtube-inline -->
+
+- [Jewelry History & Knowledge Maps](https://www.youtube.com/watch?v=zD7AoWLXeJ8)
+
+<!-- /verified-youtube-inline -->
+
 
 `history.jewelry_atlas` · `JewelryHistory`
 
@@ -862,6 +940,12 @@ Interactive face-up optical return simulator evaluating windowing %, extinction 
 
 <a id="lab-inclusion-plotter"></a>
 ### Gemstone & Diamond Inclusion Plotter
+<!-- verified-youtube-inline -->
+
+- [Unified Inclusion Plotter](https://www.youtube.com/watch?v=RjlRmVHo7uA)
+
+<!-- /verified-youtube-inline -->
+
 
 `lab.inclusion_plotter` · `InclusionPlotter`
 
@@ -880,6 +964,7 @@ Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 
 <!-- verified-youtube-inline -->
 
 - [Complete Estate Jewelry Examination](https://www.youtube.com/watch?v=9hX6oceN01Y)
+- [Jewelry Cost, Value & Profitability](https://www.youtube.com/watch?v=jDvIvKX2RZ8)
 - [Backup, Restore & Data Portability](https://www.youtube.com/watch?v=tXmRv07T3Uw)
 
 <!-- /verified-youtube-inline -->
@@ -1294,6 +1379,12 @@ Filter practical jewelry gift gemstones, metals, and settings by occasion, birth
 
 <a id="help-center"></a>
 ### Offline Help Center & User Guide
+<!-- verified-youtube-inline -->
+
+- [Interactive Help & Testing Assistant](https://www.youtube.com/watch?v=gmtbYvjjgpo)
+
+<!-- /verified-youtube-inline -->
+
 
 `help.center` · `HelpCenter`
 

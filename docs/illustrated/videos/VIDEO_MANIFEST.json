@@ -22,11 +22,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "uv62W09lvhs",
+    "publication": "Public",
     "duration": 71.8,
     "resolution": "1920x1080",
-    "scientific_verification": "Demonstrated four theme selections, dynamic color, Explore layout and guidance controls. Restarted Build 45 with airplane mode enabled and opened Unit Converter."
+    "scientific_verification": "Demonstrated four theme selections, dynamic color, Explore layout and guidance controls. Restarted Build 45 with airplane mode enabled and opened Unit Converter.",
+    "youtube_playlist": "PLaJWJ8HEbJAI",
+    "playlist_title": "MineralAtlas — Getting Started"
   },
   {
     "id": "03",
@@ -38,11 +40,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "96rimh5N8mA",
+    "publication": "Public",
     "duration": 90.3,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified Finder navigation to Birthstones and Offline Help, inspected workspace pin controls, and confirmed mineral Favorites under Discover > Collection."
+    "scientific_verification": "Verified Finder navigation to Birthstones and Offline Help, inspected workspace pin controls, and confirmed mineral Favorites under Discover > Collection.",
+    "youtube_playlist": "PLaJWJ8HEbJAI",
+    "playlist_title": "MineralAtlas — Getting Started"
   },
   {
     "id": "04",
@@ -56,8 +60,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "gmtbYvjjgpo",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-04.webp",
     "preview": "previews/video-04.gif",
     "duration": 107.53,
@@ -65,7 +69,9 @@
     "recording_date": "2026-12-10T23:12:57.083985-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Opened an offline guide and a testing case, reviewed report controls, and verified the generated TXT report reached the local Android share sheet without sending it.",
-    "file_size": 611317
+    "file_size": 611317,
+    "youtube_playlist": "PLaJWJ8HEbJAI",
+    "playlist_title": "MineralAtlas — Getting Started"
   },
   {
     "id": "05",
@@ -197,8 +203,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "bmF28wKm96M",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-12.webp",
     "preview": "previews/video-12.gif",
     "duration": 74.3,
@@ -206,7 +212,9 @@
     "recording_date": "2026-12-10T23:09:11.770168-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Independently calculated 3.36 ct and 3.528 ct at +5 percent using the oval model. Verified Build 45 displayed 3.36 ct and 3.53 ct, with the correct gram equivalents.",
-    "file_size": 700639
+    "file_size": 700639,
+    "youtube_playlist": "PLbfLDe3-V5gU",
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "13",
@@ -220,11 +228,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "gRJQkZlB_oM",
+    "publication": "Public",
     "duration": 60.13,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified inverse oval examples: 3.80 mm at 1.532 ct and 5.00 mm at 3.36 ct. Both forward checks matched the original targets."
+    "scientific_verification": "Verified inverse oval examples: 3.80 mm at 1.532 ct and 5.00 mm at 3.36 ct. Both forward checks matched the original targets.",
+    "youtube_playlist": "PLbfLDe3-V5gU",
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "14",
@@ -238,11 +248,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "uBOVpBdPrZg",
+    "publication": "Public",
     "duration": 66.5,
     "resolution": "1920x1080",
-    "scientific_verification": "Independently calculated 2.862 ct for an oval cabochon and verified 2.86 ct displayed. Confirmed the double-cabochon option reports an unverified calculation method."
+    "scientific_verification": "Independently calculated 2.862 ct for an oval cabochon and verified 2.86 ct displayed. Confirmed the double-cabochon option reports an unverified calculation method.",
+    "youtube_playlist": "PLbfLDe3-V5gU",
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "15",
@@ -256,11 +268,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "ce4ICfZ8NMc",
+    "publication": "Public",
     "duration": 42.27,
     "resolution": "1920x1080",
-    "scientific_verification": "Captured nominal oval 8 x 6 mm search, comparison controls and published-table navigation in Standard Build 45."
+    "scientific_verification": "Captured nominal oval 8 x 6 mm search, comparison controls and published-table navigation in Standard Build 45.",
+    "youtube_playlist": "PLbfLDe3-V5gU",
+    "playlist_title": "MineralAtlas — Gemological Calculators"
   },
   {
     "id": "16",
@@ -339,8 +353,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "OSoECh__32M",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-19.webp",
     "preview": "previews/video-19.gif",
     "duration": 67.3,
@@ -348,7 +362,9 @@
     "recording_date": "2026-12-10T23:10:29.911469-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Captured the Standard hue builder, verified Hope and Blue Heart preset labels and swap, and documented Standard Edition study-data limits.",
-    "file_size": 547641
+    "file_size": 547641,
+    "youtube_playlist": "PLdG3sR7PrvdA",
+    "playlist_title": "MineralAtlas — Diamond Science"
   },
   {
     "id": "20",
@@ -362,11 +378,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "cnR-WGwuy7U",
+    "publication": "Public",
     "duration": 41.27,
     "resolution": "1920x1080",
-    "scientific_verification": "Independently verified crown height, pavilion depth and total depth for the benchmark and shallow presets. The app displayed 61.7 percent benchmark total depth and labels the optical feedback educational."
+    "scientific_verification": "Independently verified crown height, pavilion depth and total depth for the benchmark and shallow presets. The app displayed 61.7 percent benchmark total depth and labels the optical feedback educational.",
+    "youtube_playlist": "PLdG3sR7PrvdA",
+    "playlist_title": "MineralAtlas — Diamond Science"
   },
   {
     "id": "21",
@@ -395,11 +413,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "WoudDfVzQHw",
+    "publication": "Public",
     "duration": 67.53,
     "resolution": "1920x1080",
-    "scientific_verification": "Opened D–Z and clarity references, verified the lab-referral result for a fictional UV-transparent screening signal, and reviewed the instrument limitations."
+    "scientific_verification": "Opened D–Z and clarity references, verified the lab-referral result for a fictional UV-transparent screening signal, and reviewed the instrument limitations.",
+    "youtube_playlist": "PLdG3sR7PrvdA",
+    "playlist_title": "MineralAtlas — Diamond Science"
   },
   {
     "id": "23",
@@ -413,11 +433,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "b3mLUgwAZ1E",
+    "publication": "Public",
     "duration": 70.1,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified two pinned faceted examples, the Dark tone and Vivid saturation controls, and a ruby search in Standard Edition foundation contexts."
+    "scientific_verification": "Verified two pinned faceted examples, the Dark tone and Vivid saturation controls, and a ruby search in Standard Edition foundation contexts.",
+    "youtube_playlist": "PLVuz3f7dpQ_I",
+    "playlist_title": "MineralAtlas — Colored Gemstones"
   },
   {
     "id": "24",
@@ -431,11 +453,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "vHZ1ai4-MJk",
+    "publication": "Public",
     "duration": 86.87,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified side-by-side ruby and spinel reference spectra with a 694 nm marker, benitoite UV lookup, and simulated refractometer output of 0.008 birefringence."
+    "scientific_verification": "Verified side-by-side ruby and spinel reference spectra with a 694 nm marker, benitoite UV lookup, and simulated refractometer output of 0.008 birefringence.",
+    "youtube_playlist": "PLVuz3f7dpQ_I",
+    "playlist_title": "MineralAtlas — Colored Gemstones"
   },
   {
     "id": "25",
@@ -449,11 +473,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "_ZJmBAQFs_w",
+    "publication": "Public",
     "duration": 117.53,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified a fictional ruby heat-treatment disclosure, reviewed emerald filler and synthetic references, and captured geographic context in the origin atlas."
+    "scientific_verification": "Verified a fictional ruby heat-treatment disclosure, reviewed emerald filler and synthetic references, and captured geographic context in the origin atlas.",
+    "youtube_playlist": "PLVuz3f7dpQ_I",
+    "playlist_title": "MineralAtlas — Colored Gemstones"
   },
   {
     "id": "26",
@@ -467,11 +493,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "RjlRmVHo7uA",
+    "publication": "Public",
     "duration": 134.37,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified the symbol count after placement, Undo and Redo, and checked SVG, PDF and PNG exports. Video 42 remains the separate backup and restoration workflow."
+    "scientific_verification": "Verified the symbol count after placement, Undo and Redo, and checked SVG, PDF and PNG exports. Video 42 remains the separate backup and restoration workflow.",
+    "youtube_playlist": "PLVuz3f7dpQ_I",
+    "playlist_title": "MineralAtlas — Colored Gemstones"
   },
   {
     "id": "27",
@@ -485,8 +513,8 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "LNH_P4nkUXY",
+    "publication": "Public",
     "thumbnail": "thumbnails/video-27.webp",
     "preview": "previews/video-27.gif",
     "duration": 73.03,
@@ -494,7 +522,9 @@
     "recording_date": "2026-12-10T23:11:09.659325-05:00",
     "recording_environment": "Pixel 6 Android API 36 disposable emulator",
     "scientific_verification": "Captured a fictional matched 8.0 mm pearl pair and the Standard Seven Value Factors and description workflow.",
-    "file_size": 889945
+    "file_size": 889945,
+    "youtube_playlist": "PLdgwm4z8Hyak",
+    "playlist_title": "MineralAtlas — Pearl Laboratory"
   },
   {
     "id": "28",
@@ -508,11 +538,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "1CyouyhgiiY",
+    "publication": "Public",
     "duration": 79.6,
     "resolution": "1920x1080",
-    "scientific_verification": "Independently verified the 8.0 mm spherical estimate of 0.732 g and 3.66 ct, plus 53 pearls for the 18-inch strand example."
+    "scientific_verification": "Independently verified the 8.0 mm spherical estimate of 0.732 g and 3.66 ct, plus 53 pearls for the 18-inch strand example.",
+    "youtube_playlist": "PLdgwm4z8Hyak",
+    "playlist_title": "MineralAtlas — Pearl Laboratory"
   },
   {
     "id": "29",
@@ -712,11 +744,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "zD7AoWLXeJ8",
+    "publication": "Public",
     "duration": 178.5,
     "resolution": "1920x1080",
-    "scientific_verification": "Verified six period searches, Georgian and early Victorian comparison, historical cuts, important houses, the vintage reference, and map layout, outline, Fit and node search."
+    "scientific_verification": "Verified six period searches, Georgian and early Victorian comparison, historical cuts, important houses, the vintage reference, and map layout, outline, Fit and node search.",
+    "youtube_playlist": "PLMmy4-G0hsk8",
+    "playlist_title": "MineralAtlas — Jewelry Design & History"
   },
   {
     "id": "39",
@@ -775,11 +809,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "jDvIvKX2RZ8",
+    "publication": "Public",
     "duration": 104.27,
     "resolution": "1920x1080",
-    "scientific_verification": "Independently verified the 750.00 USD cost basis, 937.50 USD with 20.0% gross margin at 25% markup, and 1,125.00 USD with 33.3% gross margin at 50% markup."
+    "scientific_verification": "Independently verified the 750.00 USD cost basis, 937.50 USD with 20.0% gross margin at 25% markup, and 1,125.00 USD with 33.3% gross margin at 50% markup.",
+    "youtube_playlist": "PLLch36TIgShY",
+    "playlist_title": "MineralAtlas — Professional Examination Workbench"
   },
   {
     "id": "42",
@@ -826,11 +862,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "2nQ_3sgrPP8",
+    "publication": "Public",
     "duration": 24.07,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 639.00."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 639.00.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_karat_fineness",
@@ -844,11 +882,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "ylodu0REijg",
+    "publication": "Public",
     "duration": 21.73,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 750.00 ‰."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 750.00 ‰.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_pure_content",
@@ -862,11 +902,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "Mdi9nTcOCt4",
+    "publication": "Public",
     "duration": 25.23,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.500 g Fine."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.500 g Fine.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_alloy_prep",
@@ -880,11 +922,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "4dZJ6LqzxE4",
+    "publication": "Public",
     "duration": 24.93,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.000 g Fine + 5.000 g Master Alloy."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.000 g Fine + 5.000 g Master Alloy.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_alloy_dilution",
@@ -898,11 +942,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "TFhB7KRmXAY",
+    "publication": "Public",
     "duration": 22.4,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.821 g base metal."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.821 g base metal.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_alloy_enrichment",
@@ -916,11 +962,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "1ZZOi-u-M0Y",
+    "publication": "Public",
     "duration": 29.73,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.603 g added."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.603 g added.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pm_mixed_karat",
