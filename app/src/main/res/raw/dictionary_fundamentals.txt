@@ -1,0 +1,95 @@
+Diamond|Mineralogy|A crystalline form of carbon with tetrahedral bonding and Mohs hardness 10. Lab-grown diamond has the same mineral composition and structure.|Diamond||Diamond terminology
+Spinel|Mineralogy|A cubic magnesium aluminium oxide mineral. Gem spinel occurs in red, pink, violet and other colors.|Spinel||
+Garnet|Gemology|A mineral supergroup that includes almandine, pyrope, spessartine, grossular and andradite. Composition and gem properties vary across its members.||Garnet group|
+Tourmaline|Gemology|A supergroup of complex borosilicate minerals. Several species supply gem material, including elbaite and dravite.||Tourmaline group|
+Opal|Gemology|Hydrated, generally noncrystalline silica. Precious opal shows play-of-color from its internal structure, while common opal lacks that effect.|Opal||
+Jadeite|Mineralogy|A sodium aluminium pyroxene. Tough, intergrown jadeite-rich material is one of the materials called jade.|Jadeite||
+Nephrite|Gemology|A tough aggregate of fine, intergrown amphibole fibers within the tremolite–actinolite series, used as jade.||Nephrite jade|
+Topaz|Mineralogy|An aluminium fluorosilicate mineral with perfect basal cleavage. Gem material can be colorless or colored.|Topaz||
+Zircon|Mineralogy|A zirconium silicate mineral that can occur as a transparent gem. Cubic zirconia is a different material.|Zircon||
+Jade|Gemology|A gem-material name used for nephrite and for certain pyroxene-rich materials including jadeite jade. A precise identification specifies the material.|||
+Peridot|Variety|Green gem olivine, typically in the magnesium-rich part of the forsterite–fayalite series.|Forsterite||
+Kunzite|Variety|Pink to lilac gem spodumene.|Spodumene||
+Rose quartz|Variety|Pink quartz commonly used in cabochons or carvings.|Quartz||
+Rock crystal|Variety|Transparent, colorless quartz.|Quartz||
+Ametrine|Variety|Quartz in which amethyst-colored and citrine-colored zones occur in the same crystal.|Quartz||
+Heliodor|Variety|A gem name for yellow to greenish-yellow beryl.|Beryl|Yellow beryl|
+Tsavorite|Variety|Green grossular garnet used as a gemstone.|Grossular||
+Hessonite|Variety|A yellow-orange to reddish-brown gem variety of grossular garnet.|Grossular|Cinnamon stone|
+Chalcedony|Gemology|A fine-grained silica material dominated by microcrystalline quartz. Agate and carnelian are examples.|Quartz||
+Agate|Variety|A form of chalcedony commonly distinguished by bands or patterned layers.|Quartz||
+Carnelian|Variety|Orange to red chalcedony.|Quartz|Cornelian|
+Cat's-eye chrysoberyl|Variety|Chrysoberyl fashioned to show a moving bright band produced by oriented internal features.|Chrysoberyl|Chrysoberyl cat's eye|
+Tremolite|Mineralogy|A calcium magnesium amphibole. Fibrous tremolite-rich aggregates can constitute nephrite.|Tremolite||
+Actinolite|Mineralogy|A calcium amphibole containing magnesium and iron. It is compositionally related to tremolite.|Actinolite||
+Spodumene|Mineralogy|A lithium aluminium pyroxene. Kunzite is a pink to lilac gem variety.|Spodumene||
+Elbaite|Mineralogy|A lithium-bearing species in the tourmaline supergroup that includes many transparent gem tourmalines.|Elbaite||
+Dravite|Mineralogy|A magnesium-rich tourmaline species. Its gem material is often brown but can occur in other colors.|Dravite||
+Schorl|Mineralogy|An iron-rich tourmaline species commonly encountered as black crystals.|||
+Almandine|Mineralogy|An iron aluminium garnet species often used as a red to purplish-red gem.|Almandine|Almandite garnet|
+Pyrope|Mineralogy|A magnesium aluminium garnet species. Gem pyrope is commonly red.|Pyrope||
+Spessartine|Mineralogy|A manganese aluminium garnet species. Gem spessartine often shows orange to reddish coloration.|Spessartine|Spessartite garnet|
+Grossular|Mineralogy|A calcium aluminium garnet species. Tsavorite and hessonite are gem varieties.|Grossular||
+Uvarovite|Mineralogy|A calcium chromium garnet species commonly seen as green crystal coatings.|Uvarovite||
+Titanite|Mineralogy|A calcium titanium silicate mineral. Gem material is also known by the older name sphene.|Titanite||
+Forsterite|Mineralogy|The magnesium end member of the olivine series. Natural peridot commonly has a forsterite-rich composition.|Forsterite||
+Fayalite|Mineralogy|The iron end member of the olivine series.|Fayalite||
+Orthoclase|Mineralogy|A potassium feldspar species with monoclinic symmetry.|Orthoclase||
+Microcline|Mineralogy|A triclinic potassium feldspar. Amazonite is a blue-green gem variety.|Microcline||
+Amazonite|Variety|Blue-green microcline feldspar used as a gem or ornamental material.|Microcline||
+Albite|Mineralogy|A sodium feldspar species and the sodium end member of the plagioclase series.|Albite||
+Anorthite|Mineralogy|A calcium feldspar species and the calcium end member of the plagioclase series.|Anorthite||
+Labradorite|Gemology|An intermediate plagioclase composition. Some specimens show flashes of color from light interacting with fine internal layers.|||
+Moonstone|Gemology|A feldspar gem displaying a mobile soft sheen known as adularescence.|||
+Sunstone|Gemology|A feldspar gem name commonly applied to material showing a glittering reflection from oriented inclusions.|||
+Fluorite|Mineralogy|A cubic calcium fluoride mineral that defines Mohs hardness 4.|Fluorite||
+Calcite|Mineralogy|A calcium carbonate mineral with trigonal symmetry and pronounced rhombohedral cleavage.|Calcite||
+Aragonite|Mineralogy|An orthorhombic form of calcium carbonate, compositionally equivalent to calcite.|Aragonite||
+Dolomite|Mineralogy|A calcium magnesium carbonate mineral. The same name is also used for a rock dominated by that mineral.|Dolomite||
+Gypsum|Mineralogy|A hydrated calcium sulfate mineral that defines Mohs hardness 2.|Gypsum||
+Talc|Mineralogy|A soft magnesium sheet silicate that defines Mohs hardness 1.|Talc||
+Halite|Mineralogy|Natural crystalline sodium chloride, commonly showing cubic cleavage.|Halite||
+Hematite|Mineralogy|An iron oxide mineral distinguished in many specimens by a red to reddish-brown streak.|Hematite||
+Magnetite|Mineralogy|An iron oxide mineral that is commonly strongly attracted to a magnet.|Magnetite||
+Pyrite|Mineralogy|An iron disulfide mineral often found as metallic, brass-colored crystals.|Pyrite||
+Malachite|Mineralogy|A green copper carbonate hydroxide used as an ornamental stone.|Malachite||
+Azurite|Mineralogy|A blue copper carbonate hydroxide that can occur with malachite.|Azurite||
+Turquoise|Mineralogy|A hydrated copper aluminium phosphate commonly used as an opaque blue to green gem.|Turquoise||
+Sodalite|Mineralogy|A sodium aluminosilicate mineral containing chlorine. Blue material is used ornamentally.|Sodalite||
+Lazurite|Mineralogy|A blue sodalite-group mineral that contributes the characteristic blue of lapis lazuli.|Lazurite||
+Lapis lazuli|Gemology|An ornamental rock commonly colored blue by lazurite and often containing calcite and pyrite.||Lapis|
+Rhodonite|Mineralogy|A manganese silicate frequently encountered as pink ornamental material.|Rhodonite||
+Rhodochrosite|Mineralogy|A manganese carbonate that can occur as pink banded material or as transparent red to pink crystals.|Rhodochrosite||
+Diopside|Mineralogy|A calcium magnesium pyroxene. Chromium-bearing gem material may be green.|Diopside||
+Chrome diopside|Variety|Green gem diopside whose color is associated with chromium.|Diopside|Chromium diopside|
+Kyanite|Mineralogy|An aluminium silicate whose resistance to scratching depends notably on direction.|Kyanite||
+Andalusite|Mineralogy|An aluminium silicate polymorph. Some gem material shows strong differences in color with viewing direction.|Andalusite||
+Sillimanite|Mineralogy|An aluminium silicate polymorph that can occur as fibrous aggregates or as individual crystals.|Sillimanite||
+Cubic zirconia|Synthetic|A manufactured gem simulant made of stabilized cubic zirconium dioxide. It differs chemically from zircon and diamond.||CZ|
+Moissanite|Mineralogy|Crystalline silicon carbide. Natural moissanite is rare and most gem moissanite is manufactured.|Moissanite||
+Facet|Cutting|A deliberately cut or polished plane on a fashioned gemstone.|||
+Culet|Cutting|The point or small facet at the bottom of a faceted stone's pavilion.|||
+Meet point|Cutting|The intersection of facet edges or vertices used to judge the alignment of facets.|||
+Scintillation|Optics|Alternating bright and dark flashes seen as a fashioned gemstone, observer or light source moves.|||
+Extinction|Optics|Darkening under crossed polarizers at particular orientations. In discussions of cut it can also refer to dark face-up areas.|||
+Windowing|Cutting|A see-through area in a fashioned gemstone where light leaves through the pavilion rather than returning toward the observer.||Window|
+Adularescence|Optics|A moving, diffuse sheen associated with internal feldspar layers in moonstone.|||
+Labradorescence|Optics|Angle-dependent spectral flashes from fine internal layers in certain feldspars.|||
+Play-of-color|Optics|Flashes of spectral color produced by the ordered internal structure of precious opal.||Play of colour|
+Transparency|Physical|The extent to which transmitted light permits objects or details to be seen through a material.|||
+Translucent|Physical|Describes a material that transmits light while obscuring details viewed through it.|||
+Opaque|Physical|Describes a material through which visible light does not appreciably pass in the specimen being observed.|||
+Crystal system|Crystallography|One of seven symmetry classifications used for crystals: triclinic, monoclinic, orthorhombic, tetragonal, trigonal, hexagonal and cubic.|||
+Unit cell|Crystallography|A repeating volume whose translations describe the periodic arrangement in a crystal.|||
+Polymorph|Crystallography|One of two or more crystal structures with the same chemical composition, such as diamond and graphite.|||
+Twinning|Crystallography|An intergrowth of crystals related by a specific symmetry operation.||Crystal twin|
+Isometric|Crystallography|Another name for the cubic crystal system.||Cubic system|
+Heat treatment|Treatment|Intentional heating of gem material to alter appearance, commonly color or clarity. The effect depends on the material and process.||Heating~Thermal treatment|
+Irradiation|Treatment|Use of ionizing radiation to change a gemstone's appearance, often followed by heating for some materials.|||
+Fracture filling|Treatment|Introducing a substance into surface-reaching fractures to make them less visible or change apparent clarity.||Fracture-filled|
+Dyeing|Treatment|Introducing coloring matter into a gem or aggregate to change its apparent color.||Dyed|
+Surface coating|Treatment|Applying a layer to the surface of a gem to alter effects such as color or reflectivity.||Coating|
+Diffusion treatment|Treatment|A treatment in which elements are introduced into gem material at elevated temperature. Depth and effects depend on the elements and host.||Lattice diffusion|
+High-pressure high-temperature|Treatment|Use of high pressure and high temperature. In gemology the conditions may refer to diamond treatment or to a growth method, depending on context.||HPHT|
+Chemical vapor deposition|Synthetic|A growth method in which gaseous reactants supply material that is deposited on a surface. It can be used to grow diamond.||CVD~Chemical vapour deposition|
+Ultraviolet radiation|Optics|Electromagnetic radiation at wavelengths shorter than visible violet and longer than X-rays. It is commonly used to examine gem luminescence.||UV|

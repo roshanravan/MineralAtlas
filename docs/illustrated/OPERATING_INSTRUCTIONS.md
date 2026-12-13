@@ -62,10 +62,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - MineralAtlas is a scientific reference and practitioner workstation, not an automated laboratory certification system.
 
-**Reference titles**
-
-- MineralAtlas Scientific Architecture & Attribution Guide
-
 **Related tools:** [help.center](REGISTERED_FEATURE_INDEX.md#help-center) · [tool.testing_assistant](REGISTERED_FEATURE_INDEX.md#tool-testing-assistant)
 
 <a id="help-center"></a>
@@ -98,10 +94,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Help content is educational and procedural; always consult primary peer-reviewed literature for formal laboratory disputes.
-
-**Reference titles**
-
-- MineralAtlas User Guide & Scientific Validation Report
 
 **Related tools:** [tool.testing_assistant](REGISTERED_FEATURE_INDEX.md#tool-testing-assistant) · [beta.feedback](REGISTERED_FEATURE_INDEX.md#beta-feedback)
 
@@ -138,10 +130,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Navigation state resets cleanly when backing out of sub-screens.
 
-**Reference titles**
-
-- MineralAtlas Jewelry Workspace Architecture
-
 <a id="workspace-discover"></a>
 ### Discover Workspace
 
@@ -171,10 +159,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Some extended reference catalogs depend on the installed edition.
-
-**Reference titles**
-
-- MineralAtlas Offline Architecture
 
 **Related tools:** [help.center](REGISTERED_FEATURE_INDEX.md#help-center)
 
@@ -207,10 +191,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Check each calculator's '?' help sheet for exact formula assumptions.
-
-**Reference titles**
-
-- MineralAtlas Feature Registry
 
 **Related tools:** [help.center](REGISTERED_FEATURE_INDEX.md#help-center)
 
@@ -246,11 +226,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Natural mineral properties span ranges due to solid-solution substitution and trace impurities.
-
-**Reference titles**
-
-- IMA CNMNC
-- Pocket Minerals Legacy Catalog (2009–2026)
 
 **Related tools:** [calc.compare_minerals](REGISTERED_FEATURE_INDEX.md#calc-compare-minerals) · [calc.formula](REGISTERED_FEATURE_INDEX.md#calc-formula) · [ref.crystals](REGISTERED_FEATURE_INDEX.md#ref-crystals)
 
@@ -293,10 +268,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Variable solid-solution notation like (Mg,Fe)2SiO4 must be entered with explicit ratios (e.g., Mg1.8Fe0.2SiO4) for exact mass.
 
-**Reference titles**
-
-- IUPAC Commission on Isotopic Abundances and Atomic Weights
-
 **Related tools:** [ref.periodic_table](REGISTERED_FEATURE_INDEX.md#ref-periodic-table)
 
 <a id="calc-compare-minerals"></a>
@@ -328,10 +299,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - For gemstone-specific separation with look-alike presets, also see Side-by-Side Gemstone Comparison.
-
-**Reference titles**
-
-- MineralAtlas Mineral Catalog
 
 **Related tools:** [ref.gemstone_comparison](REGISTERED_FEATURE_INDEX.md#ref-gemstone-comparison)
 
@@ -365,13 +332,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Dictionary coverage varies with installed reference catalogs.
 
-**Reference titles**
-
-- Manutchehr-Danai (2009)
-- Shipley
-- CIBJO Terminology
-- MineralAtlas Originals
-
 **Related tools:** [ref.optics](REGISTERED_FEATURE_INDEX.md#ref-optics) · [atlas.jewelry_anatomy](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy)
 
 <a id="ref-mohs"></a>
@@ -402,11 +362,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Hardness (scratch resistance) does not equal toughness (fracture/cleavage resistance).
-
-**Reference titles**
-
-- Mohs (1812)
-- Knoop Micro-Indentation Standards
 
 **Related tools:** [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia) · [identify.mineralogy](REGISTERED_FEATURE_INDEX.md#identify-mineralogy)
 
@@ -440,10 +395,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Trace-element color effects depend on valence state and crystal-field coordination.
 
-**Reference titles**
-
-- IUPAC Periodic Table of Elements
-
 **Related tools:** [calc.formula](REGISTERED_FEATURE_INDEX.md#calc-formula) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals)
 
 <a id="ref-crystals"></a>
@@ -474,10 +425,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Anomalous double refraction (strain) can appear in isometric stones like diamond or garnet.
-
-**Reference titles**
-
-- Klein & Dutrow — Manual of Mineral Science
 
 **Related tools:** [identify.mineralogy](REGISTERED_FEATURE_INDEX.md#identify-mineralogy) · [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer)
 
@@ -519,11 +466,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Synthetics, treated stones, and simulants often share RI/SG with natural counterparts and require microscopy or advanced spectroscopy.
 
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-- GIA Gem Property Charts A & B
-
 **Related tools:** [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology) · [calc.specific_gravity](REGISTERED_FEATURE_INDEX.md#calc-specific-gravity) · [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer)
 
 <a id="identify-gemology"></a>
@@ -557,10 +499,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Always confirm suspected synthetics or treated stones via microscopy/spectroscopy.
 
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-
 **Related tools:** [identify.quick](REGISTERED_FEATURE_INDEX.md#identify-quick) · [identify.mineralogy](REGISTERED_FEATURE_INDEX.md#identify-mineralogy) · [calc.ri_lookup](REGISTERED_FEATURE_INDEX.md#calc-ri-lookup)
 
 <a id="identify-quick"></a>
@@ -593,10 +531,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Color alone matches dozens of unrelated species.
 
-**Reference titles**
-
-- MineralAtlas Diagnostic Engine
-
 **Related tools:** [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology) · [identify.mineralogy](REGISTERED_FEATURE_INDEX.md#identify-mineralogy)
 
 <a id="identify-mineralogy"></a>
@@ -628,11 +562,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Massive, altered, or microcrystalline aggregates may require XRD or Raman confirmation.
-
-**Reference titles**
-
-- Dana's Manual of Mineralogy
-- IMA CNMNC
 
 **Related tools:** [ref.mohs](REGISTERED_FEATURE_INDEX.md#ref-mohs) · [ref.crystals](REGISTERED_FEATURE_INDEX.md#ref-crystals)
 
@@ -669,13 +598,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Reference laboratories complement—and never replace—physical gemological instrumentation.
 
-**Reference titles**
-
-- GIA
-- CIBJO
-- LMHC
-- SSEF
-
 **Related tools:** [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia) · [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter)
 
 <a id="ref-gem-atlas"></a>
@@ -707,10 +629,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Chart constants represent reference ranges, not absolute bounds for unusual chemistries.
-
-**Reference titles**
-
-- GIA Gem Property Charts A & B
 
 **Related tools:** [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia) · [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology)
 
@@ -745,11 +663,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Gondwana-belt deposits (Madagascar, Sri Lanka, East Africa) frequently overlap analytically.
 
-**Reference titles**
-
-- Farshid Roshanravan — Power of Provenance
-- GIA & SSEF Origin Studies
-
 **Related tools:** [ref.optical_phenomena](REGISTERED_FEATURE_INDEX.md#ref-optical-phenomena) · [ref.trade_color_terms](REGISTERED_FEATURE_INDEX.md#ref-trade-color-terms) · [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
 <a id="ref-gemstone-encyclopedia"></a>
@@ -781,11 +694,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Always inspect stones under magnification for fractures before any cleaning or setting work.
-
-**Reference titles**
-
-- GIA Gem Encyclopedia
-- Farshid Roshanravan Ruby/Sapphire/Emerald Field Guides
 
 **Related tools:** [ref.gemstone_comparison](REGISTERED_FEATURE_INDEX.md#ref-gemstone-comparison) · [lab.treatments_synthetics](REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) · [ref.trade_color_terms](REGISTERED_FEATURE_INDEX.md#ref-trade-color-terms)
 
@@ -819,10 +727,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Overlapping ranges require inclusions, spectra, or advanced lab testing.
 
-**Reference titles**
-
-- GIA Look-Alike Separation Protocols
-
 **Related tools:** [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia) · [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology)
 
 <a id="lab-colored-stone-clarity"></a>
@@ -855,10 +759,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Eye-clean expectations vary with stone size and color saturation.
 
-**Reference titles**
-
-- GIA Colored Stone Grading System
-
 **Related tools:** [lab.cutting_quality](REGISTERED_FEATURE_INDEX.md#lab-cutting-quality) · [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia)
 
 <a id="lab-cutting-quality"></a>
@@ -890,11 +790,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Visual educational model—not a photometric optical scan.
-
-**Reference titles**
-
-- GIA Colored Stone Cut Evaluation
-- Wise — Secrets of the Gem Trade
 
 **Related tools:** [lab.colored_stone_clarity](REGISTERED_FEATURE_INDEX.md#lab-colored-stone-clarity) · [calc.critical_angle](REGISTERED_FEATURE_INDEX.md#calc-critical-angle) · [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator)
 
@@ -930,13 +825,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Purity stamps are nominal indicators only; always verify fineness via XRF, touchstone, or fire assay when valuation requires certainty.
-
-**Reference titles**
-
-- World Gold Council
-- ASTM B258
-- Faraday Electrochemistry
-- US FTC Jewelry Guides
 
 **Related tools:** [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [atlas.jewelry_styles](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-styles) · [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
@@ -979,10 +867,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Commercial mandrel tolerances vary slightly by manufacturer; measure finished ring inside diameter with digital calipers when precision matters.
 
-**Reference titles**
-
-- ISO 8653 Jewellery Ring-Sizes Standard
-
 **Related tools:** [lab.rings_settings](REGISTERED_FEATURE_INDEX.md#lab-rings-settings) · [calc.units](REGISTERED_FEATURE_INDEX.md#calc-units)
 
 ## Exports Backup
@@ -1017,10 +901,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Uninstalling the app removes local internal storage; export JSON backups regularly if you store important working dossiers.
-
-**Reference titles**
-
-- MineralAtlas Privacy & Offline Architecture
 
 **Related tools:** [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) · [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) · [tool.testing_assistant](REGISTERED_FEATURE_INDEX.md#tool-testing-assistant)
 
@@ -1058,10 +938,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - AMOLED Dark mode reduces glare near microscopes and grading lamps, though mobile screens are never calibrated color-grading masters.
 
-**Reference titles**
-
-- MineralAtlas UX & Accessibility Specification
-
 **Related tools:** [help.center](REGISTERED_FEATURE_INDEX.md#help-center)
 
 ## Troubleshooting Faq
@@ -1096,10 +972,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Some extended archival datasets are available only in full scientific builds.
-
-**Reference titles**
-
-- MineralAtlas Closed Beta & Community Testing Guide
 
 **Related tools:** [beta.feedback](REGISTERED_FEATURE_INDEX.md#beta-feedback) · [tool.testing_assistant](REGISTERED_FEATURE_INDEX.md#tool-testing-assistant) · [help.center](REGISTERED_FEATURE_INDEX.md#help-center)
 
@@ -1139,10 +1011,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Testing exports NEVER include private Examination Workbench dossiers, client data, or unrelated local records.
 
-**Reference titles**
-
-- MineralAtlas Physical-Device Testing Guide & Master Checklist
-
 **Related tools:** [beta.feedback](REGISTERED_FEATURE_INDEX.md#beta-feedback) · [help.center](REGISTERED_FEATURE_INDEX.md#help-center)
 
 <a id="beta-feedback"></a>
@@ -1180,10 +1048,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Include exact numeric inputs and edition/build info for fastest verification.
 
-**Reference titles**
-
-- MineralAtlas Closed Beta & Community Guidelines
-
 **Related tools:** [tool.testing_assistant](REGISTERED_FEATURE_INDEX.md#tool-testing-assistant)
 
 ## Diamond Labs
@@ -1218,11 +1082,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Natural vs. treated/synthetic origin of fancy color requires advanced spectroscopy (FTIR, UV-Vis-NIR, PL, DiamondView).
-
-**Reference titles**
-
-- King et al. (GIA G&G 1994, 1998, 2002, 2005, 2008)
-- Breeding & Shigley (G&G 2009)
 
 **Related tools:** [lab.fancy_diamond.builder](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-builder) · [lab.fancy_diamond.interpreter](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-interpreter) · [lab.diamond_grading](REGISTERED_FEATURE_INDEX.md#lab-diamond-grading)
 
@@ -1261,10 +1120,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Mounted stones can only be given approximate color ranges, never official loose grades.
 
-**Reference titles**
-
-- GIA Colored Diamond Grading System (King et al., G&G 1994)
-
 **Related tools:** [lab.fancy_diamond](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) · [lab.fancy_diamond.interpreter](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-interpreter)
 
 <a id="lab-fancy-diamond-interpreter"></a>
@@ -1296,11 +1151,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Commercial shorthand systems vary by vendor calibration and viewing geometry.
-
-**Reference titles**
-
-- GIA G&G Nomenclature Papers
-- Gemewizard Public Shorthand Documentation
 
 **Related tools:** [lab.fancy_diamond](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) · [lab.fancy_diamond.builder](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-builder)
 
@@ -1334,10 +1184,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Visual value and rarity do not scale linearly with hue angle.
 
-**Reference titles**
-
-- King et al. (GIA G&G 1994–2008)
-
 **Related tools:** [lab.fancy_diamond](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) · [lab.fancy_diamond.studies](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-studies)
 
 <a id="lab-fancy-diamond-science"></a>
@@ -1369,11 +1215,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Defect confirmation requires FTIR, PL, or UV-Vis-NIR spectroscopy, not visual inspection alone.
-
-**Reference titles**
-
-- Breeding & Shigley (G&G 2009)
-- Shigley & Breeding (G&G 2013)
 
 **Related tools:** [lab.lgd_screening](REGISTERED_FEATURE_INDEX.md#lab-lgd-screening) · [lab.spectroscopy_units](REGISTERED_FEATURE_INDEX.md#lab-spectroscopy-units)
 
@@ -1407,11 +1248,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Historical weights and grades reflect published laboratory or archival records at the time cited.
 
-**Reference titles**
-
-- King et al. (G&G 1998, 2002, 2005)
-- Hainschwang et al. (G&G 2005)
-
 **Related tools:** [lab.fancy_diamond](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) · [lab.fancy_diamond.compare](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-compare)
 
 <a id="ref-cut-library"></a>
@@ -1444,11 +1280,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Antique hand-cut stones vary widely in facet symmetry and culet size.
 
-**Reference titles**
-
-- Historical Diamond Cutting Literature
-- MineralAtlas Cut Manifest
-
 **Related tools:** [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) · [history.cut_evolution](REGISTERED_FEATURE_INDEX.md#history-cut-evolution) · [lab.diamond_proportions](REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions)
 
 <a id="lab-diamond-grading"></a>
@@ -1480,10 +1311,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Reference guide only—does not grade diamonds from camera images.
-
-**Reference titles**
-
-- GIA Diamond Grading Reference
 
 **Related tools:** [lab.diamond_proportions](REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions) · [lab.lgd_screening](REGISTERED_FEATURE_INDEX.md#lab-lgd-screening) · [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter)
 
@@ -1528,11 +1355,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Does not perform 3D ray-tracing for fancy shapes or asymmetric cuts.
 
-**Reference titles**
-
-- Tolkowsky (1919)
-- GIA Cut Grading Research (Moses et al., G&G 2004)
-
 **Related tools:** [lab.diamond_grading](REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) · [history.cut_evolution](REGISTERED_FEATURE_INDEX.md#history-cut-evolution) · [ref.cut_library](REGISTERED_FEATURE_INDEX.md#ref-cut-library)
 
 <a id="lab-lgd-screening"></a>
@@ -1564,11 +1386,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Conclusive CVD/HPHT identification requires laboratory spectroscopy (PL, FTIR, DiamondView).
-
-**Reference titles**
-
-- Farshid Roshanravan — Lab-Grown Diamond & Screening Publications
-- Natural Diamond Council ASSURE Program
 
 **Related tools:** [lab.diamond_grading](REGISTERED_FEATURE_INDEX.md#lab-diamond-grading) · [lab.fancy_diamond.science](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-science) · [lab.spectroscopy_units](REGISTERED_FEATURE_INDEX.md#lab-spectroscopy-units)
 
@@ -1605,11 +1422,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Distinguishing natural from beadless/non-beaded cultured pearls requires X-radiography or X-ray micro-CT.
 
-**Reference titles**
-
-- GIA 7 Pearl Value Factors (2011 & Summer 2025 Nacre)
-- CIBJO Pearl Blue Book
-
 **Related tools:** [lab.pearl.strand](REGISTERED_FEATURE_INDEX.md#lab-pearl-strand) · [lab.pearl.weight](REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) · [lab.pearl.examine](REGISTERED_FEATURE_INDEX.md#lab-pearl-examine)
 
 <a id="lab-pearl-examine"></a>
@@ -1643,11 +1455,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Visual nacre continuity cannot replace X-ray measurement of bead-nucleated nacre thickness.
 
-**Reference titles**
-
-- GIA Pearl Description System
-- GIA Summer 2025 Nacre Update
-
 **Related tools:** [lab.pearl](REGISTERED_FEATURE_INDEX.md#lab-pearl) · [lab.pearl.compare](REGISTERED_FEATURE_INDEX.md#lab-pearl-compare) · [lab.pearl.color_shapes](REGISTERED_FEATURE_INDEX.md#lab-pearl-color-shapes)
 
 <a id="lab-pearl-color-shapes"></a>
@@ -1679,11 +1486,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Lighting angle and background strongly alter perceived overtone and orient.
-
-**Reference titles**
-
-- GIA Pearl Color Reference
-- CIBJO Pearl Book
 
 **Related tools:** [lab.pearl.examine](REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) · [ref.color_lab](REGISTERED_FEATURE_INDEX.md#ref-color-lab)
 
@@ -1725,11 +1527,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Hollow/blister pearls and heavy bead nuclei alter bulk specific gravity.
-
-**Reference titles**
-
-- CIBJO Pearl Blue Book
-- GIA Pearl Identification Reference
 
 **Related tools:** [lab.pearl.strand](REGISTERED_FEATURE_INDEX.md#lab-pearl-strand) · [calc.units](REGISTERED_FEATURE_INDEX.md#calc-units)
 
@@ -1779,11 +1576,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Baroque or oval pearls pack differently than spherical pearls; allow 1–2 spare pearls when ordering.
 
-**Reference titles**
-
-- CIBJO Clause 4.1.6
-- Jewelry Bench Stringing Practice
-
 **Related tools:** [lab.pearl.weight](REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) · [lab.necklaces_chains](REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains)
 
 <a id="lab-pearl-compare"></a>
@@ -1816,10 +1608,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Does not assign monetary prices.
 
-**Reference titles**
-
-- GIA 7 Pearl Value Factors
-
 **Related tools:** [lab.pearl.examine](REGISTERED_FEATURE_INDEX.md#lab-pearl-examine) · [lab.pearl](REGISTERED_FEATURE_INDEX.md#lab-pearl)
 
 <a id="lab-pearl-encyclopedia"></a>
@@ -1851,12 +1639,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Species DNA or advanced trace-element LA-ICP-MS is required for conclusive provenance in contested cases.
-
-**Reference titles**
-
-- CIBJO Pearl Blue Book
-- SSEF Pearl Testing Publications
-- GIA G&G Pearl Studies
 
 **Related tools:** [lab.pearl](REGISTERED_FEATURE_INDEX.md#lab-pearl) · [lab.treatments_synthetics](REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics)
 
@@ -1908,11 +1690,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Mounted stones with hidden pavilions or irregular native cuts can deviate by 15% or more; unmounting and weighing on a calibrated carat scale is the only exact method.
 
-**Reference titles**
-
-- Carmona (GIA Gems & Gemology, Fall 1998)
-- GIA Colored Stone & Diamond Appraisal Formulas
-
 **Related tools:** [calc.reverse_weight](REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) · [calc.cabochon](REGISTERED_FEATURE_INDEX.md#calc-cabochon) · [calc.calibrated](REGISTERED_FEATURE_INDEX.md#calc-calibrated) · [calc.parcel](REGISTERED_FEATURE_INDEX.md#calc-parcel)
 
 <a id="calc-cabochon"></a>
@@ -1960,11 +1737,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Hollowed-out backs (common in dark garnets or certain opals) dramatically lower true weight.
 
-**Reference titles**
-
-- Carmona (GIA G&G 1998)
-- GIA Appraisal Cabochon Formula
-
 **Related tools:** [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) · [calc.calibrated](REGISTERED_FEATURE_INDEX.md#calc-calibrated)
 
 <a id="calc-calibrated"></a>
@@ -1997,11 +1769,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Not a substitute for measuring and weighing individual fine colored stones.
-
-**Reference titles**
-
-- Anna Miller (1988)
-- Published Trade Calibrated Size Charts
 
 **Related tools:** [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) · [calc.reverse_weight](REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) · [calc.parcel](REGISTERED_FEATURE_INDEX.md#calc-parcel)
 
@@ -2047,10 +1814,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Cannot detect internal cavities or asymmetric cutting.
 
-**Reference titles**
-
-- Carmona (GIA G&G 1998)
-
 **Related tools:** [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) · [calc.calibrated](REGISTERED_FEATURE_INDEX.md#calc-calibrated)
 
 <a id="calc-parcel"></a>
@@ -2093,10 +1856,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Single-cut or thick-girdle antique melee deviates from modern sieve carat tables.
 
-**Reference titles**
-
-- International Diamond Sieve Standards
-
 **Related tools:** [calc.calibrated](REGISTERED_FEATURE_INDEX.md#calc-calibrated) · [lab.rings_settings](REGISTERED_FEATURE_INDEX.md#lab-rings-settings) · [lab.earrings](REGISTERED_FEATURE_INDEX.md#lab-earrings)
 
 <a id="calc-units"></a>
@@ -2138,11 +1897,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Standard mass grains (0.06479891 g) differ from pearl grains (0.25 ct = 0.05 g, available in Pearl Lab Weight Estimator).
-
-**Reference titles**
-
-- NIST SP 811
-- ISO Metric Carat Definition
 
 **Related tools:** [lab.pearl.weight](REGISTERED_FEATURE_INDEX.md#lab-pearl-weight) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals)
 
@@ -2194,12 +1948,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Unsuitable for porous stones (turquoise, hydrophane opal, dyed porous materials) or stones smaller than ~0.50 ct where surface tension creates large relative error.
 
-**Reference titles**
-
-- Archimedes Hydrostatic Principle
-- Kell (1975) Water Density Table
-- GIA Gem ID Lab Manual
-
 **Related tools:** [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology) · [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia)
 
 <a id="calc-birefringence"></a>
@@ -2240,11 +1988,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Testing on an optic-axis facet can yield a false low or zero apparent DR; test a second facet orientation when unsure.
-
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-- Read — Gemmology
 
 **Related tools:** [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer) · [calc.ri_lookup](REGISTERED_FEATURE_INDEX.md#calc-ri-lookup) · [calc.critical_angle](REGISTERED_FEATURE_INDEX.md#calc-critical-angle)
 
@@ -2290,12 +2033,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Fresnel normal reflectance assumes clean, flat, ideally polished dielectric surfaces without coatings or dispersion.
 
-**Reference titles**
-
-- Hecht — Optics
-- Vargas — Faceting for Amateurs
-- GIA Optics Reference
-
 **Related tools:** [lab.cutting_quality](REGISTERED_FEATURE_INDEX.md#lab-cutting-quality) · [calc.birefringence](REGISTERED_FEATURE_INDEX.md#calc-birefringence) · [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer)
 
 <a id="calc-ri-lookup"></a>
@@ -2327,10 +2064,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Spot readings on curved cabochons carry ~±0.02 uncertainty.
-
-**Reference titles**
-
-- GIA Gem Property Charts A & B
 
 **Related tools:** [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer) · [calc.birefringence](REGISTERED_FEATURE_INDEX.md#calc-birefringence) · [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology)
 
@@ -2365,11 +2098,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Many narrow-band white LEDs lack deep red or violet emission and hide diagnostic lines like the 694 nm ruby doublet or 437 nm jadeite line.
 
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-- Liddicoat — Handbook of Gem Identification
-
 **Related tools:** [lab.uv_fluorescence](REGISTERED_FEATURE_INDEX.md#lab-uv-fluorescence) · [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer) · [lab.spectroscopy_units](REGISTERED_FEATURE_INDEX.md#lab-spectroscopy-units)
 
 <a id="lab-uv-fluorescence"></a>
@@ -2401,11 +2129,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - UV fluorescence is a supportive indicator—rarely conclusive on its own.
-
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-- G&G Luminescence Studies
 
 **Related tools:** [lab.absorption_spectra](REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) · [lab.treatments_synthetics](REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics)
 
@@ -2439,11 +2162,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Verify contact liquid safety (toxic/corrosive) and never leave liquid on carbonate or porous stones.
-
-**Reference titles**
-
-- GIA Gem Identification Lab Manual
-- Hanneman — Practical Gemmology
 
 **Related tools:** [calc.birefringence](REGISTERED_FEATURE_INDEX.md#calc-birefringence) · [calc.ri_lookup](REGISTERED_FEATURE_INDEX.md#calc-ri-lookup) · [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology)
 
@@ -2488,11 +2206,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Vacuum vs. air refractive index correction (~0.027%) is negligible for handheld gemology but noted for precision PL calibration.
 
-**Reference titles**
-
-- CODATA Fundamental Physical Constants
-- GIA Spectroscopy Literature
-
 **Related tools:** [lab.absorption_spectra](REGISTERED_FEATURE_INDEX.md#lab-absorption-spectra) · [lab.lgd_screening](REGISTERED_FEATURE_INDEX.md#lab-lgd-screening) · [lab.fancy_diamond.science](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond-science)
 
 <a id="ref-optical-phenomena"></a>
@@ -2523,11 +2236,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Diffusion-induced surface stars and synthetic star corundum require microscopic inspection of silk distribution.
-
-**Reference titles**
-
-- Nassau — Physics and Chemistry of Color
-- GIA Gemology Reference
 
 **Related tools:** [ref.origins_atlas](REGISTERED_FEATURE_INDEX.md#ref-origins-atlas) · [ref.optics](REGISTERED_FEATURE_INDEX.md#ref-optics) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia)
 
@@ -2560,11 +2268,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Textual definitions—pair with Refractometer or Phenomena Atlas for visual diagrams.
-
-**Reference titles**
-
-- GIA Optics Reference
-- MineralAtlas Dictionary
 
 **Related tools:** [lab.refractometer](REGISTERED_FEATURE_INDEX.md#lab-refractometer) · [ref.optical_phenomena](REGISTERED_FEATURE_INDEX.md#ref-optical-phenomena) · [ref.dictionary](REGISTERED_FEATURE_INDEX.md#ref-dictionary)
 
@@ -2600,12 +2303,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Conclusive filler identification (oil vs. resin) requires FTIR or Raman spectroscopy.
 
-**Reference titles**
-
-- AGTA Enhancement Manual
-- CIBJO Blue Books
-- Farshid Roshanravan — Dealer's Guide to Emerald Fillers (2025)
-
 **Related tools:** [lab.separation_assistant](REGISTERED_FEATURE_INDEX.md#lab-separation-assistant) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia)
 
 <a id="lab-separation-assistant"></a>
@@ -2637,11 +2334,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Clean stones without diagnostic inclusions require trace-element chemistry or spectroscopy.
-
-**Reference titles**
-
-- Gübelin & Koivula — Photoatlas of Inclusions in Gemstones
-- GIA Synthetic Identification
 
 **Related tools:** [lab.treatments_synthetics](REGISTERED_FEATURE_INDEX.md#lab-treatments-synthetics) · [lab.lgd_screening](REGISTERED_FEATURE_INDEX.md#lab-lgd-screening) · [identify.gemology](REGISTERED_FEATURE_INDEX.md#identify-gemology)
 
@@ -2677,12 +2369,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Individual laboratories maintain proprietary masterstone thresholds that can differ slightly.
 
-**Reference titles**
-
-- LMHC Information Sheets
-- CIBJO Colored Stone Blue Book
-- Farshid Roshanravan — Trade Color Terms
-
 **Related tools:** [ref.color_lab](REGISTERED_FEATURE_INDEX.md#ref-color-lab) · [ref.origins_atlas](REGISTERED_FEATURE_INDEX.md#ref-origins-atlas) · [maps.explorer](REGISTERED_FEATURE_INDEX.md#maps-explorer)
 
 <a id="ref-color-lab"></a>
@@ -2714,10 +2400,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Uncontrolled display brightness/color profiles cannot replicate physical D65 grading sets.
-
-**Reference titles**
-
-- GIA Colored Stone Grading System
 
 **Related tools:** [ref.trade_color_terms](REGISTERED_FEATURE_INDEX.md#ref-trade-color-terms) · [lab.fancy_diamond](REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond) · [lab.pearl.color_shapes](REGISTERED_FEATURE_INDEX.md#lab-pearl-color-shapes)
 
@@ -2753,11 +2435,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Historical dates are broad stylistic brackets, not hard manufacturing cutoffs.
 
-**Reference titles**
-
-- Farshid Roshanravan — Jewelry History Timeline
-- Standard Antique Jewelry Scholarship
-
 **Related tools:** [history.period_assistant](REGISTERED_FEATURE_INDEX.md#history-period-assistant) · [history.cut_evolution](REGISTERED_FEATURE_INDEX.md#history-cut-evolution) · [history.houses](REGISTERED_FEATURE_INDEX.md#history-houses)
 
 <a id="history-cut-evolution"></a>
@@ -2790,11 +2467,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Modern 'antique-style' new cuts deliberately mimic OEC/OMC proportions.
 
-**Reference titles**
-
-- Tillander — Diamond Cuts in Historic Jewellery
-- GIA Cut History
-
 **Related tools:** [ref.cut_library](REGISTERED_FEATURE_INDEX.md#ref-cut-library) · [history.period_assistant](REGISTERED_FEATURE_INDEX.md#history-period-assistant) · [lab.diamond_proportions](REGISTERED_FEATURE_INDEX.md#lab-diamond-proportions)
 
 <a id="history-mourning"></a>
@@ -2826,10 +2498,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Verify genuine Whitby jet vs. glass/vulcanite using thermal/RI/visual inspection without destructive hot-pin tests.
 
-**Reference titles**
-
-- Antique Mourning Jewelry Historical Literature
-
 **Related tools:** [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) · [history.period_assistant](REGISTERED_FEATURE_INDEX.md#history-period-assistant)
 
 <a id="history-houses"></a>
@@ -2860,10 +2528,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Only the maison's own archive or qualified estate authentication experts can confirm signed attribution.
-
-**Reference titles**
-
-- Published Maison Histories & Museum Catalogs
 
 **Related tools:** [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) · [history.period_assistant](REGISTERED_FEATURE_INDEX.md#history-period-assistant)
 
@@ -2897,11 +2561,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Cannot replace physical microscopic inspection of tool marks, solder joints, and patina.
-
-**Reference titles**
-
-- Estate Jewelry Examination Methodology
-- Jewelry History Atlas
 
 **Related tools:** [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) · [atlas.clasps_findings](REGISTERED_FEATURE_INDEX.md#atlas-clasps-findings) · [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
@@ -2942,14 +2601,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Astrological associations, planetary correspondences, and folklore have no basis in physical mineralogy or medicine and are presented purely for cultural/historical literacy.
 
-**Reference titles**
-
-- GIA Birthstone Guide & Reference (2018–2024)
-- Jewelers of America (JA) & AGTA Official Birthstone & Anniversary Lists
-- Manutchehr-Danai, Dictionary of Gems and Gemology (3rd Ed., 2009, p. 89)
-- National Association of Jewellers (UK) & Japan National Jewelers Association (2021)
-- George F. Kunz (1913, 1915); W. & K. Pavitt (1922); W. Jones (1877)
-
 **Related tools:** [tool.birthstone_finder](REGISTERED_FEATURE_INDEX.md#tool-birthstone-finder) · [tool.anniversary_finder](REGISTERED_FEATURE_INDEX.md#tool-anniversary-finder) · [tool.jewelry_gift_finder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-gift-finder) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia) · [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas)
 
 <a id="tool-birthstone-finder"></a>
@@ -2989,13 +2640,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Birthstone assignments are cultural and commercial conventions rather than physical mineral properties.
 
-**Reference titles**
-
-- GIA Birthstone Guide (2018–2024)
-- JA / AGTA Lists
-- Manutchehr-Danai (2009, p. 89)
-- NAJ UK & JJA Japan (2021)
-
 **Related tools:** [ref.birthstones_traditions](REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) · [tool.jewelry_gift_finder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-gift-finder) · [ref.gemstone_encyclopedia](REGISTERED_FEATURE_INDEX.md#ref-gemstone-encyclopedia)
 
 <a id="tool-anniversary-finder"></a>
@@ -3028,11 +2672,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Anniversary lists are cultural/trade conventions; regional etiquette books occasionally vary.
-
-**Reference titles**
-
-- Jewelers of America (JA) & AGTA Wedding Anniversary List
-- GIA Anniversary Gemstone Guide
 
 **Related tools:** [ref.birthstones_traditions](REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [tool.jewelry_gift_finder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-gift-finder)
 
@@ -3069,10 +2708,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Maps summarize broad concepts; open linked MineralAtlas calculators/atlases for exact numerical constants.
 
-**Reference titles**
-
-- Farshid Roshanravan — Open-Access Visual Knowledge Maps (GitHub)
-
 **Related tools:** [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas) · [pub.mind_maps](REGISTERED_FEATURE_INDEX.md#pub-mind-maps) · [ref.trade_color_terms](REGISTERED_FEATURE_INDEX.md#ref-trade-color-terms)
 
 <a id="pub-research"></a>
@@ -3105,10 +2740,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - External links require an active internet connection in your device's browser.
 
-**Reference titles**
-
-- github.com/roshanravan
-
 **Related tools:** [pub.mind_maps](REGISTERED_FEATURE_INDEX.md#pub-mind-maps) · [maps.explorer](REGISTERED_FEATURE_INDEX.md#maps-explorer)
 
 <a id="pub-mind-maps"></a>
@@ -3139,10 +2770,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - External GitHub links open in your browser.
-
-**Reference titles**
-
-- github.com/roshanravan
 
 **Related tools:** [maps.explorer](REGISTERED_FEATURE_INDEX.md#maps-explorer) · [pub.research](REGISTERED_FEATURE_INDEX.md#pub-research)
 
@@ -3184,10 +2811,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - 27 side/unclassified CutLibrary silhouettes are excluded automatically to guarantee clean Crown/Pavilion plotting geometry.
 
-**Reference titles**
-
-- GIA Diamond & Colored Stone Plotting Conventions
-
 **Related tools:** [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) · [ref.cut_library](REGISTERED_FEATURE_INDEX.md#ref-cut-library) · [lab.diamond_grading](REGISTERED_FEATURE_INDEX.md#lab-diamond-grading)
 
 ## Examination Workbench
@@ -3227,10 +2850,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Workbench dossiers are practitioner examination worksheets—NOT official gemological laboratory certificates or formal USPAP-compliant legal appraisals.
-
-**Reference titles**
-
-- Professional Gemological Examination & Appraisal Preparation Standards
 
 **Related tools:** [lab.inclusion_plotter](REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter) · [tool.jewelry_description_builder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-description-builder)
 
@@ -3277,12 +2896,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Never relies on live web spot feeds; rule-of-mixtures density assumes ideal non-porous solid alloys.
 
-**Reference titles**
-
-- World Gold Council
-- ASTM Precious Metal Fineness Standards
-- ISO 9202
-
 **Related tools:** [ref.precious_metals](REGISTERED_FEATURE_INDEX.md#ref-precious-metals) · [lab.rings_settings](REGISTERED_FEATURE_INDEX.md#lab-rings-settings) · [lab.manufacturing_bench](REGISTERED_FEATURE_INDEX.md#lab-manufacturing-bench)
 
 <a id="lab-bracelets-bangles"></a>
@@ -3326,11 +2939,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Hinges, box clasps, and internal safety tongues add extra weight beyond the uniform tube body.
 
-**Reference titles**
-
-- Ramanujan Ellipse Approximation
-- Bench Jewelry Fabrication Math
-
 **Related tools:** [lab.necklaces_chains](REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [calc.parcel](REGISTERED_FEATURE_INDEX.md#calc-parcel)
 
 <a id="lab-necklaces-chains"></a>
@@ -3370,11 +2978,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Heavy decorative clasps or center drops should be weighed separately.
-
-**Reference titles**
-
-- Standard Necklace Length Trade Conventions
-- MineralAtlas PearlEngine
 
 **Related tools:** [lab.pearl.strand](REGISTERED_FEATURE_INDEX.md#lab-pearl-strand) · [atlas.chain_constructions](REGISTERED_FEATURE_INDEX.md#atlas-chain-constructions)
 
@@ -3416,10 +3019,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Posts, friction backs, and leverback hinges add minor fixed metal weight.
-
-**Reference titles**
-
-- Jewelry Bench Manufacturing Math
 
 **Related tools:** [calc.parcel](REGISTERED_FEATURE_INDEX.md#calc-parcel) · [calc.weight_estimator](REGISTERED_FEATURE_INDEX.md#calc-weight-estimator)
 
@@ -3465,11 +3064,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Heavy under-galleries, cathedral shoulders, and pierced filigree require CAD volume or wax weighing for exact casting charge.
 
-**Reference titles**
-
-- Pappus's Centroid Theorem
-- Bench Bezel Bending Neutral-Axis Formula
-
 **Related tools:** [calc.ring_size](REGISTERED_FEATURE_INDEX.md#calc-ring-size) · [atlas.gemstone_settings](REGISTERED_FEATURE_INDEX.md#atlas-gemstone-settings) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals)
 
 <a id="ref-precious-metals"></a>
@@ -3500,12 +3094,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Purity stamps are claims, never proof of assay; fire assay (cupellation) remains the definitive gold assay standard.
-
-**Reference titles**
-
-- World Gold Council
-- ISO 9202
-- Precious Metals Metallurgy Handbooks
 
 **Related tools:** [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [atlas.plating_coatings](REGISTERED_FEATURE_INDEX.md#atlas-plating-coatings)
 
@@ -3550,11 +3138,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Casting shrinkage varies by alloy, investment, flask temperature, and rubber/3D-resin mold; user enters shop-verified shrinkage %.
-
-**Reference titles**
-
-- ASTM B258 Wire Gauge Standard
-- Lost-Wax Jewelry Casting Reference
 
 **Related tools:** [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [lab.plating_surface](REGISTERED_FEATURE_INDEX.md#lab-plating-surface) · [atlas.decorative_enameling](REGISTERED_FEATURE_INDEX.md#atlas-decorative-enameling)
 
@@ -3603,11 +3186,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Theoretical electrochemistry ONLY—MineralAtlas strictly excludes hazardous chemical bath recipes. High-current edges plate thicker than recessed galleries.
 
-**Reference titles**
-
-- Faraday's Laws of Electrolysis
-- US FTC Jewelry Guides (16 CFR Part 23)
-
 **Related tools:** [atlas.plating_coatings](REGISTERED_FEATURE_INDEX.md#atlas-plating-coatings) · [lab.manufacturing_bench](REGISTERED_FEATURE_INDEX.md#lab-manufacturing-bench)
 
 <a id="atlas-surface-finishes"></a>
@@ -3638,10 +3216,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Avoid aggressive buffing on antique patinas, guilloché, or chased surfaces where sharp edges define value.
-
-**Reference titles**
-
-- Goldsmithing & Metal Surface Finishing Manuals
 
 **Related tools:** [atlas.plating_coatings](REGISTERED_FEATURE_INDEX.md#atlas-plating-coatings) · [atlas.decorative_enameling](REGISTERED_FEATURE_INDEX.md#atlas-decorative-enameling)
 
@@ -3675,11 +3249,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Historical mercury fire-gilding (ormolu) requires preservation awareness and must never be torch-heated.
 
-**Reference titles**
-
-- US FTC Jewelry Guides
-- CIBJO Precious Metals Blue Book
-
 **Related tools:** [lab.plating_surface](REGISTERED_FEATURE_INDEX.md#lab-plating-surface) · [ref.precious_metals](REGISTERED_FEATURE_INDEX.md#ref-precious-metals)
 
 <a id="atlas-decorative-enameling"></a>
@@ -3710,11 +3279,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Cold-enamel resin repairs on antique vitreous enamel require careful 10×/UV inspection.
-
-**Reference titles**
-
-- Untracht — Jewelry Concepts and Technology
-- Enameling Scholarship
 
 **Related tools:** [atlas.surface_finishes](REGISTERED_FEATURE_INDEX.md#atlas-surface-finishes) · [lab.manufacturing_bench](REGISTERED_FEATURE_INDEX.md#lab-manufacturing-bench) · [history.jewelry_atlas](REGISTERED_FEATURE_INDEX.md#history-jewelry-atlas)
 
@@ -3750,11 +3314,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Regional trade names sometimes overlap (e.g., French vs. American usage).
 
-**Reference titles**
-
-- Farshid Roshanravan — Periods of Vintage & Estate Jewelry (2011)
-- Standard Jewelry Nomenclature
-
 **Related tools:** [atlas.gemstone_settings](REGISTERED_FEATURE_INDEX.md#atlas-gemstone-settings) · [atlas.jewelry_anatomy](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) · [tool.jewelry_description_builder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-description-builder)
 
 <a id="atlas-gemstone-settings"></a>
@@ -3787,11 +3346,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Real-world durability depends heavily on alloy hardness, seat cutting, and wearer habits.
 
-**Reference titles**
-
-- Revere — Professional Goldsmithing
-- GIA Bench & Mounting Reference
-
 **Related tools:** [atlas.jewelry_anatomy](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy) · [lab.rings_settings](REGISTERED_FEATURE_INDEX.md#lab-rings-settings) · [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench)
 
 <a id="atlas-chain-constructions"></a>
@@ -3823,10 +3377,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Verify hollow vs. solid status by comparing measured gram weight against expected solid chain weight.
 
-**Reference titles**
-
-- Jewelry Chain Manufacturing & Repair Reference
-
 **Related tools:** [lab.necklaces_chains](REGISTERED_FEATURE_INDEX.md#lab-necklaces-chains) · [atlas.clasps_findings](REGISTERED_FEATURE_INDEX.md#atlas-clasps-findings)
 
 <a id="atlas-clasps-findings"></a>
@@ -3857,10 +3407,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Steel internal springs inside lobster/spring-ring clasps can corrode in chemicals or trigger magnets even on solid gold pieces.
-
-**Reference titles**
-
-- Antique Jewelry Findings & Bench Repair Reference
 
 **Related tools:** [history.period_assistant](REGISTERED_FEATURE_INDEX.md#history-period-assistant) · [atlas.jewelry_anatomy](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-anatomy)
 
@@ -3894,10 +3440,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 
 - Custom haute joaillerie designs may combine multiple structural forms.
 
-**Reference titles**
-
-- MineralAtlas Technical Anatomy Drawings & Dictionary
-
 **Related tools:** [ref.dictionary](REGISTERED_FEATURE_INDEX.md#ref-dictionary) · [atlas.gemstone_settings](REGISTERED_FEATURE_INDEX.md#atlas-gemstone-settings) · [tool.jewelry_description_builder](REGISTERED_FEATURE_INDEX.md#tool-jewelry-description-builder)
 
 <a id="tool-jewelry-description-builder"></a>
@@ -3929,10 +3471,6 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Prepares structured examination wording; formal appraisals remain the responsibility of a credentialed appraiser.
-
-**Reference titles**
-
-- Jewelry Appraisal & Trade Description Best Practices
 
 **Related tools:** [lab.examination_workbench](REGISTERED_FEATURE_INDEX.md#lab-examination-workbench) · [atlas.jewelry_styles](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-styles) · [lab.pearl.examine](REGISTERED_FEATURE_INDEX.md#lab-pearl-examine)
 
@@ -3975,10 +3513,5 @@ These workflows are drawn from the checked-in offline Help registry. Where a scr
 **Scientific limits**
 
 - Pricing, local availability, and individual stone clarity/treatment quality must always be verified in person.
-
-**Reference titles**
-
-- GIA Gemstone Care & Durability Guidelines
-- JA / AGTA Birthstone & Anniversary Tables
 
 **Related tools:** [ref.birthstones_traditions](REGISTERED_FEATURE_INDEX.md#ref-birthstones-traditions) · [atlas.jewelry_styles](REGISTERED_FEATURE_INDEX.md#atlas-jewelry-styles) · [lab.precious_metals](REGISTERED_FEATURE_INDEX.md#lab-precious-metals) · [calc.calibrated](REGISTERED_FEATURE_INDEX.md#calc-calibrated)

@@ -1,0 +1,259 @@
+{
+  "schema": "mineralatlas.colored_stone_clarity_plotting.v1",
+  "generatedUtc": "2026-12-07T03:23:33Z",
+  "sources": [
+    {
+      "id": "gia_cs_clarity",
+      "title": "Colored Stone Clarity Types (Type I / II / III) & Eye-Distance Grading Conventions (Factual Summary)",
+      "author": "MineralAtlas Scientific Compilation",
+      "year": "2026",
+      "tier": "scientific_facts"
+    },
+    {
+      "id": "cs_cutting_optics",
+      "title": "Colored Gemstone Cutting Quality — Windowing, Extinction, Bulge & Optical Return Reference",
+      "author": "MineralAtlas Optical Physics Compilation",
+      "year": "2026",
+      "tier": "scientific_facts"
+    },
+    {
+      "id": "plotting_symbols_std",
+      "title": "Standard Gemological Inclusion Plotting Symbols (Red Internal / Green External Conventions)",
+      "author": "MineralAtlas Clean-Room Implementation",
+      "year": "2026",
+      "tier": "scientific_facts"
+    }
+  ],
+  "clarityTypes": [
+    {
+      "type": "Type I",
+      "headline": "Normally Eye-Clean Gemstones",
+      "description": "Species/varieties that frequently grow virtually free of eye-visible inclusions. Even minor eye-visible inclusions noticeably impact value.",
+      "vvsExpectation": "Minute inclusions difficult to find even at 10× magnification.",
+      "vsExpectation": "Minor inclusions visible under 10×; completely eye-clean face-up at normal viewing distance (~15 cm / 6 in).",
+      "siExpectation": "Noticeable under 10×; very slight to subtle eye-visible inclusions begin to reduce market appeal.",
+      "iExpectation": "Obvious eye-visible inclusions lowering brilliance, transparency, or durability.",
+      "gemstones": [
+        "Aquamarine",
+        "Morganite",
+        "Heliodor / Golden Beryl",
+        "Goshenite",
+        "Blue Topaz",
+        "Imperial Topaz",
+        "Colorless Topaz",
+        "Tanzanite (Zoisite)",
+        "Citrine",
+        "Smoky Quartz",
+        "Ametrine",
+        "Rock Crystal",
+        "Green Tourmaline (Verdelite)",
+        "Yellow-Green Chrysoberyl",
+        "Kunzite",
+        "High Zircon (Blue / White)",
+        "Danburite",
+        "Moldavite",
+        "Fluorite"
+      ]
+    },
+    {
+      "type": "Type II",
+      "headline": "Typically Included Gemstones",
+      "description": "Species/varieties that normally form with some inclusions; truly eye-clean fine stones command strong premiums, while minor eye-visible inclusions are well accepted.",
+      "vvsExpectation": "Minute inclusions difficult to see at 10×; exceptionally rare in natural unheated fine stones.",
+      "vsExpectation": "Minor inclusions somewhat easy at 10×; eye-clean or virtually eye-clean face-up.",
+      "siExpectation": "Slightly eye-visible inclusions accepted in commercial-to-fine trade if they do not impair brilliance or durability.",
+      "iExpectation": "Prominent eye-visible inclusions (dense silk, dark crystals, heavy feathers) affecting transparency or structural integrity.",
+      "gemstones": [
+        "Ruby",
+        "Blue Sapphire",
+        "Padparadscha Sapphire",
+        "Fancy Sapphire",
+        "Alexandrite",
+        "Spinel (Red, Jedi, Cobalt, Pink)",
+        "Tsavorite Garnet",
+        "Demantoid Garnet",
+        "Mandarin Spessartine Garnet",
+        "Rhodolite Garnet",
+        "Almandine Garnet",
+        "Pyrope Garnet",
+        "Hessonite Garnet",
+        "Color-Change Garnet",
+        "Malaya Garnet",
+        "Peridot",
+        "Amethyst",
+        "Paraíba Tourmaline",
+        "Indicolite Tourmaline",
+        "Chrome Tourmaline",
+        "Iolite",
+        "Andalusite",
+        "Benitoite",
+        "Sphene (Titanite)",
+        "Color-Change Diaspore (Zultanite)",
+        "Chrome Diopside",
+        "Apatite",
+        "Kornerupine",
+        "Taaffeite",
+        "Axinite",
+        "Sinhalite",
+        "Scapolite",
+        "Euclase",
+        "Hiddenite",
+        "Haüyne",
+        "Low / Metamict Zircon"
+      ]
+    },
+    {
+      "type": "Type III",
+      "headline": "Almost Always Included Gemstones",
+      "description": "Species/varieties whose geological growth environments almost inevitably produce abundant internal fissures, fluid inclusions, or crystal jardin. Vivid color & transparency outweigh loupe-cleanliness.",
+      "vvsExpectation": "Very minor inclusions visible under 10× (exceedingly rare in natural Type III stones — always screen carefully for synthetics!).",
+      "vsExpectation": "Small eye-visible inclusions expected and prized as fine clarity for Type III.",
+      "siExpectation": "Moderate eye-visible jardin/feathers standard in fine commercial jewelry when brilliance remains lively.",
+      "iExpectation": "Heavy surface-reaching fractures, opaque clouds, or durability-threatening cleavages.",
+      "gemstones": [
+        "Emerald",
+        "Red Beryl",
+        "Rubellite Tourmaline",
+        "Watermelon / Bi-Color Tourmaline",
+        "Pezzottaite",
+        "Grandidierite",
+        "Kyanite",
+        "Sphalerite"
+      ]
+    }
+  ],
+  "plottingSymbols": [
+    {
+      "id": "sym_crystal",
+      "label": "Crystal",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Solid enclosed mineral crystal (closed red outline)."
+    },
+    {
+      "id": "sym_feather",
+      "label": "Feather / Fissure",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Internal break, fracture, or cleavage plane (red jagged line)."
+    },
+    {
+      "id": "sym_fingerprint",
+      "label": "Fingerprint / Veil",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Healed fracture / liquid-filled veil (red dotted arc)."
+    },
+    {
+      "id": "sym_needle_silk",
+      "label": "Needle / Silk",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Fine acicular needle or rutile silk bundle (red thin lines)."
+    },
+    {
+      "id": "sym_cloud",
+      "label": "Cloud / Pinpoints",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Microscopic pinpoint cluster or haze zone (red stippled oval)."
+    },
+    {
+      "id": "sym_zoning",
+      "label": "Color Zoning",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Angular or straight color bands (parallel red dashed lines)."
+    },
+    {
+      "id": "sym_multiphase",
+      "label": "2-/3-Phase Inclusion",
+      "colorRole": "red",
+      "category": "Internal",
+      "description": "Liquid + gas bubble (+/- halite crystal) cavity (red box + dot)."
+    },
+    {
+      "id": "sym_filled",
+      "label": "Filled Fissure (F)",
+      "colorRole": "red_green",
+      "category": "Treatment",
+      "description": "Oil/resin/glass clarity-enhanced surface-reaching fissure (red+green line)."
+    },
+    {
+      "id": "sym_cavity",
+      "label": "Cavity",
+      "colorRole": "red_green",
+      "category": "Surface-Reaching",
+      "description": "Open surface pit/cavity (red outline with green rim)."
+    },
+    {
+      "id": "sym_natural",
+      "label": "Natural (Girdle)",
+      "colorRole": "green",
+      "category": "External",
+      "description": "Unpolished original rough skin on girdle (green line)."
+    },
+    {
+      "id": "sym_indented_nat",
+      "label": "Indented Natural",
+      "colorRole": "red_green",
+      "category": "Surface-Reaching",
+      "description": "Rough crystal skin dipping beneath surface (red+green hatch)."
+    },
+    {
+      "id": "sym_nick_chip",
+      "label": "Nick / Chip",
+      "colorRole": "green",
+      "category": "External",
+      "description": "Small edge notch or conchoidal chip (green V-mark)."
+    },
+    {
+      "id": "sym_abrasion",
+      "label": "Abrasion / Polish",
+      "colorRole": "green",
+      "category": "External",
+      "description": "Facet-edge paper wear or polish lines (green parallel ticks)."
+    },
+    {
+      "id": "sym_extra_facet",
+      "label": "Extra Facet",
+      "colorRole": "green",
+      "category": "External",
+      "description": "Non-symmetrical facet polished near girdle/pavilion (green line)."
+    }
+  ],
+  "outlineTemplates": [
+    {
+      "id": "round",
+      "label": "Round"
+    },
+    {
+      "id": "oval",
+      "label": "Oval"
+    },
+    {
+      "id": "emerald",
+      "label": "Emerald / Octagon"
+    },
+    {
+      "id": "cushion",
+      "label": "Cushion"
+    },
+    {
+      "id": "pear",
+      "label": "Pear"
+    },
+    {
+      "id": "marquise",
+      "label": "Marquise"
+    },
+    {
+      "id": "trillion",
+      "label": "Trillion"
+    },
+    {
+      "id": "cabochon",
+      "label": "Cabochon"
+    }
+  ]
+}

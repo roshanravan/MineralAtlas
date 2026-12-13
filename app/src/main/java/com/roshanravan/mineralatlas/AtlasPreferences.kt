@@ -1,0 +1,167 @@
+package com.roshanravan.mineralatlas
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.edit
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+
+internal enum class AtlasTheme(val label: String) {
+    System("System"), Light("Light"), Dark("Dark"), Amoled("AMOLED")
+}
+
+internal enum class BrowseLayout(val label: String) {
+    List("List"), Grid("Grid")
+}
+
+internal data class AtlasPreferences(
+    val theme: AtlasTheme = AtlasTheme.System,
+    val dynamicColors: Boolean = false,
+    val layout: BrowseLayout = BrowseLayout.List,
+    val favorites: List<Long> = emptyList(),
+    val recent: List<Long> = emptyList(),
+    val searches: List<String> = emptyList(),
+    val dictionaryBookmarks: Set<String> = emptySet(),
+    val identifyMode: IdentifyMode = IdentifyMode.Quick,
+    val gemologyPins: List<Toolkit> = PinSurface.Gemology.defaults,
+    val jewelryPins: List<Toolkit> = PinSurface.Jewelry.defaults,
+    val toolPins: List<Toolkit> = PinSurface.Tools.defaults,
+    val welcomeCompleted: Boolean = true,
+    val guidedAssistanceEnabled: Boolean = true,
+    val contextualTipsEnabled: Boolean = true,
+    val practicalExamplesEnabled: Boolean = true,
+    val whatsNewEnabled: Boolean = true,
+    val seenFeatureHints: Set<String> = emptySet(),
+    val lastWhatsNewVersionCode: Int = 0,
+    val typographyConfig: AccessibilityTypographyConfig = AccessibilityTypographyConfig.DEFAULT,
+) {
+    fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
+        if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
+    fun withFavorite(id: Long) = copy(favorites = if (id in favorites) favorites - id else listOf(id) + favorites)
+    fun withViewed(id: Long) = copy(recent = (listOf(id) + (recent - id)).take(20))
+    fun withSearch(query: String): AtlasPreferences {
+        val value = query.trim().take(160)
+        if (value.isEmpty()) return this
+        return copy(searches = (listOf(value) + searches.filterNot { it.equals(value, ignoreCase = true) }).take(12))
+    }
+}
+
+internal fun defaultWelcomeCompleted(
+    hasStoredFlag: Boolean,
+    storedFlag: Boolean,
+    hasPriorPreferences: Boolean,
+    upgradedInstall: Boolean,
+): Boolean = if (hasStoredFlag) storedFlag else (hasPriorPreferences || upgradedInstall)
+
+internal class PreferencesRepository(context: Context) {
+    private val storage = context.getSharedPreferences("atlas_personal", Context.MODE_PRIVATE)
+    private val initialWelcomeCompleted = run {
+        val hasFlag = storage.contains("welcome_completed")
+        val stored = storage.getBoolean("welcome_completed", true)
+        val hasPriorPrefs = storage.all.isNotEmpty() ||
+            context.getSharedPreferences("identification_history", Context.MODE_PRIVATE).all.isNotEmpty() ||
+            context.getSharedPreferences("weight_estimator", Context.MODE_PRIVATE).all.isNotEmpty()
+        val upgraded = try {
+            val info = if (Build.VERSION.SDK_INT >= 33) {
+                context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                context.packageManager.getPackageInfo(context.packageName, 0)
+            }
+            (info.lastUpdateTime - info.firstInstallTime) > 10_000L
+        } catch (_: Exception) {
+            false
+        }
+        val completed = defaultWelcomeCompleted(hasFlag, stored, hasPriorPrefs, upgraded)
+        if (!hasFlag && completed) {
+            storage.edit { putBoolean("welcome_completed", true) }
+        }
+        completed
+    }
+    private val mutable = MutableStateFlow(AtlasPreferences(
+        theme = AtlasTheme.entries.firstOrNull { it.name == storage.getString("theme", null) } ?: AtlasTheme.System,
+        dynamicColors = storage.getBoolean("dynamic", false),
+        layout = BrowseLayout.entries.firstOrNull { it.name == storage.getString("layout", null) } ?: BrowseLayout.List,
+        favorites = readArray("favorites") { array, i -> array.optLong(i, -1).takeIf { it >= 0 } },
+        recent = readArray("recent") { array, i -> array.optLong(i, -1).takeIf { it >= 0 } },
+        searches = readArray("searches") { array, i -> array.optString(i).takeIf(String::isNotBlank) },
+        dictionaryBookmarks = readArray("dictionary_bookmarks") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
+        identifyMode = IdentifyMode.entries.firstOrNull { it.name == storage.getString("identify_mode", null) } ?: IdentifyMode.Quick,
+        gemologyPins = readPins("pinned_gemology", PinSurface.Gemology),
+        jewelryPins = readPins("pinned_jewelry", PinSurface.Jewelry),
+        toolPins = readPins("pinned_tools", PinSurface.Tools),
+        welcomeCompleted = initialWelcomeCompleted,
+        guidedAssistanceEnabled = storage.getBoolean("guided_assistance", true),
+        contextualTipsEnabled = storage.getBoolean("contextual_tips", true),
+        practicalExamplesEnabled = storage.getBoolean("practical_examples", true),
+        whatsNewEnabled = storage.getBoolean("whats_new_enabled", true),
+        seenFeatureHints = readArray("seen_feature_hints") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
+        lastWhatsNewVersionCode = storage.getInt("last_whats_new_version_code", 0),
+        typographyConfig = AccessibilityTypographyConfig(
+            fontScale = storage.getFloat("a11y_font_scale", 1.0f),
+            fontFamily = AtlasFontFamily.entries.firstOrNull { it.name == storage.getString("a11y_font_family", null) } ?: AtlasFontFamily.Default,
+            fontWeight = AtlasFontWeightPref.entries.firstOrNull { it.name == storage.getString("a11y_font_weight", null) } ?: AtlasFontWeightPref.Regular,
+            spacing = AtlasTextSpacing.entries.firstOrNull { it.name == storage.getString("a11y_text_spacing", null) } ?: AtlasTextSpacing.Standard,
+            contrast = AtlasTextContrastPref.entries.firstOrNull { it.name == storage.getString("a11y_text_contrast", null) } ?: AtlasTextContrastPref.Standard,
+        ).clamped(),
+    ))
+    val state = mutable.asStateFlow()
+
+    @Synchronized
+    fun update(change: (AtlasPreferences) -> AtlasPreferences) {
+        val updated = change(mutable.value)
+        if (updated == mutable.value) return
+        storage.edit {
+            if (updated.identifyMode != mutable.value.identifyMode) putString("identify_mode", updated.identifyMode.name)
+            if (updated.gemologyPins != mutable.value.gemologyPins) putString("pinned_gemology", JSONArray(updated.gemologyPins.map { it.name }).toString())
+            if (updated.jewelryPins != mutable.value.jewelryPins) putString("pinned_jewelry", JSONArray(updated.jewelryPins.map { it.name }).toString())
+            if (updated.toolPins != mutable.value.toolPins) putString("pinned_tools", JSONArray(updated.toolPins.map { it.name }).toString())
+            putBoolean("guided_assistance", updated.guidedAssistanceEnabled)
+            putBoolean("contextual_tips", updated.contextualTipsEnabled)
+            putBoolean("practical_examples", updated.practicalExamplesEnabled)
+            putBoolean("whats_new_enabled", updated.whatsNewEnabled)
+            if (updated.seenFeatureHints != mutable.value.seenFeatureHints) {
+                putString("seen_feature_hints", JSONArray(updated.seenFeatureHints.toList().sorted()).toString())
+            }
+            if (updated.lastWhatsNewVersionCode != mutable.value.lastWhatsNewVersionCode) {
+                putInt("last_whats_new_version_code", updated.lastWhatsNewVersionCode)
+            }
+            putString("theme", updated.theme.name)
+            putBoolean("dynamic", updated.dynamicColors)
+            putString("layout", updated.layout.name)
+            putString("favorites", JSONArray(updated.favorites).toString())
+            putString("recent", JSONArray(updated.recent).toString())
+            putString("searches", JSONArray(updated.searches).toString())
+            if (updated.dictionaryBookmarks != mutable.value.dictionaryBookmarks) {
+                putString("dictionary_bookmarks", JSONArray(updated.dictionaryBookmarks.toList().sorted()).toString())
+            }
+            if (updated.welcomeCompleted != mutable.value.welcomeCompleted) {
+                putBoolean("welcome_completed", updated.welcomeCompleted)
+            }
+            if (updated.typographyConfig != mutable.value.typographyConfig) {
+                val tc = updated.typographyConfig.clamped()
+                putFloat("a11y_font_scale", tc.fontScale)
+                putString("a11y_font_family", tc.fontFamily.name)
+                putString("a11y_font_weight", tc.fontWeight.name)
+                putString("a11y_text_spacing", tc.spacing.name)
+                putString("a11y_text_contrast", tc.contrast.name)
+            }
+        }
+        mutable.value = updated
+    }
+
+    private fun readPins(key: String, surface: PinSurface): List<Toolkit> =
+        if (!storage.contains(key)) surface.defaults else normalizePins(readArray(key) { a, i -> a.optString(i) })
+
+    private fun <T : Any> readArray(key: String, parse: (JSONArray, Int) -> T?): List<T> {
+        val value = storage.getString(key, null) ?: return emptyList()
+        val array = try {
+            JSONArray(value)
+        } catch (_: org.json.JSONException) {
+            return emptyList()
+        }
+        return (0 until array.length()).mapNotNull { parse(array, it) }
+    }
+}

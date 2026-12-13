@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "creator": "Farshid Roshanravan",
+  "githubProfileUrl": "https://github.com/roshanravan",
+  "publications": [
+    {
+      "id": "jewelry-client-psychology-and-dealer-strategy",
+      "title": "Jewelry Client Archetypes: Psychology, Products, Profit, Risk & the Dealer Playbook",
+      "author": "Farshid Roshanravan",
+      "category": "Consumer Psychology",
+      "date": "2026-01",
+      "type": "Independent research",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/jewelry-client-psychology-and-dealer-strategy",
+      "abstract": "Dealer-grade framework mapping jewelry client psychology to product fit, buying behavior, profitability, risk controls, and operational workflow across six buyer archetypes.",
+      "hasMindMap": true
+    },
+    {
+      "id": "power-of-provenance",
+      "title": "Power of Provenance: Story, Origin & Paperwork That Move Prices",
+      "author": "Farshid Roshanravan",
+      "category": "Jewelry Industry Research",
+      "date": "2025-09",
+      "type": "Industry analysis",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Power-of-Provenance-Story-Origin-Paperwork-That-Move-Prices",
+      "abstract": "Playbook examining origin premiums, documentation workflows, lab report verification, ethical supply-chain valuation, and vintage cut provenance.",
+      "hasMindMap": true
+    },
+    {
+      "id": "emerald-enigma",
+      "title": "Emerald Enigma: The Straightforward Buyer’s Guide",
+      "author": "Farshid Roshanravan",
+      "category": "Gemological Science",
+      "date": "2025-09",
+      "type": "Educational resource",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Emerald-Enigma-The-Straightforward-Buyer-s-Guide",
+      "abstract": "Practical emerald reference covering color zoning, jardin structure, emerald-cut geometry, oil and resin clarity treatments, origin considerations, and synthetics.",
+      "hasMindMap": true
+    },
+    {
+      "id": "sapphire-field-manual",
+      "title": "The Sapphire Connoisseur’s Field Guide",
+      "author": "Farshid Roshanravan",
+      "category": "Gemological Science",
+      "date": "2025-09",
+      "type": "Educational resource",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Sapphire-Field-Manual-Color-Cut-Treatment-Truth",
+      "abstract": "Dealer-grade sapphire reference covering blue, fancy, and padparadscha color ranges, silk and star phenomena, pleochroism orientation, and treatment triage.",
+      "hasMindMap": true
+    },
+    {
+      "id": "ruby-buyers-field-guide",
+      "title": "Fiery Heart: A Veteran’s Guide to Buying a Ruby",
+      "author": "Farshid Roshanravan",
+      "category": "Gemological Science",
+      "date": "2025-09",
+      "type": "Educational resource",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/The-Ruby-Buyer-s-Field-Guide",
+      "abstract": "Practical ruby buying and examination manual covering color evaluation, cutting cues, treatment disclosure, origin versus quality, and synthetic or simulant detection.",
+      "hasMindMap": true
+    },
+    {
+      "id": "emerald-fillers-dealer-guide",
+      "title": "Emerald Fillers Dealer Guide",
+      "author": "Farshid Roshanravan",
+      "category": "Professional Education",
+      "date": "2025-09",
+      "type": "Technical documentation",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Dealer-s-Guide-to-Emerald-Fillers-2025",
+      "abstract": "Technical dealer playbook on emerald clarity fillers, oil versus resin taxonomy, flash-effect detection, fissure mapping, and transparent trade disclosure.",
+      "hasMindMap": true
+    },
+    {
+      "id": "smartphone-gem-photo-manual",
+      "title": "Gem Jewelry Photography Playbook 2025",
+      "author": "Farshid Roshanravan",
+      "category": "Technology and Artificial Intelligence",
+      "date": "2025-09",
+      "type": "Educational resource",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Smartphone-Gem-Photo-Manual-2025",
+      "abstract": "Bench-ready guide to photographing gemstones and jewelry with smartphones and compact lighting, covering daylight color control, diffusion, and optical phenomena.",
+      "hasMindMap": true
+    },
+    {
+      "id": "lab-grown-diamond-strategies-2025",
+      "title": "2025 Lab-Grown Diamond Playbook",
+      "author": "Farshid Roshanravan",
+      "category": "Laboratory-Grown Diamonds",
+      "date": "2025-09",
+      "type": "Industry analysis",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Lab-Grown-Diamond-Strategies-2025",
+      "abstract": "Analysis of lab-grown diamond supply dynamics, pricing psychology, screening workflows, consumer segmentation, and transparent dealer and appraiser risk controls.",
+      "hasMindMap": true
+    },
+    {
+      "id": "gemstone-color-terms",
+      "title": "Distinguishing the Extraordinary: Trade Color Terms in Gemstones – Origins, Laboratory Criteria, and Ethical Debates",
+      "author": "Farshid Roshanravan",
+      "category": "Ethics and Sustainability",
+      "date": "2025-09",
+      "type": "Independent research",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Gemstone-Color-Terms",
+      "abstract": "Critical analysis of non-scientific trade color designations such as Pigeon’s Blood, Royal Blue, and Jedi, comparing laboratory grading criteria with commercial ethics.",
+      "hasMindMap": true
+    },
+    {
+      "id": "diamond-grading-shift",
+      "title": "The Evolving Landscape of Diamond Grading: A New Chapter for Lab-Grown Gems",
+      "author": "Farshid Roshanravan",
+      "category": "Diamond Science and Identification",
+      "date": "2025-09",
+      "type": "Industry commentary",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/diamond-grading-shift",
+      "abstract": "Structured analysis of GIA’s 2025 lab-grown diamond grading shift, examining implications for trade classification, laboratories, and consumer transparency.",
+      "hasMindMap": false
+    },
+    {
+      "id": "diamond-dilemma",
+      "title": "The Diamond Dilemma: Navigating a Turbulent New Era",
+      "author": "Farshid Roshanravan",
+      "category": "Market Analysis",
+      "date": "2025-09",
+      "type": "Industry analysis",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/diamond-dilemma",
+      "abstract": "Exploration of structural disruption across the natural and lab-grown diamond sectors, regulatory shifts, and long-term survival strategies for trade participants.",
+      "hasMindMap": true
+    },
+    {
+      "id": "jewelry-history-timeline",
+      "title": "The Enduring Allure: A Master Timeline of Jewelry Through the Ages",
+      "author": "Farshid Roshanravan",
+      "category": "Professional Education",
+      "date": "2025-09",
+      "type": "Educational resource",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/jewelry-history-timeline",
+      "abstract": "Comprehensive visualized chronological reference tracing jewelry craftsmanship, materials, and artistic movements across civilizations from antiquity to the modern era.",
+      "hasMindMap": true
+    },
+    {
+      "id": "diamond-future-market-forecast",
+      "title": "Natural Diamonds vs. Lab Grown Diamonds: Market Challenges and Solutions",
+      "author": "Farshid Roshanravan",
+      "category": "Market Analysis",
+      "date": "2024-09",
+      "type": "Independent research",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Diamond_Future_Market_Forecast",
+      "abstract": "Market forecast analyzing pricing systems, supply pressures from laboratory-grown diamonds, and industry-wide sustainability frameworks for natural diamonds.",
+      "hasMindMap": false
+    },
+    {
+      "id": "lab-grown-diamond-screening",
+      "title": "Lab-Grown Diamond Screening: Technologies and Market Developments",
+      "author": "Farshid Roshanravan",
+      "category": "Diamond Screening Technologies",
+      "date": "2024-09",
+      "type": "Technical documentation",
+      "platform": "GitHub (Open Access)",
+      "url": "https://github.com/roshanravan/Lab-Grown-Diamond-Screening",
+      "abstract": "Technical overview of laboratory-grown diamond screening instruments, spectroscopic principles, parcel verification workflows, and emerging detection developments.",
+      "hasMindMap": false
+    },
+    {
+      "id": "lab-grown-diamonds-book",
+      "title": "Lab-Grown Diamonds and Their Impact on the Diamond Industry",
+      "author": "Farshid Roshanravan",
+      "category": "Laboratory-Grown Diamonds",
+      "date": "2024-05",
+      "type": "Independent research",
+      "platform": "GitHub (Open Access Book)",
+      "url": "https://github.com/roshanravan/lab-grown-diamonds-book",
+      "abstract": "Long-form open-access publication examining CVD and HPHT growth, identification, market transformation, valuation dynamics, and ethical considerations.",
+      "hasMindMap": false
+    }
+  ],
+  "mindMaps": [
+    {
+      "id": "mm-jewelry-client-psychology",
+      "title": "Jewelry Client Archetypes & Dealer Strategy Map",
+      "category": "Market Analysis",
+      "description": "Visual knowledge map linking six jewelry client archetypes to product fit, profitability, risk controls, and consultation workflows.",
+      "url": "https://github.com/roshanravan/jewelry-client-psychology-and-dealer-strategy",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-diamond-dilemma",
+      "title": "The Diamond Dilemma — Industry Crisis & Strategy Map",
+      "category": "Market Analysis",
+      "description": "Visualized mind map of lab-grown disruption, regulatory turmoil, value differentiation, and dealer resilience strategies.",
+      "url": "https://github.com/roshanravan/diamond-dilemma",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-lgd-playbook-2025",
+      "title": "2025 Lab-Grown Diamond Strategy & Screening Map",
+      "category": "Laboratory-Grown Diamond Screening",
+      "description": "Structured visual map covering supply shifts, screening workflows, pricing psychology, and disclosure controls.",
+      "url": "https://github.com/roshanravan/Lab-Grown-Diamond-Strategies-2025",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-jewelry-history",
+      "title": "Master Timeline of Jewelry History",
+      "category": "Jewelry History",
+      "description": "Visualized chronological knowledge map of jewelry styles, eras, and antique craftsmanship across civilizations.",
+      "url": "https://github.com/roshanravan/jewelry-history-timeline",
+      "format": "Interactive Mermaid timeline on GitHub"
+    },
+    {
+      "id": "mm-power-of-provenance",
+      "title": "Power of Provenance & Paperwork Verification Map",
+      "category": "Fraud Prevention",
+      "description": "Visual map of provenance verification, laboratory report checks, inscription auditing, and ethical documentation workflows.",
+      "url": "https://github.com/roshanravan/Power-of-Provenance-Story-Origin-Paperwork-That-Move-Prices",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-gemstone-color-terms",
+      "title": "Trade Color Terms, Lab Criteria & Ethics Map",
+      "category": "Ethics and Sustainability",
+      "description": "Knowledge map comparing commercial color terminology, laboratory standards, origin claims, and ethical disclosure.",
+      "url": "https://github.com/roshanravan/Gemstone-Color-Terms",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-emerald-fillers",
+      "title": "Emerald Clarity Fillers & Detection Map",
+      "category": "Gemstone Identification",
+      "description": "Decision map for oil versus resin emerald filler classification, flash-effect cues, fissure mapping, and trade disclosure.",
+      "url": "https://github.com/roshanravan/Dealer-s-Guide-to-Emerald-Fillers-2025",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-emerald-guide",
+      "title": "Emerald Evaluation & Treatment Triage Map",
+      "category": "Gemstone Identification",
+      "description": "Visual buyer and gemologist map covering color zoning, jardin, treatments, synthetics, and protective setting choices.",
+      "url": "https://github.com/roshanravan/Emerald-Enigma-The-Straightforward-Buyer-s-Guide",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-sapphire-guide",
+      "title": "Sapphire Field Evaluation Map",
+      "category": "Gemstone Identification",
+      "description": "Structured map of sapphire color varieties, pleochroism, silk and asterism, and heat or diffusion treatment triage.",
+      "url": "https://github.com/roshanravan/Sapphire-Field-Manual-Color-Cut-Treatment-Truth",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-ruby-guide",
+      "title": "Ruby Buying & Examination Map",
+      "category": "Gemstone Identification",
+      "description": "Visual reference mapping ruby color lanes, clarity, heat and glass-filling triage, and synthetic or simulant red flags.",
+      "url": "https://github.com/roshanravan/The-Ruby-Buyer-s-Field-Guide",
+      "format": "Interactive Mermaid diagram on GitHub"
+    },
+    {
+      "id": "mm-gem-photography",
+      "title": "Smartphone Gem & Jewelry Photography Workflow Map",
+      "category": "Technology and Artificial Intelligence",
+      "description": "Bench-level visual map covering lighting, color balance, diffusion, and capturing optical phenomena with mobile cameras.",
+      "url": "https://github.com/roshanravan/Smartphone-Gem-Photo-Manual-2025",
+      "format": "Interactive Mermaid diagram on GitHub"
+    }
+  ],
+  "softwareProjects": [
+    {
+      "id": "mineralatlas",
+      "name": "MineralAtlas",
+      "period": "2026 · Active Closed Beta",
+      "platform": "Android (Kotlin & Jetpack Compose)",
+      "status": "Private development · Closed Beta",
+      "description": "Offline-first scientific mineralogy and professional gemology platform combining encyclopedic mineral data, property-based identification, weight and optical calculators, diamond cut geometry, and a curated gemological dictionary.",
+      "url": null
+    },
+    {
+      "id": "pocket-minerals",
+      "name": "Pocket Minerals",
+      "period": "2009 · Historical Predecessor",
+      "platform": "Windows & Windows Mobile",
+      "status": "Legacy reference",
+      "description": "Original offline mineral reference software developed by Farshid Roshanravan in 2009, forming the historical inspiration and legacy foundation reimagined as MineralAtlas in 2026.",
+      "url": null
+    },
+    {
+      "id": "wearcast",
+      "name": "WearCast",
+      "period": "2026 · Public Repository",
+      "platform": "Android (Kotlin)",
+      "status": "Public open-source project",
+      "description": "Smart weather-based clothing and personal comfort advisor application for Android.",
+      "url": "https://github.com/roshanravan/WearCast"
+    },
+    {
+      "id": "diamond-plotting-software",
+      "name": "Diamond Plotting Software",
+      "period": "2015 · Archival Public Repository",
+      "platform": "Desktop (Historical archive)",
+      "status": "Public archive",
+      "description": "Early open-concept diamond inclusion plotting project exploring shape templates and GIA plotting symbol libraries.",
+      "url": "https://github.com/roshanravan/diamond-plotting-software"
+    }
+  ]
+}
