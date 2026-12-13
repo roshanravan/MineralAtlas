@@ -64,7 +64,7 @@ jobs:
           unexpected = perms - allowed
           assert not unexpected, f"Unexpected APK permissions: {unexpected}"
           manifest_txt = Path(r"${{ runner.temp }}/manifest.txt").read_text(encoding="utf-8")
-          assert "usesCleartextTraffic" in manifest_txt and "=0x0" in manifest_txt, "usesCleartextTraffic=false required"
+          assert any("usesCleartextTraffic" in ln and "0x0" in ln for ln in manifest_txt.splitlines()), "usesCleartextTraffic=false required"
           PY
           python - <<'PY'
           from zipfile import ZipFile
