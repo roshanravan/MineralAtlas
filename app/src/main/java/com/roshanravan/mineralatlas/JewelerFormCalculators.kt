@@ -163,7 +163,13 @@ private fun PreciousMetalInputs(calcId: String, st: JewelerFormState) {
         "pm_value" -> {
             NumInput("Gross Metal Weight (g)", st.p1.value, { st.p1.value = it })
             NumInput("Fineness (‰, e.g. 750 for 18K, 925 for Sterling)", st.p2.value, { st.p2.value = it })
-            NumInput("Spot Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            NumInput("Manual Reference Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p3.value,
+                fieldIsPerGram = false,
+                currency = st.optA.value,
+                onApplyValue = { st.p3.value = it },
+            )
             CurrencyChips(st.optA.value) { st.optA.value = it }
         }
         "pm_karat_fineness" -> {
@@ -233,13 +239,25 @@ private fun PreciousMetalInputs(calcId: String, st: JewelerFormState) {
                 NumInput("Lot 2 (g)", st.p3.value, { st.p3.value = it }, Modifier.weight(1f))
                 NumInput("Fineness 2 (‰)", st.p4.value, { st.p4.value = it }, Modifier.weight(1f))
             }
-            NumInput("Spot Price per Troy Ounce", st.p5.value, { st.p5.value = it })
+            NumInput("Manual Reference Price per Troy Ounce", st.p5.value, { st.p5.value = it })
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p5.value,
+                fieldIsPerGram = false,
+                currency = st.optA.value,
+                onApplyValue = { st.p5.value = it },
+            )
             CurrencyChips(st.optA.value) { st.optA.value = it }
         }
         "pm_refining_return" -> {
             NumInput("Gross Scrap Weight (g)", st.p1.value, { st.p1.value = it })
             NumInput("Expected Fineness (‰)", st.p2.value, { st.p2.value = it })
-            NumInput("Spot Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            NumInput("Manual Reference Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p3.value,
+                fieldIsPerGram = false,
+                currency = st.optA.value,
+                onApplyValue = { st.p3.value = it },
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumInput("Recovery (%)", st.p4.value, { st.p4.value = it }, Modifier.weight(1f))
                 NumInput("Assay Fee", st.p5.value, { st.p5.value = it }, Modifier.weight(1f))
@@ -254,7 +272,13 @@ private fun PreciousMetalInputs(calcId: String, st: JewelerFormState) {
         "pm_purchase_offer" -> {
             NumInput("Net Metal Weight (g)", st.p1.value, { st.p1.value = it })
             NumInput("Fineness (‰)", st.p2.value, { st.p2.value = it })
-            NumInput("Spot Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            NumInput("Manual Reference Price per Troy Ounce", st.p3.value, { st.p3.value = it })
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p3.value,
+                fieldIsPerGram = false,
+                currency = st.optA.value,
+                onApplyValue = { st.p3.value = it },
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumInput("Buying Margin (%)", st.p4.value, { st.p4.value = it }, Modifier.weight(1f))
                 NumInput("Fixed Fee", st.p5.value, { st.p5.value = it }, Modifier.weight(1f))
@@ -665,6 +689,12 @@ private fun ManufacturingInputs(calcId: String, st: JewelerFormState) {
                 NumInput("Price/g", st.p2.value, { st.p2.value = it }, Modifier.weight(1f))
                 NumInput("Loss %", st.p3.value, { st.p3.value = it }, Modifier.weight(1f))
             }
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p2.value,
+                fieldIsPerGram = true,
+                currency = st.optA.value,
+                onApplyValue = { st.p2.value = it },
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumInput("Gems Cost", st.p4.value, { st.p4.value = it }, Modifier.weight(1f))
                 NumInput("Findings", st.p5.value, { st.p5.value = it }, Modifier.weight(1f))
@@ -719,6 +749,12 @@ private fun PlatingInputs(calcId: String, st: JewelerFormState) {
                 NumInput("Metal ρ", st.p3.value, { st.p3.value = it }, Modifier.weight(1f))
                 NumInput("Metal Cost / g", st.p4.value, { st.p4.value = it }, Modifier.weight(1f))
             }
+            PreciousMetalPriceReferenceBar(
+                currentFieldValue = st.p4.value,
+                fieldIsPerGram = true,
+                currency = st.optA.value,
+                onApplyValue = { st.p4.value = it },
+            )
             NumInput("Drag-Out / Rack Allowance (%)", st.p5.value, { st.p5.value = it })
             CurrencyChips(st.optA.value) { st.optA.value = it }
         }

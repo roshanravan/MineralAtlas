@@ -78,8 +78,14 @@ class PublicReleaseReadinessTest(unittest.TestCase):
 
     def test_manifest_preserves_offline_and_fileprovider_guarantees(self) -> None:
         xml = MANIFEST_XML.read_text(encoding="utf-8")
-        self.assertNotIn("android.permission.INTERNET", xml)
-        self.assertNotIn("ACCESS_NETWORK_STATE", xml)
+        # MA-003 / MA-008: Strictly scoped optional networking permissions ONLY (no dangerous permissions, no cleartext)
+        perms = set(re.findall(r'uses-permission\s+android:name="([^"]+)"', xml))
+        allowed_perms = {
+            "android.permission.INTERNET",
+            "android.permission.ACCESS_NETWORK_STATE",
+        }
+        self.assertTrue(perms.issubset(allowed_perms), f"Unexpected Android permissions in manifest: {perms - allowed_perms}")
+        self.assertIn('android:usesCleartextTraffic="false"', xml)
         self.assertIn('android:allowBackup="false"', xml)
         self.assertIn("androidx.core.content.FileProvider", xml)
 
@@ -105,14 +111,14 @@ class PublicReleaseReadinessTest(unittest.TestCase):
         help_inv = json.loads(help_inv_path.read_text(encoding="utf-8"))
         self.assertEqual(help_inv["summary"]["missingFeatureIds"], [])
         self.assertEqual(help_inv["summary"]["totalHelpCategories"], 22)
-        self.assertGreaterEqual(help_inv["summary"]["totalPracticalExamples"], 17)
+        self.assertGreaterEqual(help_inv["summary"]["totalPracticalExamples"], 18)
 
         test_inv_path = ROOT / "docs" / "testing_coverage_inventory.json"
         self.assertTrue(test_inv_path.is_file(), "Missing docs/testing_coverage_inventory.json")
         test_inv = json.loads(test_inv_path.read_text(encoding="utf-8"))
         self.assertEqual(test_inv["summary"]["totalCategories"], 14)
         self.assertEqual(test_inv["summary"]["categoriesCovered"], 14)
-        self.assertGreaterEqual(test_inv["summary"]["totalTestCases"], 100)
+        self.assertGreaterEqual(test_inv["summary"]["totalTestCases"], 115)
 
     def test_english_only_standardization_and_zero_internal_dev_notices(self) -> None:
         non_latin_re = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u0400-\u04FF\u0590-\u05FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]+")

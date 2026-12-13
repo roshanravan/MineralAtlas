@@ -1,6 +1,6 @@
-# MineralAtlas — Master Physical-Device Testing Checklist (111 Cases)
+# MineralAtlas — Master Physical-Device Testing Checklist (117 Cases)
 
-**Version:** `v1.0.0-rc4` (Build 45) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
+**Version:** `v1.0.0` (Build 46) · **Mirrors:** `TestingRegistry.kt` (In-App Testing Assistant)
 
 > Tip: You can execute every single case below directly inside the app via **Settings → In-App Testing Assistant**, tap **Open Tool**, record Pass/Fail/Notes/Screenshots, and export TXT, CSV, JSON, or PDF offline.
 
@@ -90,7 +90,7 @@
 | `TC-WGT-06` | P0 | Tools | Specific Gravity Calculator water-temperature presets (15–30 °C) & heavy liquids | SG = 3.993 (20 °C) / 4.000 (nominal) | Exact temperature-corrected SG and clear validation guard when immersed ≥ dry mass. |
 | `TC-WGT-07` | P1 | Tools | Unit Converter BigDecimal precision (ct, g, ozt, dwt, mm, in, °C/°F) | 31.103477 g, 20 dwt, 1 g, 1 in | Exact conversions with zero floating-point drift. |
 
-## 8. Diamond D–Z, Clarity, Proportions, LGD & FCD (8 cases)
+## 8. Diamond D–Z, Clarity, Proportions, LGD & FCD (9 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -102,6 +102,7 @@
 | `TC-DIA-06` | P0 | Gemology | Diamond Proportions Trigonometric Cross-Section (Tolkowsky, Fisheye, Nailhead) | Expected Crown ~16.2%, Pavilion ~43.1% | Live diagram updates smoothly; trigonometric depth matches exact tan() formula; leakage/extinction alerts trigger properly. |
 | `TC-DIA-07` | P0 | Gemology | Natural vs. HPHT/CVD LGD Screening Disposition Workflow | Disposition = Refer (Natural IIa / HPHT / CVD) | Correctly outputs Refer disposition noting natural Type IIa diamonds also test UV-transparent. |
 | `TC-DIA-08` | P0 | Gemology | Diamond Shapes & Cuts Library & 'Use as Plotting Template' handoff | Tap 'Use as Plotting Template' | Launches Unified Inclusion Plotter pre-loaded with that exact cut template (2,270 compatible cuts in Private Edition). |
+| `TC-DIA-12` | P0 | Gemology | Professional Diamond Price Calculator exact BigDecimal math, Matrix & CSV import (MA-008) | Benchmark $15,000 · Net $7,500/ct · Net Total $11,250 | Exact BigDecimal math with zero rounding drift; exact bracket boundaries without 0.99→1.00 rounding; clear fictional demo badge and Rapaport attribution. |
 
 ## 9. Pearl Lab (7VF, Color, Weight & Strands) (7 cases)
 
@@ -115,7 +116,7 @@
 | `TC-PRL-06` | P2 | Gemology | Pearl Side-by-Side Quality Comparison (zero composite score) | Akoya vs. Freshwater | Contrasts each Value Factor clearly with zero fabricated numeric score. |
 | `TC-PRL-07` | P1 | Gemology | Pearl Species (15 mollusks), X-Ray/Micro-CT ID & CIBJO Treatments | Pinctada maxima, Conch, Melo, X-radiography | All 15 species and radiography/treatment references load accurately. |
 
-## 10. Unified Inclusion Plotter & Exports (8 cases)
+## 10. Unified Inclusion Plotter & Exports (9 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -127,8 +128,9 @@
 | `TC-PLT-06` | P0 | Gemology | Save/Load offline plots & Side-by-Side Plot Comparison | Plot A vs. Plot B | Both plots reload identically with all symbols/strokes intact and compare cleanly. |
 | `TC-PLT-07` | P0 | Gemology | Export Inclusion Plot to PNG, SVG & Printable PDF via Share | Export PNG, SVG, and PDF | All 3 formats generate valid readable files showing Crown/Pavilion, symbol legend, metadata, and 'NOT an official laboratory certificate' disclaimer. |
 | `TC-PLT-08` | P1 | Gemology | Colored Stone Clarity Types (63 gems) & Cutting Quality Windowing/Extinction | Live Canvas optical return | Accurate GIA Clarity Type classification and responsive face-up light-return preview. |
+| `TC-PLT-10` | P0 | Gemology | Inclusion Plotter verified defaults, Dual C+P view & template filters (MA-001) | Diamond: Round Brilliant 57% None Culet; Colored: Cushion Brilliant | Correct verified defaults load automatically; annotations stay strictly isolated between Crown and Pavilion; personal default persists across relaunch. |
 
-## 11. Jewelry Workspace & 60 Jeweler's Calculators (8 cases)
+## 11. Jewelry Workspace & 60 Jeweler's Calculators (9 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -140,6 +142,7 @@
 | `TC-MTL-06` | P0 | Jewelry | Wax-to-Metal Casting (1.20 g wax → 18K YG = 19.48 g) & Markup vs. Margin | Net Cast = 19.48 g; Markup=100%, Margin=50% | Net cast mass = 19.48 g (+ sprue/button note); Pricing shows 100% markup = 50% gross margin clearly. |
 | `TC-MTL-07` | P0 | Jewelry | Faraday Electroplating Deposition Time (Rhodium 0.5 µm) & AWG/SWG Gauge | ~0.0093 g Rh · ~1.09 min | Matches exact Faraday's Law (~65 s) with clear theoretical disclaimer. |
 | `TC-MTL-08` | P1 | Jewelry | Ring Size Converter (US 7 = UK N½ = EU 54.5 = ID 17.35 mm) & 31-Alloy Reference | ID 17.35 mm / C 54.5 mm; XRF penetration limit | Accurate ISO 8653 ring sizes and 31 documented alloys with text-only purity stamp table. |
+| `TC-MTL-14` | P0 | Jewelry | Precious Metal Market Price Reference bar & unit conversions (MA-002) | 1 ozt = 31.1034768 g → $85.20/g | External link opens browser cleanly; shared price persists offline and converts accurately across all 6 calculators without overwriting during local override. |
 
 ## 12. Design, Settings, Anatomy, History & Maps (11 cases)
 
@@ -169,7 +172,7 @@
 | `TC-WBK-06` | P0 | Jewelry | Export multi-page Examination Dossier PDF & Plain Text via Share | Export PDF and open in device PDF viewer | Clean readable multi-page PDF including metals, gemstones, condition, provenance, and 'NOT an official gemological laboratory certificate' disclaimer. |
 | `TC-WBK-07` | P2 | Jewelry | Workbench cross-tool launches (Identify, Plotter, Metals, Design, Period) | Plotter / Weight / Metals / Period | Each shortcut opens its canonical screen and Back restores the active dossier. |
 
-## 14. Backup, Privacy, Links, Themes & Accessibility (11 cases)
+## 14. Backup, Privacy, Links, Themes & Accessibility (14 cases)
 
 | Test ID | Priority | Workspace | Title | Sample Inputs | Expected Verified Result |
 |---|---|---|---|---|---|
@@ -184,4 +187,7 @@
 | `TC-UX-09` | P0 | Settings | In-App Testing Assistant filtering, direct tool launch & status persistence | Relaunch app and check progress | Statuses, actual results, notes, and tested build code (43) persist cleanly offline. |
 | `TC-UX-10` | P0 | Settings | In-App Testing Assistant Export (TXT, CSV, JSON, PDF) & privacy isolation | Inspect TXT, CSV, JSON, and PDF outputs | All 4 formats generate cleanly via FileProvider; explicit consent respected; strict zero leakage of private dossiers. |
 | `TC-UX-11` | P0 | Jewelry | English-Only Standardization & Zero Internal Development Notices | Verify zero Persian UI, zero clean-room / excluded-photo / .sqlite UI text | All screens use clean professional English with zero internal development notices while preserving scientific limitations and source attribution. |
+| `TC-UX-12` | P1 | Settings | Font Customization, High Contrast & Live Scientific Preview (MA-004) | Inspect preview card, Weight Estimator & Dictionary | Readable typography across light/dark/AMOLED themes without runaway double-scaling or clipped buttons; Reset restores defaults immediately. |
+| `TC-UX-13` | P0 | Settings | Manual & Opt-In Application Update Checker & offline safety (MA-003) | Defaults OFF; clean offline notice | Defaults OFF; zero background network requests when disabled; graceful offline handling; manual download opens official GitHub Releases in browser. |
+| `TC-UX-14` | P0 | Gemology | Clean Ordinary UI without Source/Citation Clutter & Birthstone Date Validation (MA-006/MA-007) | April 31 → error; Feb 29 → valid Pisces | Ordinary UI stays crisp and uncluttered while legal attributions remain in About; impossible calendar dates show clear validation error while Feb 29 works. |
 

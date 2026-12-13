@@ -7,11 +7,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 
 internal val LocalDictionaryNavigation = staticCompositionLocalOf<(DictionaryHit) -> Unit> { {} }
@@ -54,10 +59,17 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
     val results = matches?.rows.orEmpty()
     val total = matches?.total ?: 0
     val list = rememberLazyListState()
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(query, category, letter, status, savedOnly, pageNumber) { list.scrollToItem(0) }
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp)) {
         OutlinedTextField(query, { query = it; letter = null }, singleLine = true,
             label = { Text("Search dictionary") }, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = {
+                keyboardController?.hide()
+                focusManager.clearFocus()
+            }),
             trailingIcon = {
                 if (query.isNotEmpty()) TextButton(onClick = { query = ""; expanded = null }) { Text("Clear") }
             })
@@ -103,6 +115,8 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
                     trailingContent = { Text(if (visible) "−" else "+",
                         color = MaterialTheme.colorScheme.primary) },
                     modifier = Modifier.clickable(onClickLabel = if (visible) "Collapse definition" else "Expand definition") {
+                        keyboardController?.hide()
+                        focusManager.clearFocus()
                         expanded = if (visible) null else entry.id
                     })
                 if (visible) {
@@ -138,8 +152,7 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
     }
     val shareText = (listOf(entry.title, entry.definition).filter(String::isNotBlank) +
         entry.senses.map { "${it.label}: ${it.definition}" } +
-        properties.flatMap { section -> listOf(section.title) + section.fields.map { "${it.label}: ${it.value}" } } +
-        citations.map { it.display() }).joinToString("\n")
+        properties.flatMap { section -> listOf(section.title) + section.fields.map { "${it.label}: ${it.value}" } }).joinToString("\n")
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp)) {
         if (entry.definition.isNotBlank()) Text(entry.definition)

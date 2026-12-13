@@ -97,19 +97,19 @@ internal fun InclusionPlotterScreen(
 
     var mode by rememberSaveable { mutableStateOf(defaultMode ?: PlotterMode.ColoredGemstone) }
     var activeView by rememberSaveable { mutableStateOf(PlotViewSide.Crown) }
+    var dualViewMode by rememberSaveable { mutableStateOf(true) }
     var toolMode by rememberSaveable { mutableStateOf(PlotToolMode.PlaceSymbol) }
     var activeSubPanel by rememberSaveable { mutableStateOf(PlotterSubPanel.SymbolsLegend) }
 
     var currentPlotId by rememberSaveable { mutableStateOf("plot_${System.currentTimeMillis()}") }
+    var hasUserPickedTemplate by rememberSaveable { mutableStateOf(false) }
     var template by remember {
         mutableStateOf(
-            PlotTemplateSelection(
-                source = PlotTemplateSource.BuiltIn,
-                builtInId = if (defaultMode == PlotterMode.Diamond) "round_brilliant" else "oval",
-                displayLabel = if (defaultMode == PlotterMode.Diamond) "Round Brilliant" else "Oval Brilliant",
-            )
+            InclusionPlotterStore.loadPersonalDefault(context, defaultMode ?: PlotterMode.ColoredGemstone)
+                ?: InclusionPlotterEngine.factoryDefaultTemplate(defaultMode ?: PlotterMode.ColoredGemstone, emptyList())
         )
     }
+    var pendingTemplateChange by remember { mutableStateOf<Pair<PlotterMode?, PlotTemplateSelection>?>(null) }
     var metadata by remember {
         mutableStateOf(
             PlotExaminationMetadata(
@@ -120,6 +120,49 @@ internal fun InclusionPlotterScreen(
     }
     var history by remember { mutableStateOf(PlotUndoRedoHistory()) }
     var selectedSymbolId by remember { mutableStateOf<String?>(null) }
+
+    fun resolveDefaultForMode(targetMode: PlotterMode): PlotTemplateSelection =
+        InclusionPlotterStore.loadPersonalDefault(context, targetMode)
+            ?: InclusionPlotterEngine.factoryDefaultTemplate(targetMode, cutReferences)
+
+    fun hasActiveAnnotations(): Boolean =
+        history.current.symbols.isNotEmpty() || history.current.strokes.isNotEmpty()
+
+    fun applyTemplateChange(targetMode: PlotterMode?, nextTemplate: PlotTemplateSelection, resetAnnotations: Boolean) {
+        if (targetMode != null) {
+            mode = targetMode
+            if (targetMode == PlotterMode.Diamond && metadata.speciesVariety.isBlank()) {
+                metadata = metadata.copy(speciesVariety = "Diamond")
+            }
+        }
+        template = nextTemplate
+        hasUserPickedTemplate = true
+        dualViewMode = !nextTemplate.isCombinedSingleArtwork &&
+            (nextTemplate.isVerifiedPair || nextTemplate.source == PlotTemplateSource.BuiltIn)
+        if (resetAnnotations) {
+            currentPlotId = "plot_${System.currentTimeMillis()}"
+            history = PlotUndoRedoHistory()
+            selectedSymbolId = null
+        }
+    }
+
+    fun requestTemplateChange(targetMode: PlotterMode?, nextTemplate: PlotTemplateSelection) {
+        if (hasActiveAnnotations() && nextTemplate != template) {
+            pendingTemplateChange = targetMode to nextTemplate
+        } else {
+            applyTemplateChange(targetMode, nextTemplate, resetAnnotations = false)
+        }
+    }
+
+    // Once Private cutReferences finish loading on a fresh unmodified plot, upgrade factory default to verified archive pair
+    LaunchedEffect(cutReferences) {
+        if (cutReferences.isNotEmpty() && !hasUserPickedTemplate && !hasActiveAnnotations() && initialQuery.isBlank()) {
+            val resolved = resolveDefaultForMode(mode)
+            template = resolved
+            dualViewMode = !resolved.isCombinedSingleArtwork &&
+                (resolved.isVerifiedPair || resolved.source == PlotTemplateSource.BuiltIn)
+        }
+    }
 
     // Active placement / drawing defaults
     var activeSymbolDefId by rememberSaveable { mutableStateOf("sym_feather") }
@@ -171,8 +214,9 @@ internal fun InclusionPlotterScreen(
             }
             q.startsWith("mode:diamond", ignoreCase = true) || q.equals("diamond", ignoreCase = true) -> {
                 mode = PlotterMode.Diamond
-                if (template.source == PlotTemplateSource.BuiltIn && template.builtInId == "oval") {
-                    template = PlotTemplateSelection(PlotTemplateSource.BuiltIn, "round_brilliant", displayLabel = "Round Brilliant")
+                if (!hasUserPickedTemplate && !hasActiveAnnotations()) {
+                    template = resolveDefaultForMode(PlotterMode.Diamond)
+                    dualViewMode = !template.isCombinedSingleArtwork
                 }
                 if (metadata.speciesVariety.isBlank()) {
                     metadata = metadata.copy(speciesVariety = "Diamond")
@@ -183,6 +227,10 @@ internal fun InclusionPlotterScreen(
             }
             q.startsWith("mode:colored", ignoreCase = true) -> {
                 mode = PlotterMode.ColoredGemstone
+                if (!hasUserPickedTemplate && !hasActiveAnnotations()) {
+                    template = resolveDefaultForMode(PlotterMode.ColoredGemstone)
+                    dualViewMode = !template.isCombinedSingleArtwork
+                }
             }
         }
     }
@@ -261,19 +309,37 @@ internal fun InclusionPlotterScreen(
                 template = template,
                 cutAudit = cutAudit,
                 onModeChange = { next ->
-                    mode = next
-                    if (next == PlotterMode.Diamond && metadata.speciesVariety.isBlank()) {
-                        metadata = metadata.copy(speciesVariety = "Diamond")
+                    if (next == mode) return@PlotterHeaderCard
+                    val nextDefault = resolveDefaultForMode(next)
+                    if (next == PlotterMode.Custom) {
+                        mode = next
+                    } else {
+                        requestTemplateChange(next, nextDefault)
                     }
                 },
                 onOpenTemplatePicker = { showTemplatePicker = true },
+                onSetPersonalDefault = {
+                    InclusionPlotterStore.savePersonalDefault(context, mode, template)
+                    statusMessage = "Saved '${template.displayLabel}' as your personal ${mode.label} default."
+                },
+                onResetFactoryDefaults = {
+                    InclusionPlotterStore.clearPersonalDefaults(context)
+                    val factory = InclusionPlotterEngine.factoryDefaultTemplate(mode, cutReferences)
+                    requestTemplateChange(mode, factory)
+                    statusMessage = "Restored factory defaults (Diamond: Round Brilliant 57% None Culet; Colored Gem: Cushion Brilliant)."
+                },
             )
         }
 
-        // 2. Crown / Pavilion + Canvas Tool Bar + Undo/Redo/Zoom/Fit
+        // 2. Crown / Pavilion / Dual Side-by-Side + Canvas Tool Bar + Undo/Redo/Zoom/Fit
         item {
+            val supportsDualView = !template.isCombinedSingleArtwork &&
+                (template.isVerifiedPair || template.source == PlotTemplateSource.BuiltIn)
             PlotterToolbarCard(
                 activeView = activeView,
+                dualViewMode = dualViewMode && supportsDualView,
+                supportsDualView = supportsDualView,
+                isCombinedSingleArtwork = template.isCombinedSingleArtwork,
                 crownCount = activeSnapshot.symbols.count { it.view == PlotViewSide.Crown } +
                     activeSnapshot.strokes.count { it.view == PlotViewSide.Crown },
                 pavilionCount = activeSnapshot.symbols.count { it.view == PlotViewSide.Pavilion } +
@@ -284,7 +350,12 @@ internal fun InclusionPlotterScreen(
                 canRedo = history.canRedo,
                 zoom = zoom,
                 onViewChange = {
+                    dualViewMode = false
                     activeView = it
+                    selectedSymbolId = null
+                },
+                onEnableDualView = {
+                    dualViewMode = true
                     selectedSymbolId = null
                 },
                 onToolModeChange = { toolMode = it },
@@ -324,65 +395,150 @@ internal fun InclusionPlotterScreen(
             )
         }
 
-        // 3. Interactive Plotting Canvas
+        // 3. Interactive Plotting Canvas (Dual Crown+Pavilion Side-by-Side OR Single View)
         item {
-            val activeVector = if (activeView == PlotViewSide.Crown) crownVector else pavilionVector
-            PlotterInteractiveCanvas(
-                activeView = activeView,
-                template = template,
-                activeVector = activeVector,
-                customBitmap = customBitmap,
-                symbols = activeSnapshot.symbols.filter { it.view == activeView },
-                strokes = activeSnapshot.strokes.filter { it.view == activeView },
-                selectedSymbolId = selectedSymbolId,
-                toolMode = toolMode,
-                drawColorRole = drawColorRole,
-                drawStrokeWidth = drawStrokeWidth,
-                showGrid = showGrid,
-                zoom = zoom,
-                pan = pan,
-                isDark = isDark,
-                onTransform = { newZoom, newPan ->
-                    zoom = newZoom
-                    pan = newPan
-                },
-                onPlaceSymbol = { nx, ny ->
-                    val newSym = UnifiedPlottedSymbol(
-                        id = "s_${System.currentTimeMillis()}_${activeSnapshot.symbols.size}",
-                        symbolId = activeSymbolDefId,
-                        view = activeView,
-                        normX = nx.coerceIn(0.03f, 0.97f),
-                        normY = ny.coerceIn(0.03f, 0.97f),
-                        scale = defaultScale,
-                        rotationDeg = defaultRotation,
-                    )
-                    history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + newSym))
-                    selectedSymbolId = newSym.id
-                    statusMessage = null
-                },
-                onSelectSymbol = { id -> selectedSymbolId = id },
-                onMoveSelectedSymbol = { symId, nx, ny ->
-                    val updated = activeSnapshot.symbols.map { s ->
-                        if (s.id == symId) s.copy(normX = nx.coerceIn(0.03f, 0.97f), normY = ny.coerceIn(0.03f, 0.97f))
-                        else s
+            val supportsDualView = !template.isCombinedSingleArtwork &&
+                (template.isVerifiedPair || template.source == PlotTemplateSource.BuiltIn)
+            if (dualViewMode && supportsDualView) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(PlotViewSide.Crown to crownVector, PlotViewSide.Pavilion to pavilionVector).forEach { (side, vec) ->
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                "${side.label} (${activeSnapshot.symbols.count { it.view == side } + activeSnapshot.strokes.count { it.view == side }})",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (activeView == side) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            PlotterInteractiveCanvas(
+                                activeView = side,
+                                template = template,
+                                activeVector = vec,
+                                customBitmap = customBitmap,
+                                symbols = activeSnapshot.symbols.filter { it.view == side },
+                                strokes = activeSnapshot.strokes.filter { it.view == side },
+                                selectedSymbolId = selectedSymbolId,
+                                toolMode = toolMode,
+                                drawColorRole = drawColorRole,
+                                drawStrokeWidth = drawStrokeWidth,
+                                showGrid = showGrid,
+                                zoom = zoom,
+                                pan = pan,
+                                isDark = isDark,
+                                onTransform = { newZoom, newPan ->
+                                    zoom = newZoom
+                                    pan = newPan
+                                },
+                                onPlaceSymbol = { nx, ny ->
+                                    activeView = side
+                                    val newSym = UnifiedPlottedSymbol(
+                                        id = "s_${System.currentTimeMillis()}_${activeSnapshot.symbols.size}",
+                                        symbolId = activeSymbolDefId,
+                                        view = side,
+                                        normX = nx.coerceIn(0.03f, 0.97f),
+                                        normY = ny.coerceIn(0.03f, 0.97f),
+                                        scale = defaultScale,
+                                        rotationDeg = defaultRotation,
+                                    )
+                                    history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + newSym))
+                                    selectedSymbolId = newSym.id
+                                    statusMessage = null
+                                },
+                                onSelectSymbol = { id ->
+                                    activeView = side
+                                    selectedSymbolId = id
+                                },
+                                onMoveSelectedSymbol = { symId, nx, ny ->
+                                    val updated = activeSnapshot.symbols.map { s ->
+                                        if (s.id == symId) s.copy(normX = nx.coerceIn(0.03f, 0.97f), normY = ny.coerceIn(0.03f, 0.97f))
+                                        else s
+                                    }
+                                    history = history.commit(activeSnapshot.copy(symbols = updated))
+                                },
+                                onAddStroke = { kind, pts ->
+                                    if (pts.size >= 2) {
+                                        activeView = side
+                                        val st = UnifiedPlotStroke(
+                                            id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
+                                            view = side,
+                                            kind = kind,
+                                            colorRole = drawColorRole,
+                                            strokeWidthNorm = drawStrokeWidth,
+                                            points = pts,
+                                        )
+                                        history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
+                                        statusMessage = null
+                                    }
+                                },
+                            )
+                        }
                     }
-                    history = history.commit(activeSnapshot.copy(symbols = updated))
-                },
-                onAddStroke = { kind, pts ->
-                    if (pts.size >= 2) {
-                        val st = UnifiedPlotStroke(
-                            id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
+                }
+            } else {
+                val activeVector = if (activeView == PlotViewSide.Crown) crownVector else pavilionVector
+                PlotterInteractiveCanvas(
+                    activeView = activeView,
+                    template = template,
+                    activeVector = activeVector,
+                    customBitmap = customBitmap,
+                    symbols = activeSnapshot.symbols.filter { it.view == activeView },
+                    strokes = activeSnapshot.strokes.filter { it.view == activeView },
+                    selectedSymbolId = selectedSymbolId,
+                    toolMode = toolMode,
+                    drawColorRole = drawColorRole,
+                    drawStrokeWidth = drawStrokeWidth,
+                    showGrid = showGrid,
+                    zoom = zoom,
+                    pan = pan,
+                    isDark = isDark,
+                    onTransform = { newZoom, newPan ->
+                        zoom = newZoom
+                        pan = newPan
+                    },
+                    onPlaceSymbol = { nx, ny ->
+                        val newSym = UnifiedPlottedSymbol(
+                            id = "s_${System.currentTimeMillis()}_${activeSnapshot.symbols.size}",
+                            symbolId = activeSymbolDefId,
                             view = activeView,
-                            kind = kind,
-                            colorRole = drawColorRole,
-                            strokeWidthNorm = drawStrokeWidth,
-                            points = pts,
+                            normX = nx.coerceIn(0.03f, 0.97f),
+                            normY = ny.coerceIn(0.03f, 0.97f),
+                            scale = defaultScale,
+                            rotationDeg = defaultRotation,
                         )
-                        history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
+                        history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + newSym))
+                        selectedSymbolId = newSym.id
                         statusMessage = null
-                    }
-                },
-            )
+                    },
+                    onSelectSymbol = { id -> selectedSymbolId = id },
+                    onMoveSelectedSymbol = { symId, nx, ny ->
+                        val updated = activeSnapshot.symbols.map { s ->
+                            if (s.id == symId) s.copy(normX = nx.coerceIn(0.03f, 0.97f), normY = ny.coerceIn(0.03f, 0.97f))
+                            else s
+                        }
+                        history = history.commit(activeSnapshot.copy(symbols = updated))
+                    },
+                    onAddStroke = { kind, pts ->
+                        if (pts.size >= 2) {
+                            val st = UnifiedPlotStroke(
+                                id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
+                                view = activeView,
+                                kind = kind,
+                                colorRole = drawColorRole,
+                                strokeWidthNorm = drawStrokeWidth,
+                                points = pts,
+                            )
+                            history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
+                            statusMessage = null
+                        }
+                    },
+                )
+            }
         }
 
         // 4. Selected Symbol Live Inspector (Resize, Rotate, Note, Delete)
@@ -631,38 +787,82 @@ internal fun InclusionPlotterScreen(
             recentKeys = recentTemplates,
             onToggleFavorite = { key -> favTemplates = InclusionPlotterStore.toggleFavoriteTemplate(context, key) },
             onSelectBuiltIn = { bi ->
-                template = PlotTemplateSelection(
+                val next = PlotTemplateSelection(
                     source = PlotTemplateSource.BuiltIn,
                     builtInId = bi.id,
                     displayLabel = bi.label,
                 )
                 recentTemplates = InclusionPlotterStore.recordRecentTemplate(context, "builtin:${bi.id}")
                 showTemplatePicker = false
+                requestTemplateChange(null, next)
                 statusMessage = "Template: ${bi.label}"
             },
             onSelectCut = { cut ->
-                template = InclusionPlotterEngine.templateSelectionFromCut(cut, cutAudit)
+                val next = InclusionPlotterEngine.templateSelectionFromCut(cut, cutAudit)
                 recentTemplates = InclusionPlotterStore.recordRecentTemplate(context, "cut:${cut.id}")
                 showTemplatePicker = false
-                statusMessage = "Template: ${template.displayLabel}"
+                requestTemplateChange(null, next)
+                statusMessage = "Template: ${next.displayLabel}"
             },
             onSelectPair = { pair ->
-                template = PlotTemplateSelection(
+                val next = PlotTemplateSelection(
                     source = PlotTemplateSource.CutLibraryVector,
                     builtInId = InclusionPlotterEngine.builtInFallbackForOutline(pair.family),
                     crownCutId = pair.crownCutId,
                     pavilionCutId = pair.pavilionCutId,
                     displayLabel = "${pair.displayTitle} (Paired Crown & Pavilion)",
                     isVerifiedPair = true,
+                    isCombinedSingleArtwork = false,
                 )
                 recentTemplates = InclusionPlotterStore.recordRecentTemplate(context, "pair:${pair.pairId}")
                 showTemplatePicker = false
+                requestTemplateChange(null, next)
                 statusMessage = "Paired Template: ${pair.displayTitle}"
             },
             onImportCustomDiagram = {
                 importDiagramLauncher.launch(arrayOf("image/*"))
             },
+            onSelectSavedCustomFile = { fname ->
+                val next = PlotTemplateSelection(
+                    source = PlotTemplateSource.UserCustomImage,
+                    builtInId = template.builtInId,
+                    displayLabel = "Custom Diagram ($fname)",
+                    customImageFilename = fname,
+                )
+                showTemplatePicker = false
+                requestTemplateChange(PlotterMode.Custom, next)
+                statusMessage = "Loaded custom diagram: $fname"
+            },
             onDismiss = { showTemplatePicker = false },
+        )
+    }
+
+    // MA-001 Confirmation Dialog: Preserve existing annotations when switching mode/template
+    pendingTemplateChange?.let { (nextMode, nextTpl) ->
+        AlertDialog(
+            onDismissRequest = { pendingTemplateChange = null },
+            title = { Text("Change Template With Active Annotations?") },
+            text = {
+                Text(
+                    "Your current plot has ${activeSnapshot.symbols.size} symbol(s) and ${activeSnapshot.strokes.size} drawing(s). " +
+                        "Switch to '${nextTpl.displayLabel}' while keeping your existing annotations, or start a fresh blank plot?"
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    applyTemplateChange(nextMode, nextTpl, resetAnnotations = false)
+                    pendingTemplateChange = null
+                }) { Text("Keep Annotations") }
+            },
+            dismissButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton(onClick = {
+                        applyTemplateChange(nextMode, nextTpl, resetAnnotations = true)
+                        pendingTemplateChange = null
+                    }) { Text("Start Fresh") }
+                    TextButton(onClick = { pendingTemplateChange = null }) { Text("Cancel") }
+                }
+            },
         )
     }
 
@@ -683,20 +883,20 @@ private fun PlotterHeaderCard(
     cutAudit: CutLibraryPlottingAudit,
     onModeChange: (PlotterMode) -> Unit,
     onOpenTemplatePicker: () -> Unit,
+    onSetPersonalDefault: () -> Unit,
+    onResetFactoryDefaults: () -> Unit,
 ) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("Gemstone & Diamond Inclusion Plotter", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        "Unified offline Crown & Pavilion plotting — Red internal · Green external · Red+Green surface-reaching",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
+            Column {
+                Text("Gemstone & Diamond Inclusion Plotter", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    "Red internal · Green external · Red+Green surface-reaching",
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 PlotterMode.entries.forEach { m ->
@@ -707,31 +907,37 @@ private fun PlotterHeaderCard(
                     )
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+            // MA-001: Complete multiline selected template display (never truncated!)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    "Selected Template: ${template.displayLabel}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    when {
+                        template.isCombinedSingleArtwork -> "Combined Single Artwork (Crown & Pavilion in one diagram)"
+                        template.isVerifiedPair -> "Paired Crown & Pavilion (2 Matched Vector Files · Independent Coordinates)"
+                        template.source == PlotTemplateSource.BuiltIn -> "Built-In Public Template (Crown & Pavilion)"
+                        template.source == PlotTemplateSource.UserCustomImage -> "Custom Local Imported Diagram"
+                        else -> "Single-View Archive Vector"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        "Template: ${template.displayLabel}",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        if (cutAudit.compatibleCount > 0) {
-                            "${cutAudit.compatibleCount} archive templates (${cutAudit.verifiedPairs.size} C+P pairs) + 14 public"
-                        } else {
-                            "14 public templates + custom local import"
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
                 FilledTonalButton(onClick = onOpenTemplatePicker) {
-                    Text("Templates")
+                    Text(if (cutAudit.compatibleCount > 0) "Browse Templates (${cutAudit.compatibleCount})" else "Browse Templates")
+                }
+                OutlinedButton(onClick = onSetPersonalDefault) {
+                    Text("Set as ${mode.label} Default")
+                }
+                TextButton(onClick = onResetFactoryDefaults) {
+                    Text("Reset Defaults")
                 }
             }
         }
@@ -741,6 +947,9 @@ private fun PlotterHeaderCard(
 @Composable
 private fun PlotterToolbarCard(
     activeView: PlotViewSide,
+    dualViewMode: Boolean,
+    supportsDualView: Boolean,
+    isCombinedSingleArtwork: Boolean,
     crownCount: Int,
     pavilionCount: Int,
     toolMode: PlotToolMode,
@@ -749,6 +958,7 @@ private fun PlotterToolbarCard(
     canRedo: Boolean,
     zoom: Float,
     onViewChange: (PlotViewSide) -> Unit,
+    onEnableDualView: () -> Unit,
     onToolModeChange: (PlotToolMode) -> Unit,
     onToggleGrid: () -> Unit,
     onUndo: () -> Unit,
@@ -761,19 +971,35 @@ private fun PlotterToolbarCard(
 ) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = activeView == PlotViewSide.Crown,
-                    onClick = { onViewChange(PlotViewSide.Crown) },
-                    label = { Text("Crown ($crownCount)") },
-                    modifier = Modifier.weight(1f),
+            if (isCombinedSingleArtwork) {
+                Text(
+                    "Combined View Diagram (Crown & Pavilion shown together · ${crownCount + pavilionCount} mark(s))",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
                 )
-                FilterChip(
-                    selected = activeView == PlotViewSide.Pavilion,
-                    onClick = { onViewChange(PlotViewSide.Pavilion) },
-                    label = { Text("Pavilion ($pavilionCount)") },
-                    modifier = Modifier.weight(1f),
-                )
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (supportsDualView) {
+                        FilterChip(
+                            selected = dualViewMode,
+                            onClick = onEnableDualView,
+                            label = { Text("Both (${crownCount + pavilionCount})", maxLines = 1) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    FilterChip(
+                        selected = !dualViewMode && activeView == PlotViewSide.Crown,
+                        onClick = { onViewChange(PlotViewSide.Crown) },
+                        label = { Text("Crown ($crownCount)", maxLines = 1) },
+                        modifier = Modifier.weight(1f),
+                    )
+                    FilterChip(
+                        selected = !dualViewMode && activeView == PlotViewSide.Pavilion,
+                        onClick = { onViewChange(PlotViewSide.Pavilion) },
+                        label = { Text("Pavilion ($pavilionCount)", maxLines = 1) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),

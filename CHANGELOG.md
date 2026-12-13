@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.0 Official Release Candidate · Build 46
+
+- **MA-001 — Inclusion Plotter Overhaul (`InclusionPlotterEngine/Store/Screen.kt`, `PlotterTemplatePicker.kt`):**
+  - Verified factory defaults: Diamond opens with paired Crown + Pavilion `Round Brilliant — Table 57% · Culet: None (Pointed)` (**never Large Culet**); Colored Gemstone opens with paired `Cushion Brilliant` (Standard Edition falls back to authorized Built-In vectors).
+  - Fixed multi-path pairing (`446` verified strict 1-to-1 Crown+Pavilion pairs cleanly separated from Combined cuts), added Dual Side-by-Side (`Both | Crown | Pavilion`) canvas with independent normalized coordinates, 10-category browser order, Shape/Culet/Table filters, Detailed/Compact/Grid layouts, Full-Screen Preview, annotation-preserving mode/template confirmation, and persistent Personal Defaults per mode.
+- **MA-002 — Precious Metal Market Price References (`PreciousMetalPriceRef.kt`, `JewelerFormCalculators.kt`):**
+  - Added Kitco external browser links (`Au`, `Ag`, `Pt`, `Pd`), optional validated HTTPS custom URL, explicit Paste/Copy, shared USD/troy oz storage with timestamps/tags, exact `/g`, `/dwt`, `/gr`, `/kg` conversions, and calculation-local overrides across all 6 metal price calculators (zero scraping).
+- **MA-003 — Manual & Opt-In Application Update Checker (`AppUpdateChecker.kt`, `AndroidManifest.xml`, `MainActivity.kt`):**
+  - Added Settings **Application Updates** querying official GitHub Releases metadata only on manual tap or opt-in schedule (Automatic check **OFF by default**), with SemVer anti-downgrade, strict exclusion of Private/Scientific assets publicly, SHA-256 display, and offline resilience.
+- **MA-004 — Font Customization & Accessibility (`FontAccessibility.kt`, `AtlasPreferences.kt`, `MainActivity.kt`):**
+  - Added Settings **Font & Accessibility** with 85%–150% font scale (2.0× combined safety cap), 4 font families, 3 weights, 3 spacings, WCAG 2.1 AAA High Contrast & ink presets, Live Scientific Preview, and Reset.
+- **MA-008 — Professional Diamond Price Calculator (`DiamondPriceCalculatorEngine.kt`, `DiamondPriceStore.kt`, `DiamondPriceCalculatorScreen.kt`):**
+  - Added exact `BigDecimal` (`DECIMAL128`) bidirectional Discount/Net/Total calculator, 19 shapes, D–Z colors, FL–I3 clarities (`FL→IF` optional toggle, `SI3` commercial note), exact carat bracket lookup, Price Matrix (Full USD / Hundreds), `M+/MR/MC` Memory, SAF CSV + Modern JSON validation with 100× protection, hardware-backed `AndroidKeyStore` AES-256-GCM credential store, fictional synthetic demo fixtures, and required Rapaport disclosure (zero real Rapaport data bundled; live API sync disabled pending subscriber verification).
+- **MA-007 — UI Source-Citation Cleanup:** Removed optional visible `(i)` bibliographic popups, `Chart/Row` tags, inline `Source:` lines, Help `References:`, and mineral bibliography clutter from ordinary UI while preserving internal metadata and legally required copyright, Apache 2.0, NHMLA, Kitco, and Rapaport notices.
+- **MA-006 — Stabilization & Verification:** Fixed impossible calendar dates in Birthstone Finder (`April 31`, `Feb 30` rejected; `Feb 29` valid), stabilized `android_dictionary_acceptance.py` against IME Back pops on `HPHT`, added `V100ReleaseFeaturesTest.kt` (`223/223` automated tests passing, `0` Lint errors), updated registries (`88` features, `99` help entries, `18` verified Practical Examples, `117` manual test cases), and authored `docs/RELEASE_1.0.0.md`.
+
 ## v1.0.0-rc4 Birthstones, Anniversaries & Gemstone Traditions · Build 45
 
 - **Birthstones, Anniversaries & Gemstone Traditions (`BirthstonesTraditionsEngine/Store/Screen.kt`, `build_birthstones_traditions_dataset.py`):**

@@ -35,6 +35,7 @@ internal data class AtlasPreferences(
     val whatsNewEnabled: Boolean = true,
     val seenFeatureHints: Set<String> = emptySet(),
     val lastWhatsNewVersionCode: Int = 0,
+    val typographyConfig: AccessibilityTypographyConfig = AccessibilityTypographyConfig.DEFAULT,
 ) {
     fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
         if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
@@ -98,6 +99,13 @@ internal class PreferencesRepository(context: Context) {
         whatsNewEnabled = storage.getBoolean("whats_new_enabled", true),
         seenFeatureHints = readArray("seen_feature_hints") { a, i -> a.optString(i).takeIf(String::isNotBlank) }.toSet(),
         lastWhatsNewVersionCode = storage.getInt("last_whats_new_version_code", 0),
+        typographyConfig = AccessibilityTypographyConfig(
+            fontScale = storage.getFloat("a11y_font_scale", 1.0f),
+            fontFamily = AtlasFontFamily.entries.firstOrNull { it.name == storage.getString("a11y_font_family", null) } ?: AtlasFontFamily.Default,
+            fontWeight = AtlasFontWeightPref.entries.firstOrNull { it.name == storage.getString("a11y_font_weight", null) } ?: AtlasFontWeightPref.Regular,
+            spacing = AtlasTextSpacing.entries.firstOrNull { it.name == storage.getString("a11y_text_spacing", null) } ?: AtlasTextSpacing.Standard,
+            contrast = AtlasTextContrastPref.entries.firstOrNull { it.name == storage.getString("a11y_text_contrast", null) } ?: AtlasTextContrastPref.Standard,
+        ).clamped(),
     ))
     val state = mutable.asStateFlow()
 
@@ -131,6 +139,14 @@ internal class PreferencesRepository(context: Context) {
             }
             if (updated.welcomeCompleted != mutable.value.welcomeCompleted) {
                 putBoolean("welcome_completed", updated.welcomeCompleted)
+            }
+            if (updated.typographyConfig != mutable.value.typographyConfig) {
+                val tc = updated.typographyConfig.clamped()
+                putFloat("a11y_font_scale", tc.fontScale)
+                putString("a11y_font_family", tc.fontFamily.name)
+                putString("a11y_font_weight", tc.fontWeight.name)
+                putString("a11y_text_spacing", tc.spacing.name)
+                putString("a11y_text_contrast", tc.contrast.name)
             }
         }
         mutable.value = updated

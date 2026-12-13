@@ -20,6 +20,7 @@ internal object InclusionPlotterStore {
     private const val KEY_MIGRATED_V082 = "migrated_v082_plots"
     private const val KEY_FAV_TEMPLATES = "favorite_template_ids"
     private const val KEY_RECENT_TEMPLATES = "recent_template_ids"
+    private const val KEY_PERSONAL_DEFAULT_PREFIX = "personal_default_tpl_"
     private const val CUSTOM_TEMPLATE_DIR = "custom_plot_templates"
 
     fun loadSavedPlots(context: Context): List<UnifiedInclusionPlot> {
@@ -164,6 +165,58 @@ internal object InclusionPlotterStore {
         return runCatching { BitmapFactory.decodeFile(file.absolutePath) }.getOrNull()
     }
 
+    fun listCustomDiagramFiles(context: Context): List<String> {
+        val dir = File(context.filesDir, CUSTOM_TEMPLATE_DIR)
+        if (!dir.isDirectory) return emptyList()
+        return dir.listFiles()
+            ?.filter { it.isFile }
+            ?.sortedByDescending { it.lastModified() }
+            ?.map { it.name }
+            ?: emptyList()
+    }
+
+    // ── Personal Default Templates per Mode (MA-001) ────────────────────────
+
+    fun loadPersonalDefault(context: Context, mode: PlotterMode): PlotTemplateSelection? {
+        val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_PERSONAL_DEFAULT_PREFIX + mode.key, null) ?: return null
+        return runCatching {
+            val tplObj = JSONObject(raw)
+            PlotTemplateSelection(
+                source = PlotTemplateSource.fromKey(tplObj.optString("source")),
+                builtInId = tplObj.optString("builtInId", "round_brilliant"),
+                crownCutId = tplObj.optString("crownCutId").takeIf { it.isNotBlank() && it != "null" },
+                pavilionCutId = tplObj.optString("pavilionCutId").takeIf { it.isNotBlank() && it != "null" },
+                displayLabel = tplObj.optString("displayLabel", "Round Brilliant"),
+                customImageFilename = tplObj.optString("customImageFilename").takeIf { it.isNotBlank() && it != "null" },
+                isVerifiedPair = tplObj.optBoolean("isVerifiedPair", false),
+                isCombinedSingleArtwork = tplObj.optBoolean("isCombinedSingleArtwork", false),
+            )
+        }.getOrNull()
+    }
+
+    fun savePersonalDefault(context: Context, mode: PlotterMode, selection: PlotTemplateSelection) {
+        val tpl = JSONObject().apply {
+            put("source", selection.source.key)
+            put("builtInId", selection.builtInId)
+            put("crownCutId", selection.crownCutId ?: JSONObject.NULL)
+            put("pavilionCutId", selection.pavilionCutId ?: JSONObject.NULL)
+            put("displayLabel", selection.displayLabel)
+            put("customImageFilename", selection.customImageFilename ?: JSONObject.NULL)
+            put("isVerifiedPair", selection.isVerifiedPair)
+            put("isCombinedSingleArtwork", selection.isCombinedSingleArtwork)
+        }
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_PERSONAL_DEFAULT_PREFIX + mode.key, tpl.toString())
+            .apply()
+    }
+
+    fun clearPersonalDefaults(context: Context) {
+        val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        PlotterMode.entries.forEach { editor.remove(KEY_PERSONAL_DEFAULT_PREFIX + it.key) }
+        editor.apply()
+    }
+
     // ── Pure JSON Serialization / Deserialization (Testable in JVM!) ────────
 
     internal fun serializePlotsJson(plots: List<UnifiedInclusionPlot>): String {
@@ -209,6 +262,7 @@ internal object InclusionPlotterStore {
                 put("displayLabel", p.template.displayLabel)
                 put("customImageFilename", p.template.customImageFilename ?: JSONObject.NULL)
                 put("isVerifiedPair", p.template.isVerifiedPair)
+                put("isCombinedSingleArtwork", p.template.isCombinedSingleArtwork)
             }
             val m = p.metadata
             val meta = JSONObject().apply {
@@ -259,6 +313,7 @@ internal object InclusionPlotterStore {
                     displayLabel = tplObj.optString("displayLabel", "Round Brilliant"),
                     customImageFilename = tplObj.optString("customImageFilename").takeIf { it.isNotBlank() && it != "null" },
                     isVerifiedPair = tplObj.optBoolean("isVerifiedPair", false),
+                    isCombinedSingleArtwork = tplObj.optBoolean("isCombinedSingleArtwork", false),
                 )
             } else {
                 PlotTemplateSelection()

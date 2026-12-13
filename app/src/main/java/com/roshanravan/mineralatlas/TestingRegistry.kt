@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 45
+    const val CURRENT_BUILD = 46
 
     private fun tc(
         id: String,
@@ -813,6 +813,43 @@ internal object TestingRegistry {
             listOf("Open Jewelry Design Atlas → Vintage & Estate tab and confirm English-only content and zero language selectors.", "Inspect Colored Stone Clarity, Inclusion Plotter, Examination Workbench PDF, Beta Feedback, and About screens."),
             "All screens use clean professional English with zero internal development notices while preserving scientific limitations and source attribution.",
             "English-Only Standardization directive", "Zero non-English UI or internal dev jargon", "Authentic international historical hallmark symbols in History Atlas retained where appropriate", TestPriority.P0, 44, 44, "JewelryDesignAtlas", "subtool:presentation"),
+        // ── v1.0.0 (Build 46) Final Release Acceptance Cases (6 cases) ──
+        tc("TC-PLT-10", "Inclusion Plotter verified defaults, Dual C+P view & template filters (MA-001)", TestCategory.InclusionPlotter, "Gemology", "lab.inclusion_plotter", "Gemology → Gemstone & Diamond Inclusion Plotter",
+            "Verify Diamond defaults to Round Brilliant (57% Table, None/Pointed Culet — never Large Culet), Colored Stone defaults to Cushion Brilliant, Dual C+P view places independent coordinates, and Set as Default persists.",
+            "Switch Diamond/Colored mode, browse archive cuts, filter by Culet/Table, place marks on Both views", "Diamond: Round Brilliant 57% None Culet; Colored: Cushion Brilliant",
+            listOf("Open Inclusion Plotter in Diamond mode and confirm default template is Round Brilliant with None/Pointed culet (NOT Large Culet).", "Switch to Dual Side-by-Side (Both) view and place a Feather on Crown and Cavity on Pavilion.", "Open Template Browser, test Sort, Culet/Table filters, Full-Screen Preview, and Set as Default."),
+            "Correct verified defaults load automatically; annotations stay strictly isolated between Crown and Pavilion; personal default persists across relaunch.",
+            "MA-001 verified cut-archive pairing (446 pairs)", "Zero Large-Culet default; accurate normalized dual coordinates", "Private archive cuts require Private edition; Standard uses authorized Built-In vectors", TestPriority.P0, 46, 46, "InclusionPlotter"),
+        tc("TC-MTL-14", "Precious Metal Market Price Reference bar & unit conversions (MA-002)", TestCategory.JewelryMetalsCalcs, "Jewelry", "lab.precious_metals", "Jewelry → Precious Metals Lab → Precious Metal Value Calculator",
+            "Verify Kitco external browser link, Paste/Copy, USD/troy oz shared manual reference persistence, and accurate /g, /dwt, /gr, /kg conversions across all 6 price calculators.",
+            "Gold $2,650.00 / troy oz saved as shared manual reference", "1 ozt = 31.1034768 g → $85.20/g",
+            listOf("Open Precious Metal Value Calculator and tap 'Check Live Price (Kitco)' to verify external browser launch.", "Enter 2650.00 USD/ozt, tap Save Shared Price, and switch to Scrap & Parcel Calculator.", "Verify $2,650.00/ozt is pre-filled with 'Manual Entry · Not a Live Quote' label and $85.20/g conversion."),
+            "External link opens browser cleanly; shared price persists offline and converts accurately across all 6 calculators without overwriting during local override.",
+            "1 troy oz = 31.1034768 g exact definition", "Exact conversion + zero scraping/network dependency", "Manual entry only; never claims live quote", TestPriority.P0, 46, 46, "PreciousMetalsLab"),
+        tc("TC-DIA-12", "Professional Diamond Price Calculator exact BigDecimal math, Matrix & CSV import (MA-008)", TestCategory.DiamondLabs, "Gemology", "calc.diamond_price_calculator", "Gemology → Diamond Price Calculator",
+            "Verify bidirectional Discount/Net/Total math, exact carat bracket lookup (0.99 vs 1.00), Price Matrix Full/Hundreds toggle, Memory M+/MR/MC, and SAF CSV import with 100× protection.",
+            "1.50 ct F VS1 Round @ $10,000/ct fictional demo, -25%", "Benchmark $15,000 · Net $7,500/ct · Net Total $11,250",
+            listOf("Open Diamond Price Calculator and load Fictional Demo Price List.", "Enter 1.50 ct F VS1 Round and -25% discount; verify $15,000 / $7,500/ct / $11,250.", "Edit Net Total to 12000 and verify Net $/ct = 8000 and Discount = -20%.", "Check Price Matrix Full/Hundreds toggle, save to M+, and inspect Setup & Settings disclosure."),
+            "Exact BigDecimal math with zero rounding drift; exact bracket boundaries without 0.99→1.00 rounding; clear fictional demo badge and Rapaport attribution.",
+            "Exact BigDecimal DECIMAL128 commercial pricing math", "All 8 acceptance cases match exactly; zero bundled Rapaport data", "Requires user-supplied CSV or Manual Entry; live API sync disabled pending subscriber verification", TestPriority.P0, 46, 46, "DiamondPriceCalculator"),
+        tc("TC-UX-12", "Font Customization, High Contrast & Live Scientific Preview (MA-004)", TestCategory.BackupPrivacyCommunityUx, "Settings", "guide.settings_themes", "Settings → Font & Accessibility",
+            "Verify Font Scale (85%–150%), Font Family (System/Sans/Serif/Mono), Boldness, High Contrast, ink presets, and Reset update typography cleanly with zero overlap.",
+            "130% scale + Serif + High Contrast, then Reset", "Inspect preview card, Weight Estimator & Dictionary",
+            listOf("Open Settings → Font & Accessibility.", "Change Font Scale to 130%, switch to Serif and High Contrast; observe Live Scientific Preview.", "Navigate to Calculators and Dictionary, then return and tap Reset to Default."),
+            "Readable typography across light/dark/AMOLED themes without runaway double-scaling or clipped buttons; Reset restores defaults immediately.",
+            "WCAG 2.1 AA/AAA contrast + capped relative font scaling", "Legible at 130%+ with zero layout breakage", "Combined with OS font scale capped at 2.0× for safety", TestPriority.P1, 46, 46),
+        tc("TC-UX-13", "Manual & Opt-In Application Update Checker & offline safety (MA-003)", TestCategory.BackupPrivacyCommunityUx, "Settings", "guide.settings_themes", "Settings → Application Updates",
+            "Verify Automatic Update Checks default to OFF, Check Now handles offline mode gracefully, and Private assets are excluded from public update metadata.",
+            "Airplane Mode ON → tap Check Now; toggle frequency to Weekly", "Defaults OFF; clean offline notice",
+            listOf("Open Settings → Application Updates and verify Automatic Check defaults to Off.", "Enable Airplane Mode and tap 'Check for Updates Now' — verify clean offline message and zero crash.", "Verify Core Scientific Offline status remains 100% functional."),
+            "Defaults OFF; zero background network requests when disabled; graceful offline handling; manual download opens official GitHub Releases in browser.",
+            "Semantic version comparison + HTTPS-only GitHub Releases metadata", "Zero crash offline; no auto-download or silent install", "Automatic checks require explicit user opt-in", TestPriority.P0, 46, 46),
+        tc("TC-UX-14", "Clean Ordinary UI without Source/Citation Clutter & Birthstone Date Validation (MA-006/MA-007)", TestCategory.BackupPrivacyCommunityUx, "Gemology", "ref.birthstones_traditions", "Gem Property Atlas, Precious Metals Lab, Dictionary & Birthstones",
+            "Verify ordinary UI screens hide optional bibliographic (i) icons, Chart/Row numbers, and raw Source lines, while Birthstone Finder rejects April 31 and accepts Feb 29.",
+            "Inspect Gem Property Atlas, Metals Lab result, Contextual Help; enter April 31 & Feb 29 in Birthstone Finder", "April 31 → error; Feb 29 → valid Pisces",
+            listOf("Open Gem Property Atlas, Precious Metals Lab result, and Contextual Help — confirm zero visible (i) source popups or 'Source:' / 'Chart A · Row' clutter.", "Open Birthstones → select April and enter day 31 — verify error message appears.", "Select February and enter day 29 — verify accepted cleanly as leap-year birthday."),
+            "Ordinary UI stays crisp and uncluttered while legal attributions remain in About; impossible calendar dates show clear validation error while Feb 29 works.",
+            "MA-007 UI decluttering + calendar day validation", "Zero citation clutter in ordinary UI; April 31 rejected & Feb 29 valid", "Legal copyright/Apache 2.0/NHMLA/Kitco/Rapaport notices intentionally preserved in About", TestPriority.P0, 46, 46, "BirthstonesTraditions"),
     )
 
     val byId: Map<String, ManualTestCase> = allCases.associateBy(ManualTestCase::id)

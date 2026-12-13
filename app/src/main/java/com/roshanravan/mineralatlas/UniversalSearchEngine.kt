@@ -524,7 +524,7 @@ internal object FeatureRegistry {
             id = "ref.gem_atlas",
             displayName = "Gem Property Atlas",
             alternativeNames = listOf("GIA Charts A & B", "Gemstone Property Table"),
-            description = "Searchable GIA Charts A & B property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
+            description = "Searchable gemstone property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
             keywords = listOf("gem property atlas", "gia chart", "chart a", "chart b", "property table", "gemstone constants"),
             synonyms = listOf("gemstone chart", "gemology table", "optical constants"),
             abbreviations = listOf("GIA", "RI", "SG"),
@@ -1287,6 +1287,20 @@ internal object FeatureRegistry {
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
         RegisteredFeature(
+            id = "calc.diamond_price_calculator",
+            displayName = "Diamond Price Calculator",
+            alternativeNames = listOf("Rap Price Calculator", "Diamond Carat Price Calculator", "Bidirectional Diamond Pricing", "Diamond Price Matrix"),
+            description = "Exact-decimal bidirectional diamond price calculator (discount %, net $/ct, net total), quick presets, authorized CSV import, price matrix & memory",
+            keywords = listOf("diamond price", "rapaport", "rap", "rapnet", "price per carat", "discount", "back of rap", "diamond pricing", "price matrix", "net total"),
+            synonyms = listOf("calculate diamond price", "diamond discount calculator", "rap price list", "net price per carat"),
+            abbreviations = listOf("Rap", "ct", "USD/ct"),
+            professionalTerms = listOf("bidirectional pricing", "Round benchmark", "Pear benchmark", "weight bracket", "authorized CSV import"),
+            category = FeatureCategory.CALCULATOR,
+            destination = UniversalDestination.Tool("DiamondPriceCalculator"),
+            relatedFeatureIds = listOf("lab.diamond_grading", "lab.fancy_diamond", "calc.weight_estimator"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
             id = "ref.birthstones_traditions",
             displayName = "Birthstones, Anniversaries & Gemstone Traditions",
             alternativeNames = listOf("Birthstone Guide", "Gemstone Folklore & Symbolism", "Zodiac & Navaratna Gems", "Seasonal & Planetary Gems"),
@@ -1983,6 +1997,21 @@ internal object UniversalSearchEngine {
                 score = 136,
                 reason = "Gemstone care & durability advisor",
                 destination = UniversalDestination.Tool("GemstoneEncyclopedia", subtoolId = "subtool:care"),
+            )
+        }
+
+        // Diamond Price Calculator intents (MA-008)
+        if (listOf("diamond price", "rapaport", "rap price", "back of rap", "discount off rap", "price matrix", "price per carat", "diamond discount").any { norm.contains(it) }) {
+            val sub = when {
+                norm.contains("matrix") -> "subtool:matrix"
+                norm.contains("memory") -> "subtool:memory"
+                norm.contains("import") || norm.contains("csv") -> "subtool:setup"
+                else -> null
+            }
+            out["calc.diamond_price_calculator"] = IntentHit(
+                score = 154,
+                reason = "Diamond Price Calculator intent",
+                destination = UniversalDestination.Tool("DiamondPriceCalculator", subtoolId = sub, prefillQuery = rawTrimmed),
             )
         }
 

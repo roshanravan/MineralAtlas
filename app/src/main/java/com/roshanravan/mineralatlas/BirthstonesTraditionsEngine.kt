@@ -229,12 +229,43 @@ internal object BirthstonesTraditionsEngine {
     }
 
     /**
-     * Resolves Western tropical zodiac sign from calendar (month 1..12, day 1..31).
+     * Maximum valid calendar day for a month without a specific year.
+     * February allows 29 so leap-year birthdays (Feb 29) remain valid.
+     */
+    fun maxDaysInMonth(month: Int): Int = when (month) {
+        2 -> 29
+        4, 6, 9, 11 -> 30
+        in 1..12 -> 31
+        else -> 31
+    }
+
+    /**
+     * Validates an optional user-entered calendar day for [month] (1..12).
+     * Returns null when valid (or blank/null), or a human-readable validation error
+     * for impossible dates such as April 31, June 31, or February 30.
+     */
+    fun validateMonthDay(month: Int, day: Int?): String? {
+        if (day == null) return null
+        val maxDay = maxDaysInMonth(month)
+        val monthName = listOf(
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December",
+        ).getOrElse((month - 1).coerceIn(0, 11)) { "This month" }
+        return when {
+            day < 1 -> "Enter a calendar day starting at 1."
+            day > maxDay && month == 2 -> "$monthName has up to 29 days (enter 1–29; Feb 29 is valid for leap-year birthdays)."
+            day > maxDay -> "$monthName has $maxDay days (enter 1–$maxDay)."
+            else -> null
+        }
+    }
+
+    /**
+     * Resolves Western tropical zodiac sign from calendar (month 1..12, day 1..maxDaysInMonth(month)).
      * Presented strictly as a cultural/historical calendar reference.
      */
     fun resolveZodiacSignName(month: Int, day: Int): String {
         val m = month.coerceIn(1, 12)
-        val d = day.coerceIn(1, 31)
+        val d = day.coerceIn(1, maxDaysInMonth(m))
         return when (m) {
             1 -> if (d <= 19) "Capricorn" else "Aquarius"
             2 -> if (d <= 18) "Aquarius" else "Pisces"
@@ -256,6 +287,7 @@ internal object BirthstonesTraditionsEngine {
         month: Int,
         day: Int,
     ): ZodiacGemEntry? {
+        if (validateMonthDay(month, day) != null) return null
         val signName = resolveZodiacSignName(month, day)
         return dataset.zodiacGems.firstOrNull { it.sign.equals(signName, ignoreCase = true) }
     }

@@ -100,7 +100,6 @@ internal data class JewelerCalcResult(
         appendLine("Formula: $formulaUsed")
         if (assumptions.isNotEmpty()) appendLine("Assumptions: ${assumptions.joinToString("; ")}")
         if (limitations.isNotEmpty()) appendLine("Limitations: ${limitations.joinToString("; ")}")
-        appendLine("Source: $sourceRef")
     }.trim()
 }
 

@@ -225,56 +225,17 @@ internal fun DictionaryCitation.toReferenceDetail(): SourceReferenceDetail {
 }
 
 /**
- * Shared unobtrusive contextual information icon for scientific provenance.
- * Displays ONLY a small info icon in normal application interfaces (no visible source titles,
- * publication names, filenames, or page numbers). Tapping opens a compact offline bibliographic
- * dialog preserving complete internal provenance.
+ * MA-007: Ordinary application interfaces do not display visible scientific source badges,
+ * bibliographic popups, or citation icons. Complete source provenance remains preserved
+ * internally in structured repository metadata and documentation.
  */
 @Composable
 internal fun ContextualSourceInfoIcon(
-    references: List<SourceReferenceDetail>,
-    modifier: Modifier = Modifier,
-    contentDescription: String = "Scientific reference details",
+    @Suppress("UNUSED_PARAMETER") references: List<SourceReferenceDetail>,
+    @Suppress("UNUSED_PARAMETER") modifier: Modifier = Modifier,
+    @Suppress("UNUSED_PARAMETER") contentDescription: String = "Scientific reference details",
 ) {
-    val distinct = remember(references) {
-        references.filter { it.title.isNotBlank() }.distinctBy {
-            "${it.title}|${it.authorOrInstitution}|${it.edition}|${it.year}|${it.pageOrChart}|${it.sourceId}|${it.technicalFilename}|${it.artworkId}"
-        }
-    }
-    if (distinct.isEmpty()) return
-    var showDialog by remember { mutableStateOf(false) }
-
-    IconButton(
-        onClick = { showDialog = true },
-        modifier = modifier.size(36.dp),
-    ) {
-        Icon(
-            imageVector = Icons.Outlined.Info,
-            contentDescription = contentDescription,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(18.dp),
-        )
-    }
-
-    if (showDialog) {
-        val uniqueCount = distinct.map { it.title }.distinct().size
-        AlertDialog(
-            onDismissRequest = { showDialog = false },
-            title = { Text(if (uniqueCount > 1) "Reference Information ($uniqueCount)" else "Reference Information") },
-            text = {
-                Column(
-                    Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    distinct.forEachIndexed { idx, ref ->
-                        if (idx > 0) HorizontalDivider()
-                        SourceReferenceBlock(ref)
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { showDialog = false }) { Text("Close") } },
-        )
-    }
+    // Intentionally silent in ordinary UI per MA-007.
 }
 
 /**

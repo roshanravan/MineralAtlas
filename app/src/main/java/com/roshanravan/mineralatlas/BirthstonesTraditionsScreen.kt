@@ -509,9 +509,15 @@ private fun BirthstoneFinderTab(
         BirthstonesTraditionsEngine.findBirthstoneByMonth(dataset, selectedMonth)
             ?: dataset.monthBirthstones.firstOrNull()
     }
-    val dayInt = selectedDayText.toIntOrNull()?.coerceIn(1, 31) ?: 15
-    val matchedZodiac = remember(dataset, selectedMonth, dayInt) {
-        BirthstonesTraditionsEngine.findZodiacByDate(dataset, selectedMonth, dayInt)
+    val maxDayForMonth = BirthstonesTraditionsEngine.maxDaysInMonth(selectedMonth)
+    val parsedDay = selectedDayText.toIntOrNull()
+    val dayValidationError = remember(selectedMonth, selectedDayText) {
+        if (selectedDayText.isBlank()) null else BirthstonesTraditionsEngine.validateMonthDay(selectedMonth, parsedDay)
+    }
+    val dayInt = (parsedDay ?: 15).coerceIn(1, maxDayForMonth)
+    val matchedZodiac = remember(dataset, selectedMonth, parsedDay, dayValidationError) {
+        if (dayValidationError != null) null
+        else BirthstonesTraditionsEngine.findZodiacByDate(dataset, selectedMonth, parsedDay ?: 15)
     }
     val matchedSeason = remember(dataset, selectedMonth) {
         BirthstonesTraditionsEngine.findSeasonByMonth(dataset, selectedMonth)
@@ -559,10 +565,11 @@ private fun BirthstoneFinderTab(
                         OutlinedTextField(
                             value = selectedDayText,
                             onValueChange = onDayTextChange,
-                            label = { Text("Birth Day (1–31)") },
+                            label = { Text("Birth Day (1–$maxDayForMonth)") },
+                            isError = dayValidationError != null,
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            modifier = Modifier.width(140.dp),
+                            modifier = Modifier.width(156.dp),
                         )
                         Column(Modifier.weight(1f)) {
                             Text("Day of Week (Optional Folklore)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -576,6 +583,13 @@ private fun BirthstoneFinderTab(
                                 }
                             }
                         }
+                    }
+                    dayValidationError?.let { err ->
+                        Text(
+                            err,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
                     }
                 }
             }

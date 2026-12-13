@@ -225,17 +225,6 @@ private fun ClarityTypesTabContent(
                 }
             }
         }
-
-        item {
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Scientific Sources & Methodology", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    dataset.sources.forEach { s ->
-                        Text("• ${s.title} — ${s.author} (${s.year})", style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-        }
     }
 }
 

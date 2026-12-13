@@ -200,9 +200,11 @@ internal fun GemPropertyAtlas(repository: ScienceRepository, onProfile: (Long) -
                     modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(material.name, style = MaterialTheme.typography.titleMedium)
-                        Text(listOfNotNull("Chart ${material.chart} · Row ${material.row}",
+                        Text(listOfNotNull(
                             material.numbers[AtlasNumber.RI]?.let { "RI ${it.display()}" },
-                            material.numbers[AtlasNumber.SG]?.let { "SG ${it.display()}" }).joinToString("  ·  "),
+                            material.numbers[AtlasNumber.SG]?.let { "SG ${it.display()}" },
+                            material.terms[AtlasTerm.Character]?.firstOrNull(),
+                        ).joinToString("  ·  ").ifBlank { "Tap to inspect optical & physical properties" },
                             style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -250,9 +252,7 @@ private fun AtlasDetails(material: AtlasMaterial, source: String, repository: Sc
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         HorizontalDivider()
         DictionaryLink(material.name)
-        Text("Chart ${material.chart} · Entry ${material.row}", style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (material.aliases.isNotEmpty()) Text("Chart search names · ${material.aliases.joinToString()}")
+        if (material.aliases.isNotEmpty()) Text("Also listed as · ${material.aliases.joinToString()}")
         material.numbers.forEach { (property, range) -> Text("${property.label}  ${range.display()}") }
         material.terms.forEach { (property, terms) -> Text("${property.label}  ${terms.joinToString()}") }
         material.details.forEach { (property, detail) -> Text("$property  $detail", style = MaterialTheme.typography.bodySmall) }

@@ -332,7 +332,6 @@ internal fun JewelerResultPanel(
             result.limitations.forEach { l ->
                 Text("⚠ Limitation: $l", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
-            Text("Source: ${result.sourceRef}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { onSave(result) }) { Text("Save to History") }
                 CopyValue(value = result.toCopyText(), label = "Copy Result")

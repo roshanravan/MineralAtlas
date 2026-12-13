@@ -1,15 +1,15 @@
 {
   "schema": "mineralatlas-help-coverage-v1",
-  "version": "1.0.0-rc4",
-  "buildCode": 45,
+  "version": "1.0.0",
+  "buildCode": 46,
   "summary": {
-    "totalRegisteredFeatures": 87,
-    "directlyCoveredFeatures": 87,
+    "totalRegisteredFeatures": 88,
+    "directlyCoveredFeatures": 88,
     "coveragePercent": 100.0,
     "missingFeatureIds": [],
-    "totalHelpEntries": 98,
+    "totalHelpEntries": 99,
     "totalHelpCategories": 22,
-    "totalPracticalExamples": 17
+    "totalPracticalExamples": 18
   },
   "categories": [
     {
@@ -225,6 +225,12 @@
       "title": "20th Wedding Anniversary: Emerald & Platinum Specification",
       "domain": "Wedding Anniversary & Precious Metals",
       "featureId": "tool.anniversary_finder"
+    },
+    {
+      "id": "ex.diamond_price_150_f_vs1",
+      "title": "Bidirectional Diamond Price Calculation [FICTIONAL DEMO]",
+      "domain": "Diamond Pricing & Commercial Math",
+      "featureId": "calc.diamond_price_calculator"
     }
   ],
   "entries": [
@@ -692,6 +698,11 @@
       "featureId": "pub.mind_maps",
       "title": "Educational Mind Maps Catalog",
       "category": "KnowledgeMaps"
+    },
+    {
+      "featureId": "calc.diamond_price_calculator",
+      "title": "Diamond Price Calculator",
+      "category": "DiamondLabs"
     },
     {
       "featureId": "ref.birthstones_traditions",
