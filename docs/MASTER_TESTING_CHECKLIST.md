@@ -103,7 +103,7 @@
 | `TC-DIA-07` | P0 | Gemology | Natural vs. HPHT/CVD LGD Screening Disposition Workflow | Disposition = Refer (Natural IIa / HPHT / CVD) | Correctly outputs Refer disposition noting natural Type IIa diamonds also test UV-transparent. |
 | `TC-DIA-08` | P0 | Gemology | Diamond Shapes & Cuts Library & 'Use as Plotting Template' handoff | Tap 'Use as Plotting Template' | Launches Unified Inclusion Plotter pre-loaded with that exact cut template (2,270 compatible cuts in Private Edition). |
 | `TC-DIA-12` | P0 | Gemology | Professional Diamond Price Calculator exact BigDecimal math, Matrix & CSV import (MA-008) | Benchmark $15,000 · Net $7,500/ct · Net Total $11,250 | Exact BigDecimal math with zero rounding drift; exact bracket boundaries without 0.99→1.00 rounding; clear fictional demo badge and Rapaport attribution. |
-| `TC-DIA-13` | P0 | Gemology | Diamond Price Calculator opt-in Live Subscriber Connectivity & Dealer Grid UI (MA-008) | Modern API or Legacy CSV Test Connection + Download Round & Pear | Zero automatic requests before explicit opt-in; valid Round & Pear lists commit independently with dates & freshness; prior valid list preserved if update fails. |
+| `TC-DIA-13` | P0 | Gemology | Diamond Price Calculator Login to Rapaport & Dealer Grid UI (MA-008) | Login / Test Connection + Download / Update Price Lists (Round & Pear) | Zero automatic requests before explicit opt-in; valid Round & Pear CSV lists commit independently with dates & freshness and work offline; prior valid list preserved if update fails. |
 
 ## 9. Pearl Lab (7VF, Color, Weight & Strands) (7 cases)
 

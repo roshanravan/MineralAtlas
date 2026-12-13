@@ -50,7 +50,6 @@ internal fun DiamondPriceCalculatorScreen(
     var syncMeta by remember { mutableStateOf(DiamondPriceStore.loadSyncMetadata(context)) }
     var activeEntries by remember { mutableStateOf(DiamondPriceStore.loadActiveEntries(context)) }
     var memoryItems by remember { mutableStateOf(DiamondPriceStore.loadMemory(context)) }
-    var sessionToken by remember { mutableStateOf<DiamondAuthToken?>(null) }
     var isSyncing by remember { mutableStateOf(false) }
 
     // Active specification state (19 unified shapes; actual shape kept separate from benchmark!)
@@ -92,7 +91,7 @@ internal fun DiamondPriceCalculatorScreen(
             return
         }
         if (primaryId.isBlank() || secret.isBlank()) {
-            onFinished("Enter or save valid ${if (provider == DiamondPriceProviderMode.ModernApi) "Client ID & Secret" else "Username & Password"} first.")
+            onFinished("Enter or save valid Rapaport Username & Password first.")
             return
         }
         isSyncing = true
@@ -102,14 +101,11 @@ internal fun DiamondPriceCalculatorScreen(
             val dual = withContext(Dispatchers.IO) {
                 DiamondPriceProviderClient.downloadBothLists(
                     provider = provider,
-                    primaryId = primaryId,
-                    secret = secret,
+                    username = primaryId,
+                    password = secret,
                     importedAtUtc = nowStamp,
-                    existingToken = sessionToken,
-                    nowMs = nowMs,
                 )
             }
-            if (dual.authToken != null) sessionToken = dual.authToken
 
             val messages = mutableListOf<String>()
             val errors = mutableListOf<String>()
@@ -153,7 +149,7 @@ internal fun DiamondPriceCalculatorScreen(
                     },
                     lastSyncError = errors.joinToString(" · "),
                     activeProvider = provider,
-                    isConnected = dual.anySuccess || dual.authToken != null,
+                    isConnected = dual.anySuccess,
                 )
                 DiamondPriceStore.saveSyncMetadata(context, nextMeta)
             }
@@ -462,9 +458,10 @@ internal fun DiamondPriceCalculatorScreen(
                     item {
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                if (useActiveListBenchmark && matchedEntry != null) {
+                                if (useActiveListBenchmark) {
+                                    val entry = matchedEntry!!
                                     Text(
-                                        "Benchmark: $${DiamondPriceEngine.formatCurrency(matchedEntry.pricePerCarat, settings.currencyDecimals)}/ct  ·  ${lookup.bracketLabel}",
+                                        "Benchmark: $${DiamondPriceEngine.formatCurrency(entry.pricePerCarat, settings.currencyDecimals)}/ct  ·  ${lookup.bracketLabel}",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
@@ -838,7 +835,6 @@ internal fun DiamondPriceCalculatorScreen(
                     syncMeta = syncMeta,
                     activeEntryCount = activeEntries.size,
                     isSyncing = isSyncing,
-                    sessionToken = sessionToken,
                     pendingPreview = pendingImportPreview,
                     pendingScale = pendingImportScale,
                     onUpdateSettings = { next ->
@@ -853,24 +849,24 @@ internal fun DiamondPriceCalculatorScreen(
                     },
                     onTestConnection = { provider, primaryId, secret, onResult ->
                         if (!settings.connectionAuthorized) {
-                            onResult(false, "Enable 'Authorize Live Connection' before testing live endpoints.")
+                            onResult(false, "Enable 'Authorize Live Connection' before testing Rapaport login.")
                         } else {
                             isSyncing = true
                             scope.launch {
                                 val res = withContext(Dispatchers.IO) {
                                     DiamondPriceProviderClient.testConnection(provider, primaryId, secret)
                                 }
-                                if (res.authToken != null) sessionToken = res.authToken
+                                val diagSuffix = res.diagnostic?.let { " [${it.formatCompact()}]" }.orEmpty()
                                 val updatedMeta = syncMeta.copy(
                                     lastAttemptedSyncUtc = DiamondPriceStore.nowUtcStamp(),
-                                    lastSyncStatus = if (res.success) "Connection verified (${provider.label})" else "Connection test failed",
-                                    lastSyncError = if (res.success) "" else res.message,
+                                    lastSyncStatus = if (res.success) "Rapaport login verified" else "Login test failed",
+                                    lastSyncError = if (res.success) "" else "${res.message}$diagSuffix",
                                     isConnected = res.success,
                                 )
                                 DiamondPriceStore.saveSyncMetadata(context, updatedMeta)
                                 syncMeta = updatedMeta
                                 isSyncing = false
-                                onResult(res.success, res.message)
+                                onResult(res.success, if (res.success) res.message else "${res.message}$diagSuffix")
                             }
                         }
                     },
@@ -878,10 +874,9 @@ internal fun DiamondPriceCalculatorScreen(
                         performLiveDownload(provider, primaryId, secret, onDone)
                     },
                     onDisconnectSession = {
-                        sessionToken = null
                         val updated = syncMeta.copy(
                             isConnected = false,
-                            lastSyncStatus = "Disconnected from live session",
+                            lastSyncStatus = "Disconnected from Rapaport session",
                             lastSyncError = "",
                         )
                         DiamondPriceStore.saveSyncMetadata(context, updated)
@@ -989,7 +984,7 @@ private fun DiamondPriceMatrixTab(
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("No Active Price List Loaded", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Connect via Modern API / Legacy CSV, import an authorized local CSV, or switch to Fictional Demo Pricing in Setup & Settings to inspect the Price Matrix.",
+                            "Log in to Rapaport, import an authorized local CSV, or switch to Demo Pricing in Setup & Settings to inspect the Price Matrix.",
                             style = MaterialTheme.typography.bodySmall,
                         )
                         FilledTonalButton(
@@ -1180,7 +1175,6 @@ private fun DiamondSetupAndSettingsTab(
     syncMeta: DiamondSyncMetadata,
     activeEntryCount: Int,
     isSyncing: Boolean,
-    sessionToken: DiamondAuthToken?,
     pendingPreview: DiamondPriceImportPreview?,
     pendingScale: PriceUnitScaleMode?,
     onUpdateSettings: (DiamondCalculatorSettings) -> Unit,
@@ -1194,26 +1188,23 @@ private fun DiamondSetupAndSettingsTab(
     onClearCache: () -> Unit,
 ) {
     val context = LocalContext.current
-    val storedCreds = remember(syncMeta.activeProvider) { DiamondKeystoreCredentialStore.loadCredentials(context) }
+    val storedCreds = remember { DiamondKeystoreCredentialStore.loadCredentials(context) }
     val keystoreBackingLabel = remember { DiamondKeystoreCredentialStore.hardwareBackingStatusLabel() }
 
-    var credId by remember(syncMeta.activeProvider) {
-        mutableStateOf(if (storedCreds?.provider == syncMeta.activeProvider) storedCreds.primaryId else "")
-    }
-    var credSecret by remember(syncMeta.activeProvider) { mutableStateOf("") }
+    var credId by remember { mutableStateOf(storedCreds?.primaryId.orEmpty()) }
+    var credSecret by remember { mutableStateOf("") }
     var showSecret by remember { mutableStateOf(false) }
-    var hasStoredCreds by remember { mutableStateOf(DiamondKeystoreCredentialStore.hasCredentials(context)) }
+    var hasStoredCreds by remember { mutableStateOf(storedCreds != null) }
     var credMsg by remember { mutableStateOf<String?>(null) }
     var credIsError by remember { mutableStateOf(false) }
 
     val activeProvider = syncMeta.activeProvider
-    val isModern = activeProvider == DiamondPriceProviderMode.ModernApi
-    val isLegacy = activeProvider == DiamondPriceProviderMode.LegacyApi
+    val isRapaportLogin = activeProvider == DiamondPriceProviderMode.RapaportLogin
 
     fun resolveActiveCredPair(): Pair<String, String> {
         val loaded = DiamondKeystoreCredentialStore.loadCredentials(context)
-        val id = credId.trim().ifBlank { loaded?.takeIf { it.provider == activeProvider }?.primaryId.orEmpty() }
-        val sec = credSecret.trim().ifBlank { loaded?.takeIf { it.provider == activeProvider }?.secret.orEmpty() }
+        val id = credId.trim().ifBlank { loaded?.primaryId.orEmpty() }
+        val sec = credSecret.trim().ifBlank { loaded?.secret.orEmpty() }
         return id to sec
     }
 
@@ -1222,20 +1213,19 @@ private fun DiamondSetupAndSettingsTab(
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        // 1. Pricing Provider Mode (Exact Build 47 Order: Modern API -> Legacy CSV -> Manual -> Authorized CSV -> Fictional Demo)
+        // 1. Pricing Provider Mode (Exact Order: 1. Login to Rapaport [Default], 2. Manual Pricing, 3. CSV Import, 4. Demo Pricing)
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Pricing Provider Mode", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        "Choose your pricing source. Selecting an API provider never transmits credentials automatically; Manual Pricing stays immediately available offline when no list is loaded.",
+                        "Choose your pricing source. Selecting Login to Rapaport never transmits credentials automatically; Manual Pricing stays immediately available offline when no list is loaded.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     DiamondPriceProviderMode.entries.forEach { mode ->
                         val desc = when (mode) {
-                            DiamondPriceProviderMode.ModernApi -> "Authorized subscriber OAuth Client ID & Secret (JSON normalized Round & Pear lists)"
-                            DiamondPriceProviderMode.LegacyApi -> "Authorized subscriber Legacy Username & Password HTTPS POST CSV lists"
+                            DiamondPriceProviderMode.RapaportLogin -> "Authorized Rapaport subscriber username & password (Round & Pear CSV price lists)"
                             DiamondPriceProviderMode.Manual -> "100% offline & free direct pricing without any external list"
                             DiamondPriceProviderMode.AuthorizedCsv -> "Import locally saved authorized Round/Pear CSV via Android Storage Access Framework"
                             DiamondPriceProviderMode.FictionalFixture -> "Synthetic round numbers strictly for offline testing & demos (NOT real prices)"
@@ -1255,13 +1245,13 @@ private fun DiamondSetupAndSettingsTab(
             }
         }
 
-        // 2. Opt-In Subscriber Authentication & Live Connectivity (Shown for Modern API & Legacy CSV Endpoint)
-        if (isModern || isLegacy) {
+        // 2. Opt-In Rapaport Subscriber Authentication & Sync
+        if (isRapaportLogin) {
             item {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            if (isModern) "Modern API Authentication & Sync" else "Legacy CSV Endpoint Authentication & Sync",
+                            "Login to Rapaport",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                         )
@@ -1271,7 +1261,7 @@ private fun DiamondSetupAndSettingsTab(
                             color = MaterialTheme.colorScheme.primary,
                         )
 
-                        // Explicit connection authorization gate (never transmits without opt-in!)
+                        // Explicit connection authorization gate (never transmits without opt-in)
                         Row(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1280,7 +1270,7 @@ private fun DiamondSetupAndSettingsTab(
                             Column(Modifier.weight(1f)) {
                                 Text("Authorize Live Connection", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                                 Text(
-                                    "Required opt-in before transmitting subscriber credentials to official HTTPS endpoints.",
+                                    "Required opt-in before transmitting your subscriber credentials over HTTPS to Rapaport.",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -1291,7 +1281,7 @@ private fun DiamondSetupAndSettingsTab(
                             )
                         }
 
-                        // Connection, Sync & Per-Shape Status Summary
+                        // Connection, Publication Date, Last Update & Per-Shape Status Summary
                         Surface(
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                             shape = MaterialTheme.shapes.small,
@@ -1300,33 +1290,43 @@ private fun DiamondSetupAndSettingsTab(
                             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 val connLabel = when {
                                     isSyncing -> "Connecting / Downloading..."
-                                    syncMeta.isConnected && (sessionToken != null || isLegacy) -> "Connected (${activeProvider.label})"
+                                    syncMeta.isConnected -> "Connected (Login to Rapaport)"
                                     hasStoredCreds -> "Saved Credentials Ready (Not Connected)"
                                     else -> "Not Connected"
                                 }
-                                Text("Connection Status: $connLabel", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                                Text(
-                                    "Round List: ${syncMeta.roundPublicationDate} (${syncMeta.roundRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.roundPublicationDate)})",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                                Text(
-                                    "Pear List: ${syncMeta.pearPublicationDate} (${syncMeta.pearRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.pearPublicationDate)})",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                                if (syncMeta.lastSuccessfulSyncUtc.isNotBlank()) {
-                                    Text("Last Successful Sync: ${syncMeta.lastSuccessfulSyncUtc}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                val pubSummary = when {
+                                    syncMeta.roundPublicationDate != "None" && syncMeta.pearPublicationDate != "None" &&
+                                        syncMeta.roundPublicationDate == syncMeta.pearPublicationDate -> syncMeta.roundPublicationDate
+                                    syncMeta.roundPublicationDate != "None" -> syncMeta.roundPublicationDate
+                                    syncMeta.pearPublicationDate != "None" -> syncMeta.pearPublicationDate
+                                    else -> "None"
                                 }
+                                Text("Connection Status: $connLabel", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                Text("Price List Publication Date: $pubSummary", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                                Text(
+                                    "Round Price List: ${syncMeta.roundPublicationDate} (${syncMeta.roundRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.roundPublicationDate)})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Text(
+                                    "Pear Price List: ${syncMeta.pearPublicationDate} (${syncMeta.pearRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.pearPublicationDate)})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Text(
+                                    "Last Successful Update: ${syncMeta.lastSuccessfulSyncUtc.ifBlank { "Never" }}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                                 if (syncMeta.lastSyncError.isNotBlank()) {
-                                    Text("Last Error: ${syncMeta.lastSyncError}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                                    Text("Last Diagnostic: ${syncMeta.lastSyncError}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                                 }
                             }
                         }
 
-                        // Provider-specific credential inputs
+                        // Rapaport Subscriber Credentials
                         OutlinedTextField(
                             value = credId,
                             onValueChange = { credId = it },
-                            label = { Text(if (isModern) "Client ID" else "Username") },
+                            label = { Text("Rapaport Username") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -1335,11 +1335,8 @@ private fun DiamondSetupAndSettingsTab(
                             onValueChange = { credSecret = it },
                             label = {
                                 Text(
-                                    if (hasStoredCreds && credSecret.isEmpty()) {
-                                        if (isModern) "Client Secret (Saved — leave blank to reuse)" else "Password (Saved — leave blank to reuse)"
-                                    } else {
-                                        if (isModern) "Client Secret" else "Password"
-                                    },
+                                    if (hasStoredCreds && credSecret.isEmpty()) "Password (Saved — leave blank to reuse)"
+                                    else "Password",
                                 )
                             },
                             singleLine = true,
@@ -1361,10 +1358,10 @@ private fun DiamondSetupAndSettingsTab(
                                 checked = settings.rememberCredentials,
                                 onCheckedChange = { onUpdateSettings(settings.copy(rememberCredentials = it)) },
                             )
-                            Text("Remember credentials securely in Android Keystore", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                            Text("Remember Credentials securely in Android Keystore", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                         }
 
-                        // Primary Live Connectivity Actions (Responsive FlowRow — zero compressed wrapping!)
+                        // Primary Rapaport Actions (Responsive FlowRow — zero compressed wrapping!)
                         ResponsiveActionRow {
                             OutlinedButton(
                                 enabled = !isSyncing && credId.isNotBlank() && credSecret.isNotBlank() && settings.rememberCredentials,
@@ -1373,7 +1370,7 @@ private fun DiamondSetupAndSettingsTab(
                                     val ok = DiamondKeystoreCredentialStore.saveCredentials(
                                         context,
                                         DiamondKeystoreCredentialStore.StoredCredentials(
-                                            provider = activeProvider,
+                                            provider = DiamondPriceProviderMode.RapaportLogin,
                                             primaryId = credId.trim(),
                                             secret = credSecret.trim(),
                                         ),
@@ -1385,24 +1382,6 @@ private fun DiamondSetupAndSettingsTab(
                                 },
                             ) { NoWrapLabel("Save Credentials") }
 
-                            OutlinedButton(
-                                enabled = !isSyncing && settings.connectionAuthorized,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                                onClick = {
-                                    val (id, sec) = resolveActiveCredPair()
-                                    if (settings.rememberCredentials && credId.isNotBlank() && credSecret.isNotBlank()) {
-                                        hasStoredCreds = DiamondKeystoreCredentialStore.saveCredentials(
-                                            context,
-                                            DiamondKeystoreCredentialStore.StoredCredentials(activeProvider, id, sec),
-                                        )
-                                    }
-                                    onTestConnection(activeProvider, id, sec) { ok, msg ->
-                                        credIsError = !ok
-                                        credMsg = msg
-                                    }
-                                },
-                            ) { NoWrapLabel("Test Connection") }
-
                             FilledTonalButton(
                                 enabled = !isSyncing && settings.connectionAuthorized,
                                 modifier = Modifier.heightIn(min = 48.dp),
@@ -1411,16 +1390,16 @@ private fun DiamondSetupAndSettingsTab(
                                     if (settings.rememberCredentials && credId.isNotBlank() && credSecret.isNotBlank()) {
                                         hasStoredCreds = DiamondKeystoreCredentialStore.saveCredentials(
                                             context,
-                                            DiamondKeystoreCredentialStore.StoredCredentials(activeProvider, id, sec),
+                                            DiamondKeystoreCredentialStore.StoredCredentials(DiamondPriceProviderMode.RapaportLogin, id, sec),
                                         )
                                         credSecret = ""
                                     }
-                                    onTestConnection(activeProvider, id, sec) { ok, msg ->
+                                    onTestConnection(DiamondPriceProviderMode.RapaportLogin, id, sec) { ok, msg ->
                                         credIsError = !ok
                                         credMsg = msg
                                     }
                                 },
-                            ) { NoWrapLabel("Connect") }
+                            ) { NoWrapLabel("Login / Test Connection") }
 
                             Button(
                                 enabled = !isSyncing && settings.connectionAuthorized,
@@ -1430,31 +1409,31 @@ private fun DiamondSetupAndSettingsTab(
                                     if (settings.rememberCredentials && credId.isNotBlank() && credSecret.isNotBlank()) {
                                         hasStoredCreds = DiamondKeystoreCredentialStore.saveCredentials(
                                             context,
-                                            DiamondKeystoreCredentialStore.StoredCredentials(activeProvider, id, sec),
+                                            DiamondKeystoreCredentialStore.StoredCredentials(DiamondPriceProviderMode.RapaportLogin, id, sec),
                                         )
                                         credSecret = ""
                                     }
-                                    onDownloadLists(activeProvider, id, sec) { summary ->
-                                        credIsError = summary.contains("failed", ignoreCase = true) || summary.contains("rejected", ignoreCase = true)
+                                    onDownloadLists(DiamondPriceProviderMode.RapaportLogin, id, sec) { summary ->
+                                        credIsError = summary.contains("failed", ignoreCase = true) || summary.contains("rejected", ignoreCase = true) || summary.contains("denied", ignoreCase = true)
                                         credMsg = summary
                                     }
                                 },
-                            ) { NoWrapLabel(if (isSyncing) "Downloading..." else "Download / Update Lists") }
+                            ) { NoWrapLabel(if (isSyncing) "Downloading..." else "Download / Update Price Lists") }
                         }
 
-                        // MA-006/Sec 2 Fix: Credential status cleanly ABOVE Disconnect & Remove buttons!
+                        // Credential status cleanly ABOVE Disconnect & Remove buttons
                         HorizontalDivider()
                         AdaptiveStatusActionBlock(
                             statusText = "Stored Keystore Credentials: ${if (hasStoredCreds) "Saved (Encrypted)" else "None"}",
-                            supportingText = "Credentials and secrets are never written to plain preferences, SQLite, logs, or backups.",
+                            supportingText = "Credentials are never written to plain preferences, SQLite, logs, or backups.",
                         ) {
                             OutlinedButton(
-                                enabled = !isSyncing && (syncMeta.isConnected || sessionToken != null),
+                                enabled = !isSyncing && syncMeta.isConnected,
                                 modifier = Modifier.heightIn(min = 48.dp),
                                 onClick = {
                                     onDisconnectSession()
                                     credIsError = false
-                                    credMsg = "Disconnected live session."
+                                    credMsg = "Disconnected Rapaport session."
                                 },
                             ) { NoWrapLabel("Disconnect") }
                             if (hasStoredCreds) {

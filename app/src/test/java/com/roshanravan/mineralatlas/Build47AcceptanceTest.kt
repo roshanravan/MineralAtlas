@@ -8,52 +8,43 @@ import org.junit.Test
 import java.math.BigDecimal
 
 /**
- * Simulated JVM regression & provider validation suite for MineralAtlas v1.0.0 Build 47.
+ * Simulated JVM regression & provider validation suite for MineralAtlas v1.0.0 Build 48.
  *
  * NOTE: All network/provider tests below use simulated [DiamondHttpTransport] stubs with strictly
- * fictional prices. Actual live subscriber validation with authorized credentials remains a
- * physical owner acceptance step on-device.
+ * fictional prices.
  */
 class Build47AcceptanceTest {
 
-    private val fictionalModernRoundJson = """
-        [
-          {"shape":"Round","low_size":0.90,"high_size":0.99,"color":"F","clarity":"VS1","caratprice":"6500.00","date":"2026-12-11"},
-          {"shape":"Round","low_size":1.00,"high_size":1.49,"color":"F","clarity":"VS1","caratprice":"8500.00","date":"2026-12-11"},
-          {"shape":"Round","low_size":1.50,"high_size":1.99,"color":"F","clarity":"VS1","caratprice":"10000.00","date":"2026-12-11"}
-        ]
-    """.trimIndent()
-
-    private val fictionalModernPearJson = """
-        [
-          {"shape":"Pear","low_size":1.50,"high_size":1.99,"color":"F","clarity":"VS1","caratprice":"8500.00","date":"2026-12-11"}
-        ]
-    """.trimIndent()
-
-    private val fictionalLegacyRoundCsv = """
+    private val fictionalRapaportRoundCsv = """
         BR,VS1,F,0.90,0.99,6500,2026-12-11
         BR,VS1,F,1.00,1.49,8500,2026-12-11
         BR,VS1,F,1.50,1.99,10000,2026-12-11
     """.trimIndent()
 
-    private val fictionalLegacyPearCsv = """
+    private val fictionalRapaportPearCsv = """
         PS,VS1,F,1.50,1.99,8500,2026-12-11
     """.trimIndent()
 
     @Test
-    fun providerOrderAndFactoryDefaultMatchBuild47Spec() {
+    fun providerOrderAndFactoryDefaultMatchV100FinalSpec() {
         val modes = DiamondPriceProviderMode.entries
         assertEquals(
             listOf(
-                DiamondPriceProviderMode.ModernApi,
-                DiamondPriceProviderMode.LegacyApi,
+                DiamondPriceProviderMode.RapaportLogin,
                 DiamondPriceProviderMode.Manual,
                 DiamondPriceProviderMode.AuthorizedCsv,
                 DiamondPriceProviderMode.FictionalFixture,
             ),
             modes,
         )
-        assertEquals(DiamondPriceProviderMode.ModernApi, DiamondSyncMetadata().activeProvider)
+        assertEquals("Login to Rapaport", DiamondPriceProviderMode.RapaportLogin.label)
+        assertEquals("Manual Pricing", DiamondPriceProviderMode.Manual.label)
+        assertEquals("CSV Import", DiamondPriceProviderMode.AuthorizedCsv.label)
+        assertEquals("Demo Pricing", DiamondPriceProviderMode.FictionalFixture.label)
+        assertEquals(DiamondPriceProviderMode.RapaportLogin, DiamondSyncMetadata().activeProvider)
+        // Legacy persisted modern_api keys migrate cleanly to RapaportLogin
+        assertEquals(DiamondPriceProviderMode.RapaportLogin, DiamondPriceProviderMode.fromKey("modern_api"))
+        assertEquals(DiamondPriceProviderMode.RapaportLogin, DiamondPriceProviderMode.fromKey("legacy_api"))
         assertEquals(DiamondAutoSyncFrequency.Off, DiamondCalculatorSettings().autoSyncFrequency)
         assertFalse(DiamondCalculatorSettings().connectionAuthorized)
         // Unified 19-shape selector keeps commonly traded Round first and all 19 shapes accessible
@@ -62,31 +53,38 @@ class Build47AcceptanceTest {
     }
 
     @Test
-    fun simulatedModernApiAuthAndDualRoundPearDownloadSucceeds() {
+    fun simulatedRapaportLoginAndDualRoundPearCsvDownloadSucceeds() {
+        val requests = mutableListOf<DiamondHttpRequest>()
         val transport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest): DiamondHttpResponse = when (request.url) {
-                DiamondPriceProviderClient.MODERN_AUTH_URL ->
-                    DiamondHttpResponse(200, "application/json", """{"access_token":"SIMULATED_BEARER_TOKEN_123456","expires_in":28800}""")
-                DiamondPriceProviderClient.MODERN_ROUND_LIST_URL ->
-                    DiamondHttpResponse(200, "application/json", fictionalModernRoundJson)
-                DiamondPriceProviderClient.MODERN_PEAR_LIST_URL ->
-                    DiamondHttpResponse(200, "application/json", fictionalModernPearJson)
-                else -> DiamondHttpResponse(404)
+            override fun execute(request: DiamondHttpRequest): DiamondHttpResponse {
+                requests += request
+                return when (request.url) {
+                    DiamondPriceProviderClient.RAPAPORT_ROUND_URL ->
+                        DiamondHttpResponse(200, "text/csv", fictionalRapaportRoundCsv)
+                    DiamondPriceProviderClient.RAPAPORT_PEAR_URL ->
+                        DiamondHttpResponse(200, "text/csv", fictionalRapaportPearCsv)
+                    else -> DiamondHttpResponse(404)
+                }
             }
         }
 
         val testRes = DiamondPriceProviderClient.testConnection(
-            DiamondPriceProviderMode.ModernApi, "sim_client_id", "sim_client_secret", transport,
+            DiamondPriceProviderMode.RapaportLogin, "sim_user", "sim_pass#1", transport,
         )
         assertTrue(testRes.success)
-        assertNotNull(testRes.authToken)
+        assertNotNull(testRes.diagnostic)
+        assertEquals("technet.rapaport.com/HTTP/Prices/CSV2_Round.aspx", testRes.diagnostic?.endpointHostPath)
+        assertEquals(200, testRes.diagnostic?.httpStatus)
+        assertEquals("POST", requests.first().method)
+        assertEquals("application/x-www-form-urlencoded", requests.first().headers["Content-Type"])
+        assertTrue(requests.first().body.orEmpty().contains("username=sim_user"))
+        assertTrue(requests.first().body.orEmpty().contains("password=sim_pass%231"))
 
         val dual = DiamondPriceProviderClient.downloadBothLists(
-            provider = DiamondPriceProviderMode.ModernApi,
-            primaryId = "sim_client_id",
-            secret = "sim_client_secret",
+            provider = DiamondPriceProviderMode.RapaportLogin,
+            username = "sim_user",
+            password = "sim_pass#1",
             importedAtUtc = "2026-12-13 00:00 UTC",
-            existingToken = testRes.authToken,
             transport = transport,
         )
         assertTrue(dual.bothSuccess)
@@ -98,140 +96,108 @@ class Build47AcceptanceTest {
     }
 
     @Test
-    fun simulatedModernApiHandlesInvalidCredsExpiredTokenUnauthorizedNetworkTimeoutAndPartialFailure() {
-        // 1. Invalid credentials (401 on auth)
+    fun simulatedRapaportLoginHandlesErrorsRedirectsHtmlAnd100xProtectionWithSanitizedDiagnostics() {
+        // 1. Invalid credentials (HTTP 401) — diagnostics never expose secret
         val invalidTransport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) = DiamondHttpResponse(401, "application/json", """{"error":"invalid_client"}""")
+            override fun execute(request: DiamondHttpRequest) = DiamondHttpResponse(401, "text/html", "")
         }
         val invalidRes = DiamondPriceProviderClient.testConnection(
-            DiamondPriceProviderMode.ModernApi, "bad_id", "bad_secret", invalidTransport,
+            DiamondPriceProviderMode.RapaportLogin, "secret_user_123", "ultra_secret_pw_999", invalidTransport,
         )
         assertFalse(invalidRes.success)
         assertEquals(DiamondProviderErrorKind.InvalidCredentials, invalidRes.errorKind)
+        assertFalse(invalidRes.message.contains("ultra_secret_pw_999"))
+        assertFalse(invalidRes.diagnostic?.formatCompact().orEmpty().contains("ultra_secret_pw_999"))
 
-        // 2. Unauthorized subscription (403 on list)
+        // 2. Missing subscription entitlement (HTTP 403)
         val forbiddenTransport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) = when (request.url) {
-                DiamondPriceProviderClient.MODERN_AUTH_URL ->
-                    DiamondHttpResponse(200, "application/json", """{"access_token":"TOK_12345678901234567890"}""")
-                else -> DiamondHttpResponse(403, "application/json", """{"error":"no_entitlement"}""")
-            }
+            override fun execute(request: DiamondHttpRequest) = DiamondHttpResponse(403, "text/plain", "Forbidden")
         }
-        val forbiddenDual = DiamondPriceProviderClient.downloadBothLists(
-            DiamondPriceProviderMode.ModernApi, "id", "sec", "2026-12-13", transport = forbiddenTransport,
+        val forbiddenRes = DiamondPriceProviderClient.testConnection(
+            DiamondPriceProviderMode.RapaportLogin, "user", "pass", forbiddenTransport,
         )
-        assertFalse(forbiddenDual.anySuccess)
-        assertEquals(DiamondProviderErrorKind.UnauthorizedSubscription, forbiddenDual.roundOutcome.errorKind)
+        assertFalse(forbiddenRes.success)
+        assertEquals(DiamondProviderErrorKind.UnauthorizedSubscription, forbiddenRes.errorKind)
 
-        // 3. Expired token automatically re-authenticates once cleanly
-        var authCalls = 0
-        var roundCalls = 0
-        val expiredRetryTransport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest): DiamondHttpResponse = when (request.url) {
-                DiamondPriceProviderClient.MODERN_AUTH_URL -> {
-                    authCalls++
-                    DiamondHttpResponse(200, "application/json", """{"access_token":"FRESH_TOKEN_12345678901234"}""")
-                }
-                DiamondPriceProviderClient.MODERN_ROUND_LIST_URL -> {
-                    roundCalls++
-                    if (roundCalls == 1) DiamondHttpResponse(401)
-                    else DiamondHttpResponse(200, "application/json", fictionalModernRoundJson)
-                }
-                DiamondPriceProviderClient.MODERN_PEAR_LIST_URL ->
-                    DiamondHttpResponse(200, "application/json", fictionalModernPearJson)
+        // 3. Partial failure (Round succeeds, Pear fails with HTTP 500 — Round preserved independently!)
+        val partialTransport = object : DiamondHttpTransport {
+            override fun execute(request: DiamondHttpRequest) = when (request.url) {
+                DiamondPriceProviderClient.RAPAPORT_ROUND_URL ->
+                    DiamondHttpResponse(200, "text/csv", fictionalRapaportRoundCsv)
+                DiamondPriceProviderClient.RAPAPORT_PEAR_URL ->
+                    DiamondHttpResponse(500, "text/plain", "Server error")
                 else -> DiamondHttpResponse(404)
             }
         }
-        val staleToken = DiamondAuthToken("OLD_TOK", 0L, System.currentTimeMillis() + 3600_000L)
-        val retryDual = DiamondPriceProviderClient.downloadBothLists(
-            DiamondPriceProviderMode.ModernApi, "id", "sec", "2026-12-13",
-            existingToken = staleToken, transport = expiredRetryTransport,
-        )
-        assertTrue(retryDual.bothSuccess)
-        assertEquals(1, authCalls)
-        assertEquals(2, roundCalls)
-
-        // 4. Partial failure (Round succeeds, Pear fails with 500 — Round preserved independently!)
-        val partialTransport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) = when (request.url) {
-                DiamondPriceProviderClient.MODERN_AUTH_URL ->
-                    DiamondHttpResponse(200, "application/json", """{"access_token":"PARTIAL_TOKEN_123456789012"}""")
-                DiamondPriceProviderClient.MODERN_ROUND_LIST_URL ->
-                    DiamondHttpResponse(200, "application/json", fictionalModernRoundJson)
-                else -> DiamondHttpResponse(500)
-            }
-        }
         val partialDual = DiamondPriceProviderClient.downloadBothLists(
-            DiamondPriceProviderMode.ModernApi, "id", "sec", "2026-12-13", transport = partialTransport,
+            DiamondPriceProviderMode.RapaportLogin, "user", "pass", "2026-12-13", transport = partialTransport,
         )
         assertTrue(partialDual.roundOutcome.success)
         assertFalse(partialDual.pearOutcome.success)
         assertEquals(DiamondProviderErrorKind.ServerError, partialDual.pearOutcome.errorKind)
 
-        // 5. Network unavailable & Timeout
-        val offlineTransport = object : DiamondHttpTransport {
+        // 4. HTML login page returned with HTTP 200 rejected
+        val htmlTransport = object : DiamondHttpTransport {
             override fun execute(request: DiamondHttpRequest) =
-                DiamondHttpResponse(0, errorKind = DiamondProviderErrorKind.NetworkUnavailable, errorMessage = "Offline")
+                DiamondHttpResponse(200, "text/html", "<html><body>Please Sign In</body></html>")
         }
-        val offlineRes = DiamondPriceProviderClient.testConnection(DiamondPriceProviderMode.ModernApi, "id", "sec", offlineTransport)
-        assertEquals(DiamondProviderErrorKind.NetworkUnavailable, offlineRes.errorKind)
-
-        val timeoutTransport = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) =
-                DiamondHttpResponse(0, errorKind = DiamondProviderErrorKind.Timeout, errorMessage = "Timeout")
-        }
-        val timeoutRes = DiamondPriceProviderClient.testConnection(DiamondPriceProviderMode.ModernApi, "id", "sec", timeoutTransport)
-        assertEquals(DiamondProviderErrorKind.Timeout, timeoutRes.errorKind)
-    }
-
-    @Test
-    fun simulatedLegacyCsvValidatesRoundPearRejectsHtmlAndBlocks100xAnomalies() {
-        val okLegacy = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) = when (request.url) {
-                DiamondPriceProviderClient.LEGACY_ROUND_URL -> DiamondHttpResponse(200, "text/csv", fictionalLegacyRoundCsv)
-                DiamondPriceProviderClient.LEGACY_PEAR_URL -> DiamondHttpResponse(200, "text/csv", fictionalLegacyPearCsv)
-                else -> DiamondHttpResponse(404)
-            }
-        }
-        val dual = DiamondPriceProviderClient.downloadBothLists(
-            DiamondPriceProviderMode.LegacyApi, "user", "pass", "2026-12-13", transport = okLegacy,
+        val htmlRes = DiamondPriceProviderClient.downloadRapaportCsvShape(
+            DiamondBenchmarkShape.Round, "u", "p", "2026-12-13", htmlTransport,
         )
-        assertTrue(dual.bothSuccess)
-        assertEquals(3, dual.roundOutcome.preview?.recordCount)
-        assertEquals(1, dual.pearOutcome.preview?.recordCount)
-
-        // HTML login page returned with HTTP 200 MUST be rejected!
-        val htmlLogin = object : DiamondHttpTransport {
-            override fun execute(request: DiamondHttpRequest) =
-                DiamondHttpResponse(200, "text/html", "<!DOCTYPE html><html><body>Please Sign In</body></html>")
-        }
-        val htmlRes = DiamondPriceProviderClient.testConnection(DiamondPriceProviderMode.LegacyApi, "u", "p", htmlLogin)
         assertFalse(htmlRes.success)
         assertEquals(DiamondProviderErrorKind.MalformedResponse, htmlRes.errorKind)
 
-        // 100x unit anomaly protection (hundreds values instead of full USD/ct blocked on live auto-parse!)
-        val hundredsTrap = object : DiamondHttpTransport {
+        // 5. 100x anomaly protection (hundreds-scaled prices rejected instead of silently multiplying!)
+        val hundredsTransport = object : DiamondHttpTransport {
             override fun execute(request: DiamondHttpRequest) =
                 DiamondHttpResponse(200, "text/csv", "BR,VS1,F,1.50,1.99,100,2026-12-11\n")
         }
-        val hundredsRes = DiamondPriceProviderClient.testConnection(DiamondPriceProviderMode.LegacyApi, "u", "p", hundredsTrap)
+        val hundredsRes = DiamondPriceProviderClient.downloadRapaportCsvShape(
+            DiamondBenchmarkShape.Round, "u", "p", "2026-12-13", hundredsTransport,
+        )
         assertFalse(hundredsRes.success)
         assertEquals(DiamondProviderErrorKind.InvalidPriceList, hundredsRes.errorKind)
         assertTrue(hundredsRes.message.contains("100×"))
 
-        // Unsafe HTTP redirect blocked by HttpsDiamondTransport
-        val unsafeHttp = HttpsDiamondTransport.execute(DiamondHttpRequest("POST", "http://insecure.example.com/list"))
-        assertEquals(DiamondProviderErrorKind.UnsafeRedirect, unsafeHttp.errorKind)
+        // 6. Network timeout & unsafe HTTP redirect rejection
+        val timeoutTransport = object : DiamondHttpTransport {
+            override fun execute(request: DiamondHttpRequest) = DiamondHttpResponse(
+                statusCode = 0, errorKind = DiamondProviderErrorKind.Timeout, errorMessage = "Timed out",
+            )
+        }
+        val timeoutRes = DiamondPriceProviderClient.testConnection(
+            DiamondPriceProviderMode.RapaportLogin, "u", "p", timeoutTransport,
+        )
+        assertFalse(timeoutRes.success)
+        assertEquals(DiamondProviderErrorKind.Timeout, timeoutRes.errorKind)
+
+        val httpReject = HttpsDiamondTransport.execute(
+            DiamondHttpRequest("POST", "http://technet.rapaport.com/HTTP/Prices/CSV2_Round.aspx"),
+        )
+        assertEquals(DiamondProviderErrorKind.UnsafeRedirect, httpReject.errorKind)
     }
 
     @Test
-    fun optionalAutoSyncRequiresExplicitAuthorizationAndRespectsIntervals() {
-        val now = 1_750_000_000_000L
+    fun autoSyncDefaultsOffAndRespectsAuthorizationAndInterval() {
+        val now = 1_800_000_000_000L
         assertFalse(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.Off, true, 0L, now))
         assertFalse(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.ManualOnly, true, 0L, now))
         assertFalse(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.Daily, false, 0L, now))
         assertTrue(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.Daily, true, 0L, now))
         assertFalse(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.Daily, true, now - 3600_000L, now))
         assertTrue(DiamondPriceProviderClient.shouldRunAutoSync(DiamondAutoSyncFrequency.Daily, true, now - 25L * 3600_000L, now))
+    }
+
+    @Test
+    fun inclusionPlotterFactoryDefaultsAndFreshnessLabels() {
+        val diamondBuiltIn = InclusionPlotterEngine.factoryDefaultTemplate(PlotterMode.Diamond, emptyList())
+        assertEquals("round_brilliant", diamondBuiltIn.builtInId)
+        assertFalse(diamondBuiltIn.displayLabel.contains("Large Culet", ignoreCase = true))
+
+        val coloredBuiltIn = InclusionPlotterEngine.factoryDefaultTemplate(PlotterMode.ColoredGemstone, emptyList())
+        assertEquals("cushion", coloredBuiltIn.builtInId)
+
+        assertEquals("No Active List", DiamondPriceStore.evaluateFreshnessLabel("None"))
+        assertEquals("Fictional Demo", DiamondPriceStore.evaluateFreshnessLabel(DiamondFictionalFixtures.FIXTURE_DATE))
     }
 }

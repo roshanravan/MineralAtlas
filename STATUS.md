@@ -1,5 +1,16 @@
 # Development status
 
+## v1.0.0 Official Stable Release (Build 48)
+
+Build 48 (`versionCode = 48`, `versionName = "1.0.0"`) is the final official `v1.0.0` release build consolidating all Android application milestones into `main` while preserving 100% of Codex's GitHub README presentation, interactive GitHub Pages website, 224 screenshots, 94 educational video packages, YouTube catalog/workflows, and illustrated operating guides.
+
+- **Diamond Price Calculator — Login to Rapaport (`DiamondPriceCalculatorEngine.kt`, `DiamondPriceProviderClient.kt`, `DiamondPriceStore.kt`, `DiamondPriceCalculatorScreen.kt`):**
+  - Streamlined Pricing Provider Mode order to **1. Login to Rapaport (Default)**, **2. Manual Pricing**, **3. CSV Import**, **4. Demo Pricing**; removed unnecessary Modern API UI, networking, and credential components after physical-device testing confirmed regular Rapaport subscriber username/password CSV login works cleanly.
+  - Added sanitized connection diagnostics (host/path, HTTP status, error category — never exposing credentials, tokens, or proprietary pricing data), clear error classifications (`401`/`403`/`429`/`5xx`/HTML/timeout/network/`100×` protection), explicit `Authorize Live Connection` gate, `Login / Test Connection`, `Download / Update Price Lists` (Round & Pear), `Connection Status`, `Price List Publication Date`, `Last Successful Update`, `Disconnect`, `Remove Saved Credentials`, and runtime-verified Android Keystore AES-256-GCM encryption.
+- **Permanent Production Signing Support (`app/build.gradle.kts`, `docs/PRODUCTION_RELEASE_PROCEDURE.md`):**
+  - Added opt-in environment-variable / gitignored-properties `release` signing configuration (`MINERALATLAS_RELEASE_KEYSTORE`, `MINERALATLAS_RELEASE_STORE_PASS`, `MINERALATLAS_RELEASE_KEY_ALIAS`, `MINERALATLAS_RELEASE_KEY_PASS`) supporting all three editions (`:app:assembleRelease`) without ever storing secrets in Git, while keeping `:app:assembleDebug` separate for development/acceptance.
+- **Verification:** `66` Python + `162` JVM (**228 / 228** passed), `:app:lintDebug` (`0` errors), `0` Kotlin compiler warnings, `88 / 88` Help coverage (`99` entries, `18` verified Practical Examples), `120` manual test cases. [v1.0.0 Release notes](docs/RELEASE_1.0.0.md)
+
 ## v1.0.0 Physical Acceptance Corrections & Final Release Prep (Build 47)
 
 Build 47 (`versionCode = 47`, `versionName = "1.0.0"`) is delivered on stacked branch `ag/v100-build47-acceptance-fixes` (descended from verified `v1.0.0` Build 46 `bf97464`, preserving Builds 17–46 and all Codex website/README/video/screenshot work untouched; awaiting physical acceptance & owner release sign-off before merging PRs or generating the permanent production signing keystore).

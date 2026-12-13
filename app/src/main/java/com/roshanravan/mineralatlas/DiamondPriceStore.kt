@@ -110,9 +110,9 @@ internal object DiamondKeystoreCredentialStore {
     private const val ANDROID_KEYSTORE = "AndroidKeyStore"
 
     data class StoredCredentials(
-        val provider: DiamondPriceProviderMode,
-        val primaryId: String, // username or client_id
-        val secret: String,    // password or client_secret
+        val provider: DiamondPriceProviderMode = DiamondPriceProviderMode.RapaportLogin,
+        val primaryId: String, // Rapaport subscriber username
+        val secret: String,    // Rapaport subscriber password
     )
 
     private fun getOrCreateKey(): SecretKey {
@@ -161,8 +161,11 @@ internal object DiamondKeystoreCredentialStore {
         )
         val plain = String(cipher.doFinal(Base64.decode(blobB64, Base64.NO_WRAP)), Charsets.UTF_8)
         val o = JSONObject(plain)
+        val rawProvider = o.optString("provider")
+        // Discard any obsolete Modern API credentials from prior beta builds instead of sending them to Rapaport Login
+        if (rawProvider.equals("modern_api", ignoreCase = true)) return null
         StoredCredentials(
-            provider = DiamondPriceProviderMode.fromKey(o.optString("provider")),
+            provider = DiamondPriceProviderMode.fromKey(rawProvider),
             primaryId = o.optString("primaryId"),
             secret = o.optString("secret"),
         )

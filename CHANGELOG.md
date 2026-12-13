@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.0 Official Stable Release · Build 48
+
+- **Diamond Price Calculator — Login to Rapaport (`DiamondPriceCalculatorEngine/ProviderClient/Store/Screen.kt`):**
+  - Renamed Legacy CSV Endpoint to **Login to Rapaport** and made it the #1 default provider (`1. Login to Rapaport`, `2. Manual Pricing`, `3. CSV Import`, `4. Demo Pricing`).
+  - Removed Modern API from the UI, settings, authentication workflow, networking client, and help documentation after physical-device testing confirmed regular Rapaport subscriber username/password CSV login works cleanly.
+  - Added sanitized connection diagnostics (endpoint host/path, HTTP status, error kind — never exposing secrets or pricing data), distinct credential/entitlement/network/HTML/`100×` error messages, and clean `Login / Test Connection`, `Download / Update Price Lists`, `Disconnect`, and `Remove Saved Credentials` controls backed by Android Keystore AES-256-GCM.
+- **Production Release Signing & GitHub Consolidation (`app/build.gradle.kts`, `main`):**
+  - Added opt-in environment-backed `release` signing config (`MINERALATLAS_RELEASE_*` / `.local/release-signing.properties`) keeping secrets strictly outside Git while preserving the separate debug/acceptance keystore.
+  - Consolidated the Android `v1.0.0` codebase cleanly into `main` while preserving Codex's README presentation, GitHub Pages website, 224 screenshots, 94 videos, YouTube publisher workflows, and MA-007 cleaned operating instructions.
+- **Verification:** `66` Python + `162` JVM (**228 / 228** passed), `:app:lintDebug` `0` errors, `0` Kotlin compiler warnings, `88 / 88` Help coverage, `120` manual test cases.
+
 ## v1.0.0 Physical Acceptance Corrections & Final Release Prep · Build 47
 
 - **Application-Wide Responsive Layout System (`ResponsiveLayout.kt` + 15 audited UI screens):**

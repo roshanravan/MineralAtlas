@@ -88,7 +88,7 @@ internal data class TestingCoverageSummary(
 
 internal object TestingRegistry {
 
-    const val CURRENT_BUILD = 47
+    const val CURRENT_BUILD = 48
 
     private fun tc(
         id: String,
@@ -857,12 +857,12 @@ internal object TestingRegistry {
             listOf("Set font scale to 115% and 130% in Settings → Font Customization & Accessibility.", "Verify Reset to Default, Application Updates status/buttons, Diamond Calculator Disconnect/Remove, and Plotter mode chips never wrap vertically letter-by-letter."),
             "All action buttons stay intact on clean single lines (stacking cleanly below headings when width is tight) with >= 48dp touch targets.",
             "ResponsiveLayout.kt adaptive container rules", "Zero character-by-character button wrapping across 85%–150%", "Combined OS+App scaling capped safely at 2.0×", TestPriority.P0, 47, 47),
-        tc("TC-DIA-13", "Diamond Price Calculator opt-in Live Subscriber Connectivity & Dealer Grid UI (MA-008)", TestCategory.DiamondLabs, "Gemology", "calc.diamond_price_calculator", "Gemology → Diamond Price Calculator → Setup & Settings / Calculator",
-            "Verify Modern API default mode (no auto-send), unified 19-shape selector, adaptive Color/Clarity grids, and opt-in subscriber authentication / Test Connection / Download Round & Pear lists.",
-            "Owner authorized Rapaport subscriber credentials (entered strictly on physical device)", "Modern API or Legacy CSV Test Connection + Download Round & Pear",
-            listOf("Open Diamond Price Calculator and verify unified 19-shape strip + compact Color (D–Z) & Clarity (FL–I3) grids.", "Open Setup & Settings: verify provider order (Modern API default, Legacy CSV, Manual, Authorized CSV, Fictional Demo) and Disconnect/Remove below status text.", "Enable Authorize Live Connection, enter authorized subscriber credentials locally, and run Test Connection + Download / Update Lists."),
-            "Zero automatic requests before explicit opt-in; valid Round & Pear lists commit independently with dates & freshness; prior valid list preserved if update fails.",
-            "Appendix A authorized HTTPS endpoints + runtime-verified Android Keystore AES-256-GCM", "Live subscriber auth & Round/Pear validation succeeds on device", "Requires owner's active authorized Rapaport subscription; never bundled in APK", TestPriority.P0, 47, 47, "DiamondPriceCalculator"),
+        tc("TC-DIA-13", "Diamond Price Calculator Login to Rapaport & Dealer Grid UI (MA-008)", TestCategory.DiamondLabs, "Gemology", "calc.diamond_price_calculator", "Gemology → Diamond Price Calculator → Setup & Settings / Calculator",
+            "Verify Login to Rapaport default mode (no auto-send), 4-provider order (Login to Rapaport, Manual Pricing, CSV Import, Demo Pricing), unified 19-shape selector, adaptive Color/Clarity grids, and opt-in Rapaport subscriber login / Round & Pear CSV downloads.",
+            "Owner authorized Rapaport subscriber username & password (entered strictly on physical device)", "Login / Test Connection + Download / Update Price Lists (Round & Pear)",
+            listOf("Open Diamond Price Calculator and verify unified 19-shape strip + compact Color (D–Z) & Clarity (FL–I3) grids.", "Open Setup & Settings: verify provider order (Login to Rapaport default, Manual Pricing, CSV Import, Demo Pricing) and Disconnect/Remove below status text.", "Enable Authorize Live Connection, enter authorized Rapaport username & password locally, and run Login / Test Connection + Download / Update Price Lists."),
+            "Zero automatic requests before explicit opt-in; valid Round & Pear CSV lists commit independently with dates & freshness and work offline; prior valid list preserved if update fails.",
+            "Verified Rapaport HTTPS POST CSV endpoints + runtime-verified Android Keystore AES-256-GCM", "Live subscriber login & Round/Pear CSV validation succeeds on device", "Requires owner's active authorized Rapaport subscription; never bundled in APK", TestPriority.P0, 47, 48, "DiamondPriceCalculator"),
         tc("TC-PLT-11", "Inclusion Plotter Diamond-first opening default & compact canvas layout (MA-001)", TestCategory.InclusionPlotter, "Gemology", "lab.inclusion_plotter", "Gemology → Gemstone & Diamond Inclusion Plotter",
             "Verify general Inclusion Plotter opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · Crown & Pavilion side by side), switches to Cushion Brilliant side by side in Colored Gemstone mode, and keeps Custom chip intact.",
             "Cold-open Inclusion Plotter from Gemology / Tools", "Diamond default → Switch Colored Gemstone → Switch back to Diamond",

@@ -392,12 +392,13 @@ class V100ReleaseFeaturesTest {
         assertFalse(overlapRes.valid)
         assertTrue(overlapRes.errors.any { it.contains("Overlapping") })
 
-        // Modern JSON parser validates structured JSON records separately
-        val modernJson = """[{"shape":"Round","low_size":1.50,"high_size":1.99,"color":"F","clarity":"VS1","caratprice":"10000.00","date":"2026-12-01"}]"""
-        val jsonRes = DiamondPriceListParser.inspectAndParseModernJson(modernJson, "j1", "JSON", "2026-12-12")
-        assertTrue(jsonRes.valid)
-        assertEquals(1, jsonRes.entries.size)
-        assertEquals(0, bd("10000.00").compareTo(jsonRes.entries.first().pricePerCarat))
+        // Full-dollar electronic Rapaport CSV format validates cleanly with zero 100x drift
+        val fullDollarCsv = "BR,VS1,F,1.50,1.99,10000.00,2026-12-01\nPS,VS1,F,1.50,1.99,8500.00,2026-12-01\n"
+        val csvFullRes = DiamondPriceListParser.inspectAndParseCsv(fullDollarCsv, "r1", "Rapaport", "2026-12-12")
+        assertTrue(csvFullRes.valid)
+        assertFalse(csvFullRes.needsUnitConfirmation)
+        assertEquals(2, csvFullRes.entries.size)
+        assertEquals(0, bd("10000.00").compareTo(csvFullRes.entries.first().pricePerCarat))
 
         // Copy formats & required Rapaport attribution disclosure
         val c1 = DiamondPriceEngine.calculateFromAdjustment(bd("1.50"), bd("10000"), bd("-25"))
