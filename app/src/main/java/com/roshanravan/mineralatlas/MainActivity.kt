@@ -1028,31 +1028,41 @@ private fun SettingsOfflineBackupCard() {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = {
-                    val dossiers = ExaminationWorkbenchStore.loadDossiers(context)
-                    val file = ExaminationWorkbenchExporter.exportJsonBackup(context, dossiers)
-                    ExaminationWorkbenchExporter.shareFile(context, file, "application/json", "MineralAtlas Dossiers Backup")
-                    backupNote = "Exported ${dossiers.size} dossier(s) to ${file.name}."
-                }) { Text("Backup Dossiers") }
-                OutlinedButton(onClick = {
-                    importKind = "dossiers"
-                    importLauncher.launch(arrayOf("application/json", "text/*"))
-                }) { Text("Restore Dossiers") }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = {
-                    val plots = InclusionPlotterStore.loadSavedPlots(context)
-                    val dir = java.io.File(context.cacheDir, "plot_exports").apply { mkdirs() }
-                    val file = java.io.File(dir, "mineralatlas_plots_backup_${System.currentTimeMillis()}.json")
-                    file.writeText(InclusionPlotterStore.serializePlotsJson(plots), Charsets.UTF_8)
-                    InclusionPlotterExporter.shareExportedFile(context, file, "application/json", "MineralAtlas Inclusion Plots Backup")
-                    backupNote = "Exported ${plots.size} inclusion plot(s) to ${file.name}."
-                }) { Text("Backup Plots") }
-                OutlinedButton(onClick = {
-                    importKind = "plots"
-                    importLauncher.launch(arrayOf("application/json", "text/*"))
-                }) { Text("Restore Plots") }
+            ResponsiveActionRow {
+                OutlinedButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        val dossiers = ExaminationWorkbenchStore.loadDossiers(context)
+                        val file = ExaminationWorkbenchExporter.exportJsonBackup(context, dossiers)
+                        ExaminationWorkbenchExporter.shareFile(context, file, "application/json", "MineralAtlas Dossiers Backup")
+                        backupNote = "Exported ${dossiers.size} dossier(s) to ${file.name}."
+                    },
+                ) { NoWrapLabel("Backup Dossiers") }
+                OutlinedButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        importKind = "dossiers"
+                        importLauncher.launch(arrayOf("application/json", "text/*"))
+                    },
+                ) { NoWrapLabel("Restore Dossiers") }
+                OutlinedButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        val plots = InclusionPlotterStore.loadSavedPlots(context)
+                        val dir = java.io.File(context.cacheDir, "plot_exports").apply { mkdirs() }
+                        val file = java.io.File(dir, "mineralatlas_plots_backup_${System.currentTimeMillis()}.json")
+                        file.writeText(InclusionPlotterStore.serializePlotsJson(plots), Charsets.UTF_8)
+                        InclusionPlotterExporter.shareExportedFile(context, file, "application/json", "MineralAtlas Inclusion Plots Backup")
+                        backupNote = "Exported ${plots.size} inclusion plot(s) to ${file.name}."
+                    },
+                ) { NoWrapLabel("Backup Plots") }
+                OutlinedButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        importKind = "plots"
+                        importLauncher.launch(arrayOf("application/json", "text/*"))
+                    },
+                ) { NoWrapLabel("Restore Plots") }
             }
             if (backupNote != null) {
                 Text(backupNote.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)

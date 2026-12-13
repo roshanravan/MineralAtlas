@@ -65,15 +65,19 @@ internal enum class DiamondCalcShape(
 }
 
 internal enum class DiamondPriceProviderMode(val key: String, val label: String, val requiresNetwork: Boolean) {
-    Manual("manual", "Manual Pricing (Offline & Free)", false),
-    AuthorizedCsv("authorized_csv", "Authorized CSV Import (Local)", false),
-    FictionalFixture("fictional_fixture", "Fictional Demo Fixtures (Testing)", false),
-    LegacyApi("legacy_api", "Legacy CSV Endpoint (Authorized Testing)", true),
-    ModernApi("modern_api", "Modern API (Authorized Testing)", true);
+    RapaportLogin("legacy_api", "Login to Rapaport", true),
+    Manual("manual", "Manual Pricing", false),
+    AuthorizedCsv("authorized_csv", "CSV Import", false),
+    FictionalFixture("fictional_fixture", "Demo Pricing", false);
 
     companion object {
-        fun fromKey(raw: String?): DiamondPriceProviderMode =
-            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: Manual
+        fun fromKey(raw: String?): DiamondPriceProviderMode = when (raw?.lowercase(Locale.US)) {
+            "rapaport_login", "legacy_api", "modern_api" -> RapaportLogin
+            "manual" -> Manual
+            "authorized_csv", "csv_import" -> AuthorizedCsv
+            "fictional_fixture", "demo_pricing" -> FictionalFixture
+            else -> RapaportLogin
+        }
     }
 }
 
@@ -186,11 +190,15 @@ internal data class DiamondMemoryItem(
 internal data class DiamondSyncMetadata(
     val lastSuccessfulSyncUtc: String = "",
     val lastAttemptedSyncUtc: String = "",
-    val lastSyncStatus: String = "Never synced",
+    val lastAttemptEpochMs: Long = 0L,
+    val lastSyncStatus: String = "Not connected yet — Manual Pricing active",
     val lastSyncError: String = "",
     val roundPublicationDate: String = "None",
     val pearPublicationDate: String = "None",
-    val activeProvider: DiamondPriceProviderMode = DiamondPriceProviderMode.Manual,
+    val roundRecordCount: Int = 0,
+    val pearRecordCount: Int = 0,
+    val activeProvider: DiamondPriceProviderMode = DiamondPriceProviderMode.RapaportLogin,
+    val isConnected: Boolean = false,
 )
 
 internal object DiamondPriceEngine {
@@ -673,48 +681,6 @@ internal object DiamondPriceListParser {
      * `{"shape":"Round","low_size":1.50,"high_size":1.99,"color":"F","clarity":"VS1","caratprice":"10000.0000","date":"..."}`).
      * Pure Kotlin minimal JSON array/object parser so it runs cleanly in JVM unit tests without Android org.json stubs!
      */
-    fun inspectAndParseModernJson(
-        rawJson: String,
-        priceListId: String,
-        sourceLabel: String,
-        importedAtUtc: String,
-        explicitScale: PriceUnitScaleMode? = PriceUnitScaleMode.FullDollars,
-    ): DiamondPriceImportPreview {
-        val trimmed = rawJson.trim()
-        if (trimmed.isEmpty() || (!trimmed.startsWith("[") && !trimmed.startsWith("{"))) {
-            return invalidPreview("Rejected non-JSON response.")
-        }
-        val objPattern = Regex("""\{[^{}]+\}""")
-        val matches = objPattern.findAll(trimmed).toList()
-        if (matches.isEmpty()) return invalidPreview("No pricing objects found in JSON payload.")
-
-        fun extractField(obj: String, key: String): String? {
-            val m = Regex(""""$key"\s*:\s*(?:"([^"]*)"|([0-9.+\-]+))""", RegexOption.IGNORE_CASE).find(obj)
-            return m?.groups?.get(1)?.value ?: m?.groups?.get(2)?.value
-        }
-
-        val csvLines = mutableListOf("shape,low_size,high_size,color,clarity,caratprice,date")
-        for (m in matches) {
-            val o = m.value
-            val sh = extractField(o, "shape") ?: continue
-            val low = extractField(o, "low_size") ?: continue
-            val high = extractField(o, "high_size") ?: continue
-            val col = extractField(o, "color") ?: continue
-            val clar = extractField(o, "clarity") ?: continue
-            val price = extractField(o, "caratprice") ?: extractField(o, "price") ?: continue
-            val dt = extractField(o, "date") ?: "Unknown"
-            csvLines += "$sh,$low,$high,$col,$clar,$price,$dt"
-        }
-        if (csvLines.size <= 1) return invalidPreview("JSON response does not match expected diamond price list schema.")
-        return inspectAndParseCsv(
-            rawText = csvLines.joinToString("\n"),
-            priceListId = priceListId,
-            sourceLabel = sourceLabel,
-            importedAtUtc = importedAtUtc,
-            explicitScale = explicitScale,
-        )
-    }
-
     private fun splitCsvLine(line: String, delimiter: Char): List<String> {
         val out = mutableListOf<String>()
         val cur = StringBuilder()

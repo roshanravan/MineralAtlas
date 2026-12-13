@@ -58,7 +58,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     JewelryDesignAtlas("Jewelry Design, Settings & Anatomy", "208 illustrated profiles (styles, settings, finishes, plating, chains, clasps, techniques & enameling), 10 interactive anatomy diagrams, Periods of Vintage & Estate Jewelry & Description Builder"),
     BirthstonesTraditions("Birthstones, Anniversaries & Traditions", "Modern, traditional & regional birthstones, 31 wedding anniversaries, zodiac/planetary/day lore & interactive gift finders"),
     HelpCenter("Offline Help Center & User Guide", "22-category searchable offline help, formulas, limitations & 18 verified practical examples"),
-    TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (117 cases) with status tracking & TXT/CSV/JSON/PDF export")
+    TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (120 cases) with status tracking & TXT/CSV/JSON/PDF export")
 }
 
 internal val laboratoryGroups = listOf(

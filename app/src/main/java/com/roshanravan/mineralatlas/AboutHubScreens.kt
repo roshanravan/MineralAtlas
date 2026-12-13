@@ -350,13 +350,13 @@ private fun CreatorFullPhotoDialog(onDismiss: () -> Unit) {
     ) {
         Surface(Modifier.fillMaxSize(), color = Color.Black.copy(alpha = 0.94f)) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(16.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Column {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
                         Text(ProjectIdentity.CREATOR_NAME, style = MaterialTheme.typography.titleMedium, color = Color.White)
                         Text("${ProjectIdentity.AFFILIATION} · ${ProjectIdentity.LOCATION}",
                             style = MaterialTheme.typography.bodySmall, color = Color(0xFFB5C7D8))
                     }
-                    TextButton(onClick = onDismiss) { Text("Close", color = Color(0xFF47D7F3)) }
+                    TextButton(onClick = onDismiss) { NoWrapLabel("Close", style = LocalTextStyle.current.copy(color = Color(0xFF47D7F3))) }
                 }
                 Box(
                     modifier = Modifier
@@ -1110,6 +1110,8 @@ internal fun AboutDetailScreen(
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v1.0.0 (Build 48)" to "Official v1.0.0 Stable Release: streamlined Diamond Price Calculator with Login to Rapaport (default) using verified Rapaport subscriber username & password authentication, Round & Pear CSV downloads, sanitized connection diagnostics, Android Keystore encryption, and 4-mode provider selection (Login to Rapaport, Manual Pricing, CSV Import, Demo Pricing), plus production release signing support.",
+                "v1.0.0 (Build 47)" to "Physical Acceptance Corrections: application-wide responsive layout system (eliminating character-by-character button wrapping at 85%–150% font scales across Settings, Font Customization, Update Checker, Diamond Price Calculator, Inclusion Plotter & all 6 workspaces); MA-008 unified 19-shape selector & compact Color/Clarity grids; MA-001 Diamond-first opening default (Round Brilliant 57% None-Culet side-by-side) & compact canvas-first header.",
                 "v1.0.0 (Build 46)" to "Official v1.0.0 Release Candidate: Inclusion Plotter overhaul (verified Round Brilliant 57% None-Culet & Cushion Brilliant defaults, dual side-by-side Crown+Pavilion plotting, 446 verified pairs, culet/table filters, full-screen preview & personal defaults); Professional Diamond Price Calculator (exact BigDecimal bidirectional Discount/Net/Total solver, 19 shapes, Price Matrix, M+/MR/MC Memory, SAF CSV import with 100× protection & Keystore credential store); Precious Metal Market Price References (Kitco external links, Paste/Copy, shared USD/ozt storage across all 6 calculators); Font Customization & Accessibility (font scale, family, high contrast, ink presets & live scientific preview); Manual & Opt-In Application Update Checker (GitHub Releases metadata, OFF by default); UI scientific-citation decluttering; and release stabilization.",
                 "v1.0.0-rc4 (Build 45)" to "Birthstones, Anniversaries & Gemstone Traditions: comprehensive 100% offline module featuring 12 modern/traditional/international birthstones (JA/AGTA/GIA, UK NAJ, Japan JJA 2021, Ayurvedic/Tibetan), 31 wedding anniversary milestones (Years 1–75) with precious metals, 12 zodiac signs, 4 seasons, 9 planetary/Vedic Navaratna traditions, 7 days-of-week associations, 16 historical symbolism profiles, 12 cultural traditions, and interactive Birthstone, Anniversary & Jewelry Gift Finders with local Favorites and direct cross-links.",
                 "v1.0.0-rc3 (Build 44)" to "English-Only Content & Interface Standardization: standardized all application screens, references, help guides, and datasets in professional English; refactored Farshid Roshanravan's 2011 educational guide into the native 'Periods of Vintage & Estate Jewelry' reference with 10 descriptive historical sections and History Atlas cross-links; removed internal development notices from user-facing screens while preserving scientific limitations and source attribution.",

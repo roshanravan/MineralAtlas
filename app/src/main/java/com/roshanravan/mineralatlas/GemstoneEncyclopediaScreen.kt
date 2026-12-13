@@ -315,12 +315,10 @@ internal fun GemstoneEncyclopediaScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                "${filtered.size} of ${dataset.gemstones.size} gemstone profiles",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
+                        AdaptiveHeaderActionRow(
+                            title = "${filtered.size} of ${dataset.gemstones.size} gemstone profiles",
+                            titleStyle = MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.primary),
+                        ) {
                             if (searchQuery.isNotBlank() || groupFilter != "All" || colorFilter != "All" || opticFilter != "All" || riText.isNotBlank() || sgText.isNotBlank() || favoritesOnly) {
                                 TextButton(onClick = {
                                     searchQuery = ""
@@ -330,7 +328,7 @@ internal fun GemstoneEncyclopediaScreen(
                                     riText = ""
                                     sgText = ""
                                     favoritesOnly = false
-                                }) { Text("Reset Filters") }
+                                }) { NoWrapLabel("Reset Filters") }
                             }
                         }
                     }
@@ -404,13 +402,19 @@ internal fun GemstoneEncyclopediaScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("Selected (${comparedGems.size} / 4)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        AdaptiveHeaderActionRow(
+                            title = "Selected (${comparedGems.size} / 4)",
+                            titleStyle = MaterialTheme.typography.titleSmall,
+                            titleFontWeight = FontWeight.SemiBold,
+                        ) {
                             if (comparedGems.size < 4) {
-                                FilledTonalButton(onClick = { showAddCompareDialog = true }) {
+                                FilledTonalButton(
+                                    onClick = { showAddCompareDialog = true },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                ) {
                                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(4.dp))
-                                    Text("Add Gem")
+                                    NoWrapLabel("Add Gem")
                                 }
                             }
                         }

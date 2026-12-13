@@ -764,10 +764,9 @@ private fun TemplateFullScreenPreviewDialog(
                         CutArtworkView(target.cut, ill, presentation, Modifier.size(260.dp), thumbnail = false)
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
-                    Spacer(Modifier.width(8.dp))
-                    Button(onClick = onSelect) { Text("Use This Template") }
+                ResponsiveActionRow(horizontalSpacing = 8.dp) {
+                    TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Cancel") }
+                    Button(onClick = onSelect, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Use This Template") }
                 }
             }
         }

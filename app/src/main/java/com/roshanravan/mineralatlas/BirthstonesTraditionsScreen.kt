@@ -1206,8 +1206,8 @@ private fun TraditionsTab(
                 items(list, key = { it.favoriteKey }) { s ->
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("${s.season} (${s.months})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("${s.season} (${s.months})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                                 IconButton(onClick = { onToggleFavorite(s.favoriteKey) }) {
                                     Icon(
                                         if (s.favoriteKey in favorites) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
@@ -1243,10 +1243,10 @@ private fun TraditionsTab(
                                 }
                             }
                             Text(p.historicalContext, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(onClick = { onOpenEncyclopedia(p.gemEncyclopediaId) }) { Text("Gemstone Encyclopedia") }
+                            ResponsiveActionRow {
+                                TextButton(onClick = { onOpenEncyclopedia(p.gemEncyclopediaId) }) { NoWrapLabel("Gemstone Encyclopedia") }
                                 if (p.gemEncyclopediaId == "gem_pearl_ref") {
-                                    TextButton(onClick = { onOpenPearlLab("") }) { Text("Pearl Lab") }
+                                    TextButton(onClick = { onOpenPearlLab("") }) { NoWrapLabel("Pearl Lab") }
                                 }
                             }
                         }
@@ -1259,8 +1259,8 @@ private fun TraditionsTab(
                 items(list, key = { it.favoriteKey }) { d ->
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("${d.day} (Classical Root: ${d.planetaryRoot})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("${d.day} (Classical Root: ${d.planetaryRoot})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                                 IconButton(onClick = { onToggleFavorite(d.favoriteKey) }) {
                                     Icon(
                                         if (d.favoriteKey in favorites) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,

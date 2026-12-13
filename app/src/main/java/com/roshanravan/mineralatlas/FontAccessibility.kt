@@ -222,17 +222,17 @@ internal fun FontAndAccessibilitySettingsCard(
 
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            AdaptiveHeaderActionRow(
+                title = "Font Customization & Accessibility",
+                titleStyle = MaterialTheme.typography.titleMedium,
+                forceStack = cfg.fontScale >= 1.05f,
             ) {
-                Text("Font Customization & Accessibility", style = MaterialTheme.typography.titleMedium)
-                TextButton(
+                OutlinedButton(
                     onClick = {
                         personal.update { it.copy(typographyConfig = AccessibilityTypographyConfig.DEFAULT) }
                     },
-                ) { Text("Reset") }
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { NoWrapLabel("Reset to Default") }
             }
 
             Text(
@@ -261,48 +261,48 @@ internal fun FontAndAccessibilitySettingsCard(
 
             // 2. Font Family
             Text("Typeface", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ResponsiveChipFlow {
                 AtlasFontFamily.entries.forEach { fam ->
                     FilterChip(
                         selected = cfg.fontFamily == fam,
                         onClick = { personal.update { it.copy(typographyConfig = cfg.copy(fontFamily = fam)) } },
-                        label = { Text(fam.label) },
+                        label = { NoWrapLabel(fam.label) },
                     )
                 }
             }
 
             // 3. Font Weight
             Text("Text Weight", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ResponsiveChipFlow {
                 AtlasFontWeightPref.entries.forEach { w ->
                     FilterChip(
                         selected = cfg.fontWeight == w,
                         onClick = { personal.update { it.copy(typographyConfig = cfg.copy(fontWeight = w)) } },
-                        label = { Text(w.label) },
+                        label = { NoWrapLabel(w.label) },
                     )
                 }
             }
 
             // 4. Line & Letter Spacing
             Text("Reading Spacing", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ResponsiveChipFlow {
                 AtlasTextSpacing.entries.forEach { sp ->
                     FilterChip(
                         selected = cfg.spacing == sp,
                         onClick = { personal.update { it.copy(typographyConfig = cfg.copy(spacing = sp)) } },
-                        label = { Text(sp.label) },
+                        label = { NoWrapLabel(sp.label) },
                     )
                 }
             }
 
             // 5. Contrast & Accessible Ink Presets
             Text("Text Contrast & Ink (WCAG Verified)", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ResponsiveChipFlow {
                 AtlasTextContrastPref.entries.forEach { c ->
                     FilterChip(
                         selected = cfg.contrast == c,
                         onClick = { personal.update { it.copy(typographyConfig = cfg.copy(contrast = c)) } },
-                        label = { Text(c.label) },
+                        label = { NoWrapLabel(c.label) },
                     )
                 }
             }

@@ -95,18 +95,24 @@ internal fun InclusionPlotterScreen(
         InclusionPlotterEngine.auditCutLibraryForPlotting(cutReferences)
     }
 
-    var mode by rememberSaveable { mutableStateOf(defaultMode ?: PlotterMode.ColoredGemstone) }
+    // MA-001 (Build 47): General Inclusion Plotter ALWAYS opens in Diamond mode by default
+    // (Round Brilliant · 57% Table · None/Pointed Culet · Crown & Pavilion side by side).
+    // Embedded callers (such as Colored Stone Clarity Tab 3) may pass defaultMode = ColoredGemstone.
+    val initialMode = defaultMode ?: PlotterMode.Diamond
+    var mode by rememberSaveable { mutableStateOf(initialMode) }
     var activeView by rememberSaveable { mutableStateOf(PlotViewSide.Crown) }
     var dualViewMode by rememberSaveable { mutableStateOf(true) }
     var toolMode by rememberSaveable { mutableStateOf(PlotToolMode.PlaceSymbol) }
     var activeSubPanel by rememberSaveable { mutableStateOf(PlotterSubPanel.SymbolsLegend) }
 
     var currentPlotId by rememberSaveable { mutableStateOf("plot_${System.currentTimeMillis()}") }
-    var hasUserPickedTemplate by rememberSaveable { mutableStateOf(false) }
+    // Keep hasUserPickedTemplate paired with in-memory template so config changes (rotation / font scale)
+    // still upgrade the initial Built-In placeholder once the verified Private archive cut manifest loads.
+    var hasUserPickedTemplate by remember { mutableStateOf(false) }
     var template by remember {
         mutableStateOf(
-            InclusionPlotterStore.loadPersonalDefault(context, defaultMode ?: PlotterMode.ColoredGemstone)
-                ?: InclusionPlotterEngine.factoryDefaultTemplate(defaultMode ?: PlotterMode.ColoredGemstone, emptyList())
+            InclusionPlotterStore.loadPersonalDefault(context, initialMode)
+                ?: InclusionPlotterEngine.factoryDefaultTemplate(initialMode, emptyList())
         )
     }
     var pendingTemplateChange by remember { mutableStateOf<Pair<PlotterMode?, PlotTemplateSelection>?>(null) }
@@ -114,7 +120,7 @@ internal fun InclusionPlotterScreen(
         mutableStateOf(
             PlotExaminationMetadata(
                 examinationDate = runCatching { LocalDate.now().toString() }.getOrDefault(""),
-                speciesVariety = if (defaultMode == PlotterMode.Diamond) "Diamond" else "",
+                speciesVariety = if (initialMode == PlotterMode.Diamond) "Diamond" else "",
             )
         )
     }
@@ -128,7 +134,12 @@ internal fun InclusionPlotterScreen(
     fun hasActiveAnnotations(): Boolean =
         history.current.symbols.isNotEmpty() || history.current.strokes.isNotEmpty()
 
-    fun applyTemplateChange(targetMode: PlotterMode?, nextTemplate: PlotTemplateSelection, resetAnnotations: Boolean) {
+    fun applyTemplateChange(
+        targetMode: PlotterMode?,
+        nextTemplate: PlotTemplateSelection,
+        resetAnnotations: Boolean,
+        markUserPicked: Boolean = true,
+    ) {
         if (targetMode != null) {
             mode = targetMode
             if (targetMode == PlotterMode.Diamond && metadata.speciesVariety.isBlank()) {
@@ -136,7 +147,7 @@ internal fun InclusionPlotterScreen(
             }
         }
         template = nextTemplate
-        hasUserPickedTemplate = true
+        hasUserPickedTemplate = markUserPicked
         dualViewMode = !nextTemplate.isCombinedSingleArtwork &&
             (nextTemplate.isVerifiedPair || nextTemplate.source == PlotTemplateSource.BuiltIn)
         if (resetAnnotations) {
@@ -146,21 +157,27 @@ internal fun InclusionPlotterScreen(
         }
     }
 
-    fun requestTemplateChange(targetMode: PlotterMode?, nextTemplate: PlotTemplateSelection) {
+    fun requestTemplateChange(
+        targetMode: PlotterMode?,
+        nextTemplate: PlotTemplateSelection,
+        markUserPicked: Boolean = true,
+    ) {
         if (hasActiveAnnotations() && nextTemplate != template) {
             pendingTemplateChange = targetMode to nextTemplate
         } else {
-            applyTemplateChange(targetMode, nextTemplate, resetAnnotations = false)
+            applyTemplateChange(targetMode, nextTemplate, resetAnnotations = false, markUserPicked = markUserPicked)
         }
     }
 
     // Once Private cutReferences finish loading on a fresh unmodified plot, upgrade factory default to verified archive pair
-    LaunchedEffect(cutReferences) {
+    LaunchedEffect(cutReferences, mode) {
         if (cutReferences.isNotEmpty() && !hasUserPickedTemplate && !hasActiveAnnotations() && initialQuery.isBlank()) {
             val resolved = resolveDefaultForMode(mode)
-            template = resolved
-            dualViewMode = !resolved.isCombinedSingleArtwork &&
-                (resolved.isVerifiedPair || resolved.source == PlotTemplateSource.BuiltIn)
+            if (resolved != template) {
+                template = resolved
+                dualViewMode = !resolved.isCombinedSingleArtwork &&
+                    (resolved.isVerifiedPair || resolved.source == PlotTemplateSource.BuiltIn)
+            }
         }
     }
 
@@ -314,7 +331,7 @@ internal fun InclusionPlotterScreen(
                     if (next == PlotterMode.Custom) {
                         mode = next
                     } else {
-                        requestTemplateChange(next, nextDefault)
+                        requestTemplateChange(next, nextDefault, markUserPicked = false)
                     }
                 },
                 onOpenTemplatePicker = { showTemplatePicker = true },
@@ -325,7 +342,7 @@ internal fun InclusionPlotterScreen(
                 onResetFactoryDefaults = {
                     InclusionPlotterStore.clearPersonalDefaults(context)
                     val factory = InclusionPlotterEngine.factoryDefaultTemplate(mode, cutReferences)
-                    requestTemplateChange(mode, factory)
+                    requestTemplateChange(mode, factory, markUserPicked = false)
                     statusMessage = "Restored factory defaults (Diamond: Round Brilliant 57% None Culet; Colored Gem: Cushion Brilliant)."
                 },
             )
@@ -855,12 +872,12 @@ internal fun InclusionPlotterScreen(
                 }) { Text("Keep Annotations") }
             },
             dismissButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ResponsiveActionRow(horizontalSpacing = 6.dp) {
                     OutlinedButton(onClick = {
                         applyTemplateChange(nextMode, nextTpl, resetAnnotations = true)
                         pendingTemplateChange = null
-                    }) { Text("Start Fresh") }
-                    TextButton(onClick = { pendingTemplateChange = null }) { Text("Cancel") }
+                    }) { NoWrapLabel("Start Fresh") }
+                    TextButton(onClick = { pendingTemplateChange = null }) { NoWrapLabel("Cancel") }
                 }
             },
         )
@@ -886,33 +903,48 @@ private fun PlotterHeaderCard(
     onSetPersonalDefault: () -> Unit,
     onResetFactoryDefaults: () -> Unit,
 ) {
+    var showTemplateOptions by rememberSaveable { mutableStateOf(false) }
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column {
-                Text("Gemstone & Diamond Inclusion Plotter", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    "Red internal · Green external · Red+Green surface-reaching",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Compact responsive mode switcher — FlowRow prevents "Custom" from ever wrapping vertically!
+            ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
                 PlotterMode.entries.forEach { m ->
                     FilterChip(
                         selected = mode == m,
                         onClick = { onModeChange(m) },
-                        label = { Text(m.label) },
+                        label = { NoWrapLabel(m.label) },
                     )
                 }
             }
-            // MA-001: Complete multiline selected template display (never truncated!)
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            // Complete multiline selected template display + compact Browse / Options row
+            Text(
+                template.displayLabel,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                FilledTonalButton(
+                    onClick = onOpenTemplatePicker,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    NoWrapLabel(if (cutAudit.compatibleCount > 0) "Browse Templates (${cutAudit.compatibleCount})" else "Browse Templates")
+                }
+                OutlinedButton(
+                    onClick = { showTemplateOptions = !showTemplateOptions },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    NoWrapLabel(if (showTemplateOptions) "Hide Options" else "Defaults & Info")
+                }
+            }
+            if (showTemplateOptions) {
+                HorizontalDivider()
                 Text(
-                    "Selected Template: ${template.displayLabel}",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
+                    "Red internal · Green external · Red+Green surface-reaching",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     when {
@@ -925,19 +957,19 @@ private fun PlotterHeaderCard(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                FilledTonalButton(onClick = onOpenTemplatePicker) {
-                    Text(if (cutAudit.compatibleCount > 0) "Browse Templates (${cutAudit.compatibleCount})" else "Browse Templates")
-                }
-                OutlinedButton(onClick = onSetPersonalDefault) {
-                    Text("Set as ${mode.label} Default")
-                }
-                TextButton(onClick = onResetFactoryDefaults) {
-                    Text("Reset Defaults")
+                ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                    OutlinedButton(
+                        onClick = onSetPersonalDefault,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        NoWrapLabel("Set as ${mode.label} Default")
+                    }
+                    TextButton(
+                        onClick = onResetFactoryDefaults,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        NoWrapLabel("Reset Defaults")
+                    }
                 }
             }
         }
@@ -978,26 +1010,23 @@ private fun PlotterToolbarCard(
                     color = MaterialTheme.colorScheme.primary,
                 )
             } else {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
                     if (supportsDualView) {
                         FilterChip(
                             selected = dualViewMode,
                             onClick = onEnableDualView,
-                            label = { Text("Both (${crownCount + pavilionCount})", maxLines = 1) },
-                            modifier = Modifier.weight(1f),
+                            label = { NoWrapLabel("Both (${crownCount + pavilionCount})") },
                         )
                     }
                     FilterChip(
                         selected = !dualViewMode && activeView == PlotViewSide.Crown,
                         onClick = { onViewChange(PlotViewSide.Crown) },
-                        label = { Text("Crown ($crownCount)", maxLines = 1) },
-                        modifier = Modifier.weight(1f),
+                        label = { NoWrapLabel("Crown ($crownCount)") },
                     )
                     FilterChip(
                         selected = !dualViewMode && activeView == PlotViewSide.Pavilion,
                         onClick = { onViewChange(PlotViewSide.Pavilion) },
-                        label = { Text("Pavilion ($pavilionCount)", maxLines = 1) },
-                        modifier = Modifier.weight(1f),
+                        label = { NoWrapLabel("Pavilion ($pavilionCount)") },
                     )
                 }
             }

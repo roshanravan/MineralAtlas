@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.0.0 Official Stable Release · Build 48
+
+- **Diamond Price Calculator — Login to Rapaport (`DiamondPriceCalculatorEngine/ProviderClient/Store/Screen.kt`):**
+  - Renamed Legacy CSV Endpoint to **Login to Rapaport** and made it the #1 default provider (`1. Login to Rapaport`, `2. Manual Pricing`, `3. CSV Import`, `4. Demo Pricing`).
+  - Removed Modern API from the UI, settings, authentication workflow, networking client, and help documentation after physical-device testing confirmed regular Rapaport subscriber username/password CSV login works cleanly.
+  - Added sanitized connection diagnostics (endpoint host/path, HTTP status, error kind — never exposing secrets or pricing data), distinct credential/entitlement/network/HTML/`100×` error messages, and clean `Login / Test Connection`, `Download / Update Price Lists`, `Disconnect`, and `Remove Saved Credentials` controls backed by Android Keystore AES-256-GCM.
+- **Production Release Signing & GitHub Consolidation (`app/build.gradle.kts`, `main`):**
+  - Added opt-in environment-backed `release` signing config (`MINERALATLAS_RELEASE_*` / `.local/release-signing.properties`) keeping secrets strictly outside Git while preserving the separate debug/acceptance keystore.
+  - Consolidated the Android `v1.0.0` codebase cleanly into `main` while preserving Codex's README presentation, GitHub Pages website, 224 screenshots, 94 videos, YouTube publisher workflows, and MA-007 cleaned operating instructions.
+- **Verification:** `66` Python + `162` JVM (**228 / 228** passed), `:app:lintDebug` `0` errors, `0` Kotlin compiler warnings, `88 / 88` Help coverage, `120` manual test cases.
+
+## v1.0.0 Physical Acceptance Corrections & Final Release Prep · Build 47
+
+- **Application-Wide Responsive Layout System (`ResponsiveLayout.kt` + 15 audited UI screens):**
+  - Added reusable `AdaptiveHeaderActionRow`, `AdaptiveStatusActionBlock`, `ResponsiveActionRow`, `ResponsiveChipFlow`, `AdaptiveCompactTileGrid`, and `NoWrapLabel` eliminating horizontal button compression and character-by-character wrapping at `85%–150%` font scales across Diamond Price Calculator (`Disconnect` / `Remove Saved Credentials` below status), Application Update Checker, Font Customization (`Reset to Default`), Inclusion Plotter (`Diamond` / `Colored Gemstone` / `Custom`), Settings Backup, Help, Search, and all 6 workspaces.
+- **MA-008 — Diamond Price Calculator Live Opt-In Connectivity & Everyday Dealer UI (`DiamondPriceProviderClient.kt`, `DiamondPriceStore.kt`, `DiamondPriceCalculatorScreen.kt`):**
+  - Reordered providers with **Modern API** as factory default (zero auto-send; Manual Pricing stays immediately usable offline), followed by **Legacy CSV Endpoint**, **Manual Pricing**, **Authorized CSV Import**, and **Fictional Demo Pricing**.
+  - Implemented opt-in live Modern API (Client ID/Secret Bearer token) and Legacy CSV (Username/Password HTTPS POST) authentication, Test Connection, Connect, independent Round & Pear downloads, strict HTTPS redirect rejection, runtime-verified Android Keystore hardware-backing status, optional Automatic Sync (`Off` default), unified 19-shape selector, and compact adaptive Color (`D–Z`) & Clarity (`FL–I3`) grids.
+- **MA-001 — Inclusion Plotter Default Mode & Compact Header (`InclusionPlotterScreen.kt`):**
+  - Changed general Inclusion Plotter factory default mode to **Diamond** (`Round Brilliant — Table 57% · Culet: None (Pointed)` · Crown & Pavilion side by side), preserved Colored Gemstone **Cushion Brilliant** side-by-side switching and annotation-safe confirmations, and made the upper configuration bar compact/collapsible so the plotting canvas gets viewport priority.
+- **Verification & Release Prep:** Added `Build47AcceptanceTest.kt` (`228/228` tests passing, `0` Lint errors), verified Build 46 → Build 47 upgrade + rendered before/after screenshots on Android 36 emulator (`85%–150%` scales, Portrait/Landscape, Light/Dark), updated `TestingRegistry` (`120` cases), and authored `docs/PRODUCTION_RELEASE_PROCEDURE.md`.
+
 ## v1.0.0 Official Release Candidate · Build 46
 
 - **MA-001 — Inclusion Plotter Overhaul (`InclusionPlotterEngine/Store/Screen.kt`, `PlotterTemplatePicker.kt`):**

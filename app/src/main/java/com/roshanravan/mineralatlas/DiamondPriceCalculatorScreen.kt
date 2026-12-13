@@ -50,15 +50,16 @@ internal fun DiamondPriceCalculatorScreen(
     var syncMeta by remember { mutableStateOf(DiamondPriceStore.loadSyncMetadata(context)) }
     var activeEntries by remember { mutableStateOf(DiamondPriceStore.loadActiveEntries(context)) }
     var memoryItems by remember { mutableStateOf(DiamondPriceStore.loadMemory(context)) }
+    var isSyncing by remember { mutableStateOf(false) }
 
-    // Active provider & specification state
+    // Active specification state (19 unified shapes; actual shape kept separate from benchmark!)
     var shape by rememberSaveable { mutableStateOf(settings.defaultShape) }
-    var showExtendedShapes by rememberSaveable { mutableStateOf(false) }
     var benchmarkShape by rememberSaveable { mutableStateOf(settings.defaultShape.defaultBenchmark) }
     var manualBenchmarkOverride by rememberSaveable { mutableStateOf(false) }
     var weightText by rememberSaveable { mutableStateOf("1.50") }
     var colorGrade by rememberSaveable { mutableStateOf(settings.defaultColor) }
     var clarityGrade by rememberSaveable { mutableStateOf(settings.defaultClarity) }
+    var showCalcNotes by rememberSaveable { mutableStateOf(false) }
 
     // Reference / Manual price & 3-way bidirectional commercial fields
     var manualReferenceText by rememberSaveable { mutableStateOf("10000") }
@@ -74,6 +75,111 @@ internal fun DiamondPriceCalculatorScreen(
     var pendingCsvRaw by remember { mutableStateOf<String?>(null) }
     var pendingImportScale by remember { mutableStateOf<PriceUnitScaleMode?>(null) }
     var pendingImportPreview by remember { mutableStateOf<DiamondPriceImportPreview?>(null) }
+
+    fun performLiveDownload(
+        provider: DiamondPriceProviderMode,
+        primaryId: String,
+        secret: String,
+        onFinished: (String) -> Unit = {},
+    ) {
+        if (!provider.requiresNetwork) {
+            onFinished("Selected provider operates locally without remote download.")
+            return
+        }
+        if (!settings.connectionAuthorized) {
+            onFinished("Enable 'Authorize Live Connection' first to transmit credentials.")
+            return
+        }
+        if (primaryId.isBlank() || secret.isBlank()) {
+            onFinished("Enter or save valid Rapaport Username & Password first.")
+            return
+        }
+        isSyncing = true
+        scope.launch {
+            val nowStamp = DiamondPriceStore.nowUtcStamp()
+            val nowMs = System.currentTimeMillis()
+            val dual = withContext(Dispatchers.IO) {
+                DiamondPriceProviderClient.downloadBothLists(
+                    provider = provider,
+                    username = primaryId,
+                    password = secret,
+                    importedAtUtc = nowStamp,
+                )
+            }
+
+            val messages = mutableListOf<String>()
+            val errors = mutableListOf<String>()
+            withContext(Dispatchers.IO) {
+                if (dual.roundOutcome.success && dual.roundOutcome.preview != null) {
+                    DiamondPriceStore.commitPriceList(
+                        context = context,
+                        shape = DiamondBenchmarkShape.Round,
+                        provider = provider,
+                        sourceFormat = dual.roundOutcome.sourceFormat,
+                        publicationDate = dual.roundOutcome.preview.publicationDate,
+                        rawChecksumSource = dual.roundOutcome.rawChecksumSource,
+                        entries = dual.roundOutcome.preview.entries,
+                    )
+                    messages += dual.roundOutcome.message
+                } else {
+                    errors += "Round: ${dual.roundOutcome.message}"
+                }
+                if (dual.pearOutcome.success && dual.pearOutcome.preview != null) {
+                    DiamondPriceStore.commitPriceList(
+                        context = context,
+                        shape = DiamondBenchmarkShape.Pear,
+                        provider = provider,
+                        sourceFormat = dual.pearOutcome.sourceFormat,
+                        publicationDate = dual.pearOutcome.preview.publicationDate,
+                        rawChecksumSource = dual.pearOutcome.rawChecksumSource,
+                        entries = dual.pearOutcome.preview.entries,
+                    )
+                    messages += dual.pearOutcome.message
+                } else {
+                    errors += "Pear: ${dual.pearOutcome.message}"
+                }
+                val latest = DiamondPriceStore.loadSyncMetadata(context)
+                val nextMeta = latest.copy(
+                    lastAttemptedSyncUtc = nowStamp,
+                    lastAttemptEpochMs = nowMs,
+                    lastSyncStatus = when {
+                        dual.bothSuccess -> "Updated Round & Pear (${provider.label})"
+                        dual.anySuccess -> "Partial update (${messages.joinToString("; ")})"
+                        else -> "Update failed — previous valid cache preserved"
+                    },
+                    lastSyncError = errors.joinToString(" · "),
+                    activeProvider = provider,
+                    isConnected = dual.anySuccess,
+                )
+                DiamondPriceStore.saveSyncMetadata(context, nextMeta)
+            }
+            activeEntries = withContext(Dispatchers.IO) { DiamondPriceStore.loadActiveEntries(context) }
+            syncMeta = DiamondPriceStore.loadSyncMetadata(context)
+            isSyncing = false
+            val summary = (messages + errors).joinToString(" | ")
+            statusBanner = summary
+            onFinished(summary)
+        }
+    }
+
+    // Opt-in automatic sync check on screen open (STRICTLY OFF by default; requires explicit authorization + saved creds!)
+    LaunchedEffect(settings.autoSyncFrequency, settings.connectionAuthorized, syncMeta.activeProvider) {
+        if (syncMeta.activeProvider.requiresNetwork &&
+            DiamondPriceProviderClient.shouldRunAutoSync(
+                frequency = settings.autoSyncFrequency,
+                autoSyncAuthorized = settings.connectionAuthorized,
+                lastAttemptEpochMs = syncMeta.lastAttemptEpochMs,
+                nowEpochMs = System.currentTimeMillis(),
+            )
+        ) {
+            val stored = withContext(Dispatchers.IO) { DiamondKeystoreCredentialStore.loadCredentials(context) }
+            if (stored != null && stored.provider == syncMeta.activeProvider &&
+                stored.primaryId.isNotBlank() && stored.secret.isNotBlank()
+            ) {
+                performLiveDownload(stored.provider, stored.primaryId, stored.secret)
+            }
+        }
+    }
 
     // Handle deep-links from Universal Tool Finder or Weight Estimator
     LaunchedEffect(initialQuery) {
@@ -137,24 +243,29 @@ internal fun DiamondPriceCalculatorScreen(
         )
     }
 
-    val useActiveListBenchmark = syncMeta.activeProvider != DiamondPriceProviderMode.Manual && lookup.matchedEntry != null
+    val matchedEntry = lookup.matchedEntry
+    val useActiveListBenchmark = syncMeta.activeProvider != DiamondPriceProviderMode.Manual && matchedEntry != null
     val activeBenchmarkPerCt: BigDecimal? = if (useActiveListBenchmark) {
-        lookup.matchedEntry?.pricePerCarat
+        matchedEntry?.pricePerCarat
     } else {
         DiamondPriceEngine.parseDecimal(manualReferenceText)?.takeIf { it > BigDecimal.ZERO }
     }
 
     val currentSourceLabel = when {
-        syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture && lookup.matchedEntry != null ->
-            "Fictional Demo Fixture (NOT Real Prices)"
-        useActiveListBenchmark -> lookup.matchedEntry?.pricingSource ?: syncMeta.activeProvider.label
+        syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture && matchedEntry != null ->
+            "Fictional Demo (NOT Real Prices)"
+        useActiveListBenchmark -> matchedEntry?.pricingSource ?: syncMeta.activeProvider.label
         activeBenchmarkPerCt != null -> "Manual Reference Price"
         else -> "Manual Pricing (Direct)"
     }
     val currentPubDate = if (useActiveListBenchmark) {
-        lookup.matchedEntry?.publicationDate ?: "Unknown"
+        matchedEntry?.publicationDate ?: "Unknown"
     } else {
         "Manual"
+    }
+    val activeFreshness = remember(currentPubDate, useActiveListBenchmark) {
+        if (!useActiveListBenchmark) "Offline Manual Ready"
+        else DiamondPriceStore.evaluateFreshnessLabel(currentPubDate)
     }
 
     fun syncDerivedFields(res: DiamondPriceCalculationResult, skipField: DiamondEditableField?) {
@@ -182,7 +293,6 @@ internal fun DiamondPriceCalculatorScreen(
         syncDerivedFields(res, skipField = null)
     }
 
-    // Recalculate cleanly whenever diamond specification or active benchmark changes (respecting lock mode!)
     LaunchedEffect(weightText, activeBenchmarkPerCt, lockMode, colorGrade, clarityGrade, benchmarkShape) {
         recalcFromSpecChange()
     }
@@ -212,7 +322,7 @@ internal fun DiamondPriceCalculatorScreen(
                 Tab(
                     selected = activeTab == tab,
                     onClick = { activeTab = tab },
-                    text = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    text = { NoWrapLabel(label) },
                 )
             }
         }
@@ -221,64 +331,83 @@ internal fun DiamondPriceCalculatorScreen(
             DiamondCalcTab.Calculator -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().imePadding(),
-                    contentPadding = PaddingValues(14.dp),
+                    contentPadding = PaddingValues(12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    // 1. Source, Publication Dates & Freshness Banner
+                    // 1. Compact Dealer Status Bar (Source, Dates, Freshness, Quick Setup/Update)
                     item {
                         ElevatedCard(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                         ) {
-                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Diamond Price Calculator", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                    TextButton(onClick = { activeTab = DiamondCalcTab.SetupSettings }) { Text("Provider / Import") }
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                AdaptiveHeaderActionRow(
+                                    title = "$currentSourceLabel · $activeFreshness",
+                                    titleStyle = MaterialTheme.typography.titleSmall,
+                                    titleFontWeight = FontWeight.Bold,
+                                    subtitle = "Round: ${if (syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture) "Demo" else syncMeta.roundPublicationDate} · Pear: ${if (syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture) "Demo" else syncMeta.pearPublicationDate}",
+                                ) {
+                                    ResponsiveActionRow(horizontalSpacing = 6.dp) {
+                                        if (syncMeta.activeProvider.requiresNetwork && settings.connectionAuthorized) {
+                                            FilledTonalButton(
+                                                enabled = !isSyncing,
+                                                modifier = Modifier.heightIn(min = 48.dp),
+                                                onClick = {
+                                                    scope.launch {
+                                                        val stored = withContext(Dispatchers.IO) { DiamondKeystoreCredentialStore.loadCredentials(context) }
+                                                        if (stored != null) {
+                                                            performLiveDownload(syncMeta.activeProvider, stored.primaryId, stored.secret)
+                                                        } else {
+                                                            activeTab = DiamondCalcTab.SetupSettings
+                                                            statusBanner = "Enter credentials in Setup & Settings to update lists."
+                                                        }
+                                                    }
+                                                },
+                                            ) { NoWrapLabel(if (isSyncing) "Updating..." else "Update Lists") }
+                                        }
+                                        OutlinedButton(
+                                            onClick = { activeTab = DiamondCalcTab.SetupSettings },
+                                            modifier = Modifier.heightIn(min = 48.dp),
+                                        ) { NoWrapLabel("Provider / Setup") }
+                                    }
                                 }
-                                Text(
-                                    "Source: $currentSourceLabel · Date: $currentPubDate",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                                Text(
-                                    "Round List: ${if (syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture) "Demo Fixture" else syncMeta.roundPublicationDate}  ·  Pear List: ${if (syncMeta.activeProvider == DiamondPriceProviderMode.FictionalFixture) "Demo Fixture" else syncMeta.pearPublicationDate}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Text(
-                                    DiamondPriceEngine.FANCY_LGD_GUARDRAIL_NOTE,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
                             }
                         }
                     }
 
-                    // 2. Diamond Specification (Shape, Benchmark Override, Weight, Color, Clarity)
+                    // 2. Primary Everyday Dealer Controls: Unified 19-Shape Selector, Weight, Benchmark, Adaptive Color & Clarity Grids
                     item {
                         OutlinedCard(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Diamond Specification", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                                    TextButton(onClick = { showExtendedShapes = !showExtendedShapes }) {
-                                        Text(if (showExtendedShapes) "Core Shapes" else "Antique & Specialty")
-                                    }
-                                }
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    DiamondCalcShape.entries.filter { showExtendedShapes || !it.isExtended }.forEach { sh ->
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                // Unified 19-Shape Selector (Commonly traded first, followed by historical & specialty cuts)
+                                Text("Shape (${shape.label})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    DiamondCalcShape.entries.forEach { sh ->
                                         FilterChip(
                                             selected = shape == sh,
                                             onClick = {
                                                 shape = sh
                                                 if (!manualBenchmarkOverride) benchmarkShape = sh.defaultBenchmark
                                             },
-                                            label = { Text(sh.label, style = MaterialTheme.typography.labelSmall) },
+                                            label = { NoWrapLabel(sh.label, style = MaterialTheme.typography.labelSmall) },
                                         )
                                     }
                                 }
-                                // Benchmark list selector (Round vs Pear)
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("Benchmark:", style = MaterialTheme.typography.labelMedium)
+
+                                // Carat weight (3 decimals supported) + Benchmark Override + Weight Estimator handoff
+                                OutlinedTextField(
+                                    value = weightText,
+                                    onValueChange = { weightText = it },
+                                    label = { Text("Carat Weight (e.g. 1.500 ct)") },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+
+                                ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
                                     DiamondBenchmarkShape.entries.forEach { bs ->
                                         FilterChip(
                                             selected = benchmarkShape == bs,
@@ -286,54 +415,38 @@ internal fun DiamondPriceCalculatorScreen(
                                                 benchmarkShape = bs
                                                 manualBenchmarkOverride = true
                                             },
-                                            label = { Text(bs.label, style = MaterialTheme.typography.labelSmall) },
+                                            label = { NoWrapLabel("Ref: ${bs.label}", style = MaterialTheme.typography.labelSmall) },
                                         )
                                     }
-                                }
-                                if (shape != DiamondCalcShape.Round && benchmarkShape == DiamondBenchmarkShape.Pear) {
-                                    Text(
-                                        DiamondPriceEngine.PEAR_BENCHMARK_NOTE,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
+                                    OutlinedButton(
+                                        onClick = onOpenWeightEstimator,
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) { NoWrapLabel("Est. Weight") }
                                 }
 
-                                // Carat weight (3 decimals supported) + optional Weight Estimator link
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    OutlinedTextField(
-                                        value = weightText,
-                                        onValueChange = { weightText = it },
-                                        label = { Text("Weight (ct, e.g. 1.500)") },
-                                        singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                        modifier = Modifier.weight(1f),
-                                    )
-                                    OutlinedButton(onClick = onOpenWeightEstimator) { Text("Est. Weight") }
-                                }
+                                // Compact Adaptive Color Grid (D–Z)
+                                Text("Color Grade ($colorGrade)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                AdaptiveCompactTileGrid(
+                                    items = DiamondPriceEngine.COLOR_GRADES,
+                                    selectedItem = colorGrade,
+                                    labelOf = { it },
+                                    onSelect = { colorGrade = it },
+                                    minCellWidthDp = 46.dp,
+                                    minColumns = 5,
+                                    maxColumns = 12,
+                                )
 
-                                // Color D–Z chips
-                                Text("Color ($colorGrade)", style = MaterialTheme.typography.labelMedium)
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    DiamondPriceEngine.COLOR_GRADES.forEach { c ->
-                                        FilterChip(
-                                            selected = colorGrade == c,
-                                            onClick = { colorGrade = c },
-                                            label = { Text(c, style = MaterialTheme.typography.labelSmall) },
-                                        )
-                                    }
-                                }
-
-                                // Clarity FL–I3 chips
-                                Text("Clarity ($clarityGrade)", style = MaterialTheme.typography.labelMedium)
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    DiamondPriceEngine.CLARITY_GRADES.forEach { cl ->
-                                        FilterChip(
-                                            selected = clarityGrade == cl,
-                                            onClick = { clarityGrade = cl },
-                                            label = { Text(cl, style = MaterialTheme.typography.labelSmall) },
-                                        )
-                                    }
-                                }
+                                // Compact Adaptive Clarity Grid (FL–I3)
+                                Text("Clarity Grade ($clarityGrade)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                AdaptiveCompactTileGrid(
+                                    items = DiamondPriceEngine.CLARITY_GRADES,
+                                    selectedItem = clarityGrade,
+                                    labelOf = { it },
+                                    onSelect = { clarityGrade = it },
+                                    minCellWidthDp = 58.dp,
+                                    minColumns = 4,
+                                    maxColumns = 12,
+                                )
                                 if (clarityGrade == "SI3") {
                                     Text(DiamondPriceEngine.SI3_COMMERCIAL_NOTE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                                 }
@@ -341,46 +454,46 @@ internal fun DiamondPriceCalculatorScreen(
                         }
                     }
 
-                    // 3. Benchmark / Manual Reference Card
+                    // 3. Active Benchmark / Manual Reference Card
                     item {
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                if (useActiveListBenchmark && lookup.matchedEntry != null) {
-                                    val entry = lookup.matchedEntry!!
+                                if (useActiveListBenchmark) {
+                                    val entry = matchedEntry!!
                                     Text(
-                                        "Active Benchmark: $${DiamondPriceEngine.formatCurrency(entry.pricePerCarat, settings.currencyDecimals)}/ct  ·  Bracket: ${lookup.bracketLabel}",
+                                        "Benchmark: $${DiamondPriceEngine.formatCurrency(entry.pricePerCarat, settings.currencyDecimals)}/ct  ·  ${lookup.bracketLabel}",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
-                                    Text(lookup.statusNote, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     liveResult.benchmarkTotal?.let { bt ->
                                         Text(
-                                            "Benchmark Total (${weightText} ct): $${DiamondPriceEngine.formatCurrency(bt, settings.currencyDecimals)}",
+                                            "List Total ($weightText ct): $${DiamondPriceEngine.formatCurrency(bt, settings.currencyDecimals)}" +
+                                                if (lookup.usedFlToIfMapping) " · FL→IF ref" else "",
                                             style = MaterialTheme.typography.bodySmall,
                                         )
                                     }
                                 } else {
                                     Text(
                                         if (syncMeta.activeProvider == DiamondPriceProviderMode.Manual) {
-                                            "Manual Reference Price (Offline — Leave Blank for Direct Net Pricing)"
+                                            "Manual Reference (Offline)"
                                         } else {
-                                            lookup.statusNote
+                                            "Manual Fallback · ${lookup.statusNote}"
                                         },
-                                        style = MaterialTheme.typography.labelMedium,
+                                        style = MaterialTheme.typography.labelLarge,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
                                     OutlinedTextField(
                                         value = manualReferenceText,
                                         onValueChange = { manualReferenceText = it },
-                                        label = { Text("Manual Reference USD / Carat (Optional)") },
+                                        label = { Text("Reference USD / Carat (Optional)") },
                                         singleLine = true,
                                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                     liveResult.benchmarkTotal?.let { bt ->
                                         Text(
-                                            "Manual Reference Total: $${DiamondPriceEngine.formatCurrency(bt, settings.currencyDecimals)}",
+                                            "Reference Total: $${DiamondPriceEngine.formatCurrency(bt, settings.currencyDecimals)}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -390,80 +503,118 @@ internal fun DiamondPriceCalculatorScreen(
                         }
                     }
 
-                    // 4. Bidirectional Commercial Fields (Discount %, Net $/ct, Net Total $) + Quick Controls
+                    // 4. Bidirectional Pricing Engine (Discount %, Net $/ct, Net Total $) + Lock Mode + Quick Presets
                     item {
                         ElevatedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Bidirectional Pricing", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                AdaptiveHeaderActionRow(
+                                    title = "Bidirectional Pricing",
+                                    titleStyle = MaterialTheme.typography.titleSmall,
+                                    titleFontWeight = FontWeight.Bold,
+                                ) {
+                                    ResponsiveChipFlow(horizontalSpacing = 4.dp) {
                                         DiamondCalcLockMode.entries.forEach { lm ->
                                             FilterChip(
                                                 selected = lockMode == lm,
                                                 onClick = { lockMode = lm },
-                                                label = { Text(lm.label, style = MaterialTheme.typography.labelSmall) },
+                                                label = { NoWrapLabel(lm.label, style = MaterialTheme.typography.labelSmall) },
                                             )
                                         }
                                     }
                                 }
 
-                                // 3 independently editable commercial fields
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    OutlinedTextField(
-                                        value = if (activeBenchmarkPerCt != null) discountText else "",
-                                        onValueChange = { raw ->
-                                            discountText = raw
-                                            lastEditedField = DiamondEditableField.AdjustmentPct
-                                            val res = DiamondPriceEngine.calculateFromAdjustment(
-                                                weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw),
+                                // Responsive 3-field layout: stacked cleanly on narrow/scaled screens so inputs stay legible!
+                                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                    val stackFields = maxWidth < 380.dp
+                                    if (stackFields) {
+                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            DiamondBidirectionalField(
+                                                label = "Adj %",
+                                                value = if (activeBenchmarkPerCt != null) discountText else "",
+                                                enabled = activeBenchmarkPerCt != null,
+                                                onChange = { raw ->
+                                                    discountText = raw
+                                                    lastEditedField = DiamondEditableField.AdjustmentPct
+                                                    val res = DiamondPriceEngine.calculateFromAdjustment(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.AdjustmentPct)
+                                                },
+                                                modifier = Modifier.fillMaxWidth(),
                                             )
-                                            syncDerivedFields(res, skipField = DiamondEditableField.AdjustmentPct)
-                                        },
-                                        enabled = activeBenchmarkPerCt != null,
-                                        label = { Text("Adj. %") },
-                                        singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                        modifier = Modifier.weight(0.9f),
-                                    )
-                                    OutlinedTextField(
-                                        value = netPerCtText,
-                                        onValueChange = { raw ->
-                                            netPerCtText = raw
-                                            lastEditedField = DiamondEditableField.NetPerCt
-                                            val res = DiamondPriceEngine.calculateFromNetPerCt(
-                                                weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw),
+                                            DiamondBidirectionalField(
+                                                label = "Net $/ct",
+                                                value = netPerCtText,
+                                                enabled = true,
+                                                onChange = { raw ->
+                                                    netPerCtText = raw
+                                                    lastEditedField = DiamondEditableField.NetPerCt
+                                                    val res = DiamondPriceEngine.calculateFromNetPerCt(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.NetPerCt)
+                                                },
+                                                modifier = Modifier.fillMaxWidth(),
                                             )
-                                            syncDerivedFields(res, skipField = DiamondEditableField.NetPerCt)
-                                        },
-                                        label = { Text("Net $/ct") },
-                                        singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                        modifier = Modifier.weight(1.05f),
-                                    )
-                                    OutlinedTextField(
-                                        value = netTotalText,
-                                        onValueChange = { raw ->
-                                            netTotalText = raw
-                                            lastEditedField = DiamondEditableField.NetTotal
-                                            val res = DiamondPriceEngine.calculateFromNetTotal(
-                                                weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw),
+                                            DiamondBidirectionalField(
+                                                label = "Net Total $",
+                                                value = netTotalText,
+                                                enabled = true,
+                                                onChange = { raw ->
+                                                    netTotalText = raw
+                                                    lastEditedField = DiamondEditableField.NetTotal
+                                                    val res = DiamondPriceEngine.calculateFromNetTotal(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.NetTotal)
+                                                },
+                                                modifier = Modifier.fillMaxWidth(),
                                             )
-                                            syncDerivedFields(res, skipField = DiamondEditableField.NetTotal)
-                                        },
-                                        label = { Text("Net Total $") },
-                                        singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                        modifier = Modifier.weight(1.1f),
-                                    )
+                                        }
+                                    } else {
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            DiamondBidirectionalField(
+                                                label = "Adj %",
+                                                value = if (activeBenchmarkPerCt != null) discountText else "",
+                                                enabled = activeBenchmarkPerCt != null,
+                                                onChange = { raw ->
+                                                    discountText = raw
+                                                    lastEditedField = DiamondEditableField.AdjustmentPct
+                                                    val res = DiamondPriceEngine.calculateFromAdjustment(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.AdjustmentPct)
+                                                },
+                                                modifier = Modifier.weight(0.95f),
+                                            )
+                                            DiamondBidirectionalField(
+                                                label = "Net $/ct",
+                                                value = netPerCtText,
+                                                enabled = true,
+                                                onChange = { raw ->
+                                                    netPerCtText = raw
+                                                    lastEditedField = DiamondEditableField.NetPerCt
+                                                    val res = DiamondPriceEngine.calculateFromNetPerCt(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.NetPerCt)
+                                                },
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            DiamondBidirectionalField(
+                                                label = "Net Total $",
+                                                value = netTotalText,
+                                                enabled = true,
+                                                onChange = { raw ->
+                                                    netTotalText = raw
+                                                    lastEditedField = DiamondEditableField.NetTotal
+                                                    val res = DiamondPriceEngine.calculateFromNetTotal(weightBd, activeBenchmarkPerCt, DiamondPriceEngine.parseDecimal(raw))
+                                                    syncDerivedFields(res, skipField = DiamondEditableField.NetTotal)
+                                                },
+                                                modifier = Modifier.weight(1.05f),
+                                            )
+                                        }
+                                    }
                                 }
 
-                                if (!liveResult.valid && liveResult.errorMessage != null) {
+                                // Live Result Highlight
+                                if (!liveResult.valid) {
                                     Text(
-                                        liveResult.errorMessage,
+                                        liveResult.errorMessage ?: "Invalid calculation inputs.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error,
                                     )
-                                } else if (liveResult.valid) {
+                                } else {
                                     Surface(
                                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
                                         shape = MaterialTheme.shapes.small,
@@ -471,41 +622,45 @@ internal fun DiamondPriceCalculatorScreen(
                                     ) {
                                         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                "Net: $${DiamondPriceEngine.formatCurrency(liveResult.netPerCt, 2)}/ct   ·   Total: $${DiamondPriceEngine.formatCurrency(liveResult.netTotal, 2)}",
+                                                "Net $${DiamondPriceEngine.formatCurrency(liveResult.netPerCt, settings.currencyDecimals)}/ct  ·  Total $${DiamondPriceEngine.formatCurrency(liveResult.netTotal, settings.currencyDecimals)}",
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                             )
-                                            liveResult.adjustmentPct?.let { adj ->
-                                                Text(
-                                                    "Adjustment: ${DiamondPriceEngine.formatPercent(adj, settings.adjustmentDecimals)}  (Benchmark Total $${DiamondPriceEngine.formatCurrency(liveResult.benchmarkTotal ?: BigDecimal.ZERO, 2)})",
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                )
-                                            }
+                                            val adjSummary = liveResult.adjustmentPct?.let {
+                                                "Adjustment: ${DiamondPriceEngine.formatPercent(it, settings.adjustmentDecimals)} off ${benchmarkShape.key} ref"
+                                            } ?: "Direct Manual Net Pricing"
+                                            Text(
+                                                "${liveResult.weightCt.toPlainString()} ct ${shape.label} · $colorGrade $clarityGrade · $adjSummary",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            )
                                         }
                                     }
                                 }
 
-                                // Quick Absolute Presets (-5% to -50%)
+                                // Quick Discount Presets & Incremental Adjustments
                                 if (activeBenchmarkPerCt != null) {
-                                    Text("Quick Absolute Discount Presets", style = MaterialTheme.typography.labelSmall)
-                                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text("Quick Discount Presets", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         DiamondPriceEngine.QUICK_DISCOUNT_PRESETS.forEach { pct ->
+                                            val isSelected = DiamondPriceEngine.parseDecimal(discountText)?.compareTo(BigDecimal(pct)) == 0
                                             FilterChip(
-                                                selected = DiamondPriceEngine.parseDecimal(discountText)?.compareTo(BigDecimal(pct)) == 0,
+                                                selected = isSelected,
                                                 onClick = {
+                                                    val next = BigDecimal(pct)
                                                     discountText = pct.toString()
                                                     lastEditedField = DiamondEditableField.AdjustmentPct
-                                                    val res = DiamondPriceEngine.calculateFromAdjustment(weightBd, activeBenchmarkPerCt, BigDecimal(pct))
+                                                    val res = DiamondPriceEngine.calculateFromAdjustment(weightBd, activeBenchmarkPerCt, next)
                                                     syncDerivedFields(res, skipField = DiamondEditableField.AdjustmentPct)
                                                 },
-                                                label = { Text("$pct%", style = MaterialTheme.typography.labelSmall) },
+                                                label = { NoWrapLabel("$pct%", style = MaterialTheme.typography.labelSmall) },
                                             )
                                         }
                                     }
-                                    // Incremental Adjustments (-5, -1, +1, +5 percentage points)
-                                    Text("Incremental Step (Percentage Points)", style = MaterialTheme.typography.labelSmall)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    ResponsiveActionRow(horizontalSpacing = 6.dp) {
                                         DiamondPriceEngine.INCREMENTAL_STEPS.forEach { step ->
+                                            val lbl = if (step > 0) "+$step%" else "$step%"
                                             OutlinedButton(
                                                 onClick = {
                                                     val cur = DiamondPriceEngine.parseDecimal(discountText) ?: BigDecimal.ZERO
@@ -515,19 +670,27 @@ internal fun DiamondPriceCalculatorScreen(
                                                     val res = DiamondPriceEngine.calculateFromAdjustment(weightBd, activeBenchmarkPerCt, next)
                                                     syncDerivedFields(res, skipField = DiamondEditableField.AdjustmentPct)
                                                 },
-                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                                modifier = Modifier.weight(1f),
-                                            ) {
-                                                Text(if (step > 0) "+$step" else "$step", style = MaterialTheme.typography.labelSmall)
-                                            }
+                                                modifier = Modifier.heightIn(min = 48.dp),
+                                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                            ) { NoWrapLabel(lbl, style = MaterialTheme.typography.labelMedium) }
                                         }
                                     }
                                 }
 
-                                // Copy format, M+ Memory & Reset
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Button(
+                                // Copy Format + Memory M+ + Reset
+                                ResponsiveChipFlow(horizontalSpacing = 6.dp) {
+                                    DiamondCopyFormat.entries.forEach { fmt ->
+                                        FilterChip(
+                                            selected = copyFormat == fmt,
+                                            onClick = { copyFormat = fmt },
+                                            label = { NoWrapLabel(fmt.label, style = MaterialTheme.typography.labelSmall) },
+                                        )
+                                    }
+                                }
+                                ResponsiveActionRow {
+                                    FilledTonalButton(
                                         enabled = liveResult.valid,
+                                        modifier = Modifier.heightIn(min = 48.dp),
                                         onClick = {
                                             val text = DiamondPriceEngine.formatCopyText(
                                                 format = copyFormat,
@@ -543,36 +706,32 @@ internal fun DiamondPriceCalculatorScreen(
                                                 ?.setPrimaryClip(ClipData.newPlainText("Diamond Price", text))
                                             statusBanner = "Copied (${copyFormat.label}): $text"
                                         },
-                                    ) { Text("Copy (${copyFormat.label})") }
-                                    FilledTonalButton(
-                                        onClick = {
-                                            val vals = DiamondCopyFormat.entries
-                                            copyFormat = vals[(copyFormat.ordinal + 1) % vals.size]
-                                        },
-                                    ) { Text("Format") }
-                                    FilledTonalButton(
+                                    ) { NoWrapLabel("Copy") }
+                                    OutlinedButton(
                                         enabled = liveResult.valid,
+                                        modifier = Modifier.heightIn(min = 48.dp),
                                         onClick = {
                                             val item = DiamondMemoryItem(
-                                                id = "dm_${System.currentTimeMillis()}",
+                                                id = "mem_${System.currentTimeMillis()}",
                                                 savedAtUtc = DiamondPriceStore.nowUtcStamp(),
                                                 shape = shape,
                                                 benchmarkShape = benchmarkShape,
-                                                weightCt = weightText,
+                                                weightCt = liveResult.weightCt.toPlainString(),
                                                 colorGrade = colorGrade,
                                                 clarityGrade = clarityGrade,
-                                                referencePerCt = liveResult.benchmarkPerCt?.let { DiamondPriceEngine.formatCurrency(it, 2) },
+                                                referencePerCt = liveResult.benchmarkPerCt?.let { DiamondPriceEngine.formatCurrency(it, settings.currencyDecimals) },
                                                 publicationDate = currentPubDate,
                                                 sourceLabel = currentSourceLabel,
-                                                adjustmentPct = liveResult.adjustmentPct?.let { DiamondPriceEngine.formatPercent(it, 2) },
-                                                netPerCt = DiamondPriceEngine.formatCurrency(liveResult.netPerCt, 2),
-                                                netTotal = DiamondPriceEngine.formatCurrency(liveResult.netTotal, 2),
+                                                adjustmentPct = liveResult.adjustmentPct?.let { DiamondPriceEngine.formatPercent(it, settings.adjustmentDecimals) },
+                                                netPerCt = DiamondPriceEngine.formatCurrency(liveResult.netPerCt, settings.currencyDecimals),
+                                                netTotal = DiamondPriceEngine.formatCurrency(liveResult.netTotal, settings.currencyDecimals),
                                             )
                                             memoryItems = DiamondPriceStore.addMemoryItem(context, item)
-                                            statusBanner = "Saved to Memory (M+): ${item.weightCt} ct ${item.colorGrade} ${item.clarityGrade}"
+                                            statusBanner = "Saved to Memory (${memoryItems.size} entries)."
                                         },
-                                    ) { Text("M+") }
-                                    OutlinedButton(
+                                    ) { NoWrapLabel("M+ Save") }
+                                    TextButton(
+                                        modifier = Modifier.heightIn(min = 48.dp),
                                         onClick = {
                                             shape = settings.defaultShape
                                             benchmarkShape = settings.defaultShape.defaultBenchmark
@@ -581,33 +740,42 @@ internal fun DiamondPriceCalculatorScreen(
                                             colorGrade = settings.defaultColor
                                             clarityGrade = settings.defaultClarity
                                             discountText = settings.defaultDiscountPct
-                                            manualReferenceText = "10000"
                                             lastEditedField = DiamondEditableField.AdjustmentPct
-                                            recalcFromSpecChange()
                                             statusBanner = "Reset calculator inputs."
                                         },
-                                    ) { Text("Reset") }
+                                    ) { NoWrapLabel("Reset") }
+                                }
+                                statusBanner?.let { msg ->
+                                    Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                 }
                             }
                         }
                     }
 
-                    statusBanner?.let { msg ->
-                        item {
-                            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
-                                Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(10.dp))
+                    // 5. Compact Expandable Notes & Required Provider Disclosure
+                    item {
+                        OutlinedCard(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                AdaptiveHeaderActionRow(
+                                    title = "Benchmark Notes & Provider Disclosure",
+                                    titleStyle = MaterialTheme.typography.labelLarge,
+                                ) {
+                                    TextButton(
+                                        onClick = { showCalcNotes = !showCalcNotes },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) { NoWrapLabel(if (showCalcNotes) "Hide Notes" else "Show Notes") }
+                                }
+                                if (showCalcNotes) {
+                                    Text("• ${DiamondPriceEngine.PEAR_BENCHMARK_NOTE}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("• ${DiamondPriceEngine.FANCY_LGD_GUARDRAIL_NOTE}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Text(
+                                    DiamondPriceEngine.REQUIRED_PROVIDER_DISCLOSURE,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
-                    }
-
-                    // Required Legal Provider Disclosure (MA-008 Section 22)
-                    item {
-                        Text(
-                            DiamondPriceEngine.REQUIRED_PROVIDER_DISCLOSURE,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
-                        )
                     }
                 }
             }
@@ -615,6 +783,7 @@ internal fun DiamondPriceCalculatorScreen(
             DiamondCalcTab.Matrix -> {
                 DiamondPriceMatrixTab(
                     entries = effectiveEntries,
+                    providerMode = syncMeta.activeProvider,
                     showHundreds = settings.showMatrixInHundreds,
                     onToggleHundreds = { v ->
                         settings = settings.copy(showMatrixInHundreds = v)
@@ -622,13 +791,14 @@ internal fun DiamondPriceCalculatorScreen(
                     },
                     onSelectCell = { entry ->
                         benchmarkShape = entry.benchmarkShape
-                        if (entry.benchmarkShape == DiamondBenchmarkShape.Round) shape = DiamondCalcShape.Round
+                        manualBenchmarkOverride = true
                         weightText = entry.minimumCarat.toPlainString()
                         colorGrade = entry.colorGrade
                         clarityGrade = entry.clarityGrade
                         activeTab = DiamondCalcTab.Calculator
-                        statusBanner = "Loaded ${entry.benchmarkShape.key} ${entry.minimumCarat}–${entry.maximumCarat} ct ${entry.colorGrade} ${entry.clarityGrade} ($${DiamondPriceEngine.formatCurrency(entry.pricePerCarat, 0)}/ct)."
+                        statusBanner = "Loaded ${entry.benchmarkShape.key} ${entry.minimumCarat}–${entry.maximumCarat} ct ${entry.colorGrade} ${entry.clarityGrade}."
                     },
+                    onOpenSetup = { activeTab = DiamondCalcTab.SetupSettings },
                 )
             }
 
@@ -638,15 +808,21 @@ internal fun DiamondPriceCalculatorScreen(
                     onRecall = { item ->
                         shape = item.shape
                         benchmarkShape = item.benchmarkShape
+                        manualBenchmarkOverride = true
                         weightText = item.weightCt
                         colorGrade = item.colorGrade
                         clarityGrade = item.clarityGrade
-                        if (item.referencePerCt != null) manualReferenceText = item.referencePerCt
+                        item.referencePerCt?.let { manualReferenceText = it }
                         netPerCtText = item.netPerCt
                         netTotalText = item.netTotal
-                        item.adjustmentPct?.replace("%", "")?.replace("+", "")?.let { discountText = it }
+                        item.adjustmentPct?.let {
+                            discountText = it.replace("%", "").replace("+", "").trim()
+                            lastEditedField = DiamondEditableField.AdjustmentPct
+                        } ?: run {
+                            lastEditedField = DiamondEditableField.NetPerCt
+                        }
                         activeTab = DiamondCalcTab.Calculator
-                        statusBanner = "Recalled (MR): ${item.weightCt} ct ${item.colorGrade} ${item.clarityGrade}"
+                        statusBanner = "Recalled ${item.weightCt} ct ${item.shape.label} ${item.colorGrade} ${item.clarityGrade} (${item.publicationDate})."
                     },
                     onDelete = { id -> memoryItems = DiamondPriceStore.deleteMemoryItem(context, id) },
                     onClearAll = { memoryItems = DiamondPriceStore.clearMemory(context) },
@@ -658,38 +834,75 @@ internal fun DiamondPriceCalculatorScreen(
                     settings = settings,
                     syncMeta = syncMeta,
                     activeEntryCount = activeEntries.size,
+                    isSyncing = isSyncing,
                     pendingPreview = pendingImportPreview,
                     pendingScale = pendingImportScale,
                     onUpdateSettings = { next ->
                         settings = next
                         DiamondPriceStore.saveSettings(context, next)
                     },
-                    onSelectProvider = { prov ->
-                        syncMeta = syncMeta.copy(activeProvider = prov, lastSyncStatus = "Active provider: ${prov.label}")
-                        DiamondPriceStore.saveSyncMetadata(context, syncMeta)
-                        statusBanner = "Provider switched to ${prov.label}."
+                    onSelectProvider = { nextProvider ->
+                        val nextMeta = syncMeta.copy(activeProvider = nextProvider)
+                        syncMeta = nextMeta
+                        DiamondPriceStore.saveSyncMetadata(context, nextMeta)
+                        statusBanner = "Pricing provider set to ${nextProvider.label} (no automatic credentials transmitted)."
                     },
-                    onPickCsv = { csvImportLauncher.launch(arrayOf("text/*", "text/csv", "application/octet-stream", "*/*")) },
-                    onChangePreviewScale = { sc ->
-                        pendingImportScale = sc
-                        pendingCsvRaw?.let { raw ->
-                            pendingImportPreview = DiamondPriceListParser.inspectAndParseCsv(
-                                rawText = raw,
-                                priceListId = "preview",
-                                sourceLabel = "Authorized Local CSV",
-                                importedAtUtc = DiamondPriceStore.nowUtcStamp(),
-                                explicitScale = sc,
-                            )
+                    onTestConnection = { provider, primaryId, secret, onResult ->
+                        if (!settings.connectionAuthorized) {
+                            onResult(false, "Enable 'Authorize Live Connection' before testing Rapaport login.")
+                        } else {
+                            isSyncing = true
+                            scope.launch {
+                                val res = withContext(Dispatchers.IO) {
+                                    DiamondPriceProviderClient.testConnection(provider, primaryId, secret)
+                                }
+                                val diagSuffix = res.diagnostic?.let { " [${it.formatCompact()}]" }.orEmpty()
+                                val updatedMeta = syncMeta.copy(
+                                    lastAttemptedSyncUtc = DiamondPriceStore.nowUtcStamp(),
+                                    lastSyncStatus = if (res.success) "Rapaport login verified" else "Login test failed",
+                                    lastSyncError = if (res.success) "" else "${res.message}$diagSuffix",
+                                    isConnected = res.success,
+                                )
+                                DiamondPriceStore.saveSyncMetadata(context, updatedMeta)
+                                syncMeta = updatedMeta
+                                isSyncing = false
+                                onResult(res.success, if (res.success) res.message else "${res.message}$diagSuffix")
+                            }
                         }
                     },
+                    onDownloadLists = { provider, primaryId, secret, onDone ->
+                        performLiveDownload(provider, primaryId, secret, onDone)
+                    },
+                    onDisconnectSession = {
+                        val updated = syncMeta.copy(
+                            isConnected = false,
+                            lastSyncStatus = "Disconnected from Rapaport session",
+                            lastSyncError = "",
+                        )
+                        DiamondPriceStore.saveSyncMetadata(context, updated)
+                        syncMeta = updated
+                    },
+                    onPickCsv = { csvImportLauncher.launch(arrayOf("text/*", "application/csv", "*/*")) },
+                    onChangePreviewScale = { sc ->
+                        pendingImportScale = sc
+                        val raw = pendingCsvRaw ?: return@DiamondSetupAndSettingsTab
+                        pendingImportPreview = DiamondPriceListParser.inspectAndParseCsv(
+                            rawText = raw,
+                            priceListId = "preview",
+                            sourceLabel = "Authorized Local CSV",
+                            importedAtUtc = DiamondPriceStore.nowUtcStamp(),
+                            explicitScale = sc,
+                        )
+                    },
                     onCommitCsvImport = {
-                        val preview = pendingImportPreview
-                        val raw = pendingCsvRaw
-                        if (preview != null && preview.valid && raw != null) {
-                            scope.launch {
-                                withContext(Dispatchers.IO) {
-                                    val shapes = preview.entries.map { it.benchmarkShape }.distinct()
-                                    shapes.forEach { sh ->
+                        val preview = pendingImportPreview ?: return@DiamondSetupAndSettingsTab
+                        val raw = pendingCsvRaw ?: return@DiamondSetupAndSettingsTab
+                        if (!preview.valid) return@DiamondSetupAndSettingsTab
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                DiamondBenchmarkShape.entries.forEach { sh ->
+                                    val sub = preview.entries.filter { it.benchmarkShape == sh }
+                                    if (sub.isNotEmpty()) {
                                         DiamondPriceStore.commitPriceList(
                                             context = context,
                                             shape = sh,
@@ -697,24 +910,25 @@ internal fun DiamondPriceCalculatorScreen(
                                             sourceFormat = "CSV",
                                             publicationDate = preview.publicationDate,
                                             rawChecksumSource = raw,
-                                            entries = preview.entries,
+                                            entries = sub,
                                         )
                                     }
                                 }
-                                activeEntries = DiamondPriceStore.loadActiveEntries(context)
-                                syncMeta = DiamondPriceStore.loadSyncMetadata(context)
-                                pendingCsvRaw = null
-                                pendingImportPreview = null
-                                pendingImportScale = null
-                                statusBanner = "Imported ${preview.recordCount} validated price records locally."
                             }
+                            activeEntries = withContext(Dispatchers.IO) { DiamondPriceStore.loadActiveEntries(context) }
+                            syncMeta = DiamondPriceStore.loadSyncMetadata(context)
+                            pendingCsvRaw = null
+                            pendingImportPreview = null
+                            pendingImportScale = null
+                            statusBanner = "Committed ${preview.recordCount} validated pricing records locally."
+                            activeTab = DiamondCalcTab.Calculator
                         }
                     },
                     onClearCache = {
                         DiamondPriceStore.clearAllCachedPriceLists(context)
                         activeEntries = emptyList()
                         syncMeta = DiamondPriceStore.loadSyncMetadata(context)
-                        statusBanner = "Cleared all local cached price lists."
+                        statusBanner = "Cleared local diamond price cache."
                     },
                 )
             }
@@ -723,58 +937,104 @@ internal fun DiamondPriceCalculatorScreen(
 }
 
 @Composable
+private fun DiamondBidirectionalField(
+    label: String,
+    value: String,
+    enabled: Boolean,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onChange,
+        enabled = enabled,
+        label = { NoWrapLabel(label) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        modifier = modifier,
+    )
+}
+
+@Composable
 private fun DiamondPriceMatrixTab(
     entries: List<DiamondPriceEntry>,
+    providerMode: DiamondPriceProviderMode,
     showHundreds: Boolean,
     onToggleHundreds: (Boolean) -> Unit,
     onSelectCell: (DiamondPriceEntry) -> Unit,
+    onOpenSetup: () -> Unit,
 ) {
-    var selectedShape by remember { mutableStateOf(DiamondBenchmarkShape.Round) }
-    val shapeEntries = remember(entries, selectedShape) { entries.filter { it.benchmarkShape == selectedShape } }
+    var matrixShape by rememberSaveable { mutableStateOf(DiamondBenchmarkShape.Round) }
+    val shapeEntries = remember(entries, matrixShape) { entries.filter { it.benchmarkShape == matrixShape } }
     val brackets = remember(shapeEntries) {
-        shapeEntries.map { it.minimumCarat to it.maximumCarat }.distinct().sortedBy { it.first }
+        shapeEntries.map { it.minimumCarat to it.maximumCarat }
+            .distinct()
+            .sortedBy { it.first }
     }
-    var selectedBracketIdx by remember(brackets) { mutableIntStateOf(brackets.indexOfFirst { it.first == BigDecimal("1.50") }.coerceAtLeast(0)) }
+    var selectedBracketIdx by remember(matrixShape, brackets) { mutableIntStateOf(0) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(14.dp),
+        contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        if (entries.isEmpty()) {
+            item {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("No Active Price List Loaded", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Log in to Rapaport, import an authorized local CSV, or switch to Demo Pricing in Setup & Settings to inspect the Price Matrix.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        FilledTonalButton(
+                            onClick = onOpenSetup,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Open Setup & Settings") }
+                    }
+                }
+            }
+            return@LazyColumn
+        }
+
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Price Matrix Viewer (Tap Cell to Populate Calculator)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        DiamondBenchmarkShape.entries.forEach { sh ->
+                    Text(
+                        if (providerMode == DiamondPriceProviderMode.FictionalFixture) {
+                            "Price Matrix — FICTIONAL DEMO FIXTURE (Not Real Prices)"
+                        } else {
+                            "Price Matrix (${providerMode.label} — Tap Cell to Populate)"
+                        },
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    ResponsiveChipFlow {
+                        DiamondBenchmarkShape.entries.forEach { bs ->
                             FilterChip(
-                                selected = selectedShape == sh,
-                                onClick = { selectedShape = sh },
-                                label = { Text(sh.label) },
+                                selected = matrixShape == bs,
+                                onClick = { matrixShape = bs },
+                                label = { NoWrapLabel(bs.label) },
                             )
                         }
-                        Spacer(Modifier.weight(1f))
+                        FilterChip(
+                            selected = !showHundreds,
+                            onClick = { onToggleHundreds(false) },
+                            label = { NoWrapLabel("Full USD/ct") },
+                        )
                         FilterChip(
                             selected = showHundreds,
-                            onClick = { onToggleHundreds(!showHundreds) },
-                            label = { Text(if (showHundreds) "Hundreds (×100)" else "Full USD ($)") },
+                            onClick = { onToggleHundreds(true) },
+                            label = { NoWrapLabel("Hundreds (×100)") },
                         )
                     }
-                    if (brackets.isEmpty()) {
-                        Text(
-                            "No active price list loaded. Import an authorized CSV or enable Fictional Demo Fixtures in Setup & Settings to inspect the matrix. (Bulk export is intentionally disabled.)",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            brackets.forEachIndexed { idx, (lo, hi) ->
-                                FilterChip(
-                                    selected = selectedBracketIdx == idx,
-                                    onClick = { selectedBracketIdx = idx },
-                                    label = { Text("${lo.toPlainString()}–${hi.toPlainString()} ct", style = MaterialTheme.typography.labelSmall) },
-                                )
-                            }
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        brackets.forEachIndexed { idx, br ->
+                            FilterChip(
+                                selected = idx == selectedBracketIdx,
+                                onClick = { selectedBracketIdx = idx },
+                                label = { NoWrapLabel("${br.first.toPlainString()}–${br.second.toPlainString()} ct", style = MaterialTheme.typography.labelSmall) },
+                            )
                         }
                     }
                 }
@@ -796,15 +1056,14 @@ private fun DiamondPriceMatrixTab(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            if (showHundreds) "Values shown in Traditional Hundreds (multiply × 100 for USD/ct)" else "Values shown in Actual Full USD / Carat",
+                            if (showHundreds) "Traditional Hundreds (multiply × 100 for USD/ct)" else "Actual Full USD / Carat",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        // Header Row
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Col", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, modifier = Modifier.width(36.dp))
                             clarities.forEach { cl ->
-                                Text(cl, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, modifier = Modifier.width(68.dp))
+                                Text(cl, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, modifier = Modifier.width(74.dp))
                             }
                         }
                         HorizontalDivider()
@@ -822,12 +1081,12 @@ private fun DiamondPriceMatrixTab(
                                         OutlinedButton(
                                             onClick = { onSelectCell(entry) },
                                             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
-                                            modifier = Modifier.width(68.dp).height(34.dp),
+                                            modifier = Modifier.width(74.dp).height(38.dp),
                                         ) {
-                                            Text(disp, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                                            NoWrapLabel(disp, style = MaterialTheme.typography.labelSmall)
                                         }
                                     } else {
-                                        Text("—", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(68.dp))
+                                        Text("—", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(74.dp))
                                     }
                                 }
                             }
@@ -855,21 +1114,27 @@ private fun DiamondMemoryTab(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(14.dp),
+        contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Calculator Memory (${items.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            AdaptiveHeaderActionRow(
+                title = "Calculator Memory (${items.size})",
+                titleStyle = MaterialTheme.typography.titleSmall,
+                titleFontWeight = FontWeight.Bold,
+            ) {
                 if (items.isNotEmpty()) {
-                    TextButton(onClick = onClearAll) { Text("MC (Clear All)") }
+                    OutlinedButton(
+                        onClick = onClearAll,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("MC (Clear All)") }
                 }
             }
         }
         if (items.isEmpty()) {
             item {
                 Text(
-                    "Tap M+ in the Calculator tab to store individual calculations locally. Recall any entry (MR) without losing historical values.",
+                    "Tap M+ Save in the Calculator tab to store individual calculations locally. Recall any entry (MR) without losing historical values.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -888,9 +1153,15 @@ private fun DiamondMemoryTab(
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text("Saved: ${m.savedAtUtc}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(onClick = { onRecall(m) }) { Text("MR (Recall)") }
-                        TextButton(onClick = { onDelete(m.id) }) { Text("Delete") }
+                    ResponsiveActionRow {
+                        FilledTonalButton(
+                            onClick = { onRecall(m) },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("MR (Recall)") }
+                        TextButton(
+                            onClick = { onDelete(m.id) },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Delete") }
                     }
                 }
             }
@@ -903,54 +1174,70 @@ private fun DiamondSetupAndSettingsTab(
     settings: DiamondCalculatorSettings,
     syncMeta: DiamondSyncMetadata,
     activeEntryCount: Int,
+    isSyncing: Boolean,
     pendingPreview: DiamondPriceImportPreview?,
     pendingScale: PriceUnitScaleMode?,
     onUpdateSettings: (DiamondCalculatorSettings) -> Unit,
     onSelectProvider: (DiamondPriceProviderMode) -> Unit,
+    onTestConnection: (DiamondPriceProviderMode, String, String, (Boolean, String) -> Unit) -> Unit,
+    onDownloadLists: (DiamondPriceProviderMode, String, String, (String) -> Unit) -> Unit,
+    onDisconnectSession: () -> Unit,
     onPickCsv: () -> Unit,
     onChangePreviewScale: (PriceUnitScaleMode) -> Unit,
     onCommitCsvImport: () -> Unit,
     onClearCache: () -> Unit,
 ) {
     val context = LocalContext.current
-    var credId by remember { mutableStateOf("") }
+    val storedCreds = remember { DiamondKeystoreCredentialStore.loadCredentials(context) }
+    val keystoreBackingLabel = remember { DiamondKeystoreCredentialStore.hardwareBackingStatusLabel() }
+
+    var credId by remember { mutableStateOf(storedCreds?.primaryId.orEmpty()) }
     var credSecret by remember { mutableStateOf("") }
     var showSecret by remember { mutableStateOf(false) }
-    var hasStoredCreds by remember { mutableStateOf(DiamondKeystoreCredentialStore.hasCredentials(context)) }
+    var hasStoredCreds by remember { mutableStateOf(storedCreds != null) }
     var credMsg by remember { mutableStateOf<String?>(null) }
+    var credIsError by remember { mutableStateOf(false) }
+
+    val activeProvider = syncMeta.activeProvider
+    val isRapaportLogin = activeProvider == DiamondPriceProviderMode.RapaportLogin
+
+    fun resolveActiveCredPair(): Pair<String, String> {
+        val loaded = DiamondKeystoreCredentialStore.loadCredentials(context)
+        val id = credId.trim().ifBlank { loaded?.primaryId.orEmpty() }
+        val sec = credSecret.trim().ifBlank { loaded?.secret.orEmpty() }
+        return id to sec
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().imePadding(),
-        contentPadding = PaddingValues(14.dp),
+        contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        // 1. Provider Selection
+        // 1. Pricing Provider Mode (Exact Order: 1. Login to Rapaport [Default], 2. Manual Pricing, 3. CSV Import, 4. Demo Pricing)
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Pricing Provider Mode", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        "Manual Pricing works 100% offline and free. Eligible subscribers must supply their own authorized access—MineralAtlas does not sell subscriptions or bundle real price lists.",
+                        "Choose your pricing source. Selecting Login to Rapaport never transmits credentials automatically; Manual Pricing stays immediately available offline when no list is loaded.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     DiamondPriceProviderMode.entries.forEach { mode ->
-                        val isLiveProvider = mode.requiresNetwork
+                        val desc = when (mode) {
+                            DiamondPriceProviderMode.RapaportLogin -> "Authorized Rapaport subscriber username & password (Round & Pear CSV price lists)"
+                            DiamondPriceProviderMode.Manual -> "100% offline & free direct pricing without any external list"
+                            DiamondPriceProviderMode.AuthorizedCsv -> "Import locally saved authorized Round/Pear CSV via Android Storage Access Framework"
+                            DiamondPriceProviderMode.FictionalFixture -> "Synthetic round numbers strictly for offline testing & demos (NOT real prices)"
+                        }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(
-                                selected = syncMeta.activeProvider == mode,
-                                enabled = !isLiveProvider || settings.liveTestingUnlocked,
+                                selected = activeProvider == mode,
                                 onClick = { onSelectProvider(mode) },
                             )
-                            Column(Modifier.weight(1f)) {
+                            Column(Modifier.weight(1f).padding(vertical = 2.dp)) {
                                 Text(mode.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                                if (isLiveProvider && !settings.liveTestingUnlocked) {
-                                    Text(
-                                        "Disabled pending live subscriber connectivity & licensing validation.",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
+                                Text(desc, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -958,20 +1245,270 @@ private fun DiamondSetupAndSettingsTab(
             }
         }
 
-        // 2. Authorized Local CSV Import (SAF)
+        // 2. Opt-In Rapaport Subscriber Authentication & Sync
+        if (isRapaportLogin) {
+            item {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            "Login to Rapaport",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            keystoreBackingLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+
+                        // Explicit connection authorization gate (never transmits without opt-in)
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Authorize Live Connection", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                                Text(
+                                    "Required opt-in before transmitting your subscriber credentials over HTTPS to Rapaport.",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(
+                                checked = settings.connectionAuthorized,
+                                onCheckedChange = { onUpdateSettings(settings.copy(connectionAuthorized = it)) },
+                            )
+                        }
+
+                        // Connection, Publication Date, Last Update & Per-Shape Status Summary
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                val connLabel = when {
+                                    isSyncing -> "Connecting / Downloading..."
+                                    syncMeta.isConnected -> "Connected (Login to Rapaport)"
+                                    hasStoredCreds -> "Saved Credentials Ready (Not Connected)"
+                                    else -> "Not Connected"
+                                }
+                                val pubSummary = when {
+                                    syncMeta.roundPublicationDate != "None" && syncMeta.pearPublicationDate != "None" &&
+                                        syncMeta.roundPublicationDate == syncMeta.pearPublicationDate -> syncMeta.roundPublicationDate
+                                    syncMeta.roundPublicationDate != "None" -> syncMeta.roundPublicationDate
+                                    syncMeta.pearPublicationDate != "None" -> syncMeta.pearPublicationDate
+                                    else -> "None"
+                                }
+                                Text("Connection Status: $connLabel", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                Text("Price List Publication Date: $pubSummary", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                                Text(
+                                    "Round Price List: ${syncMeta.roundPublicationDate} (${syncMeta.roundRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.roundPublicationDate)})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Text(
+                                    "Pear Price List: ${syncMeta.pearPublicationDate} (${syncMeta.pearRecordCount} rows · ${DiamondPriceStore.evaluateFreshnessLabel(syncMeta.pearPublicationDate)})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Text(
+                                    "Last Successful Update: ${syncMeta.lastSuccessfulSyncUtc.ifBlank { "Never" }}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                if (syncMeta.lastSyncError.isNotBlank()) {
+                                    Text("Last Diagnostic: ${syncMeta.lastSyncError}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                                }
+                            }
+                        }
+
+                        // Rapaport Subscriber Credentials
+                        OutlinedTextField(
+                            value = credId,
+                            onValueChange = { credId = it },
+                            label = { Text("Rapaport Username") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        OutlinedTextField(
+                            value = credSecret,
+                            onValueChange = { credSecret = it },
+                            label = {
+                                Text(
+                                    if (hasStoredCreds && credSecret.isEmpty()) "Password (Saved — leave blank to reuse)"
+                                    else "Password",
+                                )
+                            },
+                            singleLine = true,
+                            visualTransformation = if (showSecret) VisualTransformation.None else PasswordVisualTransformation(),
+                            trailingIcon = {
+                                TextButton(onClick = { showSecret = !showSecret }) {
+                                    NoWrapLabel(if (showSecret) "Hide" else "Show")
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(
+                                checked = settings.rememberCredentials,
+                                onCheckedChange = { onUpdateSettings(settings.copy(rememberCredentials = it)) },
+                            )
+                            Text("Remember Credentials securely in Android Keystore", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        }
+
+                        // Primary Rapaport Actions (Responsive FlowRow — zero compressed wrapping!)
+                        ResponsiveActionRow {
+                            OutlinedButton(
+                                enabled = !isSyncing && credId.isNotBlank() && credSecret.isNotBlank() && settings.rememberCredentials,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                onClick = {
+                                    val ok = DiamondKeystoreCredentialStore.saveCredentials(
+                                        context,
+                                        DiamondKeystoreCredentialStore.StoredCredentials(
+                                            provider = DiamondPriceProviderMode.RapaportLogin,
+                                            primaryId = credId.trim(),
+                                            secret = credSecret.trim(),
+                                        ),
+                                    )
+                                    hasStoredCreds = ok
+                                    if (ok) credSecret = ""
+                                    credIsError = !ok
+                                    credMsg = if (ok) "Credentials encrypted and saved in Android Keystore." else "Android Keystore unavailable on this device."
+                                },
+                            ) { NoWrapLabel("Save Credentials") }
+
+                            FilledTonalButton(
+                                enabled = !isSyncing && settings.connectionAuthorized,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                onClick = {
+                                    val (id, sec) = resolveActiveCredPair()
+                                    if (settings.rememberCredentials && credId.isNotBlank() && credSecret.isNotBlank()) {
+                                        hasStoredCreds = DiamondKeystoreCredentialStore.saveCredentials(
+                                            context,
+                                            DiamondKeystoreCredentialStore.StoredCredentials(DiamondPriceProviderMode.RapaportLogin, id, sec),
+                                        )
+                                        credSecret = ""
+                                    }
+                                    onTestConnection(DiamondPriceProviderMode.RapaportLogin, id, sec) { ok, msg ->
+                                        credIsError = !ok
+                                        credMsg = msg
+                                    }
+                                },
+                            ) { NoWrapLabel("Login / Test Connection") }
+
+                            Button(
+                                enabled = !isSyncing && settings.connectionAuthorized,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                onClick = {
+                                    val (id, sec) = resolveActiveCredPair()
+                                    if (settings.rememberCredentials && credId.isNotBlank() && credSecret.isNotBlank()) {
+                                        hasStoredCreds = DiamondKeystoreCredentialStore.saveCredentials(
+                                            context,
+                                            DiamondKeystoreCredentialStore.StoredCredentials(DiamondPriceProviderMode.RapaportLogin, id, sec),
+                                        )
+                                        credSecret = ""
+                                    }
+                                    onDownloadLists(DiamondPriceProviderMode.RapaportLogin, id, sec) { summary ->
+                                        credIsError = summary.contains("failed", ignoreCase = true) || summary.contains("rejected", ignoreCase = true) || summary.contains("denied", ignoreCase = true)
+                                        credMsg = summary
+                                    }
+                                },
+                            ) { NoWrapLabel(if (isSyncing) "Downloading..." else "Download / Update Price Lists") }
+                        }
+
+                        // Credential status cleanly ABOVE Disconnect & Remove buttons
+                        HorizontalDivider()
+                        AdaptiveStatusActionBlock(
+                            statusText = "Stored Keystore Credentials: ${if (hasStoredCreds) "Saved (Encrypted)" else "None"}",
+                            supportingText = "Credentials are never written to plain preferences, SQLite, logs, or backups.",
+                        ) {
+                            OutlinedButton(
+                                enabled = !isSyncing && syncMeta.isConnected,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                onClick = {
+                                    onDisconnectSession()
+                                    credIsError = false
+                                    credMsg = "Disconnected Rapaport session."
+                                },
+                            ) { NoWrapLabel("Disconnect") }
+                            if (hasStoredCreds) {
+                                OutlinedButton(
+                                    enabled = !isSyncing,
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                    onClick = {
+                                        DiamondKeystoreCredentialStore.clearCredentials(context)
+                                        onDisconnectSession()
+                                        hasStoredCreds = false
+                                        credId = ""
+                                        credSecret = ""
+                                        credIsError = false
+                                        credMsg = "Removed saved encrypted credentials."
+                                    },
+                                ) { NoWrapLabel("Remove Saved Credentials") }
+                            }
+                        }
+
+                        credMsg?.let { msg ->
+                            Text(
+                                msg,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (credIsError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 3. Optional Automatic Price Synchronization (Off by default!)
+            item {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Optional Automatic Price Synchronization", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(
+                            "Disabled by default. Requires explicit Live Connection authorization and saved credentials. Retains the last validated list if an update fails.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        ResponsiveChipFlow {
+                            DiamondAutoSyncFrequency.entries.forEach { freq ->
+                                FilterChip(
+                                    selected = settings.autoSyncFrequency == freq,
+                                    enabled = freq == DiamondAutoSyncFrequency.Off || freq == DiamondAutoSyncFrequency.ManualOnly || settings.connectionAuthorized,
+                                    onClick = { onUpdateSettings(settings.copy(autoSyncFrequency = freq)) },
+                                    label = { NoWrapLabel(freq.label, style = MaterialTheme.typography.labelSmall) },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 4. Authorized Local CSV Import (SAF) & Local Cache Management
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Authorized CSV Import (Storage Access Framework)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("Authorized CSV Import & Local Cache", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        "Import an authorized Round or Pear CSV file locally. Shape is detected from content, overlapping brackets and malformed rows are rejected, and ambiguous 100× units require explicit confirmation.",
+                        "Import an authorized Round or Pear CSV locally. Shape is detected from content, malformed/overlapping brackets are rejected, and ambiguous 100× units require explicit confirmation.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(onClick = onPickCsv) { Text("Select CSV File") }
+                    ResponsiveActionRow {
+                        FilledTonalButton(
+                            onClick = onPickCsv,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Select CSV File") }
                         if (activeEntryCount > 0) {
-                            OutlinedButton(onClick = onClearCache) { Text("Clear Cache ($activeEntryCount)") }
+                            OutlinedButton(
+                                onClick = onClearCache,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) { NoWrapLabel("Clear Cache ($activeEntryCount)") }
                         }
                     }
 
@@ -989,7 +1526,7 @@ private fun DiamondSetupAndSettingsTab(
                                     color = if (p.valid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                                 )
                                 Text(
-                                    "Detected Shape: ${p.detectedShape?.label ?: "Unknown"} · Records: ${p.recordCount} · Brackets: ${p.uniqueBracketCount} · Date: ${p.publicationDate}",
+                                    "Shape: ${p.detectedShape?.label ?: "Unknown"} · Records: ${p.recordCount} · Brackets: ${p.uniqueBracketCount} · Date: ${p.publicationDate}",
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                                 p.errors.forEach { err ->
@@ -1000,23 +1537,24 @@ private fun DiamondSetupAndSettingsTab(
                                 }
                                 if (p.valid) {
                                     Text("Confirm Price Units (100× Protection):", style = MaterialTheme.typography.labelMedium)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    ResponsiveChipFlow {
                                         PriceUnitScaleMode.entries.forEach { sc ->
                                             val chosen = (pendingScale ?: p.suggestedScale) == sc
                                             FilterChip(
                                                 selected = chosen,
                                                 onClick = { onChangePreviewScale(sc) },
-                                                label = { Text(sc.label, style = MaterialTheme.typography.labelSmall) },
+                                                label = { NoWrapLabel(sc.label, style = MaterialTheme.typography.labelSmall) },
                                             )
                                         }
                                     }
                                     Button(
                                         enabled = !p.needsUnitConfirmation || pendingScale != null,
+                                        modifier = Modifier.heightIn(min = 48.dp),
                                         onClick = onCommitCsvImport,
                                     ) {
-                                        Text(
-                                            if (p.needsUnitConfirmation && pendingScale == null) "Select Price Units Above to Confirm"
-                                            else "Commit Validated Price List Locally",
+                                        NoWrapLabel(
+                                            if (p.needsUnitConfirmation && pendingScale == null) "Confirm Price Units Above"
+                                            else "Commit Validated Price List",
                                         )
                                     }
                                 }
@@ -1027,93 +1565,28 @@ private fun DiamondSetupAndSettingsTab(
             }
         }
 
-        // 3. Secure Keystore Credential Storage & Live Testing Gate
-        item {
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Account Security (Android Keystore AES-256-GCM)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text(
-                        "Credentials are encrypted locally using Android Keystore hardware-backed AES-256-GCM and never written to plain preferences, SQLite, logs, or backups. Live Legacy/Modern API sync stays disabled until verified with an authorized subscriber account.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Stored Keystore Credentials: ${if (hasStoredCreds) "Saved (Encrypted)" else "None"}", style = MaterialTheme.typography.labelMedium)
-                        if (hasStoredCreds) {
-                            OutlinedButton(onClick = {
-                                DiamondKeystoreCredentialStore.clearCredentials(context)
-                                hasStoredCreds = false
-                                credId = ""
-                                credSecret = ""
-                                credMsg = "Encrypted credentials wiped."
-                            }) { Text("Disconnect / Wipe") }
-                        }
-                    }
-                    OutlinedTextField(
-                        value = credId,
-                        onValueChange = { credId = it },
-                        label = { Text("Username / Client ID (Optional Local Test)") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    OutlinedTextField(
-                        value = credSecret,
-                        onValueChange = { credSecret = it },
-                        label = { Text("Password / Client Secret") },
-                        singleLine = true,
-                        visualTransformation = if (showSecret) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            TextButton(onClick = { showSecret = !showSecret }) {
-                                Text(if (showSecret) "Hide" else "Show")
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            enabled = credId.isNotBlank() && credSecret.isNotBlank(),
-                            onClick = {
-                                val ok = DiamondKeystoreCredentialStore.saveCredentials(
-                                    context,
-                                    DiamondKeystoreCredentialStore.StoredCredentials(
-                                        provider = syncMeta.activeProvider,
-                                        primaryId = credId.trim(),
-                                        secret = credSecret,
-                                    ),
-                                )
-                                hasStoredCreds = ok
-                                credSecret = ""
-                                credMsg = if (ok) "Saved encrypted credentials in Android Keystore." else "Keystore unavailable on this device."
-                            },
-                        ) { Text("Save in Keystore") }
-                    }
-                    credMsg?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
-                }
-            }
-        }
-
-        // 4. Calculator Preferences
+        // 5. Calculator Preferences
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Calculator Settings", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text("Explicit FL → IF Reference Mapping", style = MaterialTheme.typography.bodyMedium)
-                            Text("When enabled, FL lookups explicitly map to IF benchmark entries with clear notice.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Maps FL lookups explicitly to IF benchmark entries when enabled.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(
                             checked = settings.mapFlToIf,
                             onCheckedChange = { onUpdateSettings(settings.copy(mapFlToIf = it)) },
                         )
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("Currency Decimals:", style = MaterialTheme.typography.labelMedium)
+                    ResponsiveChipFlow {
+                        Text("Currency Decimals:", style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.CenterVertically))
                         listOf(0, 2).forEach { dec ->
                             FilterChip(
                                 selected = settings.currencyDecimals == dec,
                                 onClick = { onUpdateSettings(settings.copy(currencyDecimals = dec)) },
-                                label = { Text("$dec") },
+                                label = { NoWrapLabel("$dec") },
                             )
                         }
                     }
@@ -1121,7 +1594,7 @@ private fun DiamondSetupAndSettingsTab(
             }
         }
 
-        // 5. Required Legal Provider Disclosure
+        // 6. Required Legal Provider Disclosure
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

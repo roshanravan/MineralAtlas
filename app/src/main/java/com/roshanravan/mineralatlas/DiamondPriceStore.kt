@@ -4,7 +4,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import org.json.JSONArray
@@ -13,11 +15,14 @@ import java.math.BigDecimal
 import java.security.KeyStore
 import java.security.MessageDigest
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 
 /**
@@ -41,7 +46,9 @@ internal data class DiamondCalculatorSettings(
     val currencyDecimals: Int = 0,
     val adjustmentDecimals: Int = 2,
     val showMatrixInHundreds: Boolean = false,
-    val liveTestingUnlocked: Boolean = false,
+    val connectionAuthorized: Boolean = false,
+    val autoSyncFrequency: DiamondAutoSyncFrequency = DiamondAutoSyncFrequency.Off,
+    val rememberCredentials: Boolean = true,
 )
 
 internal class DiamondPriceDbHelper(context: Context) :
@@ -103,9 +110,9 @@ internal object DiamondKeystoreCredentialStore {
     private const val ANDROID_KEYSTORE = "AndroidKeyStore"
 
     data class StoredCredentials(
-        val provider: DiamondPriceProviderMode,
-        val primaryId: String, // username or client_id
-        val secret: String,    // password or client_secret
+        val provider: DiamondPriceProviderMode = DiamondPriceProviderMode.RapaportLogin,
+        val primaryId: String, // Rapaport subscriber username
+        val secret: String,    // Rapaport subscriber password
     )
 
     private fun getOrCreateKey(): SecretKey {
@@ -154,8 +161,11 @@ internal object DiamondKeystoreCredentialStore {
         )
         val plain = String(cipher.doFinal(Base64.decode(blobB64, Base64.NO_WRAP)), Charsets.UTF_8)
         val o = JSONObject(plain)
+        val rawProvider = o.optString("provider")
+        // Discard any obsolete Modern API credentials from prior beta builds instead of sending them to Rapaport Login
+        if (rawProvider.equals("modern_api", ignoreCase = true)) return null
         StoredCredentials(
-            provider = DiamondPriceProviderMode.fromKey(o.optString("provider")),
+            provider = DiamondPriceProviderMode.fromKey(rawProvider),
             primaryId = o.optString("primaryId"),
             secret = o.optString("secret"),
         )
@@ -163,6 +173,30 @@ internal object DiamondKeystoreCredentialStore {
 
     fun hasCredentials(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains(KEY_BLOB)
+
+    /**
+     * Runtime verification of Android Keystore hardware backing (TEE / StrongBox vs Software).
+     * Never claims hardware-backed encryption without actually querying KeyInfo.
+     */
+    fun hardwareBackingStatusLabel(): String = runCatching {
+        val key = getOrCreateKey()
+        val factory = SecretKeyFactory.getInstance(key.algorithm, ANDROID_KEYSTORE)
+        val info = factory.getKeySpec(key, KeyInfo::class.java) as KeyInfo
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            when (info.securityLevel) {
+                KeyProperties.SECURITY_LEVEL_STRONGBOX -> "Android Keystore AES-256-GCM (StrongBox Hardware-Backed)"
+                KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT -> "Android Keystore AES-256-GCM (TEE Hardware-Backed)"
+                else -> "Android Keystore AES-256-GCM (Software-Backed on this device)"
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            if (info.isInsideSecureHardware) {
+                "Android Keystore AES-256-GCM (Hardware-Backed)"
+            } else {
+                "Android Keystore AES-256-GCM (Software-Backed on this device)"
+            }
+        }
+    }.getOrDefault("Android Keystore AES-256-GCM (Hardware status unverified)")
 
     fun clearCredentials(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply()
@@ -273,14 +307,38 @@ internal object DiamondPriceStore {
             prev.copy(
                 lastSuccessfulSyncUtc = now,
                 lastAttemptedSyncUtc = now,
+                lastAttemptEpochMs = System.currentTimeMillis(),
                 lastSyncStatus = "Loaded ${filtered.size} ${shape.key} records ($sourceFormat)",
                 lastSyncError = "",
                 roundPublicationDate = if (shape == DiamondBenchmarkShape.Round) meta.publicationDate else prev.roundPublicationDate,
                 pearPublicationDate = if (shape == DiamondBenchmarkShape.Pear) meta.publicationDate else prev.pearPublicationDate,
+                roundRecordCount = if (shape == DiamondBenchmarkShape.Round) filtered.size else prev.roundRecordCount,
+                pearRecordCount = if (shape == DiamondBenchmarkShape.Pear) filtered.size else prev.pearRecordCount,
                 activeProvider = provider,
+                isConnected = provider.requiresNetwork || prev.isConnected,
             ),
         )
         return meta
+    }
+
+    fun evaluateFreshnessLabel(pubDate: String): String {
+        if (pubDate.isBlank() || pubDate == "None" || pubDate == "Unknown") return "No Active List"
+        if (pubDate.contains("Fictional", ignoreCase = true) || pubDate.contains("Demo", ignoreCase = true)) return "Fictional Demo"
+        val parsed = runCatching {
+            val clean = pubDate.trim().take(10)
+            when {
+                Regex("""^\d{4}-\d{2}-\d{2}$""").matches(clean) -> LocalDate.parse(clean)
+                Regex("""^\d{1,2}/\d{1,2}/\d{4}$""").matches(clean) ->
+                    LocalDate.parse(clean, DateTimeFormatter.ofPattern("M/d/yyyy"))
+                else -> null
+            }
+        }.getOrNull() ?: return "Date Unparsed"
+        val ageDays = ChronoUnit.DAYS.between(parsed, LocalDate.now(ZoneOffset.UTC))
+        return when {
+            ageDays <= 7 -> "Current (${ageDays.coerceAtLeast(0)}d)"
+            ageDays <= 14 -> "Aging (${ageDays}d)"
+            else -> "Stale (${ageDays}d — Update Recommended)"
+        }
     }
 
     fun loadActiveEntries(context: Context): List<DiamondPriceEntry> {
@@ -331,11 +389,13 @@ internal object DiamondPriceStore {
         } finally {
             db.close()
         }
+        val prev = loadSyncMetadata(context)
         saveSyncMetadata(
             context,
             DiamondSyncMetadata(
                 lastSyncStatus = "Local price cache cleared",
-                activeProvider = DiamondPriceProviderMode.Manual,
+                activeProvider = prev.activeProvider,
+                isConnected = false,
             ),
         )
     }
@@ -350,11 +410,15 @@ internal object DiamondPriceStore {
             DiamondSyncMetadata(
                 lastSuccessfulSyncUtc = o.optString("lastSuccessfulSyncUtc"),
                 lastAttemptedSyncUtc = o.optString("lastAttemptedSyncUtc"),
-                lastSyncStatus = o.optString("lastSyncStatus", "Never synced"),
+                lastAttemptEpochMs = o.optLong("lastAttemptEpochMs", 0L),
+                lastSyncStatus = o.optString("lastSyncStatus", "Not connected yet — Manual Pricing active"),
                 lastSyncError = o.optString("lastSyncError"),
                 roundPublicationDate = o.optString("roundPublicationDate", "None"),
                 pearPublicationDate = o.optString("pearPublicationDate", "None"),
+                roundRecordCount = o.optInt("roundRecordCount", 0),
+                pearRecordCount = o.optInt("pearRecordCount", 0),
                 activeProvider = DiamondPriceProviderMode.fromKey(o.optString("activeProvider")),
+                isConnected = o.optBoolean("isConnected", false),
             )
         }.getOrDefault(DiamondSyncMetadata())
     }
@@ -363,11 +427,15 @@ internal object DiamondPriceStore {
         val o = JSONObject().apply {
             put("lastSuccessfulSyncUtc", meta.lastSuccessfulSyncUtc)
             put("lastAttemptedSyncUtc", meta.lastAttemptedSyncUtc)
+            put("lastAttemptEpochMs", meta.lastAttemptEpochMs)
             put("lastSyncStatus", meta.lastSyncStatus)
             put("lastSyncError", meta.lastSyncError)
             put("roundPublicationDate", meta.roundPublicationDate)
             put("pearPublicationDate", meta.pearPublicationDate)
+            put("roundRecordCount", meta.roundRecordCount)
+            put("pearRecordCount", meta.pearRecordCount)
             put("activeProvider", meta.activeProvider.key)
+            put("isConnected", meta.isConnected)
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_SYNC, o.toString()).apply()
     }
@@ -387,7 +455,9 @@ internal object DiamondPriceStore {
                 currencyDecimals = o.optInt("currencyDecimals", 0).coerceIn(0, 2),
                 adjustmentDecimals = o.optInt("adjustmentDecimals", 2).coerceIn(0, 2),
                 showMatrixInHundreds = o.optBoolean("showMatrixInHundreds", false),
-                liveTestingUnlocked = o.optBoolean("liveTestingUnlocked", false),
+                connectionAuthorized = o.optBoolean("connectionAuthorized", false),
+                autoSyncFrequency = DiamondAutoSyncFrequency.fromKey(o.optString("autoSyncFrequency")),
+                rememberCredentials = o.optBoolean("rememberCredentials", true),
             )
         }.getOrDefault(DiamondCalculatorSettings())
     }
@@ -403,7 +473,9 @@ internal object DiamondPriceStore {
             put("currencyDecimals", s.currencyDecimals)
             put("adjustmentDecimals", s.adjustmentDecimals)
             put("showMatrixInHundreds", s.showMatrixInHundreds)
-            put("liveTestingUnlocked", s.liveTestingUnlocked)
+            put("connectionAuthorized", s.connectionAuthorized)
+            put("autoSyncFrequency", s.autoSyncFrequency.key)
+            put("rememberCredentials", s.rememberCredentials)
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_SETTINGS, o.toString()).apply()
     }

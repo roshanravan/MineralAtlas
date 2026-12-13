@@ -110,9 +110,12 @@ internal fun DiamondGradingScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("D–Z Color Scale (23 Grades · 5 Groups)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            TextButton(onClick = onOpenFancyDiamondLab) { Text("Fancy Color Lab") }
+                        AdaptiveHeaderActionRow(
+                            title = "D–Z Color Scale (23 Grades · 5 Groups)",
+                            titleStyle = MaterialTheme.typography.titleMedium,
+                            titleFontWeight = FontWeight.Bold,
+                        ) {
+                            TextButton(onClick = onOpenFancyDiamondLab) { NoWrapLabel("Fancy Color Lab") }
                         }
                     }
                     items(dataset.colorGroups, key = { it.id }) { cg ->
@@ -128,14 +131,13 @@ internal fun DiamondGradingScreen(
                     }
                     item {
                         Spacer(Modifier.height(4.dp))
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                        AdaptiveHeaderActionRow(
+                            title = "GIA Clarity Scale (10× Magnification)",
+                            titleStyle = MaterialTheme.typography.titleMedium,
+                            titleFontWeight = FontWeight.Bold,
                         ) {
-                            Text("GIA Clarity Scale (10× Magnification)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                            FilledTonalButton(onClick = onOpenInclusionPlotter) {
-                                Text("Diamond Plotter")
+                            FilledTonalButton(onClick = onOpenInclusionPlotter, modifier = Modifier.heightIn(min = 48.dp)) {
+                                NoWrapLabel("Diamond Plotter")
                             }
                         }
                     }
@@ -205,9 +207,12 @@ internal fun DiamondGradingScreen(
                     item {
                         ElevatedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Live Cross-Section Profile", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                                    TextButton(onClick = { onOpenCutLibrary("Round Brilliant") }) { Text("Cut Library") }
+                                AdaptiveHeaderActionRow(
+                                    title = "Live Cross-Section Profile",
+                                    titleStyle = MaterialTheme.typography.titleSmall,
+                                    titleFontWeight = FontWeight.Bold,
+                                ) {
+                                    TextButton(onClick = { onOpenCutLibrary("Round Brilliant") }) { NoWrapLabel("Cut Library") }
                                 }
                                 DiamondCrossSectionCanvas(analysis, Modifier.fillMaxWidth().height(155.dp))
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -278,10 +283,13 @@ internal fun DiamondGradingScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("Select Observed Screening Signals (${selectedSignals.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        AdaptiveHeaderActionRow(
+                            title = "Select Observed Screening Signals (${selectedSignals.size})",
+                            titleStyle = MaterialTheme.typography.titleSmall,
+                            titleFontWeight = FontWeight.Bold,
+                        ) {
                             if (selectedSignals.isNotEmpty()) {
-                                TextButton(onClick = { selectedSignals = emptySet() }) { Text("Clear") }
+                                TextButton(onClick = { selectedSignals = emptySet() }) { NoWrapLabel("Clear") }
                             }
                         }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

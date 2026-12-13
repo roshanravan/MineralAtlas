@@ -1,17 +1,17 @@
 {
   "schema": "mineralatlas-testing-coverage-v1",
   "version": "1.0.0",
-  "buildCode": 46,
+  "buildCode": 47,
   "summary": {
-    "totalTestCases": 117,
+    "totalTestCases": 120,
     "categoriesCovered": 14,
     "totalCategories": 14,
     "priorityCounts": {
-      "P0": 64,
+      "P0": 67,
       "P1": 44,
       "P2": 9
     },
-    "newOrModifiedInBuild46": 6,
+    "newOrModifiedInBuild47": 3,
     "uniqueFeatureIdsCovered": 75
   },
   "categories": [
@@ -2192,6 +2192,60 @@
       "priority": "P0",
       "introducedBuild": 46,
       "lastModifiedBuild": 46
+    },
+    {
+      "id": "TC-UX-15",
+      "title": "Application-wide responsive button & header layout at 85%–150% font scales",
+      "category": "BackupPrivacyCommunityUx",
+      "workspace": "Settings",
+      "featureId": "guide.settings_themes",
+      "navigationPath": "Settings (Font, Updates), Diamond Price Calculator, Inclusion Plotter & all 6 Workspaces",
+      "objective": "Verify ZERO character-by-character button wrapping, excessive empty vertical space, or clipped controls across 85%, 100%, 105%, 115%, 125%, 130%, and 150% font scales.",
+      "inputs": "Test 105%, 115%, 130%, 150% font scales in Portrait & Landscape",
+      "sampleValues": "Reset button, Update status chip, Disconnect/Remove, Plotter Custom chip",
+      "expectedResult": "All action buttons stay intact on clean single lines (stacking cleanly below headings when width is tight) with >= 48dp touch targets.",
+      "scientificBasis": "ResponsiveLayout.kt adaptive container rules",
+      "passCriteria": "Zero character-by-character button wrapping across 85%–150%",
+      "limitations": "Combined OS+App scaling capped safely at 2.0×",
+      "priority": "P0",
+      "introducedBuild": 47,
+      "lastModifiedBuild": 47
+    },
+    {
+      "id": "TC-DIA-13",
+      "title": "Diamond Price Calculator Login to Rapaport & Dealer Grid UI (MA-008)",
+      "category": "DiamondLabs",
+      "workspace": "Gemology",
+      "featureId": "calc.diamond_price_calculator",
+      "navigationPath": "Gemology → Diamond Price Calculator → Setup & Settings / Calculator",
+      "objective": "Verify Login to Rapaport default mode (no auto-send), 4-provider order (Login to Rapaport, Manual Pricing, CSV Import, Demo Pricing), unified 19-shape selector, adaptive Color/Clarity grids, and opt-in Rapaport subscriber login / Round & Pear CSV downloads.",
+      "inputs": "Owner authorized Rapaport subscriber username & password (entered strictly on physical device)",
+      "sampleValues": "Login / Test Connection + Download / Update Price Lists (Round & Pear)",
+      "expectedResult": "Zero automatic requests before explicit opt-in; valid Round & Pear CSV lists commit independently with dates & freshness and work offline; prior valid list preserved if update fails.",
+      "scientificBasis": "Verified Rapaport HTTPS POST CSV endpoints + runtime-verified Android Keystore AES-256-GCM",
+      "passCriteria": "Live subscriber login & Round/Pear CSV validation succeeds on device",
+      "limitations": "Requires owner's active authorized Rapaport subscription; never bundled in APK",
+      "priority": "P0",
+      "introducedBuild": 47,
+      "lastModifiedBuild": 48
+    },
+    {
+      "id": "TC-PLT-11",
+      "title": "Inclusion Plotter Diamond-first opening default & compact canvas layout (MA-001)",
+      "category": "InclusionPlotter",
+      "workspace": "Gemology",
+      "featureId": "lab.inclusion_plotter",
+      "navigationPath": "Gemology → Gemstone & Diamond Inclusion Plotter",
+      "objective": "Verify general Inclusion Plotter opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · Crown & Pavilion side by side), switches to Cushion Brilliant side by side in Colored Gemstone mode, and keeps Custom chip intact.",
+      "inputs": "Cold-open Inclusion Plotter from Gemology / Tools",
+      "sampleValues": "Diamond default → Switch Colored Gemstone → Switch back to Diamond",
+      "expectedResult": "Opens in Diamond mode with verified Round Brilliant None-Culet paired views side by side; Colored Gemstone loads Cushion Brilliant side by side; annotations never silently lost.",
+      "scientificBasis": "MA-001 Build 47 physical acceptance specification",
+      "passCriteria": "Diamond default + side-by-side canvas + zero Custom wrapping",
+      "limitations": "Private archive cuts require Private edition; Standard uses Built-In vectors",
+      "priority": "P0",
+      "introducedBuild": 47,
+      "lastModifiedBuild": 47
     }
   ]
 }

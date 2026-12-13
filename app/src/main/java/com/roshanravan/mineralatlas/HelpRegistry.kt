@@ -411,6 +411,38 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 48,
+            versionName = "1.0.0",
+            headline = "MineralAtlas v1.0.0 — Official Stable Release",
+            summary = "First official stable release of MineralAtlas with streamlined Login to Rapaport subscriber support, application-wide responsive layouts, and Diamond-first Inclusion Plotter defaults.",
+            highlights = listOf(
+                "Diamond Price Calculator (Login to Rapaport): streamlined provider setup (Login to Rapaport [default], Manual Pricing, CSV Import, Demo Pricing) using verified Rapaport subscriber username & password authentication, Round & Pear CSV price-list downloads, Android Keystore AES-256-GCM encryption, sanitized connection diagnostics, unified 19-shape selector, and compact Color/Clarity grids.",
+                "Application-Wide Responsive Layout System: eliminated character-by-character button wrapping across Diamond Price Calculator, Application Update Checker, Font Customization, Inclusion Plotter, Help, and all 6 workspaces at 85%–150% font scales.",
+                "Inclusion Plotter (MA-001): opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · side-by-side Crown & Pavilion), loads Cushion Brilliant side by side in Colored Gemstone mode, and features a compact upper bar giving primary space to the plotting canvas.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
+        WhatsNewRelease(
+            versionCode = 47,
+            versionName = "1.0.0",
+            headline = "MineralAtlas v1.0.0 (Build 47) — Responsive UI & Plotter Polish",
+            summary = "Physical-device acceptance corrections across application-wide responsive layouts, opt-in live Diamond Price Calculator connectivity & dealer interface, and Diamond-first Inclusion Plotter defaults.",
+            highlights = listOf(
+                "Application-Wide Responsive Layout System: eliminated character-by-character button wrapping across Diamond Price Calculator, Application Update Checker, Font Customization, Inclusion Plotter, Help, and all 6 workspaces at 85%–150% font scales.",
+                "Diamond Price Calculator (MA-008): enabled explicit opt-in subscriber authentication, Round & Pear downloads, optional Auto-Sync (default Off), unified 19-shape selector, and compact adaptive Color/Clarity grids.",
+                "Inclusion Plotter (MA-001): opens directly in Diamond mode (Round Brilliant 57% Table · None/Pointed Culet · side-by-side Crown & Pavilion), loads Cushion Brilliant side by side in Colored Gemstone mode, and features a compact upper bar giving primary space to the plotting canvas.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Open Testing Assistant" to Toolkit.TestingAssistant,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 46,
             versionName = "1.0.0",
             headline = "MineralAtlas v1.0.0 — Official Release Candidate",
@@ -2451,15 +2483,15 @@ internal object HelpRegistry {
             featureId = "calc.diamond_price_calculator",
             title = "Diamond Price Calculator",
             category = HelpCategory.DiamondLabs,
-            briefSummary = "Exact-decimal bidirectional diamond price calculator supporting manual pricing, authorized CSV import, price matrix, memory (M+/MR/MC), and dealer copy formats.",
-            whatItDoes = "Calculates benchmark total, signed discount/premium percentage, net USD/ct, and net total using exact BigDecimal arithmetic. Supports 19 shapes (separating actual shape from Round/Pear reference), D–Z color, FL–I3 clarity, lock modes, quick presets (-5% to -50%), incremental steps, authorized local CSV import with 100× unit protection, price matrix viewing, and M+/MR/MC memory.",
-            whenToUse = "When pricing natural colorless diamonds offline with manual references or an authorized locally imported price list, or computing exact net/ct and discount percentages from negotiated totals.",
+            briefSummary = "Exact-decimal bidirectional diamond price calculator supporting Login to Rapaport (subscriber Round & Pear CSV), Manual Pricing, CSV Import, Demo Pricing, Price Matrix, and Memory (M+/MR/MC).",
+            whatItDoes = "Calculates benchmark total, signed discount/premium percentage, net USD/ct, and net total using exact BigDecimal arithmetic. Supports Login to Rapaport (opt-in subscriber username/password Round & Pear CSV downloads encrypted with Android Keystore), Manual Pricing, CSV Import with 100× unit protection, Demo Pricing, 19 shapes (separating actual shape from Round/Pear reference), compact D–Z Color and FL–I3 Clarity grids, lock modes, quick presets (-5% to -50%), incremental steps, Price Matrix viewing, and M+/MR/MC memory.",
+            whenToUse = "When pricing natural colorless diamonds using your authorized Rapaport subscriber login, offline manual references, or an authorized locally imported CSV price list.",
             requiredInputs = listOf("Carat Weight (> 0, up to 3+ decimals)", "Manual Reference or Active Benchmark USD/ct (optional for direct Net pricing)"),
-            optionalInputs = listOf("Shape, Color (D–Z), Clarity (FL–I3), Adjustment %, Lock Mode, Authorized CSV file"),
+            optionalInputs = listOf("Shape, Color (D–Z), Clarity (FL–I3), Adjustment %, Lock Mode, Authorized Rapaport Username & Password or Local CSV"),
             inputUnits = "Carats (ct) · USD/ct · Signed % (negative = discount, positive = premium)",
             howToUseSteps = listOf(
                 "Select Shape, Carat Weight, Color, and Clarity.",
-                "Enter a Manual Reference USD/ct (works 100% offline) or import an authorized CSV in Setup & Settings.",
+                "Open Setup & Settings to use Login to Rapaport (opt-in subscriber username & password), Manual Pricing (100% offline), CSV Import, or Demo Pricing.",
                 "Edit Discount %, Net $/ct, or Net Total—the other two fields update immediately.",
                 "Use Lock Mode, Quick Presets, M+ Memory, or Copy (Compact / Detailed / Dealer Memo).",
             ),

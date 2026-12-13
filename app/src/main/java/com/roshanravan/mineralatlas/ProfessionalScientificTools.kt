@@ -514,9 +514,11 @@ private fun ReverseWeightTool(
         if (pinnedComparisons.isNotEmpty()) {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Material dimension comparison", style = MaterialTheme.typography.titleSmall)
-                        TextButton(onClick = { pinnedComparisons = emptyList() }) { Text("Clear") }
+                    AdaptiveHeaderActionRow(
+                        title = "Material dimension comparison",
+                        titleStyle = MaterialTheme.typography.titleSmall,
+                    ) {
+                        TextButton(onClick = { pinnedComparisons = emptyList() }) { NoWrapLabel("Clear") }
                     }
                     pinnedComparisons.forEach { row ->
                         Text("• $row", style = MaterialTheme.typography.bodySmall)

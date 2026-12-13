@@ -311,10 +311,13 @@ internal fun UniversalSearchScreen(
 
             if (recentSearches.isNotEmpty()) {
                 item {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("Recent searches", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    AdaptiveHeaderActionRow(
+                        title = "Recent searches",
+                        titleStyle = MaterialTheme.typography.titleSmall,
+                        titleFontWeight = FontWeight.SemiBold,
+                    ) {
                         TextButton(onClick = { recentSearches = UniversalSearchStore.clearRecentSearches(context) }) {
-                            Text("Clear history")
+                            NoWrapLabel("Clear history")
                         }
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

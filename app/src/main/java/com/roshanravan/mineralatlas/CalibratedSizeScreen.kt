@@ -922,11 +922,13 @@ private fun ColumnScope.CompareGemstonesSection(
     }
 
     // Material selection management
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        val matWord = if (selectedGemIds.size == 1) "1 gemstone selected" else "${selectedGemIds.size} gemstones selected"
-        Text(matWord, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val matWord = if (selectedGemIds.size == 1) "1 gemstone selected" else "${selectedGemIds.size} gemstones selected"
+    AdaptiveHeaderActionRow(
+        title = matWord,
+        titleStyle = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+    ) {
         TextButton(onClick = { gemPickerOpen = !gemPickerOpen }) {
-            Text(if (gemPickerOpen) "Done selecting" else "Select gemstones")
+            NoWrapLabel(if (gemPickerOpen) "Done selecting" else "Select gemstones")
         }
     }
 

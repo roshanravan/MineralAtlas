@@ -1,13 +1,13 @@
 # MineralAtlas — Feature Test Coverage Report
 
-**Version:** `v1.0.0` (Build 46) · **Machine-Readable Inventory:** `docs/testing_coverage_inventory.json`
+**Version:** `v1.0.0` (Build 47) · **Machine-Readable Inventory:** `docs/testing_coverage_inventory.json`
 
 ## 1. Coverage Metrics
 
-- **Total Structured Manual Test Cases (`TestingRegistry`):** `117`
+- **Total Structured Manual Test Cases (`TestingRegistry`):** `120`
 - **Testing Categories Covered:** `14 / 14` (100%)
-- **Priority Breakdown:** `P0 Critical = 64` · `P1 High = 44` · `P2 Standard = 9`
-- **New or Modified in Build 46 (`v1.0.0`):** `6` cases
+- **Priority Breakdown:** `P0 Critical = 67` · `P1 High = 44` · `P2 Standard = 9`
+- **New or Modified in Build 47 (`v1.0.0`):** `3` cases
 - **Distinct Feature/Workspace IDs Directly Exercised:** `75`
 
 ## 2. Category Breakdown
@@ -21,13 +21,13 @@
 | `ID` | 5. Identification Engine (Quick/Gem/Mineral) | 7 | 2 | 4 | 1 |
 | `OPT` | 6. Optical Labs (Refractometer, Spectra, UV, Raman) | 7 | 3 | 3 | 1 |
 | `WGT` | 7. Weight, Cabochon, Reverse, Calibrated & Parcel | 7 | 2 | 5 | 0 |
-| `DIA` | 8. Diamond D–Z, Clarity, Proportions, LGD & FCD | 9 | 6 | 2 | 1 |
+| `DIA` | 8. Diamond D–Z, Clarity, Proportions, LGD & FCD | 10 | 7 | 2 | 1 |
 | `PRL` | 9. Pearl Lab (7VF, Color, Weight & Strands) | 7 | 3 | 3 | 1 |
-| `PLT` | 10. Unified Inclusion Plotter & Exports | 9 | 6 | 2 | 1 |
+| `PLT` | 10. Unified Inclusion Plotter & Exports | 10 | 7 | 2 | 1 |
 | `MTL` | 11. Jewelry Workspace & 60 Jeweler's Calculators | 9 | 6 | 3 | 0 |
 | `DES` | 12. Design, Settings, Anatomy, History & Maps | 11 | 5 | 5 | 1 |
 | `WBK` | 13. Professional Examination Workbench | 7 | 3 | 3 | 1 |
-| `UX` | 14. Backup, Privacy, Links, Themes & Accessibility | 14 | 9 | 5 | 0 |
+| `UX` | 14. Backup, Privacy, Links, Themes & Accessibility | 15 | 10 | 5 | 0 |
 
 ## 3. Verification Layer Honesty Matrix
 
