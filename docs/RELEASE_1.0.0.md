@@ -62,10 +62,22 @@ Existing beta and acceptance builds (`v0.6.x`–`v1.0.0` Builds 17–48 acceptan
 
 ---
 
-## Local Non-Public Production Editions (Maintained Locally — Not Publicly Distributed)
+## Edition Comparison & Redistribution Rights
+
+MineralAtlas is built in three editions from the exact same `v1.0.0` (Build 48) Android application source code, all sharing package ID `com.roshanravan.mineralatlas` and signed with the permanent production key (`81:57:30:C6:...:8E:71:CE`):
+
+| Edition | Size | Publicly Published? | Included Resources | Update Checker Behavior |
+|---|---|---|---|---|
+| **Standard Edition** (`standard`) | `11.09 MiB` (`11,633,836 B`) | **Yes — Official Public GitHub Release** | Complete open-source application: all 6 workspaces, 88 registered tools, 60 Jeweler's Calculators, Diamond Price Calculator (`Login to Rapaport`, Manual, CSV Import, Demo), Pearl Lab, Optics/Spectra/UV/Raman, 91-Gemstone Encyclopedia, 208 Jewelry Design/Setting/Finish profiles, 10 Anatomy diagrams, Jewelry History, Birthstones & Anniversaries, 12 Knowledge Maps (748 nodes), 14 built-in Inclusion Plotter templates, Professional Examination Workbench, Offline Help Center, and Testing Assistant — `100%` redistribution-cleared | Checks GitHub Releases (when manually tapped or opted in) and offers **only** public Standard Edition APKs |
+| **Community Beta Edition** (`community-beta`) | `11.09 MiB` (`11,633,840 B`) | **Local Beta Channel Only** (not published publicly without separate authorization) | Identical redistribution-cleared open-source asset set as Standard Edition (`0` private databases, `0` private photos/cuts, `0` `.eps`) | Matches `community-beta` or falls back to `standard`; excludes private assets |
+| **Full / Private Scientific Edition** (`private`) | `174.48 MiB` / `183.0 MB` (`182,955,398 B`) | **No — Owner Local Only (Restricted Resources)** | Everything in Standard Edition **plus** `7,897` total offline assets including: `4,144`-mineral `science.sqlite` encyclopedia, `1,633` full-resolution mineral photographs + `1,633` thumbnails (`140.4 MB`), `2,297` individual diamond/gemstone cut illustrations (`28.0 MB`, `446` verified Crown+Pavilion plotting pairs), GIA Gem Property Charts A & B (`127` materials), `4,144` local dictionary fact records, `929` multi-evidence identification profiles, and `14` offline laboratory FTS SQLite databases | **Protected:** `AppUpdateEngine.selectCompatiblePublicAsset` always returns `null` for `private` builds and displays *Private Edition (Owner Update)* — **never** offers or replaces a Full/Private installation with the Standard Edition APK |
+
+> **Why the ~183 MB Full / Private Scientific Edition is NOT attached to the public GitHub Release:** Per `DATA_LICENSE.md` and `ATTRIBUTIONS.md`, the Full / Private Scientific Edition bundles third-party / legacy archive resources whose public redistribution rights are not cleared (including `1,633` historical mineral specimen photographs with pending item-level NHMLA/third-party photo clearance, `2,297` archive cut drawings, and structured GIA / legacy reference extracts). To strictly respect copyright and licensing boundaries, only the 100% redistribution-cleared **Standard Edition** is published on GitHub Releases, while the complete production-signed **Full / Private Scientific Edition** is preserved locally for owner use.
+
+### Local Non-Public Production Editions (Maintained Locally — Not Publicly Distributed)
 
 - **Community Beta Edition (local only):** `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-community-beta.apk` (`11,633,840 B` · `SHA-256: 2a60b15012be7c745bde540d44f0b2f54c6700ffb470a7f40df9ab3fc65b53ab`)
-- **Private Scientific Edition (owner local only — never redistributed):** `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-private-scientific.apk` (`182,955,398 B` · `SHA-256: 64dc2233b04d72549d6988db18e03943a070c2e87abd4f162cf0e15b96d8d89e`)
+- **Full / Private Scientific Edition (owner local only — never redistributed):** `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-private-scientific.apk` (`182,955,398 B` · `SHA-256: 64dc2233b04d72549d6988db18e03943a070c2e87abd4f162cf0e15b96d8d89e` · checksum file: `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-private-scientific.apk.sha256`)
 
 ---
 
