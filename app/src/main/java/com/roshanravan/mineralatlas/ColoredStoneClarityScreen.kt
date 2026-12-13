@@ -413,9 +413,9 @@ private fun CuttingQualityTabContent(
                     assessment.benchRecommendations.forEach { r ->
                         Text("→ $r", style = MaterialTheme.typography.bodySmall)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onOpenCriticalAngle) { Text("Critical Angle Calc") }
-                        OutlinedButton(onClick = onOpenWeightEstimator) { Text("Weight Estimator") }
+                    ResponsiveActionRow {
+                        OutlinedButton(onClick = onOpenCriticalAngle, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Critical Angle Calc") }
+                        OutlinedButton(onClick = onOpenWeightEstimator, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Weight Estimator") }
                     }
                 }
             }

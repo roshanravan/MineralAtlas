@@ -198,9 +198,9 @@ internal fun IdentificationScreen(
             item {
                 Text(mode.heading, style = MaterialTheme.typography.titleLarge)
                 Text(disclaimer, style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ResponsiveChipFlow {
                     IdentifyMode.entries.forEach { option ->
-                        FilterChip(mode == option, { onMode(option); saved = false }, { Text(option.name) })
+                        FilterChip(mode == option, { onMode(option); saved = false }, { NoWrapLabel(option.name) })
                     }
                 }
                 TextButton(onClick = { showHistory = true }) { Text("Identification history") }
@@ -234,20 +234,27 @@ internal fun IdentificationScreen(
                         }) { Text("Clear ${property.label}") }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(!strict, { strict = false; saved = false }, { Text("Flexible") })
-                    FilterChip(strict, { strict = true; saved = false }, { Text("Strict") })
+                ResponsiveChipFlow {
+                    FilterChip(!strict, { strict = false; saved = false }, { NoWrapLabel("Flexible") })
+                    FilterChip(strict, { strict = true; saved = false }, { NoWrapLabel("Strict") })
                 }
                 if (strict) Text("Strict tests compatibility with available evidence. Missing values stay unavailable.")
-                Row {
-                    TextButton(onClick = {
-                        draft = Bundle()
-                        sessionId = null
-                        saved = false
-                        attempted = false
-                    }) { Text("Clear All") }
-                    TextButton(onClick = ::save, enabled = observations.isNotEmpty() && invalid.isEmpty() && !saved) {
-                        Text(if (saved) "Session saved" else "Save session")
+                ResponsiveActionRow {
+                    TextButton(
+                        onClick = {
+                            draft = Bundle()
+                            sessionId = null
+                            saved = false
+                            attempted = false
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Clear All") }
+                    TextButton(
+                        onClick = ::save,
+                        enabled = observations.isNotEmpty() && invalid.isEmpty() && !saved,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        NoWrapLabel(if (saved) "Session saved" else "Save session")
                     }
                 }
             }

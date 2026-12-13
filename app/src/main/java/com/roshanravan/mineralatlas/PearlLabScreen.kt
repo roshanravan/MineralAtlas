@@ -964,18 +964,16 @@ private fun PearlWeightAndStrandTab(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ResponsiveChipFlow(horizontalSpacing = 8.dp) {
                 FilterChip(
                     selected = !showStrandCalc,
                     onClick = { showStrandCalc = false },
-                    label = { Text("Pearl Weight Estimator") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("Pearl Weight Estimator") },
                 )
                 FilterChip(
                     selected = showStrandCalc,
                     onClick = { showStrandCalc = true },
-                    label = { Text("Strand Calculator") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("Strand Calculator") },
                 )
             }
         }

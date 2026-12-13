@@ -267,22 +267,19 @@ internal fun FirstLaunchOnboardingScreen(
             }
 
             // Bottom Back / Next / Get Started controls
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            ResponsiveActionRow(horizontalSpacing = 10.dp) {
                 if (step > 0) {
-                    OutlinedButton(onClick = { step-- }, modifier = Modifier.weight(1f)) {
-                        Text("Back")
+                    OutlinedButton(onClick = { step-- }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        NoWrapLabel("Back")
                     }
                 }
                 Button(
                     onClick = {
                         if (step < totalSteps - 1) step++ else onComplete()
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(if (step < totalSteps - 1) "Next" else "Get Started")
+                    NoWrapLabel(if (step < totalSteps - 1) "Next" else "Get Started")
                 }
             }
         }
@@ -315,12 +312,12 @@ internal fun FirstUseHintBanner(
                 Text("Quick Guide · ${entry.title}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             }
             Text(entry.firstUseHint, style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { onDismiss(featureId) }, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                    Text("Got it")
+            ResponsiveActionRow {
+                TextButton(onClick = { onDismiss(featureId) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("Got it")
                 }
-                TextButton(onClick = onOpenHelp, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                    Text("Full Help & Examples")
+                TextButton(onClick = onOpenHelp, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("Full Help & Examples")
                 }
             }
         }
@@ -732,15 +729,15 @@ internal fun HelpCenterScreen(
                                     "Need help from fellow gemologists and jewelers, or want to run the structured device checklist?",
                                     style = MaterialTheme.typography.bodySmall,
                                 )
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ResponsiveActionRow {
                                     OutlinedButton(
                                         onClick = { ProjectContactConfig.telegramChannelUrl?.let { openUrlGracefully(context, it) } },
-                                        modifier = Modifier.weight(1f),
-                                    ) { Text("Telegram Community") }
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) { NoWrapLabel("Telegram Community") }
                                     Button(
                                         onClick = onOpenTestingAssistant,
-                                        modifier = Modifier.weight(1f),
-                                    ) { Text("Testing Assistant") }
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) { NoWrapLabel("Testing Assistant") }
                                 }
                             }
                         }
@@ -807,13 +804,13 @@ private fun HelpEntrySummaryCard(
                 Text("Answers: \"$matchedQuestion\"", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
             }
             Text(entry.briefSummary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = onInspect, contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)) {
-                    Text("Read Guide")
+            ResponsiveActionRow {
+                TextButton(onClick = onInspect, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("Read Guide")
                 }
                 if (targetToolkit != null) {
-                    TextButton(onClick = { onOpenTool(targetToolkit) }, contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)) {
-                        Text("Open Tool")
+                    TextButton(onClick = { onOpenTool(targetToolkit) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        NoWrapLabel("Open Tool")
                     }
                 }
             }
@@ -868,17 +865,15 @@ internal fun HelpAndGuidanceSettingsSection(
                 onCheckedChange = { v -> personal.update { it.copy(whatsNewEnabled = v) } },
             )
             HorizontalDivider(Modifier.padding(vertical = 4.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onOpenHelpCenter, modifier = Modifier.weight(1f)) {
-                    Text("Help Center & Guide")
+            ResponsiveActionRow {
+                OutlinedButton(onClick = onOpenHelpCenter, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("Help Center & Guide")
                 }
-                OutlinedButton(onClick = onOpenWhatsNew, modifier = Modifier.weight(1f)) {
-                    Text("What's New")
+                OutlinedButton(onClick = onOpenWhatsNew, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("What's New")
                 }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onReplayIntro, modifier = Modifier.weight(1f)) {
-                    Text("Replay Intro")
+                OutlinedButton(onClick = onReplayIntro, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel("Replay Intro")
                 }
                 OutlinedButton(
                     onClick = {
@@ -889,9 +884,9 @@ internal fun HelpAndGuidanceSettingsSection(
                             Toast.LENGTH_LONG,
                         ).show()
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Reset Hints")
+                    NoWrapLabel("Reset Hints")
                 }
             }
         }

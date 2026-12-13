@@ -127,32 +127,35 @@ internal fun Explore(
                         .map { it.mineral.name }.filter { !it.equals(query, ignoreCase = true) }.distinct().take(3).toList()
                 } else emptyList()
                 if (suggestions.isNotEmpty()) {
-                    Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ResponsiveChipFlow(Modifier.padding(horizontal = 16.dp)) {
                         suggestions.forEach { name ->
-                            SuggestionChip(onClick = { submit(name) }, label = {
-                                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }, modifier = Modifier.weight(1f, fill = false))
+                            SuggestionChip(onClick = { submit(name) }, label = { NoWrapLabel(name) })
                         }
                     }
                 }
                 if (query.isBlank() && preferences.searches.isNotEmpty()) {
                     Text("Recent searches", modifier = Modifier.padding(start = 16.dp),
                         style = MaterialTheme.typography.labelMedium)
-                    Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ResponsiveChipFlow(Modifier.padding(horizontal = 16.dp)) {
                         preferences.searches.take(3).forEach { search ->
-                            SuggestionChip(onClick = { submit(search) }, label = {
-                                Text(search, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }, modifier = Modifier.weight(1f, fill = false))
+                            SuggestionChip(onClick = { submit(search) }, label = { NoWrapLabel(search) })
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(if (results.size == 1) "1 result" else "${results.size} results",
-                        style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                    BrowseLayout.entries.forEach { layout ->
-                        FilterChip(selected = preferences.layout == layout,
-                            onClick = { personal.update { it.copy(layout = layout) } }, label = { Text(layout.label) })
+                AdaptiveHeaderActionRow(
+                    title = if (results.size == 1) "1 result" else "${results.size} results",
+                    titleStyle = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    inlineThresholdDp = 320.dp,
+                ) {
+                    ResponsiveChipFlow {
+                        BrowseLayout.entries.forEach { layout ->
+                            FilterChip(
+                                selected = preferences.layout == layout,
+                                onClick = { personal.update { it.copy(layout = layout) } },
+                                label = { NoWrapLabel(layout.label) },
+                            )
+                        }
                     }
                 }
                 if (results.isEmpty()) {
@@ -194,9 +197,20 @@ private fun ResultHeading(title: String) {
 
 @Composable
 internal fun Discover(
-    repository: ScienceRepository, preferences: AtlasPreferences, onOpen: (Long) -> Unit,
-    onAtlasSearch: () -> Unit, onCollection: () -> Unit,
-    onOpenHistory: () -> Unit = {}, onOpenKnowledgeMaps: () -> Unit = {}
+    repository: ScienceRepository,
+    preferences: AtlasPreferences,
+    homePinCatalog: List<HomePinEntry>,
+    onOpen: (Long) -> Unit,
+    onAtlasSearch: () -> Unit,
+    onCollection: () -> Unit,
+    onOpenHistory: () -> Unit = {},
+    onOpenKnowledgeMaps: () -> Unit = {},
+    onToggleHomePin: (String) -> Unit = {},
+    onMoveHomePin: (String, Int) -> Unit = { _, _ -> },
+    onResetDefaultHomePins: () -> Unit = {},
+    onToggleHomePinnedCollapsed: () -> Unit = {},
+    onChangeHomePinLayoutMode: (HomePinnedLayoutMode) -> Unit = {},
+    onOpenPinnedDestination: (UniversalDestination, String) -> Unit = { _, _ -> },
 ) {
     val browsing = rememberBrowse(repository)
     val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
@@ -207,23 +221,64 @@ internal fun Discover(
     val featured = if (specimens.size > 1) (1..minOf(3, specimens.lastIndex)).map { offset ->
         specimens[Math.floorMod(day + offset * 173L, specimens.size.toLong()).toInt()]
     }.filter { it != daily }.distinctBy(MineralSummary::id) else emptyList()
+    val quickNavTiles = remember(onCollection, onOpenHistory, onOpenKnowledgeMaps) {
+        listOf(
+            AdaptiveNavTile(
+                id = "discover.collection",
+                label = "Collection",
+                iconRes = R.drawable.ic_quick_collection,
+                onClick = onCollection,
+            ),
+            AdaptiveNavTile(
+                id = "discover.jewelry_history",
+                label = "Jewelry History",
+                iconRes = R.drawable.ic_quick_jewelry_history,
+                onClick = onOpenHistory,
+            ),
+            AdaptiveNavTile(
+                id = "discover.knowledge_maps",
+                label = "Knowledge Maps",
+                iconRes = R.drawable.ic_quick_knowledge_maps,
+                onClick = onOpenKnowledgeMaps,
+            ),
+        )
+    }
     LazyVerticalGrid(columns = GridCells.Adaptive(190.dp), contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Discover. Identify. Understand.", style = MaterialTheme.typography.titleLarge)
-                    Button(onClick = onAtlasSearch, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Filled.Search, null)
+                    Button(
+                        onClick = onAtlasSearch,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) {
+                        Icon(Icons.Filled.Search, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Search tools, gems & atlas")
+                        Text("Search tools, gems & atlas", maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TextButton(onClick = onCollection) { Text("Collection") }
-                        TextButton(onClick = onOpenHistory) { Text("Jewelry History") }
-                        TextButton(onClick = onOpenKnowledgeMaps) { Text("Knowledge Maps") }
-                    }
+                    AdaptiveNavigationTileGroup(
+                        tiles = quickNavTiles,
+                        maxColumns = 3,
+                        promoteSingleOrphanFullWidth = true,
+                    )
                 }
+            }
+        }
+        if (preferences.showHomePinnedTools) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                HomePinnedToolsSection(
+                    pinnedIds = preferences.homePinnedFeatureIds,
+                    layoutMode = preferences.homePinnedLayoutMode,
+                    collapsed = preferences.homePinnedCollapsed,
+                    catalog = homePinCatalog,
+                    onTogglePin = onToggleHomePin,
+                    onMovePin = onMoveHomePin,
+                    onResetDefaultPins = onResetDefaultHomePins,
+                    onToggleCollapsed = onToggleHomePinnedCollapsed,
+                    onChangeLayoutMode = onChangeHomePinLayoutMode,
+                    onOpenDestination = onOpenPinnedDestination,
+                )
             }
         }
         if (daily != null) {

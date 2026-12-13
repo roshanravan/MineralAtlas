@@ -237,14 +237,20 @@ private fun BrowseAtlasTab(
                         Text("History: ${e.historicalAssociations}", style = MaterialTheme.typography.bodySmall)
                     }
                     Text("Inspection & Repair: ${e.inspectionRepair}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ResponsiveActionRow(horizontalSpacing = 6.dp) {
                         if (e.relatedCalcId.isNotBlank()) {
-                            TextButton(onClick = { onOpenCalculator("calc:${e.relatedCalcId}") }) { Text("Open Calculator") }
+                            TextButton(onClick = { onOpenCalculator("calc:${e.relatedCalcId}") }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                NoWrapLabel("Open Calculator")
+                            }
                         }
                         if (e.relatedPeriod.isNotBlank()) {
-                            TextButton(onClick = { onOpenHistoryPeriod(e.relatedPeriod) }) { Text("Period: ${e.relatedPeriod}") }
+                            TextButton(onClick = { onOpenHistoryPeriod(e.relatedPeriod) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                NoWrapLabel("Period: ${e.relatedPeriod}")
+                            }
                         }
-                        TextButton(onClick = { onOpenDictionary(e.name.split(" ", "/").first()) }) { Text("Dictionary") }
+                        TextButton(onClick = { onOpenDictionary(e.name.split(" ", "/").first()) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            NoWrapLabel("Dictionary")
+                        }
                     }
                 }
             }
@@ -794,24 +800,27 @@ private fun DescriptionBuilderTab(
                         Text("No saved descriptions yet. Save structured descriptions here or use the Examination Workbench for full multi-stone dossiers.", style = MaterialTheme.typography.bodySmall)
                     } else {
                         savedRecords.forEach { r ->
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(r.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                                    Text("${r.category} · ${r.metalFineness} · ${r.settings}", style = MaterialTheme.typography.bodySmall)
-                                }
-                                TextButton(onClick = {
-                                    recId = r.id; title = r.title; category = r.category; styleModel = r.styleModel
-                                    metalFineness = r.metalFineness; metalVerification = r.metalVerification; observedStamps = r.observedPurityStamps
-                                    gemSpecies = r.gemSpeciesVariety; gemOriginStatus = r.gemOriginStatus; gemShapeCut = r.gemShapeCut
-                                    measurements = r.measurements; stoneQuantities = r.stoneQuantities; weightBasis = r.weightBasis
-                                    totalGemWeight = r.totalGemWeightCt; settings = r.settings; surfaceFinishes = r.surfaceFinishes
-                                    platingCoatings = r.platingCoatings; construction = r.constructionMethod; decorativeTech = r.decorativeTechniques
-                                    claspsFindings = r.claspsFindings; grossWeight = r.grossWeightG; netMetalWeight = r.estimatedNetMetalWeightG
-                                    observedSignatures = r.observedSignatures; condition = r.condition; damage = r.damage
-                                    repairs = r.repairsAlterations; historicalAssoc = r.historicalAssociation; provenance = r.userSuppliedProvenance; notes = r.additionalNotes
-                                    banner = "Loaded '${r.title}'."
-                                }) { Text("Load") }
-                                TextButton(onClick = { onDelete(r.id) }) { Text("Delete") }
+                            AdaptiveStatusActionBlock(
+                                statusText = r.title,
+                                supportingText = "${r.category} · ${r.metalFineness} · ${r.settings}",
+                                statusStyle = MaterialTheme.typography.bodyMedium,
+                            ) {
+                                TextButton(
+                                    onClick = {
+                                        recId = r.id; title = r.title; category = r.category; styleModel = r.styleModel
+                                        metalFineness = r.metalFineness; metalVerification = r.metalVerification; observedStamps = r.observedPurityStamps
+                                        gemSpecies = r.gemSpeciesVariety; gemOriginStatus = r.gemOriginStatus; gemShapeCut = r.gemShapeCut
+                                        measurements = r.measurements; stoneQuantities = r.stoneQuantities; weightBasis = r.weightBasis
+                                        totalGemWeight = r.totalGemWeightCt; settings = r.settings; surfaceFinishes = r.surfaceFinishes
+                                        platingCoatings = r.platingCoatings; construction = r.constructionMethod; decorativeTech = r.decorativeTechniques
+                                        claspsFindings = r.claspsFindings; grossWeight = r.grossWeightG; netMetalWeight = r.estimatedNetMetalWeightG
+                                        observedSignatures = r.observedSignatures; condition = r.condition; damage = r.damage
+                                        repairs = r.repairsAlterations; historicalAssoc = r.historicalAssociation; provenance = r.userSuppliedProvenance; notes = r.additionalNotes
+                                        banner = "Loaded '${r.title}'."
+                                    },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                ) { NoWrapLabel("Load") }
+                                TextButton(onClick = { onDelete(r.id) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Delete") }
                             }
                         }
                     }

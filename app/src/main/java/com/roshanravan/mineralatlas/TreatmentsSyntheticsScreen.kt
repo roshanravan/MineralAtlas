@@ -335,10 +335,10 @@ internal fun TreatmentsSyntheticsScreen(
                                 Text("Key Diagnostics: ${s.keyDiagnostics}", style = MaterialTheme.typography.bodySmall)
                                 Text("Bench Tests: ${s.benchTests}", style = MaterialTheme.typography.bodySmall)
                                 Text("Lab Verification: ${s.labReferralRequired}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    AssistChip(onClick = { onOpenDictionary(s.name.substringBefore("(").trim()) }, label = { Text("Dictionary") })
+                                ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+                                    AssistChip(onClick = { onOpenDictionary(s.name.substringBefore("(").trim()) }, label = { NoWrapLabel("Dictionary") })
                                     if (s.name.contains("Diamond", true)) {
-                                        AssistChip(onClick = { onOpenKnowledgeMap("kmap_lab_grown_diamond_strategies_2025") }, label = { Text("LGD Mind Map") })
+                                        AssistChip(onClick = { onOpenKnowledgeMap("kmap_lab_grown_diamond_strategies_2025") }, label = { NoWrapLabel("LGD Mind Map") })
                                     }
                                 }
                             }

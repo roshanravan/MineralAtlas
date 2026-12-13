@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 
 internal enum class ScienceGlyph {
     Diamond, Pearl, Ring, Color, Spectrum, Inclusion, Treatment, Gravity, Rays, Scale, Molecule,
-    Convert, Lens, Comparison, Hardness, Elements, Crystal, Book
+    Convert, Lens, Comparison, Hardness, Elements, Crystal, Book, Collection, KnowledgeMap, Pin, PinFilled
 }
 
 internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
@@ -27,7 +27,7 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.PearlLab -> ScienceGlyph.Pearl
     Toolkit.JewelryHistory -> ScienceGlyph.Book
     Toolkit.PeriodAssistant -> ScienceGlyph.Lens
-    Toolkit.KnowledgeMaps -> ScienceGlyph.Crystal
+    Toolkit.KnowledgeMaps -> ScienceGlyph.KnowledgeMap
     Toolkit.TradeColorTerms -> ScienceGlyph.Color
     Toolkit.GemstoneEncyclopedia -> ScienceGlyph.Book
     Toolkit.TreatmentsSynthetics -> ScienceGlyph.Treatment
@@ -114,6 +114,34 @@ internal fun ScienceIcon(glyph: ScienceGlyph, modifier: Modifier = Modifier) {
                 path(.18f,.37f,.5f,.53f,.82f,.37f); path(.5f,.13f,.5f,.85f,color=accent) }
             ScienceGlyph.Book -> { path(.14f,.24f,.40f,.22f,.5f,.30f,.60f,.22f,.86f,.24f,.86f,.72f,.59f,.70f,.5f,.78f,.41f,.70f,.14f,.72f,close=true)
                 path(.5f,.30f,.5f,.78f,color=accent) }
+            ScienceGlyph.Collection -> {
+                path(.22f,.16f,.78f,.16f,.78f,.84f,.50f,.66f,.22f,.84f,close=true)
+                path(.50f,.30f,.56f,.42f,.68f,.44f,.59f,.52f,.61f,.64f,.50f,.58f,.39f,.64f,.41f,.52f,.32f,.44f,.44f,.42f,color=accent,close=true)
+            }
+            ScienceGlyph.KnowledgeMap -> {
+                path(.50f,.50f,.22f,.26f); path(.50f,.50f,.78f,.26f,color=accent)
+                path(.50f,.50f,.24f,.76f,color=accent); path(.50f,.50f,.78f,.74f)
+                ring(.50f,.50f,.12f); dot(.50f,.50f,.055f,ink)
+                dot(.22f,.26f,.075f,accent); dot(.78f,.26f,.075f,ink)
+                dot(.24f,.76f,.075f,ink); dot(.78f,.74f,.075f,accent)
+            }
+            ScienceGlyph.Pin -> {
+                path(.34f,.18f,.66f,.18f,.60f,.46f,.74f,.58f,.26f,.58f,.40f,.46f,close=true)
+                path(.50f,.58f,.50f,.86f,color=accent)
+            }
+            ScienceGlyph.PinFilled -> {
+                val body = Path().apply {
+                    moveTo(pt(.34f,.18f).x, pt(.34f,.18f).y)
+                    lineTo(pt(.66f,.18f).x, pt(.66f,.18f).y)
+                    lineTo(pt(.60f,.46f).x, pt(.60f,.46f).y)
+                    lineTo(pt(.74f,.58f).x, pt(.74f,.58f).y)
+                    lineTo(pt(.26f,.58f).x, pt(.26f,.58f).y)
+                    lineTo(pt(.40f,.46f).x, pt(.40f,.46f).y)
+                    close()
+                }
+                drawPath(body, ink)
+                path(.50f,.58f,.50f,.86f,color=ink)
+            }
         }
     }
 }

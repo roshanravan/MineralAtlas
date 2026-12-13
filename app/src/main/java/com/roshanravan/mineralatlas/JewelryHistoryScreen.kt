@@ -382,12 +382,12 @@ private fun PeriodSummaryCard(
             }
             Text(period.summary, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
             if (period.diamondCuts.isNotEmpty() || period.isMourningRelevant) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 2.dp)) {
+                ResponsiveChipFlow(modifier = Modifier.padding(top = 2.dp)) {
                     if (period.isMourningRelevant) {
-                        AssistChip(onClick = onClick, label = { Text("Mourning / Sentimental") })
+                        AssistChip(onClick = onClick, label = { NoWrapLabel("Mourning / Sentimental") })
                     }
                     period.diamondCuts.take(2).forEach { cut ->
-                        AssistChip(onClick = onClick, label = { Text(cut, maxLines = 1, overflow = TextOverflow.Ellipsis) })
+                        AssistChip(onClick = onClick, label = { NoWrapLabel(cut) })
                     }
                 }
             }
@@ -557,9 +557,9 @@ private fun CutsAndHousesTab(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = subView == "cuts", onClick = { subView = "cuts" }, label = { Text("Diamond Cut Evolution (${dataset.cutEvolution.size})") })
-                FilterChip(selected = subView == "houses", onClick = { subView = "houses" }, label = { Text("Important Houses (${dataset.houses.size})") })
+            ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+                FilterChip(selected = subView == "cuts", onClick = { subView = "cuts" }, label = { NoWrapLabel("Diamond Cut Evolution (${dataset.cutEvolution.size})") })
+                FilterChip(selected = subView == "houses", onClick = { subView = "houses" }, label = { NoWrapLabel("Important Houses (${dataset.houses.size})") })
             }
         }
 

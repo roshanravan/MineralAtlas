@@ -262,6 +262,17 @@ private fun Atlas(
 
     val useNavigationRail = LocalConfiguration.current.screenWidthDp >= 600
     val isPrivateEdition = remember(repository) { repository.gemPropertyAtlas is AtlasData.Ready }
+    val appContext = LocalContext.current.applicationContext
+    val homePinCatalog = remember(appContext, isPrivateEdition) {
+        val calcs = runCatching { PreciousMetalsStore.loadDataset(appContext).calculators }.getOrDefault(emptyList())
+        eligibleHomePinEntries(isPrivateEdition = isPrivateEdition, jewelerCalcs = calcs)
+    }
+    val homePinnedSet = remember(preferences.homePinnedFeatureIds) {
+        normalizeFeatureIds(preferences.homePinnedFeatureIds).toSet()
+    }
+    val toggleHomePin: (String) -> Unit = { fid ->
+        personal.update { it.withHomePinToggled(fid) }
+    }
 
     fun transfer(property: Diagnostic, range: Interval) {
         transferredReading = Bundle().apply {
@@ -291,10 +302,40 @@ private fun Atlas(
         nav.navigate("mineral/$id") { launchSingleTop = true }
     }
 
-    val appContext = LocalContext.current.applicationContext
     fun openTool(tool: Toolkit, value: String = "") {
         UniversalSearchStore.recordToolkitLaunch(appContext, tool)
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
+    }
+
+    fun launchUniversalDestination(dest: UniversalDestination, featureId: String? = null) {
+        if (!featureId.isNullOrBlank()) {
+            UniversalSearchStore.recordFeatureLaunch(appContext, featureId)
+        }
+        when (dest) {
+            is UniversalDestination.Tool -> {
+                val toolkit = Toolkit.entries.firstOrNull { it.name == dest.toolkitName } ?: return
+                val payload = when {
+                    !dest.subtoolId.isNullOrBlank() && !dest.prefillQuery.isNullOrBlank() ->
+                        "${dest.subtoolId}|${dest.prefillQuery}"
+                    !dest.subtoolId.isNullOrBlank() -> dest.subtoolId
+                    else -> dest.prefillQuery.orEmpty()
+                }
+                openTool(toolkit, payload)
+            }
+            is UniversalDestination.Identify -> {
+                val mode = IdentifyMode.entries.firstOrNull { it.name == dest.modeName } ?: IdentifyMode.Gemology
+                personal.update { it.copy(identifyMode = mode) }
+                if (!dest.prefillColor.isNullOrBlank()) {
+                    transferredReading = Bundle().apply { putString(Diagnostic.Color.name, dest.prefillColor) }
+                }
+                goTo(Destination.Identify)
+            }
+            UniversalDestination.GemPropertyAtlas -> nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true }
+            is UniversalDestination.AboutTarget -> {
+                val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
+                nav.navigate("about/${section.name}") { launchSingleTop = true }
+            }
+        }
     }
 
     LaunchedEffect(pendingOpenHelpCenter) {
@@ -428,6 +469,39 @@ private fun Atlas(
                         }
                     },
                     actions = {
+                        val activeToolValue = entry?.arguments?.getString("value").orEmpty()
+                        val pinnablePair = remember(route, activeToolName, activeToolValue, homePinCatalog) {
+                            when (route) {
+                                PROPERTY_ATLAS -> "ref.gem_atlas" to "Gem Property Atlas"
+                                TOOL -> {
+                                    val tk = Toolkit.entries.firstOrNull { it.name == activeToolName }
+                                    if (tk != null) {
+                                        val subToken = activeToolValue.substringBefore('|').trim()
+                                        val exactSub = if (subToken.isNotEmpty()) {
+                                            homePinCatalog.firstOrNull {
+                                                val d = it.destination
+                                                d is UniversalDestination.Tool && d.toolkitName == tk.name && d.subtoolId == subToken
+                                            }
+                                        } else null
+                                        if (exactSub != null) exactSub.id to exactSub.displayName
+                                        else {
+                                            val fid = featureIdForToolkit(tk)
+                                            val match = homePinCatalog.firstOrNull { it.id == fid }
+                                            if (match != null) match.id to match.displayName else null
+                                        }
+                                    } else null
+                                }
+                                else -> null
+                            }
+                        }
+                        if (pinnablePair != null) {
+                            val (pinFid, pinLabel) = pinnablePair
+                            PinToggleIconButton(
+                                isPinned = pinFid in homePinnedSet,
+                                label = pinLabel,
+                                onToggle = { toggleHomePin(pinFid) },
+                            )
+                        }
                         ToolbarHelpIconButton {
                             activeHelpEntry = resolveContextualHelp(route, activeToolName)
                         }
@@ -482,11 +556,18 @@ private fun Atlas(
                         Discover(
                             repository = repository,
                             preferences = preferences,
+                            homePinCatalog = homePinCatalog,
                             onOpen = ::open,
                             onAtlasSearch = ::openSearch,
                             onCollection = { nav.navigate(COLLECTION) { launchSingleTop = true } },
                             onOpenHistory = { openTool(Toolkit.JewelryHistory) },
                             onOpenKnowledgeMaps = { openTool(Toolkit.KnowledgeMaps) },
+                            onToggleHomePin = toggleHomePin,
+                            onMoveHomePin = { fid, delta -> personal.update { it.withHomePinMoved(fid, delta) } },
+                            onResetDefaultHomePins = { personal.update { it.withResetHomePinsToDefault() } },
+                            onToggleHomePinnedCollapsed = { personal.update { it.copy(homePinnedCollapsed = !it.homePinnedCollapsed) } },
+                            onChangeHomePinLayoutMode = { mode -> personal.update { it.copy(homePinnedLayoutMode = mode) } },
+                            onOpenPinnedDestination = ::launchUniversalDestination,
                         )
                     }
                     composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
@@ -505,6 +586,8 @@ private fun Atlas(
                         ToolkitMenu(
                             pins = preferences.toolPins,
                             onPins = { pins -> personal.update { it.copy(toolPins = pins) } },
+                            homePinnedIds = homePinnedSet,
+                            onToggleHomePin = toggleHomePin,
                             onTool = { openTool(it) },
                             onSearch = ::openSearch,
                         )
@@ -514,6 +597,8 @@ private fun Atlas(
                         GemologyHome(
                             pins = preferences.gemologyPins,
                             onPins = { pins -> personal.update { it.copy(gemologyPins = pins) } },
+                            homePinnedIds = homePinnedSet,
+                            onToggleHomePin = toggleHomePin,
                             openAtlas = ::openAtlas,
                             openIdentify = {
                                 personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
@@ -535,6 +620,8 @@ private fun Atlas(
                                 JewelryWorkspaceHome(
                                     pins = preferences.jewelryPins,
                                     onPins = { pins -> personal.update { it.copy(jewelryPins = pins) } },
+                                    homePinnedIds = homePinnedSet,
+                                    onToggleHomePin = toggleHomePin,
                                     onOpenTool = { tk, q -> openTool(tk, q) },
                                     onSearch = ::openSearch,
                                 )
@@ -548,6 +635,9 @@ private fun Atlas(
                         UniversalSearchScreen(
                             repository = repository,
                             pinnedTools = combinedPins,
+                            homePinnedIds = homePinnedSet,
+                            homePinCatalog = homePinCatalog,
+                            onToggleHomePin = toggleHomePin,
                             onMineral = ::open,
                             onReference = ::openReference,
                             onAtlas = ::openAtlas,
@@ -849,6 +939,8 @@ private fun ToolRouteContent(
         )
         Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
             initialQuery = value,
+            homePinnedIds = normalizeFeatureIds(preferences.homePinnedFeatureIds).toSet(),
+            onToggleHomePin = { fid -> personal.update { it.withHomePinToggled(fid) } },
             onOpenRingSize = { onOpenTool(Toolkit.RingSize, "") },
             onOpenWeightEstimator = { onOpenTool(Toolkit.Carats, "") },
             onOpenCalibrated = { onOpenTool(Toolkit.Calibrated, "") },
@@ -934,14 +1026,49 @@ private fun Settings(
                 },
             )
         }
+        item { Text("Discover homepage", style = MaterialTheme.typography.titleMedium) }
+        item {
+            ListItem(
+                headlineContent = { Text("Show Pinned Tools on Discover") },
+                supportingContent = { Text("Display your customizable direct tool shortcuts above Mineral of the day") },
+                trailingContent = {
+                    Switch(
+                        checked = preferences.showHomePinnedTools,
+                        onCheckedChange = { enabled -> personal.update { it.copy(showHomePinnedTools = enabled) } },
+                    )
+                },
+            )
+        }
+        if (preferences.showHomePinnedTools) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Pinned Tools layout", style = MaterialTheme.typography.labelLarge)
+                    ResponsiveChipFlow {
+                        HomePinnedLayoutMode.entries.forEach { mode ->
+                            FilterChip(
+                                selected = preferences.homePinnedLayoutMode == mode,
+                                onClick = { personal.update { it.copy(homePinnedLayoutMode = mode) } },
+                                label = { NoWrapLabel(mode.label) },
+                            )
+                        }
+                    }
+                    ResponsiveActionRow {
+                        OutlinedButton(
+                            onClick = { personal.update { it.withResetHomePinsToDefault() } },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Reset to Default Pins") }
+                    }
+                }
+            }
+        }
         item { Text("Explore layout", style = MaterialTheme.typography.titleMedium) }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ResponsiveChipFlow {
                 BrowseLayout.entries.forEach { layout ->
                     FilterChip(
                         selected = preferences.layout == layout,
                         onClick = { personal.update { it.copy(layout = layout) } },
-                        label = { Text(layout.label) },
+                        label = { NoWrapLabel(layout.label) },
                     )
                 }
             }

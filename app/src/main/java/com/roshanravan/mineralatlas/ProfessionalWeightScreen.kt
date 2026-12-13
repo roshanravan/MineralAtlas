@@ -221,9 +221,9 @@ internal fun ProfessionalWeightTool(
         OutlinedButton(onClick = { page = "cut" }) { Text("Cut · ${cut.label}") }
         Text(cut.method.label, style = MaterialTheme.typography.labelLarge)
         if (cut.faceted) CutReferenceLink(cut.name) { onCutReference(cut) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(!advanced, { set(WeightField.Advanced, "false") }, { Text("Basic") })
-            FilterChip(advanced, { set(WeightField.Advanced, "true") }, { Text("Advanced") })
+        ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+            FilterChip(!advanced, { set(WeightField.Advanced, "false") }, { NoWrapLabel("Basic") })
+            FilterChip(advanced, { set(WeightField.Advanced, "true") }, { NoWrapLabel("Advanced") })
         }
         WeightProfileDiagram(cut, values, active)
         val paired = cut.diameterBased && values[WeightField.DiameterPair] == "true"

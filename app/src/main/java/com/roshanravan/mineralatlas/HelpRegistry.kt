@@ -411,6 +411,22 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 50,
+            versionName = "1.0.1",
+            headline = "MineralAtlas v1.0.1 — Discover Responsive Layout & Homepage Pinned Tools",
+            summary = "Measurement-driven Discover homepage layout, customizable direct-launch Pinned Tools across all six workspaces, and application-wide responsive layout refinements.",
+            highlights = listOf(
+                "Discover Homepage Responsive Quick Navigation: Collection, Jewelry History, and Knowledge Maps now use dedicated icons and live typography-measured adaptive tiles (3 → 2 → 1 columns), eliminating character-by-character word wrapping across 320–840+ dp screens, font scales, weights, and typefaces.",
+                "Customizable Homepage Pinned Tools: pin any registered tool, laboratory, reference, or individual Jeweler's Lab calculator directly to Discover from Feature Finder, workspace listings, individual tool toolbars, or the searchable Add Tools picker—with Grid/List presentation, accessible Move Up/Down reordering, direct tool launch, and optional Settings toggle.",
+                "Application-Wide Responsive Layout Audit: upgraded constrained horizontal button and chip rows across Explore, Dictionary, Identification, Settings, Help & Guidance, Examination Workbench, Jeweler's Lab, Jewelry Design & History, Optics, Calibrated Sizes, and Weight/Parcel tools.",
+            ),
+            quickLaunchTools = listOf(
+                "Precious Metals Lab" to Toolkit.PreciousMetalsLab,
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 49,
             versionName = "1.0.0",
             headline = "MineralAtlas v1.0.0 — Standard & Full Edition Release",

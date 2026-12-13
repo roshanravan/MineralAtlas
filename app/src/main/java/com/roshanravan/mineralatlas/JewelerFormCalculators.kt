@@ -79,14 +79,14 @@ internal fun JewelerCalculatorWorkspace(
                     calcId.startsWith("pl_") -> PlatingInputs(calcId, state)
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = ::resetInputs) { Text("Reset Defaults") }
-                    if (calcId.startsWith("rg_")) TextButton(onClick = onOpenRingSize) { Text("Ring Size Table") }
-                    if (calcId in setOf("br_tennis", "nk_diamond_riviere", "rg_eternity", "rg_halo", "rg_pave")) TextButton(onClick = onOpenParcel) { Text("Melee & Parcel") }
-                    if (calcId in setOf("br_beaded", "nk_bead_strand", "nk_multi_strand")) TextButton(onClick = onOpenPearlLab) { Text("Pearl Lab") }
-                    if (calcId in setOf("pm_net_weight", "er_diamond_stud")) TextButton(onClick = onOpenWeightEstimator) { Text("Gem Weight") }
-                    if (calcId == "pm_weight_conv") TextButton(onClick = onOpenUnits) { Text("Unit Converter") }
-                    if (calcId in setOf("rg_channel", "rg_bezel")) TextButton(onClick = onOpenCalibrated) { Text("Calibrated Sizes") }
+                ResponsiveActionRow {
+                    OutlinedButton(onClick = ::resetInputs, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Reset Defaults") }
+                    if (calcId.startsWith("rg_")) TextButton(onClick = onOpenRingSize, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Ring Size Table") }
+                    if (calcId in setOf("br_tennis", "nk_diamond_riviere", "rg_eternity", "rg_halo", "rg_pave")) TextButton(onClick = onOpenParcel, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Melee & Parcel") }
+                    if (calcId in setOf("br_beaded", "nk_bead_strand", "nk_multi_strand")) TextButton(onClick = onOpenPearlLab, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Pearl Lab") }
+                    if (calcId in setOf("pm_net_weight", "er_diamond_stud")) TextButton(onClick = onOpenWeightEstimator, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Gem Weight") }
+                    if (calcId == "pm_weight_conv") TextButton(onClick = onOpenUnits, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Unit Converter") }
+                    if (calcId in setOf("rg_channel", "rg_bezel")) TextButton(onClick = onOpenCalibrated, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Calibrated Sizes") }
                 }
             }
         }

@@ -395,10 +395,12 @@ private fun WorkbenchOverviewTab(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TextButton(onClick = { onLoadDossier(d) }) { Text("Open / Edit") }
-                        TextButton(onClick = { onDuplicateDossier(d) }) { Text("Duplicate") }
-                        TextButton(onClick = { onDeleteDossier(d.id) }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                    ResponsiveActionRow(horizontalSpacing = 4.dp) {
+                        TextButton(onClick = { onLoadDossier(d) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Open / Edit") }
+                        TextButton(onClick = { onDuplicateDossier(d) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Duplicate") }
+                        TextButton(onClick = { onDeleteDossier(d.id) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text("Delete", color = MaterialTheme.colorScheme.error, maxLines = 1, softWrap = false)
+                        }
                     }
                 }
             }
@@ -442,14 +444,18 @@ private fun WorkbenchProvenanceTab(
                     Text("Local Photos & Supporting Documents (${attachments.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text("Stored strictly offline inside device local storage (never uploaded).", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedTextField(attachLabel, onAttachLabelChange, label = { Text("Label for next attachment (e.g., Front View, Stamp Macro)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = onAttachPhoto) { Text("Attach Photo") }
-                        OutlinedButton(onClick = onAttachDoc) { Text("Attach PDF / Doc") }
+                    ResponsiveActionRow {
+                        Button(onClick = onAttachPhoto, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Attach Photo") }
+                        OutlinedButton(onClick = onAttachDoc, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Attach PDF / Doc") }
                     }
                     attachments.forEach { a ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("• [${a.kind}] ${a.label} (${a.filename})", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                            TextButton(onClick = { onRemoveAttachment(a.id) }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                        AdaptiveStatusActionBlock(
+                            statusText = "• [${a.kind}] ${a.label} (${a.filename})",
+                            statusStyle = MaterialTheme.typography.bodySmall,
+                        ) {
+                            TextButton(onClick = { onRemoveAttachment(a.id) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text("Remove", color = MaterialTheme.colorScheme.error, maxLines = 1, softWrap = false)
+                            }
                         }
                     }
                 }
@@ -572,9 +578,9 @@ private fun WorkbenchWorksheetReportTab(
                     }
                     HorizontalDivider()
                     Text("Offline JSON Backup & Restore ($savedCount saved)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onExportJsonBackup) { Text("Backup JSON") }
-                        OutlinedButton(onClick = onImportJsonBackup) { Text("Restore JSON") }
+                    ResponsiveActionRow {
+                        OutlinedButton(onClick = onExportJsonBackup, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Backup JSON") }
+                        OutlinedButton(onClick = onImportJsonBackup, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Restore JSON") }
                     }
                 }
             }

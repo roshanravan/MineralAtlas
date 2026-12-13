@@ -205,14 +205,15 @@ internal fun OpticsLabScreen(
                     items(filtered, key = { it.id }) { sp ->
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Column(Modifier.weight(1f)) {
-                                        Text(sp.gemName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                                        Text(sp.chromophore, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                                    }
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        TextButton(onClick = { compareSpecAId = sp.id }) { Text("Set A") }
-                                        TextButton(onClick = { compareSpecBId = sp.id }) { Text("Set B") }
+                                AdaptiveHeaderActionRow(
+                                    title = sp.gemName,
+                                    titleStyle = MaterialTheme.typography.titleSmall,
+                                    titleFontWeight = FontWeight.Bold,
+                                    subtitle = sp.chromophore,
+                                ) {
+                                    ResponsiveActionRow(horizontalSpacing = 4.dp) {
+                                        TextButton(onClick = { compareSpecAId = sp.id }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Set A") }
+                                        TextButton(onClick = { compareSpecBId = sp.id }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Set B") }
                                     }
                                 }
                                 SpectrumCanvasBar(sp.features, prismScale, targetWl, Modifier.fillMaxWidth().height(30.dp))

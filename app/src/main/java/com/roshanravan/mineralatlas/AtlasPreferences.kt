@@ -16,6 +16,15 @@ internal enum class BrowseLayout(val label: String) {
     List("List"), Grid("Grid")
 }
 
+internal enum class HomePinnedLayoutMode(val label: String) {
+    Automatic("Automatic"), Grid("Grid"), List("List")
+}
+
+internal fun resolveInitialHomePins(
+    hasStoredKey: Boolean,
+    storedIds: List<String>,
+): List<String> = if (!hasStoredKey) DEFAULT_HOME_PIN_IDS else normalizeFeatureIds(storedIds)
+
 internal data class AtlasPreferences(
     val theme: AtlasTheme = AtlasTheme.System,
     val dynamicColors: Boolean = false,
@@ -28,6 +37,10 @@ internal data class AtlasPreferences(
     val gemologyPins: List<Toolkit> = PinSurface.Gemology.defaults,
     val jewelryPins: List<Toolkit> = PinSurface.Jewelry.defaults,
     val toolPins: List<Toolkit> = PinSurface.Tools.defaults,
+    val homePinnedFeatureIds: List<String> = DEFAULT_HOME_PIN_IDS,
+    val showHomePinnedTools: Boolean = true,
+    val homePinnedCollapsed: Boolean = false,
+    val homePinnedLayoutMode: HomePinnedLayoutMode = HomePinnedLayoutMode.Automatic,
     val welcomeCompleted: Boolean = true,
     val guidedAssistanceEnabled: Boolean = true,
     val contextualTipsEnabled: Boolean = true,
@@ -46,6 +59,12 @@ internal data class AtlasPreferences(
         if (value.isEmpty()) return this
         return copy(searches = (listOf(value) + searches.filterNot { it.equals(value, ignoreCase = true) }).take(12))
     }
+    fun withHomePinToggled(featureId: String): AtlasPreferences =
+        copy(homePinnedFeatureIds = toggleFeaturePin(homePinnedFeatureIds, featureId))
+    fun withHomePinMoved(featureId: String, delta: Int): AtlasPreferences =
+        copy(homePinnedFeatureIds = moveFeaturePin(homePinnedFeatureIds, featureId, delta))
+    fun withResetHomePinsToDefault(): AtlasPreferences =
+        copy(homePinnedFeatureIds = DEFAULT_HOME_PIN_IDS)
 }
 
 internal fun defaultWelcomeCompleted(
@@ -92,6 +111,12 @@ internal class PreferencesRepository(context: Context) {
         gemologyPins = readPins("pinned_gemology", PinSurface.Gemology),
         jewelryPins = readPins("pinned_jewelry", PinSurface.Jewelry),
         toolPins = readPins("pinned_tools", PinSurface.Tools),
+        homePinnedFeatureIds = readInitialHomePins(),
+        showHomePinnedTools = storage.getBoolean("show_home_pinned_tools", true),
+        homePinnedCollapsed = storage.getBoolean("home_pinned_collapsed", false),
+        homePinnedLayoutMode = HomePinnedLayoutMode.entries.firstOrNull {
+            it.name == storage.getString("home_pinned_layout_mode", null)
+        } ?: HomePinnedLayoutMode.Automatic,
         welcomeCompleted = initialWelcomeCompleted,
         guidedAssistanceEnabled = storage.getBoolean("guided_assistance", true),
         contextualTipsEnabled = storage.getBoolean("contextual_tips", true),
@@ -118,6 +143,18 @@ internal class PreferencesRepository(context: Context) {
             if (updated.gemologyPins != mutable.value.gemologyPins) putString("pinned_gemology", JSONArray(updated.gemologyPins.map { it.name }).toString())
             if (updated.jewelryPins != mutable.value.jewelryPins) putString("pinned_jewelry", JSONArray(updated.jewelryPins.map { it.name }).toString())
             if (updated.toolPins != mutable.value.toolPins) putString("pinned_tools", JSONArray(updated.toolPins.map { it.name }).toString())
+            if (updated.homePinnedFeatureIds != mutable.value.homePinnedFeatureIds) {
+                putString("pinned_home_features", JSONArray(normalizeFeatureIds(updated.homePinnedFeatureIds)).toString())
+            }
+            if (updated.showHomePinnedTools != mutable.value.showHomePinnedTools) {
+                putBoolean("show_home_pinned_tools", updated.showHomePinnedTools)
+            }
+            if (updated.homePinnedCollapsed != mutable.value.homePinnedCollapsed) {
+                putBoolean("home_pinned_collapsed", updated.homePinnedCollapsed)
+            }
+            if (updated.homePinnedLayoutMode != mutable.value.homePinnedLayoutMode) {
+                putString("home_pinned_layout_mode", updated.homePinnedLayoutMode.name)
+            }
             putBoolean("guided_assistance", updated.guidedAssistanceEnabled)
             putBoolean("contextual_tips", updated.contextualTipsEnabled)
             putBoolean("practical_examples", updated.practicalExamplesEnabled)
@@ -150,6 +187,16 @@ internal class PreferencesRepository(context: Context) {
             }
         }
         mutable.value = updated
+    }
+
+    private fun readInitialHomePins(): List<String> {
+        val hasKey = storage.contains("pinned_home_features")
+        val stored = readArray("pinned_home_features") { a, i -> a.optString(i).takeIf(String::isNotBlank) }
+        val resolved = resolveInitialHomePins(hasStoredKey = hasKey, storedIds = stored)
+        if (!hasKey) {
+            storage.edit { putString("pinned_home_features", JSONArray(resolved).toString()) }
+        }
+        return resolved
     }
 
     private fun readPins(key: String, surface: PinSurface): List<Toolkit> =

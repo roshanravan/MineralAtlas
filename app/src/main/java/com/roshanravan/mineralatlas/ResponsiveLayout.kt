@@ -1,17 +1,24 @@
 package com.roshanravan.mineralatlas
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.ceil
+import kotlin.math.max
 
 /**
  * Shared Responsive Compose Layout System (MineralAtlas v1.0.0 Build 47).
@@ -65,9 +72,12 @@ internal fun AdaptiveHeaderActionRow(
     forceStack: Boolean = false,
     action: @Composable () -> Unit,
 ) {
-    val fontScale = LocalDensity.current.fontScale
+    val density = LocalDensity.current
+    val fontScale = density.fontScale
+    val styleScale = (titleStyle.fontSize.value / 16f).coerceAtLeast(1f)
+    val effectiveScale = fontScale * styleScale
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val canInline = !forceStack && maxWidth >= inlineThresholdDp && fontScale <= 1.05f && title.length <= 26
+        val canInline = !forceStack && maxWidth >= inlineThresholdDp && effectiveScale <= 1.08f && title.length <= 26
         if (canInline) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -199,8 +209,10 @@ internal fun <T> AdaptiveCompactTileGrid(
     verticalSpacing: Dp = 6.dp,
 ) {
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val labelScale = (MaterialTheme.typography.labelLarge.fontSize.value / 14f).coerceAtLeast(1f)
+    val effectiveScale = (fontScale * labelScale).coerceAtLeast(1f)
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val scaledMinCell = minCellWidthDp * fontScale.coerceAtMost(1.45f)
+        val scaledMinCell = minCellWidthDp * effectiveScale.coerceAtMost(1.65f)
         val rawCols = ((maxWidth + horizontalSpacing) / (scaledMinCell + horizontalSpacing)).toInt()
         val columns = rawCols.coerceIn(minColumns, maxColumns)
         val rows = items.chunked(columns)
@@ -260,6 +272,335 @@ internal fun <T> AdaptiveCompactTileGrid(
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Presentation layout decided from live available container width and measured typography
+ * widths (accounting for active font family, font weight, letter spacing, app font scale,
+ * and Android system accessibility font scale).
+ */
+internal enum class AdaptiveTilePresentation {
+    /** Multi-column tiles with icon beside label on a single balanced line. */
+    InlineColumns,
+    /** Multi-column tiles with icon stacked cleanly above 1–2 word-wrapped lines. */
+    StackedColumns,
+    /** Single-column full-width horizontal tiles for narrow screens or large accessibility scales. */
+    FullWidthList,
+}
+
+internal data class AdaptiveTilePlan(
+    val columns: Int,
+    val presentation: AdaptiveTilePresentation,
+)
+
+/**
+ * Pure Kotlin responsive layout planner for navigation and tool tiles.
+ *
+ * Guarantees that every column is at least as wide as the widest individual word plus
+ * horizontal tile chrome, making character-by-character vertical word fragmentation
+ * mathematically impossible across all screen widths (320–840+ dp) and typography settings.
+ */
+internal fun computeAdaptiveTilePlan(
+    availableWidthDp: Float,
+    itemCount: Int,
+    longestWordWidthDp: Float,
+    longestLabelWidthDp: Float,
+    spacingDp: Float = 8f,
+    inlineChromeDp: Float = 54f,
+    stackedChromeDp: Float = 22f,
+    maxColumns: Int = 3,
+    minComfortableStackedWidthDp: Float = 88f,
+): AdaptiveTilePlan {
+    if (itemCount <= 1 || availableWidthDp <= 0f) {
+        return AdaptiveTilePlan(columns = 1, presentation = AdaptiveTilePresentation.FullWidthList)
+    }
+    val clampedMax = maxColumns.coerceIn(1, itemCount)
+    val safeWord = longestWordWidthDp.coerceAtLeast(16f)
+    val safeLabel = longestLabelWidthDp.coerceAtLeast(safeWord)
+
+    // 1. Prefer inline [Icon Label] multi-column tiles when full labels fit cleanly on 1 line.
+    val requiredInlineTileWidth = safeLabel + inlineChromeDp
+    for (cols in clampedMax downTo 2) {
+        val needed = cols * requiredInlineTileWidth + (cols - 1) * spacingDp
+        if (availableWidthDp >= needed) {
+            return AdaptiveTilePlan(columns = cols, presentation = AdaptiveTilePresentation.InlineColumns)
+        }
+    }
+
+    // 2. Otherwise try stacked [Icon / Word-wrapped label] tiles where NO individual word can ever break.
+    val requiredStackedTileWidth = max(
+        minComfortableStackedWidthDp,
+        max(safeWord + stackedChromeDp, safeLabel * 0.56f + stackedChromeDp),
+    )
+    for (cols in clampedMax downTo 2) {
+        val needed = cols * requiredStackedTileWidth + (cols - 1) * spacingDp
+        if (availableWidthDp >= needed) {
+            return AdaptiveTilePlan(columns = cols, presentation = AdaptiveTilePresentation.StackedColumns)
+        }
+    }
+
+    // 3. Narrow width or large accessibility scaling: stack cleanly as full-width horizontal tiles.
+    return AdaptiveTilePlan(columns = 1, presentation = AdaptiveTilePresentation.FullWidthList)
+}
+
+internal data class AdaptiveNavTile(
+    val id: String,
+    val label: String,
+    val glyph: ScienceGlyph? = null,
+    @param:DrawableRes val iconRes: Int? = null,
+    val subtitle: String? = null,
+    val onClick: () -> Unit,
+)
+
+@Composable
+private fun AdaptiveTileLeadingIcon(tile: AdaptiveNavTile, size: Dp) {
+    when {
+        tile.iconRes != null -> Icon(
+            painter = painterResource(tile.iconRes),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(size),
+        )
+        tile.glyph != null -> ScienceIcon(tile.glyph, Modifier.size(size))
+    }
+}
+
+/**
+ * Measurement-driven adaptive navigation / tool tile container.
+ *
+ * Uses Compose [TextMeasurer] against the active [MaterialTheme.typography.labelLarge] so
+ * layout adaptation responds dynamically to font family, font weight, letter spacing,
+ * in-app font scale, Android system font scale, and available container width without
+ * ever shrinking font sizes or breaking words letter-by-letter.
+ */
+@Composable
+internal fun AdaptiveNavigationTileGroup(
+    tiles: List<AdaptiveNavTile>,
+    modifier: Modifier = Modifier,
+    maxColumns: Int = 3,
+    spacing: Dp = 8.dp,
+    promoteSingleOrphanFullWidth: Boolean = true,
+) {
+    if (tiles.isEmpty()) return
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val subtitleStyle = MaterialTheme.typography.bodySmall
+
+    val (longestWordDp, longestLabelDp) = remember(tiles, labelStyle, density) {
+        var maxWordPx = 0
+        var maxLabelPx = 0
+        tiles.forEach { tile ->
+            val clean = tile.label.trim()
+            if (clean.isNotEmpty()) {
+                val fullW = textMeasurer.measure(clean, style = labelStyle, maxLines = 1, softWrap = false).size.width
+                if (fullW > maxLabelPx) maxLabelPx = fullW
+                clean.split(Regex("\\s+")).forEach { word ->
+                    if (word.isNotEmpty()) {
+                        val wordW = textMeasurer.measure(word, style = labelStyle, maxLines = 1, softWrap = false).size.width
+                        if (wordW > maxWordPx) maxWordPx = wordW
+                    }
+                }
+            }
+        }
+        with(density) {
+            ceil(maxWordPx.toDp().value) to ceil(maxLabelPx.toDp().value)
+        }
+    }
+
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val plan = computeAdaptiveTilePlan(
+            availableWidthDp = maxWidth.value,
+            itemCount = tiles.size,
+            longestWordWidthDp = longestWordDp,
+            longestLabelWidthDp = longestLabelDp,
+            spacingDp = spacing.value,
+            maxColumns = maxColumns,
+        )
+
+        when (plan.presentation) {
+            AdaptiveTilePresentation.FullWidthList -> {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                ) {
+                    tiles.forEach { tile ->
+                        HorizontalNavTileCard(
+                            tile = tile,
+                            labelStyle = labelStyle,
+                            subtitleStyle = subtitleStyle,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+
+            AdaptiveTilePresentation.InlineColumns -> {
+                val rows = tiles.chunked(plan.columns)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                ) {
+                    rows.forEach { rowTiles ->
+                        if (promoteSingleOrphanFullWidth && rowTiles.size == 1 && plan.columns > 1) {
+                            HorizontalNavTileCard(
+                                tile = rowTiles.first(),
+                                labelStyle = labelStyle,
+                                subtitleStyle = subtitleStyle,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(spacing),
+                            ) {
+                                rowTiles.forEach { tile ->
+                                    HorizontalNavTileCard(
+                                        tile = tile,
+                                        labelStyle = labelStyle,
+                                        subtitleStyle = subtitleStyle,
+                                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                                    )
+                                }
+                                repeat(plan.columns - rowTiles.size) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            AdaptiveTilePresentation.StackedColumns -> {
+                val rows = tiles.chunked(plan.columns)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                ) {
+                    rows.forEach { rowTiles ->
+                        if (promoteSingleOrphanFullWidth && rowTiles.size == 1 && plan.columns > 1) {
+                            HorizontalNavTileCard(
+                                tile = rowTiles.first(),
+                                labelStyle = labelStyle,
+                                subtitleStyle = subtitleStyle,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(spacing),
+                            ) {
+                                rowTiles.forEach { tile ->
+                                    StackedNavTileCard(
+                                        tile = tile,
+                                        labelStyle = labelStyle,
+                                        subtitleStyle = subtitleStyle,
+                                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                                    )
+                                }
+                                repeat(plan.columns - rowTiles.size) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HorizontalNavTileCard(
+    tile: AdaptiveNavTile,
+    labelStyle: TextStyle,
+    subtitleStyle: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = tile.onClick,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.heightIn(min = 48.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            AdaptiveTileLeadingIcon(tile, 20.dp)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = tile.label,
+                    style = labelStyle,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (!tile.subtitle.isNullOrBlank()) {
+                    Text(
+                        text = tile.subtitle,
+                        style = subtitleStyle,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StackedNavTileCard(
+    tile: AdaptiveNavTile,
+    labelStyle: TextStyle,
+    subtitleStyle: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = tile.onClick,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.heightIn(min = 64.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            AdaptiveTileLeadingIcon(tile, 22.dp)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = tile.label,
+                style = labelStyle,
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (!tile.subtitle.isNullOrBlank()) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = tile.subtitle,
+                    style = subtitleStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

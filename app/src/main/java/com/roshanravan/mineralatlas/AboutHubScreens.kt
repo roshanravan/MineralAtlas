@@ -513,15 +513,15 @@ internal fun AboutHub(
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text("Join the MineralAtlas Community (Telegram)") }
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ResponsiveActionRow {
                         OutlinedButton(
                             onClick = { onSection(AboutSection.BetaFeedback) },
-                            modifier = Modifier.weight(1f),
-                        ) { Text("Report a Bug / Suggest") }
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Report a Bug / Suggest") }
                         OutlinedButton(
                             onClick = onOpenTestingAssistant,
-                            modifier = Modifier.weight(1f),
-                        ) { Text("Testing Assistant") }
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Testing Assistant") }
                     }
                 }
             }
@@ -548,12 +548,12 @@ internal fun AboutHub(
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text("View MineralAtlas Source Repository") }
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { onSection(AboutSection.ResearchPublications) }, modifier = Modifier.weight(1f)) {
-                            Text("Research & Articles")
+                    ResponsiveActionRow {
+                        TextButton(onClick = { onSection(AboutSection.ResearchPublications) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            NoWrapLabel("Research & Articles")
                         }
-                        TextButton(onClick = { onSection(AboutSection.EducationalMindMaps) }, modifier = Modifier.weight(1f)) {
-                            Text("Mind Maps")
+                        TextButton(onClick = { onSection(AboutSection.EducationalMindMaps) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            NoWrapLabel("Mind Maps")
                         }
                     }
                 }
@@ -1110,6 +1110,7 @@ internal fun AboutDetailScreen(
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v1.0.1 (Build 50)" to "Post-Release UI Improvements: measurement-driven Discover homepage responsive navigation tiles with dedicated icons (Collection, Jewelry History, Knowledge Maps), customizable direct-launch Homepage Pinned Tools across all six workspaces and 60 Jeweler's Lab calculators (searchable Add Tools picker, Grid/List toggle, Move Up/Down reordering, Settings visibility control, pin actions from Feature Finder, tool listings & individual tool screens), and application-wide responsive layout audit across all constrained horizontal action/chip rows.",
                 "v1.0.0 (Build 49)" to "Official v1.0.0 Dual-Edition Release (Standard & Full): edition-aware GitHub Releases & Obtainium update checker routing Standard Edition strictly to *-standard.apk and Full Edition strictly to *-full.apk without cross-edition replacement.",
                 "v1.0.0 (Build 48)" to "Official v1.0.0 Stable Release: streamlined Diamond Price Calculator with Login to Rapaport (default) using verified Rapaport subscriber username & password authentication, Round & Pear CSV downloads, sanitized connection diagnostics, Android Keystore encryption, and 4-mode provider selection (Login to Rapaport, Manual Pricing, CSV Import, Demo Pricing), plus production release signing support.",
                 "v1.0.0 (Build 47)" to "Physical Acceptance Corrections: application-wide responsive layout system (eliminating character-by-character button wrapping at 85%–150% font scales across Settings, Font Customization, Update Checker, Diamond Price Calculator, Inclusion Plotter & all 6 workspaces); MA-008 unified 19-shape selector & compact Color/Clarity grids; MA-001 Diamond-first opening default (Round Brilliant 57% None-Culet side-by-side) & compact canvas-first header.",

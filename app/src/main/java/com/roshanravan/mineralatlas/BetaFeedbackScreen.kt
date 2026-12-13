@@ -221,15 +221,15 @@ internal fun BetaFeedbackScreen(
         }
 
         // Action Row (Copy / Email / Telegram)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ResponsiveActionRow {
             Button(
                 onClick = {
                     context.getSystemService(ClipboardManager::class.java)
                         ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Beta Report", reportText))
                     Toast.makeText(context, "Structured report copied to clipboard", Toast.LENGTH_SHORT).show()
                 },
-                modifier = Modifier.weight(1f),
-            ) { Text("Copy report") }
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { NoWrapLabel("Copy report") }
 
             val email = ProjectContactConfig.confirmedEmail
             if (email != null) {
@@ -245,8 +245,8 @@ internal fun BetaFeedbackScreen(
                                 ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Beta Report", reportText))
                         }
                     },
-                    modifier = Modifier.weight(1f),
-                ) { Text("Email creator") }
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { NoWrapLabel("Email creator") }
             }
         }
 
