@@ -2,9 +2,9 @@
 
 ![MineralAtlas. Mineralogy, Gemology and Jewelry Science. Build 45 Release Candidate.](docs/illustrated/videos/hero.webp)
 
-**Android 8+ · Free · Offline-first · Release Candidate**
+**Android 8+ · Free · Offline-first · Official Release v1.0.0**
 
-[Project website](https://roshanravan.github.io/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download v1.0.0 APK](https://github.com/roshanravan/MineralAtlas/releases/tag/v1.0.0) · [Project website](https://roshanravan.github.io/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -12,7 +12,7 @@
 
 A scientific workstation for mineralogy, gemology and professional jewelry. Find references, compare diagnostic properties, calculate bench measurements and document examinations.
 
-| 87 registered features | 60 jewelry calculation modes | 91 gemstone profiles | 208 jewelry design profiles |
+| 88 registered features | 60 jewelry calculation modes | 91 gemstone profiles | 208 jewelry design profiles |
 | --- | --- | --- | --- |
 
 ## Six workspaces
@@ -37,7 +37,7 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 
 [Getting started](docs/MINERALATLAS_USER_GUIDE.md) · [Feature catalog](docs/FEATURE_CATALOG.md) · [Operating instructions](docs/illustrated/OPERATING_INSTRUCTIONS.md) · [Scientific formulas](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md) · [Runtime observations](docs/illustrated/RUNTIME_OBSERVATION_REPORT.md) · [Project, roadmap and privacy](docs/illustrated/PROJECT_OVERVIEW.md) · [License](LICENSE)
 
-> Demonstrated version: MineralAtlas v1.0.0-rc4 (Build 45). This is a Release Candidate. Features, scientific content, calculations, functionality and user interface may be refined or changed before the official release.
+> **Official Release: MineralAtlas v1.0.0 (Build 48)** — [Download Standard Edition APK & SHA-256 checksum](https://github.com/roshanravan/MineralAtlas/releases/tag/v1.0.0) · [Release Notes & Beta Migration Guide](docs/RELEASE_1.0.0.md). The illustrated screenshot gallery and recorded tutorial library demonstrate Standard Edition workflows captured during the Build 45–48 release cycle.
 
 **Farshid Roshanravan** · Gemologist, Appraiser, Author and Independent Developer · Owner of Rayan Gems Inc., New York, USA. Originally Pocket Minerals, established in 2009 and reimagined in 2026. *Jewelry by Profession, Geek by Passion.*
 

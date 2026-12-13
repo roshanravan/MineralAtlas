@@ -1,60 +1,99 @@
-# MineralAtlas v1.0.0 (Build 47) — Official Release Candidate Notes
+# MineralAtlas `v1.0.0` (Build 48) — Official Stable Release
 
-- **Version:** `1.0.0` (`versionCode = 47`)
-- **Branch:** `ag/v100-build47-acceptance-fixes` (stacked on `ag/v100-final-release-build46` `bf97464`)
-- **Minimum Android:** Android 8.0 Oreo (API 26+) · Target SDK 36
-- **Recommended Storage:** ~60 MB (Standard / Community Beta) · ~350 MB (Private Scientific Edition)
+**MineralAtlas v1.0.0** (`versionName = "1.0.0"`, `versionCode = 48`) is the first official stable, permanently production-signed Android release of MineralAtlas — an independent, free, open-source, offline-first scientific workstation for **Mineralogy, Gemology, and Professional Jewelry**.
 
-## Build 47 Physical Acceptance Corrections
+Founded and created by **Farshid Roshanravan** (*Gemologist · Appraiser · Author · Independent Developer — Owner of Rayan Gems Inc., New York, USA — "Jewelry by Profession, Geek by Passion."*). Originally **Pocket Minerals** (*Established 2009 · Reimagined 2026*).
 
-- **Application-Wide Responsive UI (`ResponsiveLayout.kt`):** Fixed horizontal button compression and character-by-character wrapping at `85%–150%` font scales across Diamond Price Calculator (`Disconnect` / `Remove Saved Credentials` below status), Application Update Checker, Font Customization (`Reset to Default`), Inclusion Plotter (`Custom` mode chip), Settings, Help, and all 6 workspaces.
-- **Diamond Price Calculator (MA-008):** Enabled explicit opt-in live subscriber connectivity (Modern API Client ID/Secret & Legacy CSV Username/Password), Test Connection, independent Round & Pear list downloads, runtime-verified Keystore hardware-backing label, optional Automatic Sync (`Off` default), Modern API factory default (no auto-send), unified 19-shape selector, and compact adaptive Color (`D–Z`) & Clarity (`FL–I3`) grids.
-- **Inclusion Plotter (MA-001):** Opens directly in **Diamond** mode (`Round Brilliant — Table 57% · Culet: None (Pointed)` · Crown & Pavilion side by side), switches cleanly to **Cushion Brilliant** side by side in Colored Gemstone mode, and uses a compact collapsible header so the plotting canvas gets primary screen space.
+---
 
-## Highlights
+## Highlights of `v1.0.0`
 
-1. **Inclusion Plotter Overhaul (MA-001):**
-   - Verified factory defaults: Diamond mode opens on paired Crown + Pavilion **Round Brilliant — Table 57% · Culet: None (Pointed)** (never Large Culet); Colored Gemstone mode opens on paired **Cushion Brilliant** (Standard Edition cleanly uses authorized Built-In vectors).
-   - **Dual Side-by-Side (`Both | Crown | Pavilion`)** plotting canvas with strictly isolated normalized `(0..1)` coordinates for Crown and Pavilion.
-   - Multi-path archive pairing expanded from `392` to **`446`** verified strict 1-to-1 Crown+Pavilion pairs cleanly separated from single-artwork Combined cuts.
-   - Overhauled Template Browser with exact 10-category order (`All Archive Cuts`, `Favorites`, `Combined`, `Crown`, `Pavilion`, `Historic`, `Recent`, `Paired Crown & Pavilion`, `Built-In`, `Custom`), Shape/Culet/Table filters, Detailed/Compact/Grid views, Full-Screen Preview Dialog, annotation-preserving mode/template confirmation, and persistent Personal Defaults per mode.
+1. **Six Dedicated Offline Workspaces:**
+   - **Discover** — Universal Tool Finder (`88` registered features, natural-language `"How do I...?"` help search), Favorites, Pinned Tools, and Recently Viewed.
+   - **Explore** — Mineral Encyclopedia, Molar Mass, Mohs/Knoop Hardness, Periodic Table, and Crystal Systems.
+   - **Identify** — Quick, Gemology, and Mineralogy diagnostic identification with Strict/Flexible evidence matching and RI/SG handoffs.
+   - **Gemology** — Fancy Color Diamond Lab (27-hue wheel), Diamond D–Z/Clarity/Proportions/LGD Screening, **Professional Diamond Price Calculator**, Pearl Lab (7 Value Factors, 19-hue wheel, weight & strands), Optics/Spectra/UV/Refractometer/Raman Lab, 91-Gemstone Encyclopedia & 4-stone Comparison, Treatments/Synthetics, Origins/Phenomena, Trade Color Terminology, Colored Stone Clarity, **Unified Gemstone & Diamond Inclusion Plotter**, and Gem & Mineral Dictionary.
+   - **Jewelry** — Precious Metals & Metallurgy (31 alloys), **60 validated Jeweler's Calculators** with Kitco external market references & shared USD/ozt conversion bar, Jewelry Design/Settings/Finishes/Chains/Clasps/Enameling/Anatomy Atlas (208 profiles + 10 zoomable diagrams + *Periods of Vintage & Estate Jewelry*), Jewelry History (42 eras, 14 houses), **Birthstones, Anniversaries & Gemstone Traditions**, Period Identification Assistant, 12 Interactive Knowledge Maps (748 nodes), and **Unified Professional Examination Workbench** (multi-stone/metal dossiers, condition, provenance, cost worksheet & PDF/JSON export).
+   - **Tools** — Complete grouped catalog, 22-category Offline Help Center (`99` entries, `18` verified Practical Examples), and 14-category In-App Testing Assistant (`120` structured cases).
 2. **Professional Diamond Price Calculator (MA-008):**
-   - Exact `BigDecimal` (`DECIMAL128`) bidirectional solver across **Discount/Premium %**, **Net $/ct**, and **Net Total** with lock modes (`Lock %`, `Lock $/ct`, `Lock Total`) and quick presets (`-5%` to `-50%` and `-5/-1/+1/+5`).
-   - 19 shapes separating actual stone shape from Round/Pear trade benchmark tables, D–Z color, FL–I3 clarity (with explicit optional `FL → IF` mapping and `SI3` commercial designation notice), and exact carat bracket lookup (never rounding `0.99` up to `1.00`).
-   - 4 tabs: **Calculator**, **Price Matrix** (Full USD / Hundreds display toggle, tap-to-populate, zero bulk export), **Memory** (`M+` / `MR` / `MC`), and **Setup & Settings** (Android SAF CSV import with validation preview & explicit 100× unit confirmation, hardware-backed `AndroidKeyStore` AES-256-GCM credential store, strictly fictional synthetic demo fixtures, and required Rapaport attribution notice). Zero proprietary Rapaport data is bundled; live API sync remains disabled pending live authorized subscriber verification.
-3. **Precious Metal Market Price References (MA-002):**
-   - One-tap external browser links to Kitco public metal pages (`Au`, `Ag`, `Pt`, `Pd`) + optional validated custom HTTPS reference URL, explicit Paste/Copy, shared per-metal USD/troy oz storage with UTC timestamps & quote tags, automatic `/g`, `/dwt`, `/gr`, `/kg` conversions, and calculation-local overrides across all 6 metal price calculators (zero scraping or market APIs).
-4. **Font Customization & Accessibility (MA-004):**
-   - Dedicated **Settings → Font & Accessibility** card with Font Scale (`85%–150%`, combined `2.0×` double-scaling cap), 4 Font Families (`System Default`, `Clean Sans`, `Editorial Serif`, `Scientific Mono`), 3 Weights, 3 Line Spacings, WCAG 2.1 AAA High Contrast (`≥ 7:1`) & Warm/Slate ink presets, Live Scientific Preview, and Reset.
-5. **Manual & Opt-In Application Update Checker (MA-003):**
-   - Dedicated **Settings → Application Updates** card checking official GitHub Releases metadata via bounded HTTPS requests (Automatic checks **OFF by default**, optional `Every Launch` / `Daily` / `Weekly` / `Monthly`), SemVer comparison blocking downgrades, strict exclusion of Private/Scientific APK assets publicly, SHA-256 display, and graceful offline handling.
-6. **Clean Ordinary UI (MA-007) & Release Stabilization (MA-006):**
-   - Removed visible `(i)` bibliographic popups, `Chart/Row` tags, inline `Source:` labels, Help `References:`, and mineral profile bibliography clutter from ordinary screens while preserving internal provenance metadata and legally required copyright, Apache 2.0, NHMLA specimen credit, Kitco, and Rapaport notices.
-   - Added impossible-date validation in Birthstone Finder (`April 31` & `Feb 30` rejected; `Feb 29` valid as leap-year birthday), permanently resolved the CI `dictionary-search` `HPHT` IME Back flake, and updated privacy/backup disclosures honestly.
+   - Exact `BigDecimal` (`DECIMAL128`) bidirectional Discount %, Net $/ct, and Net Total solver across 19 unified shapes, compact adaptive Color (`D–Z`) & Clarity (`FL–I3`) grids, Price Matrix (Full USD / Hundreds), `M+/MR/MC` Memory, and dealer copy formats.
+   - Streamlined 4-mode provider setup: **1. Login to Rapaport (Default)** (opt-in subscriber username & password Round & Pear CSV downloads with Android Keystore AES-256-GCM encryption, sanitized connection diagnostics, and `100×` unit anomaly protection), **2. Manual Pricing** (100% offline & free), **3. CSV Import** (Android Storage Access Framework), and **4. Demo Pricing** (strictly fictional synthetic data).
+   - Zero proprietary Rapaport pricing data or subscriber credentials are bundled in any APK or repository.
+3. **Unified Gemstone & Diamond Inclusion Plotter (MA-001):**
+   - Opens directly in **Diamond** mode (`Round Brilliant — Table 57% · Culet: None (Pointed)` · Crown & Pavilion side by side; never Large Culet), switches cleanly to **Cushion Brilliant** side by side in Colored Gemstone mode, preserves annotations on switch, supports `14` public built-in templates (and verified archive pairs in Private Scientific Edition), custom local diagram import, and offline PNG/SVG/PDF export.
+4. **Application-Wide Responsive Layouts & Accessibility (MA-004):**
+   - Dedicated **Settings → Font Customization & Accessibility** (`85%–150%` font scale with `2.0×` combined cap, 4 font families, 3 weights, 3 spacings, High Contrast AAA `≥ 7:1`, Live Scientific Preview, Light/Dark/AMOLED themes) paired with adaptive responsive layouts (`ResponsiveLayout.kt`) eliminating vertical button-label wrapping across all 6 workspaces.
+5. **Precious Metal Market References (MA-002) & Optional Update Checker (MA-003):**
+   - One-tap Kitco external browser references (`Au`, `Ag`, `Pt`, `Pd`) with explicit Paste/Copy and shared USD/ozt storage across all 6 metal price calculators (zero scraping).
+   - Manual and opt-in **Settings → Application Updates** checking official GitHub Releases metadata (Automatic checks **OFF by default**, zero silent installs, strict private-asset exclusion).
 
-## Verified Build 47 Signed APKs (Local Staging Only — Not Published)
+---
 
-| Edition | Path | Size | SHA-256 |
-|---|---|---|---|
-| **Standard Edition** | `.local/releases/v1.0.0-build47/MineralAtlas-v1.0.0-build47-standard.apk` | `16,264,451 B` (`15.51 MB`) | `2ddfeb0c956d845f5e2dc4e3a880763098307b4331a915c20cfe2abc93bb6d72` |
-| **Community Beta Edition** | `.local/releases/v1.0.0-build47/MineralAtlas-v1.0.0-build47-community-beta.apk` | `16,264,451 B` (`15.51 MB`) | `661c42062b78210867caaad95fb446e667e130dc14996020ecbdd950f5d31eb6` |
-| **Private Scientific Edition** | `.local/releases/v1.0.0-build47/MineralAtlas-v1.0.0-build47-private-scientific.apk` | `187,481,496 B` (`178.80 MB`) | `a7fc2073f3ba25fd115a0bfc9ea2339fb3700ab5e64a20713c2434b343670268` |
+## Official Public Download & Verification (Standard Edition)
 
-- **Signing Identity:** Continuous Build 17–47 acceptance certificate `2e2dc04ca1e657252f0c86d344ae46305902ce10d5d66ff95a097b5b62a5ed0c` (`com.roshanravan.mineralatlas`) — upgrades seamlessly over Build 46 without uninstalling or losing user data. **Owner Decision Required:** See [PRODUCTION_RELEASE_PROCEDURE.md](PRODUCTION_RELEASE_PROCEDURE.md) for permanent owner-controlled production release keystore creation before public distribution.
-- **Automated Verification:** `66 / 66` Python + `162 / 162` JVM (**228 / 228** passed), `:app:lintDebug` `0` errors, `0` EPS, strict edition isolation, strictly scoped optional networking permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, `usesCleartextTraffic="false"`).
+| Field | Value |
+|---|---|
+| **Public Artifact** | `MineralAtlas-v1.0.0-standard.apk` |
+| **Version** | `v1.0.0` (`versionCode = 48`) |
+| **Application ID** | `com.roshanravan.mineralatlas` |
+| **Minimum Android** | Android 8.0 Oreo (API 26) or newer |
+| **Recommended Free Storage** | ≥ 100 MB free (APK size: `11.09 MB` / `11,633,836 B`) |
+| **SHA-256 Checksum** | `99c2f5f7201f1eb77b52cac580f6d756a00de91cc27696c57a10ecc42c842cf7` |
+| **Production Signing Certificate (SHA-256)** | `81:57:30:C6:79:2E:26:6A:0B:90:FA:78:16:F9:F1:26:D1:60:07:B0:67:56:AB:B1:16:1A:45:97:45:8E:71:CE` |
+| **Permissions** | `INTERNET` & `ACCESS_NETWORK_STATE` (HTTPS-only, `usesCleartextTraffic="false"`, strictly scoped to opt-in Update Checker & opt-in Login to Rapaport); zero dangerous permissions, zero telemetry, zero ads |
 
-## Draft Telegram Release Announcement (Community Beta — Ready for Owner Review)
+### How to Install (New Users)
 
-> **MineralAtlas v1.0.0 (Build 47) — Official Release Candidate**
+1. Download `MineralAtlas-v1.0.0-standard.apk` (and optionally `MineralAtlas-v1.0.0-standard.apk.sha256`) from the [official GitHub Release](https://github.com/roshanravan/MineralAtlas/releases/tag/v1.0.0).
+2. *(Recommended)* Verify the SHA-256 checksum matches `99c2f5f7201f1eb77b52cac580f6d756a00de91cc27696c57a10ecc42c842cf7`.
+3. Open the downloaded `.apk` file on your Android device (allow *Install unknown apps* for your browser or file manager if prompted).
+
+### One-Time Migration Instructions for Existing Beta / Acceptance Testers
+
+Existing beta and acceptance builds (`v0.6.x`–`v1.0.0` Builds 17–48 acceptance) were signed with the development/acceptance signing key (`2e2dc04c...62a5ed0c`). Starting with official **MineralAtlas v1.0.0**, all official releases use the permanent owner-controlled production signing key (`81:57:30:C6:...:8E:71:CE`). Because Android enforces strict certificate matching, an in-place upgrade from a beta build to production `v1.0.0` is blocked by the OS and requires a **one-time clean reinstall**:
+
+1. **Back up supported data BEFORE uninstalling:** Open your existing beta app → **Settings → Offline Backup & Data Portability** → tap **Backup Dossiers** and **Backup Plots**, saving both JSON backups to a local folder (e.g., `Downloads`).
+2. **Verify your backup files exist** and are non-empty in your device's file manager.
+3. **Uninstall** the existing beta/acceptance MineralAtlas app.
+4. **Install** the production-signed `MineralAtlas-v1.0.0-standard.apk`.
+5. **Restore supported data:** Open **Settings → Offline Backup & Data Portability** → tap **Restore Dossiers** and **Restore Plots** to re-import your saved JSON files.
+6. **Reconfigure excluded local items:** Note that JSON backups cover Examination Dossiers and Saved Inclusion Plots only. App preferences (theme, font settings, pinned tools, favorites), Diamond Calculator memory, locally cached price lists, and Android Keystore-encrypted Rapaport credentials are intentionally excluded from portable JSON backups and should be reconfigured after installing `v1.0.0`.
+7. **Future updates:** All future official production releases (`v1.0.1`, `v1.1.0`, etc.) will use this exact same production key and will upgrade cleanly in-place without uninstalling.
+
+---
+
+## Local Non-Public Production Editions (Maintained Locally — Not Publicly Distributed)
+
+- **Community Beta Edition (local only):** `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-community-beta.apk` (`11,633,840 B` · `SHA-256: 2a60b15012be7c745bde540d44f0b2f54c6700ffb470a7f40df9ab3fc65b53ab`)
+- **Private Scientific Edition (owner local only — never redistributed):** `.local/releases/v1.0.0-production/MineralAtlas-v1.0.0-private-scientific.apk` (`182,955,398 B` · `SHA-256: 64dc2233b04d72549d6988db18e03943a070c2e87abd4f162cf0e15b96d8d89e`)
+
+---
+
+## Known Limitations
+
+- **Authorized Rapaport Pricing:** Requires an active eligible Rapaport subscriber account; MineralAtlas does not sell subscriptions or bundle proprietary price lists. Rapaport pricing data is proprietary and requires authorized access. MineralAtlas is an independent application and is not affiliated with or endorsed by Rapaport.
+- **Android Keystore Hardware Backing:** Hardware-backed TEE/StrongBox vs. software-backed Keystore encryption depends on individual device hardware and is honestly displayed at runtime in Diamond Price Calculator → Setup & Settings.
+- **Scoped Offline Backup:** Settings Backup/Restore exports Examination Workbench Dossiers and Saved Inclusion Plots only; app preferences, Keystore credentials, and cached price lists are excluded.
+- **No Cloud Sync / No Web or iOS Version:** `v1.0.0` is an offline-first Android application (API 26+).
+
+---
+
+## Draft Telegram Community Announcement (For Owner Review — Not Automatically Sent)
+
+> **MineralAtlas v1.0.0 — Official Stable Release is Live!**
 >
-> MineralAtlas v1.0.0 (Build 47) is ready for testing across all 6 offline workspaces (**Discover · Explore · Identify · Gemology · Jewelry · Tools**):
+> After months of scientific validation and community testing, the first official stable release of **MineralAtlas v1.0.0** (Android 8.0+) is now publicly available on GitHub Releases!
 >
-> • **Application-Wide Responsive UI:** Clean adaptive button & header layouts across 85%–150% font scales, portrait & landscape, and all themes
-> • **Inclusion Plotter Overhaul:** Opens in Diamond mode (Round Brilliant 57% · Pointed/None Culet) with side-by-side Crown + Pavilion canvas, compact header, Cushion Brilliant colored-stone default, culet/table filters & Full-Screen Preview
-> • **Professional Diamond Price Calculator:** Exact-decimal bidirectional Discount / Net $/ct / Net Total math, unified 19-shape selector, compact Color & Clarity grids, Price Matrix, Memory, local SAF CSV import & opt-in subscriber API connectivity
-> • **Precious Metal Market Price References:** One-tap Kitco external browser links, Paste/Copy & shared USD/ozt storage with automatic `/g`, `/dwt`, `/gr`, `/kg` conversions across all 6 metal price calculators
-> • **Font Customization & Accessibility:** Font Scale (85%–150%), 4 font families, High Contrast (AAA) & Live Scientific Preview in Settings
-> • **Optional Update Checker:** Manual & opt-in GitHub Releases check in Settings (Automatic checks OFF by default; core science remains 100% offline)
+> **What's inside (100% free, open-source & offline-first):**
+> - **6 Workspaces:** Discover · Explore · Identify · Gemology · Jewelry · Tools (`88` registered tools & references)
+> - **Gemology Labs:** Diamond D–Z/Clarity/Proportions/LGD Screening, Fancy Color Diamond Lab, Professional Diamond Price Calculator (with opt-in Login to Rapaport, Manual Pricing & CSV Import), Pearl Lab, Optics/Spectra/UV/Refractometer/Raman Lab, 91-Gemstone Encyclopedia, and Unified Gemstone & Diamond Inclusion Plotter
+> - **Jewelry & Bench Lab:** 60 validated Jeweler's Calculators, Precious Metals & 31 Alloys, 208 Jewelry Design/Settings/Finishes/Anatomy Profiles, Jewelry History, Birthstones & Anniversaries, 12 Knowledge Maps, and Professional Examination Workbench
+> - **Accessibility & Polish:** App-wide responsive layouts (`85%–150%` font scale, Light/Dark/AMOLED/High-Contrast themes) and optional GitHub Releases Update Checker (OFF by default)
 >
-> Community & feedback: https://roshanravan.url.lol/mineralatlas
-> Voluntary creator support (optional — all features remain 100% free): https://ko-fi.com/roshanravan
+> **Download Standard Edition APK + SHA-256:**
+> https://github.com/roshanravan/MineralAtlas/releases/tag/v1.0.0
+>
+> **Project Website & Tutorials:**
+> https://roshanravan.github.io/MineralAtlas/
+>
+> **Note for existing beta testers:** Official `v1.0.0` switches to our permanent production signing key. Please back up your Examination Dossiers and Inclusion Plots in *Settings → Offline Backup*, uninstall the beta build once, install `v1.0.0`, and restore your backups. All future official updates will install smoothly in-place!

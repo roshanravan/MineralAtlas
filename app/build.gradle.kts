@@ -22,19 +22,28 @@ android {
     }
 
     // Opt-in owner-controlled production release signing loaded strictly from environment variables
-    // or gitignored `.local/release-signing.properties`. Never committed to Git or required for debug/CI.
+    // or gitignored `.local/release-signing.properties` (literal key=value lines so special characters
+    // like backslashes in passwords are never altered by java.util.Properties escaping).
     val signingPropsFile = rootProject.file(".local/release-signing.properties")
-    val signingProps = Properties().apply {
-        if (signingPropsFile.isFile) signingPropsFile.inputStream().use { load(it) }
+    val signingProps = buildMap<String, String> {
+        if (signingPropsFile.isFile) {
+            signingPropsFile.readLines(Charsets.UTF_8).forEach { raw ->
+                val line = raw.removePrefix("\uFEFF")
+                val eq = line.indexOf('=')
+                if (eq > 0 && !line.trimStart().startsWith("#")) {
+                    put(line.substring(0, eq).trim(), line.substring(eq + 1))
+                }
+            }
+        }
     }
     val releaseStorePath = System.getenv("MINERALATLAS_RELEASE_KEYSTORE")?.takeIf { it.isNotBlank() }
-        ?: signingProps.getProperty("storeFile")?.takeIf { it.isNotBlank() }
+        ?: signingProps["storeFile"]?.takeIf { it.isNotBlank() }
     val releaseStorePass = System.getenv("MINERALATLAS_RELEASE_STORE_PASS")?.takeIf { it.isNotBlank() }
-        ?: signingProps.getProperty("storePassword")?.takeIf { it.isNotBlank() }
+        ?: signingProps["storePassword"]?.takeIf { it.isNotBlank() }
     val releaseKeyAlias = System.getenv("MINERALATLAS_RELEASE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
-        ?: signingProps.getProperty("keyAlias")?.takeIf { it.isNotBlank() }
+        ?: signingProps["keyAlias"]?.takeIf { it.isNotBlank() }
     val releaseKeyPass = System.getenv("MINERALATLAS_RELEASE_KEY_PASS")?.takeIf { it.isNotBlank() }
-        ?: signingProps.getProperty("keyPassword")?.takeIf { it.isNotBlank() }
+        ?: signingProps["keyPassword"]?.takeIf { it.isNotBlank() }
 
     val hasReleaseSigning = releaseStorePath != null &&
         file(releaseStorePath).isFile &&
