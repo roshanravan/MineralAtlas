@@ -115,18 +115,18 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | pm_alloy_prep | [Alloy Preparation Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-prep) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=4dZJ6LqzxE4) |
 | pm_alloy_dilution | [Alloy Dilution Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-dilution) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=TFhB7KRmXAY) |
 | pm_alloy_enrichment | [Alloy Enrichment Calculator](../JEWELRY_CALCULATORS.md#pm-alloy-enrichment) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=1ZZOi-u-M0Y) |
-| pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_replacement | [Metal Replacement Weight Calculator](../JEWELRY_CALCULATORS.md#pm-replacement) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_scrap_parcel | [Scrap & Parcel Calculator](../JEWELRY_CALCULATORS.md#pm-scrap-parcel) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Precious Metals | Completed calculator demonstration · local owner copy |
-| pm_solder_comp | [Solder Composition Calculator](../JEWELRY_CALCULATORS.md#pm-solder-comp) | Precious Metals | Completed calculator demonstration · local owner copy |
-| br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
+| pm_mixed_karat | [Mixed Karat Calculator](../JEWELRY_CALCULATORS.md#pm-mixed-karat) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=-1q-sr5NYQI) |
+| pm_weight_conv | [Metal Weight Converter](../JEWELRY_CALCULATORS.md#pm-weight-conv) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=ggG7brd8_Mk) |
+| pm_density_est | [Metal Density Estimator](../JEWELRY_CALCULATORS.md#pm-density-est) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CQu2meRZ2O0) |
+| pm_replacement | [Metal Replacement Weight Calculator](../JEWELRY_CALCULATORS.md#pm-replacement) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=QX19-owFenA) |
+| pm_scrap_parcel | [Scrap & Parcel Calculator](../JEWELRY_CALCULATORS.md#pm-scrap-parcel) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=cGeMQ0Kazg0) |
+| pm_refining_return | [Refining Return Calculator](../JEWELRY_CALCULATORS.md#pm-refining-return) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=-NiscFktSqE) |
+| pm_net_weight | [Net Metal Weight Calculator](../JEWELRY_CALCULATORS.md#pm-net-weight) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=hlekWyu2aJU) |
+| pm_purchase_offer | [Purchase Offer Calculator](../JEWELRY_CALCULATORS.md#pm-purchase-offer) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=69Zi-ZlSi-o) |
+| pm_solder_comp | [Solder Composition Calculator](../JEWELRY_CALCULATORS.md#pm-solder-comp) | Precious Metals | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=KjN_zdPv24w) |
+| br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=LfjczfsedfI) |
+| br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Pmbg4jcOb5M) |
+| br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=50HBTgTS9Os) |
 | br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
 | br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
 | br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |

@@ -187,6 +187,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-mixed-karat-result.webp)
 ### Mixed Karat Calculator
+<!-- verified-youtube-inline -->
+
+- [Mixed Karat Calculator](https://www.youtube.com/watch?v=-1q-sr5NYQI)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_mixed_karat` · Exact Mathematical
 
@@ -210,6 +216,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-weight-conv-result.webp)
 ### Metal Weight Converter
+<!-- verified-youtube-inline -->
+
+- [Metal Weight Converter](https://www.youtube.com/watch?v=ggG7brd8_Mk)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_weight_conv` · Exact Mathematical
 
@@ -233,6 +245,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-density-est-result.webp)
 ### Metal Density Estimator
+<!-- verified-youtube-inline -->
+
+- [Metal Density Estimator](https://www.youtube.com/watch?v=CQu2meRZ2O0)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_density_est` · Theoretical Harmonic Rule
 
@@ -256,6 +274,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-replacement-result.webp)
 ### Metal Replacement Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Metal Replacement Weight Calculator](https://www.youtube.com/watch?v=QX19-owFenA)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_replacement` · Exact Volume Ratio
 
@@ -279,6 +303,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-scrap-parcel-result.webp)
 ### Scrap & Parcel Calculator
+<!-- verified-youtube-inline -->
+
+- [Scrap & Parcel Calculator](https://www.youtube.com/watch?v=cGeMQ0Kazg0)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_scrap_parcel` · Exact Mathematical
 
@@ -302,6 +332,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-refining-return-result.webp)
 ### Refining Return Calculator
+<!-- verified-youtube-inline -->
+
+- [Refining Return Calculator](https://www.youtube.com/watch?v=-NiscFktSqE)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_refining_return` · Commercial Formula
 
@@ -325,6 +361,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-net-weight-result.webp)
 ### Net Metal Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Net Metal Weight Calculator](https://www.youtube.com/watch?v=hlekWyu2aJU)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_net_weight` · Exact / Estimated Gem Deduction
 
@@ -348,6 +390,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-purchase-offer-result.webp)
 ### Purchase Offer Calculator
+<!-- verified-youtube-inline -->
+
+- [Purchase Offer Calculator](https://www.youtube.com/watch?v=69Zi-ZlSi-o)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_purchase_offer` · Commercial Formula
 
@@ -371,6 +419,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pm-solder-comp-result.webp)
 ### Solder Composition Calculator
+<!-- verified-youtube-inline -->
+
+- [Solder Composition Calculator](https://www.youtube.com/watch?v=KjN_zdPv24w)
+
+<!-- /verified-youtube-inline -->
+
 
 `pm_solder_comp` · Metallurgical Estimate
 
@@ -396,6 +450,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-size-conv-result.webp)
 ### Bracelet Size Converter
+<!-- verified-youtube-inline -->
+
+- [Bracelet Size Converter](https://www.youtube.com/watch?v=LfjczfsedfI)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_size_conv` · Exact + Fit Allowance
 
@@ -419,6 +479,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-bangle-size-result.webp)
 ### Bangle Size Calculator
+<!-- verified-youtube-inline -->
+
+- [Bangle Size Calculator](https://www.youtube.com/watch?v=Pmbg4jcOb5M)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_bangle_size` · Geometric Formula
 
@@ -442,6 +508,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-bangle-weight-result.webp)
 ### Bangle Metal Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Bangle Metal Weight Estimator](https://www.youtube.com/watch?v=50HBTgTS9Os)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_bangle_weight` · Geometric Estimate
 
