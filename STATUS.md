@@ -1,5 +1,14 @@
 # Development status
 
+## v1.0.1 Official Single-Edition Full Release — Discover Redesign & Pinned Tools (Build 52)
+
+Build 52 (`versionCode = 52`, `versionName = "1.0.1"`) establishes **MineralAtlas Full Edition** (`MineralAtlas-v1.0.1-full.apk`) as the single official public release signed with the permanent owner-controlled RSA-4096 production key (`81:57:30:C6:...:8E:71:CE`), discontinuing separate public Standard Edition and Community Beta APK distributions while preserving historical `v1.0.0` release assets.
+
+- **Discover Homepage Redesign & Quick Navigation (`MainActivity.kt`, `ResponsiveLayout.kt`, `PinnedTools.kt`):** Replaced legacy shortcuts with live `TextMeasurer`-driven adaptive Material-icon tiles for **Examination Workbench**, **Jewelry Identification**, and **Recently Used** (persistent local tool history with direct launch, inline Pin, and Clear History confirmation). Preserved Collection (`discover.collection`), Jewelry History, and Knowledge Maps via their workspaces and Feature Finder.
+- **Customizable Homepage Pinned Tools (`PinnedTools.kt`, `AtlasPreferences.kt`):** Initialized once with four direct-launch defaults (**Gemstone Weight Estimator**, **Diamond Price Calculator**, **Precious Metal Purity & Melt Value**, **Gem & Mineral Dictionary**), 2-column phone / 4-column tablet adaptive grid, Automatic/Grid/List modes, Collapse/Expand, searchable Add Tools across all 6 workspaces and 60 Jeweler's Lab calculators, Manage Pins reordering & Reset to Default Pins, and upgrade-safe persistence.
+- **Single-Edition Update Checker & Permanent DPAPI Release Automation (`AppUpdateChecker.kt`, `tools/release/`):** Routes all GitHub Releases & Obtainium checks exclusively to `*-full.apk` (`MineralAtlas-.*-full\.apk$`) with accurate Standard-to-Full and Beta-to-Full migration guidance; introduces Windows DPAPI `CurrentUser` unattended release automation (`init-production-signing.ps1` + `build-production-release.ps1`).
+- **Application-Wide Responsive Audit & Verification:** Upgraded 25+ screens, passed `66` Python + `174` JVM (**240 / 240**) unit tests, `:app:lintDebug` (`0` errors, `0` Kotlin warnings), and `51 / 51` KVM Android 35 responsive UI & homepage verification checks. [v1.0.1 Release notes](docs/RELEASE_1.0.1.md)
+
 ## v1.0.0 Official Stable Release — Standard & Full Editions (Build 49)
 
 Build 49 (`versionCode = 49`, `versionName = "1.0.0"`) publishes both the **Standard Edition** (`11.09 MiB`) and the complete **Full Edition** (`174.48 MiB` / `183.0 MB`, all `7,897` assets / `6,244` extended scientific archive resources intact) on the official GitHub Release `v1.0.0` page, signed with the permanent owner-controlled production key (`81:57:30:C6:...:8E:71:CE`).

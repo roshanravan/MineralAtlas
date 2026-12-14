@@ -68,9 +68,13 @@ internal fun UniversalSearchBarTrigger(
 internal fun UniversalSearchScreen(
     repository: ScienceRepository,
     pinnedTools: List<Toolkit>,
+    homePinnedIds: Set<String> = emptySet(),
+    homePinCatalog: List<HomePinEntry> = emptyList(),
+    onToggleHomePin: (String) -> Unit = {},
     onMineral: (Long) -> Unit,
     onReference: (String) -> Unit,
     onAtlas: () -> Unit,
+    onCollection: () -> Unit = {},
     onTool: (Toolkit, String) -> Unit,
     onIdentify: (IdentifyMode, String?) -> Unit,
     onAboutSection: (AboutSection) -> Unit,
@@ -118,6 +122,7 @@ internal fun UniversalSearchScreen(
                 onIdentify(mode, dest.prefillColor)
             }
             UniversalDestination.GemPropertyAtlas -> onAtlas()
+            UniversalDestination.Collection -> onCollection()
             is UniversalDestination.AboutTarget -> {
                 val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
                 onAboutSection(section)
@@ -270,6 +275,10 @@ internal fun UniversalSearchScreen(
         }
     }
 
+    val resolvedHomePins = remember(homePinnedIds, homePinCatalog) {
+        homePinCatalog.filter { it.id in homePinnedIds }
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(16.dp),
@@ -339,22 +348,43 @@ internal fun UniversalSearchScreen(
                             headlineContent = { Text(feat.displayName) },
                             supportingContent = { Text(feat.description, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                             overlineContent = { Text(feat.category.label) },
+                            trailingContent = {
+                                PinToggleIconButton(
+                                    isPinned = feat.id in homePinnedIds,
+                                    label = feat.displayName,
+                                    onToggle = { onToggleHomePin(feat.id) },
+                                )
+                            },
                         )
                     }
                 }
             }
 
-            if (pinnedTools.isNotEmpty()) {
-                item { Text("Pinned tools", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
+            if (resolvedHomePins.isNotEmpty()) {
+                item { Text("Discover Pinned Tools", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
                 item {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
+                        resolvedHomePins.forEach { entry ->
+                            ElevatedAssistChip(
+                                onClick = { launchDestination(entry.destination, entry.id) },
+                                label = { NoWrapLabel(entry.displayName) },
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (pinnedTools.isNotEmpty()) {
+                item { Text("Workspace pinned tools", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
+                item {
+                    ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
                         pinnedTools.forEach { tool ->
                             ElevatedAssistChip(
                                 onClick = {
                                     UniversalSearchStore.recordToolkitLaunch(context, tool)
                                     onTool(tool, "")
                                 },
-                                label = { Text(tool.label) },
+                                label = { NoWrapLabel(tool.label) },
                             )
                         }
                     }
@@ -391,7 +421,7 @@ internal fun UniversalSearchScreen(
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
@@ -400,17 +430,24 @@ internal fun UniversalSearchScreen(
                                     fontWeight = FontWeight.SemiBold,
                                     modifier = Modifier.weight(1f),
                                 )
-                                Surface(
-                                    shape = MaterialTheme.shapes.small,
-                                    color = MaterialTheme.colorScheme.secondaryContainer,
-                                ) {
-                                    Text(
-                                        hit.feature.category.label,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                    )
-                                }
+                                PinToggleIconButton(
+                                    isPinned = hit.feature.id in homePinnedIds,
+                                    label = hit.feature.displayName,
+                                    onToggle = { onToggleHomePin(hit.feature.id) },
+                                )
+                            }
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                            ) {
+                                Text(
+                                    hit.feature.category.label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                )
                             }
                             Text(
                                 hit.feature.description,

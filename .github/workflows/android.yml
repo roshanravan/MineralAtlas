@@ -168,3 +168,23 @@ jobs:
             ${{ runner.temp }}/dictionary-coverage/baseline_losses.json
             ${{ runner.temp }}/dictionary-coverage/ui-smoke.json
             ${{ runner.temp }}/dictionary-emulator.log
+
+      - name: Verify v1.0.1 responsive layouts, before/after screenshots & Homepage Pinned Tools
+        run: |
+          before_apk="$RUNNER_TEMP/before-v1.0.0-standard.apk"
+          curl --fail --location --retry 3 \
+            "https://github.com/roshanravan/MineralAtlas/releases/download/v1.0.0/MineralAtlas-v1.0.0-standard.apk" \
+            -o "$before_apk" || true
+          python tools/science/verify_v101_ui.py \
+            --adb "$ANDROID_HOME/platform-tools/adb" \
+            --serial emulator-5554 \
+            --before-apk "$before_apk" \
+            --after-apk app/build/outputs/apk/debug/app-debug.apk \
+            --output "$RUNNER_TEMP/v101-responsive-ui"
+
+      - name: Upload v1.0.1 before/after responsive UI screenshots & audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v101-responsive-ui-verification
+          path: ${{ runner.temp }}/v101-responsive-ui

@@ -14,18 +14,18 @@ android {
         applicationId = "com.roshanravan.mineralatlas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 49
-        versionName = "1.0.0"
+        versionCode = 52
+        versionName = "1.0.1"
         val channel = providers.gradleProperty("editionChannel").orNull?.trim().orEmpty()
             .ifBlank { if (providers.gradleProperty("privateAssets").isPresent) "full" else "standard" }
         buildConfigField("String", "EDITION_CHANNEL", "\"$channel\"")
     }
 
-    // Opt-in owner-controlled production release signing loaded strictly from environment variables
-    // or gitignored `.local/release-signing.properties` (literal key=value lines so special characters
-    // like backslashes in passwords are never altered by java.util.Properties escaping).
-    val signingPropsFile = rootProject.file(".local/release-signing-v49.properties").takeIf { it.isFile }
-        ?: rootProject.file(".local/release-signing.properties")
+    // Opt-in owner-controlled production release signing loaded strictly from process-scoped
+    // environment variables (injected in-memory by tools/release/build-production-release.ps1
+    // from Windows DPAPI CurrentUser storage, zero plaintext credentials on disk) with optional
+    // fallback to gitignored `.local/release-signing.properties`.
+    val signingPropsFile = rootProject.file(".local/release-signing.properties")
     val signingProps = buildMap<String, String> {
         if (signingPropsFile.isFile) {
             signingPropsFile.readLines(Charsets.UTF_8).forEach { raw ->

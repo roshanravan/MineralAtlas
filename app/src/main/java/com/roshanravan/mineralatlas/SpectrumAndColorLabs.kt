@@ -523,10 +523,10 @@ internal fun ColorLab(
         style = MaterialTheme.typography.bodySmall)
     OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
         label = { Text("Search gemstone contexts, hues, or optical features") })
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!commonOnly, { commonOnly = false }, { Text("All (${allContexts.size})") })
+    ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+        FilterChip(!commonOnly, { commonOnly = false }, { NoWrapLabel("All (${allContexts.size})") })
         FilterChip(commonOnly, { commonOnly = true },
-            { Text("Common gemstones (${allContexts.count { isCommonGemstoneContext(it.name) }})") })
+            { NoWrapLabel("Common gemstones (${allContexts.count { isCommonGemstoneContext(it.name) }})") })
     }
     Text(when {
         contexts == null -> "Loading local gemstone color contexts…"

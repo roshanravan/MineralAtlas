@@ -221,15 +221,15 @@ internal fun BetaFeedbackScreen(
         }
 
         // Action Row (Copy / Email / Telegram)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ResponsiveActionRow {
             Button(
                 onClick = {
                     context.getSystemService(ClipboardManager::class.java)
                         ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Beta Report", reportText))
                     Toast.makeText(context, "Structured report copied to clipboard", Toast.LENGTH_SHORT).show()
                 },
-                modifier = Modifier.weight(1f),
-            ) { Text("Copy report") }
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { NoWrapLabel("Copy report") }
 
             val email = ProjectContactConfig.confirmedEmail
             if (email != null) {
@@ -245,8 +245,8 @@ internal fun BetaFeedbackScreen(
                                 ?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Beta Report", reportText))
                         }
                     },
-                    modifier = Modifier.weight(1f),
-                ) { Text("Email creator") }
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { NoWrapLabel("Email creator") }
             }
         }
 
@@ -270,11 +270,11 @@ internal fun BetaFeedbackScreen(
         // Telegram Community Beta Card (Explicit User Tap Only — Zero Network Permission)
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Telegram Community Beta (Releases & Feedback)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text("Telegram Community (Releases & Scientific Discussion)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 val tgUrl = ProjectContactConfig.telegramChannelUrl
                 if (tgUrl != null) {
                     Text(
-                        "Join the MineralAtlas Telegram community (with dedicated Releases topic) for approved Community Beta APKs and scientific discussion.",
+                        "Join the MineralAtlas Telegram community (with dedicated Releases topic) for official Full Edition release announcements, feedback, and scientific discussion.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -760,7 +760,7 @@ private fun ColumnScope.PublishedWeightReferencesSection(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ResponsiveActionRow {
                         row.estimatorCut?.let { est ->
                             TextButton(
                                 onClick = {
@@ -777,13 +777,13 @@ private fun ColumnScope.PublishedWeightReferencesSection(
                                         )
                                     )
                                 },
-                                contentPadding = PaddingValues(0.dp),
-                            ) { Text("Estimate") }
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) { NoWrapLabel("Estimate") }
                         }
                         TextButton(
                             onClick = { onSendToParcel(row.primaryCarats) },
-                            contentPadding = PaddingValues(0.dp),
-                        ) { Text("Parcel") }
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { NoWrapLabel("Parcel") }
                     }
                 }
                 ContextualSourceInfoIcon(references = row.references)
@@ -877,13 +877,13 @@ private fun ColumnScope.CompareGemstonesSection(
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    ResponsiveChipFlow(horizontalSpacing = 8.dp) {
         FilterChip(selected = cuttingType == CuttingType.Faceted, onClick = {
             onCuttingType(CuttingType.Faceted); onDepthPctText("60")
-        }, label = { Text("Faceted") })
+        }, label = { NoWrapLabel("Faceted") })
         FilterChip(selected = cuttingType == CuttingType.Cabochon, onClick = {
             onCuttingType(CuttingType.Cabochon); onDepthPctText("50")
-        }, label = { Text("Cabochon") })
+        }, label = { NoWrapLabel("Cabochon") })
     }
 
     val isRound = outline.equals("Round", true)

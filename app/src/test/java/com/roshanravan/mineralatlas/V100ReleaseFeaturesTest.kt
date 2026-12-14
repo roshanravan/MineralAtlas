@@ -192,21 +192,8 @@ class V100ReleaseFeaturesTest {
             ),
         )
 
-        // Newer release detected for Standard Edition — strictly selects *-standard.apk (never *-full.apk)
-        val stdEval = AppUpdateEngine.evaluateReleases(
-            releases = listOf(release),
-            installedVersionName = "1.0.0",
-            installedBuildCode = 49,
-            editionChannel = "standard",
-            includePrereleases = false,
-            checkedAtUtc = "2026-12-20 01:00 UTC",
-        )
-        assertEquals(UpdateAvailabilityStatus.UpdateAvailable, stdEval.status)
-        assertEquals("MineralAtlas-v1.0.1-standard.apk", stdEval.compatibleAsset?.name)
-        assertEquals("abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789", stdEval.expectedSha256)
-
-        // Newer release detected for Full Edition (both "full" and legacy "private" channels) — strictly selects *-full.apk
-        for (ch in listOf("full", "private")) {
+        // Permanent Single-Edition Policy (v1.0.1+): ALL channels resolve strictly to *-full.apk
+        for (ch in listOf("full", "private", "standard", "community-beta")) {
             val fullEval = AppUpdateEngine.evaluateReleases(
                 releases = listOf(release),
                 installedVersionName = "1.0.0",
@@ -218,24 +205,29 @@ class V100ReleaseFeaturesTest {
             assertEquals(UpdateAvailabilityStatus.UpdateAvailable, fullEval.status)
             assertEquals("MineralAtlas-v1.0.1-full.apk", fullEval.compatibleAsset?.name)
             assertEquals("1111222233334444555566667777888899990000aaaabbbbccccddddeeeeffff", fullEval.expectedSha256)
+            if (ch == "standard" || ch == "community-beta") {
+                assertTrue(fullEval.signingCompatibilityNote.contains("unified", ignoreCase = true))
+            }
         }
 
-        // Full Edition NEVER falls back to Standard Edition APK if a release omits *-full.apk
+        // Never falls back to legacy *-standard.apk when a release omits *-full.apk
         val stdOnlyRelease = release.copy(assets = release.assets.filter { it.name.contains("standard") })
-        val fullMissing = AppUpdateEngine.evaluateReleases(
-            releases = listOf(stdOnlyRelease),
-            installedVersionName = "1.0.0",
-            installedBuildCode = 49,
-            editionChannel = "full",
-            includePrereleases = false,
-            checkedAtUtc = "2026-12-20 01:00 UTC",
-        )
-        assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, fullMissing.status)
-        assertNull(fullMissing.compatibleAsset)
+        for (ch in listOf("full", "standard")) {
+            val missing = AppUpdateEngine.evaluateReleases(
+                releases = listOf(stdOnlyRelease),
+                installedVersionName = "1.0.0",
+                installedBuildCode = 49,
+                editionChannel = ch,
+                includePrereleases = false,
+                checkedAtUtc = "2026-12-20 01:00 UTC",
+            )
+            assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, missing.status)
+            assertNull(missing.compatibleAsset)
+        }
 
-        // Standard Edition NEVER falls back to Full Edition APK if a release omits *-standard.apk
+        // Single-edition v1.0.1 release (only *-full.apk attached) works cleanly for both Full and legacy Standard installs
         val fullOnlyRelease = release.copy(assets = release.assets.filter { it.name.contains("full") })
-        val stdMissing = AppUpdateEngine.evaluateReleases(
+        val stdToFull = AppUpdateEngine.evaluateReleases(
             releases = listOf(fullOnlyRelease),
             installedVersionName = "1.0.0",
             installedBuildCode = 49,
@@ -243,15 +235,15 @@ class V100ReleaseFeaturesTest {
             includePrereleases = false,
             checkedAtUtc = "2026-12-20 01:00 UTC",
         )
-        assertEquals(UpdateAvailabilityStatus.PrivateManualNotice, stdMissing.status)
-        assertNull(stdMissing.compatibleAsset)
+        assertEquals(UpdateAvailabilityStatus.UpdateAvailable, stdToFull.status)
+        assertEquals("MineralAtlas-v1.0.1-full.apk", stdToFull.compatibleAsset?.name)
 
         // Never offers downgrade
         val noDowngrade = AppUpdateEngine.evaluateReleases(
             releases = listOf(release),
             installedVersionName = "1.1.0",
-            installedBuildCode = 50,
-            editionChannel = "standard",
+            installedBuildCode = 52,
+            editionChannel = "full",
             includePrereleases = false,
             checkedAtUtc = "2026-12-20 01:00 UTC",
         )

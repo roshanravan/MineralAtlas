@@ -55,6 +55,8 @@ private fun pmRefs(dataset: PreciousMetalsDataset): List<SourceReferenceDetail> 
 @Composable
 internal fun PreciousMetalsLabScreen(
     initialQuery: String = "",
+    homePinnedIds: Set<String> = emptySet(),
+    onToggleHomePin: (String) -> Unit = {},
     onOpenRingSize: () -> Unit = {},
     onOpenWeightEstimator: () -> Unit = {},
     onOpenCalibrated: () -> Unit = {},
@@ -233,6 +235,12 @@ internal fun PreciousMetalsLabScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
+                            val calcPinId = remember(activeCalc.id) { featureIdForJewelerCalc(activeCalc.id) }
+                            PinToggleIconButton(
+                                isPinned = calcPinId in homePinnedIds,
+                                label = activeCalc.name,
+                                onToggle = { onToggleHomePin(calcPinId) },
+                            )
                             ContextualSourceInfoIcon(pmRefs(dataset))
                         }
                     }
@@ -332,8 +340,11 @@ internal fun JewelerResultPanel(
             result.limitations.forEach { l ->
                 Text("⚠ Limitation: $l", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { onSave(result) }) { Text("Save to History") }
+            ResponsiveActionRow {
+                Button(
+                    onClick = { onSave(result) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { NoWrapLabel("Save to History") }
                 CopyValue(value = result.toCopyText(), label = "Copy Result")
             }
         }
@@ -525,14 +536,14 @@ private fun PreciousMetalReferenceTab(
                         Text("Tap 'Save to History' in any of the 60 calculators to store results locally offline.", style = MaterialTheme.typography.bodySmall)
                     } else {
                         history.take(8).forEach { h ->
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(h.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                                    Text(h.headline, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                                }
-                                TextButton(onClick = { onOpenCalc(h.calcId) }) { Text("Open") }
+                            AdaptiveStatusActionBlock(
+                                statusText = h.title,
+                                supportingText = h.headline,
+                                statusStyle = MaterialTheme.typography.bodyMedium,
+                            ) {
+                                TextButton(onClick = { onOpenCalc(h.calcId) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Open") }
                                 CopyValue(value = h.summary, label = "Copy")
-                                TextButton(onClick = { onDeleteHistory(h.id) }) { Text("Del") }
+                                TextButton(onClick = { onDeleteHistory(h.id) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Delete") }
                             }
                         }
                     }

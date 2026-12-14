@@ -75,6 +75,8 @@ internal val laboratoryGroups = listOf(
 internal fun ToolkitMenu(
     pins: List<Toolkit>,
     onPins: (List<Toolkit>) -> Unit,
+    homePinnedIds: Set<String> = emptySet(),
+    onToggleHomePin: (String) -> Unit = {},
     onTool: (Toolkit) -> Unit,
     onSearch: () -> Unit = {},
 ) {
@@ -87,9 +89,20 @@ internal fun ToolkitMenu(
         laboratoryGroups.forEach { (group, tools) ->
             Text(group, style = MaterialTheme.typography.titleLarge)
             tools.forEach { tool ->
+                val featureId = remember(tool) { featureIdForToolkit(tool) }
                 OutlinedCard(onClick = { onTool(tool) }, modifier = Modifier.fillMaxWidth()) {
-                    ListItem(headlineContent = { Text(tool.label) }, supportingContent = { Text(tool.description) },
-                        leadingContent = { ScienceIcon(tool.glyph, Modifier.size(30.dp)) })
+                    ListItem(
+                        headlineContent = { Text(tool.label) },
+                        supportingContent = { Text(tool.description) },
+                        leadingContent = { ScienceIcon(tool.glyph, Modifier.size(30.dp)) },
+                        trailingContent = {
+                            PinToggleIconButton(
+                                isPinned = featureId in homePinnedIds,
+                                label = tool.label,
+                                onToggle = { onToggleHomePin(featureId) },
+                            )
+                        },
+                    )
                 }
             }
         }
@@ -106,9 +119,12 @@ internal fun ToolPage(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 internal fun CopyValue(value: String, label: String = "Copy result") {
     val context = LocalContext.current
-    TextButton(onClick = {
-        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, value))
-    }) { Text(label) }
+    TextButton(
+        onClick = {
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, value))
+        },
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) { NoWrapLabel(label) }
 }
 
 @Composable
@@ -166,18 +182,18 @@ internal fun GravityTool(repository: ScienceRepository, onOpen: (Long) -> Unit,
     Numeric("Apparent weight in liquid ($unit)", wet) { wet = it }
     Numeric("Liquid specific gravity", liquid) { liquid = it }
     Text("Water Temperature Correction & Reference Liquids:", style = MaterialTheme.typography.labelMedium)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    ResponsiveChipFlow {
         listOf(18.0, 20.0, 22.0, 25.0).forEach { tc ->
             val rho = ScientificEnhancementsEngine.waterDensityAtCelsius(tc)
             AssistChip(
                 onClick = { liquid = String.format(Locale.US, "%.4f", rho) },
-                label = { Text("${tc.toInt()}°C (${String.format(Locale.US, "%.4f", rho)})") },
+                label = { NoWrapLabel("${tc.toInt()}°C (${String.format(Locale.US, "%.4f", rho)})") },
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    ResponsiveChipFlow {
         listOf("Salt 1.08" to "1.0800", "SPT 2.89" to "2.8900", "MI 3.32*" to "3.3200").forEach { (lbl, sgVal) ->
-            AssistChip(onClick = { liquid = sgVal }, label = { Text(lbl) })
+            AssistChip(onClick = { liquid = sgVal }, label = { NoWrapLabel(lbl) })
         }
     }
     Text("*Heavy liquids such as bromoform & methylene iodide are toxic — use fume hood/PPE; sodium polytungstate (SPT) is a non-toxic alternative.", style = MaterialTheme.typography.bodySmall)

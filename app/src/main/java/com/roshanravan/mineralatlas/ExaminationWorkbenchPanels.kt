@@ -359,9 +359,9 @@ internal fun WorkbenchMetalsAndBuildTab(
                     OutlinedTextField(construction.candidatePeriod, { onConstructionChange(construction.copy(candidatePeriod = it)) }, label = { Text("Candidate Historical Period") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(construction.revivalOrCompositeAlert, { onConstructionChange(construction.copy(revivalOrCompositeAlert = it)) }, label = { Text("Revival / Composite / Alteration Alert") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(construction.constructionNotes, { onConstructionChange(construction.copy(constructionNotes = it)) }, label = { Text("Construction Observations") }, modifier = Modifier.fillMaxWidth())
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onOpenDesignAtlas) { Text("Design & Settings Atlas") }
-                        OutlinedButton(onClick = onOpenPeriodAssistant) { Text("Period ID Assistant") }
+                    ResponsiveActionRow {
+                        OutlinedButton(onClick = onOpenDesignAtlas, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Design & Settings Atlas") }
+                        OutlinedButton(onClick = onOpenPeriodAssistant, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Period ID Assistant") }
                     }
                 }
             }

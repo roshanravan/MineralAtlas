@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.1 Official Full Edition Release — Discover Redesign & Pinned Tools · Build 52
+
+- **Permanent Single Official Edition (`AppUpdateChecker.kt`, `app/build.gradle.kts`, `tools/release/`):**
+  - Unified public distribution into one official **MineralAtlas Full Edition** APK (`MineralAtlas-v1.0.1-full.apk`) containing all offline scientific databases, mineral photographs, dictionaries, GIA Charts A & B, 2,297 cut illustrations, 12 interactive Knowledge Maps, and 60 Jeweler's Lab calculators. Discontinued separate public Standard Edition and Community Beta APK releases (preserving historical `v1.0.0` release assets).
+  - Updated `AppUpdateEngine` to track `*-full.apk` exclusively (Obtainium regex `MineralAtlas-.*-full\.apk$`) with clear migration guidance for legacy Standard and Beta installations.
+  - Added permanent unattended local DPAPI production signing & release pipeline (`tools/release/init-production-signing.ps1`, `tools/release/build-production-release.ps1`, `tools/release/VerifyJksKey.java`) using the permanent RSA-4096 certificate (`81:57:30:C6:...:8E:71:CE`) with zero plaintext credential files on disk.
+- **Discover Homepage Redesign & Responsive Quick Navigation (`MainActivity.kt`, `ResponsiveLayout.kt`, `PinnedTools.kt`, `res/drawable/ic_quick_*.xml`):**
+  - Replaced legacy homepage shortcuts with **Examination Workbench**, **Jewelry Identification** (Antique & Estate Period Assistant), and **Recently Used** (persistent, deduplicated, most-recent-first tool history with inline Pin and Clear History confirmation dialog) using dedicated Material icons and live `TextMeasurer`-driven `AdaptiveNavigationTileGroup`.
+  - Preserved Collection (`discover.collection` + `"Open Collection"` shortcut), Jewelry History, and Knowledge Maps across their workspaces and Universal Tool Finder.
+- **Customizable Homepage Pinned Tools (`PinnedTools.kt`, `AtlasPreferences.kt`, `UniversalSearchScreen.kt`):**
+  - Added customizable direct-launch Pinned Tools initialized with four defaults (**Gemstone Weight Estimator**, **Diamond Price Calculator**, **Precious Metal Purity & Melt Value**, **Gem & Mineral Dictionary**), 2-col phone / 4-col tablet adaptive grid, Automatic/Grid/List modes, Collapse/Expand, searchable Add Tools across all 6 workspaces and 60 Jeweler's Lab calculators, Manage Pins reordering & Reset to Default Pins, Settings controls, and upgrade-safe persistence.
+- **Application-Wide Responsive Layout Audit & Verification:**
+  - Upgraded constrained horizontal button/chip rows across 25+ screens, added `ResponsiveAndHomePinsTest.kt` (`174` JVM + `66` Python = **240 / 240** tests passing, `0` Lint errors, `0` Kotlin warnings), and verified across `320–840 dp` / `100%–130%` font scale / Dark / Landscape on KVM Android 35 emulator (`51 / 51` checks passing). [v1.0.1 Release Notes](docs/RELEASE_1.0.1.md)
+
 ## v1.0.0 Official Dual-Edition Release (Standard & Full) · Build 49
 
 - **Edition-Aware Update Checker & Obtainium Support (`AppUpdateChecker.kt`, `app/build.gradle.kts`, `CreatorPortfolio.kt`):**

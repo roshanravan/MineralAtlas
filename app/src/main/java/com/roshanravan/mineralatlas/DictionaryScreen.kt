@@ -73,9 +73,11 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
             trailingIcon = {
                 if (query.isNotEmpty()) TextButton(onClick = { query = ""; expanded = null }) { Text("Clear") }
             })
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ResponsiveActionRow {
             Box {
-                TextButton(onClick = { menu = true }) { Text(category?.label ?: "All categories") }
+                TextButton(onClick = { menu = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel(category?.label ?: "All categories")
+                }
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(text = { Text("All categories") }, onClick = { category = null; menu = false })
                     DictionaryCategory.entries.sortedBy { it.label }.forEach { selected ->
@@ -83,12 +85,10 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
                     }
                 }
             }
-            Text(if (total == 1) "1 entry" else "$total entries",
-                Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box {
-                TextButton(onClick = { statusMenu = true }) { Text(status?.label ?: "All statuses") }
+                TextButton(onClick = { statusMenu = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    NoWrapLabel(status?.label ?: "All statuses")
+                }
                 DropdownMenu(statusMenu, { statusMenu = false }) {
                     DropdownMenuItem(text = { Text("All statuses") }, onClick = { status = null; statusMenu = false })
                     DictionaryStatus.entries.forEach { selected ->
@@ -96,8 +96,13 @@ internal fun DictionaryScreen(repository: ScienceRepository, personal: Preferenc
                     }
                 }
             }
-            FilterChip(savedOnly, { savedOnly = !savedOnly }, { Text("Bookmarks") })
+            FilterChip(savedOnly, { savedOnly = !savedOnly }, { NoWrapLabel("Bookmarks") })
         }
+        Text(
+            if (total == 1) "1 entry" else "$total entries",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             item { FilterChip(letter == null, { letter = null }, { Text("A–Z") }) }
             items(('A'..'Z').toList()) { initial ->

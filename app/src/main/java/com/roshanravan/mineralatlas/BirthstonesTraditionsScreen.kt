@@ -476,10 +476,10 @@ private fun GlobalTraditionSearchList(
                     }
                     Text(hit.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text(hit.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { onJumpToHit(hit) }) { Text("Open in Tab") }
+                    ResponsiveActionRow {
+                        TextButton(onClick = { onJumpToHit(hit) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Open in Tab") }
                         hit.primaryGemId?.takeIf { it.isNotBlank() }?.let { gemId ->
-                            TextButton(onClick = { onOpenEncyclopedia(gemId) }) { Text("Gemstone Encyclopedia") }
+                            TextButton(onClick = { onOpenEncyclopedia(gemId) }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Gemstone Encyclopedia") }
                         }
                     }
                 }

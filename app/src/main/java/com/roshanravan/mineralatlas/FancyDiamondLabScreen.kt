@@ -414,18 +414,16 @@ private fun ExplorerAndBuilderTab(
 
         // Toggle between Description Builder & Description Interpreter
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ResponsiveChipFlow(horizontalSpacing = 8.dp) {
                 FilterChip(
                     selected = !showInterpreter,
                     onClick = { showInterpreter = false },
-                    label = { Text("GIA Description Builder") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("GIA Description Builder") },
                 )
                 FilterChip(
                     selected = showInterpreter,
                     onClick = { showInterpreter = true },
-                    label = { Text("Description Interpreter") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("Description Interpreter") },
                 )
             }
         }
@@ -1257,18 +1255,16 @@ private fun StudiesAndIconsTab(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ResponsiveChipFlow(horizontalSpacing = 8.dp) {
                 FilterChip(
                     selected = !showNotables,
                     onClick = { showNotables = false },
-                    label = { Text("Published Research (${dataset.studies.size})") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("Published Research (${dataset.studies.size})") },
                 )
                 FilterChip(
                     selected = showNotables,
                     onClick = { showNotables = true },
-                    label = { Text("Historic & Notable (${dataset.notableDiamonds.size})") },
-                    modifier = Modifier.weight(1f),
+                    label = { NoWrapLabel("Historic & Notable (${dataset.notableDiamonds.size})") },
                 )
             }
         }
@@ -1486,14 +1482,14 @@ private fun StudiesAndIconsTab(
                         )
                         Text("Provenance: ${nd.originProvenance}", style = MaterialTheme.typography.bodySmall)
                         Text(nd.scientificHighlights, style = MaterialTheme.typography.bodySmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { onCompareNotable(nd) }) {
+                        ResponsiveActionRow {
+                            TextButton(onClick = { onCompareNotable(nd) }, modifier = Modifier.heightIn(min = 48.dp)) {
                                 ScienceIcon(ScienceGlyph.Comparison, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("Load in Compare")
+                                NoWrapLabel("Load in Compare")
                             }
-                            TextButton(onClick = { onOpenCutLibrary(nd.cutShape.substringBefore(" ")) }) {
-                                Text("View cut style")
+                            TextButton(onClick = { onOpenCutLibrary(nd.cutShape.substringBefore(" ")) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                NoWrapLabel("View cut style")
                             }
                         }
                     }

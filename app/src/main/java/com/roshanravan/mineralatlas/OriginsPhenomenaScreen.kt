@@ -263,9 +263,9 @@ internal fun OriginsPhenomenaScreen(
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("Power of Provenance — Paperwork & Origin Audit", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 Text("Structured offline checklist grounded in Farshid Roshanravan's Power of Provenance framework.", style = MaterialTheme.typography.bodySmall)
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    AssistChip(onClick = { onOpenKnowledgeMap("kmap_power_of_provenance_story_origin_paperwork_that_move_prices") }, label = { Text("Provenance Mind Map") })
-                                    AssistChip(onClick = { onOpenTradeColor("Kashmir Blue") }, label = { Text("Origin vs. Color Rules") })
+                                ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+                                    AssistChip(onClick = { onOpenKnowledgeMap("kmap_power_of_provenance_story_origin_paperwork_that_move_prices") }, label = { NoWrapLabel("Provenance Mind Map") })
+                                    AssistChip(onClick = { onOpenTradeColor("Kashmir Blue") }, label = { NoWrapLabel("Origin vs. Color Rules") })
                                 }
                             }
                         }
@@ -302,18 +302,18 @@ internal fun OriginsPhenomenaScreen(
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ResponsiveActionRow {
                             FilledTonalButton(
                                 onClick = {
                                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                     cm?.setPrimaryClip(ClipData.newPlainText("MineralAtlas Provenance Audit", summaryText))
                                     copiedAudit = true
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.heightIn(min = 48.dp),
                             ) {
-                                Text(if (copiedAudit) "Audit Summary Copied" else "Copy Audit Summary (${checkedProvIds.size}/${dataset.provenanceChecklist.size})")
+                                NoWrapLabel(if (copiedAudit) "Audit Summary Copied" else "Copy Audit Summary (${checkedProvIds.size}/${dataset.provenanceChecklist.size})")
                             }
-                            TextButton(onClick = { checkedProvIds = emptySet(); copiedAudit = false }) { Text("Reset") }
+                            TextButton(onClick = { checkedProvIds = emptySet(); copiedAudit = false }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Reset") }
                         }
                     }
                 }

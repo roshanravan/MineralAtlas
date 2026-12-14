@@ -390,15 +390,21 @@ private fun ReverseWeightTool(
                 style = MaterialTheme.typography.bodySmall)
             if (!cut.diameterBased) {
                 LabField("Length-to-width ratio (≥ 1.0)", ratio) { ratio = it; savedNotice = false }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
-                        val next = ((parseWeightNumber(ratio) ?: defaults.ratio) - 0.05).coerceAtLeast(1.0)
-                        ratio = decimal(next, 2); savedNotice = false
-                    }) { Text("Ratio −0.05") }
-                    TextButton(onClick = {
-                        val next = ((parseWeightNumber(ratio) ?: defaults.ratio) + 0.05).coerceAtMost(5.0)
-                        ratio = decimal(next, 2); savedNotice = false
-                    }) { Text("Ratio +0.05") }
+                ResponsiveActionRow {
+                    TextButton(
+                        onClick = {
+                            val next = ((parseWeightNumber(ratio) ?: defaults.ratio) - 0.05).coerceAtLeast(1.0)
+                            ratio = decimal(next, 2); savedNotice = false
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Ratio −0.05") }
+                    TextButton(
+                        onClick = {
+                            val next = ((parseWeightNumber(ratio) ?: defaults.ratio) + 0.05).coerceAtMost(5.0)
+                            ratio = decimal(next, 2); savedNotice = false
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Ratio +0.05") }
                 }
             }
             if (cut.method != WeightMethod.Sphere) {
@@ -406,15 +412,21 @@ private fun ReverseWeightTool(
                     if (cut.diameterBased) "Depth percentage (% of diameter)" else "Depth percentage (% of width)",
                     depthPercent
                 ) { depthPercent = it; savedNotice = false }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
-                        val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) - 2.0).coerceAtLeast(10.0)
-                        depthPercent = decimal(next, 1); savedNotice = false
-                    }) { Text("Depth −2%") }
-                    TextButton(onClick = {
-                        val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) + 2.0).coerceAtMost(150.0)
-                        depthPercent = decimal(next, 1); savedNotice = false
-                    }) { Text("Depth +2%") }
+                ResponsiveActionRow {
+                    TextButton(
+                        onClick = {
+                            val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) - 2.0).coerceAtLeast(10.0)
+                            depthPercent = decimal(next, 1); savedNotice = false
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Depth −2%") }
+                    TextButton(
+                        onClick = {
+                            val next = ((parseWeightNumber(depthPercent) ?: defaults.depthPercent) + 2.0).coerceAtMost(150.0)
+                            depthPercent = decimal(next, 1); savedNotice = false
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Depth +2%") }
                 }
             }
             TextButton(onClick = ::resetProportions) { Text("Reset proportions") }
@@ -472,22 +484,28 @@ private fun ReverseWeightTool(
                     },
                     style = MaterialTheme.typography.bodySmall
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ResponsiveActionRow {
                     CopyValue(summaryLine)
-                    TextButton(enabled = pinnedComparisons.size < 4, onClick = {
-                        val label = materialName.ifBlank { customMaterial.trim().ifBlank { "Manual SG $gravity" } }
-                        val dims = if (cut.diameterBased) "${decimal(solved.length, 2)} mm dia × ${decimal(solved.depth, 2)} mm"
-                            else "${decimal(solved.length, 2)} × ${decimal(solved.width, 2)} × ${decimal(solved.depth, 2)} mm"
-                        val entry = "$label · ${cut.label} · ${decimal(ct!!, 2)} ct → $dims"
-                        if (entry !in pinnedComparisons) pinnedComparisons = pinnedComparisons + entry
-                    }) { Text("Pin to compare") }
-                    TextButton(enabled = !savedNotice, onClick = {
-                        val time = System.currentTimeMillis()
-                        val displayMaterial = materialName.ifBlank { customMaterial.trim() }
-                        val notes = buildString {
-                            append("Reverse estimate")
-                            if (materialName.isBlank() && customMaterial.isNotBlank()) append(" · ${customMaterial.trim()}")
-                            append(" · L:W ${decimal(result.ratio, 2)}, depth ${decimal(result.depthPercent, 1)}%")
+                    TextButton(
+                        enabled = pinnedComparisons.size < 4,
+                        onClick = {
+                            val label = materialName.ifBlank { customMaterial.trim().ifBlank { "Manual SG $gravity" } }
+                            val dims = if (cut.diameterBased) "${decimal(solved.length, 2)} mm dia × ${decimal(solved.depth, 2)} mm"
+                                else "${decimal(solved.length, 2)} × ${decimal(solved.width, 2)} × ${decimal(solved.depth, 2)} mm"
+                            val entry = "$label · ${cut.label} · ${decimal(ct!!, 2)} ct → $dims"
+                            if (entry !in pinnedComparisons) pinnedComparisons = pinnedComparisons + entry
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Pin to compare") }
+                    TextButton(
+                        enabled = !savedNotice,
+                        onClick = {
+                            val time = System.currentTimeMillis()
+                            val displayMaterial = materialName.ifBlank { customMaterial.trim() }
+                            val notes = buildString {
+                                append("Reverse estimate")
+                                if (materialName.isBlank() && customMaterial.isNotBlank()) append(" · ${customMaterial.trim()}")
+                                append(" · L:W ${decimal(result.ratio, 2)}, depth ${decimal(result.depthPercent, 1)}%")
                         }
                         val fields = mapOf(
                             WeightField.Cut to cut.name,
@@ -560,10 +578,7 @@ internal fun ParcelTool(initialPerStone: String = "") {
     ToolPage {
         Text("Enter stone count and measured or estimated per-stone weight for each group.", style = MaterialTheme.typography.bodySmall)
         Text("Quick Melee Sieve Reference (tap to fill per-stone carat):", style = MaterialTheme.typography.labelMedium)
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+        ResponsiveChipFlow(modifier = Modifier.padding(bottom = 2.dp)) {
             listOf("#0", "#4", "#7", "#10", "#14", "#18").forEach { code ->
                 val entry = ScientificEnhancementsEngine.MELEE_SIEVE_TABLE.firstOrNull { it.sieve == code }
                 if (entry != null) {
@@ -574,17 +589,17 @@ internal fun ParcelTool(initialPerStone: String = "") {
                             reversePerStone = ctStr
                             saved = false
                         },
-                        label = { Text("${entry.sieve} (${decimal(entry.midMm, 2)} mm)") },
+                        label = { NoWrapLabel("${entry.sieve} (${decimal(entry.midMm, 2)} mm)") },
                     )
                 }
             }
         }
         if (initialPerStone.isNotBlank()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(onClick = { groups = listOf("1", initialPerStone); saved = false }, label = { Text("Single (1)") })
-                AssistChip(onClick = { groups = listOf("2", initialPerStone); saved = false }, label = { Text("Matched pair (2)") })
-                AssistChip(onClick = { groups = listOf("10", initialPerStone); saved = false }, label = { Text("10 stones") })
-                AssistChip(onClick = { groups = listOf("50", initialPerStone); saved = false }, label = { Text("50 melee") })
+            ResponsiveChipFlow(horizontalSpacing = 8.dp) {
+                AssistChip(onClick = { groups = listOf("1", initialPerStone); saved = false }, label = { NoWrapLabel("Single (1)") })
+                AssistChip(onClick = { groups = listOf("2", initialPerStone); saved = false }, label = { NoWrapLabel("Matched pair (2)") })
+                AssistChip(onClick = { groups = listOf("10", initialPerStone); saved = false }, label = { NoWrapLabel("10 stones") })
+                AssistChip(onClick = { groups = listOf("50", initialPerStone); saved = false }, label = { NoWrapLabel("50 melee") })
             }
         }
         groups.chunked(2).forEachIndexed { index, values ->
@@ -599,10 +614,10 @@ internal fun ParcelTool(initialPerStone: String = "") {
                 }
             }
         }
-        Row {
-            TextButton(onClick = { groups = groups + listOf("", ""); saved = false }, enabled = groups.size < 40) { Text("Add group") }
+        ResponsiveActionRow {
+            TextButton(onClick = { groups = groups + listOf("", ""); saved = false }, enabled = groups.size < 40, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Add group") }
             if (groups.size > 2) {
-                TextButton(onClick = { groups = groups.dropLast(2); saved = false }) { Text("Remove last group") }
+                TextButton(onClick = { groups = groups.dropLast(2); saved = false }, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Remove last group") }
             }
         }
         if (total != null) {

@@ -219,7 +219,7 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
             JewelryWorkspaceItem(
                 "Interactive Knowledge Maps (Jewelry & History)",
                 "Overhauled radial & hierarchical visual mind maps linked directly to MineralAtlas tools",
-                ScienceGlyph.Crystal,
+                ScienceGlyph.KnowledgeMap,
                 Toolkit.KnowledgeMaps,
             ),
         ),
@@ -251,6 +251,17 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
     ),
 )
 
+private fun featureIdForJewelryWorkspaceItem(item: JewelryWorkspaceItem): String {
+    if (item.query.isNotBlank()) {
+        val exact = FeatureRegistry.allFeatures.firstOrNull {
+            val d = it.destination
+            d is UniversalDestination.Tool && d.toolkitName == item.tool.name && d.subtoolId == item.query
+        }
+        if (exact != null) return exact.id
+    }
+    return featureIdForToolkit(item.tool)
+}
+
 /**
  * Dedicated Jewelry Workspace (MineralAtlas Part A — 6-Workspace Architecture).
  *
@@ -261,6 +272,8 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
 internal fun JewelryWorkspaceHome(
     pins: List<Toolkit>,
     onPins: (List<Toolkit>) -> Unit,
+    homePinnedIds: Set<String> = emptySet(),
+    onToggleHomePin: (String) -> Unit = {},
     onOpenTool: (Toolkit, String) -> Unit,
     onSearch: () -> Unit,
 ) {
@@ -300,6 +313,7 @@ internal fun JewelryWorkspaceHome(
                 }
             }
             items(section.items, key = { "${section.title}_${it.title}" }) { item ->
+                val pinId = remember(item) { featureIdForJewelryWorkspaceItem(item) }
                 OutlinedCard(
                     onClick = { onOpenTool(item.tool, item.query) },
                     modifier = Modifier.fillMaxWidth(),
@@ -308,6 +322,13 @@ internal fun JewelryWorkspaceHome(
                         headlineContent = { Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) },
                         supportingContent = { Text(item.subtitle, style = MaterialTheme.typography.bodySmall) },
                         leadingContent = { ScienceIcon(item.glyph, Modifier.size(28.dp)) },
+                        trailingContent = {
+                            PinToggleIconButton(
+                                isPinned = pinId in homePinnedIds,
+                                label = item.title,
+                                onToggle = { onToggleHomePin(pinId) },
+                            )
+                        },
                     )
                 }
             }
