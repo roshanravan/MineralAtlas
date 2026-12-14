@@ -411,11 +411,12 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
-            versionCode = 51,
+            versionCode = 52,
             versionName = "1.0.1",
-            headline = "MineralAtlas v1.0.1 — Discover Homepage Redesign & Pinned Tools",
-            summary = "Modern responsive Discover dashboard with Examination Workbench, Jewelry Identification, and Recently Used quick navigation, customizable Homepage Pinned Tools, and application-wide responsive layout refinements.",
+            headline = "MineralAtlas v1.0.1 — Unified Full Edition, Discover Redesign & Pinned Tools",
+            summary = "Single official Full Edition release with redesigned responsive Discover dashboard, Examination Workbench / Jewelry Identification / Recently Used quick navigation, customizable Homepage Pinned Tools, and application-wide responsive layout refinements.",
             highlights = listOf(
+                "Unified Official Full Edition: MineralAtlas now ships as one complete offline Full Edition APK (MineralAtlas-v1.0.1-full.apk) including all mineral photographs, gemological dictionaries, GIA Charts A & B, 2,297 cut illustrations, 12 interactive Knowledge Maps, and 60 Jeweler's Lab calculators, with streamlined GitHub Releases & Obtainium update checking.",
                 "Discover Homepage Quick Navigation: redesigned with dedicated Material icons and live typography-measured adaptive tiles for Examination Workbench, Jewelry Identification (Antique & Estate Period Assistant), and Recently Used (most-recent-first persistent tool history with Clear History confirmation)—eliminating vertical word wrapping across 320–840+ dp screens, font scales, weights, and typefaces.",
                 "Customizable Homepage Pinned Tools: initialized with four defaults (Gemstone Weight Estimator, Diamond Price Calculator, Precious Metal Purity & Melt Value, Gem & Mineral Dictionary), compact 2-column phone / 4-column tablet adaptive grid, Automatic/Grid/List modes, Collapse/Expand, searchable Add Tools across all 6 workspaces and 60 Jeweler's Lab calculators, Manage Pins reordering & Reset to Default Pins, and Settings controls.",
                 "Application-Wide Responsive Layout Audit: upgraded constrained horizontal button and chip rows across Explore, Dictionary, Identification, Settings, Help & Guidance, Examination Workbench, Jeweler's Lab, Jewelry Design & History, Optics, Calibrated Sizes, and Weight/Parcel tools.",

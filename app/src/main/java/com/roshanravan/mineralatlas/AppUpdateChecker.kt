@@ -157,14 +157,16 @@ internal object AppUpdateEngine {
 
     /**
      * Pure Kotlin evaluation of GitHub Releases metadata against the installed build,
-     * edition channel (`standard`, `full` / legacy `private`, `community-beta`), and
-     * prerelease preference.
+     * edition channel (`full` — single official public edition from v1.0.1 onward — plus
+     * legacy `standard`, `private`, and `community-beta` installations), and prerelease preference.
      *
      * Guardrails:
      * - Never offers drafts or downgrades.
-     * - Standard Edition matches ONLY `*-standard.apk` (never `*-full.apk`).
-     * - Full Edition (`full` / legacy `private`) matches ONLY `*-full.apk` (never `*-standard.apk`).
-     * - If a release lacks a matching APK for the installed edition, never cross-installs another edition.
+     * - Permanent Single-Edition Policy (v1.0.1+): MineralAtlas publishes ONE official public APK,
+     *   `MineralAtlas-v{version}-full.apk`.
+     * - Never falls back to legacy `*-standard.apk` or `*-community-beta.apk`.
+     * - Legacy Standard / Beta installations are guided to migrate to the unified Full Edition
+     *   with accurate signing-compatibility instructions.
      */
     fun isFullEditionChannel(editionChannel: String): Boolean =
         editionChannel.equals("full", ignoreCase = true) ||
@@ -172,8 +174,8 @@ internal object AppUpdateEngine {
 
     fun displayEditionLabel(editionChannel: String): String = when {
         isFullEditionChannel(editionChannel) -> "Full Edition"
-        editionChannel.equals("community-beta", ignoreCase = true) -> "Community Beta"
-        else -> "Standard Edition"
+        editionChannel.equals("community-beta", ignoreCase = true) -> "Community Beta (Legacy)"
+        else -> "Standard Edition (Legacy)"
     }
 
     fun evaluateReleases(
@@ -227,15 +229,15 @@ internal object AppUpdateEngine {
         val isFull = isFullEditionChannel(editionChannel)
         val missingCompatible = compatibleAsset == null
         val signingNote = when {
-            missingCompatible && isFull ->
-                "A newer release (${latestRel.tagName}) is published, but no Full Edition APK (*-full.apk) is attached yet. Standard Edition APKs are never offered to replace a Full Edition installation."
             missingCompatible ->
-                "A newer release (${latestRel.tagName}) is published, but no matching ${displayEditionLabel(editionChannel)} APK was found."
+                "A newer release (${latestRel.tagName}) is published, but the official Full Edition APK (*-full.apk) is not attached yet. Legacy Standard or Beta APKs are never offered."
+            !isFull ->
+                "MineralAtlas is now unified into a single official Full Edition (${compatibleAsset?.name}). Production-signed v1.0.0 Standard installs (com.roshanravan.mineralatlas) can upgrade in-place; earlier debug/beta builds signed with a different key require exporting a local backup and performing a fresh install."
             latestRel.body.contains("new release signing key", ignoreCase = true) ||
                 latestRel.body.contains("fresh install", ignoreCase = true) ->
-                "Signing notice: This release uses a dedicated production signing key—export your local backup before upgrading."
+                "Signing notice: Verify SHA-256 and signing continuity—export your local backup before upgrading from older debug/beta installs."
             else ->
-                "Matched ${displayEditionLabel(editionChannel)} asset (${compatibleAsset?.name}). Verify SHA-256 and package ID (com.roshanravan.mineralatlas) before installing."
+                "Official Full Edition release (${compatibleAsset?.name}). Verify SHA-256 and package ID (com.roshanravan.mineralatlas) before installing."
         }
 
         return AppUpdateEvaluation(
@@ -255,34 +257,22 @@ internal object AppUpdateEngine {
     }
 
     /**
-     * Strict edition-aware APK matcher compatible with GitHub Releases and Obtainium filename patterns:
-     * - Full Edition (`full` / legacy `private`): matches ONLY `*-full.apk` (never `*-standard.apk` or `*-community-beta.apk`).
-     * - Standard Edition (`standard`): matches ONLY `*-standard.apk` (never `*-full.apk`, `*-private*`, or `*-community-beta.apk`).
-     * - Community Beta (`community-beta`): matches `*-community-beta.apk` or `*-standard.apk` (never `*-full.apk` or `*-private*`).
+     * Permanent Single-Edition APK matcher (v1.0.1+) compatible with GitHub Releases and Obtainium:
+     * - Matches ONLY the official Full Edition APK (`*-full.apk`, Obtainium regex: `MineralAtlas-.*-full\.apk$`).
+     * - Never matches `*-standard.apk`, `*-community-beta.apk`, or debug artifacts.
      */
     fun selectCompatiblePublicAsset(
         assets: List<ReleaseAssetCandidate>,
-        editionChannel: String,
+        @Suppress("UNUSED_PARAMETER") editionChannel: String,
     ): ReleaseAssetCandidate? {
         val apkAssets = assets.filter { it.name.lowercase(Locale.US).endsWith(".apk") }
         if (apkAssets.isEmpty()) return null
-        return when {
-            isFullEditionChannel(editionChannel) -> apkAssets.firstOrNull { a ->
-                val n = a.name.lowercase(Locale.US)
-                n.contains("-full.apk") && !n.contains("standard") && !n.contains("community-beta")
-            }
-            editionChannel.equals("community-beta", ignoreCase = true) -> {
-                val betaSafe = apkAssets.filter { a ->
-                    val n = a.name.lowercase(Locale.US)
-                    !n.contains("-full.apk") && !n.contains("private") && !n.contains("scientific")
-                }
-                betaSafe.firstOrNull { it.name.contains("community-beta", ignoreCase = true) }
-                    ?: betaSafe.firstOrNull { it.name.contains("standard", ignoreCase = true) }
-            }
-            else -> apkAssets.firstOrNull { a ->
-                val n = a.name.lowercase(Locale.US)
-                n.contains("-standard.apk") && !n.contains("-full") && !n.contains("private") && !n.contains("scientific") && !n.contains("community-beta")
-            }
+        return apkAssets.firstOrNull { a ->
+            val n = a.name.lowercase(Locale.US)
+            n.contains("-full.apk") &&
+                !n.contains("standard") &&
+                !n.contains("community-beta") &&
+                !n.contains("debug")
         }
     }
 
@@ -520,6 +510,11 @@ internal fun AppUpdateCheckerSettingsCard() {
                 "Installed: v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE}) · ${AppUpdateEngine.displayEditionLabel(BuildConfig.EDITION_CHANNEL)} · Cert: $certPrefix",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Medium,
+            )
+            Text(
+                "Official Channel: Full Edition (MineralAtlas-v{version}-full.apk · Obtainium filter: MineralAtlas-.*-full\\.apk$)",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (eval.checkedAtUtc.isNotBlank()) {
                 Text("Last checked: ${eval.checkedAtUtc}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
