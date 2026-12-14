@@ -106,6 +106,7 @@ internal data class HomePinEntry(
 internal fun workspaceLabelForFeature(feature: RegisteredFeature): String = when {
     feature.destination is UniversalDestination.Identify -> "Identify"
     feature.destination is UniversalDestination.GemPropertyAtlas -> "Gemology"
+    feature.destination is UniversalDestination.Collection -> "Discover"
     feature.id.startsWith("history.") ||
         feature.id.startsWith("atlas.") ||
         feature.id.startsWith("lab.precious_metals") ||
@@ -131,6 +132,7 @@ internal fun glyphForDestination(destination: UniversalDestination): ScienceGlyp
     is UniversalDestination.Tool -> Toolkit.entries.firstOrNull { it.name == destination.toolkitName }?.glyph ?: ScienceGlyph.Crystal
     is UniversalDestination.Identify -> ScienceGlyph.Lens
     UniversalDestination.GemPropertyAtlas -> ScienceGlyph.Crystal
+    UniversalDestination.Collection -> ScienceGlyph.Collection
     is UniversalDestination.AboutTarget -> ScienceGlyph.Book
 }
 
@@ -762,4 +764,138 @@ internal fun PinnedTools(surface: PinSurface, pins: List<Toolkit>, onChange: (Li
         dismissButton = { TextButton(onClick = { onChange(surface.defaults) }) { NoWrapLabel("Restore defaults") } },
         confirmButton = { TextButton(onClick = { manage = false }) { NoWrapLabel("Done") } },
     )
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Recently Used Tools, Calculators, Laboratories & References Screen
+// ═════════════════════════════════════════════════════════════════════════════
+
+@Composable
+internal fun RecentlyUsedScreen(
+    recentFeatureIds: List<String>,
+    catalog: List<HomePinEntry>,
+    homePinnedIds: Set<String>,
+    onToggleHomePin: (String) -> Unit,
+    onOpenDestination: (UniversalDestination, String) -> Unit,
+    onClearHistory: () -> Unit,
+    onOpenFeatureFinder: () -> Unit,
+) {
+    val entries = remember(recentFeatureIds, catalog) { resolvePinnedEntries(recentFeatureIds, catalog) }
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            AdaptiveHeaderActionRow(
+                title = "Recently Used",
+                titleStyle = MaterialTheme.typography.titleLarge,
+                subtitle = if (entries.isEmpty()) {
+                    "Your recently accessed tools and references appear here"
+                } else {
+                    "${entries.size} recent item${if (entries.size == 1) "" else "s"} · most recent first"
+                },
+            ) {
+                if (entries.isNotEmpty()) {
+                    OutlinedButton(
+                        onClick = { confirmClear = true },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        NoWrapLabel("Clear History")
+                    }
+                }
+            }
+        }
+
+        if (entries.isEmpty()) {
+            item {
+                OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            "No recently used tools yet.",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            "Tools, calculators, laboratories, and scientific references you open across MineralAtlas are tracked locally on this device in most-recent-first order for one-tap return.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        ResponsiveActionRow {
+                            FilledTonalButton(
+                                onClick = onOpenFeatureFinder,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                NoWrapLabel("Open Feature Finder")
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            items(entries, key = { "recent-${it.id}" }) { entry ->
+                OutlinedCard(
+                    onClick = { onOpenDestination(entry.destination, entry.id) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                entry.displayName,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        },
+                        supportingContent = {
+                            Text(
+                                "${entry.workspaceLabel} · ${entry.categoryLabel}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        leadingContent = { ScienceIcon(entry.glyph, Modifier.size(26.dp)) },
+                        trailingContent = {
+                            PinToggleIconButton(
+                                isPinned = entry.id in homePinnedIds,
+                                label = entry.displayName,
+                                onToggle = { onToggleHomePin(entry.id) },
+                            )
+                        },
+                    )
+                }
+            }
+        }
+    }
+
+    if (confirmClear) {
+        AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text("Clear recently used history?") },
+            text = {
+                Text("This clears your local list of recently accessed tools and references. Your favorites, pinned tools, saved dossiers, and inclusion plots will not be affected.")
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmClear = false }) { NoWrapLabel("Cancel") }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmClear = false
+                        onClearHistory()
+                    },
+                ) {
+                    NoWrapLabel("Clear History")
+                }
+            },
+        )
+    }
 }

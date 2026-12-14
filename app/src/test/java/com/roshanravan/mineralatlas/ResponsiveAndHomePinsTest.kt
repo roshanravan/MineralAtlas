@@ -11,8 +11,8 @@ class ResponsiveAndHomePinsTest {
         val appScales = listOf(0.85f, 1.0f, 1.05f, 1.15f, 1.25f, 1.30f, 1.50f)
         val osScales = listOf(1.0f, 1.15f, 1.30f)
         val typefaceMultipliers = listOf(1.0f, 1.08f, 1.18f) // Sans Regular, Bold, Monospace/Wide
-        val baseLongestWordDp = 74f // "Knowledge" at 14sp Sans Regular
-        val baseLongestLabelDp = 112f // "Knowledge Maps" at 14sp Sans Regular
+        val baseLongestWordDp = 87f // "Identification" at 14sp Sans Regular
+        val baseLongestLabelDp = 152f // "Examination Workbench" at 14sp Sans Regular
         val spacing = 8f
         val stackedChrome = 22f
         val inlineChrome = 54f
@@ -236,5 +236,47 @@ class ResponsiveAndHomePinsTest {
             val fid = featureIdForToolkit(tk)
             assertTrue("Blank feature ID for ${tk.name}", fid.isNotBlank())
         }
+    }
+
+    @Test
+    fun recentlyUsedHistory_isMostRecentFirstDeduplicatedAndBounded() {
+        var hist = emptyList<String>()
+        hist = recordRecentFeatureId(hist, "lab.examination_workbench")
+        hist = recordRecentFeatureId(hist, "history.period_assistant")
+        hist = recordRecentFeatureId(hist, "calc.jeweler.pm_value")
+        assertEquals(
+            listOf("calc.jeweler.pm_value", "history.period_assistant", "lab.examination_workbench"),
+            hist,
+        )
+
+        // Revisiting an older feature moves it to the top without creating duplicates
+        hist = recordRecentFeatureId(hist, "lab.examination_workbench")
+        assertEquals(
+            listOf("lab.examination_workbench", "calc.jeweler.pm_value", "history.period_assistant"),
+            hist,
+        )
+
+        // Blank entries ignored
+        assertEquals(hist, recordRecentFeatureId(hist, "   "))
+
+        // Bounded at maxSize
+        var capped = emptyList<String>()
+        for (i in 1..40) capped = recordRecentFeatureId(capped, "feat.$i", maxSize = 30)
+        assertEquals(30, capped.size)
+        assertEquals("feat.40", capped.first())
+        assertEquals("feat.11", capped.last())
+    }
+
+    @Test
+    fun toolkitLaunchResolutionAndPreservedFeaturesRemainAccessible() {
+        assertEquals("calc.jeweler.pm_value", resolveFeatureIdForToolkitLaunch(Toolkit.PreciousMetalsLab, "calc:pm_value"))
+        assertEquals("lab.examination_workbench", resolveFeatureIdForToolkitLaunch(Toolkit.ExaminationWorkbench))
+        assertEquals("history.period_assistant", resolveFeatureIdForToolkitLaunch(Toolkit.PeriodAssistant))
+
+        // Removing homepage shortcuts must NOT remove Collection, Jewelry History, or Knowledge Maps
+        val catalog = eligibleHomePinEntries(isPrivateEdition = false)
+        assertTrue(catalog.any { it.id == "discover.collection" })
+        assertTrue(catalog.any { it.id == "history.jewelry_atlas" })
+        assertTrue(catalog.any { it.id == "maps.explorer" })
     }
 }

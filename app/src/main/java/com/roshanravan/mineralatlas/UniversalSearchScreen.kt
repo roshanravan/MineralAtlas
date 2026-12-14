@@ -74,6 +74,7 @@ internal fun UniversalSearchScreen(
     onMineral: (Long) -> Unit,
     onReference: (String) -> Unit,
     onAtlas: () -> Unit,
+    onCollection: () -> Unit = {},
     onTool: (Toolkit, String) -> Unit,
     onIdentify: (IdentifyMode, String?) -> Unit,
     onAboutSection: (AboutSection) -> Unit,
@@ -121,6 +122,7 @@ internal fun UniversalSearchScreen(
                 onIdentify(mode, dest.prefillColor)
             }
             UniversalDestination.GemPropertyAtlas -> onAtlas()
+            UniversalDestination.Collection -> onCollection()
             is UniversalDestination.AboutTarget -> {
                 val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
                 onAboutSection(section)

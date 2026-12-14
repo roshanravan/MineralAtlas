@@ -45,6 +45,8 @@ internal sealed interface UniversalDestination {
 
     data object GemPropertyAtlas : UniversalDestination
 
+    data object Collection : UniversalDestination
+
     data class AboutTarget(
         val sectionName: String,
         val prefillQuery: String? = null,
@@ -1385,6 +1387,20 @@ internal object FeatureRegistry {
             category = FeatureCategory.BETA_FEEDBACK,
             destination = UniversalDestination.Tool("TestingAssistant"),
             relatedFeatureIds = listOf("beta.feedback", "help.center"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
+        RegisteredFeature(
+            id = "discover.collection",
+            displayName = "Saved Mineral Collection & Favorites",
+            alternativeNames = listOf("Collection", "Favorite Minerals", "Saved Specimens"),
+            description = "Review your favorited minerals and launch side-by-side specimen comparisons offline",
+            keywords = listOf("collection", "favorites", "saved minerals", "bookmarks", "specimens"),
+            synonyms = listOf("my minerals", "saved favorites", "mineral collection"),
+            abbreviations = listOf("Fav"),
+            professionalTerms = listOf("specimen collection", "mineral comparison"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Collection,
+            relatedFeatureIds = listOf("calc.compare_minerals", "ref.gem_atlas"),
             editionAvailability = EditionAvailability.ALL_EDITIONS,
         ),
     )

@@ -186,6 +186,7 @@ private const val FOUNDATION_REFERENCE = "scientific-reference/{id}"
 private const val GEMOLOGY = "gemology"
 private const val JEWELRY = "jewelry"
 private const val COLLECTION = "Collection"
+private const val RECENTLY_USED = "recently-used"
 private const val PROPERTY_ATLAS = "gem-property-atlas"
 private const val TOOL = "tool/{name}?value={value}"
 
@@ -224,7 +225,7 @@ private fun resolveContextualHelp(route: String, toolName: String?): FeatureHelp
         if (tk != null) return HelpRegistry.forToolkit(tk)
     }
     val fid = when (route) {
-        Destination.Discover.name -> "workspace.discover"
+        Destination.Discover.name, RECENTLY_USED, COLLECTION -> "workspace.discover"
         Destination.Explore.name, PROFILE, VARIETY -> "workspace.explore"
         Destination.Identify.name -> "workspace.identify"
         GEMOLOGY -> "workspace.gemology"
@@ -270,6 +271,7 @@ private fun Atlas(
     val homePinnedSet = remember(preferences.homePinnedFeatureIds) {
         normalizeFeatureIds(preferences.homePinnedFeatureIds).toSet()
     }
+    var recentFeatureIds by remember { mutableStateOf(UniversalSearchStore.loadRecentFeatureIds(appContext)) }
     val toggleHomePin: (String) -> Unit = { fid ->
         personal.update { it.withHomePinToggled(fid) }
     }
@@ -303,13 +305,21 @@ private fun Atlas(
     }
 
     fun openTool(tool: Toolkit, value: String = "") {
-        UniversalSearchStore.recordToolkitLaunch(appContext, tool)
+        UniversalSearchStore.recordToolkitLaunch(appContext, tool, value)
+        recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
         nav.navigate("tool/${tool.name}?value=${Uri.encode(value)}") { launchSingleTop = true }
+    }
+
+    fun openCollection() {
+        UniversalSearchStore.recordFeatureLaunch(appContext, "discover.collection")
+        recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
+        nav.navigate(COLLECTION) { launchSingleTop = true }
     }
 
     fun launchUniversalDestination(dest: UniversalDestination, featureId: String? = null) {
         if (!featureId.isNullOrBlank()) {
             UniversalSearchStore.recordFeatureLaunch(appContext, featureId)
+            recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
         }
         when (dest) {
             is UniversalDestination.Tool -> {
@@ -330,7 +340,12 @@ private fun Atlas(
                 }
                 goTo(Destination.Identify)
             }
-            UniversalDestination.GemPropertyAtlas -> nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true }
+            UniversalDestination.GemPropertyAtlas -> {
+                UniversalSearchStore.recordFeatureLaunch(appContext, "ref.gem_atlas")
+                recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
+                nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true }
+            }
+            UniversalDestination.Collection -> openCollection()
             is UniversalDestination.AboutTarget -> {
                 val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
                 nav.navigate("about/${section.name}") { launchSingleTop = true }
@@ -352,6 +367,8 @@ private fun Atlas(
     var atlasSelection by rememberSaveable { mutableStateOf("") }
     var atlasReading by rememberSaveable { mutableStateOf<Bundle?>(null) }
     fun openAtlas() {
+        UniversalSearchStore.recordFeatureLaunch(appContext, "ref.gem_atlas")
+        recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
         nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true }
     }
 
@@ -455,6 +472,7 @@ private fun Atlas(
                                 GEMOLOGY -> "Gemology"
                                 JEWELRY -> "Jewelry"
                                 COLLECTION -> "Collection"
+                                RECENTLY_USED -> "Recently Used"
                                 PROPERTY_ATLAS -> "Gem Property Atlas"
                                 TOOL -> Toolkit.entries.firstOrNull { it.name == activeToolName }?.label ?: "Scientific tools"
                                 else -> "MineralAtlas"
@@ -559,9 +577,13 @@ private fun Atlas(
                             homePinCatalog = homePinCatalog,
                             onOpen = ::open,
                             onAtlasSearch = ::openSearch,
-                            onCollection = { nav.navigate(COLLECTION) { launchSingleTop = true } },
-                            onOpenHistory = { openTool(Toolkit.JewelryHistory) },
-                            onOpenKnowledgeMaps = { openTool(Toolkit.KnowledgeMaps) },
+                            onCollection = ::openCollection,
+                            onOpenWorkbench = { openTool(Toolkit.ExaminationWorkbench) },
+                            onOpenJewelryId = { openTool(Toolkit.PeriodAssistant) },
+                            onOpenRecentlyUsed = {
+                                recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
+                                nav.navigate(RECENTLY_USED) { launchSingleTop = true }
+                            },
                             onToggleHomePin = toggleHomePin,
                             onMoveHomePin = { fid, delta -> personal.update { it.withHomePinMoved(fid, delta) } },
                             onResetDefaultHomePins = { personal.update { it.withResetHomePinsToDefault() } },
@@ -593,6 +615,17 @@ private fun Atlas(
                         )
                     }
                     composable(COLLECTION) { Collection(repository, preferences, ::open, ::compare) }
+                    composable(RECENTLY_USED) {
+                        RecentlyUsedScreen(
+                            recentFeatureIds = recentFeatureIds,
+                            catalog = homePinCatalog,
+                            homePinnedIds = homePinnedSet,
+                            onToggleHomePin = toggleHomePin,
+                            onOpenDestination = ::launchUniversalDestination,
+                            onClearHistory = { recentFeatureIds = UniversalSearchStore.clearRecentFeatures(appContext) },
+                            onOpenFeatureFinder = ::openSearch,
+                        )
+                    }
                     composable(GEMOLOGY) {
                         GemologyHome(
                             pins = preferences.gemologyPins,
@@ -641,6 +674,7 @@ private fun Atlas(
                             onMineral = ::open,
                             onReference = ::openReference,
                             onAtlas = ::openAtlas,
+                            onCollection = ::openCollection,
                             onTool = { tool, query -> openTool(tool, query) },
                             onIdentify = { mode, prefillColor ->
                                 personal.update { it.copy(identifyMode = mode) }

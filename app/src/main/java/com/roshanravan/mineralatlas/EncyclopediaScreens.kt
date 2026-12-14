@@ -203,8 +203,9 @@ internal fun Discover(
     onOpen: (Long) -> Unit,
     onAtlasSearch: () -> Unit,
     onCollection: () -> Unit,
-    onOpenHistory: () -> Unit = {},
-    onOpenKnowledgeMaps: () -> Unit = {},
+    onOpenWorkbench: () -> Unit = {},
+    onOpenJewelryId: () -> Unit = {},
+    onOpenRecentlyUsed: () -> Unit = {},
     onToggleHomePin: (String) -> Unit = {},
     onMoveHomePin: (String, Int) -> Unit = { _, _ -> },
     onResetDefaultHomePins: () -> Unit = {},
@@ -221,25 +222,25 @@ internal fun Discover(
     val featured = if (specimens.size > 1) (1..minOf(3, specimens.lastIndex)).map { offset ->
         specimens[Math.floorMod(day + offset * 173L, specimens.size.toLong()).toInt()]
     }.filter { it != daily }.distinctBy(MineralSummary::id) else emptyList()
-    val quickNavTiles = remember(onCollection, onOpenHistory, onOpenKnowledgeMaps) {
+    val quickNavTiles = remember(onOpenWorkbench, onOpenJewelryId, onOpenRecentlyUsed) {
         listOf(
             AdaptiveNavTile(
-                id = "discover.collection",
-                label = "Collection",
-                iconRes = R.drawable.ic_quick_collection,
-                onClick = onCollection,
+                id = "discover.examination_workbench",
+                label = "Examination Workbench",
+                iconRes = R.drawable.ic_quick_workbench,
+                onClick = onOpenWorkbench,
             ),
             AdaptiveNavTile(
-                id = "discover.jewelry_history",
-                label = "Jewelry History",
-                iconRes = R.drawable.ic_quick_jewelry_history,
-                onClick = onOpenHistory,
+                id = "discover.jewelry_identification",
+                label = "Jewelry Identification",
+                iconRes = R.drawable.ic_quick_jewelry_id,
+                onClick = onOpenJewelryId,
             ),
             AdaptiveNavTile(
-                id = "discover.knowledge_maps",
-                label = "Knowledge Maps",
-                iconRes = R.drawable.ic_quick_knowledge_maps,
-                onClick = onOpenKnowledgeMaps,
+                id = "discover.recently_used",
+                label = "Recently Used",
+                iconRes = R.drawable.ic_quick_recently_used,
+                onClick = onOpenRecentlyUsed,
             ),
         )
     }
@@ -295,7 +296,21 @@ internal fun Discover(
         for ((label, ids) in groups) {
             val minerals = ids.mapNotNull(byId::get).take(5)
             if (minerals.isEmpty()) continue
-            item(span = { GridItemSpan(maxLineSpan) }) { Text(label, style = MaterialTheme.typography.titleMedium) }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                if (label == "Favorites") {
+                    AdaptiveHeaderActionRow(
+                        title = label,
+                        titleStyle = MaterialTheme.typography.titleMedium,
+                        inlineThresholdDp = 260.dp,
+                    ) {
+                        TextButton(onClick = onCollection, modifier = Modifier.heightIn(min = 48.dp)) {
+                            NoWrapLabel("Open Collection")
+                        }
+                    }
+                } else {
+                    Text(label, style = MaterialTheme.typography.titleMedium)
+                }
+            }
             items(minerals, key = { "$label-${it.id}" }, span = { GridItemSpan(maxLineSpan) }) { mineral ->
                 MineralRow(repository, MineralMatch(mineral)) { onOpen(mineral.id) }
             }

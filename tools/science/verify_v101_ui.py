@@ -21,6 +21,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PKG = "com.roshanravan.mineralatlas"
+QUICK_NAV_LABELS = (
+    "Examination Workbench",
+    "Jewelry Identification",
+    "Recently Used",
+)
 DEFAULT_PINS = [
     "Gemstone Weight Estimator",
     "Diamond Price Calculator",
@@ -249,8 +254,8 @@ def main():
                 d.relaunch_cold()
             nodes = d.dump_nodes()
             d.screencap(f"after_v101_discover_{name}.png")
-            max_h = 115.0 if fscale > 1.1 else 84.0
-            for lbl in ("Collection", "Jewelry History", "Knowledge Maps"):
+            max_h = 120.0 if fscale > 1.1 else 90.0
+            for lbl in QUICK_NAV_LABELS:
                 d.assert_label_not_fragmented(nodes, lbl, dpi, f"discover_{name}", max_height_dp=max_h, min_width_dp=48.0)
 
         # ── 3. Dark Theme & Phone Landscape Verification ─────────────────────
@@ -259,16 +264,64 @@ def main():
         d.relaunch_cold()
         nodes_dark = d.dump_nodes()
         d.screencap("after_v101_discover_360dp_dark.png")
-        for lbl in ("Collection", "Jewelry History", "Knowledge Maps"):
-            d.assert_label_not_fragmented(nodes_dark, lbl, 480, "discover_360dp_dark", max_height_dp=84.0, min_width_dp=48.0)
+        for lbl in QUICK_NAV_LABELS:
+            d.assert_label_not_fragmented(nodes_dark, lbl, 480, "discover_360dp_dark", max_height_dp=90.0, min_width_dp=48.0)
         d.set_night_mode(False)
 
         d.set_display(2400, 1080, 480, font_scale=1.0)
         d.relaunch_cold()
         nodes_land = d.dump_nodes()
         d.screencap("after_v101_discover_phone_landscape.png")
-        for lbl in ("Collection", "Jewelry History", "Knowledge Maps"):
-            d.assert_label_not_fragmented(nodes_land, lbl, 480, "discover_phone_landscape", max_height_dp=84.0, min_width_dp=48.0)
+        for lbl in QUICK_NAV_LABELS:
+            d.assert_label_not_fragmented(nodes_land, lbl, 480, "discover_phone_landscape", max_height_dp=90.0, min_width_dp=48.0)
+
+        # ── 3B. Verify New Quick Nav Destinations & Recently Used History ────
+        d.set_display(1080, 2400, 480, font_scale=1.0)
+        for quick_lbl, expected_txt, shot in [
+            ("Examination Workbench", "Examination Workbench", "after_v101_quick_workbench.png"),
+            ("Jewelry Identification", "Period Identification", "after_v101_quick_jewelry_id.png"),
+        ]:
+            d.relaunch_cold()
+            target = d.find_node(d.dump_nodes(), text=quick_lbl)
+            if target is not None:
+                d.tap_node(target)
+                time.sleep(1.5)
+                nodes_q = d.dump_nodes()
+                d.screencap(shot)
+                ok = d.find_node(nodes_q, contains=expected_txt) is not None
+                d.record_check(f"quick_nav_open:{quick_lbl}", ok, f"matched '{expected_txt}'")
+            else:
+                d.record_check(f"quick_nav_open:{quick_lbl}", False, "tile not found")
+
+        # Open Recently Used -> should list Jewelry Identification (most recent) & Examination Workbench
+        d.relaunch_cold()
+        recent_tile = d.find_node(d.dump_nodes(), text="Recently Used")
+        if recent_tile is not None:
+            d.tap_node(recent_tile)
+            time.sleep(1.2)
+            nodes_rec = d.dump_nodes()
+            d.screencap("after_v101_recently_used_populated.png")
+            has_period = d.find_node(nodes_rec, contains="Period Identification") is not None
+            has_wb = d.find_node(nodes_rec, contains="Examination Workbench") is not None
+            d.record_check("recently_used_populated_after_restart", has_period and has_wb, f"period={has_period}, wb={has_wb}")
+            # Verify Clear History confirmation dialog
+            clear_btn = d.find_node(nodes_rec, text="Clear History")
+            if clear_btn is not None:
+                d.tap_node(clear_btn)
+                time.sleep(0.8)
+                nodes_dlg = d.dump_nodes()
+                d.screencap("after_v101_recently_used_clear_confirm.png")
+                confirm_btn = d.find_node(nodes_dlg, text="Clear History")
+                has_cancel = d.find_node(nodes_dlg, text="Cancel") is not None
+                d.record_check("recently_used_clear_confirmation_dialog", has_cancel and confirm_btn is not None, "Cancel + Clear History shown")
+                if confirm_btn is not None:
+                    d.tap_node(confirm_btn)
+                    time.sleep(0.8)
+                    d.record_check("recently_used_cleared_empty", d.find_node(d.dump_nodes(), contains="No recently used tools yet") is not None, "empty state shown")
+            else:
+                d.record_check("recently_used_clear_button", False, "Clear History not found")
+        else:
+            d.record_check("quick_nav_open:Recently Used", False, "tile not found")
 
         # ── 4. Default 4 Pinned Tools Verification & Direct Navigation ───────
         d.set_display(1080, 2400, 480, font_scale=1.0)
