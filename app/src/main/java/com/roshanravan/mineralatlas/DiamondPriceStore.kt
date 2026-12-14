@@ -11,6 +11,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.math.BigDecimal
 import java.security.KeyStore
 import java.security.MessageDigest
@@ -26,14 +27,18 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * MA-008 — Local Indexed SQLite Repository, Android Keystore AES-256-GCM Credential Store,
- * Memory (M+/MR/MC) Store, and Calculator Settings for the Diamond Price Calculator.
+ * MA-008 / v1.1.0 — Local Indexed SQLite Repository (Schema v2 with safe v1->v2 migration),
+ * Historical Price List Management, Separate Original CSV Archive, Android Keystore AES-256-GCM
+ * Credential Store, Enhanced Memory (M+/MR/MC) Store, and Persistent Calculator Preferences.
  *
  * Security & Licensing Guarantees:
- * - Zero secrets ever stored in plain SharedPreferences, SQLite pricing tables, logs, or backups.
+ * - Zero secrets ever stored in plain SharedPreferences, SQLite pricing tables, logs, or exports.
  * - Hardware-backed AndroidKeyStore AES-256-GCM encryption for opt-in credentials.
- * - Transactional staging & commit for price list imports so failures never corrupt active data.
- * - Legacy & Modern API endpoints are disabled by default until authorized live subscriber testing.
+ * - Transactional stage-and-commit for price list imports so failures never corrupt active data.
+ * - Non-destructive v1 -> v2 SQLite migration preserves all existing validated records.
+ * - User-owned custom CSV lists (`AuthorizedCsv`) support original & normalized SAF CSV export;
+ *   provider-downloaded Rapaport lists remain strictly local cache unless provider export rights
+ *   are explicitly verified.
  */
 
 internal data class DiamondCalculatorSettings(
@@ -49,10 +54,29 @@ internal data class DiamondCalculatorSettings(
     val connectionAuthorized: Boolean = false,
     val autoSyncFrequency: DiamondAutoSyncFrequency = DiamondAutoSyncFrequency.Off,
     val rememberCredentials: Boolean = true,
+    // v1.1.0 Professional Diamond Pricing Workbench persistent preferences
+    val enableList10: Boolean = false, // OFF by default (Traditional List 5 is default)
+    val adjustmentControlType: DiamondAdjustmentControlType = DiamondAdjustmentControlType.Carousel,
+    val adjustmentPrecision: DiamondAdjustmentPrecision = DiamondAdjustmentPrecision.OnePercent,
+    val showQuickPresets: Boolean = true,
+    val customPresetsCsv: String = "-50,-40,-30,-20,-10,-5,0,5,10,20,30,50,100",
+    val hapticFeedbackEnabled: Boolean = true,
+    val showMarkupControls: Boolean = true,
+    val customMarkup1Pct: String = "15",
+    val customMarkup2Pct: String = "30",
+    val markupBasis: DiamondMarkupBasis = DiamondMarkupBasis.AdjustedPerCt,
+    val showTradingSectionByDefault: Boolean = false, // Collapsed by default
+    val currencyEnabled: Boolean = false,
+    val currencyCode: String = "EUR",
+    val currencyRateToUsd: String = "",
+    val currencyRateSource: String = "Manual Entry",
+    val currencyRateUpdatedUtc: String = "",
+    val retainHistoricalLists: Boolean = true,
+    val maxHistoricalListsPerShape: Int = 12,
 )
 
 internal class DiamondPriceDbHelper(context: Context) :
-    SQLiteOpenHelper(context, "diamond_pricing_local.sqlite", null, 1) {
+    SQLiteOpenHelper(context, "diamond_pricing_local.sqlite", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -67,7 +91,9 @@ internal class DiamondPriceDbHelper(context: Context) :
                 checksum TEXT NOT NULL,
                 downloaded_at TEXT NOT NULL,
                 validation_status TEXT NOT NULL,
-                active_status INTEGER NOT NULL DEFAULT 1
+                active_status INTEGER NOT NULL DEFAULT 1,
+                is_user_owned INTEGER NOT NULL DEFAULT 0,
+                raw_csv_filename TEXT NOT NULL DEFAULT ''
             )
             """.trimIndent(),
         )
@@ -99,7 +125,21 @@ internal class DiamondPriceDbHelper(context: Context) :
         )
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) {
+            // Non-destructive v1 -> v2 migration preserving all existing lists and entries
+            runCatching {
+                db.execSQL("ALTER TABLE diamond_price_lists ADD COLUMN is_user_owned INTEGER NOT NULL DEFAULT 0")
+            }
+            runCatching {
+                db.execSQL("ALTER TABLE diamond_price_lists ADD COLUMN raw_csv_filename TEXT NOT NULL DEFAULT ''")
+            }
+            // Mark previously imported AuthorizedCsv rows as user-owned
+            runCatching {
+                db.execSQL("UPDATE diamond_price_lists SET is_user_owned = 1 WHERE source_provider = 'authorized_csv'")
+            }
+        }
+    }
 }
 
 internal object DiamondKeystoreCredentialStore {
@@ -162,7 +202,6 @@ internal object DiamondKeystoreCredentialStore {
         val plain = String(cipher.doFinal(Base64.decode(blobB64, Base64.NO_WRAP)), Charsets.UTF_8)
         val o = JSONObject(plain)
         val rawProvider = o.optString("provider")
-        // Discard any obsolete Modern API credentials from prior beta builds instead of sending them to Rapaport Login
         if (rawProvider.equals("modern_api", ignoreCase = true)) return null
         StoredCredentials(
             provider = DiamondPriceProviderMode.fromKey(rawProvider),
@@ -174,10 +213,6 @@ internal object DiamondKeystoreCredentialStore {
     fun hasCredentials(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains(KEY_BLOB)
 
-    /**
-     * Runtime verification of Android Keystore hardware backing (TEE / StrongBox vs Software).
-     * Never claims hardware-backed encryption without actually querying KeyInfo.
-     */
     fun hardwareBackingStatusLabel(): String = runCatching {
         val key = getOrCreateKey()
         val factory = SecretKeyFactory.getInstance(key.algorithm, ANDROID_KEYSTORE)
@@ -208,6 +243,7 @@ internal object DiamondPriceStore {
     private const val KEY_MEMORY = "diamond_calc_memory_json"
     private const val KEY_SYNC = "diamond_sync_meta_json"
     private const val KEY_SETTINGS = "diamond_calc_settings_json"
+    private const val RAW_CSV_DIR = "diamond_csv_archive"
 
     fun nowUtcStamp(): String = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm 'UTC'")
         .withZone(ZoneOffset.UTC)
@@ -218,9 +254,24 @@ internal object DiamondPriceStore {
         return md.digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
     }
 
+    private fun csvArchiveDir(context: Context): File =
+        File(context.filesDir, RAW_CSV_DIR).apply { if (!exists()) mkdirs() }
+
+    /**
+     * Reads a retained original CSV file ONLY if it belongs to a user-owned list
+     * (never exports provider-restricted Rapaport files without verified export permission).
+     */
+    fun readUserOwnedOriginalCsv(context: Context, meta: DiamondPriceListMeta): String? {
+        if (!meta.isUserOwned || meta.rawCsvFilename.isBlank()) return null
+        val file = File(csvArchiveDir(context), meta.rawCsvFilename)
+        if (!file.isFile) return null
+        return runCatching { file.readText(Charsets.UTF_8) }.getOrNull()
+    }
+
     /**
      * Transactional stage-and-commit of validated diamond price entries for a benchmark shape.
-     * Preserves prior active lists if validation fails or any exception occurs.
+     * Preserves prior active lists as historical snapshots (up to `maxHistoricalListsPerShape`)
+     * when historical retention is enabled, and stores validated original CSV separately.
      */
     fun commitPriceList(
         context: Context,
@@ -233,8 +284,23 @@ internal object DiamondPriceStore {
     ): DiamondPriceListMeta? {
         val filtered = entries.filter { it.benchmarkShape == shape }
         if (filtered.isEmpty()) return null
+        val settings = loadSettings(context)
+        val maxRetained = if (settings.retainHistoricalLists) settings.maxHistoricalListsPerShape.coerceIn(1, 36) else 1
         val now = nowUtcStamp()
+        val checksum = sha256(rawChecksumSource)
+        val isUserOwned = provider == DiamondPriceProviderMode.AuthorizedCsv
         val listId = "dpl_${shape.key.lowercase()}_${System.currentTimeMillis()}"
+        val rawCsvName = if (rawChecksumSource.isNotBlank() && sourceFormat.equals("CSV", ignoreCase = true)) {
+            "$listId.csv"
+        } else ""
+
+        // Store validated original CSV separately from normalized SQLite rows
+        if (rawCsvName.isNotBlank()) {
+            runCatching {
+                File(csvArchiveDir(context), rawCsvName).writeText(rawChecksumSource, Charsets.UTF_8)
+            }
+        }
+
         val meta = DiamondPriceListMeta(
             id = listId,
             benchmarkShape = shape,
@@ -242,20 +308,41 @@ internal object DiamondPriceStore {
             sourceProvider = provider,
             sourceFormat = sourceFormat,
             recordCount = filtered.size,
-            checksum = sha256(rawChecksumSource),
+            checksum = checksum,
             downloadedAtUtc = now,
             validationStatus = "VALIDATED",
             activeStatus = true,
+            isUserOwned = isUserOwned,
+            rawCsvFilename = rawCsvName,
         )
+
+        val prunedRawFiles = mutableListOf<String>()
         val helper = DiamondPriceDbHelper(context)
         val db = helper.writableDatabase
         db.beginTransaction()
         try {
-            // Deactivate prior lists for this shape cleanly inside the same transaction
+            // Check if an identical checksum already exists for this shape; if so, replace its timestamp cleanly
+            val duplicateIds = mutableListOf<String>()
+            db.rawQuery(
+                "SELECT id, raw_csv_filename FROM diamond_price_lists WHERE benchmark_shape = ? AND checksum = ?",
+                arrayOf(shape.key, checksum),
+            ).use { c ->
+                while (c.moveToNext()) {
+                    duplicateIds += c.getString(0)
+                    c.getString(1)?.takeIf { it.isNotBlank() }?.let { prunedRawFiles += it }
+                }
+            }
+            duplicateIds.forEach { dupId ->
+                db.delete("diamond_price_entries", "price_list_id = ?", arrayOf(dupId))
+                db.delete("diamond_price_lists", "id = ?", arrayOf(dupId))
+            }
+
+            // Deactivate prior active list for this shape (keeping it as historical record!)
             db.execSQL(
                 "UPDATE diamond_price_lists SET active_status = 0 WHERE benchmark_shape = ?",
                 arrayOf(shape.key),
             )
+
             val listCv = ContentValues().apply {
                 put("id", meta.id)
                 put("benchmark_shape", meta.benchmarkShape.key)
@@ -267,8 +354,11 @@ internal object DiamondPriceStore {
                 put("downloaded_at", meta.downloadedAtUtc)
                 put("validation_status", meta.validationStatus)
                 put("active_status", 1)
+                put("is_user_owned", if (meta.isUserOwned) 1 else 0)
+                put("raw_csv_filename", meta.rawCsvFilename)
             }
             db.insertOrThrow("diamond_price_lists", null, listCv)
+
             val stmt = db.compileStatement(
                 """
                 INSERT INTO diamond_price_entries
@@ -294,13 +384,34 @@ internal object DiamondPriceStore {
                 stmt.bindString(13, now)
                 stmt.executeInsert()
             }
-            // Purge old inactive entries to keep local storage lean
-            db.execSQL("DELETE FROM diamond_price_entries WHERE price_list_id NOT IN (SELECT id FROM diamond_price_lists WHERE active_status = 1)")
+
+            // Enforce configured retention count per shape (oldest inactive lists pruned cleanly)
+            val allShapeLists = mutableListOf<Pair<String, String>>()
+            db.rawQuery(
+                "SELECT id, raw_csv_filename FROM diamond_price_lists WHERE benchmark_shape = ? ORDER BY active_status DESC, downloaded_at DESC",
+                arrayOf(shape.key),
+            ).use { c ->
+                while (c.moveToNext()) {
+                    allShapeLists += c.getString(0) to c.getString(1).orEmpty()
+                }
+            }
+            if (allShapeLists.size > maxRetained) {
+                allShapeLists.drop(maxRetained).forEach { (oldId, oldCsv) ->
+                    db.delete("diamond_price_entries", "price_list_id = ?", arrayOf(oldId))
+                    db.delete("diamond_price_lists", "id = ?", arrayOf(oldId))
+                    if (oldCsv.isNotBlank()) prunedRawFiles += oldCsv
+                }
+            }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
             db.close()
         }
+
+        prunedRawFiles.forEach { fname ->
+            runCatching { File(csvArchiveDir(context), fname).delete() }
+        }
+
         val prev = loadSyncMetadata(context)
         saveSyncMetadata(
             context,
@@ -339,6 +450,88 @@ internal object DiamondPriceStore {
             ageDays <= 14 -> "Aging (${ageDays}d)"
             else -> "Stale (${ageDays}d — Update Recommended)"
         }
+    }
+
+    fun isCurrencyRateStale(updatedUtc: String): Boolean {
+        if (updatedUtc.isBlank()) return true
+        val parsed = runCatching { LocalDate.parse(updatedUtc.trim().take(10)) }.getOrNull() ?: return true
+        return ChronoUnit.DAYS.between(parsed, LocalDate.now(ZoneOffset.UTC)) > 7L
+    }
+
+    fun loadAllPriceLists(context: Context): List<DiamondPriceListMeta> {
+        val helper = DiamondPriceDbHelper(context)
+        val db = helper.readableDatabase
+        val out = mutableListOf<DiamondPriceListMeta>()
+        try {
+            db.rawQuery(
+                """
+                SELECT id, benchmark_shape, publication_date, source_provider, source_format,
+                       record_count, checksum, downloaded_at, validation_status, active_status,
+                       is_user_owned, raw_csv_filename
+                FROM diamond_price_lists
+                ORDER BY active_status DESC, downloaded_at DESC
+                """.trimIndent(),
+                null,
+            ).use { c ->
+                while (c.moveToNext()) {
+                    out += DiamondPriceListMeta(
+                        id = c.getString(0),
+                        benchmarkShape = DiamondBenchmarkShape.fromKey(c.getString(1)),
+                        publicationDate = c.getString(2),
+                        sourceProvider = DiamondPriceProviderMode.fromKey(c.getString(3)),
+                        sourceFormat = c.getString(4),
+                        recordCount = c.getInt(5),
+                        checksum = c.getString(6),
+                        downloadedAtUtc = c.getString(7),
+                        validationStatus = c.getString(8),
+                        activeStatus = c.getInt(9) == 1,
+                        isUserOwned = c.getInt(10) == 1,
+                        rawCsvFilename = c.getString(11).orEmpty(),
+                    )
+                }
+            }
+        } finally {
+            db.close()
+        }
+        return out
+    }
+
+    fun loadEntriesForPriceList(context: Context, priceListId: String): List<DiamondPriceEntry> {
+        val helper = DiamondPriceDbHelper(context)
+        val db = helper.readableDatabase
+        val out = mutableListOf<DiamondPriceEntry>()
+        try {
+            db.rawQuery(
+                """
+                SELECT id, price_list_id, benchmark_shape, min_carat_text, max_carat_text,
+                       color_grade, clarity_grade, price_per_carat_text, currency,
+                       publication_date, pricing_source, imported_at
+                FROM diamond_price_entries
+                WHERE price_list_id = ?
+                """.trimIndent(),
+                arrayOf(priceListId),
+            ).use { c ->
+                while (c.moveToNext()) {
+                    out += DiamondPriceEntry(
+                        id = c.getLong(0),
+                        priceListId = c.getString(1),
+                        benchmarkShape = DiamondBenchmarkShape.fromKey(c.getString(2)),
+                        minimumCarat = BigDecimal(c.getString(3)),
+                        maximumCarat = BigDecimal(c.getString(4)),
+                        colorGrade = c.getString(5),
+                        clarityGrade = c.getString(6),
+                        pricePerCarat = BigDecimal(c.getString(7)),
+                        currency = c.getString(8),
+                        publicationDate = c.getString(9),
+                        pricingSource = c.getString(10),
+                        importedAtUtc = c.getString(11),
+                    )
+                }
+            }
+        } finally {
+            db.close()
+        }
+        return out
     }
 
     fun loadActiveEntries(context: Context): List<DiamondPriceEntry> {
@@ -380,6 +573,48 @@ internal object DiamondPriceStore {
         return out
     }
 
+    fun loadPreviousEntriesForShape(context: Context, shape: DiamondBenchmarkShape): List<DiamondPriceEntry> {
+        val lists = loadAllPriceLists(context).filter { it.benchmarkShape == shape && !it.activeStatus }
+        val previous = lists.firstOrNull() ?: return emptyList()
+        return loadEntriesForPriceList(context, previous.id)
+    }
+
+    fun deletePriceList(context: Context, priceListId: String) {
+        val helper = DiamondPriceDbHelper(context)
+        val db = helper.writableDatabase
+        var rawFile = ""
+        try {
+            db.rawQuery("SELECT raw_csv_filename FROM diamond_price_lists WHERE id = ?", arrayOf(priceListId)).use { c ->
+                if (c.moveToFirst()) rawFile = c.getString(0).orEmpty()
+            }
+            db.delete("diamond_price_entries", "price_list_id = ?", arrayOf(priceListId))
+            db.delete("diamond_price_lists", "id = ?", arrayOf(priceListId))
+        } finally {
+            db.close()
+        }
+        if (rawFile.isNotBlank()) {
+            runCatching { File(csvArchiveDir(context), rawFile).delete() }
+        }
+    }
+
+    fun purgeHistoricalLists(context: Context) {
+        val helper = DiamondPriceDbHelper(context)
+        val db = helper.writableDatabase
+        val toDeleteFiles = mutableListOf<String>()
+        try {
+            db.rawQuery("SELECT raw_csv_filename FROM diamond_price_lists WHERE active_status = 0", null).use { c ->
+                while (c.moveToNext()) {
+                    c.getString(0)?.takeIf { it.isNotBlank() }?.let { toDeleteFiles += it }
+                }
+            }
+            db.execSQL("DELETE FROM diamond_price_entries WHERE price_list_id IN (SELECT id FROM diamond_price_lists WHERE active_status = 0)")
+            db.execSQL("DELETE FROM diamond_price_lists WHERE active_status = 0")
+        } finally {
+            db.close()
+        }
+        toDeleteFiles.forEach { fn -> runCatching { File(csvArchiveDir(context), fn).delete() } }
+    }
+
     fun clearAllCachedPriceLists(context: Context) {
         val helper = DiamondPriceDbHelper(context)
         val db = helper.writableDatabase
@@ -388,6 +623,9 @@ internal object DiamondPriceStore {
             db.execSQL("DELETE FROM diamond_price_lists")
         } finally {
             db.close()
+        }
+        runCatching {
+            csvArchiveDir(context).listFiles()?.forEach { it.delete() }
         }
         val prev = loadSyncMetadata(context)
         saveSyncMetadata(
@@ -400,7 +638,7 @@ internal object DiamondPriceStore {
         )
     }
 
-    // ── Sync Metadata, Settings & Memory (M+/MR/MC) ─────────────────────────
+    // ── Sync Metadata, Settings & Enhanced Memory (M+/MR/MC) ────────────────
 
     fun loadSyncMetadata(context: Context): DiamondSyncMetadata {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_SYNC, null)
@@ -447,8 +685,8 @@ internal object DiamondPriceStore {
             val o = JSONObject(raw)
             DiamondCalculatorSettings(
                 defaultShape = DiamondCalcShape.fromCode(o.optString("defaultShape", "RD")),
-                defaultColor = o.optString("defaultColor", "F"),
-                defaultClarity = o.optString("defaultClarity", "VS1"),
+                defaultColor = o.optString("defaultColor", "F").ifBlank { "F" },
+                defaultClarity = o.optString("defaultClarity", "VS1").ifBlank { "VS1" },
                 defaultDiscountPct = o.optString("defaultDiscountPct", "-25"),
                 defaultLockMode = DiamondCalcLockMode.fromKey(o.optString("defaultLockMode")),
                 mapFlToIf = o.optBoolean("mapFlToIf", true),
@@ -458,6 +696,24 @@ internal object DiamondPriceStore {
                 connectionAuthorized = o.optBoolean("connectionAuthorized", false),
                 autoSyncFrequency = DiamondAutoSyncFrequency.fromKey(o.optString("autoSyncFrequency")),
                 rememberCredentials = o.optBoolean("rememberCredentials", true),
+                enableList10 = o.optBoolean("enableList10", false),
+                adjustmentControlType = DiamondAdjustmentControlType.fromKey(o.optString("adjustmentControlType")),
+                adjustmentPrecision = DiamondAdjustmentPrecision.fromKey(o.optString("adjustmentPrecision")),
+                showQuickPresets = o.optBoolean("showQuickPresets", true),
+                customPresetsCsv = o.optString("customPresetsCsv", "-50,-40,-30,-20,-10,-5,0,5,10,20,30,50,100"),
+                hapticFeedbackEnabled = o.optBoolean("hapticFeedbackEnabled", true),
+                showMarkupControls = o.optBoolean("showMarkupControls", true),
+                customMarkup1Pct = o.optString("customMarkup1Pct", "15"),
+                customMarkup2Pct = o.optString("customMarkup2Pct", "30"),
+                markupBasis = DiamondMarkupBasis.fromKey(o.optString("markupBasis")),
+                showTradingSectionByDefault = o.optBoolean("showTradingSectionByDefault", false),
+                currencyEnabled = o.optBoolean("currencyEnabled", false),
+                currencyCode = o.optString("currencyCode", "EUR").ifBlank { "EUR" },
+                currencyRateToUsd = o.optString("currencyRateToUsd", ""),
+                currencyRateSource = o.optString("currencyRateSource", "Manual Entry"),
+                currencyRateUpdatedUtc = o.optString("currencyRateUpdatedUtc", ""),
+                retainHistoricalLists = o.optBoolean("retainHistoricalLists", true),
+                maxHistoricalListsPerShape = o.optInt("maxHistoricalListsPerShape", 12).coerceIn(1, 36),
             )
         }.getOrDefault(DiamondCalculatorSettings())
     }
@@ -476,6 +732,24 @@ internal object DiamondPriceStore {
             put("connectionAuthorized", s.connectionAuthorized)
             put("autoSyncFrequency", s.autoSyncFrequency.key)
             put("rememberCredentials", s.rememberCredentials)
+            put("enableList10", s.enableList10)
+            put("adjustmentControlType", s.adjustmentControlType.key)
+            put("adjustmentPrecision", s.adjustmentPrecision.key)
+            put("showQuickPresets", s.showQuickPresets)
+            put("customPresetsCsv", s.customPresetsCsv)
+            put("hapticFeedbackEnabled", s.hapticFeedbackEnabled)
+            put("showMarkupControls", s.showMarkupControls)
+            put("customMarkup1Pct", s.customMarkup1Pct)
+            put("customMarkup2Pct", s.customMarkup2Pct)
+            put("markupBasis", s.markupBasis.key)
+            put("showTradingSectionByDefault", s.showTradingSectionByDefault)
+            put("currencyEnabled", s.currencyEnabled)
+            put("currencyCode", s.currencyCode)
+            put("currencyRateToUsd", s.currencyRateToUsd)
+            put("currencyRateSource", s.currencyRateSource)
+            put("currencyRateUpdatedUtc", s.currencyRateUpdatedUtc)
+            put("retainHistoricalLists", s.retainHistoricalLists)
+            put("maxHistoricalListsPerShape", s.maxHistoricalListsPerShape)
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_SETTINGS, o.toString()).apply()
     }
@@ -501,13 +775,32 @@ internal object DiamondPriceStore {
                     adjustmentPct = o.optString("adjustmentPct").takeIf { it.isNotBlank() && it != "null" },
                     netPerCt = o.optString("netPerCt"),
                     netTotal = o.optString("netTotal"),
+                    referenceBracketLabel = o.optString("referenceBracketLabel", ""),
+                    pricingConvention = o.optString("pricingConvention", ""),
+                    benchmarkTotal = o.optString("benchmarkTotal", ""),
+                    purchasePerCt = o.optString("purchasePerCt", ""),
+                    purchaseTotal = o.optString("purchaseTotal", ""),
+                    sellingPerCt = o.optString("sellingPerCt", ""),
+                    sellingTotal = o.optString("sellingTotal", ""),
+                    additionalExpenses = o.optString("additionalExpenses", ""),
+                    grossProfit = o.optString("grossProfit", ""),
+                    netProfit = o.optString("netProfit", ""),
+                    markupPct = o.optString("markupPct", ""),
+                    marginPct = o.optString("marginPct", ""),
+                    notes = o.optString("notes", ""),
                 )
             }
         }.getOrDefault(emptyList())
     }
 
     fun addMemoryItem(context: Context, item: DiamondMemoryItem): List<DiamondMemoryItem> {
-        val next = (listOf(item) + loadMemory(context).filterNot { it.id == item.id }).take(40)
+        val next = (listOf(item) + loadMemory(context).filterNot { it.id == item.id }).take(60)
+        persistMemory(context, next)
+        return next
+    }
+
+    fun updateMemoryItem(context: Context, updated: DiamondMemoryItem): List<DiamondMemoryItem> {
+        val next = loadMemory(context).map { if (it.id == updated.id) updated else it }
         persistMemory(context, next)
         return next
     }
@@ -540,6 +833,19 @@ internal object DiamondPriceStore {
                 put("adjustmentPct", m.adjustmentPct ?: JSONObject.NULL)
                 put("netPerCt", m.netPerCt)
                 put("netTotal", m.netTotal)
+                put("referenceBracketLabel", m.referenceBracketLabel)
+                put("pricingConvention", m.pricingConvention)
+                put("benchmarkTotal", m.benchmarkTotal)
+                put("purchasePerCt", m.purchasePerCt)
+                put("purchaseTotal", m.purchaseTotal)
+                put("sellingPerCt", m.sellingPerCt)
+                put("sellingTotal", m.sellingTotal)
+                put("additionalExpenses", m.additionalExpenses)
+                put("grossProfit", m.grossProfit)
+                put("netProfit", m.netProfit)
+                put("markupPct", m.markupPct)
+                put("marginPct", m.marginPct)
+                put("notes", m.notes)
             })
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_MEMORY, arr.toString()).apply()

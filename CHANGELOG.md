@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.1.0 Professional Diamond Pricing Workbench (Official Full Edition) · Build 53
+
+- **Traditional List 5 & Optional List 10 Pricing Resolver (`DiamondPriceCalculatorEngine.kt`):**
+  - Corrected large-diamond benchmark resolution so all diamonds `>= 6.00 ct` default to the `5.00–5.99 ct` reference price/ct table (**Traditional List 5**) while always calculating totals with actual diamond weight (no artificial upper weight cap).
+  - Added persistent **Enable 10-Carat Price List** toggle (OFF by default) using the available 10-carat reference table for `>= 10.00 ct` stones (without assuming upper bracket bounds) with transparent fallback to List 5 when unavailable.
+- **Blank Initial Carat Weight & Pinned New Calculation Button (`DiamondPriceCalculatorScreen.kt`):**
+  - Removed hardcoded `1.50 ct` initial value; new calculator sessions open with a blank Carat Weight field (`Enter Carat Weight`) and zero misleading sample totals.
+  - Added a pinned **New Calculation** button with reset icon in the fixed calculator header (accessible without scrolling, instant single-tap reset without confirmation dialog) clearing transaction inputs and markup/profit results while preserving preferences, List 5/List 10 selection, downloaded lists, credentials, and Memory records.
+- **Interactive Adjustment Carousel, Slider, Markup & Profit Workbench (`DiamondPriceWorkbenchComponents.kt`):**
+  - Added horizontally scrollable snapping Carousel Picker (default, `−99%` to `+100%`, `1%` / `0.5%` precision, red/green/RAP color coding, optional haptic feedback, customizable Quick Presets) plus optional Horizontal Slider and direct Manual numeric entry.
+  - Added two customizable Quick Markup buttons (Benchmark, Adjusted Purchase $/ct, or Purchase Total basis cleanly distinguishing Markup % from Margin %) and a collapsible Purchase Cost / Selling Price / Expenses / Gross & Net Profit calculator.
+- **Historical Price Lists, Price List Management, Matrix, Memory & Currency (`DiamondPriceStore.kt`, `DiamondPriceProviderClient.kt`):**
+  - Added non-destructive SQLite schema v1 → v2 migration retaining local historical price lists for date-to-date benchmark comparisons, dedicated Price List Management (List 5/List 10 availability, SAF export for user-owned custom CSVs, historical list deletion), enhanced Price Matrix (Benchmark/Adjusted × $/ct/Total + highlighted cell + historical snapshots), enhanced Memory (**Restore Original** vs. **Recalculate Latest**, notes, duplicate, search), and optional secondary currency conversion (USD primary, manual rate + optional free ECB Frankfurter refresh with staleness detection).
+- **Single-Edition Full Release (`app/build.gradle.kts`, `HelpRegistry.kt`, `AboutHubScreens.kt`, `README.md`, website):**
+  - Bumped to `v1.1.0` (`versionCode = 53`), published exclusively as production-signed `MineralAtlas-v1.1.0-full.apk`. [v1.1.0 Release Notes](docs/RELEASE_1.1.0.md)
+
 ## v1.0.1 Official Full Edition Release — Discover Redesign & Pinned Tools · Build 52
 
 - **Permanent Single Official Edition (`AppUpdateChecker.kt`, `app/build.gradle.kts`, `tools/release/`):**

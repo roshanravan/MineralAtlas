@@ -430,6 +430,68 @@ internal object DiamondPriceProviderClient {
         return (nowEpochMs - lastAttemptEpochMs) >= frequency.intervalMs
     }
 
+    /**
+     * Optional free public ECB reference exchange rate lookup via Frankfurter API
+     * (`https://api.frankfurter.dev/v1/latest?base=USD&symbols=...`, zero API key, HTTPS-only).
+     * Never blocks offline use; fails gracefully so manual exchange rate entry always works.
+     */
+    data class ExchangeRateFetchResult(
+        val success: Boolean,
+        val currencyCode: String,
+        val ratePerUsd: String? = null,
+        val rateDate: String = "",
+        val sourceLabel: String = "ECB (Frankfurter)",
+        val message: String,
+    )
+
+    fun fetchUsdExchangeRate(
+        targetCurrency: String,
+        transport: DiamondHttpTransport = HttpsDiamondTransport,
+    ): ExchangeRateFetchResult {
+        val code = targetCurrency.trim().uppercase(Locale.US)
+        if (code == "USD") {
+            return ExchangeRateFetchResult(true, "USD", "1.0", "", "Base USD", "USD is the primary diamond pricing currency (1.0).")
+        }
+        if (!Regex("^[A-Z]{3}$").matches(code)) {
+            return ExchangeRateFetchResult(false, code, message = "Enter a valid 3-letter ISO currency code (e.g. EUR, GBP, CAD).")
+        }
+        val url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=$code"
+        val resp = transport.execute(
+            DiamondHttpRequest(
+                method = "GET",
+                url = url,
+                headers = mapOf("Accept" to "application/json"),
+            ),
+        )
+        if (resp.errorKind != DiamondProviderErrorKind.None || resp.statusCode !in 200..299) {
+            return ExchangeRateFetchResult(
+                success = false,
+                currencyCode = code,
+                message = resp.errorMessage ?: "ECB exchange rate service unavailable (HTTP ${resp.statusCode}). Enter rate manually.",
+            )
+        }
+        // Lightweight regex extraction (pure Kotlin / zero org.json JVM stub risk)
+        val dateMatch = Regex(""""date"\s*:\s*"([^"]+)"""").find(resp.body)
+        val rateMatch = Regex(""""$code"\s*:\s*([0-9]+(?:\.[0-9]+)?)""").find(resp.body)
+        val rateVal = rateMatch?.groupValues?.getOrNull(1)
+        if (rateVal == null || DiamondPriceEngine.parseDecimal(rateVal) == null) {
+            return ExchangeRateFetchResult(
+                success = false,
+                currencyCode = code,
+                message = "Currency $code is not published by ECB Frankfurter (e.g., AED/ILS/HKD may require manual rate entry).",
+            )
+        }
+        val dateStr = dateMatch?.groupValues?.getOrNull(1).orEmpty()
+        return ExchangeRateFetchResult(
+            success = true,
+            currencyCode = code,
+            ratePerUsd = rateVal,
+            rateDate = dateStr,
+            sourceLabel = "ECB via Frankfurter ($dateStr)",
+            message = "Updated 1 USD = $rateVal $code (ECB $dateStr).",
+        )
+    }
+
     private fun sanitizeHostPath(rawUrl: String): String = runCatching {
         val u = URL(rawUrl)
         "${u.host}${u.path}"

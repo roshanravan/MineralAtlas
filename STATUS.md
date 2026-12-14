@@ -1,5 +1,14 @@
 # Development status
 
+## v1.1.0 Professional Diamond Pricing Workbench — Official Full Edition (Build 53)
+
+Build 53 (`versionCode = 53`, `versionName = "1.1.0"`) upgrades the Diamond Price Calculator into a full professional diamond pricing, purchasing, selling, valuation, and trading workbench, published exclusively as the production-signed **MineralAtlas Full Edition** (`MineralAtlas-v1.1.0-full.apk`).
+
+- **Centralized List 5 / List 10 Pricing Resolver (`DiamondPriceCalculatorEngine.kt`):** Traditional List 5 default for all `>= 6.00 ct` diamonds (actual weight always used for total valuation, zero artificial upper weight cap), optional **Enable 10-Carat Price List** toggle (OFF by default, automatic fallback to List 5 when unavailable), shared across Calculator, Price Matrix, Historical Comparisons, and Memory Recalculation.
+- **Blank Initial Carat Weight & Pinned New Calculation Header Control (`DiamondPriceCalculatorScreen.kt`):** Blank initial Carat Weight on new sessions; always-accessible header **New Calculation** button with reset icon instantly clearing transaction inputs/results while preserving settings, price lists, credentials, and Memory.
+- **Interactive Adjustment Controls, Quick Markup & Profit Workbench (`DiamondPriceWorkbenchComponents.kt`):** Horizontally scrollable snapping Carousel Picker (default) + optional Horizontal Slider + Manual entry (`1%`/`0.5%` precision, red/green/RAP semantics, optional haptics, customizable Quick Presets), two customizable Quick Markup buttons separating Markup % from Margin %, and collapsible Purchase/Selling/Expenses Gross & Net Profit calculator.
+- **SQLite v2 Historical Price Lists, Price List Management, Matrix, Memory & Currency (`DiamondPriceStore.kt`, `DiamondPriceProviderClient.kt`):** Non-destructive SQLite v1 → v2 migration, historical benchmark comparisons, Round/Pear List 5 & List 10 status inspection, SAF CSV export for user-owned custom lists, enhanced Price Matrix & Memory (`Restore Original` vs. `Recalculate Latest`), and optional secondary currency conversion (USD primary, manual rate + free ECB Frankfurter lookup). [v1.1.0 Release Notes](docs/RELEASE_1.1.0.md)
+
 ## v1.0.1 Official Single-Edition Full Release — Discover Redesign & Pinned Tools (Build 52)
 
 Build 52 (`versionCode = 52`, `versionName = "1.0.1"`) establishes **MineralAtlas Full Edition** (`MineralAtlas-v1.0.1-full.apk`) as the single official public release signed with the permanent owner-controlled RSA-4096 production key (`81:57:30:C6:...:8E:71:CE`), discontinuing separate public Standard Edition and Community Beta APK distributions while preserving historical `v1.0.0` release assets.

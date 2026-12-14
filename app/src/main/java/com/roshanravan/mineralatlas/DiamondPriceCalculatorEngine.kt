@@ -6,12 +6,23 @@ import java.math.RoundingMode
 import java.util.Locale
 
 /**
- * MA-008 — Pure Kotlin Exact-Decimal Diamond Price Calculator Engine (KMP-ready, zero Android imports).
+ * MA-008 / v1.1.0 — Pure Kotlin Exact-Decimal Professional Diamond Pricing Engine
+ * (KMP-ready, zero Android imports).
  *
  * Uses `java.math.BigDecimal` with `MathContext.DECIMAL128` throughout to avoid floating-point
- * drift and intermediate rounding errors. Supports bidirectional editing across Discount %,
- * Net Price/ct, and Net Total; exact bracket lookup; CSV & JSON validation/normalization with
- * explicit 100× protection; fictional demo fixtures; memory entries; and dealer copy formats.
+ * drift and intermediate rounding errors.
+ *
+ * Key capabilities:
+ * - Centralized Traditional List 5 (default for all >= 6.00 ct) and optional List 10 (>= 10.00 ct
+ *   with automatic List 5 fallback) reference resolver shared across Calculator, Matrix,
+ *   Historical Comparisons, and Memory Recalculation.
+ * - Bidirectional Discount/Premium %, Net $/ct, and Net Total solving with Lock modes.
+ * - Professional Markup controls (Benchmark, Adjusted Purchase $/ct, Purchase Total) cleanly
+ *   separated from Margin %.
+ * - Purchase Cost, Selling Price, Additional Expenses, Gross/Net Profit, Markup %, and Margin %.
+ * - Historical price list delta comparisons.
+ * - Optional secondary currency conversion (USD always primary).
+ * - CSV validation, normalization, 100× protection, and compatible normalized CSV export.
  *
  * Strictly zero real proprietary Rapaport price lists are bundled in this engine or anywhere
  * in MineralAtlas.
@@ -109,6 +120,58 @@ internal enum class PriceUnitScaleMode(val label: String, val multiplier: BigDec
     PrintedHundreds("Printed Hundreds (×100)", BigDecimal("100")),
 }
 
+internal enum class DiamondPricingConvention(val key: String, val label: String) {
+    ExactBracket("exact_bracket", "Standard Weight Bracket"),
+    TraditionalList5("list_5", "Traditional List 5"),
+    List10("list_10", "10-Carat Price List (List 10)"),
+    List10FallbackToList5("list_10_fallback_list_5", "Traditional List 5 (List 10 Unavailable)"),
+    ManualFallback("manual", "Manual Pricing");
+
+    companion object {
+        fun fromKey(raw: String?): DiamondPricingConvention =
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: ExactBracket
+    }
+}
+
+internal enum class DiamondAdjustmentControlType(val key: String, val label: String) {
+    Carousel("carousel", "Carousel Picker"),
+    Slider("slider", "Horizontal Slider"),
+    ManualOnly("manual_only", "Manual Entry Only");
+
+    companion object {
+        fun fromKey(raw: String?): DiamondAdjustmentControlType =
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: Carousel
+    }
+}
+
+internal enum class DiamondAdjustmentPrecision(val key: String, val label: String, val step: BigDecimal) {
+    OnePercent("1", "1%", BigDecimal("1")),
+    HalfPercent("0.5", "0.5%", BigDecimal("0.5"));
+
+    companion object {
+        fun fromKey(raw: String?): DiamondAdjustmentPrecision =
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: OnePercent
+    }
+}
+
+internal enum class DiamondMarkupBasis(val key: String, val label: String, val shortLabel: String) {
+    BenchmarkList("benchmark", "Benchmark List Price", "Benchmark"),
+    AdjustedPerCt("adjusted_per_ct", "Adjusted Purchase $/ct", "Purchase $/ct"),
+    PurchaseTotal("purchase_total", "Purchase Total", "Purchase Total");
+
+    companion object {
+        fun fromKey(raw: String?): DiamondMarkupBasis =
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: AdjustedPerCt
+    }
+}
+
+internal enum class DiamondMatrixDisplayMode(val label: String) {
+    BenchmarkPerCt("Benchmark $/ct"),
+    AdjustedPerCt("Adjusted $/ct"),
+    BenchmarkTotal("Benchmark Total"),
+    AdjustedTotal("Adjusted Total"),
+}
+
 internal data class DiamondPriceEntry(
     val id: Long = 0L,
     val priceListId: String,
@@ -135,6 +198,18 @@ internal data class DiamondPriceListMeta(
     val downloadedAtUtc: String,
     val validationStatus: String,
     val activeStatus: Boolean = true,
+    val isUserOwned: Boolean = false,
+    val rawCsvFilename: String = "",
+)
+
+internal data class DiamondListBracketSummary(
+    val shape: DiamondBenchmarkShape,
+    val totalRecords: Int,
+    val brackets: List<Pair<BigDecimal, BigDecimal>>,
+    val hasList5: Boolean,
+    val hasList10: Boolean,
+    val list5Label: String?,
+    val list10Label: String?,
 )
 
 internal data class DiamondPriceCalculationResult(
@@ -155,6 +230,52 @@ internal data class DiamondBracketLookupResult(
     val effectiveClarityUsed: String,
     val usedFlToIfMapping: Boolean,
     val statusNote: String,
+    val convention: DiamondPricingConvention = DiamondPricingConvention.ExactBracket,
+    val isList10Fallback: Boolean = false,
+    val actualWeightCt: BigDecimal? = null,
+)
+
+internal data class DiamondMarkupResult(
+    val valid: Boolean,
+    val errorMessage: String? = null,
+    val markupPct: BigDecimal = BigDecimal.ZERO,
+    val basis: DiamondMarkupBasis = DiamondMarkupBasis.AdjustedPerCt,
+    val costBasisTotal: BigDecimal = BigDecimal.ZERO,
+    val sellingPerCt: BigDecimal = BigDecimal.ZERO,
+    val sellingTotal: BigDecimal = BigDecimal.ZERO,
+    val profitAmount: BigDecimal = BigDecimal.ZERO,
+    val impliedMarginPct: BigDecimal = BigDecimal.ZERO,
+    val sellingAdjVsBenchmarkPct: BigDecimal? = null,
+)
+
+internal data class DiamondTradeProfitResult(
+    val valid: Boolean,
+    val errorMessage: String? = null,
+    val purchasePerCt: BigDecimal = BigDecimal.ZERO,
+    val purchaseTotal: BigDecimal = BigDecimal.ZERO,
+    val sellingPerCt: BigDecimal = BigDecimal.ZERO,
+    val sellingTotal: BigDecimal = BigDecimal.ZERO,
+    val additionalExpenses: BigDecimal = BigDecimal.ZERO,
+    val totalCostWithExpenses: BigDecimal = BigDecimal.ZERO,
+    val grossProfit: BigDecimal = BigDecimal.ZERO,
+    val netProfit: BigDecimal = BigDecimal.ZERO,
+    val grossMarkupPct: BigDecimal? = null,
+    val netMarkupPct: BigDecimal? = null,
+    val grossMarginPct: BigDecimal? = null,
+    val netMarginPct: BigDecimal? = null,
+    val purchaseAdjVsBenchmarkPct: BigDecimal? = null,
+    val sellingAdjVsBenchmarkPct: BigDecimal? = null,
+)
+
+internal data class DiamondHistoricalComparison(
+    val previousPerCt: BigDecimal,
+    val currentPerCt: BigDecimal,
+    val deltaPerCt: BigDecimal,
+    val deltaPct: BigDecimal?,
+    val previousDate: String,
+    val currentDate: String,
+    val previousBracketLabel: String,
+    val currentBracketLabel: String,
 )
 
 internal data class DiamondPriceImportPreview(
@@ -185,6 +306,20 @@ internal data class DiamondMemoryItem(
     val adjustmentPct: String?,
     val netPerCt: String,
     val netTotal: String,
+    // v1.1.0 backward-compatible professional fields
+    val referenceBracketLabel: String = "",
+    val pricingConvention: String = "",
+    val benchmarkTotal: String = "",
+    val purchasePerCt: String = "",
+    val purchaseTotal: String = "",
+    val sellingPerCt: String = "",
+    val sellingTotal: String = "",
+    val additionalExpenses: String = "",
+    val grossProfit: String = "",
+    val netProfit: String = "",
+    val markupPct: String = "",
+    val marginPct: String = "",
+    val notes: String = "",
 )
 
 internal data class DiamondSyncMetadata(
@@ -205,6 +340,9 @@ internal object DiamondPriceEngine {
     val MC: MathContext = MathContext.DECIMAL128
     private val HUNDRED = BigDecimal("100")
     private val MIN_ADJUSTMENT = BigDecimal("-100")
+    private val FIVE = BigDecimal("5.00")
+    private val SIX = BigDecimal("6.00")
+    private val TEN = BigDecimal("10.00")
 
     const val REQUIRED_PROVIDER_DISCLOSURE =
         "Rapaport pricing data is proprietary and requires authorized access. MineralAtlas is an independent application and is not affiliated with or endorsed by Rapaport."
@@ -220,8 +358,61 @@ internal object DiamondPriceEngine {
 
     val COLOR_GRADES: List<String> = ('D'..'Z').map { it.toString() }
     val CLARITY_GRADES: List<String> = listOf("FL", "IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2", "SI3", "I1", "I2", "I3")
-    val QUICK_DISCOUNT_PRESETS: List<Int> = listOf(-5, -10, -15, -20, -25, -30, -35, -40, -45, -50)
+    val DEFAULT_QUICK_PRESETS: List<Int> = listOf(-50, -40, -30, -20, -10, -5, 0, 5, 10, 20, 30, 50, 100)
+    val QUICK_DISCOUNT_PRESETS: List<Int> = DEFAULT_QUICK_PRESETS
     val INCREMENTAL_STEPS: List<Int> = listOf(-5, -1, +1, +5)
+
+    val SUPPORTED_CURRENCIES: List<Pair<String, String>> = listOf(
+        "USD" to "$",
+        "EUR" to "€",
+        "GBP" to "£",
+        "CHF" to "CHF ",
+        "CAD" to "CA$",
+        "AUD" to "A$",
+        "ILS" to "₪",
+        "AED" to "AED ",
+        "INR" to "₹",
+        "HKD" to "HK$",
+        "JPY" to "¥",
+        "SGD" to "S$",
+        "CNY" to "¥",
+    )
+
+    fun currencySymbolFor(code: String): String =
+        SUPPORTED_CURRENCIES.firstOrNull { it.first.equals(code, ignoreCase = true) }?.second
+            ?: "${code.uppercase(Locale.US)} "
+
+    fun parsePresetsCsv(raw: String?): List<Int> {
+        val parsed = raw.orEmpty()
+            .split(',', ';', ' ')
+            .mapNotNull { it.trim().replace("%", "").replace("+", "").toIntOrNull() }
+            .filter { it >= -99 && it <= 500 }
+            .distinct()
+            .sorted()
+        return if (parsed.isEmpty()) DEFAULT_QUICK_PRESETS else parsed
+    }
+
+    fun buildCarouselSteps(
+        precision: DiamondAdjustmentPrecision,
+        minPct: Int = -99,
+        maxPct: Int = 100,
+    ): List<BigDecimal> {
+        val step = precision.step
+        val out = mutableListOf<BigDecimal>()
+        var cur = BigDecimal(minPct)
+        val limit = BigDecimal(maxPct)
+        while (cur <= limit) {
+            out += cur.stripTrailingZeros().let { if (it.compareTo(BigDecimal.ZERO) == 0) BigDecimal.ZERO else it }
+            cur = cur.add(step)
+        }
+        return out
+    }
+
+    fun formatCarouselTick(value: BigDecimal): String {
+        if (value.compareTo(BigDecimal.ZERO) == 0) return "RAP"
+        val clean = value.stripTrailingZeros().toPlainString()
+        return if (value > BigDecimal.ZERO) "+$clean%" else "$clean%"
+    }
 
     fun parseDecimal(raw: String?): BigDecimal? {
         val clean = raw?.trim()?.replace("$", "")?.replace(",", "")?.replace("%", "")?.trim().orEmpty()
@@ -232,10 +423,30 @@ internal object DiamondPriceEngine {
     fun formatCurrency(value: BigDecimal, decimals: Int = 2): String =
         value.setScale(decimals.coerceIn(0, 4), RoundingMode.HALF_UP).toPlainString()
 
+    fun formatGroupedCurrency(value: BigDecimal, decimals: Int = 2): String {
+        val scaled = value.setScale(decimals.coerceIn(0, 4), RoundingMode.HALF_UP)
+        val plain = scaled.toPlainString()
+        val neg = plain.startsWith("-")
+        val body = if (neg) plain.substring(1) else plain
+        val parts = body.split(".")
+        val intPart = parts[0].reversed().chunked(3).joinToString(",").reversed()
+        val fracPart = if (parts.size > 1) ".${parts[1]}" else ""
+        return (if (neg) "-" else "") + intPart + fracPart
+    }
+
     fun formatPercent(value: BigDecimal, decimals: Int = 2): String {
         val scaled = value.setScale(decimals.coerceIn(0, 4), RoundingMode.HALF_UP).stripTrailingZeros()
         val text = if (scaled.compareTo(BigDecimal.ZERO) == 0) "0" else scaled.toPlainString()
         return if (scaled > BigDecimal.ZERO) "+$text%" else "$text%"
+    }
+
+    fun formatSignedMoney(value: BigDecimal, decimals: Int = 2, symbol: String = "$"): String {
+        val absText = formatGroupedCurrency(value.abs(), decimals)
+        return when {
+            value > BigDecimal.ZERO -> "+$symbol$absText"
+            value < BigDecimal.ZERO -> "-$symbol$absText"
+            else -> "$symbol$absText"
+        }
     }
 
     /**
@@ -251,7 +462,7 @@ internal object DiamondPriceEngine {
         adjustmentPct: BigDecimal?,
     ): DiamondPriceCalculationResult {
         if (weightCt == null || weightCt <= BigDecimal.ZERO) {
-            return DiamondPriceCalculationResult(false, "Carat weight must be greater than zero.")
+            return DiamondPriceCalculationResult(false, "Enter a carat weight greater than zero.")
         }
         if (benchmarkPerCt == null || benchmarkPerCt <= BigDecimal.ZERO) {
             return DiamondPriceCalculationResult(false, "Enter a positive benchmark or manual reference price/ct.")
@@ -288,7 +499,7 @@ internal object DiamondPriceEngine {
         netPerCt: BigDecimal?,
     ): DiamondPriceCalculationResult {
         if (weightCt == null || weightCt <= BigDecimal.ZERO) {
-            return DiamondPriceCalculationResult(false, "Carat weight must be greater than zero.")
+            return DiamondPriceCalculationResult(false, "Enter a carat weight greater than zero.")
         }
         if (netPerCt == null || netPerCt < BigDecimal.ZERO) {
             return DiamondPriceCalculationResult(false, "Net price per carat cannot be negative.")
@@ -325,7 +536,7 @@ internal object DiamondPriceEngine {
         netTotal: BigDecimal?,
     ): DiamondPriceCalculationResult {
         if (weightCt == null || weightCt <= BigDecimal.ZERO) {
-            return DiamondPriceCalculationResult(false, "Carat weight must be greater than zero.")
+            return DiamondPriceCalculationResult(false, "Enter a carat weight greater than zero.")
         }
         if (netTotal == null || netTotal < BigDecimal.ZERO) {
             return DiamondPriceCalculationResult(false, "Net total price cannot be negative.")
@@ -362,15 +573,29 @@ internal object DiamondPriceEngine {
             if (benchmarkPerCt != null && benchmarkPerCt > BigDecimal.ZERO) {
                 calculateFromAdjustment(weightCt, benchmarkPerCt, currentAdjustmentPct ?: BigDecimal.ZERO)
             } else {
-                calculateFromNetPerCt(weightCt, null, currentNetPerCt ?: BigDecimal.ZERO)
+                calculateFromNetPerCt(weightCt, null, currentNetPerCt)
             }
         DiamondCalcLockMode.NetPerCt -> calculateFromNetPerCt(weightCt, benchmarkPerCt, currentNetPerCt)
         DiamondCalcLockMode.NetTotal -> calculateFromNetTotal(weightCt, benchmarkPerCt, currentNetTotal)
     }
 
     /**
-     * Resolves an exact weight bracket from active entries without ever silently rounding
-     * 0.99 into 1.00 or extrapolating missing grades/weights.
+     * Centralized Professional Diamond Benchmark Reference Resolver.
+     *
+     * Rules:
+     * 1. Below 6.00 ct: matches the exact applicable weight bracket without silently rounding
+     *    0.99 into 1.00 or jumping across gaps (e.g., 0.995 stays unmatched if uncovered).
+     * 2. 6.00 ct and above (Traditional List 5 default, `enableList10 = false`):
+     *    ALWAYS resolves reference price/ct from the 5.00–5.99 ct (List 5) reference table
+     *    regardless of how large the actual stone is (6.5 ct, 10 ct, 25 ct, 50 ct, 100+ ct).
+     *    Total valuation ALWAYS uses the actual diamond weight.
+     * 3. 10.00 ct and above with `enableList10 = true`:
+     *    - 6.00 ct to < 10.00 ct uses List 5.
+     *    - >= 10.00 ct uses the available 10-carat reference bracket (without assuming its upper
+     *      boundary). If List 10 is unavailable for the selected shape/color/clarity, cleanly
+     *      falls back to List 5 and marks `isList10Fallback = true` and
+     *      `convention = List10FallbackToList5`.
+     * 4. Never fabricates or extrapolates missing prices.
      */
     fun lookupBenchmark(
         entries: List<DiamondPriceEntry>,
@@ -379,57 +604,349 @@ internal object DiamondPriceEngine {
         colorGrade: String,
         clarityGrade: String,
         mapFlToIf: Boolean = true,
+        enableList10: Boolean = false,
     ): DiamondBracketLookupResult {
         if (weightCt == null || weightCt <= BigDecimal.ZERO) {
-            return DiamondBracketLookupResult(null, null, clarityGrade, false, "Enter a valid carat weight.")
+            return DiamondBracketLookupResult(
+                matchedEntry = null,
+                bracketLabel = null,
+                effectiveClarityUsed = clarityGrade,
+                usedFlToIfMapping = false,
+                statusNote = "Enter a valid carat weight.",
+                convention = DiamondPricingConvention.ManualFallback,
+                actualWeightCt = weightCt,
+            )
         }
         if (entries.isEmpty()) {
-            return DiamondBracketLookupResult(null, null, clarityGrade, false, "No active price list loaded — Manual Pricing active.")
+            return DiamondBracketLookupResult(
+                matchedEntry = null,
+                bracketLabel = null,
+                effectiveClarityUsed = clarityGrade,
+                usedFlToIfMapping = false,
+                statusNote = "No active price list loaded — Manual Pricing active.",
+                convention = DiamondPricingConvention.ManualFallback,
+                actualWeightCt = weightCt,
+            )
         }
         val colorUp = colorGrade.trim().uppercase(Locale.US)
         val clarityUp = clarityGrade.trim().uppercase(Locale.US)
-        val exact = entries.firstOrNull { e ->
-            e.benchmarkShape == benchmarkShape &&
-                e.colorGrade.equals(colorUp, ignoreCase = true) &&
-                e.clarityGrade.equals(clarityUp, ignoreCase = true) &&
-                weightCt >= e.minimumCarat &&
-                weightCt <= e.maximumCarat
-        }
-        if (exact != null) {
-            return DiamondBracketLookupResult(
-                matchedEntry = exact,
-                bracketLabel = "${exact.minimumCarat.toPlainString()}–${exact.maximumCarat.toPlainString()} ct",
-                effectiveClarityUsed = exact.clarityGrade,
-                usedFlToIfMapping = false,
-                statusNote = "Matched ${benchmarkShape.key} ${exact.minimumCarat.toPlainString()}–${exact.maximumCarat.toPlainString()} ct · $colorUp $clarityUp",
-            )
-        }
-        // Explicit, optional FL -> IF reference mapping
-        if (clarityUp == "FL" && mapFlToIf) {
-            val ifMatch = entries.firstOrNull { e ->
+
+        fun resolveForClarity(targetClarity: String, mappedFl: Boolean): DiamondBracketLookupResult? {
+            val matchingSpec = entries.filter { e ->
                 e.benchmarkShape == benchmarkShape &&
                     e.colorGrade.equals(colorUp, ignoreCase = true) &&
-                    e.clarityGrade.equals("IF", ignoreCase = true) &&
-                    weightCt >= e.minimumCarat &&
-                    weightCt <= e.maximumCarat
+                    e.clarityGrade.equals(targetClarity, ignoreCase = true)
             }
-            if (ifMatch != null) {
+            if (matchingSpec.isEmpty()) return null
+
+            val list5Entry = findList5Entry(matchingSpec)
+            val list10Entry = findList10Entry(matchingSpec, weightCt)
+
+            // Case A: Below 6.00 ct -> exact applicable weight bracket
+            if (weightCt < SIX) {
+                val exact = matchingSpec.firstOrNull { e ->
+                    weightCt >= e.minimumCarat && weightCt <= e.maximumCarat
+                } ?: return null
+                val label = formatBracketLabel(exact)
+                val isInsideList5 = exact.minimumCarat.compareTo(FIVE) >= 0 && exact.minimumCarat < SIX
+                val conv = if (isInsideList5) DiamondPricingConvention.TraditionalList5 else DiamondPricingConvention.ExactBracket
+                val flSuffix = if (mappedFl) " (FL→IF ref)" else ""
                 return DiamondBracketLookupResult(
-                    matchedEntry = ifMatch,
-                    bracketLabel = "${ifMatch.minimumCarat.toPlainString()}–${ifMatch.maximumCarat.toPlainString()} ct",
-                    effectiveClarityUsed = "IF",
-                    usedFlToIfMapping = true,
-                    statusNote = "FL mapped explicitly to IF reference (${ifMatch.minimumCarat.toPlainString()}–${ifMatch.maximumCarat.toPlainString()} ct)",
+                    matchedEntry = exact,
+                    bracketLabel = label,
+                    effectiveClarityUsed = targetClarity,
+                    usedFlToIfMapping = mappedFl,
+                    statusNote = "Matched ${benchmarkShape.key} $label · $colorUp $targetClarity$flSuffix",
+                    convention = conv,
+                    isList10Fallback = false,
+                    actualWeightCt = weightCt,
                 )
             }
+
+            // Case B: 10.00 ct or more with List 10 enabled
+            if (enableList10 && weightCt >= TEN) {
+                if (list10Entry != null) {
+                    val label = formatBracketLabel(list10Entry)
+                    val flSuffix = if (mappedFl) " (FL→IF ref)" else ""
+                    return DiamondBracketLookupResult(
+                        matchedEntry = list10Entry,
+                        bracketLabel = label,
+                        effectiveClarityUsed = targetClarity,
+                        usedFlToIfMapping = mappedFl,
+                        statusNote = "List 10 reference ($label) applied to ${weightCt.toPlainString()} ct ${benchmarkShape.key} $colorUp $targetClarity$flSuffix",
+                        convention = DiamondPricingConvention.List10,
+                        isList10Fallback = false,
+                        actualWeightCt = weightCt,
+                    )
+                }
+                if (list5Entry != null) {
+                    val label = formatBracketLabel(list5Entry)
+                    val flSuffix = if (mappedFl) " (FL→IF ref)" else ""
+                    return DiamondBracketLookupResult(
+                        matchedEntry = list5Entry,
+                        bracketLabel = label,
+                        effectiveClarityUsed = targetClarity,
+                        usedFlToIfMapping = mappedFl,
+                        statusNote = "List 10 unavailable for ${benchmarkShape.key} $colorUp $targetClarity — fell back to Traditional List 5 ($label)$flSuffix",
+                        convention = DiamondPricingConvention.List10FallbackToList5,
+                        isList10Fallback = true,
+                        actualWeightCt = weightCt,
+                    )
+                }
+                return null
+            }
+
+            // Case C: >= 6.00 ct (Traditional List 5 default, or 6.00–9.99 ct when List 10 is ON)
+            if (list5Entry != null) {
+                val label = formatBracketLabel(list5Entry)
+                val flSuffix = if (mappedFl) " (FL→IF ref)" else ""
+                return DiamondBracketLookupResult(
+                    matchedEntry = list5Entry,
+                    bracketLabel = label,
+                    effectiveClarityUsed = targetClarity,
+                    usedFlToIfMapping = mappedFl,
+                    statusNote = "Traditional List 5 ($label) applied to ${weightCt.toPlainString()} ct ${benchmarkShape.key} $colorUp $targetClarity$flSuffix",
+                    convention = DiamondPricingConvention.TraditionalList5,
+                    isList10Fallback = false,
+                    actualWeightCt = weightCt,
+                )
+            }
+            return null
         }
+
+        // 1. Direct clarity match
+        resolveForClarity(clarityUp, mappedFl = false)?.let { return it }
+
+        // 2. Explicit optional FL -> IF mapping
+        if (clarityUp == "FL" && mapFlToIf) {
+            resolveForClarity("IF", mappedFl = true)?.let { return it }
+        }
+
         return DiamondBracketLookupResult(
             matchedEntry = null,
             bracketLabel = null,
             effectiveClarityUsed = clarityUp,
             usedFlToIfMapping = false,
-            statusNote = "No benchmark entry for ${benchmarkShape.key} ${weightCt.toPlainString()} ct $colorUp $clarityUp — Manual Pricing available.",
+            statusNote = "No applicable benchmark entry for ${benchmarkShape.key} ${weightCt.toPlainString()} ct $colorUp $clarityUp — Manual Pricing available.",
+            convention = DiamondPricingConvention.ManualFallback,
+            actualWeightCt = weightCt,
         )
+    }
+
+    private fun findList5Entry(specEntries: List<DiamondPriceEntry>): DiamondPriceEntry? =
+        specEntries.firstOrNull { e ->
+            e.minimumCarat.compareTo(FIVE) == 0 && e.maximumCarat < SIX
+        } ?: specEntries
+            .filter { e -> e.minimumCarat >= FIVE && e.minimumCarat < SIX }
+            .minByOrNull { it.minimumCarat }
+
+    /**
+     * Dynamically locates the 10-carat reference bracket without assuming any fixed upper boundary.
+     * Supports 10.00–10.99, 10.00–99.99, 10.00–100.00, etc.
+     */
+    private fun findList10Entry(specEntries: List<DiamondPriceEntry>, actualWeight: BigDecimal): DiamondPriceEntry? {
+        val tenPlus = specEntries.filter { it.minimumCarat >= TEN }
+        if (tenPlus.isEmpty()) return null
+        // If actual weight fits directly inside a specific >=10 bracket, use it; otherwise use the canonical 10.00 bracket
+        return tenPlus.firstOrNull { actualWeight >= it.minimumCarat && actualWeight <= it.maximumCarat }
+            ?: tenPlus.firstOrNull { it.minimumCarat.compareTo(TEN) == 0 }
+            ?: tenPlus.minByOrNull { it.minimumCarat }
+    }
+
+    fun formatBracketLabel(entry: DiamondPriceEntry): String =
+        "${entry.minimumCarat.toPlainString()}–${entry.maximumCarat.toPlainString()} ct"
+
+    fun inspectPriceListBrackets(
+        entries: List<DiamondPriceEntry>,
+        shape: DiamondBenchmarkShape,
+    ): DiamondListBracketSummary {
+        val filtered = entries.filter { it.benchmarkShape == shape }
+        val brackets = filtered
+            .map { it.minimumCarat to it.maximumCarat }
+            .distinct()
+            .sortedBy { it.first }
+        val list5 = brackets.firstOrNull { it.first.compareTo(FIVE) == 0 && it.second < SIX }
+            ?: brackets.firstOrNull { it.first >= FIVE && it.first < SIX }
+        val list10 = brackets.firstOrNull { it.first.compareTo(TEN) == 0 }
+            ?: brackets.firstOrNull { it.first >= TEN }
+        return DiamondListBracketSummary(
+            shape = shape,
+            totalRecords = filtered.size,
+            brackets = brackets,
+            hasList5 = list5 != null,
+            hasList10 = list10 != null,
+            list5Label = list5?.let { "${it.first.toPlainString()}–${it.second.toPlainString()} ct" },
+            list10Label = list10?.let { "${it.first.toPlainString()}–${it.second.toPlainString()} ct" },
+        )
+    }
+
+    /**
+     * Calculates selling price and profit from a configured Markup % against an explicit basis
+     * (Benchmark List Price, Adjusted Purchase $/ct, or Purchase Total).
+     * Never falsely combines markup % with discount %.
+     */
+    fun calculateMarkup(
+        weightCt: BigDecimal?,
+        markupPct: BigDecimal?,
+        basis: DiamondMarkupBasis,
+        benchmarkPerCt: BigDecimal?,
+        adjustedPurchasePerCt: BigDecimal?,
+        purchaseTotalOverride: BigDecimal? = null,
+    ): DiamondMarkupResult {
+        if (weightCt == null || weightCt <= BigDecimal.ZERO) {
+            return DiamondMarkupResult(false, "Enter a valid carat weight first.")
+        }
+        if (markupPct == null || markupPct < MIN_ADJUSTMENT) {
+            return DiamondMarkupResult(false, "Enter a valid markup percentage (>= -100%).")
+        }
+        val costTotal: BigDecimal = when (basis) {
+            DiamondMarkupBasis.BenchmarkList -> {
+                if (benchmarkPerCt == null || benchmarkPerCt <= BigDecimal.ZERO) {
+                    return DiamondMarkupResult(false, "Benchmark list price is unavailable for Benchmark markup basis.")
+                }
+                weightCt.multiply(benchmarkPerCt, MC)
+            }
+            DiamondMarkupBasis.AdjustedPerCt -> {
+                if (adjustedPurchasePerCt == null || adjustedPurchasePerCt <= BigDecimal.ZERO) {
+                    return DiamondMarkupResult(false, "Enter a positive adjusted purchase $/ct.")
+                }
+                weightCt.multiply(adjustedPurchasePerCt, MC)
+            }
+            DiamondMarkupBasis.PurchaseTotal -> {
+                val baseTotal = purchaseTotalOverride
+                    ?: adjustedPurchasePerCt?.multiply(weightCt, MC)
+                if (baseTotal == null || baseTotal <= BigDecimal.ZERO) {
+                    return DiamondMarkupResult(false, "Enter a positive purchase total.")
+                }
+                baseTotal
+            }
+        }
+        val factor = BigDecimal.ONE.add(markupPct.divide(HUNDRED, MC), MC)
+        val sellingTotal = costTotal.multiply(factor, MC).max(BigDecimal.ZERO)
+        val sellingPerCt = sellingTotal.divide(weightCt, MC)
+        val profit = sellingTotal.subtract(costTotal, MC)
+        val marginPct = if (sellingTotal > BigDecimal.ZERO) {
+            profit.divide(sellingTotal, MC).multiply(HUNDRED, MC)
+        } else {
+            BigDecimal.ZERO
+        }
+        val sellAdjVsBench = if (benchmarkPerCt != null && benchmarkPerCt > BigDecimal.ZERO) {
+            sellingPerCt.divide(benchmarkPerCt, MC).subtract(BigDecimal.ONE, MC).multiply(HUNDRED, MC)
+        } else {
+            null
+        }
+        return DiamondMarkupResult(
+            valid = true,
+            markupPct = markupPct,
+            basis = basis,
+            costBasisTotal = costTotal,
+            sellingPerCt = sellingPerCt,
+            sellingTotal = sellingTotal,
+            profitAmount = profit,
+            impliedMarginPct = marginPct,
+            sellingAdjVsBenchmarkPct = sellAdjVsBench,
+        )
+    }
+
+    /**
+     * Exact professional dealer Purchase / Selling / Expenses / Profit / Markup / Margin solver.
+     *
+     * Formulas:
+     *   Gross Profit = Selling Total − Purchase Total
+     *   Net Profit = Selling Total − Purchase Total − Additional Expenses
+     *   Gross Markup % = Gross Profit / Purchase Total × 100
+     *   Net Markup % = Net Profit / (Purchase Total + Additional Expenses) × 100
+     *   Gross Margin % = Gross Profit / Selling Total × 100
+     *   Net Margin % = Net Profit / Selling Total × 100
+     */
+    fun calculateTradeProfit(
+        weightCt: BigDecimal?,
+        benchmarkPerCt: BigDecimal?,
+        purchaseTotal: BigDecimal?,
+        sellingTotal: BigDecimal?,
+        additionalExpenses: BigDecimal? = BigDecimal.ZERO,
+    ): DiamondTradeProfitResult {
+        if (weightCt == null || weightCt <= BigDecimal.ZERO) {
+            return DiamondTradeProfitResult(false, "Enter a valid carat weight.")
+        }
+        if (purchaseTotal == null || purchaseTotal < BigDecimal.ZERO) {
+            return DiamondTradeProfitResult(false, "Enter a valid non-negative purchase price.")
+        }
+        if (sellingTotal == null || sellingTotal < BigDecimal.ZERO) {
+            return DiamondTradeProfitResult(false, "Enter a valid non-negative selling price.")
+        }
+        val expenses = (additionalExpenses ?: BigDecimal.ZERO).max(BigDecimal.ZERO)
+        val purchasePerCt = purchaseTotal.divide(weightCt, MC)
+        val sellingPerCt = sellingTotal.divide(weightCt, MC)
+        val totalCost = purchaseTotal.add(expenses, MC)
+        val grossProfit = sellingTotal.subtract(purchaseTotal, MC)
+        val netProfit = sellingTotal.subtract(totalCost, MC)
+
+        val grossMarkupPct = if (purchaseTotal > BigDecimal.ZERO) {
+            grossProfit.divide(purchaseTotal, MC).multiply(HUNDRED, MC)
+        } else null
+        val netMarkupPct = if (totalCost > BigDecimal.ZERO) {
+            netProfit.divide(totalCost, MC).multiply(HUNDRED, MC)
+        } else null
+        val grossMarginPct = if (sellingTotal > BigDecimal.ZERO) {
+            grossProfit.divide(sellingTotal, MC).multiply(HUNDRED, MC)
+        } else null
+        val netMarginPct = if (sellingTotal > BigDecimal.ZERO) {
+            netProfit.divide(sellingTotal, MC).multiply(HUNDRED, MC)
+        } else null
+
+        val hasBench = benchmarkPerCt != null && benchmarkPerCt > BigDecimal.ZERO
+        val buyAdj = if (hasBench) {
+            purchasePerCt.divide(benchmarkPerCt!!, MC).subtract(BigDecimal.ONE, MC).multiply(HUNDRED, MC)
+        } else null
+        val sellAdj = if (hasBench) {
+            sellingPerCt.divide(benchmarkPerCt!!, MC).subtract(BigDecimal.ONE, MC).multiply(HUNDRED, MC)
+        } else null
+
+        return DiamondTradeProfitResult(
+            valid = true,
+            purchasePerCt = purchasePerCt,
+            purchaseTotal = purchaseTotal,
+            sellingPerCt = sellingPerCt,
+            sellingTotal = sellingTotal,
+            additionalExpenses = expenses,
+            totalCostWithExpenses = totalCost,
+            grossProfit = grossProfit,
+            netProfit = netProfit,
+            grossMarkupPct = grossMarkupPct,
+            netMarkupPct = netMarkupPct,
+            grossMarginPct = grossMarginPct,
+            netMarginPct = netMarginPct,
+            purchaseAdjVsBenchmarkPct = buyAdj,
+            sellingAdjVsBenchmarkPct = sellAdj,
+        )
+    }
+
+    fun compareHistoricalBenchmark(
+        currentLookup: DiamondBracketLookupResult,
+        previousLookup: DiamondBracketLookupResult,
+    ): DiamondHistoricalComparison? {
+        val curr = currentLookup.matchedEntry ?: return null
+        val prev = previousLookup.matchedEntry ?: return null
+        val delta = curr.pricePerCarat.subtract(prev.pricePerCarat, MC)
+        val deltaPct = if (prev.pricePerCarat > BigDecimal.ZERO) {
+            delta.divide(prev.pricePerCarat, MC).multiply(HUNDRED, MC)
+        } else null
+        return DiamondHistoricalComparison(
+            previousPerCt = prev.pricePerCarat,
+            currentPerCt = curr.pricePerCarat,
+            deltaPerCt = delta,
+            deltaPct = deltaPct,
+            previousDate = prev.publicationDate,
+            currentDate = curr.publicationDate,
+            previousBracketLabel = previousLookup.bracketLabel ?: formatBracketLabel(prev),
+            currentBracketLabel = currentLookup.bracketLabel ?: formatBracketLabel(curr),
+        )
+    }
+
+    fun convertFromUsd(usdAmount: BigDecimal, ratePerUsd: BigDecimal?): BigDecimal? {
+        if (ratePerUsd == null || ratePerUsd <= BigDecimal.ZERO) return null
+        return usdAmount.multiply(ratePerUsd, MC)
     }
 
     /**
@@ -445,6 +962,8 @@ internal object DiamondPriceEngine {
         result: DiamondPriceCalculationResult,
         sourceLabel: String,
         publicationDate: String,
+        bracketLabel: String? = null,
+        convention: DiamondPricingConvention? = null,
     ): String {
         if (!result.valid) return "Incomplete calculation"
         val wStr = result.weightCt.setScale(2, RoundingMode.HALF_UP).toPlainString()
@@ -456,13 +975,15 @@ internal object DiamondPriceEngine {
                 "$wStr $colorGrade $clarityGrade ${shape.code}$adjStr | $pStr | $tStr"
             DiamondCopyFormat.DealerNotation ->
                 "${shape.label} ${result.weightCt.toPlainString()}ct $colorGrade/$clarityGrade" +
-                    (result.adjustmentPct?.let { " (${formatPercent(it, 2)} off ${benchmarkShape.key} ref)" } ?: " (Manual)") +
+                    (result.adjustmentPct?.let { " (${formatPercent(it, 2)} off ${benchmarkShape.key} ref${bracketLabel?.let { b -> " $b" }.orEmpty()})" } ?: " (Manual)") +
                     " -> $${formatCurrency(result.netPerCt, 2)}/ct | Total $${formatCurrency(result.netTotal, 2)}"
             DiamondCopyFormat.Detailed -> buildString {
                 appendLine("Diamond Price Calculation")
                 appendLine("Spec: ${result.weightCt.toPlainString()} ct ${shape.label} · Color $colorGrade · Clarity $clarityGrade")
                 if (result.hasReferenceBenchmark && result.benchmarkPerCt != null && result.benchmarkTotal != null) {
-                    appendLine("Reference ($sourceLabel · ${benchmarkShape.key} · Date: $publicationDate): $${formatCurrency(result.benchmarkPerCt, 2)}/ct (Total $${formatCurrency(result.benchmarkTotal, 2)})")
+                    val bracketPart = bracketLabel?.let { " · Ref Table: $it" }.orEmpty()
+                    val convPart = convention?.let { " · ${it.label}" }.orEmpty()
+                    appendLine("Reference ($sourceLabel · ${benchmarkShape.key}$bracketPart$convPart · Date: $publicationDate): $${formatCurrency(result.benchmarkPerCt, 2)}/ct (Total $${formatCurrency(result.benchmarkTotal, 2)})")
                     result.adjustmentPct?.let { appendLine("Adjustment: ${formatPercent(it, 2)}") }
                 } else {
                     appendLine("Source: Manual Pricing (no benchmark discount)")
@@ -476,7 +997,7 @@ internal object DiamondPriceEngine {
 internal object DiamondPriceListParser {
 
     /**
-     * Validates raw CSV text (e.g. authorized user CSV import or legacy CSV test fixture).
+     * Validates raw CSV text (e.g. authorized user CSV import or Rapaport CSV).
      * Rejects HTML login pages, auth errors, empty content, malformed/overlapping brackets,
      * duplicates, and negative prices. Detects shape from content (not filename alone) and
      * flags ambiguous 100× pricing units for explicit confirmation.
@@ -509,7 +1030,6 @@ internal object DiamondPriceListParser {
         val warnings = mutableListOf<String>()
         val errors = mutableListOf<String>()
 
-        // Detect optional header row
         val firstCols = splitCsvLine(lines.first(), delimiter)
         val hasHeader = firstCols.any {
             it.lowercase(Locale.US) in setOf("shape", "clarity", "color", "low_size", "high_size", "caratprice", "price", "date")
@@ -517,7 +1037,6 @@ internal object DiamondPriceListParser {
         val dataLines = if (hasHeader) lines.drop(1) else lines
         if (dataLines.isEmpty()) return invalidPreview("CSV contains only a header row and zero price records.")
 
-        // Temporary raw rows before optional scale confirmation
         data class RawRow(
             val shape: DiamondBenchmarkShape,
             val clarity: String,
@@ -547,7 +1066,6 @@ internal object DiamondPriceListParser {
                     return@forEachIndexed
                 }
             }
-            // Support both (Shape, Clarity, Color, Low, High, Price, Date) and (Shape, Low, High, Color, Clarity, Price, Date)
             val col1IsDecimal = DiamondPriceEngine.parseDecimal(cols[1]) != null
             val clarity: String
             val color: String
@@ -601,7 +1119,6 @@ internal object DiamondPriceListParser {
             warnings += "File contains both Round and Pear rows; each shape is indexed separately."
         }
 
-        // Check overlapping weight brackets for identical (shape, color, clarity)
         val grouped = rows.groupBy { Triple(it.shape, it.color, it.clarity) }
         for ((grp, list) in grouped) {
             val sorted = list.sortedBy { it.minCt }
@@ -632,7 +1149,6 @@ internal object DiamondPriceListParser {
 
         val sortedPrices = rows.map { it.rawPrice }.sorted()
         val median = sortedPrices[sortedPrices.size / 2]
-        // 100× safety check: printed lists often express hundreds (median < 800), electronic lists full USD (median >= 800)
         val looksLikeHundreds = median < BigDecimal("800")
         val suggestedScale = if (looksLikeHundreds) PriceUnitScaleMode.PrintedHundreds else PriceUnitScaleMode.FullDollars
         val needsConfirm = explicitScale == null && looksLikeHundreds
@@ -677,10 +1193,25 @@ internal object DiamondPriceListParser {
     }
 
     /**
-     * Separate parser for Modern API JSON normalized list records (e.g.
-     * `{"shape":"Round","low_size":1.50,"high_size":1.99,"color":"F","clarity":"VS1","caratprice":"10000.0000","date":"..."}`).
-     * Pure Kotlin minimal JSON array/object parser so it runs cleanly in JVM unit tests without Android org.json stubs!
+     * Serializes validated pricing records to MineralAtlas-compatible normalized CSV
+     * (Full USD/ct units, preserving effective dates and round-trip compatibility).
      */
+    fun formatNormalizedCsv(entries: List<DiamondPriceEntry>): String = buildString {
+        appendLine("Shape,Clarity,Color,Low_Size,High_Size,CaratPrice,Date")
+        entries
+            .sortedWith(
+                compareBy<DiamondPriceEntry> { it.benchmarkShape.ordinal }
+                    .thenBy { it.minimumCarat }
+                    .thenBy { DiamondPriceEngine.COLOR_GRADES.indexOf(it.colorGrade).let { i -> if (i < 0) 99 else i } }
+                    .thenBy { DiamondPriceEngine.CLARITY_GRADES.indexOf(it.clarityGrade).let { i -> if (i < 0) 99 else i } },
+            )
+            .forEach { e ->
+                val shapeCode = if (e.benchmarkShape == DiamondBenchmarkShape.Round) "BR" else "PS"
+                val price = e.pricePerCarat.setScale(2, RoundingMode.HALF_UP).toPlainString()
+                appendLine("$shapeCode,${e.clarityGrade},${e.colorGrade},${e.minimumCarat.toPlainString()},${e.maximumCarat.toPlainString()},$price,${e.publicationDate}")
+            }
+    }
+
     private fun splitCsvLine(line: String, delimiter: Char): List<String> {
         val out = mutableListOf<String>()
         val cur = StringBuilder()
@@ -731,7 +1262,9 @@ internal object DiamondFictionalFixtures {
             BigDecimal("1.50") to BigDecimal("1.99") to BigDecimal("10000"),
             BigDecimal("2.00") to BigDecimal("2.99") to BigDecimal("14000"),
             BigDecimal("3.00") to BigDecimal("3.99") to BigDecimal("20000"),
+            BigDecimal("4.00") to BigDecimal("4.99") to BigDecimal("26000"),
             BigDecimal("5.00") to BigDecimal("5.99") to BigDecimal("32000"),
+            BigDecimal("10.00") to BigDecimal("10.99") to BigDecimal("48000"),
         )
         val colors = listOf("D" to 1.25, "E" to 1.12, "F" to 1.00, "G" to 0.90, "H" to 0.80, "I" to 0.70, "J" to 0.60)
         val clarities = listOf("IF" to 1.30, "VVS1" to 1.20, "VVS2" to 1.10, "VS1" to 1.00, "VS2" to 0.90, "SI1" to 0.75, "SI2" to 0.60, "I1" to 0.40)
@@ -743,7 +1276,6 @@ internal object DiamondFictionalFixtures {
                 for ((col, cMult) in colors) {
                     for ((clar, clMult) in clarities) {
                         val raw = basePrice.multiply(BigDecimal.valueOf(shapeMult * cMult * clMult), DiamondPriceEngine.MC)
-                        // Round synthetic demo prices cleanly to nearest $100; 1.50–1.99 F VS1 Round = exact $10,000!
                         val rounded100 = raw.divide(BigDecimal("100"), 0, RoundingMode.HALF_UP).multiply(BigDecimal("100"))
                         out += DiamondPriceEntry(
                             priceListId = "fixture_${shape.key.lowercase(Locale.US)}",

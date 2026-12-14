@@ -437,4 +437,85 @@ class V100ReleaseFeaturesTest {
         assertTrue(copyRes.contains("1.50 ct"))
         assertTrue(DiamondPriceEngine.REQUIRED_PROVIDER_DISCLOSURE.contains("not affiliated"))
     }
+
+    @Test
+    fun v110TraditionalList5AndOptionalList10PricingConventionsWorkAcrossAllWeights() {
+        val demoRows = DiamondFictionalFixtures.buildFixtureEntries()
+        // 1. Default (enableList10 = false): ALL weights >= 6.00 ct use 5.00–5.99 ct (List 5) while using ACTUAL weight for total!
+        for (w in listOf("5.50", "5.99", "6.00", "6.50", "8.00", "9.99", "10.00", "15.00", "25.00", "50.00", "100.00")) {
+            val lk = DiamondPriceEngine.lookupBenchmark(
+                entries = demoRows,
+                benchmarkShape = DiamondBenchmarkShape.Round,
+                weightCt = bd(w),
+                colorGrade = "F",
+                clarityGrade = "VVS1",
+                enableList10 = false,
+            )
+            assertNotNull("List 5 must resolve for $w ct", lk.matchedEntry)
+            assertEquals("5.00–5.99 ct", lk.bracketLabel)
+            assertEquals(DiamondPricingConvention.TraditionalList5, lk.convention)
+            assertFalse(lk.isList10Fallback)
+            val calc = DiamondPriceEngine.calculateFromAdjustment(bd(w), lk.matchedEntry!!.pricePerCarat, bd("0"))
+            assertTrue(calc.valid)
+            assertEquals(0, bd(w).multiply(lk.matchedEntry!!.pricePerCarat).compareTo(calc.netTotal))
+        }
+
+        // 2. List 10 ON: 6.00–9.99 uses List 5; >= 10.00 uses List 10!
+        val lk8 = DiamondPriceEngine.lookupBenchmark(demoRows, DiamondBenchmarkShape.Round, bd("8.00"), "F", "VVS1", enableList10 = true)
+        assertEquals("5.00–5.99 ct", lk8.bracketLabel)
+        assertEquals(DiamondPricingConvention.TraditionalList5, lk8.convention)
+
+        for (w in listOf("10.00", "10.50", "15.00", "50.00", "100.00")) {
+            val lk10 = DiamondPriceEngine.lookupBenchmark(demoRows, DiamondBenchmarkShape.Round, bd(w), "F", "VVS1", enableList10 = true)
+            assertNotNull("List 10 must resolve for $w ct", lk10.matchedEntry)
+            assertEquals("10.00–10.99 ct", lk10.bracketLabel)
+            assertEquals(DiamondPricingConvention.List10, lk10.convention)
+            assertFalse(lk10.isList10Fallback)
+        }
+
+        // 3. List 10 ON when List 10 unavailable for that spec -> transparent fallback to List 5!
+        val noList10Rows = demoRows.filter { it.minimumCarat < bd("10.00") }
+        val fallback = DiamondPriceEngine.lookupBenchmark(noList10Rows, DiamondBenchmarkShape.Pear, bd("12.50"), "F", "VS1", enableList10 = true)
+        assertNotNull(fallback.matchedEntry)
+        assertEquals("5.00–5.99 ct", fallback.bracketLabel)
+        assertEquals(DiamondPricingConvention.List10FallbackToList5, fallback.convention)
+        assertTrue(fallback.isList10Fallback)
+
+        // 4. Markup vs Margin & Trading Profit math
+        val markup = DiamondPriceEngine.calculateMarkup(
+            weightCt = bd("2.00"),
+            markupPct = bd("25"),
+            basis = DiamondMarkupBasis.AdjustedPerCt,
+            benchmarkPerCt = bd("10000"),
+            adjustedPurchasePerCt = bd("8000"),
+        )
+        assertTrue(markup.valid)
+        assertEquals(0, bd("10000.00").compareTo(markup.sellingPerCt))
+        assertEquals(0, bd("20000.00").compareTo(markup.sellingTotal))
+        assertEquals(0, bd("20.00").compareTo(markup.impliedMarginPct)) // 25% markup == 20% margin!
+
+        val profit = DiamondPriceEngine.calculateTradeProfit(
+            weightCt = bd("2.00"),
+            benchmarkPerCt = bd("10000"),
+            purchaseTotal = bd("15000"),
+            sellingTotal = bd("20000"),
+            additionalExpenses = bd("1000"),
+        )
+        assertTrue(profit.valid)
+        assertEquals(0, bd("5000.00").compareTo(profit.grossProfit))
+        assertEquals(0, bd("4000.00").compareTo(profit.netProfit))
+        assertEquals(0, bd("25.00").compareTo(profit.grossMarginPct!!))
+        assertEquals(0, bd("20.00").compareTo(profit.netMarginPct!!))
+        assertEquals(0, bd("25.00").compareTo(profit.netMarkupPct!!)) // 4000 / 16000 = 25%
+
+        // 5. Normalized CSV round-trip & carousel steps
+        val csvOut = DiamondPriceListParser.formatNormalizedCsv(demoRows.take(5))
+        val reParsed = DiamondPriceListParser.inspectAndParseCsv(csvOut, "rt", "Custom", "2026-12-14", PriceUnitScaleMode.FullDollars)
+        assertTrue(reParsed.valid)
+        assertEquals(5, reParsed.recordCount)
+        assertEquals(200, DiamondPriceEngine.buildCarouselSteps(DiamondAdjustmentPrecision.OnePercent).size)
+        assertEquals(399, DiamondPriceEngine.buildCarouselSteps(DiamondAdjustmentPrecision.HalfPercent).size)
+        assertFalse(DiamondCalculatorSettings().enableList10)
+        assertEquals(DiamondAdjustmentControlType.Carousel, DiamondCalculatorSettings().adjustmentControlType)
+    }
 }
