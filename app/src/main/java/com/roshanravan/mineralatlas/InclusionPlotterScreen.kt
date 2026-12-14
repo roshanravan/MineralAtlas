@@ -54,10 +54,9 @@ import kotlin.math.roundToInt
 
 private enum class PlotToolMode(val label: String) {
     PlaceSymbol("Place"),
-    SelectEdit("Select/Move"),
+    SelectEdit("Select/Edit"),
     Freehand("Freehand"),
-    Line("Line"),
-    Curve("Curve"),
+    ManualDraw("Manual Draw"),
     PanZoom("Pan/Zoom"),
 }
 
@@ -126,6 +125,14 @@ internal fun InclusionPlotterScreen(
     }
     var history by remember { mutableStateOf(PlotUndoRedoHistory()) }
     var selectedSymbolId by remember { mutableStateOf<String?>(null) }
+    var selectedStrokeId by remember { mutableStateOf<String?>(null) }
+    var multiSelectMode by rememberSaveable { mutableStateOf(false) }
+    var multiSelectedSymbolIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var multiSelectedStrokeIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var manualShapeKind by rememberSaveable { mutableStateOf(PlotStrokeKind.Line) }
+    var drawDashed by rememberSaveable { mutableStateOf(false) }
+    var pendingTextDraft by rememberSaveable { mutableStateOf("Note") }
+    var showLegendDialog by remember { mutableStateOf(false) }
 
     fun resolveDefaultForMode(targetMode: PlotterMode): PlotTemplateSelection =
         InclusionPlotterStore.loadPersonalDefault(context, targetMode)
@@ -154,6 +161,9 @@ internal fun InclusionPlotterScreen(
             currentPlotId = "plot_${System.currentTimeMillis()}"
             history = PlotUndoRedoHistory()
             selectedSymbolId = null
+            selectedStrokeId = null
+            multiSelectedSymbolIds = emptySet()
+            multiSelectedStrokeIds = emptySet()
         }
     }
 
@@ -313,6 +323,81 @@ internal fun InclusionPlotterScreen(
 
     val activeSnapshot = history.current
     val selectedSymbol = activeSnapshot.symbols.firstOrNull { it.id == selectedSymbolId }
+    val selectedStroke = activeSnapshot.strokes.firstOrNull { it.id == selectedStrokeId }
+    val activeGroupId: String? = selectedSymbol?.groupId ?: selectedStroke?.groupId
+
+    fun clearSelection() {
+        selectedSymbolId = null
+        selectedStrokeId = null
+        multiSelectedSymbolIds = emptySet()
+        multiSelectedStrokeIds = emptySet()
+    }
+
+    fun selectObjectAt(side: PlotViewSide, nx: Float, ny: Float) {
+        activeView = side
+        val hitSym = InclusionPlotterEngine.hitTestSymbol(activeSnapshot.symbols, side, nx, ny)
+        val hitStroke = if (hitSym == null) InclusionPlotterEngine.hitTestStroke(activeSnapshot.strokes, side, nx, ny) else null
+        if (multiSelectMode) {
+            when {
+                hitSym != null -> {
+                    multiSelectedSymbolIds = if (hitSym.id in multiSelectedSymbolIds) multiSelectedSymbolIds - hitSym.id else multiSelectedSymbolIds + hitSym.id
+                    selectedSymbolId = hitSym.id
+                    selectedStrokeId = null
+                }
+                hitStroke != null -> {
+                    multiSelectedStrokeIds = if (hitStroke.id in multiSelectedStrokeIds) multiSelectedStrokeIds - hitStroke.id else multiSelectedStrokeIds + hitStroke.id
+                    selectedStrokeId = hitStroke.id
+                    selectedSymbolId = null
+                }
+            }
+        } else {
+            selectedSymbolId = hitSym?.id
+            selectedStrokeId = hitStroke?.id
+            multiSelectedSymbolIds = emptySet()
+            multiSelectedStrokeIds = emptySet()
+        }
+    }
+
+    fun commitDragObject(symId: String?, strokeId: String?, dx: Float, dy: Float) {
+        if (kotlin.math.abs(dx) < 1e-4f && kotlin.math.abs(dy) < 1e-4f) return
+        val gId = symId?.let { id -> activeSnapshot.symbols.firstOrNull { it.id == id }?.groupId }
+            ?: strokeId?.let { id -> activeSnapshot.strokes.firstOrNull { it.id == id }?.groupId }
+        val next = when {
+            gId != null -> InclusionPlotterEngine.moveGroup(activeSnapshot, gId, dx, dy)
+            symId != null -> activeSnapshot.copy(
+                symbols = activeSnapshot.symbols.map { s ->
+                    if (s.id == symId) s.copy(normX = (s.normX + dx).coerceIn(0.02f, 0.98f), normY = (s.normY + dy).coerceIn(0.02f, 0.98f))
+                    else s
+                }
+            )
+            strokeId != null -> activeSnapshot.copy(
+                strokes = activeSnapshot.strokes.map { st ->
+                    if (st.id == strokeId) InclusionPlotterEngine.moveStroke(st, dx, dy) else st
+                }
+            )
+            else -> activeSnapshot
+        }
+        history = history.commit(next)
+    }
+
+    fun addManualObject(side: PlotViewSide, kind: PlotStrokeKind, pts: List<NormPoint>) {
+        if (pts.isEmpty()) return
+        activeView = side
+        val st = UnifiedPlotStroke(
+            id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
+            view = side,
+            kind = kind,
+            colorRole = drawColorRole,
+            strokeWidthNorm = drawStrokeWidth,
+            points = pts,
+            dashed = drawDashed || kind == PlotStrokeKind.DashedLine,
+            label = if (kind == PlotStrokeKind.TextNote) pendingTextDraft.ifBlank { "Note" } else "",
+        )
+        history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
+        selectedStrokeId = st.id
+        selectedSymbolId = null
+        statusMessage = null
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -369,21 +454,21 @@ internal fun InclusionPlotterScreen(
                 onViewChange = {
                     dualViewMode = false
                     activeView = it
-                    selectedSymbolId = null
+                    clearSelection()
                 },
                 onEnableDualView = {
                     dualViewMode = true
-                    selectedSymbolId = null
+                    clearSelection()
                 },
                 onToolModeChange = { toolMode = it },
                 onToggleGrid = { showGrid = !showGrid },
                 onUndo = {
                     history = history.undo()
-                    selectedSymbolId = null
+                    clearSelection()
                 },
                 onRedo = {
                     history = history.redo()
-                    selectedSymbolId = null
+                    clearSelection()
                 },
                 onZoomIn = { zoom = (zoom * 1.25f).coerceAtMost(4.5f) },
                 onZoomOut = {
@@ -398,17 +483,18 @@ internal fun InclusionPlotterScreen(
                             strokes = activeSnapshot.strokes.filterNot { it.view == activeView },
                         )
                     )
-                    selectedSymbolId = null
+                    clearSelection()
                     statusMessage = "Cleared ${activeView.label} view."
                 },
                 onNewBlank = {
                     currentPlotId = "plot_${System.currentTimeMillis()}"
                     history = PlotUndoRedoHistory()
-                    selectedSymbolId = null
+                    clearSelection()
                     zoom = 1f
                     pan = Offset.Zero
                     statusMessage = "Started new blank inclusion plot."
                 },
+                onOpenLegend = { showLegendDialog = true },
             )
         }
 
@@ -441,9 +527,15 @@ internal fun InclusionPlotterScreen(
                                 symbols = activeSnapshot.symbols.filter { it.view == side },
                                 strokes = activeSnapshot.strokes.filter { it.view == side },
                                 selectedSymbolId = selectedSymbolId,
+                                selectedStrokeId = selectedStrokeId,
+                                multiSelectedSymbolIds = multiSelectedSymbolIds,
+                                multiSelectedStrokeIds = multiSelectedStrokeIds,
+                                activeGroupId = activeGroupId,
                                 toolMode = toolMode,
+                                manualShapeKind = manualShapeKind,
                                 drawColorRole = drawColorRole,
                                 drawStrokeWidth = drawStrokeWidth,
+                                drawDashed = drawDashed,
                                 showGrid = showGrid,
                                 zoom = zoom,
                                 pan = pan,
@@ -465,34 +557,12 @@ internal fun InclusionPlotterScreen(
                                     )
                                     history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + newSym))
                                     selectedSymbolId = newSym.id
+                                    selectedStrokeId = null
                                     statusMessage = null
                                 },
-                                onSelectSymbol = { id ->
-                                    activeView = side
-                                    selectedSymbolId = id
-                                },
-                                onMoveSelectedSymbol = { symId, nx, ny ->
-                                    val updated = activeSnapshot.symbols.map { s ->
-                                        if (s.id == symId) s.copy(normX = nx.coerceIn(0.03f, 0.97f), normY = ny.coerceIn(0.03f, 0.97f))
-                                        else s
-                                    }
-                                    history = history.commit(activeSnapshot.copy(symbols = updated))
-                                },
-                                onAddStroke = { kind, pts ->
-                                    if (pts.size >= 2) {
-                                        activeView = side
-                                        val st = UnifiedPlotStroke(
-                                            id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
-                                            view = side,
-                                            kind = kind,
-                                            colorRole = drawColorRole,
-                                            strokeWidthNorm = drawStrokeWidth,
-                                            points = pts,
-                                        )
-                                        history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
-                                        statusMessage = null
-                                    }
-                                },
+                                onTapSelect = { nx, ny -> selectObjectAt(side, nx, ny) },
+                                onCommitDrag = { symId, strokeId, dx, dy -> commitDragObject(symId, strokeId, dx, dy) },
+                                onAddStroke = { kind, pts -> addManualObject(side, kind, pts) },
                             )
                         }
                     }
@@ -507,9 +577,15 @@ internal fun InclusionPlotterScreen(
                     symbols = activeSnapshot.symbols.filter { it.view == activeView },
                     strokes = activeSnapshot.strokes.filter { it.view == activeView },
                     selectedSymbolId = selectedSymbolId,
+                    selectedStrokeId = selectedStrokeId,
+                    multiSelectedSymbolIds = multiSelectedSymbolIds,
+                    multiSelectedStrokeIds = multiSelectedStrokeIds,
+                    activeGroupId = activeGroupId,
                     toolMode = toolMode,
+                    manualShapeKind = manualShapeKind,
                     drawColorRole = drawColorRole,
                     drawStrokeWidth = drawStrokeWidth,
+                    drawDashed = drawDashed,
                     showGrid = showGrid,
                     zoom = zoom,
                     pan = pan,
@@ -530,35 +606,87 @@ internal fun InclusionPlotterScreen(
                         )
                         history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + newSym))
                         selectedSymbolId = newSym.id
+                        selectedStrokeId = null
                         statusMessage = null
                     },
-                    onSelectSymbol = { id -> selectedSymbolId = id },
-                    onMoveSelectedSymbol = { symId, nx, ny ->
-                        val updated = activeSnapshot.symbols.map { s ->
-                            if (s.id == symId) s.copy(normX = nx.coerceIn(0.03f, 0.97f), normY = ny.coerceIn(0.03f, 0.97f))
-                            else s
-                        }
-                        history = history.commit(activeSnapshot.copy(symbols = updated))
-                    },
-                    onAddStroke = { kind, pts ->
-                        if (pts.size >= 2) {
-                            val st = UnifiedPlotStroke(
-                                id = "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}",
-                                view = activeView,
-                                kind = kind,
-                                colorRole = drawColorRole,
-                                strokeWidthNorm = drawStrokeWidth,
-                                points = pts,
-                            )
-                            history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + st))
-                            statusMessage = null
-                        }
-                    },
+                    onTapSelect = { nx, ny -> selectObjectAt(activeView, nx, ny) },
+                    onCommitDrag = { symId, strokeId, dx, dy -> commitDragObject(symId, strokeId, dx, dy) },
+                    onAddStroke = { kind, pts -> addManualObject(activeView, kind, pts) },
                 )
             }
         }
 
-        // 4. Selected Symbol Live Inspector (Resize, Rotate, Note, Delete)
+        // 4A. Multi-Select & Multicolored Grouping Bar (when in Select/Edit mode)
+        if (toolMode == PlotToolMode.SelectEdit) {
+            item {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                            FilterChip(
+                                selected = multiSelectMode,
+                                onClick = {
+                                    multiSelectMode = !multiSelectMode
+                                    if (!multiSelectMode) {
+                                        multiSelectedSymbolIds = emptySet()
+                                        multiSelectedStrokeIds = emptySet()
+                                    }
+                                },
+                                label = { NoWrapLabel(if (multiSelectMode) "Multi-Select ON" else "Multi-Select (Group)") },
+                            )
+                            val totalMulti = multiSelectedSymbolIds.size + multiSelectedStrokeIds.size
+                            if (totalMulti >= 2) {
+                                FilledTonalButton(onClick = {
+                                    val gid = "grp_${System.currentTimeMillis()}"
+                                    history = history.commit(
+                                        InclusionPlotterEngine.groupItems(activeSnapshot, multiSelectedSymbolIds, multiSelectedStrokeIds, gid)
+                                    )
+                                    multiSelectMode = false
+                                    multiSelectedSymbolIds = emptySet()
+                                    multiSelectedStrokeIds = emptySet()
+                                    statusMessage = "Grouped $totalMulti items into one multicolored characteristic."
+                                }) { NoWrapLabel("Group ($totalMulti)") }
+                            }
+                            if (activeGroupId != null) {
+                                OutlinedButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.rotateGroup(activeSnapshot, activeGroupId, -15f))
+                                }) { NoWrapLabel("Grp -15°") }
+                                OutlinedButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.rotateGroup(activeSnapshot, activeGroupId, 15f))
+                                }) { NoWrapLabel("Grp +15°") }
+                                OutlinedButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.scaleGroup(activeSnapshot, activeGroupId, 1.15f))
+                                }) { NoWrapLabel("Grp +") }
+                                OutlinedButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.scaleGroup(activeSnapshot, activeGroupId, 0.87f))
+                                }) { NoWrapLabel("Grp −") }
+                                OutlinedButton(onClick = {
+                                    val ng = "grp_${System.currentTimeMillis()}"
+                                    history = history.commit(InclusionPlotterEngine.duplicateGroup(activeSnapshot, activeGroupId, ng, "dup_${System.currentTimeMillis()}"))
+                                    statusMessage = "Duplicated grouped characteristic."
+                                }) { NoWrapLabel("Dup Group") }
+                                OutlinedButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.ungroupItems(activeSnapshot, activeGroupId))
+                                    statusMessage = "Ungrouped items (individual colors preserved)."
+                                }) { NoWrapLabel("Ungroup") }
+                                TextButton(onClick = {
+                                    history = history.commit(InclusionPlotterEngine.deleteGroup(activeSnapshot, activeGroupId))
+                                    clearSelection()
+                                }) { Text("Delete Group", color = MaterialTheme.colorScheme.error) }
+                            }
+                        }
+                        if (multiSelectMode) {
+                            Text(
+                                "Tap 2+ symbols or red/green strokes to group them into one multicolored characteristic.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // 4B. Selected Standard Symbol Live Inspector (Resize, Rotate, Duplicate, Z-order, Note, Delete)
         if (selectedSymbol != null) {
             item {
                 SelectedSymbolInspectorCard(
@@ -569,6 +697,17 @@ internal fun InclusionPlotterScreen(
                                 symbols = activeSnapshot.symbols.map { if (it.id == updatedSym.id) updatedSym else it }
                             )
                         )
+                    },
+                    onDuplicate = {
+                        val dup = InclusionPlotterEngine.duplicateSymbol(selectedSymbol, "s_${System.currentTimeMillis()}_${activeSnapshot.symbols.size}")
+                        history = history.commit(activeSnapshot.copy(symbols = activeSnapshot.symbols + dup))
+                        selectedSymbolId = dup.id
+                    },
+                    onBringForward = {
+                        history = history.commit(activeSnapshot.copy(symbols = InclusionPlotterEngine.reorderSymbol(activeSnapshot.symbols, selectedSymbol.id, true)))
+                    },
+                    onSendBackward = {
+                        history = history.commit(activeSnapshot.copy(symbols = InclusionPlotterEngine.reorderSymbol(activeSnapshot.symbols, selectedSymbol.id, false)))
                     },
                     onDelete = {
                         history = history.commit(
@@ -581,26 +720,117 @@ internal fun InclusionPlotterScreen(
             }
         }
 
-        // Drawing ink controls when Freehand / Line / Curve is active
-        if (toolMode in setOf(PlotToolMode.Freehand, PlotToolMode.Line, PlotToolMode.Curve)) {
+        // 4C. Selected Freehand / Manual Drawing Inspector (Color, Width, Rotate, Resize, Duplicate, Z-order, Delete)
+        if (selectedStroke != null) {
+            item {
+                SelectedStrokeInspectorCard(
+                    stroke = selectedStroke,
+                    onUpdate = { updatedSt ->
+                        history = history.commit(
+                            activeSnapshot.copy(
+                                strokes = activeSnapshot.strokes.map { if (it.id == updatedSt.id) updatedSt else it }
+                            )
+                        )
+                    },
+                    onDuplicate = {
+                        val dup = InclusionPlotterEngine.duplicateStroke(selectedStroke, "st_${System.currentTimeMillis()}_${activeSnapshot.strokes.size}")
+                        history = history.commit(activeSnapshot.copy(strokes = activeSnapshot.strokes + dup))
+                        selectedStrokeId = dup.id
+                    },
+                    onBringForward = {
+                        history = history.commit(activeSnapshot.copy(strokes = InclusionPlotterEngine.reorderStroke(activeSnapshot.strokes, selectedStroke.id, true)))
+                    },
+                    onSendBackward = {
+                        history = history.commit(activeSnapshot.copy(strokes = InclusionPlotterEngine.reorderStroke(activeSnapshot.strokes, selectedStroke.id, false)))
+                    },
+                    onDelete = {
+                        history = history.commit(
+                            activeSnapshot.copy(strokes = activeSnapshot.strokes.filterNot { it.id == selectedStroke.id })
+                        )
+                        selectedStrokeId = null
+                    },
+                    onDeselect = { selectedStrokeId = null },
+                )
+            }
+        }
+
+        // Drawing ink & shape controls when Freehand or Manual Draw is active
+        if (toolMode == PlotToolMode.Freehand || toolMode == PlotToolMode.ManualDraw) {
             item {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("${toolMode.label} Drawing Settings", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf(PlotSymbolColorRole.Red, PlotSymbolColorRole.Green, PlotSymbolColorRole.Blue).forEach { role ->
+                        Text(
+                            if (toolMode == PlotToolMode.Freehand) "Freehand Ink Settings" else "Manual Drawing Tools & Ink",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        if (toolMode == PlotToolMode.ManualDraw) {
+                            ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                                listOf(
+                                    PlotStrokeKind.Line,
+                                    PlotStrokeKind.DashedLine,
+                                    PlotStrokeKind.Curve,
+                                    PlotStrokeKind.Circle,
+                                    PlotStrokeKind.Polygon,
+                                    PlotStrokeKind.ParallelLines,
+                                    PlotStrokeKind.HatchedArea,
+                                    PlotStrokeKind.Dot,
+                                    PlotStrokeKind.TextNote,
+                                ).forEach { sk ->
+                                    FilterChip(
+                                        selected = manualShapeKind == sk,
+                                        onClick = { manualShapeKind = sk },
+                                        label = { NoWrapLabel(sk.label) },
+                                    )
+                                }
+                            }
+                            if (manualShapeKind == PlotStrokeKind.TextNote) {
+                                OutlinedTextField(
+                                    value = pendingTextDraft,
+                                    onValueChange = { pendingTextDraft = it },
+                                    label = { Text("Text annotation (tap canvas to place)") },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                        Text("Scientific Plotting Color", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                            listOf(
+                                PlotSymbolColorRole.Red to "Red",
+                                PlotSymbolColorRole.Green to "Green",
+                                PlotSymbolColorRole.Black to "Black",
+                                PlotSymbolColorRole.Blue to "Blue",
+                            ).forEach { (role, shortLabel) ->
                                 FilterChip(
                                     selected = drawColorRole == role,
                                     onClick = { drawColorRole = role },
-                                    label = { Text(role.label, style = MaterialTheme.typography.labelSmall) },
+                                    leadingIcon = {
+                                        Box(
+                                            Modifier
+                                                .size(12.dp)
+                                                .background(roleToComposeColor(role), MaterialTheme.shapes.extraSmall)
+                                        )
+                                    },
+                                    label = { NoWrapLabel(shortLabel) },
                                 )
                             }
+                            FilterChip(
+                                selected = drawDashed,
+                                onClick = { drawDashed = !drawDashed },
+                                label = { NoWrapLabel(if (drawDashed) "Dashed ON" else "Solid") },
+                            )
                         }
                         Text("Stroke Width: ${(drawStrokeWidth * 1000).roundToInt()}‰", style = MaterialTheme.typography.labelSmall)
                         Slider(
                             value = drawStrokeWidth,
                             onValueChange = { drawStrokeWidth = it },
                             valueRange = 0.003f..0.018f,
+                        )
+                        Text(
+                            "Tip: Completed strokes are editable vector objects — switch to Select/Edit to move, rotate, resize, recolor, or group Red+Green paths.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -652,12 +882,20 @@ internal fun InclusionPlotterScreen(
                         defaultScale = defaultScale,
                         defaultRotation = defaultRotation,
                         plottedSymbols = activeSnapshot.symbols,
+                        plottedStrokes = activeSnapshot.strokes,
+                        nonPlottedSelected = metadata.nonPlottedCharacteristics,
                         onSelectSymbolDef = { id ->
                             activeSymbolDefId = id
                             if (toolMode != PlotToolMode.PlaceSymbol) toolMode = PlotToolMode.PlaceSymbol
                         },
                         onScaleChange = { defaultScale = it },
                         onRotationChange = { defaultRotation = it },
+                        onToggleNonPlotted = { name ->
+                            val cur = metadata.nonPlottedCharacteristics
+                            val next = if (name in cur) cur - name else cur + name
+                            metadata = metadata.copy(nonPlottedCharacteristics = next)
+                        },
+                        onOpenLegendDialog = { showLegendDialog = true },
                     )
                 }
             }
@@ -890,6 +1128,10 @@ internal fun InclusionPlotterScreen(
             onDismiss = { compareTargetPlot = null },
         )
     }
+
+    if (showLegendDialog) {
+        PlottingLegendReferenceDialog(onDismiss = { showLegendDialog = false })
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -1000,6 +1242,7 @@ private fun PlotterToolbarCard(
     onFit: () -> Unit,
     onClearView: () -> Unit,
     onNewBlank: () -> Unit,
+    onOpenLegend: () -> Unit,
 ) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1056,6 +1299,7 @@ private fun PlotterToolbarCard(
                 TextButton(onClick = onToggleGrid) { Text(if (showGrid) "Grid On" else "Grid Off") }
                 TextButton(onClick = onClearView) { Text("Clear View") }
                 TextButton(onClick = onNewBlank) { Text("New") }
+                TextButton(onClick = onOpenLegend) { Text("Legend Ref") }
             }
         }
     }
@@ -1070,28 +1314,40 @@ private fun PlotterInteractiveCanvas(
     symbols: List<UnifiedPlottedSymbol>,
     strokes: List<UnifiedPlotStroke>,
     selectedSymbolId: String?,
+    selectedStrokeId: String?,
+    multiSelectedSymbolIds: Set<String>,
+    multiSelectedStrokeIds: Set<String>,
+    activeGroupId: String?,
     toolMode: PlotToolMode,
+    manualShapeKind: PlotStrokeKind,
     drawColorRole: PlotSymbolColorRole,
     drawStrokeWidth: Float,
+    drawDashed: Boolean,
     showGrid: Boolean,
     zoom: Float,
     pan: Offset,
     isDark: Boolean,
     onTransform: (Float, Offset) -> Unit,
     onPlaceSymbol: (Float, Float) -> Unit,
-    onSelectSymbol: (String?) -> Unit,
-    onMoveSelectedSymbol: (String, Float, Float) -> Unit,
+    onTapSelect: (Float, Float) -> Unit,
+    onCommitDrag: (String?, String?, Float, Float) -> Unit,
     onAddStroke: (PlotStrokeKind, List<NormPoint>) -> Unit,
 ) {
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     var liveStrokePoints by remember { mutableStateOf<List<NormPoint>>(emptyList()) }
     var draggingSymbolId by remember { mutableStateOf<String?>(null) }
+    var draggingStrokeId by remember { mutableStateOf<String?>(null) }
+    var dragStartNorm by remember { mutableStateOf<NormPoint?>(null) }
+    var dragLiveDelta by remember { mutableStateOf(NormPoint(0f, 0f)) }
 
     val latestToolMode by rememberUpdatedState(toolMode)
+    val latestManualKind by rememberUpdatedState(manualShapeKind)
     val latestZoom by rememberUpdatedState(zoom)
     val latestPan by rememberUpdatedState(pan)
     val latestSymbols by rememberUpdatedState(symbols)
-    val latestSelectedId by rememberUpdatedState(selectedSymbolId)
+    val latestStrokes by rememberUpdatedState(strokes)
+    val latestSelectedSymId by rememberUpdatedState(selectedSymbolId)
+    val latestSelectedStrokeId by rememberUpdatedState(selectedStrokeId)
 
     fun screenToNorm(pos: Offset): NormPoint? {
         if (canvasSize.width <= 0 || canvasSize.height <= 0) return null
@@ -1099,7 +1355,6 @@ private fun PlotterInteractiveCanvas(
         val h = canvasSize.height.toFloat()
         val cx = w / 2f
         val cy = h / 2f
-        // Invert center-anchored zoom + pan
         val localX = (pos.x - cx - latestPan.x) / latestZoom + cx
         val localY = (pos.y - cy - latestPan.y) / latestZoom + cy
         val box = min(w, h) * 0.90f
@@ -1111,9 +1366,10 @@ private fun PlotterInteractiveCanvas(
         )
     }
 
-    val canvasBg = if (isDark) Color(0xFF10151D) else Color(0xFFFAFBFD)
-    val facetColor = if (isDark) Color(0xFF93C5FD) else Color(0xFF1E3A5F)
-    val gridColor = if (isDark) Color.White.copy(alpha = 0.09f) else Color.Black.copy(alpha = 0.08f)
+    // Neutral light-paper background preserves true scientific Red/Green/Black colors in BOTH themes!
+    val canvasBg = scientificPlotCanvasBg(isDark)
+    val facetColor = scientificPlotFacetColor()
+    val gridColor = Color.Black.copy(alpha = 0.08f)
 
     Surface(
         modifier = Modifier
@@ -1131,7 +1387,7 @@ private fun PlotterInteractiveCanvas(
                     .semantics {
                         contentDescription = "Interactive ${activeView.label} inclusion plotting canvas with ${symbols.size} plotted symbols and ${strokes.size} annotations."
                     }
-                    .pointerInput(activeView, toolMode) {
+                    .pointerInput(activeView, toolMode, manualShapeKind) {
                         if (toolMode == PlotToolMode.PanZoom) {
                             detectTransformGestures { _, panChange, zoomChange, _ ->
                                 val nextZoom = (latestZoom * zoomChange).coerceIn(0.8f, 4.5f)
@@ -1143,25 +1399,44 @@ private fun PlotterInteractiveCanvas(
                                 val pt = screenToNorm(offset) ?: return@detectTapGestures
                                 when (latestToolMode) {
                                     PlotToolMode.PlaceSymbol -> onPlaceSymbol(pt.x, pt.y)
-                                    PlotToolMode.SelectEdit -> {
-                                        val hit = InclusionPlotterEngine.hitTestSymbol(latestSymbols, activeView, pt.x, pt.y)
-                                        onSelectSymbol(hit?.id)
+                                    PlotToolMode.SelectEdit -> onTapSelect(pt.x, pt.y)
+                                    PlotToolMode.ManualDraw -> {
+                                        if (latestManualKind == PlotStrokeKind.Dot || latestManualKind == PlotStrokeKind.TextNote) {
+                                            onAddStroke(latestManualKind, listOf(pt))
+                                        }
                                     }
                                     else -> Unit
                                 }
                             }
                         }
                     }
-                    .pointerInput(activeView, toolMode) {
-                        if (toolMode in setOf(PlotToolMode.SelectEdit, PlotToolMode.Freehand, PlotToolMode.Line, PlotToolMode.Curve)) {
+                    .pointerInput(activeView, toolMode, manualShapeKind) {
+                        if (toolMode in setOf(PlotToolMode.SelectEdit, PlotToolMode.Freehand, PlotToolMode.ManualDraw)) {
                             detectDragGestures(
                                 onDragStart = { start ->
                                     val pt = screenToNorm(start) ?: return@detectDragGestures
                                     if (latestToolMode == PlotToolMode.SelectEdit) {
-                                        val hit = InclusionPlotterEngine.hitTestSymbol(latestSymbols, activeView, pt.x, pt.y)
-                                        draggingSymbolId = hit?.id ?: latestSelectedId
-                                        if (hit != null) onSelectSymbol(hit.id)
-                                    } else {
+                                        val hitSym = InclusionPlotterEngine.hitTestSymbol(latestSymbols, activeView, pt.x, pt.y)
+                                        val hitStroke = if (hitSym == null) {
+                                            InclusionPlotterEngine.hitTestStroke(latestStrokes, activeView, pt.x, pt.y)
+                                        } else null
+                                        if (hitSym != null) {
+                                            draggingSymbolId = hitSym.id
+                                            draggingStrokeId = null
+                                            onTapSelect(pt.x, pt.y)
+                                        } else if (hitStroke != null) {
+                                            draggingSymbolId = null
+                                            draggingStrokeId = hitStroke.id
+                                            onTapSelect(pt.x, pt.y)
+                                        } else {
+                                            draggingSymbolId = latestSelectedSymId
+                                            draggingStrokeId = latestSelectedStrokeId
+                                        }
+                                        dragStartNorm = pt
+                                        dragLiveDelta = NormPoint(0f, 0f)
+                                    } else if (latestToolMode == PlotToolMode.Freehand ||
+                                        (latestToolMode == PlotToolMode.ManualDraw && latestManualKind !in setOf(PlotStrokeKind.Dot, PlotStrokeKind.TextNote))
+                                    ) {
                                         liveStrokePoints = listOf(pt)
                                     }
                                 },
@@ -1169,33 +1444,49 @@ private fun PlotterInteractiveCanvas(
                                     change.consume()
                                     val pt = screenToNorm(change.position) ?: return@detectDragGestures
                                     if (latestToolMode == PlotToolMode.SelectEdit) {
-                                        val id = draggingSymbolId
-                                        if (id != null) {
-                                            onMoveSelectedSymbol(id, pt.x, pt.y)
+                                        val origin = dragStartNorm ?: return@detectDragGestures
+                                        if (draggingSymbolId != null || draggingStrokeId != null) {
+                                            dragLiveDelta = NormPoint(pt.x - origin.x, pt.y - origin.y)
                                         }
                                     } else {
-                                        liveStrokePoints = if (latestToolMode == PlotToolMode.Line && liveStrokePoints.isNotEmpty()) {
+                                        val kind = if (latestToolMode == PlotToolMode.Freehand) PlotStrokeKind.Freehand else latestManualKind
+                                        liveStrokePoints = if (kind in setOf(
+                                                PlotStrokeKind.Line,
+                                                PlotStrokeKind.DashedLine,
+                                                PlotStrokeKind.Circle,
+                                                PlotStrokeKind.ParallelLines,
+                                                PlotStrokeKind.HatchedArea,
+                                            ) && liveStrokePoints.isNotEmpty()
+                                        ) {
                                             listOf(liveStrokePoints.first(), pt)
                                         } else {
-                                            (liveStrokePoints + pt).takeLast(140)
+                                            (liveStrokePoints + pt).takeLast(240)
                                         }
                                     }
                                 },
                                 onDragEnd = {
-                                    if (latestToolMode != PlotToolMode.SelectEdit && liveStrokePoints.size >= 2) {
-                                        val kind = when (latestToolMode) {
-                                            PlotToolMode.Line -> PlotStrokeKind.Line
-                                            PlotToolMode.Curve -> PlotStrokeKind.Curve
-                                            else -> PlotStrokeKind.Freehand
+                                    if (latestToolMode == PlotToolMode.SelectEdit) {
+                                        if (draggingSymbolId != null || draggingStrokeId != null) {
+                                            onCommitDrag(draggingSymbolId, draggingStrokeId, dragLiveDelta.x, dragLiveDelta.y)
                                         }
+                                        dragLiveDelta = NormPoint(0f, 0f)
+                                        dragStartNorm = null
+                                        draggingSymbolId = null
+                                        draggingStrokeId = null
+                                    } else if (liveStrokePoints.size >= 2) {
+                                        val kind = if (latestToolMode == PlotToolMode.Freehand) PlotStrokeKind.Freehand else latestManualKind
                                         onAddStroke(kind, liveStrokePoints)
+                                        liveStrokePoints = emptyList()
+                                    } else {
+                                        liveStrokePoints = emptyList()
                                     }
-                                    liveStrokePoints = emptyList()
-                                    draggingSymbolId = null
                                 },
                                 onDragCancel = {
                                     liveStrokePoints = emptyList()
+                                    dragLiveDelta = NormPoint(0f, 0f)
+                                    dragStartNorm = null
                                     draggingSymbolId = null
+                                    draggingStrokeId = null
                                 },
                             )
                         }
@@ -1206,6 +1497,9 @@ private fun PlotterInteractiveCanvas(
                 val box = min(size.width, size.height) * 0.90f
                 val ox = (size.width - box) / 2f
                 val oy = (size.height - box) / 2f
+
+                val dragGroupId = draggingSymbolId?.let { id -> symbols.firstOrNull { it.id == id }?.groupId }
+                    ?: draggingStrokeId?.let { id -> strokes.firstOrNull { it.id == id }?.groupId }
 
                 withTransform({
                     translate(left = pan.x, top = pan.y)
@@ -1283,26 +1577,42 @@ private fun PlotterInteractiveCanvas(
                         )
                     }
 
-                    // Existing saved strokes
+                    // Existing saved editable strokes & manual drawings
                     strokes.forEach { st ->
-                        drawUnifiedStrokeCompose(st.kind, st.colorRole, st.strokeWidthNorm, st.points, ox, oy, box)
+                        val isDragged = st.id == draggingStrokeId || (dragGroupId != null && st.groupId == dragGroupId)
+                        val previewStroke = if (isDragged) InclusionPlotterEngine.moveStroke(st, dragLiveDelta.x, dragLiveDelta.y) else st
+                        val isSel = st.id == selectedStrokeId || st.id in multiSelectedStrokeIds || (activeGroupId != null && st.groupId == activeGroupId)
+                        drawEditableStrokeCompose(previewStroke, isSel, ox, oy, box)
                     }
 
-                    // Active live stroke preview
+                    // Active live stroke preview during draw drag
                     if (liveStrokePoints.size >= 2) {
-                        val previewKind = when (toolMode) {
-                            PlotToolMode.Line -> PlotStrokeKind.Line
-                            PlotToolMode.Curve -> PlotStrokeKind.Curve
-                            else -> PlotStrokeKind.Freehand
-                        }
-                        drawUnifiedStrokeCompose(previewKind, drawColorRole, drawStrokeWidth, liveStrokePoints, ox, oy, box)
+                        val previewKind = if (toolMode == PlotToolMode.Freehand) PlotStrokeKind.Freehand else manualShapeKind
+                        val liveSt = UnifiedPlotStroke(
+                            id = "_live_",
+                            view = activeView,
+                            kind = previewKind,
+                            colorRole = drawColorRole,
+                            strokeWidthNorm = drawStrokeWidth,
+                            points = liveStrokePoints,
+                            dashed = drawDashed || previewKind == PlotStrokeKind.DashedLine,
+                        )
+                        drawEditableStrokeCompose(liveSt, isSelected = false, ox = ox, oy = oy, box = box)
                     }
 
-                    // Plotted symbols
+                    // Plotted standard & original symbols (from centralized InclusionPlotSymbolLibrary)
                     symbols.forEach { sym ->
+                        val isDragged = sym.id == draggingSymbolId || (dragGroupId != null && sym.groupId == dragGroupId)
+                        val previewSym = if (isDragged) {
+                            sym.copy(
+                                normX = (sym.normX + dragLiveDelta.x).coerceIn(0.02f, 0.98f),
+                                normY = (sym.normY + dragLiveDelta.y).coerceIn(0.02f, 0.98f),
+                            )
+                        } else sym
+                        val isSel = sym.id == selectedSymbolId || sym.id in multiSelectedSymbolIds || (activeGroupId != null && sym.groupId == activeGroupId)
                         drawUnifiedSymbolCompose(
-                            sym = sym,
-                            isSelected = sym.id == selectedSymbolId,
+                            sym = previewSym,
+                            isSelected = isSel,
                             ox = ox,
                             oy = oy,
                             box = box,
@@ -1314,69 +1624,15 @@ private fun PlotterInteractiveCanvas(
             // Corner view + mode badge
             Surface(
                 modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    "${activeView.label} · ${toolMode.label}",
+                    "${activeView.label} · ${if (toolMode == PlotToolMode.ManualDraw) manualShapeKind.label else toolMode.label}",
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                 )
             }
-        }
-    }
-}
-
-private fun roleToComposeColor(role: PlotSymbolColorRole): Color = when (role) {
-    PlotSymbolColorRole.Red -> Color(0xFFD32F2F)
-    PlotSymbolColorRole.Green -> Color(0xFF2E7D32)
-    PlotSymbolColorRole.RedGreen -> Color(0xFFD32F2F)
-    PlotSymbolColorRole.Blue -> Color(0xFF1565C0)
-}
-
-private fun DrawScope.drawUnifiedStrokeCompose(
-    kind: PlotStrokeKind,
-    colorRole: PlotSymbolColorRole,
-    widthNorm: Float,
-    points: List<NormPoint>,
-    ox: Float,
-    oy: Float,
-    box: Float,
-) {
-    if (points.size < 2) return
-    val col = roleToComposeColor(colorRole)
-    val sw = (widthNorm * box).coerceIn(1.8f, 14f)
-    when (kind) {
-        PlotStrokeKind.Line -> {
-            val a = points.first()
-            val b = points.last()
-            drawLine(
-                color = col,
-                start = Offset(ox + a.x * box, oy + a.y * box),
-                end = Offset(ox + b.x * box, oy + b.y * box),
-                strokeWidth = sw,
-                cap = StrokeCap.Round,
-            )
-        }
-        PlotStrokeKind.Curve -> {
-            val a = points.first()
-            val b = points.last()
-            val mid = points[points.size / 2]
-            val p = Path().apply {
-                moveTo(ox + a.x * box, oy + a.y * box)
-                quadraticTo(ox + mid.x * box, oy + mid.y * box, ox + b.x * box, oy + b.y * box)
-            }
-            drawPath(p, col, style = Stroke(sw, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-        PlotStrokeKind.Freehand -> {
-            val p = Path().apply {
-                points.forEachIndexed { idx, pt ->
-                    val px = ox + pt.x * box
-                    val py = oy + pt.y * box
-                    if (idx == 0) moveTo(px, py) else lineTo(px, py)
-                }
-            }
-            drawPath(p, col, style = Stroke(sw, cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
     }
 }
@@ -1388,18 +1644,14 @@ private fun DrawScope.drawUnifiedSymbolCompose(
     oy: Float,
     box: Float,
 ) {
-    val def = InclusionPlotterEngine.SYMBOLS_BY_ID[sym.symbolId]
-    val red = Color(0xFFD32F2F)
-    val green = Color(0xFF2E7D32)
-    val col = roleToComposeColor(def?.colorRole ?: PlotSymbolColorRole.Red)
     val cx = ox + sym.normX * box
     val cy = oy + sym.normY * box
-    val r = (box * 0.036f * sym.scale).coerceIn(6f, 44f)
-    val sw = (1.9.dp.toPx() * sym.scale.coerceIn(0.75f, 1.4f))
+    val r = (box * 0.038f * sym.scale).coerceIn(7f, 48f)
+    val baseSw = (1.85.dp.toPx() * sym.scale.coerceIn(0.75f, 1.45f))
 
     if (isSelected) {
         drawCircle(
-            color = Color(0xFF0284C7).copy(alpha = 0.20f),
+            color = Color(0xFF0284C7).copy(alpha = 0.18f),
             radius = r * 1.65f,
             center = Offset(cx, cy),
         )
@@ -1412,76 +1664,13 @@ private fun DrawScope.drawUnifiedSymbolCompose(
     }
 
     rotate(degrees = sym.rotationDeg, pivot = Offset(cx, cy)) {
-        when (sym.symbolId) {
-            "sym_pinpoint" -> drawCircle(col, radius = r * 0.34f, center = Offset(cx, cy))
-            "sym_cloud" -> drawCircle(
-                col,
-                radius = r * 1.15f,
-                center = Offset(cx, cy),
-                style = Stroke(sw, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.5f, 4.5f))),
-            )
-            "sym_needle" -> drawLine(col, Offset(cx - r * 1.3f, cy - r * 0.3f), Offset(cx + r * 1.3f, cy + r * 0.3f), strokeWidth = sw, cap = StrokeCap.Round)
-            "sym_feather", "sym_filled_fissure" -> {
-                val p = Path().apply {
-                    moveTo(cx - r, cy + r * 0.45f)
-                    quadraticTo(cx, cy - r * 0.7f, cx + r, cy - r * 0.2f)
-                }
-                drawPath(p, col, style = Stroke(sw, cap = StrokeCap.Round))
-                if (sym.symbolId == "sym_filled_fissure") {
-                    val p2 = Path().apply {
-                        moveTo(cx - r * 0.8f, cy + r * 0.72f)
-                        quadraticTo(cx, cy - r * 0.28f, cx + r * 0.8f, cy + r * 0.1f)
-                    }
-                    drawPath(p2, green, style = Stroke(sw * 0.85f, cap = StrokeCap.Round))
-                }
-            }
-            "sym_cavity", "sym_knot", "sym_indented_natural", "sym_chip" -> {
-                drawCircle(green, radius = r * 0.95f, center = Offset(cx, cy), style = Stroke(sw))
-                drawCircle(red, radius = r * 0.56f, center = Offset(cx, cy), style = Stroke(sw))
-            }
-            "sym_silk" -> {
-                drawLine(col, Offset(cx - r, cy - r * 0.55f), Offset(cx + r, cy + r * 0.55f), strokeWidth = sw * 0.8f)
-                drawLine(col, Offset(cx - r, cy + r * 0.55f), Offset(cx + r, cy - r * 0.55f), strokeWidth = sw * 0.8f)
-                drawLine(col, Offset(cx - r, cy), Offset(cx + r, cy), strokeWidth = sw * 0.8f)
-            }
-            "sym_fingerprint" -> {
-                drawCircle(col, radius = r * 1.05f, center = Offset(cx, cy), style = Stroke(sw * 0.8f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 3f))))
-                drawCircle(col, radius = r * 0.55f, center = Offset(cx, cy), style = Stroke(sw * 0.8f))
-            }
-            "sym_two_phase" -> {
-                drawCircle(col, radius = r * 0.85f, center = Offset(cx, cy), style = Stroke(sw))
-                drawCircle(col, radius = r * 0.26f, center = Offset(cx + r * 0.22f, cy - r * 0.12f))
-            }
-            "sym_polish_line", "sym_abrasion", "sym_scratch", "sym_lizard_skin" -> {
-                drawLine(green, Offset(cx - r, cy - r * 0.35f), Offset(cx + r, cy - r * 0.35f), strokeWidth = sw, cap = StrokeCap.Round)
-                drawLine(green, Offset(cx - r * 0.85f, cy + r * 0.35f), Offset(cx + r * 0.85f, cy + r * 0.35f), strokeWidth = sw, cap = StrokeCap.Round)
-            }
-            "sym_natural", "sym_extra_facet", "sym_nick", "sym_burn_mark" -> {
-                val tri = Path().apply {
-                    moveTo(cx, cy - r * 0.9f)
-                    lineTo(cx + r * 0.85f, cy + r * 0.7f)
-                    lineTo(cx - r * 0.85f, cy + r * 0.7f)
-                    close()
-                }
-                drawPath(tri, green, style = Stroke(sw, join = StrokeJoin.Round))
-            }
-            "sym_custom_marker" -> {
-                drawCircle(col, radius = r * 0.8f, center = Offset(cx, cy), style = Stroke(sw))
-                drawLine(col, Offset(cx - r * 1.1f, cy), Offset(cx + r * 1.1f, cy), strokeWidth = sw * 0.75f)
-                drawLine(col, Offset(cx, cy - r * 1.1f), Offset(cx, cy + r * 1.1f), strokeWidth = sw * 0.75f)
-            }
-            else -> {
-                // Crystal, Twinning Wisp, Graining, Bearded Girdle, Laser Drill, Color Zoning
-                val poly = Path().apply {
-                    moveTo(cx - r * 0.85f, cy)
-                    lineTo(cx, cy - r * 0.75f)
-                    lineTo(cx + r * 0.85f, cy)
-                    lineTo(cx, cy + r * 0.75f)
-                    close()
-                }
-                drawPath(poly, col, style = Stroke(sw, join = StrokeJoin.Round))
-            }
-        }
+        drawSymbolOpsCompose(
+            symbolId = sym.symbolId,
+            cx = cx,
+            cy = cy,
+            r = r,
+            baseStrokeWidth = baseSw,
+        )
     }
 }
 
@@ -1489,6 +1678,9 @@ private fun DrawScope.drawUnifiedSymbolCompose(
 private fun SelectedSymbolInspectorCard(
     symbol: UnifiedPlottedSymbol,
     onUpdate: (UnifiedPlottedSymbol) -> Unit,
+    onDuplicate: () -> Unit,
+    onBringForward: () -> Unit,
+    onSendBackward: () -> Unit,
     onDelete: () -> Unit,
     onDeselect: () -> Unit,
 ) {
@@ -1497,22 +1689,40 @@ private fun SelectedSymbolInspectorCard(
 
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Selected: ${def?.label ?: symbol.symbolId} (${symbol.view.label})",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SymbolVectorPreviewBox(symbolId = symbol.symbolId, sizeDp = 34.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "${InclusionPlotterEngine.displayLabelForSymbolId(symbol.symbolId)} (${InclusionPlotterEngine.shortCodeForSymbolId(symbol.symbolId)})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "${symbol.view.label}${if (symbol.groupId != null) " · Grouped" else ""} · Standard scientific color locked",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 TextButton(onClick = onDeselect) { Text("Done") }
             }
-            Text("Tip: Switch to Select/Move to drag this symbol on the diagram.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("Size: ${(symbol.scale * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall)
+            ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                OutlinedButton(onClick = { onUpdate(symbol.copy(rotationDeg = ((symbol.rotationDeg - 15f + 540f) % 360f) - 180f)) }) { NoWrapLabel("−15°") }
+                OutlinedButton(onClick = { onUpdate(symbol.copy(rotationDeg = ((symbol.rotationDeg + 15f + 540f) % 360f) - 180f)) }) { NoWrapLabel("+15°") }
+                OutlinedButton(onClick = { onUpdate(symbol.copy(rotationDeg = 0f)) }) { NoWrapLabel("Reset 0°") }
+                OutlinedButton(onClick = onDuplicate) { NoWrapLabel("Duplicate") }
+                OutlinedButton(onClick = onBringForward) { NoWrapLabel("Front") }
+                OutlinedButton(onClick = onSendBackward) { NoWrapLabel("Back") }
+                TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+            }
+            Text("Size: ${(symbol.scale * 100).roundToInt()}% (proportions preserved)", style = MaterialTheme.typography.labelSmall)
             Slider(
                 value = symbol.scale,
                 onValueChange = { onUpdate(symbol.copy(scale = it)) },
-                valueRange = 0.5f..2.4f,
+                valueRange = 0.5f..2.6f,
             )
             Text("Rotation: ${symbol.rotationDeg.roundToInt()}°", style = MaterialTheme.typography.labelSmall)
             Slider(
@@ -1526,7 +1736,137 @@ private fun SelectedSymbolInspectorCard(
                     noteDraft = it
                     onUpdate(symbol.copy(note = it))
                 },
-                label = { Text("Observation note for this symbol") },
+                label = { Text("Observation note for ${def?.label ?: "this symbol"}") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SelectedStrokeInspectorCard(
+    stroke: UnifiedPlotStroke,
+    onUpdate: (UnifiedPlotStroke) -> Unit,
+    onDuplicate: () -> Unit,
+    onBringForward: () -> Unit,
+    onSendBackward: () -> Unit,
+    onDelete: () -> Unit,
+    onDeselect: () -> Unit,
+) {
+    var labelDraft by remember(stroke.id) { mutableStateOf(stroke.label) }
+    var noteDraft by remember(stroke.id) { mutableStateOf(stroke.note) }
+    var showAdvancedStretch by remember(stroke.id) { mutableStateOf(kotlin.math.abs(stroke.scaleX - stroke.scaleY) > 0.02f) }
+
+    ElevatedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "Selected ${stroke.kind.label} (${stroke.view.label})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "Editable vector object${if (stroke.groupId != null) " · Grouped" else ""} — drag in Select/Edit to move",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                TextButton(onClick = onDeselect) { Text("Done") }
+            }
+            ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                listOf(
+                    PlotSymbolColorRole.Red to "Red",
+                    PlotSymbolColorRole.Green to "Green",
+                    PlotSymbolColorRole.Black to "Black",
+                    PlotSymbolColorRole.Blue to "Blue",
+                ).forEach { (role, lbl) ->
+                    FilterChip(
+                        selected = stroke.colorRole == role,
+                        onClick = { onUpdate(stroke.copy(colorRole = role)) },
+                        leadingIcon = {
+                            Box(Modifier.size(12.dp).background(roleToComposeColor(role), MaterialTheme.shapes.extraSmall))
+                        },
+                        label = { NoWrapLabel(lbl) },
+                    )
+                }
+                FilterChip(
+                    selected = stroke.dashed || stroke.kind == PlotStrokeKind.DashedLine,
+                    onClick = { onUpdate(stroke.copy(dashed = !stroke.dashed)) },
+                    label = { NoWrapLabel(if (stroke.dashed) "Dashed" else "Solid") },
+                )
+            }
+            ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                OutlinedButton(onClick = { onUpdate(stroke.copy(rotationDeg = ((stroke.rotationDeg - 15f + 540f) % 360f) - 180f)) }) { NoWrapLabel("−15°") }
+                OutlinedButton(onClick = { onUpdate(stroke.copy(rotationDeg = ((stroke.rotationDeg + 15f + 540f) % 360f) - 180f)) }) { NoWrapLabel("+15°") }
+                OutlinedButton(onClick = { onUpdate(stroke.copy(rotationDeg = 0f, scaleX = 1f, scaleY = 1f)) }) { NoWrapLabel("Reset") }
+                OutlinedButton(onClick = onDuplicate) { NoWrapLabel("Duplicate") }
+                OutlinedButton(onClick = onBringForward) { NoWrapLabel("Front") }
+                OutlinedButton(onClick = onSendBackward) { NoWrapLabel("Back") }
+                TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+            }
+            Text("Uniform Resize: ${(((stroke.scaleX + stroke.scaleY) / 2f) * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall)
+            Slider(
+                value = ((stroke.scaleX + stroke.scaleY) / 2f).coerceIn(0.4f, 2.5f),
+                onValueChange = { s -> onUpdate(stroke.copy(scaleX = s, scaleY = s)) },
+                valueRange = 0.4f..2.5f,
+            )
+            TextButton(onClick = { showAdvancedStretch = !showAdvancedStretch }) {
+                Text(if (showAdvancedStretch) "Hide Independent X / Y Scale" else "Advanced: Independent X / Y Scale")
+            }
+            if (showAdvancedStretch) {
+                Text(
+                    "Width (X): ${(stroke.scaleX * 100).roundToInt()}% · Height (Y): ${(stroke.scaleY * 100).roundToInt()}%",
+                    style = MaterialTheme.typography.labelSmall,
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Slider(
+                        value = stroke.scaleX.coerceIn(0.4f, 2.5f),
+                        onValueChange = { sx -> onUpdate(stroke.copy(scaleX = sx)) },
+                        valueRange = 0.4f..2.5f,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Slider(
+                        value = stroke.scaleY.coerceIn(0.4f, 2.5f),
+                        onValueChange = { sy -> onUpdate(stroke.copy(scaleY = sy)) },
+                        valueRange = 0.4f..2.5f,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            Text("Rotation: ${stroke.rotationDeg.roundToInt()}° · Stroke Width: ${(stroke.strokeWidthNorm * 1000).roundToInt()}‰", style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Slider(
+                    value = stroke.rotationDeg,
+                    onValueChange = { onUpdate(stroke.copy(rotationDeg = it)) },
+                    valueRange = -180f..180f,
+                    modifier = Modifier.weight(1f),
+                )
+                Slider(
+                    value = stroke.strokeWidthNorm,
+                    onValueChange = { onUpdate(stroke.copy(strokeWidthNorm = it)) },
+                    valueRange = 0.003f..0.020f,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            OutlinedTextField(
+                value = labelDraft,
+                onValueChange = {
+                    labelDraft = it
+                    onUpdate(stroke.copy(label = it))
+                },
+                label = { Text(if (stroke.kind == PlotStrokeKind.TextNote) "Text annotation content" else "Optional characteristic label") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = noteDraft,
+                onValueChange = {
+                    noteDraft = it
+                    onUpdate(stroke.copy(note = it))
+                },
+                label = { Text("Notes") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -1542,43 +1882,78 @@ private fun PlotterSymbolsAndLegendPanel(
     defaultScale: Float,
     defaultRotation: Float,
     plottedSymbols: List<UnifiedPlottedSymbol>,
+    plottedStrokes: List<UnifiedPlotStroke>,
+    nonPlottedSelected: List<String>,
     onSelectSymbolDef: (String) -> Unit,
     onScaleChange: (Float) -> Unit,
     onRotationChange: (Float) -> Unit,
+    onToggleNonPlotted: (String) -> Unit,
+    onOpenLegendDialog: () -> Unit,
 ) {
     val activeDef = InclusionPlotterEngine.SYMBOLS_BY_ID[activeSymbolDefId]
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    val normQ = InclusionPlotterEngine.normalizeSearch(searchQuery)
+
+    val filtered = remember(modeSymbols, normQ) {
+        if (normQ.isEmpty()) modeSymbols
+        else modeSymbols.filter {
+            InclusionPlotterEngine.normalizeSearch(it.label).contains(normQ) ||
+                InclusionPlotterEngine.normalizeSearch(it.shortCode).contains(normQ) ||
+                InclusionPlotterEngine.normalizeSearch(it.category).contains(normQ)
+        }
+    }
+    val internalSyms = filtered.filter { it.isStandardizedGia && it.category == "Internal" }
+    val externalSyms = filtered.filter { it.isStandardizedGia && it.category == "External" }
+    val originalSyms = filtered.filter { !it.isStandardizedGia }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Plotting Symbols (${modeSymbols.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(
-                    "Badges: [Std] = Standardized GIA-aligned convention · [Orig] = Colored-Stone / MineralAtlas bench symbol",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Plotting Symbols (${modeSymbols.size})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedButton(onClick = onOpenLegendDialog) { NoWrapLabel("Full Legend Ref") }
+                }
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    label = { Text("Search symbol name or abbr. (e.g., Cv, IndN, LDH, EF, Metal)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
                 )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    modeSymbols.forEach { sym ->
-                        val badge = if (sym.isStandardizedGia) "Std" else "Orig"
-                        FilterChip(
-                            selected = sym.id == activeSymbolDefId,
-                            onClick = { onSelectSymbolDef(sym.id) },
-                            label = {
-                                Text(
-                                    "${sym.label} [$badge]",
-                                    style = MaterialTheme.typography.labelSmall,
-                                )
-                            },
-                        )
+
+                if (internalSyms.isNotEmpty()) {
+                    Text("Internal Characteristics (${internalSyms.size})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    SymbolPickerChipGroup(internalSyms, activeSymbolDefId, onSelectSymbolDef)
+                }
+                if (externalSyms.isNotEmpty()) {
+                    Text("External Characteristics (${externalSyms.size})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    SymbolPickerChipGroup(externalSyms, activeSymbolDefId, onSelectSymbolDef)
+                }
+                if (originalSyms.isNotEmpty()) {
+                    Text("Colored Stone / MineralAtlas Original (${originalSyms.size})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    SymbolPickerChipGroup(originalSyms, activeSymbolDefId, onSelectSymbolDef)
+                }
+
+                if (activeDef != null) {
+                    HorizontalDivider()
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SymbolVectorPreviewBox(symbolId = activeDef.id, sizeDp = 40.dp)
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "${activeDef.label} (${activeDef.shortCode}) · ${activeDef.category}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(activeDef.description, style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
-                if (activeDef != null) {
-                    Text(
-                        "${activeDef.label} · ${activeDef.colorRole.label} · ${if (activeDef.isStandardizedGia) "Standardized" else "Original/Custom"} — ${activeDef.description}",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                Text("Placement Size: ${(defaultScale * 100).roundToInt()}% · Angle: ${defaultRotation.roundToInt()}°", style = MaterialTheme.typography.labelSmall)
+                Text("Default Size: ${(defaultScale * 100).roundToInt()}% · Angle: ${defaultRotation.roundToInt()}°", style = MaterialTheme.typography.labelSmall)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Slider(value = defaultScale, onValueChange = onScaleChange, valueRange = 0.5f..2.2f, modifier = Modifier.weight(1f))
                     Slider(value = defaultRotation, onValueChange = onRotationChange, valueRange = -180f..180f, modifier = Modifier.weight(1f))
@@ -1586,24 +1961,87 @@ private fun PlotterSymbolsAndLegendPanel(
             }
         }
 
+        // Non-Plotted Characteristics (Report Comments) — per GIA DDG-11 p. 20
         OutlinedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Active Plot Legend (${plottedSymbols.size} marks)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                if (plottedSymbols.isEmpty()) {
-                    Text("Tap on the diagram in Place mode to record inclusions or blemishes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                } else {
-                    plottedSymbols.groupBy { "${it.view.label} · ${it.symbolId}" }.forEach { (_, list) ->
-                        val first = list.first()
-                        val def = InclusionPlotterEngine.SYMBOLS_BY_ID[first.symbolId]
-                        val tag = if (def?.isStandardizedGia == true) "Std" else "Orig"
-                        val notes = list.mapNotNull { it.note.takeIf(String::isNotBlank) }.joinToString("; ")
-                        Text(
-                            "• ${first.view.label} — ${def?.label ?: first.symbolId} [$tag] ×${list.size}${if (notes.isNotBlank()) " ($notes)" else ""}",
-                            style = MaterialTheme.typography.bodySmall,
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Non-Plotted Characteristics (Report Comments)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(
+                    "These characteristics have NO standard plotting symbols and are recorded as textual report comments (distinct from plotted Laser Drill-hole LDH).",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                    InclusionPlotSymbolLibrary.NON_PLOTTED_CHARACTERISTICS.forEach { np ->
+                        val selected = np.name in nonPlottedSelected
+                        FilterChip(
+                            selected = selected,
+                            onClick = { onToggleNonPlotted(np.name) },
+                            label = { NoWrapLabel(np.name) },
                         )
                     }
                 }
             }
+        }
+
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    "Active Plot Legend (${plottedSymbols.size} symbols · ${plottedStrokes.size} drawings)",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                if (plottedSymbols.isEmpty() && plottedStrokes.isEmpty() && nonPlottedSelected.isEmpty()) {
+                    Text("Tap on the diagram in Place mode to plot characteristics.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    plottedSymbols.groupBy { "${it.view.label} · ${it.symbolId}" }.forEach { (_, list) ->
+                        val first = list.first()
+                        val abbr = InclusionPlotterEngine.shortCodeForSymbolId(first.symbolId)
+                        val notes = list.mapNotNull { it.note.takeIf(String::isNotBlank) }.joinToString("; ")
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(vertical = 2.dp),
+                        ) {
+                            SymbolVectorPreviewBox(symbolId = first.symbolId, sizeDp = 24.dp)
+                            Text(
+                                "${first.view.label} — ${InclusionPlotterEngine.displayLabelForSymbolId(first.symbolId)} ($abbr) ×${list.size}${if (notes.isNotBlank()) " ($notes)" else ""}",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
+                    if (nonPlottedSelected.isNotEmpty()) {
+                        Text(
+                            "Report Comments: ${nonPlottedSelected.joinToString(", ")}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SymbolPickerChipGroup(
+    symbols: List<UnifiedPlotSymbolDef>,
+    activeSymbolDefId: String,
+    onSelectSymbolDef: (String) -> Unit,
+) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        symbols.forEach { sym ->
+            FilterChip(
+                selected = sym.id == activeSymbolDefId,
+                onClick = { onSelectSymbolDef(sym.id) },
+                leadingIcon = { SymbolVectorPreviewBox(symbolId = sym.id, sizeDp = 22.dp) },
+                label = {
+                    Text(
+                        "${sym.label} (${sym.shortCode})",
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                },
+            )
         }
     }
 }

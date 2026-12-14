@@ -411,6 +411,23 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 54,
+            versionName = "1.2.0",
+            headline = "MineralAtlas v1.2.0 — Diamond Recut & Yield Planner & Inclusion Plotter Scientific Upgrade",
+            summary = "Introduces the scientifically qualified Round Brilliant Diamond Recut & Yield Planner alongside the complete GIA DDG-11 p. 20 Inclusion Plotter Scientific Correction & Professional Editing Upgrade.",
+            highlights = listOf(
+                "Diamond Recut & Yield Planner (Round Brilliant Only): 6 qualified modules — Geometry & Model-Consistency Check, Idealized 2D Meridional Containment & 57-Facet 3D Polyhedral Verification, Modeled Weight Retention with independent Measurement Sensitivity Range (zero silent clamping), Commercial Weight Threshold Preservation (0.30–10.00 ct + custom), Synchronized Exact BigDecimal Financial Recut Analysis integrated with Diamond Price Calculator, and Non-Numerical Qualitative Examination Checklist with PDF/text export.",
+                "Strict Scientific Transparency: Every recut output is explicitly tagged CALCULATED, MODELED ESTIMATE, or CANNOT DETERMINE, starts blank with zero hidden defaults (4 optional examples in Help & Examples), and discloses that real-world manufacturing accuracy has not been empirically established.",
+                "Inclusion Plotter GIA DDG-11 p. 20 Scientific Correction: Centralized InclusionPlotSymbolLibrary driving Canvas, Symbol Picker, Reference Legend, and SVG/PNG/PDF exports identically across all 26 standard plotting symbols (15 Internal, 11 External), exact scientific colors (Red #CD0D40, Green #00A786, Black #1A1A1A, custom Blue #1565C0), discrete dot/dash Cloud & Graining geometry, multicolored Cavity/Indented Natural/Knot/Laser Drill-hole, and 5 GIA Non-Plotted Characteristics comments.",
+                "Professional Vector Editing Upgrade: 10 editable vector tools (Freehand, Line, Dashed Line, Curve, Circle, Polygon, Parallel Lines, Hatched Area, Dot, Text), uniform + optional independent X/Y resizing, rotation, recoloring, duplication, Z-order, multi-select multicolored Grouping/Ungrouping, and backward-compatible saved plots.",
+            ),
+            quickLaunchTools = listOf(
+                "Diamond Recut & Yield Planner" to Toolkit.DiamondRecutPlanner,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 53,
             versionName = "1.1.0",
             headline = "MineralAtlas v1.1.0 — Professional Diamond Pricing Workbench",
@@ -2718,6 +2735,50 @@ internal object HelpRegistry {
             ),
         ),
         FeatureHelpEntry(
+            featureId = "lab.diamond_recut_planner",
+            title = "Diamond Recut & Yield Planner",
+            category = HelpCategory.DiamondLabs,
+            briefSummary = "Scientifically qualified Round Brilliant recutting decision workbench combining idealized 2D/3D geometry, modeled weight retention, commercial thresholds, and exact financial analysis.",
+            whatItDoes = "Evaluates Round Brilliant polished diamonds using six qualified modules: (1) Current Geometry & Model-Consistency Check, (2) Idealized 2D Meridional Containment & 57-Facet 3D Polyhedral Verification, (3) Modeled Weight & Yield Estimation with independent measurement sensitivity bounds, (4) Commercial Weight Threshold Preservation, (5) Synchronized Financial & Break-Even Recut Analysis (integrated with your local Diamond Price Calculator pricing sources), and (6) Non-Numerical Qualitative Examination Checklist.",
+            whenToUse = "When evaluating whether an existing Round Brilliant diamond may be geometrically and financially viable to recut or repolish using standard grading report or gauge measurements — prior to professional cutter examination and optical 3D scanning.",
+            requiredInputs = listOf("Original measured carat weight", "Average or Min/Max girdle diameters (mm)", "Total depth (mm)", "Table %", "Crown angle (°)", "Pavilion angle (°)", "Girdle thickness (% or GIA class)"),
+            optionalInputs = listOf("Culet size %", "Measurement tolerances (diameter, angle, weight)", "Target proportion preset or custom target proportions", "Manual finished-weight override (e.g., cutter scan)", "Before/After pricing, discounts & recut expenses", "Linked saved Inclusion Plot"),
+            inputUnits = "mm, %, degrees (°), carats (ct), USD",
+            howToUseSteps = listOf(
+                "Choose Full Grading Report Input Mode or Minimal Gauge + Report Input Mode (all numeric inputs start blank; tap Help & Examples to load optional demonstrations).",
+                "Enter the original Round Brilliant diamond measurements and inspect the Geometry & Consistency status.",
+                "Select a target recut scenario (or custom target proportions) and inspect the 2D meridional cross-section overlay and 3D 57-facet polyhedral verification.",
+                "Review Modeled Weight Retention, Modeled Measurement Sensitivity Range, and Commercial Weight Threshold flags.",
+                "Enter or sync before/after pricing and recut expenses to review exact Net Value Change, Net Financial Gain/Loss, ROI, and Break-Even Required After Price.",
+                "Complete the non-numerical Qualitative Examination Checklist and optionally export a printable PDF or text summary.",
+            ),
+            howToInterpret = "Every result is explicitly labeled CALCULATED (exact algebraic/financial identity), MODELED ESTIMATE (idealized axisymmetric/57-facet geometric estimate), or CANNOT DETERMINE (missing, invalid, or outside software scope). Real-world cutter yield depends on 3D asymmetry, facet-by-facet girdle variation, inclusions, crystal strain, and polishing loss.",
+            assumptions = listOf(
+                "Round Brilliant cut only; fancy shapes and antique cuts are explicitly out of scope.",
+                "Idealized axisymmetric meridional cross-section verified against an exact 57-facet 3D convex polyhedron.",
+                "Diamond specific gravity modeled at 3.515 g/cm³; real-world yield also depends on unmeasured 3D geometry and cutter execution.",
+            ),
+            scientificLimitations = listOf(
+                "Real-world manufacturing accuracy has NOT been empirically established against paired before-and-after recutting datasets.",
+                "Does NOT replace Sarine, Helium, or OGI optical 3D scanning or physical examination by a master diamond cutter.",
+                "Does NOT guarantee laboratory cut grades, clarity upgrades, color upgrades, finished weights, or numerical breakage probabilities.",
+                "Software Scope / Model-Consistency checks (15% out-of-round, 4.5/2.0-point depth discrepancy, ±12% weight discrepancy) are software modeling boundaries, not laboratory grading rules.",
+            ),
+            scientificReferences = listOf(
+                "GIA Diamonds and Diamond Grading (DDG-17) — Proportions & Weight Estimation",
+                "GIA Gems & Gemology Cut Grading & Round Brilliant Proportions Research",
+                "Exact 57-Facet Round Brilliant Convex Polyhedral Volume & Half-Space Containment Geometry",
+            ),
+            relatedFeatureIds = listOf("calc.diamond_price_calculator", "lab.diamond_grading", "lab.inclusion_plotter", "lab.examination_workbench"),
+            exampleIds = emptyList(),
+            firstUseHint = "All measurement fields start intentionally blank. Tap Help & Examples in the top bar if you want to load one of the 4 reference demonstrations.",
+            howDoIQueries = listOf(
+                "How do I estimate finished weight if I recut a Round Brilliant diamond?",
+                "Can I check if a recut diamond will stay above 1.00 carat?",
+                "Is it financially profitable to recut a deep diamond?",
+            ),
+        ),
+        FeatureHelpEntry(
             featureId = "beta.feedback",
             title = "Beta Testing, Community & Feedback",
             category = HelpCategory.TroubleshootingFaq,
@@ -2780,6 +2841,7 @@ internal object HelpRegistry {
             Toolkit.OpticsLab -> "lab.absorption_spectra"
             Toolkit.DiamondGrading -> "lab.diamond_grading"
             Toolkit.DiamondPriceCalculator -> "calc.diamond_price_calculator"
+            Toolkit.DiamondRecutPlanner -> "lab.diamond_recut_planner"
             Toolkit.ColoredStoneClarity -> "lab.colored_stone_clarity"
             Toolkit.InclusionPlotter -> "lab.inclusion_plotter"
             Toolkit.ExaminationWorkbench -> "lab.examination_workbench"

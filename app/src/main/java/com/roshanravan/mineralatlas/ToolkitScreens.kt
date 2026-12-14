@@ -51,6 +51,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     OpticsLab("Spectroscopy, UV & Refractometer Lab", "30 visible spectra (400–700 nm), 32 LWUV/SWUV profiles & interactive 1.30–1.81 gemological refractometer"),
     DiamondGrading("Diamond Grading & Screening Lab", "D–Z color, FL–I3 clarity, live trigonometric cut proportions cross-section, Types IaA–IIb & LGD screening"),
     DiamondPriceCalculator("Diamond Price Calculator", "Exact-decimal bidirectional pricing, quick presets, authorized CSV import, price matrix & memory"),
+    DiamondRecutPlanner("Diamond Recut & Yield Planner", "Round Brilliant geometry, idealized 2D/3D containment, modeled yield range, commercial thresholds & financial recut analysis"),
     ColoredStoneClarity("Colored Stone Clarity & Cut Quality", "Type I/II/III clarity lookup (63 gems), cutting quality evaluator (windowing/extinction/bulge) & shared inclusion plotter"),
     InclusionPlotter("Gemstone & Diamond Inclusion Plotter", "Unified Diamond, Colored Stone & Custom dual Crown/Pavilion plotter with 446 verified pairs, culet/table filters, personal defaults, freehand & PNG/SVG/PDF export"),
     ExaminationWorkbench("Professional Examination Workbench", "Unified offline multi-stone & multi-metal dossier, condition/damage/repairs log, provenance, attachments, cost worksheet & PDF/JSON export"),
@@ -62,7 +63,7 @@ internal enum class Toolkit(val label: String, val description: String) {
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.DiamondPriceCalculator, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.BirthstonesTraditions, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.DiamondPriceCalculator, Toolkit.DiamondRecutPlanner, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.BirthstonesTraditions, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

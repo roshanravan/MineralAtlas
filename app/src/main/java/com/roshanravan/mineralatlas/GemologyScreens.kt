@@ -124,6 +124,12 @@ internal fun GemologyHome(
                 leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) },
                 trailingContent = { ToolPinAction(Toolkit.DiamondPriceCalculator) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.DiamondRecutPlanner) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Diamond Recut & Yield Planner", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Round Brilliant geometry, idealized containment, modeled yield range, commercial thresholds & financial recut analysis") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Diamond, Modifier.size(32.dp)) },
+                trailingContent = { ToolPinAction(Toolkit.DiamondRecutPlanner) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.ColoredStoneClarity) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Colored Stone Clarity, Cut & Plotter", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("Type I/II/III clarity types (63 gems), windowing/extinction cut evaluator & interactive inclusion plotter") },

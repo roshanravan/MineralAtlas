@@ -198,7 +198,7 @@ internal object InclusionPlotterExporter {
         var y = panelTop + panelSize + 48f
         val legendHeader = Paint(smallPaint).apply { typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD) }
         canvas.drawText(
-            "Legend — Red: Internal · Green: External Blemish · Red+Green: Surface-Reaching · Blue: Custom Observation",
+            "Legend — Red: Internal · Green: External · Red+Green: Cavity/IndN/Knot/LDH · Black: Extra Facet/Metalwork",
             60f,
             y,
             legendHeader,
@@ -206,11 +206,15 @@ internal object InclusionPlotterExporter {
         y += 32f
         val usedSummary = plot.symbols.groupBy { it.symbolId }.entries.take(10).joinToString("  |  ") { (id, list) ->
             val def = InclusionPlotterEngine.SYMBOLS_BY_ID[id]
-            val tag = if (def?.isStandardizedGia == true) "Std" else "Orig"
-            "${def?.label ?: id} [$tag] ×${list.size}"
-        }.ifBlank { "No symbols plotted" }
+            val abbr = def?.shortCode?.let { " ($it)" } ?: " [Legacy]"
+            "${InclusionPlotterEngine.displayLabelForSymbolId(id)}$abbr ×${list.size}"
+        }.ifBlank { "No standard symbols plotted" }
         canvas.drawText(usedSummary.take(130), 60f, y, smallPaint)
-        y += 32f
+        y += 30f
+        if (m.nonPlottedCharacteristics.isNotEmpty()) {
+            canvas.drawText("Non-Plotted Report Comments: ${m.nonPlottedCharacteristics.joinToString(", ").take(105)}", 60f, y, smallPaint)
+            y += 28f
+        }
         val metaRow = buildList {
             if (m.stoneRefNumber.isNotBlank()) add("Ref #: ${m.stoneRefNumber}")
             if (m.observedClarityNote.isNotBlank()) add("Clarity Note: ${m.observedClarityNote}")
@@ -416,31 +420,48 @@ internal object InclusionPlotterExporter {
         plot: UnifiedInclusionPlot,
         side: PlotViewSide,
     ) {
-        val redInt = Color.parseColor("#D32F2F")
-        val greenInt = Color.parseColor("#2E7D32")
-        val blueInt = Color.parseColor("#1565C0")
+        fun roleColor(role: PlotSymbolColorRole): Int = PlotInk.fromColorRole(role).argb
 
-        fun roleColor(role: PlotSymbolColorRole): Int = when (role) {
-            PlotSymbolColorRole.Red -> redInt
-            PlotSymbolColorRole.Green -> greenInt
-            PlotSymbolColorRole.RedGreen -> redInt
-            PlotSymbolColorRole.Blue -> blueInt
-        }
-
-        // Strokes
+        // Strokes & Manual Drawing Objects (with rotation, scaling, dashed, shapes, text)
         plot.strokes.filter { it.view == side }.forEach { st ->
-            if (st.points.size < 2) return@forEach
+            val pts = st.transformedPoints()
+            if (pts.isEmpty()) return@forEach
+            val swPx = (st.strokeWidthNorm * rect.width()).coerceIn(2f, 18f)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = roleColor(st.colorRole)
                 style = Paint.Style.STROKE
-                strokeWidth = (st.strokeWidthNorm * rect.width()).coerceIn(2f, 16f)
+                strokeWidth = swPx
                 strokeCap = Paint.Cap.ROUND
                 strokeJoin = Paint.Join.ROUND
+                if (st.dashed || st.kind == PlotStrokeKind.DashedLine) {
+                    pathEffect = DashPathEffect(floatArrayOf(swPx * 3.2f, swPx * 2.2f), 0f)
+                }
             }
             when (st.kind) {
-                PlotStrokeKind.Line -> {
-                    val a = st.points.first()
-                    val b = st.points.last()
+                PlotStrokeKind.Dot -> {
+                    val p = pts.first()
+                    val fillP = Paint(paint).apply { style = Paint.Style.FILL; pathEffect = null }
+                    canvas.drawCircle(rect.left + p.x * rect.width(), rect.top + p.y * rect.height(), (swPx * 1.15f).coerceAtLeast(3.5f), fillP)
+                }
+                PlotStrokeKind.TextNote -> {
+                    val p = pts.first()
+                    val txt = st.label.ifBlank { st.note }.ifBlank { "Note" }
+                    val tp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = roleColor(st.colorRole)
+                        textSize = (20f * ((st.scaleX + st.scaleY) / 2f)).coerceIn(13f, 44f)
+                        typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+                    }
+                    val cx = rect.left + p.x * rect.width()
+                    val cy = rect.top + p.y * rect.height()
+                    canvas.save()
+                    canvas.rotate(st.rotationDeg, cx, cy)
+                    canvas.drawText(txt, cx, cy, tp)
+                    canvas.restore()
+                }
+                PlotStrokeKind.Line, PlotStrokeKind.DashedLine -> {
+                    if (pts.size < 2) return@forEach
+                    val a = pts.first()
+                    val b = pts.last()
                     canvas.drawLine(
                         rect.left + a.x * rect.width(),
                         rect.top + a.y * rect.height(),
@@ -450,9 +471,10 @@ internal object InclusionPlotterExporter {
                     )
                 }
                 PlotStrokeKind.Curve -> {
-                    val a = st.points.first()
-                    val b = st.points.last()
-                    val mid = st.points[st.points.size / 2]
+                    if (pts.size < 2) return@forEach
+                    val a = pts.first()
+                    val b = pts.last()
+                    val mid = pts[pts.size / 2]
                     val path = Path().apply {
                         moveTo(rect.left + a.x * rect.width(), rect.top + a.y * rect.height())
                         quadTo(
@@ -464,9 +486,72 @@ internal object InclusionPlotterExporter {
                     }
                     canvas.drawPath(path, paint)
                 }
-                PlotStrokeKind.Freehand -> {
+                PlotStrokeKind.Circle -> {
+                    if (st.points.size < 2) return@forEach
+                    val a = st.points.first()
+                    val b = st.points.last()
+                    val cx = rect.left + ((a.x + b.x) / 2f) * rect.width()
+                    val cy = rect.top + ((a.y + b.y) / 2f) * rect.height()
+                    val rx = (kotlin.math.abs(b.x - a.x) / 2f * st.scaleX * rect.width()).coerceAtLeast(5f)
+                    val ry = (kotlin.math.abs(b.y - a.y) / 2f * st.scaleY * rect.height()).coerceAtLeast(5f)
+                    canvas.save()
+                    canvas.rotate(st.rotationDeg, cx, cy)
+                    canvas.drawOval(RectF(cx - rx, cy - ry, cx + rx, cy + ry), paint)
+                    canvas.restore()
+                }
+                PlotStrokeKind.Polygon -> {
+                    if (pts.size < 2) return@forEach
                     val path = Path().apply {
-                        st.points.forEachIndexed { idx, pt ->
+                        pts.forEachIndexed { idx, pt ->
+                            val px = rect.left + pt.x * rect.width()
+                            val py = rect.top + pt.y * rect.height()
+                            if (idx == 0) moveTo(px, py) else lineTo(px, py)
+                        }
+                        close()
+                    }
+                    canvas.drawPath(path, paint)
+                }
+                PlotStrokeKind.ParallelLines -> {
+                    if (pts.size < 2) return@forEach
+                    val a = pts.first()
+                    val b = pts.last()
+                    val ax = rect.left + a.x * rect.width()
+                    val ay = rect.top + a.y * rect.height()
+                    val bx = rect.left + b.x * rect.width()
+                    val by = rect.top + b.y * rect.height()
+                    val len = kotlin.math.hypot((bx - ax).toDouble(), (by - ay).toDouble()).toFloat().coerceAtLeast(1f)
+                    val nx = -(by - ay) / len
+                    val ny = (bx - ax) / len
+                    val gap = (swPx * 2.6f).coerceIn(6f, 18f)
+                    for (k in -1..1) {
+                        val off = k * gap
+                        canvas.drawLine(ax + nx * off, ay + ny * off, bx + nx * off, by + ny * off, paint)
+                    }
+                }
+                PlotStrokeKind.HatchedArea -> {
+                    if (st.points.size < 2) return@forEach
+                    val a = st.points.first()
+                    val b = st.points.last()
+                    val cx = rect.left + ((a.x + b.x) / 2f) * rect.width()
+                    val cy = rect.top + ((a.y + b.y) / 2f) * rect.height()
+                    val rx = (kotlin.math.abs(b.x - a.x) / 2f * st.scaleX * rect.width()).coerceAtLeast(8f)
+                    val ry = (kotlin.math.abs(b.y - a.y) / 2f * st.scaleY * rect.height()).coerceAtLeast(8f)
+                    canvas.save()
+                    canvas.translate(cx, cy)
+                    canvas.rotate(st.rotationDeg)
+                    canvas.drawOval(RectF(-rx, -ry, rx, ry), paint)
+                    val hatchP = Paint(paint).apply { strokeWidth = swPx * 0.8f; pathEffect = null }
+                    for (k in -2..2) {
+                        val yOff = (k / 3.0f) * ry * 0.85f
+                        val halfW = rx * kotlin.math.sqrt((1f - (yOff / ry) * (yOff / ry)).coerceAtLeast(0f)) * 0.9f
+                        canvas.drawLine(-halfW, yOff + ry * 0.18f, halfW, yOff - ry * 0.18f, hatchP)
+                    }
+                    canvas.restore()
+                }
+                PlotStrokeKind.Freehand -> {
+                    if (pts.size < 2) return@forEach
+                    val path = Path().apply {
+                        pts.forEachIndexed { idx, pt ->
                             val px = rect.left + pt.x * rect.width()
                             val py = rect.top + pt.y * rect.height()
                             if (idx == 0) moveTo(px, py) else lineTo(px, py)
@@ -477,77 +562,104 @@ internal object InclusionPlotterExporter {
             }
         }
 
-        // Symbols
-        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textAlign = Paint.Align.CENTER
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        }
+        // Standard & Original Symbols rendered directly from centralized InclusionPlotSymbolLibrary
         plot.symbols.filter { it.view == side }.forEach { sym ->
-            val def = InclusionPlotterEngine.SYMBOLS_BY_ID[sym.symbolId]
-            val col = roleColor(def?.colorRole ?: PlotSymbolColorRole.Red)
             val cx = rect.left + sym.normX * rect.width()
             val cy = rect.top + sym.normY * rect.height()
-            val r = 16f * sym.scale
-            val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = col
-                style = Paint.Style.STROKE
-                strokeWidth = 2.8f
-                strokeCap = Paint.Cap.ROUND
-            }
-            val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = col
-                style = Paint.Style.FILL
-            }
+            val r = 18.5f * sym.scale
+            val baseSw = (2.6f * sym.scale.coerceIn(0.75f, 1.5f))
 
             canvas.save()
             canvas.translate(cx, cy)
             canvas.rotate(sym.rotationDeg)
-            when (sym.symbolId) {
-                "sym_pinpoint" -> canvas.drawCircle(0f, 0f, r * 0.32f, fillPaint)
-                "sym_cloud" -> {
-                    strokePaint.pathEffect = DashPathEffect(floatArrayOf(4f, 5f), 0f)
-                    canvas.drawCircle(0f, 0f, r * 1.15f, strokePaint)
-                }
-                "sym_needle" -> canvas.drawLine(-r * 1.3f, -r * 0.35f, r * 1.3f, r * 0.35f, strokePaint)
-                "sym_feather", "sym_filled_fissure" -> {
-                    val p = Path().apply {
-                        moveTo(-r, r * 0.4f)
-                        quadTo(0f, -r * 0.7f, r, -r * 0.2f)
+            drawSymbolOpsAndroidCanvas(canvas, sym.symbolId, r, baseSw)
+            canvas.restore()
+        }
+    }
+
+    internal fun drawSymbolOpsAndroidCanvas(
+        canvas: Canvas,
+        symbolId: String,
+        r: Float,
+        baseStrokeWidth: Float,
+    ) {
+        InclusionPlotSymbolLibrary.opsFor(symbolId).forEach { op ->
+            when (op) {
+                is SymbolVectorOp.Dot -> {
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = op.ink.argb
+                        style = Paint.Style.FILL
                     }
-                    canvas.drawPath(p, strokePaint)
-                    if (sym.symbolId == "sym_filled_fissure") {
-                        strokePaint.color = greenInt
-                        val p2 = Path().apply {
-                            moveTo(-r * 0.8f, r * 0.7f)
-                            quadTo(0f, -r * 0.3f, r * 0.8f, r * 0.1f)
+                    canvas.drawCircle(op.cx * r, op.cy * r, (op.radius * r).coerceAtLeast(1.2f), p)
+                }
+                is SymbolVectorOp.Line -> {
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = op.ink.argb
+                        style = Paint.Style.STROKE
+                        strokeWidth = (baseStrokeWidth * op.strokeFactor).coerceAtLeast(1.4f)
+                        strokeCap = Paint.Cap.ROUND
+                        op.dashNorm?.let { d ->
+                            pathEffect = DashPathEffect(d.map { (it * r).coerceAtLeast(1.5f) }.toFloatArray(), 0f)
                         }
-                        canvas.drawPath(p2, strokePaint)
                     }
+                    canvas.drawLine(op.x1 * r, op.y1 * r, op.x2 * r, op.y2 * r, p)
                 }
-                "sym_cavity", "sym_knot", "sym_indented_natural", "sym_chip" -> {
-                    strokePaint.color = greenInt
-                    canvas.drawCircle(0f, 0f, r * 0.92f, strokePaint)
-                    strokePaint.color = redInt
-                    canvas.drawCircle(0f, 0f, r * 0.56f, strokePaint)
+                is SymbolVectorOp.Polyline -> {
+                    if (op.points.size < 2) return@forEach
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = op.ink.argb
+                        style = Paint.Style.STROKE
+                        strokeWidth = (baseStrokeWidth * op.strokeFactor).coerceAtLeast(1.4f)
+                        strokeCap = Paint.Cap.ROUND
+                        strokeJoin = Paint.Join.ROUND
+                        op.dashNorm?.let { d ->
+                            pathEffect = DashPathEffect(d.map { (it * r).coerceAtLeast(1.5f) }.toFloatArray(), 0f)
+                        }
+                    }
+                    val path = Path().apply {
+                        op.points.forEachIndexed { i, pt ->
+                            if (i == 0) moveTo(pt.x * r, pt.y * r) else lineTo(pt.x * r, pt.y * r)
+                        }
+                        if (op.closed) close()
+                    }
+                    canvas.drawPath(path, p)
                 }
-                "sym_silk" -> {
-                    canvas.drawLine(-r, -r * 0.55f, r, r * 0.55f, strokePaint)
-                    canvas.drawLine(-r, r * 0.55f, r, -r * 0.55f, strokePaint)
-                    canvas.drawLine(-r, 0f, r, 0f, strokePaint)
+                is SymbolVectorOp.CubicPath -> {
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = op.ink.argb
+                        style = Paint.Style.STROKE
+                        strokeWidth = (baseStrokeWidth * op.strokeFactor).coerceAtLeast(1.4f)
+                        strokeCap = Paint.Cap.ROUND
+                        strokeJoin = Paint.Join.ROUND
+                        op.dashNorm?.let { d ->
+                            pathEffect = DashPathEffect(d.map { (it * r).coerceAtLeast(1.5f) }.toFloatArray(), 0f)
+                        }
+                    }
+                    val path = Path().apply {
+                        moveTo(op.startX * r, op.startY * r)
+                        op.segments.forEach { seg ->
+                            cubicTo(seg.c1x * r, seg.c1y * r, seg.c2x * r, seg.c2y * r, seg.x * r, seg.y * r)
+                        }
+                        if (op.closed) close()
+                    }
+                    canvas.drawPath(path, p)
                 }
-                "sym_polish_line", "sym_abrasion", "sym_scratch" -> {
-                    strokePaint.color = greenInt
-                    canvas.drawLine(-r, -r * 0.3f, r, -r * 0.3f, strokePaint)
-                    canvas.drawLine(-r * 0.8f, r * 0.3f, r * 0.8f, r * 0.3f, strokePaint)
-                }
-                else -> {
-                    canvas.drawCircle(0f, 0f, r * 0.82f, strokePaint)
-                    textPaint.color = col
-                    textPaint.textSize = (r * 0.74f).coerceIn(11f, 24f)
-                    canvas.drawText(def?.shortCode ?: "X", 0f, textPaint.textSize * 0.35f, textPaint)
+                is SymbolVectorOp.Ellipse -> {
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = op.ink.argb
+                        style = if (op.fill) Paint.Style.FILL else Paint.Style.STROKE
+                        strokeWidth = (baseStrokeWidth * op.strokeFactor).coerceAtLeast(1.4f)
+                        strokeCap = Paint.Cap.ROUND
+                        op.dashNorm?.let { d ->
+                            pathEffect = DashPathEffect(d.map { (it * r).coerceAtLeast(1.5f) }.toFloatArray(), 0f)
+                        }
+                    }
+                    canvas.drawOval(
+                        RectF((op.cx - op.rx) * r, (op.cy - op.ry) * r, (op.cx + op.rx) * r, (op.cy + op.ry) * r),
+                        p,
+                    )
                 }
             }
-            canvas.restore()
         }
     }
 }

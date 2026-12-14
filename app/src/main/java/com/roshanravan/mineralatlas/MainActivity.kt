@@ -955,6 +955,12 @@ private fun ToolRouteContent(
             initialQuery = value,
             onOpenWeightEstimator = { onOpenTool(Toolkit.Carats, "Diamond") },
         )
+        Toolkit.DiamondRecutPlanner -> DiamondRecutPlannerScreen(
+            initialQuery = value,
+            onOpenDiamondPriceCalc = { onOpenTool(Toolkit.DiamondPriceCalculator, "") },
+            onOpenInclusionPlotter = { onOpenTool(Toolkit.InclusionPlotter, "mode:diamond") },
+            onOpenWorkbench = { onOpenTool(Toolkit.ExaminationWorkbench, "") },
+        )
         Toolkit.ColoredStoneClarity -> ColoredStoneClarityScreen(
             initialQuery = value,
             onOpenCriticalAngle = { onOpenTool(Toolkit.CriticalAngle, "") },

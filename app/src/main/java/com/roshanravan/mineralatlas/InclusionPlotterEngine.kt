@@ -44,10 +44,11 @@ internal enum class PlotViewSide(val key: String, val label: String) {
 }
 
 internal enum class PlotSymbolColorRole(val key: String, val label: String) {
-    Red("red", "Internal (Red)"),
-    Green("green", "External / Blemish (Green)"),
-    RedGreen("red_green", "Surface-Reaching (Red + Green)"),
-    Blue("blue", "Custom / Note (Blue)");
+    Red("red", "Red (Internal)"),
+    Green("green", "Green (External)"),
+    RedGreen("red_green", "Red + Green (Internal/Surface)"),
+    Black("black", "Black (EF / Metalwork)"),
+    Blue("blue", "Blue (Custom Note)");
 
     companion object {
         fun fromKey(raw: String?): PlotSymbolColorRole =
@@ -58,11 +59,18 @@ internal enum class PlotSymbolColorRole(val key: String, val label: String) {
 internal enum class PlotStrokeKind(val key: String, val label: String) {
     Freehand("freehand", "Freehand"),
     Line("line", "Line"),
-    Curve("curve", "Curve");
+    Curve("curve", "Curve"),
+    DashedLine("dashed_line", "Dashed Line"),
+    Circle("circle", "Circle / Ellipse"),
+    Polygon("polygon", "Polygon"),
+    ParallelLines("parallel_lines", "Parallel Lines"),
+    HatchedArea("hatched_area", "Hatched Area"),
+    Dot("dot", "Dot"),
+    TextNote("text_note", "Text");
 
     companion object {
         fun fromKey(raw: String?): PlotStrokeKind =
-            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) } ?: Freehand
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) || it.name.equals(raw, ignoreCase = true) } ?: Freehand
     }
 }
 
@@ -168,9 +176,10 @@ internal data class UnifiedPlottedSymbol(
     val view: PlotViewSide,
     val normX: Float,           // 0f..1f within diagram square/frame
     val normY: Float,           // 0f..1f within diagram square/frame
-    val scale: Float = 1.0f,    // 0.5f..2.4f
+    val scale: Float = 1.0f,    // 0.5f..2.6f
     val rotationDeg: Float = 0f,// -180f..180f
     val note: String = "",
+    val groupId: String? = null,
 )
 
 internal data class NormPoint(
@@ -186,7 +195,40 @@ internal data class UnifiedPlotStroke(
     val strokeWidthNorm: Float = 0.007f, // relative to diagram min dimension
     val points: List<NormPoint>,
     val note: String = "",
-)
+    val rotationDeg: Float = 0f,
+    val scaleX: Float = 1.0f,
+    val scaleY: Float = 1.0f,
+    val dashed: Boolean = false,
+    val label: String = "",
+    val groupId: String? = null,
+) {
+    fun centroid(): NormPoint {
+        if (points.isEmpty()) return NormPoint(0.5f, 0.5f)
+        val minX = points.minOf { it.x }
+        val maxX = points.maxOf { it.x }
+        val minY = points.minOf { it.y }
+        val maxY = points.maxOf { it.y }
+        return NormPoint((minX + maxX) / 2f, (minY + maxY) / 2f)
+    }
+
+    /** Transforms a raw local point by this stroke's (scaleX, scaleY) and rotationDeg around its centroid. */
+    fun transformedPoints(): List<NormPoint> {
+        if (points.isEmpty()) return emptyList()
+        if (rotationDeg == 0f && scaleX == 1f && scaleY == 1f) return points
+        val c = centroid()
+        val rad = rotationDeg * PI / 180.0
+        val cosR = cos(rad).toFloat()
+        val sinR = sin(rad).toFloat()
+        return points.map { pt ->
+            val dx = (pt.x - c.x) * scaleX
+            val dy = (pt.y - c.y) * scaleY
+            NormPoint(
+                x = c.x + dx * cosR - dy * sinR,
+                y = c.y + dx * sinR + dy * cosR,
+            )
+        }
+    }
+}
 
 internal data class PlotTemplateSelection(
     val source: PlotTemplateSource = PlotTemplateSource.BuiltIn,
@@ -217,6 +259,7 @@ internal data class PlotExaminationMetadata(
     val examinationDate: String = "",
     val examinerNotes: String = "",
     val customReference: String = "",
+    val nonPlottedCharacteristics: List<String> = emptyList(),
 )
 
 internal data class PlotLayerSnapshot(
@@ -270,7 +313,7 @@ internal data class UnifiedInclusionPlot(
     val strokes: List<UnifiedPlotStroke> = emptyList(),
     val createdEpochMs: Long = 0L,
     val updatedEpochMs: Long = 0L,
-    val schemaVersion: Int = 2,
+    val schemaVersion: Int = 3,
 )
 
 internal data class PlotComparisonDiff(
@@ -314,83 +357,98 @@ internal object InclusionPlotterEngine {
     )
 
     /**
-     * 28 verified plotting symbols explicitly distinguishing Standardized GIA-aligned symbols (22)
-     * from Colored-Stone / MineralAtlas Original symbols (6).
+     * 32 plotting symbols explicitly separating all 26 authoritative GIA DDG-11 (p. 20)
+     * standard representations (15 Internal + 11 External) from 6 Colored-Stone / MineralAtlas
+     * original bench symbols.
+     *
+     * Characteristics explicitly listed as NOT plotted in GIA DDG-11 p. 20 (Internal Laser Drilling,
+     * Bearded Girdle, Lizard Skin, Etch Channels, Natural Radiation Stains) are intentionally
+     * excluded from the standard symbol catalog and recorded under Non-Plotted Report Comments.
      */
     val ALL_SYMBOLS: List<UnifiedPlotSymbolDef> = listOf(
-        // ── Standardized GIA-aligned Internal Inclusions (Red) ──────────────
-        UnifiedPlotSymbolDef("sym_crystal", "Crystal", "Xtl", PlotSymbolColorRole.Red, "Internal", true,
+        // ── 15 Standard Internal Characteristics (GIA DDG-11, p. 20) ────────
+        UnifiedPlotSymbolDef("sym_bruise", "Bruise", "Br", PlotSymbolColorRole.Red, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Mineral crystal enclosed within the host stone (solid red closed contour)."),
-        UnifiedPlotSymbolDef("sym_pinpoint", "Pinpoint", "Pp", PlotSymbolColorRole.Red, "Internal", true,
+            "Small impact area accompanied by root-like radiating feathers (red crossing X strokes)."),
+        UnifiedPlotSymbolDef("sym_cavity", "Cavity", "Cv", PlotSymbolColorRole.RedGreen, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Minute crystal appearing as a tiny dot at 10× magnification (red dot)."),
+            "Angular or rounded surface opening where a crystal dropped out (green outline with parallel diagonal red hatching)."),
+        UnifiedPlotSymbolDef("sym_chip", "Chip", "Ch", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Shallow opening at the girdle edge, facet junction, or culet (open red inverted-V caret)."),
+        UnifiedPlotSymbolDef("sym_cleavage", "Cleavage", "Clv", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Straight planar break parallel to a crystallographic cleavage direction (two parallel slanted red strokes)."),
         UnifiedPlotSymbolDef("sym_cloud", "Cloud", "Cld", PlotSymbolColorRole.Red, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Tightly grouped cluster of pinpoints appearing hazy (red dotted perimeter)."),
-        UnifiedPlotSymbolDef("sym_feather", "Feather", "Fth", PlotSymbolColorRole.Red, "Internal", true,
+            "Tightly grouped cluster of pinpoints appearing hazy (finely dotted red oval perimeter)."),
+        UnifiedPlotSymbolDef("sym_crystal", "Crystal", "Xtl", PlotSymbolColorRole.Red, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Internal break, cleavage, or fracture reflecting light (red feathered line)."),
+            "Mineral crystal enclosed within the host stone (irregular organic closed red outline)."),
+        UnifiedPlotSymbolDef("sym_feather", "Feather", "Ftr", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Internal break, fracture, or fissure reflecting light (sinuous S-curved red line)."),
+        UnifiedPlotSymbolDef("sym_grain_center", "Grain Center", "GrCnt", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.Custom),
+            "Small concentrated area of crystal structure distortion (red 6-ray intersecting asterisk)."),
+        UnifiedPlotSymbolDef("sym_indented_natural", "Indented Natural", "IndN", PlotSymbolColorRole.RedGreen, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Original rough crystal surface dipping below the finished contour (outer red inverted-V with nested inner green inverted-V)."),
+        UnifiedPlotSymbolDef("sym_internal_graining", "Internal Graining", "IntGr", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.Custom),
+            "Internal irregular crystal growth lines, planes, or phantom zones (gently waving dashed red line)."),
+        UnifiedPlotSymbolDef("sym_knot", "Knot", "K", PlotSymbolColorRole.RedGreen, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.Custom),
+            "Included diamond crystal reaching the polished surface (outer green irregular polygon enclosing an inner red polygon)."),
+        UnifiedPlotSymbolDef("sym_laser_drill_hole", "Laser Drill-hole", "LDH", PlotSymbolColorRole.RedGreen, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.Custom),
+            "Surface-reaching microscopic laser tunnel bored to reach an inclusion (small green ring with central red dot)."),
         UnifiedPlotSymbolDef("sym_needle", "Needle", "Ndl", PlotSymbolColorRole.Red, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Long, thin, rod-like included crystal (fine red linear bar)."),
-        UnifiedPlotSymbolDef("sym_twinning_wisp", "Twinning Wisp", "TW", PlotSymbolColorRole.Red, "Internal", true,
+            "Long, thin, rod-like included crystal (short straight slanted red stroke)."),
+        UnifiedPlotSymbolDef("sym_pinpoint", "Pinpoint", "Pp", PlotSymbolColorRole.Red, "Internal", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Minute crystal appearing as a tiny dot at 10× magnification (solid red pinpoint dot)."),
+        UnifiedPlotSymbolDef("sym_twinning_wisp", "Twinning Wisp", "W", PlotSymbolColorRole.Red, "Internal", true,
             setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Series of pinpoints, clouds, or crystals aligned along a diamond twinning plane (red wavy ribbon)."),
-        UnifiedPlotSymbolDef("sym_internal_graining", "Internal Graining", "IG", PlotSymbolColorRole.Red, "Internal", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Internal irregular crystal growth lines, planes, or phantom zones (red dashed lines)."),
-        UnifiedPlotSymbolDef("sym_bearded_girdle", "Bearded Girdle", "BG", PlotSymbolColorRole.Red, "Internal", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Fine hair-like feathers extending inward from the girdle edge (short red tick strokes)."),
-        UnifiedPlotSymbolDef("sym_laser_drill_hole", "Laser Drill Hole", "LDH", PlotSymbolColorRole.Red, "Internal", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Surface-reaching microscopic laser tunnel bored to reach an internal inclusion (red straight line with dot)."),
-        UnifiedPlotSymbolDef("sym_internal_laser", "Internal Laser Drilling", "ILD", PlotSymbolColorRole.Red, "Internal", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Non-surface-reaching laser-induced internal fracture network (KM/ILD; red zigzag cluster)."),
+            "Series of pinpoints, clouds, or crystals aligned along a twinning plane (curved red arc crossed near both ends by short ticks)."),
 
-        // ── Standardized GIA-aligned Surface-Reaching Features (Red + Green) ─
-        UnifiedPlotSymbolDef("sym_knot", "Knot", "Knt", PlotSymbolColorRole.RedGreen, "Surface-Reaching", true,
+        // ── 11 Standard External Characteristics (GIA DDG-11, p. 20) ────────
+        UnifiedPlotSymbolDef("sym_abrasion", "Abrasions", "Abr", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Series of minute nicks along facet junctions giving a white fuzzy appearance (green jagged micro-hatched edge strip)."),
+        UnifiedPlotSymbolDef("sym_natural", "Natural", "N", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Unpolished portion of original rough crystal skin (open green inverted-V caret; plotted for identification)."),
+        UnifiedPlotSymbolDef("sym_natural_girdle", "Natural confined to girdle", "N", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Original rough natural restricted strictly to the girdle width (green line parallel outside black girdle reference line)."),
+        UnifiedPlotSymbolDef("sym_nick", "Nick", "Nk", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Small notch on a girdle or facet edge with negligible depth (small downward-pointing green V-notch)."),
+        UnifiedPlotSymbolDef("sym_pit", "Pit", "Pit", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Small shallow surface opening resembling a tiny dot (solid green dot)."),
+        UnifiedPlotSymbolDef("sym_polish_line", "Polish Lines", "PL", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
+            "Fine parallel wheel-polishing lines confined to a single facet (tightly spaced parallel diagonal green strokes)."),
+        UnifiedPlotSymbolDef("sym_burn_mark", "Burn Mark", "Brn", PlotSymbolColorRole.Green, "External", true,
             setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Included diamond crystal reaching the polished surface (red polygon bordered in green)."),
-        UnifiedPlotSymbolDef("sym_indented_natural", "Indented Natural", "IN", PlotSymbolColorRole.RedGreen, "Surface-Reaching", true,
+            "Hazy whitish surface clouding caused by polishing or torch heat (irregular curly looped green squiggle)."),
+        UnifiedPlotSymbolDef("sym_scratch", "Scratch", "S", PlotSymbolColorRole.Green, "External", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Portion of original rough crystal surface dipping below the finished contour (red & green bracketed outline)."),
-        UnifiedPlotSymbolDef("sym_cavity", "Cavity", "Cav", PlotSymbolColorRole.RedGreen, "Surface-Reaching", true,
+            "Thin linear white surface mark across one or more facets (slender gently kinked green stroke)."),
+        UnifiedPlotSymbolDef("sym_surface_graining", "Surface Graining", "SGr", PlotSymbolColorRole.Green, "External", true,
+            setOf(PlotterMode.Diamond, PlotterMode.Custom),
+            "Surface expression of internal crystal growth irregularity (gently curving dashed green line)."),
+        UnifiedPlotSymbolDef("sym_extra_facet", "Extra Facet", "EF", PlotSymbolColorRole.Black, "External", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Large or angular surface opening where a crystal dropped out or fractured (red ring with green rim)."),
-        UnifiedPlotSymbolDef("sym_chip", "Chip", "Chp", PlotSymbolColorRole.RedGreen, "Surface-Reaching", true,
+            "Unplanned facet placed without symmetry, plotted for identification (tall narrow black open inverted-V wedge)."),
+        UnifiedPlotSymbolDef("sym_metalwork", "Metalwork", "Metal", PlotSymbolColorRole.Black, "External", true,
             setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Shallow opening at the girdle edge, facet junction, or culet (red/green notched wedge)."),
+            "Prong, bezel, or mounting metalwork obstructing view on a mounted stone (gently curved black dashed line)."),
 
-        // ── Standardized GIA-aligned External Blemishes (Green) ─────────────
-        UnifiedPlotSymbolDef("sym_natural", "Natural", "Nat", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Unpolished original rough crystal skin left on or near the girdle (green double-bar outline)."),
-        UnifiedPlotSymbolDef("sym_extra_facet", "Extra Facet", "EF", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Unplanned facet placed without symmetry, often near girdle or pavilion (green outlined polygon)."),
-        UnifiedPlotSymbolDef("sym_polish_line", "Polish Line", "PL", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Fine parallel wheel-polishing lines confined to a single facet (parallel green strokes)."),
-        UnifiedPlotSymbolDef("sym_abrasion", "Abrasion", "Abr", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Series of minute nicks along facet junctions giving a white fuzzy appearance (green hatched edge)."),
-        UnifiedPlotSymbolDef("sym_nick", "Nick", "Nck", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Small notch on a girdle or facet edge with negligible depth (small green V-notch)."),
-        UnifiedPlotSymbolDef("sym_scratch", "Scratch", "Scr", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.ColoredGemstone, PlotterMode.Custom),
-            "Thin linear white surface mark across one or more facets (curved green line)."),
-        UnifiedPlotSymbolDef("sym_burn_mark", "Burn Mark", "Brn", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Hazy whitish surface clouding caused by excessive heat during polishing or torch work (green stippled ring)."),
-        UnifiedPlotSymbolDef("sym_lizard_skin", "Lizard Skin", "LS", PlotSymbolColorRole.Green, "External Blemish", true,
-            setOf(PlotterMode.Diamond, PlotterMode.Custom),
-            "Wavy or bumpy uneven polish texture on a facet surface (green wavy parallel arcs)."),
-
-        // ── Colored-Stone & MineralAtlas Original Bench Symbols (6) ─────────
+        // ── 6 Colored-Stone & MineralAtlas Original Bench Symbols ───────────
         UnifiedPlotSymbolDef("sym_silk", "Silk (Intersecting Needles)", "Slk", PlotSymbolColorRole.Red, "Colored Stone / Original", false,
             setOf(PlotterMode.ColoredGemstone, PlotterMode.Custom),
             "Fine intersecting rutile/boehmite needles typical in corundum and colored stones (MineralAtlas original red 60° crosshatch)."),
@@ -411,7 +469,21 @@ internal object InclusionPlotterEngine {
             "User-defined observation pin for custom bench notes or non-standard features (MineralAtlas original blue reticle)."),
     )
 
+    val STANDARD_INTERNAL_SYMBOLS: List<UnifiedPlotSymbolDef> =
+        ALL_SYMBOLS.filter { it.isStandardizedGia && it.category == "Internal" }
+
+    val STANDARD_EXTERNAL_SYMBOLS: List<UnifiedPlotSymbolDef> =
+        ALL_SYMBOLS.filter { it.isStandardizedGia && it.category == "External" }
+
     val SYMBOLS_BY_ID: Map<String, UnifiedPlotSymbolDef> = ALL_SYMBOLS.associateBy { it.id }
+
+    fun displayLabelForSymbolId(symbolId: String): String =
+        SYMBOLS_BY_ID[symbolId]?.label
+            ?: InclusionPlotSymbolLibrary.LEGACY_RETIRED_SYMBOL_LABELS[symbolId]
+            ?: "Legacy Custom ($symbolId)"
+
+    fun shortCodeForSymbolId(symbolId: String): String =
+        SYMBOLS_BY_ID[symbolId]?.shortCode ?: "Leg"
 
     fun symbolsForMode(mode: PlotterMode): List<UnifiedPlotSymbolDef> =
         if (mode == PlotterMode.Custom) ALL_SYMBOLS else ALL_SYMBOLS.filter { mode in it.applicableModes }
@@ -816,13 +888,18 @@ internal object InclusionPlotterEngine {
         } ?: BUILT_IN_TEMPLATES.first()
 
         val migratedSymbols = legacy.marks.map { m ->
+            val keptId = when {
+                m.symbolId in SYMBOLS_BY_ID -> m.symbolId
+                InclusionPlotSymbolLibrary.isLegacyRetiredSymbol(m.symbolId) -> m.symbolId
+                else -> "sym_custom_marker"
+            }
             UnifiedPlottedSymbol(
                 id = m.id.ifBlank { "migrated_${m.symbolId}_${m.normX}_${m.normY}" },
-                symbolId = if (m.symbolId in SYMBOLS_BY_ID) m.symbolId else "sym_custom_marker",
+                symbolId = keptId,
                 view = PlotViewSide.fromKey(m.view),
                 normX = m.normX.coerceIn(0.03f, 0.97f),
                 normY = m.normY.coerceIn(0.03f, 0.97f),
-                scale = m.scale.coerceIn(0.5f, 2.4f),
+                scale = m.scale.coerceIn(0.5f, 2.6f),
                 rotationDeg = 0f,
                 note = m.note,
             )
@@ -862,9 +939,231 @@ internal object InclusionPlotterEngine {
     ): UnifiedPlottedSymbol? {
         return symbols.asReversed().firstOrNull { s ->
             if (s.view != view) return@firstOrNull false
-            val radius = (hitRadiusNorm * s.scale.coerceIn(0.7f, 1.8f)).coerceAtLeast(0.045f)
+            val radius = (hitRadiusNorm * s.scale.coerceIn(0.7f, 1.8f)).coerceAtLeast(0.052f)
             hypot((s.normX - normX).toDouble(), (s.normY - normY).toDouble()) <= radius
         }
+    }
+
+    private fun pointToSegmentDist(px: Float, py: Float, ax: Float, ay: Float, bx: Float, by: Float): Double {
+        val dx = (bx - ax).toDouble()
+        val dy = (by - ay).toDouble()
+        val lenSq = dx * dx + dy * dy
+        if (lenSq < 1e-9) return hypot((px - ax).toDouble(), (py - ay).toDouble())
+        val t = (((px - ax) * dx + (py - ay) * dy) / lenSq).coerceIn(0.0, 1.0)
+        return hypot(px - (ax + t * dx), py - (ay + t * dy))
+    }
+
+    /**
+     * Finds the topmost editable freehand/manual stroke near `(normX, normY)` on the active view,
+     * honoring rotation, scaling, circles, polygons, dots, and text annotations.
+     */
+    fun hitTestStroke(
+        strokes: List<UnifiedPlotStroke>,
+        view: PlotViewSide,
+        normX: Float,
+        normY: Float,
+        hitToleranceNorm: Float = 0.052f,
+    ): UnifiedPlotStroke? {
+        return strokes.asReversed().firstOrNull { st ->
+            if (st.view != view || st.points.isEmpty()) return@firstOrNull false
+            val pts = st.transformedPoints()
+            when (st.kind) {
+                PlotStrokeKind.Dot, PlotStrokeKind.TextNote -> {
+                    val p = pts.first()
+                    hypot((p.x - normX).toDouble(), (p.y - normY).toDouble()) <= hitToleranceNorm * 1.25
+                }
+                PlotStrokeKind.Circle, PlotStrokeKind.HatchedArea -> {
+                    val minX = pts.minOf { it.x } - hitToleranceNorm * 0.5f
+                    val maxX = pts.maxOf { it.x } + hitToleranceNorm * 0.5f
+                    val minY = pts.minOf { it.y } - hitToleranceNorm * 0.5f
+                    val maxY = pts.maxOf { it.y } + hitToleranceNorm * 0.5f
+                    normX in minX..maxX && normY in minY..maxY
+                }
+                else -> {
+                    if (pts.size == 1) {
+                        hypot((pts[0].x - normX).toDouble(), (pts[0].y - normY).toDouble()) <= hitToleranceNorm
+                    } else {
+                        var minDist = Double.MAX_VALUE
+                        for (i in 0 until pts.lastIndex) {
+                            val d = pointToSegmentDist(normX, normY, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y)
+                            if (d < minDist) minDist = d
+                        }
+                        if (st.kind == PlotStrokeKind.Polygon && pts.size >= 3) {
+                            val dClose = pointToSegmentDist(normX, normY, pts.last().x, pts.last().y, pts.first().x, pts.first().y)
+                            if (dClose < minDist) minDist = dClose
+                        }
+                        minDist <= hitToleranceNorm
+                    }
+                }
+            }
+        }
+    }
+
+    fun moveStroke(stroke: UnifiedPlotStroke, dx: Float, dy: Float): UnifiedPlotStroke {
+        if (stroke.points.isEmpty()) return stroke
+        val minX = stroke.points.minOf { it.x }
+        val maxX = stroke.points.maxOf { it.x }
+        val minY = stroke.points.minOf { it.y }
+        val maxY = stroke.points.maxOf { it.y }
+        val clampedDx = dx.coerceIn(0.02f - minX, 0.98f - maxX)
+        val clampedDy = dy.coerceIn(0.02f - minY, 0.98f - maxY)
+        return stroke.copy(
+            points = stroke.points.map { NormPoint(it.x + clampedDx, it.y + clampedDy) }
+        )
+    }
+
+    fun duplicateSymbol(sym: UnifiedPlottedSymbol, newId: String): UnifiedPlottedSymbol = sym.copy(
+        id = newId,
+        normX = (sym.normX + 0.035f).coerceIn(0.03f, 0.97f),
+        normY = (sym.normY + 0.035f).coerceIn(0.03f, 0.97f),
+        groupId = null,
+    )
+
+    fun duplicateStroke(stroke: UnifiedPlotStroke, newId: String): UnifiedPlotStroke =
+        moveStroke(stroke.copy(id = newId, groupId = null), 0.035f, 0.035f)
+
+    /**
+     * Groups selected symbols and/or strokes into one cohesive multicolored object
+     * while preserving every component's independent scientific color.
+     */
+    fun groupItems(
+        snapshot: PlotLayerSnapshot,
+        symbolIds: Set<String>,
+        strokeIds: Set<String>,
+        groupId: String,
+    ): PlotLayerSnapshot {
+        if (symbolIds.size + strokeIds.size < 2) return snapshot
+        return snapshot.copy(
+            symbols = snapshot.symbols.map { if (it.id in symbolIds) it.copy(groupId = groupId) else it },
+            strokes = snapshot.strokes.map { if (it.id in strokeIds) it.copy(groupId = groupId) else it },
+        )
+    }
+
+    fun ungroupItems(snapshot: PlotLayerSnapshot, groupId: String): PlotLayerSnapshot = snapshot.copy(
+        symbols = snapshot.symbols.map { if (it.groupId == groupId) it.copy(groupId = null) else it },
+        strokes = snapshot.strokes.map { if (it.groupId == groupId) it.copy(groupId = null) else it },
+    )
+
+    fun moveGroup(snapshot: PlotLayerSnapshot, groupId: String, dx: Float, dy: Float): PlotLayerSnapshot = snapshot.copy(
+        symbols = snapshot.symbols.map { s ->
+            if (s.groupId == groupId) {
+                s.copy(
+                    normX = (s.normX + dx).coerceIn(0.02f, 0.98f),
+                    normY = (s.normY + dy).coerceIn(0.02f, 0.98f),
+                )
+            } else s
+        },
+        strokes = snapshot.strokes.map { st ->
+            if (st.groupId == groupId) moveStroke(st, dx, dy) else st
+        },
+    )
+
+    fun rotateGroup(snapshot: PlotLayerSnapshot, groupId: String, deltaDeg: Float): PlotLayerSnapshot {
+        val gSyms = snapshot.symbols.filter { it.groupId == groupId }
+        val gStrokes = snapshot.strokes.filter { it.groupId == groupId }
+        val allPts = gSyms.map { NormPoint(it.normX, it.normY) } + gStrokes.flatMap { it.points }
+        if (allPts.isEmpty()) return snapshot
+        val cx = (allPts.minOf { it.x } + allPts.maxOf { it.x }) / 2f
+        val cy = (allPts.minOf { it.y } + allPts.maxOf { it.y }) / 2f
+        val rad = deltaDeg * PI / 180.0
+        val cosR = cos(rad).toFloat()
+        val sinR = sin(rad).toFloat()
+        fun rotPt(p: NormPoint): NormPoint {
+            val dx = p.x - cx
+            val dy = p.y - cy
+            return NormPoint(
+                (cx + dx * cosR - dy * sinR).coerceIn(0.02f, 0.98f),
+                (cy + dx * sinR + dy * cosR).coerceIn(0.02f, 0.98f),
+            )
+        }
+        return snapshot.copy(
+            symbols = snapshot.symbols.map { s ->
+                if (s.groupId == groupId) {
+                    val np = rotPt(NormPoint(s.normX, s.normY))
+                    s.copy(normX = np.x, normY = np.y, rotationDeg = ((s.rotationDeg + deltaDeg + 540f) % 360f) - 180f)
+                } else s
+            },
+            strokes = snapshot.strokes.map { st ->
+                if (st.groupId == groupId) {
+                    st.copy(
+                        points = st.points.map(::rotPt),
+                        rotationDeg = ((st.rotationDeg + deltaDeg + 540f) % 360f) - 180f,
+                    )
+                } else st
+            },
+        )
+    }
+
+    fun scaleGroup(snapshot: PlotLayerSnapshot, groupId: String, factor: Float): PlotLayerSnapshot {
+        val f = factor.coerceIn(0.5f, 2.0f)
+        val gSyms = snapshot.symbols.filter { it.groupId == groupId }
+        val gStrokes = snapshot.strokes.filter { it.groupId == groupId }
+        val allPts = gSyms.map { NormPoint(it.normX, it.normY) } + gStrokes.flatMap { it.points }
+        if (allPts.isEmpty()) return snapshot
+        val cx = (allPts.minOf { it.x } + allPts.maxOf { it.x }) / 2f
+        val cy = (allPts.minOf { it.y } + allPts.maxOf { it.y }) / 2f
+        fun scalePt(p: NormPoint): NormPoint = NormPoint(
+            (cx + (p.x - cx) * f).coerceIn(0.02f, 0.98f),
+            (cy + (p.y - cy) * f).coerceIn(0.02f, 0.98f),
+        )
+        return snapshot.copy(
+            symbols = snapshot.symbols.map { s ->
+                if (s.groupId == groupId) {
+                    val np = scalePt(NormPoint(s.normX, s.normY))
+                    s.copy(normX = np.x, normY = np.y, scale = (s.scale * f).coerceIn(0.5f, 2.6f))
+                } else s
+            },
+            strokes = snapshot.strokes.map { st ->
+                if (st.groupId == groupId) {
+                    st.copy(points = st.points.map(::scalePt))
+                } else st
+            },
+        )
+    }
+
+    fun duplicateGroup(snapshot: PlotLayerSnapshot, groupId: String, newGroupId: String, idPrefix: String): PlotLayerSnapshot {
+        val dupSyms = snapshot.symbols.filter { it.groupId == groupId }.mapIndexed { idx, s ->
+            s.copy(
+                id = "${idPrefix}_s_$idx",
+                normX = (s.normX + 0.035f).coerceIn(0.03f, 0.97f),
+                normY = (s.normY + 0.035f).coerceIn(0.03f, 0.97f),
+                groupId = newGroupId,
+            )
+        }
+        val dupStrokes = snapshot.strokes.filter { it.groupId == groupId }.mapIndexed { idx, st ->
+            moveStroke(st.copy(id = "${idPrefix}_st_$idx", groupId = newGroupId), 0.035f, 0.035f)
+        }
+        return snapshot.copy(
+            symbols = snapshot.symbols + dupSyms,
+            strokes = snapshot.strokes + dupStrokes,
+        )
+    }
+
+    fun deleteGroup(snapshot: PlotLayerSnapshot, groupId: String): PlotLayerSnapshot = snapshot.copy(
+        symbols = snapshot.symbols.filterNot { it.groupId == groupId },
+        strokes = snapshot.strokes.filterNot { it.groupId == groupId },
+    )
+
+    fun reorderSymbol(symbols: List<UnifiedPlottedSymbol>, id: String, bringForward: Boolean): List<UnifiedPlottedSymbol> {
+        val idx = symbols.indexOfFirst { it.id == id }
+        if (idx < 0) return symbols
+        val target = if (bringForward) (idx + 1).coerceAtMost(symbols.lastIndex) else (idx - 1).coerceAtLeast(0)
+        if (target == idx) return symbols
+        val mut = symbols.toMutableList()
+        val item = mut.removeAt(idx)
+        mut.add(target, item)
+        return mut
+    }
+
+    fun reorderStroke(strokes: List<UnifiedPlotStroke>, id: String, bringForward: Boolean): List<UnifiedPlotStroke> {
+        val idx = strokes.indexOfFirst { it.id == id }
+        if (idx < 0) return strokes
+        val target = if (bringForward) (idx + 1).coerceAtMost(strokes.lastIndex) else (idx - 1).coerceAtLeast(0)
+        if (target == idx) return strokes
+        val mut = strokes.toMutableList()
+        val item = mut.removeAt(idx)
+        mut.add(target, item)
+        return mut
     }
 
     /**
@@ -935,12 +1234,19 @@ internal object InclusionPlotterEngine {
             } else {
                 plot.symbols.groupBy { s ->
                     val def = SYMBOLS_BY_ID[s.symbolId]
-                    val tag = if (def?.isStandardizedGia == true) "Std" else "Orig"
-                    "${s.view.label} · ${def?.label ?: s.symbolId} [$tag]"
+                    val tag = when {
+                        def?.isStandardizedGia == true -> def.shortCode
+                        def != null -> "Orig:${def.shortCode}"
+                        else -> "Legacy"
+                    }
+                    "${s.view.label} · ${displayLabelForSymbolId(s.symbolId)} ($tag)"
                 }.forEach { (k, list) ->
                     val notesStr = list.mapNotNull { it.note.takeIf(String::isNotBlank) }.joinToString("; ")
                     appendLine("  • $k (×${list.size})${if (notesStr.isNotBlank()) " — $notesStr" else ""}")
                 }
+            }
+            if (m.nonPlottedCharacteristics.isNotEmpty()) {
+                appendLine("Non-Plotted Characteristics (Report Comments): ${m.nonPlottedCharacteristics.joinToString(", ")}")
             }
             if (m.crownObservations.isNotBlank()) appendLine("Crown Notes: ${m.crownObservations}")
             if (m.pavilionObservations.isNotBlank()) appendLine("Pavilion Notes: ${m.pavilionObservations}")
@@ -976,12 +1282,7 @@ internal object InclusionPlotterEngine {
 
         fun fmt(v: Float): String = String.format(Locale.US, "%.1f", v)
 
-        fun colorHex(role: PlotSymbolColorRole): String = when (role) {
-            PlotSymbolColorRole.Red -> "#D32F2F"
-            PlotSymbolColorRole.Green -> "#2E7D32"
-            PlotSymbolColorRole.RedGreen -> "#D32F2F"
-            PlotSymbolColorRole.Blue -> "#1565C0"
-        }
+        fun colorHex(role: PlotSymbolColorRole): String = PlotInk.fromColorRole(role).hex
 
         fun appendVectorCut(sb: StringBuilder, vec: CutVectorDrawing, ox: Float, oy: Float, box: Float) {
             val pad = 16f
@@ -1091,63 +1392,105 @@ internal object InclusionPlotterEngine {
 
         fun appendMarksForSide(sb: StringBuilder, side: PlotViewSide, ox: Float, oy: Float, box: Float) {
             plot.strokes.filter { it.view == side }.forEach { st ->
-                if (st.points.size < 2) return@forEach
+                val pts = st.transformedPoints()
+                if (pts.isEmpty()) return@forEach
                 val col = colorHex(st.colorRole)
-                val sw = fmt((st.strokeWidthNorm * box).coerceIn(1.2f, 10f))
+                val swNum = (st.strokeWidthNorm * box).coerceIn(1.2f, 10f)
+                val sw = fmt(swNum)
+                val dashAttr = if (st.dashed || st.kind == PlotStrokeKind.DashedLine) {
+                    """ stroke-dasharray="${fmt(swNum * 3.2f)},${fmt(swNum * 2.2f)}""""
+                } else ""
                 when (st.kind) {
-                    PlotStrokeKind.Line -> {
-                        val a = st.points.first()
-                        val b = st.points.last()
-                        sb.appendLine("""  <line x1="${fmt(ox + a.x * box)}" y1="${fmt(oy + a.y * box)}" x2="${fmt(ox + b.x * box)}" y2="${fmt(oy + b.y * box)}" stroke="$col" stroke-width="$sw" stroke-linecap="round"/>""")
+                    PlotStrokeKind.Dot -> {
+                        val p = pts.first()
+                        sb.appendLine("""  <circle cx="${fmt(ox + p.x * box)}" cy="${fmt(oy + p.y * box)}" r="${fmt((swNum * 1.15f).coerceAtLeast(2.2f))}" fill="$col"/>""")
+                    }
+                    PlotStrokeKind.TextNote -> {
+                        val p = pts.first()
+                        val txt = st.label.ifBlank { st.note }.ifBlank { "Note" }
+                        val fs = fmt((12f * ((st.scaleX + st.scaleY) / 2f)).coerceIn(8f, 26f))
+                        val cx = ox + p.x * box
+                        val cy = oy + p.y * box
+                        sb.appendLine("""  <text x="${fmt(cx)}" y="${fmt(cy)}" transform="rotate(${fmt(st.rotationDeg)},${fmt(cx)},${fmt(cy)})" font-size="$fs" font-weight="bold" fill="$col" font-family="sans-serif">${esc(txt)}</text>""")
+                    }
+                    PlotStrokeKind.Line, PlotStrokeKind.DashedLine -> {
+                        if (pts.size < 2) return@forEach
+                        val a = pts.first()
+                        val b = pts.last()
+                        sb.appendLine("""  <line x1="${fmt(ox + a.x * box)}" y1="${fmt(oy + a.y * box)}" x2="${fmt(ox + b.x * box)}" y2="${fmt(oy + b.y * box)}" stroke="$col" stroke-width="$sw" stroke-linecap="round"$dashAttr/>""")
                     }
                     PlotStrokeKind.Curve -> {
+                        if (pts.size < 2) return@forEach
+                        val a = pts.first()
+                        val b = pts.last()
+                        val mid = pts[pts.size / 2]
+                        sb.appendLine("""  <path d="M ${fmt(ox + a.x * box)} ${fmt(oy + a.y * box)} Q ${fmt(ox + mid.x * box)} ${fmt(oy + mid.y * box)} ${fmt(ox + b.x * box)} ${fmt(oy + b.y * box)}" fill="none" stroke="$col" stroke-width="$sw" stroke-linecap="round"$dashAttr/>""")
+                    }
+                    PlotStrokeKind.Circle -> {
+                        if (pts.size < 2) return@forEach
                         val a = st.points.first()
                         val b = st.points.last()
-                        val mid = st.points[st.points.size / 2]
-                        sb.appendLine("""  <path d="M ${fmt(ox + a.x * box)} ${fmt(oy + a.y * box)} Q ${fmt(ox + mid.x * box)} ${fmt(oy + mid.y * box)} ${fmt(ox + b.x * box)} ${fmt(oy + b.y * box)}" fill="none" stroke="$col" stroke-width="$sw" stroke-linecap="round"/>""")
+                        val cx = ox + ((a.x + b.x) / 2f) * box
+                        val cy = oy + ((a.y + b.y) / 2f) * box
+                        val rx = (abs(b.x - a.x) / 2f * st.scaleX * box).coerceAtLeast(3f)
+                        val ry = (abs(b.y - a.y) / 2f * st.scaleY * box).coerceAtLeast(3f)
+                        sb.appendLine("""  <ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(rx)}" ry="${fmt(ry)}" transform="rotate(${fmt(st.rotationDeg)},${fmt(cx)},${fmt(cy)})" fill="none" stroke="$col" stroke-width="$sw"$dashAttr/>""")
+                    }
+                    PlotStrokeKind.Polygon -> {
+                        if (pts.size < 2) return@forEach
+                        val ptStr = pts.joinToString(" ") { "${fmt(ox + it.x * box)},${fmt(oy + it.y * box)}" }
+                        sb.appendLine("""  <polygon points="$ptStr" fill="none" stroke="$col" stroke-width="$sw" stroke-linecap="round" stroke-linejoin="round"$dashAttr/>""")
+                    }
+                    PlotStrokeKind.ParallelLines -> {
+                        if (pts.size < 2) return@forEach
+                        val a = pts.first()
+                        val b = pts.last()
+                        val ax = ox + a.x * box
+                        val ay = oy + a.y * box
+                        val bx = ox + b.x * box
+                        val by = oy + b.y * box
+                        val len = hypot((bx - ax).toDouble(), (by - ay).toDouble()).toFloat().coerceAtLeast(1f)
+                        val nx = -(by - ay) / len
+                        val ny = (bx - ax) / len
+                        val gap = (swNum * 2.6f).coerceIn(4f, 12f)
+                        for (k in -1..1) {
+                            val off = k * gap
+                            sb.appendLine("""  <line x1="${fmt(ax + nx * off)}" y1="${fmt(ay + ny * off)}" x2="${fmt(bx + nx * off)}" y2="${fmt(by + ny * off)}" stroke="$col" stroke-width="$sw" stroke-linecap="round"$dashAttr/>""")
+                        }
+                    }
+                    PlotStrokeKind.HatchedArea -> {
+                        if (pts.size < 2) return@forEach
+                        val a = st.points.first()
+                        val b = st.points.last()
+                        val cx = ox + ((a.x + b.x) / 2f) * box
+                        val cy = oy + ((a.y + b.y) / 2f) * box
+                        val rx = (abs(b.x - a.x) / 2f * st.scaleX * box).coerceAtLeast(5f)
+                        val ry = (abs(b.y - a.y) / 2f * st.scaleY * box).coerceAtLeast(5f)
+                        sb.appendLine("""  <g transform="translate(${fmt(cx)},${fmt(cy)}) rotate(${fmt(st.rotationDeg)})">""")
+                        sb.appendLine("""    <ellipse cx="0" cy="0" rx="${fmt(rx)}" ry="${fmt(ry)}" fill="none" stroke="$col" stroke-width="$sw"/>""")
+                        for (k in -2..2) {
+                            val frac = k / 3.0f
+                            val yOff = frac * ry * 0.85f
+                            val halfW = rx * kotlin.math.sqrt((1f - (yOff / ry) * (yOff / ry)).coerceAtLeast(0f)) * 0.9f
+                            sb.appendLine("""    <line x1="${fmt(-halfW)}" y1="${fmt(yOff + ry * 0.18f)}" x2="${fmt(halfW)}" y2="${fmt(yOff - ry * 0.18f)}" stroke="$col" stroke-width="${fmt(swNum * 0.8f)}" stroke-linecap="round"/>""")
+                        }
+                        sb.appendLine("""  </g>""")
                     }
                     PlotStrokeKind.Freehand -> {
-                        val pts = st.points.joinToString(" ") { "${fmt(ox + it.x * box)},${fmt(oy + it.y * box)}" }
-                        sb.appendLine("""  <polyline points="$pts" fill="none" stroke="$col" stroke-width="$sw" stroke-linecap="round" stroke-linejoin="round"/>""")
+                        if (pts.size < 2) return@forEach
+                        val ptStr = pts.joinToString(" ") { "${fmt(ox + it.x * box)},${fmt(oy + it.y * box)}" }
+                        sb.appendLine("""  <polyline points="$ptStr" fill="none" stroke="$col" stroke-width="$sw" stroke-linecap="round" stroke-linejoin="round"$dashAttr/>""")
                     }
                 }
             }
 
             plot.symbols.filter { it.view == side }.forEach { sym ->
-                val def = SYMBOLS_BY_ID[sym.symbolId]
-                val col = colorHex(def?.colorRole ?: PlotSymbolColorRole.Red)
                 val sx = ox + sym.normX * box
                 val sy = oy + sym.normY * box
-                val r = 10f * sym.scale
+                val r = 11.5f * sym.scale
+                val baseSw = (1.65f * sym.scale.coerceIn(0.75f, 1.5f))
                 sb.appendLine("""  <g transform="translate(${fmt(sx)},${fmt(sy)}) rotate(${fmt(sym.rotationDeg)})">""")
-                when (sym.symbolId) {
-                    "sym_pinpoint" -> sb.appendLine("""    <circle cx="0" cy="0" r="${fmt(r * 0.32f)}" fill="$col"/>""")
-                    "sym_cloud" -> sb.appendLine("""    <circle cx="0" cy="0" r="${fmt(r * 1.15f)}" fill="none" stroke="$col" stroke-width="1.6" stroke-dasharray="2.5,3"/>""")
-                    "sym_needle" -> sb.appendLine("""    <line x1="${fmt(-r * 1.3f)}" y1="${fmt(-r * 0.4f)}" x2="${fmt(r * 1.3f)}" y2="${fmt(r * 0.4f)}" stroke="$col" stroke-width="1.8"/>""")
-                    "sym_feather", "sym_filled_fissure" -> {
-                        sb.appendLine("""    <path d="M ${fmt(-r)} ${fmt(r * 0.4f)} Q 0 ${fmt(-r * 0.7f)} ${fmt(r)} ${fmt(-r * 0.2f)}" fill="none" stroke="$col" stroke-width="1.8"/>""")
-                        if (sym.symbolId == "sym_filled_fissure") {
-                            sb.appendLine("""    <path d="M ${fmt(-r * 0.8f)} ${fmt(r * 0.7f)} Q 0 ${fmt(-r * 0.3f)} ${fmt(r * 0.8f)} ${fmt(r * 0.1f)}" fill="none" stroke="#2E7D32" stroke-width="1.4"/>""")
-                        }
-                    }
-                    "sym_cavity", "sym_knot", "sym_indented_natural", "sym_chip" -> {
-                        sb.appendLine("""    <circle cx="0" cy="0" r="${fmt(r * 0.9f)}" fill="none" stroke="#2E7D32" stroke-width="2.0"/>""")
-                        sb.appendLine("""    <circle cx="0" cy="0" r="${fmt(r * 0.55f)}" fill="none" stroke="#D32F2F" stroke-width="1.6"/>""")
-                    }
-                    "sym_silk" -> {
-                        sb.appendLine("""    <line x1="${fmt(-r)}" y1="${fmt(-r * 0.6f)}" x2="${fmt(r)}" y2="${fmt(r * 0.6f)}" stroke="$col" stroke-width="1.3"/>""")
-                        sb.appendLine("""    <line x1="${fmt(-r)}" y1="${fmt(r * 0.6f)}" x2="${fmt(r)}" y2="${fmt(-r * 0.6f)}" stroke="$col" stroke-width="1.3"/>""")
-                        sb.appendLine("""    <line x1="${fmt(-r)}" y1="0" x2="${fmt(r)}" y2="0" stroke="$col" stroke-width="1.3"/>""")
-                    }
-                    "sym_polish_line", "sym_abrasion", "sym_scratch" -> {
-                        sb.appendLine("""    <line x1="${fmt(-r)}" y1="${fmt(-r * 0.3f)}" x2="${fmt(r)}" y2="${fmt(-r * 0.3f)}" stroke="#2E7D32" stroke-width="1.6"/>""")
-                        sb.appendLine("""    <line x1="${fmt(-r * 0.8f)}" y1="${fmt(r * 0.3f)}" x2="${fmt(r * 0.8f)}" y2="${fmt(r * 0.3f)}" stroke="#2E7D32" stroke-width="1.6"/>""")
-                    }
-                    else -> {
-                        sb.appendLine("""    <circle cx="0" cy="0" r="${fmt(r * 0.75f)}" fill="none" stroke="$col" stroke-width="1.8"/>""")
-                        sb.appendLine("""    <text x="0" y="${fmt(r * 0.28f)}" font-size="${fmt((r * 0.72f).coerceIn(7f, 16f))}" text-anchor="middle" fill="$col" font-family="sans-serif">${esc(def?.shortCode ?: "X")}</text>""")
-                    }
-                }
+                InclusionPlotSymbolLibrary.appendSvgOps(sb, sym.symbolId, r, baseSw, ::fmt)
                 sb.appendLine("""  </g>""")
             }
         }
@@ -1192,16 +1535,20 @@ internal object InclusionPlotterEngine {
             // Legend & Notes Footer
             val usedSummary = plot.symbols.groupBy { it.symbolId }.entries.take(8).joinToString("   |   ") { (id, list) ->
                 val def = SYMBOLS_BY_ID[id]
-                "${def?.label ?: id} (×${list.size})"
-            }.ifBlank { "No symbols plotted" }
-            appendLine("""  <text x="40" y="555" font-size="12" font-weight="bold" fill="#0F172A" font-family="sans-serif">Key (Red = Internal · Green = External · Red+Green = Surface-Reaching · Blue = Custom):</text>""")
+                val abbr = def?.shortCode?.let { " ($it)" } ?: ""
+                "${displayLabelForSymbolId(id)}$abbr ×${list.size}"
+            }.ifBlank { "No standard symbols plotted" }
+            appendLine("""  <text x="40" y="555" font-size="12" font-weight="bold" fill="#0F172A" font-family="sans-serif">Key (Red = Internal · Green = External · Red+Green = Cavity/IndN/Knot/LDH · Black = EF/Metalwork):</text>""")
             appendLine("""  <text x="40" y="578" font-size="11.5" fill="#334155" font-family="sans-serif">${esc(usedSummary)}</text>""")
+            if (m.nonPlottedCharacteristics.isNotEmpty()) {
+                appendLine("""  <text x="40" y="598" font-size="11.5" fill="#334155" font-family="sans-serif">Non-Plotted Report Comments: ${esc(m.nonPlottedCharacteristics.joinToString(", "))}</text>""")
+            }
             if (m.treatmentObservations.isNotBlank()) {
-                appendLine("""  <text x="40" y="606" font-size="11.5" fill="#334155" font-family="sans-serif">Treatments Observed: ${esc(m.treatmentObservations)} · Clarity Note: ${esc(m.observedClarityNote)}</text>""")
+                appendLine("""  <text x="40" y="618" font-size="11.5" fill="#334155" font-family="sans-serif">Treatments Observed: ${esc(m.treatmentObservations)} · Clarity Note: ${esc(m.observedClarityNote)}</text>""")
             }
             if (m.inclusionDescription.isNotBlank() || m.examinerNotes.isNotBlank()) {
                 val combinedNotes = listOf(m.inclusionDescription, m.examinerNotes).filter(String::isNotBlank).joinToString(" — ").take(140)
-                appendLine("""  <text x="40" y="630" font-size="11.5" fill="#334155" font-family="sans-serif">Notes: ${esc(combinedNotes)}</text>""")
+                appendLine("""  <text x="40" y="640" font-size="11.5" fill="#334155" font-family="sans-serif">Notes: ${esc(combinedNotes)}</text>""")
             }
             appendLine("""  <text x="40" y="725" font-size="10.5" fill="#64748B" font-family="sans-serif">${esc(DISCLAIMER_TEXT)}</text>""")
             appendLine("""</svg>""")

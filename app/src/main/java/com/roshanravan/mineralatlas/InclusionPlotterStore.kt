@@ -233,6 +233,7 @@ internal object InclusionPlotterStore {
                     put("scale", s.scale.toDouble())
                     put("rotationDeg", s.rotationDeg.toDouble())
                     put("note", s.note)
+                    put("groupId", s.groupId ?: JSONObject.NULL)
                 })
             }
             val strokes = JSONArray()
@@ -252,6 +253,12 @@ internal object InclusionPlotterStore {
                     put("strokeWidthNorm", st.strokeWidthNorm.toDouble())
                     put("points", pts)
                     put("note", st.note)
+                    put("rotationDeg", st.rotationDeg.toDouble())
+                    put("scaleX", st.scaleX.toDouble())
+                    put("scaleY", st.scaleY.toDouble())
+                    put("dashed", st.dashed)
+                    put("label", st.label)
+                    put("groupId", st.groupId ?: JSONObject.NULL)
                 })
             }
             val tpl = JSONObject().apply {
@@ -283,6 +290,7 @@ internal object InclusionPlotterStore {
                 put("examinationDate", m.examinationDate)
                 put("examinerNotes", m.examinerNotes)
                 put("customReference", m.customReference)
+                put("nonPlottedCharacteristics", JSONArray().apply { m.nonPlottedCharacteristics.forEach { put(it) } })
             }
             arr.put(JSONObject().apply {
                 put("id", p.id)
@@ -338,6 +346,9 @@ internal object InclusionPlotterStore {
                     examinationDate = metaObj.optString("examinationDate"),
                     examinerNotes = metaObj.optString("examinerNotes"),
                     customReference = metaObj.optString("customReference"),
+                    nonPlottedCharacteristics = metaObj.optJSONArray("nonPlottedCharacteristics")?.let { npArr ->
+                        List(npArr.length()) { idx -> npArr.optString(idx) }.filter(String::isNotBlank)
+                    } ?: emptyList(),
                 )
             } else {
                 PlotExaminationMetadata()
@@ -354,6 +365,7 @@ internal object InclusionPlotterStore {
                     scale = s.optDouble("scale", 1.0).toFloat(),
                     rotationDeg = s.optDouble("rotationDeg", 0.0).toFloat(),
                     note = s.optString("note"),
+                    groupId = s.optString("groupId").takeIf { it.isNotBlank() && it != "null" },
                 )
             }
             val strokesArr = o.optJSONArray("strokes") ?: JSONArray()
@@ -375,6 +387,12 @@ internal object InclusionPlotterStore {
                     strokeWidthNorm = st.optDouble("strokeWidthNorm", 0.007).toFloat(),
                     points = pts,
                     note = st.optString("note"),
+                    rotationDeg = st.optDouble("rotationDeg", 0.0).toFloat(),
+                    scaleX = st.optDouble("scaleX", 1.0).toFloat(),
+                    scaleY = st.optDouble("scaleY", 1.0).toFloat(),
+                    dashed = st.optBoolean("dashed", false),
+                    label = st.optString("label"),
+                    groupId = st.optString("groupId").takeIf { it.isNotBlank() && it != "null" },
                 )
             }
             UnifiedInclusionPlot(

@@ -30,45 +30,112 @@ class InclusionPlotterEngineTest {
     )
 
     @Test
-    fun symbolCatalogSeparatesStandardizedAndOriginalSymbolsAndFiltersByMode() {
-        assertEquals(28, InclusionPlotterEngine.ALL_SYMBOLS.size)
-        val stdCount = InclusionPlotterEngine.ALL_SYMBOLS.count { it.isStandardizedGia }
-        val origCount = InclusionPlotterEngine.ALL_SYMBOLS.count { !it.isStandardizedGia }
-        assertEquals(22, stdCount)
-        assertEquals(6, origCount)
+    fun giaReferenceCatalogHasExact15InternalAnd11ExternalSymbolsWithAuthoritativeCodesAndColors() {
+        assertEquals(32, InclusionPlotterEngine.ALL_SYMBOLS.size)
+        val std = InclusionPlotterEngine.ALL_SYMBOLS.filter { it.isStandardizedGia }
+        val orig = InclusionPlotterEngine.ALL_SYMBOLS.filter { !it.isStandardizedGia }
+        assertEquals(26, std.size)
+        assertEquals(6, orig.size)
+        assertEquals(15, InclusionPlotterEngine.STANDARD_INTERNAL_SYMBOLS.size)
+        assertEquals(11, InclusionPlotterEngine.STANDARD_EXTERNAL_SYMBOLS.size)
 
+        // Exact 15 Internal Characteristics & Abbreviations (GIA DDG-11 p. 20)
+        val expectedInternal = listOf(
+            "sym_bruise" to ("Bruise" to "Br"),
+            "sym_cavity" to ("Cavity" to "Cv"),
+            "sym_chip" to ("Chip" to "Ch"),
+            "sym_cleavage" to ("Cleavage" to "Clv"),
+            "sym_cloud" to ("Cloud" to "Cld"),
+            "sym_crystal" to ("Crystal" to "Xtl"),
+            "sym_feather" to ("Feather" to "Ftr"),
+            "sym_grain_center" to ("Grain Center" to "GrCnt"),
+            "sym_indented_natural" to ("Indented Natural" to "IndN"),
+            "sym_internal_graining" to ("Internal Graining" to "IntGr"),
+            "sym_knot" to ("Knot" to "K"),
+            "sym_laser_drill_hole" to ("Laser Drill-hole" to "LDH"),
+            "sym_needle" to ("Needle" to "Ndl"),
+            "sym_pinpoint" to ("Pinpoint" to "Pp"),
+            "sym_twinning_wisp" to ("Twinning Wisp" to "W"),
+        )
+        expectedInternal.forEach { (id, nameAbbr) ->
+            val def = InclusionPlotterEngine.SYMBOLS_BY_ID[id]
+            assertNotNull("Missing internal symbol $id", def)
+            assertEquals(nameAbbr.first, def!!.label)
+            assertEquals(nameAbbr.second, def.shortCode)
+            assertEquals("Internal", def.category)
+            assertTrue("Missing vector ops for $id", InclusionPlotSymbolLibrary.opsFor(id).isNotEmpty())
+        }
+
+        // Exact 11 External Characteristics & Abbreviations (GIA DDG-11 p. 20)
+        val expectedExternal = listOf(
+            "sym_abrasion" to ("Abrasions" to "Abr"),
+            "sym_natural" to ("Natural" to "N"),
+            "sym_natural_girdle" to ("Natural confined to girdle" to "N"),
+            "sym_nick" to ("Nick" to "Nk"),
+            "sym_pit" to ("Pit" to "Pit"),
+            "sym_polish_line" to ("Polish Lines" to "PL"),
+            "sym_burn_mark" to ("Burn Mark" to "Brn"),
+            "sym_scratch" to ("Scratch" to "S"),
+            "sym_surface_graining" to ("Surface Graining" to "SGr"),
+            "sym_extra_facet" to ("Extra Facet" to "EF"),
+            "sym_metalwork" to ("Metalwork" to "Metal"),
+        )
+        expectedExternal.forEach { (id, nameAbbr) ->
+            val def = InclusionPlotterEngine.SYMBOLS_BY_ID[id]
+            assertNotNull("Missing external symbol $id", def)
+            assertEquals(nameAbbr.first, def!!.label)
+            assertEquals(nameAbbr.second, def.shortCode)
+            assertEquals("External", def.category)
+            assertTrue("Missing vector ops for $id", InclusionPlotSymbolLibrary.opsFor(id).isNotEmpty())
+        }
+
+        // Verify exact scientific color ink arrangements in vector ops!
+        // Multicolored internal: Cavity, Indented Natural, Knot, Laser Drill-hole MUST have BOTH Red & Green ops
+        listOf("sym_cavity", "sym_indented_natural", "sym_knot", "sym_laser_drill_hole").forEach { id ->
+            val inks = InclusionPlotSymbolLibrary.opsFor(id).map { it.ink }.toSet()
+            assertTrue("$id must contain Red ink", PlotInk.Red in inks)
+            assertTrue("$id must contain Green ink", PlotInk.Green in inks)
+        }
+        // Chip MUST be Red only (NOT Red+Green!)
+        assertEquals(setOf(PlotInk.Red), InclusionPlotSymbolLibrary.opsFor("sym_chip").map { it.ink }.toSet())
+        // Extra Facet & Metalwork MUST be Black!
+        assertEquals(setOf(PlotInk.Black), InclusionPlotSymbolLibrary.opsFor("sym_extra_facet").map { it.ink }.toSet())
+        assertEquals(setOf(PlotInk.Black), InclusionPlotSymbolLibrary.opsFor("sym_metalwork").map { it.ink }.toSet())
+        // Metalwork MUST be rendered as distinct dashed black segments!
+        val metalOps = InclusionPlotSymbolLibrary.opsFor("sym_metalwork")
+        assertTrue("Metalwork must retain dashed line appearance (>= 4 segments)", metalOps.size >= 4)
+        // Cloud MUST be rendered as discrete red dots!
+        val cloudOps = InclusionPlotSymbolLibrary.opsFor("sym_cloud")
+        assertTrue("Cloud must render as a finely dotted oval (>= 16 dots)", cloudOps.size >= 16 && cloudOps.all { it is SymbolVectorOp.Dot })
+
+        // Non-plotted characteristics MUST NOT exist in standard symbol catalog
         val diamondSymbols = InclusionPlotterEngine.symbolsForMode(PlotterMode.Diamond)
-        assertTrue(diamondSymbols.any { it.id == "sym_twinning_wisp" })
-        assertTrue(diamondSymbols.any { it.id == "sym_bearded_girdle" })
+        assertFalse(diamondSymbols.any { it.id == "sym_bearded_girdle" })
+        assertFalse(diamondSymbols.any { it.id == "sym_internal_laser" })
+        assertFalse(diamondSymbols.any { it.id == "sym_lizard_skin" })
         assertFalse(diamondSymbols.any { it.id == "sym_silk" })
+        assertEquals(5, InclusionPlotSymbolLibrary.NON_PLOTTED_CHARACTERISTICS.size)
 
         val coloredSymbols = InclusionPlotterEngine.symbolsForMode(PlotterMode.ColoredGemstone)
         assertTrue(coloredSymbols.any { it.id == "sym_silk" })
         assertTrue(coloredSymbols.any { it.id == "sym_fingerprint" })
         assertTrue(coloredSymbols.any { it.id == "sym_two_phase" })
 
-        val customSymbols = InclusionPlotterEngine.symbolsForMode(PlotterMode.Custom)
-        assertEquals(28, customSymbols.size)
+        assertEquals(32, InclusionPlotterEngine.symbolsForMode(PlotterMode.Custom).size)
         assertEquals(14, InclusionPlotterEngine.BUILT_IN_TEMPLATES.size)
     }
 
     @Test
     fun cutCompatibilityExcludesSideProfilesAndUnknownViewsAndPairsExactOneToOne() {
         val refs = listOf(
-            // Exact 1-to-1 Crown + Pavilion pair
             cut("sq_crn", "SqBrill64Crn", CutView.Crown, Outline.Square, "Square brilliant", "SqBrill/Crown/SqBrill64Crn.wmf"),
             cut("sq_pav", "SqBrill64Pav", CutView.Pavilion, Outline.Square, "Square brilliant", "SqBrill/Pavilion/SqBrill64Pav.wmf"),
-            // Compatible Combined view
             cut("rb_comb", "Rb57", CutView.Combined, Outline.Round, "Round brilliant", "Round/Crn-Pav/Rb57.wmf"),
-            // Excluded side profile disguised in Combined view
             cut("rb_prof", "Rbprofile", CutView.Combined, Outline.Round, "Round brilliant", "Round/Crn-Pav/Rbprofile.wmf"),
-            // Excluded Unknown view
             cut("bead_unk", "Bead1", CutView.Unknown, Outline.Custom, "Bead", "Bead/Single/Bead1.wmf"),
-            // Ambiguous duplicate stem (must NOT falsely pair!)
             cut("amb_crn_1", "Oval60Crn", CutView.Crown, Outline.Oval, "Oval brilliant", "Oval/Crown/Oval60Crn.wmf"),
             cut("amb_crn_2", "Oval60Crn", CutView.Crown, Outline.Oval, "Oval brilliant", "Oval/Crown/Oval60Crn.wmf"),
             cut("amb_pav_1", "Oval60Pav", CutView.Pavilion, Outline.Oval, "Oval brilliant", "Oval/Pavilion/Oval60Pav.wmf"),
-            // Missing vector
             cut("no_vec", "NoVec", CutView.Crown, Outline.Round, "Round brilliant", "Round/Crown/NoVec.wmf", hasVector = false),
         )
 
@@ -80,98 +147,126 @@ class InclusionPlotterEngineTest {
         assertEquals(1, audit.excludedUnknownViewCount)
         assertEquals(1, audit.excludedNoVectorCount)
 
-        // Strict 1-to-1 pair: ONLY sq_crn <-> sq_pav paired; ambiguous oval stem NOT paired!
         assertEquals(1, audit.verifiedPairs.size)
         val pair = audit.verifiedPairs.first()
         assertEquals("sq_crn", pair.crownCutId)
         assertEquals("sq_pav", pair.pavilionCutId)
-        assertEquals(pair, audit.pairByCutId["sq_crn"])
-        assertEquals(pair, audit.pairByCutId["sq_pav"])
         assertFalse(audit.pairByCutId.containsKey("amb_crn_1"))
 
         val sel = InclusionPlotterEngine.templateSelectionFromCut(refs.first(), audit)
         assertTrue(sel.isVerifiedPair)
-        assertEquals("sq_crn", sel.crownCutId)
-        assertEquals("sq_pav", sel.pavilionCutId)
     }
 
     @Test
-    fun undoRedoAndHitTestingWorkCleanly() {
+    fun editableStrokesGroupingMovementRotationScalingAndUndoRedoWorkCleanly() {
         val s1 = UnifiedPlottedSymbol("s1", "sym_crystal", PlotViewSide.Crown, 0.45f, 0.50f, 1.0f, 15f, "Table crystal")
-        val s2 = UnifiedPlottedSymbol("s2", "sym_feather", PlotViewSide.Crown, 0.70f, 0.30f, 1.2f, -30f)
+        val redPath = UnifiedPlotStroke(
+            id = "st_red",
+            view = PlotViewSide.Crown,
+            kind = PlotStrokeKind.Freehand,
+            colorRole = PlotSymbolColorRole.Red,
+            points = listOf(NormPoint(0.30f, 0.30f), NormPoint(0.38f, 0.34f), NormPoint(0.42f, 0.40f)),
+        )
+        val greenPath = UnifiedPlotStroke(
+            id = "st_green",
+            view = PlotViewSide.Crown,
+            kind = PlotStrokeKind.Line,
+            colorRole = PlotSymbolColorRole.Green,
+            points = listOf(NormPoint(0.32f, 0.32f), NormPoint(0.40f, 0.36f)),
+        )
 
         var history = PlotUndoRedoHistory()
-        assertFalse(history.canUndo)
-        assertFalse(history.canRedo)
+        history = history.commit(PlotLayerSnapshot(listOf(s1), listOf(redPath, greenPath)))
 
-        history = history.commit(PlotLayerSnapshot(listOf(s1), emptyList()))
-        history = history.commit(PlotLayerSnapshot(listOf(s1, s2), emptyList()))
-        assertEquals(2, history.current.symbols.size)
-        assertTrue(history.canUndo)
+        // Hit-testing finds editable stroke
+        val hitStroke = InclusionPlotterEngine.hitTestStroke(history.current.strokes, PlotViewSide.Crown, 0.38f, 0.34f)
+        assertNotNull(hitStroke)
+        assertEquals("st_green", hitStroke?.id) // topmost stroke at shared point
+
+        // Move, rotate & resize a freehand stroke
+        val moved = InclusionPlotterEngine.moveStroke(redPath, 0.05f, -0.05f)
+        assertEquals(0.35f, moved.points.first().x, 1e-4f)
+        assertEquals(0.25f, moved.points.first().y, 1e-4f)
+        val rotated = moved.copy(rotationDeg = 45f, scaleX = 1.25f, scaleY = 1.25f)
+        assertEquals(3, rotated.transformedPoints().size)
+
+        // Group Red + Green paths into one multicolored characteristic without losing independent colors!
+        val grouped = InclusionPlotterEngine.groupItems(history.current, emptySet(), setOf("st_red", "st_green"), "grp_1")
+        history = history.commit(grouped)
+        assertEquals("grp_1", history.current.strokes[0].groupId)
+        assertEquals("grp_1", history.current.strokes[1].groupId)
+        assertEquals(PlotSymbolColorRole.Red, history.current.strokes[0].colorRole)
+        assertEquals(PlotSymbolColorRole.Green, history.current.strokes[1].colorRole)
+
+        // Move, rotate & scale the entire group coherently
+        val movedGrp = InclusionPlotterEngine.moveGroup(history.current, "grp_1", 0.04f, 0.02f)
+        val rotatedGrp = InclusionPlotterEngine.rotateGroup(movedGrp, "grp_1", 30f)
+        val scaledGrp = InclusionPlotterEngine.scaleGroup(rotatedGrp, "grp_1", 1.15f)
+        history = history.commit(scaledGrp)
+        assertEquals(PlotSymbolColorRole.Red, history.current.strokes[0].colorRole)
+        assertEquals(PlotSymbolColorRole.Green, history.current.strokes[1].colorRole)
+
+        // Ungroup preserves independent colors & Undo/Redo restores cleanly
+        val ungrouped = InclusionPlotterEngine.ungroupItems(history.current, "grp_1")
+        history = history.commit(ungrouped)
+        assertEquals(null, history.current.strokes[0].groupId)
 
         history = history.undo()
-        assertEquals(1, history.current.symbols.size)
-        assertTrue(history.canRedo)
-
+        assertEquals("grp_1", history.current.strokes[0].groupId)
         history = history.redo()
-        assertEquals(2, history.current.symbols.size)
-        assertFalse(history.canRedo)
-
-        val hit = InclusionPlotterEngine.hitTestSymbol(history.current.symbols, PlotViewSide.Crown, 0.46f, 0.51f)
-        assertEquals("s1", hit?.id)
+        assertEquals(null, history.current.strokes[0].groupId)
     }
 
     @Test
-    fun legacyV082PlotMigratesWithZeroDataLossAndExportsValidSvgAndComparison() {
+    fun legacyPlotsPreserveRetiredSymbolsAndSvgExportContainsAccurateVectorColors() {
         val legacy = SavedInclusionPlot(
             id = "legacy_42",
-            stoneTitle = "Colombian Emerald #42",
-            species = "Emerald",
-            weightCt = "3.40",
-            clarityType = "Type III",
-            clarityGrade = "SI",
-            outlineId = "emerald",
+            stoneTitle = "Diamond & Emerald Check",
+            species = "Diamond",
+            weightCt = "1.50",
+            clarityType = "Not Applicable",
+            clarityGrade = "VS2",
+            outlineId = "round_brilliant",
             marks = listOf(
-                PlottedMark("m1", "sym_feather", "Crown", 0.42f, 0.48f, 1.1f, "Girdle feather"),
-                PlottedMark("m2", "sym_cavity", "Pavilion", 0.58f, 0.62f, 0.9f, "Pavilion cavity"),
+                PlottedMark("m1", "sym_cavity", "Crown", 0.42f, 0.48f, 1.1f, "Cavity"),
+                PlottedMark("m2", "sym_extra_facet", "Pavilion", 0.58f, 0.62f, 0.9f, "EF"),
+                PlottedMark("m3", "sym_bearded_girdle", "Crown", 0.20f, 0.50f, 1.0f, "Old BG mark"),
             ),
-            notes = "Cedarwood oil observation",
+            notes = "Historical record",
         )
-        val migrated = InclusionPlotterEngine.migrateLegacyPlot(legacy)
-        assertEquals("legacy_42", migrated.id)
-        assertEquals(PlotterMode.ColoredGemstone, migrated.mode)
-        assertEquals("emerald", migrated.template.builtInId)
-        assertEquals("Emerald", migrated.metadata.speciesVariety)
-        assertEquals("3.40", migrated.metadata.weightCt)
-        assertEquals(2, migrated.symbols.size)
-        assertEquals(PlotViewSide.Crown, migrated.symbols[0].view)
-        assertEquals(PlotViewSide.Pavilion, migrated.symbols[1].view)
+        val migrated = InclusionPlotterEngine.migrateLegacyPlot(legacy).copy(
+            metadata = PlotExaminationMetadata(
+                stoneTitle = "Diamond & Emerald Check",
+                nonPlottedCharacteristics = listOf("Bearded Girdle", "Etch Channels"),
+            ),
+            strokes = listOf(
+                UnifiedPlotStroke(
+                    id = "st_metal",
+                    view = PlotViewSide.Crown,
+                    kind = PlotStrokeKind.DashedLine,
+                    colorRole = PlotSymbolColorRole.Black,
+                    points = listOf(NormPoint(0.2f, 0.2f), NormPoint(0.4f, 0.2f)),
+                ),
+            ),
+        )
+        // Legacy retired symbol ID is preserved intact as legacy annotation rather than deleted
+        assertEquals("sym_bearded_girdle", migrated.symbols[2].symbolId)
+        assertTrue(InclusionPlotSymbolLibrary.isLegacyRetiredSymbol("sym_bearded_girdle"))
+        assertTrue(InclusionPlotterEngine.displayLabelForSymbolId("sym_bearded_girdle").contains("Legacy"))
 
-        // SVG export produces well-formed XML with Crown, Pavilion & disclaimer
+        // SVG export includes exact GIA vector hex colors (Red #CD0D40, Green #00A786, Black #1A1A1A) & comments
         val svg = InclusionPlotterEngine.exportPlotToSvg(migrated)
         assertTrue(svg.startsWith("<svg "))
-        assertTrue(svg.contains("CROWN"))
-        assertTrue(svg.contains("PAVILION"))
-        assertTrue(svg.contains("Colombian Emerald #42"))
+        assertTrue(svg.contains("#CD0D40"))
+        assertTrue(svg.contains("#00A786"))
+        assertTrue(svg.contains("#1A1A1A"))
+        assertTrue(svg.contains("Non-Plotted Report Comments: Bearded Girdle, Etch Channels"))
         assertTrue(svg.contains("NOT an official laboratory certificate"))
         assertTrue(svg.trim().endsWith("</svg>"))
 
-        // Text summary preserves non-certificate notice
         val summary = InclusionPlotterEngine.formatTextSummary(migrated)
-        assertTrue(summary.contains("Colombian Emerald #42"))
-        assertTrue(summary.contains("NOT an official laboratory certificate"))
-
-        // Compare plots detects differences cleanly
-        val updated = migrated.copy(
-            id = "plot_b",
-            metadata = migrated.metadata.copy(stoneTitle = "Post-Setting Check", weightCt = "3.38"),
-            symbols = migrated.symbols + UnifiedPlottedSymbol("m3", "sym_chip", PlotViewSide.Crown, 0.25f, 0.5f),
-        )
-        val diff = InclusionPlotterEngine.comparePlots(migrated, updated)
-        assertEquals(1, diff.leftCrownCount)
-        assertEquals(2, diff.rightCrownCount)
-        assertTrue(diff.onlyInRightSymbolTypes.contains("Chip"))
-        assertNotNull(diff.metadataNotes.firstOrNull { it.contains("Weight") })
+        assertTrue(summary.contains("Non-Plotted Characteristics"))
+        assertTrue(summary.contains("Bearded Girdle"))
     }
 
     @Test

@@ -35,6 +35,7 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.OpticsLab -> ScienceGlyph.Spectrum
     Toolkit.DiamondGrading -> ScienceGlyph.Diamond
     Toolkit.DiamondPriceCalculator -> ScienceGlyph.Diamond
+    Toolkit.DiamondRecutPlanner -> ScienceGlyph.Diamond
     Toolkit.ColoredStoneClarity -> ScienceGlyph.Inclusion
     Toolkit.InclusionPlotter -> ScienceGlyph.Inclusion
     Toolkit.ExaminationWorkbench -> ScienceGlyph.Book
