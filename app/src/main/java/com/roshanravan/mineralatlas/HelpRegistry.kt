@@ -13,7 +13,7 @@ import java.util.Locale
 
 internal enum class HelpCategory(val label: String, val summary: String) {
     GettingStarted("Getting Started", "Offline-first overview, onboarding & core concepts"),
-    NavigationWorkspaces("Navigation & Workspaces", "6 workspaces, pinning, search & landscape support"),
+    NavigationWorkspaces("Navigation & Workspaces", "5 bottom workspaces, Mineralogy, pinning, search & landscape rail"),
     MineralEncyclopedia("Mineral Encyclopedia", "Browse, search, compare & study mineral profiles"),
     GemstoneEncyclopedia("Gemstone Encyclopedia", "91 gemstones, look-alike separation & bench care"),
     IdentificationEngine("Identification Engine", "Quick, Gemology & Mineralogy diagnostic matching"),
@@ -411,6 +411,24 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 55,
+            versionName = "1.2.1",
+            headline = "MineralAtlas v1.2.1 — Mineralogy Navigation, Layout Fix & Bidirectional Gem–Mineral Links",
+            summary = "Fixes the Mineralogy (formerly Explore) result-count/List-Grid layout overlap, streamlines bottom navigation to 5 balanced workspaces, upgrades unified Global Search, and connects all 91 Gemstone Profiles bidirectionally with verified Mineral Encyclopedia records.",
+            highlights = listOf(
+                "Responsive Layout Root-Cause Fix: Fixed AdaptiveHeaderActionRow + ResponsiveChipFlow width constraints so Mineralogy result counts ('9 results', '4,144 results') never wrap character-by-character or overlap List/Grid controls across phone, tablet, portrait, landscape, and accessibility font scales.",
+                "Mineralogy Navigation & 5-Tab Bottom Bar: Renamed Explore to Mineralogy (Mineral Encyclopedia), streamlined bottom navigation to 5 balanced tabs (Discover, Identify, Gemology, Jewelry, Tools), and added pinnable Mineralogy access from Discover, Global Search, Gemology, and Gemstone Profiles.",
+                "Bidirectional Gemstone ↔ Mineral Linking: Scientifically mapped all 91 Gemstone Profiles against 4,144 Mineral Encyclopedia records (81 verified mineral/variety/series/aggregate/mineraloid links + 10 organic/glass/synthetic profiles kept link-free), adding 'View Mineral Profile' actions on Gemstone Profiles and 'Related Gemstone Profiles' chips on Mineral Profiles.",
+                "Dynamic Featured Specimens & Streamlined Discover: Removed Mineral of the Day to reclaim homepage space and upgraded Featured Specimens to randomly select 4 verified-photo minerals from the entire catalog on every cold launch (minimizing consecutive-launch repeats while remaining stable across tab switches and orientation changes).",
+                "Unified Global Search Upgrade: Organized results into Gemstone Profiles, Mineralogy, Dictionary, and Tools & References with bidirectional related-species discovery (e.g., searching 'Ruby' surfaces Corundum; searching 'Corundum' surfaces Ruby & Sapphire) while keeping direct name matches above secondary matches.",
+            ),
+            quickLaunchTools = listOf(
+                "Gemstone Encyclopedia" to Toolkit.GemstoneEncyclopedia,
+                "Diamond Recut & Yield Planner" to Toolkit.DiamondRecutPlanner,
+                "Inclusion Plotter" to Toolkit.InclusionPlotter,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 54,
             versionName = "1.2.0",
             headline = "MineralAtlas v1.2.0 — Diamond Recut & Yield Planner & Inclusion Plotter Scientific Upgrade",
@@ -627,12 +645,12 @@ internal object HelpRegistry {
             title = "Getting Started with MineralAtlas",
             category = HelpCategory.GettingStarted,
             briefSummary = "Learn how MineralAtlas organizes mineralogy, gemology, and jewelry science 100% offline.",
-            whatItDoes = "Introduces the offline-first architecture, 6 workspaces, Universal Tool Finder, contextual help, and strict separation of observed, measured, and estimated scientific data.",
+            whatItDoes = "Introduces the offline-first architecture, 5 primary bottom workspaces plus Mineralogy, Universal Tool Finder, contextual help, and strict separation of observed, measured, and estimated scientific data.",
             whenToUse = "When opening MineralAtlas for the first time or onboarding colleagues and beta testers.",
             requiredInputs = listOf("None — browse freely offline"),
             inputUnits = "N/A",
             howToUseSteps = listOf(
-                "Use the 6 primary workspaces (Discover, Explore, Identify, Gemology, Jewelry, Tools) to jump directly to your discipline.",
+                "Use the 5 primary workspaces (Discover, Identify, Gemology, Jewelry, Tools) to jump directly to your discipline, and open Mineralogy from Discover, Global Search, Gemology, or any related gemstone profile.",
                 "Tap the Universal Tool Finder search bar to type natural-language queries like '8x6 oval sapphire', 'convert 18k to 14k', or 'How do I calculate specific gravity?'.",
                 "Tap the '?' Help icon in any toolbar to view tool-specific formulas, assumptions, limitations, and verified practical examples without losing your entered inputs.",
             ),
@@ -646,17 +664,17 @@ internal object HelpRegistry {
         ),
         FeatureHelpEntry(
             featureId = "guide.navigation",
-            title = "6-Workspace Navigation, Pinning & Landscape Rail",
+            title = "5-Tab Navigation, Mineralogy, Pinning & Landscape Rail",
             category = HelpCategory.NavigationWorkspaces,
-            briefSummary = "Navigate across Discover, Explore, Identify, Gemology, Jewelry, and Tools seamlessly.",
-            whatItDoes = "Explains the 6 primary workspaces, per-workspace pinned tool bars, landscape NavigationRail adaptation, and shared canonical tool architecture.",
-            whenToUse = "When customizing pinned tools or switching between gemological and bench-jewelry workflows.",
+            briefSummary = "Navigate across Discover, Identify, Gemology, Jewelry, Tools, and the Mineralogy Encyclopedia seamlessly.",
+            whatItDoes = "Explains the 5 primary bottom workspaces, dedicated Mineralogy access points, per-workspace pinned tool bars, landscape NavigationRail adaptation, and shared canonical tool architecture.",
+            whenToUse = "When customizing pinned tools or switching between gemological, mineralogical, and bench-jewelry workflows.",
             requiredInputs = listOf("Optional pin selections per workspace"),
             inputUnits = "N/A",
             howToUseSteps = listOf(
-                "Portrait phones show a compact 6-tab bottom NavigationBar; tablets and landscape phones automatically switch to a left-hand NavigationRail.",
-                "Pin your most-used tools separately in Gemology, Jewelry, and Tools using the Customize Pins control.",
-                "Tools accessible from both Gemology and Jewelry (such as Examination Workbench or Ring Size) share the exact same underlying engine and saved records.",
+                "Portrait phones show a balanced 5-tab bottom NavigationBar (Discover, Identify, Gemology, Jewelry, Tools); tablets and landscape phones automatically switch to a left-hand NavigationRail.",
+                "Open Mineralogy (Mineral Encyclopedia) from Discover, Universal Tool Finder, Gemology, or directly from verified related Gemstone Profiles (e.g., Ruby → Corundum).",
+                "Pin your most-used tools—including Mineralogy—on Discover or inside Gemology, Jewelry, and Tools.",
             ),
             howToInterpret = "Changes saved in one workspace (e.g., an Examination Dossier or Saved Plot) appear immediately everywhere else.",
             assumptions = listOf("Single source of truth per feature prevents duplicate databases or inconsistent formulas."),
@@ -670,8 +688,8 @@ internal object HelpRegistry {
             featureId = "workspace.discover",
             title = "Discover Workspace",
             category = HelpCategory.NavigationWorkspaces,
-            briefSummary = "Your offline launchpad with Universal Tool Finder, Quick Navigation, Pinned Tools, Mineral of the Day, and favorites.",
-            whatItDoes = "Surfaces Universal Tool Finder, Quick Navigation (Examination Workbench, Jewelry Identification, Recently Used), customizable Pinned Tools, Mineral of the Day, featured specimens, recently viewed minerals, and saved Favorites.",
+            briefSummary = "Your offline launchpad with Universal Tool Finder, Quick Navigation, Pinned Tools, Mineralogy shortcut, dynamic Featured Specimens, and favorites.",
+            whatItDoes = "Surfaces Universal Tool Finder, Quick Navigation (Examination Workbench, Jewelry Identification, Recently Used), customizable Pinned Tools, Mineralogy encyclopedia shortcut, session-stable randomly selected Featured Specimens with verified photographs, recently viewed minerals, and saved Favorites.",
             whenToUse = "At the start of a session to jump directly into your pinned workflows, recent tools, or search across all minerals, gemstones, dictionary entries, and help guides.",
             requiredInputs = listOf("Optional search query"),
             inputUnits = "Free-text or natural language",
@@ -712,25 +730,26 @@ internal object HelpRegistry {
         ),
         FeatureHelpEntry(
             featureId = "workspace.explore",
-            title = "Explore Workspace (Mineral Encyclopedia)",
+            title = "Mineralogy (Mineral Encyclopedia)",
             category = HelpCategory.MineralEncyclopedia,
-            briefSummary = "Browse, filter, and study the offline mineralogical encyclopedia.",
-            whatItDoes = "Provides alphabetical, crystallographic, chemical, and property-filtered exploration of mineral species and varieties with detailed scientific profiles.",
-            whenToUse = "When looking up a mineral's formula, crystal system, cleavage, Mohs hardness, density, optical data, or varieties.",
-            requiredInputs = listOf("Optional mineral name or property filter"),
+            briefSummary = "Browse, filter, and study the offline Mineral Encyclopedia with bidirectional gemstone profile links.",
+            whatItDoes = "Provides alphabetical, chemical formula, variety, synonym, and classification search across all 4,144 mineral species with full scientific profiles, specimen photographs, and direct links to verified Related Gemstone Profiles.",
+            whenToUse = "When looking up a mineral's formula, crystal system, cleavage, Mohs hardness, density, optical data, localities, varieties, or related gemstone profiles.",
+            requiredInputs = listOf("Optional mineral name, variety, synonym, or chemical formula"),
             inputUnits = "Mohs 1–10, g/cm³, crystal systems",
             howToUseSteps = listOf(
-                "Search by mineral name or filter by crystal system, luster, or hardness.",
-                "Tap any mineral to open its full scientific profile, varieties, chemical formula link, and comparison action.",
-                "Switch between List and Grid layouts in Settings → Explore layout.",
+                "Open Mineralogy from Discover, Global Search, Gemology, or directly from a Gemstone Profile's View Mineral Profile button.",
+                "Search by mineral name, variety, synonym, or chemical formula, and toggle List or Grid layout.",
+                "Tap any mineral to view its scientific profile, specimen photos, Related Gemstone Profiles, chemical formula calculator link, and comparison action.",
+                "Switch default List and Grid layouts in Settings → Mineralogy layout.",
             ),
             howToInterpret = "Sourced fields display attribution chips where available; unverified values are never fabricated.",
             assumptions = listOf("All mineral profiles operate completely offline using locally indexed catalogs."),
             scientificLimitations = listOf("Natural mineral properties span ranges due to solid-solution substitution and trace impurities."),
             scientificReferences = listOf("IMA CNMNC", "Pocket Minerals Legacy Catalog (2009–2026)"),
-            relatedFeatureIds = listOf("calc.compare_minerals", "calc.formula", "ref.crystals"),
-            firstUseHint = "Tap any mineral card to view varieties, send its formula to Molar Mass Calculator, or add it to Mineral Comparison.",
-            howDoIQueries = listOf("How do I look up a mineral?", "How do I change Explore from list to grid?"),
+            relatedFeatureIds = listOf("ref.gemstone_encyclopedia", "calc.compare_minerals", "calc.formula", "ref.crystals"),
+            firstUseHint = "Tap any mineral card to view Related Gemstone Profiles, varieties, chemical formula calculator, or Mineral Comparison.",
+            howDoIQueries = listOf("How do I look up a mineral?", "Where is Mineralogy?", "How do I change Mineralogy from list to grid?"),
         ),
         FeatureHelpEntry(
             featureId = "workspace.identify",
@@ -850,7 +869,7 @@ internal object HelpRegistry {
             title = "Settings, Themes, Help Toggles & Non-Destructive Reset",
             category = HelpCategory.SettingsCustomization,
             briefSummary = "Configure Light/Dark/AMOLED themes, Dynamic Colors, Guided Assistance, and safe guidance resets.",
-            whatItDoes = "Controls visual theme, Material You dynamic colors (Android 12+), Explore list/grid layout, Guided Assistance, Contextual Tips, Practical Examples, What's New, Replay Introduction, and Reset First-Use Guidance.",
+            whatItDoes = "Controls visual theme, Material You dynamic colors (Android 12+), Mineralogy list/grid layout, Guided Assistance, Contextual Tips, Practical Examples, What's New, Replay Introduction, and Reset First-Use Guidance.",
             whenToUse = "When tailoring screen contrast for darkfield microscopy (AMOLED Dark) or adjusting inline tips.",
             requiredInputs = listOf("User preference toggles"),
             inputUnits = "Boolean toggles & theme selection",
@@ -1570,7 +1589,7 @@ internal object HelpRegistry {
             whenToUse = "When contrasting look-alike minerals or polymorphs (e.g., Calcite vs. Aragonite, Kyanite vs. Sillimanite).",
             requiredInputs = listOf("2 to 4 mineral profiles"),
             inputUnits = "Formula, Mohs, SG, RI, crystal system",
-            howToUseSteps = listOf("Add minerals from Explore, Mineral Profiles, or inside this tool.", "Scan aligned rows to spot separating properties."),
+            howToUseSteps = listOf("Add minerals from Mineralogy, Mineral Profiles, or inside this tool.", "Scan aligned rows to spot separating properties."),
             howToInterpret = "Empty cells mean data is unreported in the local record—not zero.",
             assumptions = listOf("Uses verified local mineral catalog records."),
             scientificLimitations = listOf("For gemstone-specific separation with look-alike presets, also see Side-by-Side Gemstone Comparison."),
@@ -2805,7 +2824,10 @@ internal object HelpRegistry {
     /**
      * Resolves the canonical help entry for any FeatureRegistry ID, Toolkit name, or workspace/guide ID.
      */
-    fun forFeatureId(featureId: String): FeatureHelpEntry? = byFeatureId[featureId]
+    fun forFeatureId(featureId: String): FeatureHelpEntry? = when (featureId) {
+        "ref.mineralogy" -> byFeatureId["workspace.explore"]
+        else -> byFeatureId[featureId]
+    }
 
     fun forToolkit(toolkit: Toolkit): FeatureHelpEntry {
         val fid = when (toolkit) {

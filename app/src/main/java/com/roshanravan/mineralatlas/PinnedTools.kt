@@ -106,6 +106,7 @@ internal data class HomePinEntry(
 internal fun workspaceLabelForFeature(feature: RegisteredFeature): String = when {
     feature.destination is UniversalDestination.Identify -> "Identify"
     feature.destination is UniversalDestination.GemPropertyAtlas -> "Gemology"
+    feature.destination is UniversalDestination.Mineralogy -> "Mineralogy"
     feature.destination is UniversalDestination.Collection -> "Discover"
     feature.id.startsWith("history.") ||
         feature.id.startsWith("atlas.") ||
@@ -122,7 +123,7 @@ internal fun workspaceLabelForFeature(feature: RegisteredFeature): String = when
         feature.id.startsWith("tool.birthstone") ||
         feature.id.startsWith("tool.anniversary") ||
         feature.id.startsWith("tool.jewelry_gift") -> "Jewelry"
-    feature.id in setOf("ref.mohs", "ref.periodic_table", "ref.crystals", "ref.dictionary", "ref.optics", "calc.compare_minerals") -> "Explore"
+    feature.id in setOf("ref.mineralogy", "ref.mohs", "ref.periodic_table", "ref.crystals", "ref.dictionary", "ref.optics", "calc.compare_minerals") -> "Mineralogy"
     feature.id.startsWith("maps.") || feature.id.startsWith("pub.") || feature.id.startsWith("beta.") || feature.id == "help.center" || feature.id == "tool.testing_assistant" -> "Discover"
     feature.category == FeatureCategory.CALCULATOR -> "Tools"
     else -> "Gemology"
@@ -132,6 +133,7 @@ internal fun glyphForDestination(destination: UniversalDestination): ScienceGlyp
     is UniversalDestination.Tool -> Toolkit.entries.firstOrNull { it.name == destination.toolkitName }?.glyph ?: ScienceGlyph.Crystal
     is UniversalDestination.Identify -> ScienceGlyph.Lens
     UniversalDestination.GemPropertyAtlas -> ScienceGlyph.Crystal
+    UniversalDestination.Mineralogy -> ScienceGlyph.Crystal
     UniversalDestination.Collection -> ScienceGlyph.Collection
     is UniversalDestination.AboutTarget -> ScienceGlyph.Book
 }
@@ -355,7 +357,7 @@ internal fun HomePinnedToolsSection(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            "No tools are currently pinned. Add any calculator, laboratory, or reference from across all six workspaces, or restore the default four shortcuts.",
+                            "No tools are currently pinned. Add any calculator, laboratory, or reference from across all workspaces and Mineralogy, or restore the default four shortcuts.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -481,7 +483,7 @@ internal fun HomePinPickerDialog(
     var workspaceFilter by rememberSaveable { mutableStateOf("All") }
     var onlyPinned by rememberSaveable { mutableStateOf(false) }
 
-    val workspaces = remember { listOf("All", "Gemology", "Jewelry", "Tools", "Identify", "Explore", "Discover") }
+    val workspaces = remember { listOf("All", "Gemology", "Mineralogy", "Jewelry", "Tools", "Identify", "Discover") }
     val filtered = remember(catalog, query, workspaceFilter, pinnedIds, onlyPinned) {
         searchHomePinCatalog(
             catalog = catalog,

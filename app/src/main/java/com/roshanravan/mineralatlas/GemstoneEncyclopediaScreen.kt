@@ -48,6 +48,8 @@ private fun encyclopediaRefs(dataset: GemstoneEncyclopediaDataset, sourceIds: Li
 @Composable
 internal fun GemstoneEncyclopediaScreen(
     initialQuery: String = "",
+    repository: ScienceRepository? = null,
+    onOpenMineralProfile: (Long) -> Unit = {},
     onOpenIdentify: (String) -> Unit = {},
     onOpenWeight: (String) -> Unit = {},
     onOpenCalibrated: (String) -> Unit = {},
@@ -109,6 +111,7 @@ internal fun GemstoneEncyclopediaScreen(
         GemstoneMonographDialog(
             gem = selectedGem,
             dataset = dataset,
+            repository = repository,
             isFavorite = selectedGem.id in favorites,
             isInCompare = selectedGem.id in compareIds,
             onToggleFavorite = { favorites = GemstoneEncyclopediaStore.toggleFavorite(context, selectedGem.id) },
@@ -118,6 +121,10 @@ internal fun GemstoneEncyclopediaScreen(
                 } else {
                     (compareIds + selectedGem.id).distinct().take(4)
                 }
+            },
+            onOpenMineralProfile = { mineralId ->
+                selectedGemId = null
+                onOpenMineralProfile(mineralId)
             },
             onOpenCompareTab = {
                 if (selectedGem.id !in compareIds) {
@@ -543,10 +550,12 @@ internal fun GemstoneEncyclopediaScreen(
 private fun GemstoneMonographDialog(
     gem: GemstoneProfile,
     dataset: GemstoneEncyclopediaDataset,
+    repository: ScienceRepository?,
     isFavorite: Boolean,
     isInCompare: Boolean,
     onToggleFavorite: () -> Unit,
     onToggleCompare: () -> Unit,
+    onOpenMineralProfile: (Long) -> Unit,
     onOpenCompareTab: () -> Unit,
     onOpenIdentify: () -> Unit,
     onOpenWeight: () -> Unit,
@@ -558,13 +567,25 @@ private fun GemstoneMonographDialog(
     onOpenDictionary: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val mapping = remember(gem.id) { GemMineralRelationshipRegistry.mappingForGem(gem.id) }
+    val subtitle = remember(gem.id) { GemMineralRelationshipRegistry.displaySubtitle(gem) }
+    val resolvedMineralTargets by produceState<List<Pair<MineralTargetLink, Long>>>(emptyList(), repository, mapping) {
+        value = if (repository == null || mapping == null || mapping.mineralLinks.isEmpty()) {
+            emptyList()
+        } else {
+            mapping.mineralLinks.mapNotNull { link ->
+                repository.exactMineralId(link.mineralName)?.let { mid -> link to mid }
+            }
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(gem.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("${gem.species} (${gem.group}) · ${gem.formula}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(subtitle, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 ContextualSourceInfoIcon(encyclopediaRefs(dataset, gem.sourceIds))
                 IconButton(onClick = onToggleFavorite) {
@@ -574,6 +595,43 @@ private fun GemstoneMonographDialog(
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (resolvedMineralTargets.isNotEmpty()) {
+                    val primary = resolvedMineralTargets.first()
+                    val secondary = resolvedMineralTargets.drop(1)
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                text = mapping?.relationType?.label ?: "Mineralogy",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            FilledTonalButton(
+                                onClick = { onOpenMineralProfile(primary.second) },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            ) {
+                                Text(
+                                    text = "View Mineral Profile: ${primary.first.mineralName}",
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            if (secondary.isNotEmpty()) {
+                                ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                                    secondary.forEach { (link, mid) ->
+                                        AssistChip(
+                                            onClick = { onOpenMineralProfile(mid) },
+                                            label = { NoWrapLabel("${link.mineralName} (${link.role})") },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 MonographBlock("Optical & Physical Constants", listOf(
                     "Crystal System: ${gem.crystalSystem} · Optic Character: ${gem.opticCharacter}",
                     "Refractive Index: ${gem.riDisplay} · Birefringence (DR): ${gem.dr}",

@@ -5,6 +5,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,12 +55,23 @@ internal fun NoWrapLabel(
 }
 
 /**
+ * CompositionLocal indicating that [ResponsiveChipFlow] or [ResponsiveActionRow] is being
+ * rendered inside the trailing slot of an inline [AdaptiveHeaderActionRow].
+ *
+ * Root-cause safeguard: inside an unweighted trailing `Row` beside a `weight(1f)` heading,
+ * calling `.fillMaxWidth()` steals 100% of the row width and crushes the heading text into
+ * single-character vertical columns (e.g., "4\n1\n4\n4\n \nr\ne\ns\nu\nl\nt\ns").
+ * When true, flow containers size strictly to their intrinsic content width instead.
+ */
+private val LocalInsideInlineHeaderAction = compositionLocalOf { false }
+
+/**
  * Adaptive heading + trailing action(s) container.
  *
- * Places the heading (weighted `1f`) and action side-by-side ONLY when there is comfortable
- * horizontal width (`maxWidth >= inlineThresholdDp`) AND font scaling is modest; otherwise
- * stacks the action cleanly below the heading in a wrapping [FlowRow] so neither the title
- * nor the button label ever wraps character-by-character or inflates card height.
+ * Measures the actual title width with [TextMeasurer] at the effective display/font scale and
+ * places the heading and trailing action side-by-side ONLY when both fit comfortably without
+ * compressing or overlapping; otherwise stacks the action cleanly below the heading in a
+ * wrapping [FlowRow].
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -76,25 +89,56 @@ internal fun AdaptiveHeaderActionRow(
     val fontScale = density.fontScale
     val styleScale = (titleStyle.fontSize.value / 16f).coerceAtLeast(1f)
     val effectiveScale = fontScale * styleScale
+    val textMeasurer = rememberTextMeasurer()
+    val effectiveTitleStyle = if (titleFontWeight != null) titleStyle.copy(fontWeight = titleFontWeight) else titleStyle
+    val measuredTitleDp = remember(title, effectiveTitleStyle, fontScale) {
+        with(density) {
+            textMeasurer.measure(
+                text = title,
+                style = effectiveTitleStyle,
+                maxLines = 1,
+                softWrap = false,
+            ).size.width.toDp()
+        }
+    }
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val canInline = !forceStack && maxWidth >= inlineThresholdDp && effectiveScale <= 1.08f && title.length <= 26
+        val canInline = shouldUseInlineHeaderAction(
+            availableWidthDp = maxWidth.value,
+            measuredTitleWidthDp = measuredTitleDp.value,
+            inlineThresholdDp = inlineThresholdDp.value,
+            effectiveFontScale = effectiveScale,
+            titleLength = title.length,
+            forceStack = forceStack,
+        )
         if (canInline) {
+            val minTitleWidth = (measuredTitleDp + 8.dp).coerceAtMost(maxWidth * 0.55f)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(title, style = titleStyle, fontWeight = titleFontWeight)
+                Column(
+                    modifier = Modifier.weight(1f).widthIn(min = minTitleWidth),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = title,
+                        style = titleStyle,
+                        fontWeight = titleFontWeight,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                     if (!subtitle.isNullOrBlank()) {
                         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    action()
+                CompositionLocalProvider(LocalInsideInlineHeaderAction provides true) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        action()
+                    }
                 }
             }
         } else {
@@ -165,8 +209,9 @@ internal fun ResponsiveActionRow(
     verticalSpacing: Dp = 6.dp,
     content: @Composable FlowRowScope.() -> Unit,
 ) {
+    val insideInline = LocalInsideInlineHeaderAction.current
     FlowRow(
-        modifier = modifier.fillMaxWidth(),
+        modifier = if (insideInline) modifier.wrapContentWidth() else modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(horizontalSpacing),
         verticalArrangement = Arrangement.spacedBy(verticalSpacing),
         content = content,
@@ -185,12 +230,33 @@ internal fun ResponsiveChipFlow(
     verticalSpacing: Dp = 4.dp,
     content: @Composable FlowRowScope.() -> Unit,
 ) {
+    val insideInline = LocalInsideInlineHeaderAction.current
     FlowRow(
-        modifier = modifier.fillMaxWidth(),
+        modifier = if (insideInline) modifier.wrapContentWidth() else modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(horizontalSpacing),
         verticalArrangement = Arrangement.spacedBy(verticalSpacing),
         content = content,
     )
+}
+
+/**
+ * Pure deterministic layout decision helper for header-title + trailing-action bars
+ * (used by tests and responsive layout auditing across narrow phones, tablets, and font scales).
+ */
+internal fun shouldUseInlineHeaderAction(
+    availableWidthDp: Float,
+    measuredTitleWidthDp: Float,
+    inlineThresholdDp: Float,
+    effectiveFontScale: Float,
+    titleLength: Int,
+    minActionReserveDp: Float = 152f,
+    forceStack: Boolean = false,
+): Boolean {
+    if (forceStack) return false
+    if (availableWidthDp < inlineThresholdDp) return false
+    if (effectiveFontScale > 1.12f) return false
+    if (titleLength > 28) return false
+    return (measuredTitleWidthDp + minActionReserveDp + 16f) <= availableWidthDp
 }
 
 /**

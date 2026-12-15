@@ -31,7 +31,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
@@ -61,7 +63,8 @@ private fun rememberProfile(repository: ScienceRepository, id: Long): ProfileSta
 internal fun ProfileScreen(
     repository: ScienceRepository, id: Long, favorite: Boolean,
     onTitle: (String) -> Unit, onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
-    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
+    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit,
+    onOpenGemstoneProfile: (String) -> Unit = {},
 ) {
     when (val state = rememberProfile(repository, id)) {
         ProfileState.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -69,18 +72,25 @@ internal fun ProfileScreen(
         ProfileState.Failed -> InlineMessage("Unable to load the mineral profile.")
         is ProfileState.Ready -> {
             SideEffect { onTitle(state.value.mineral.name) }
-            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety, onCompare, onFormula, onReference)
+            ProfileContent(repository, state.value, favorite, onFavorite, onPhoto, onVariety, onCompare, onFormula, onReference, onOpenGemstoneProfile)
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProfileContent(
     repository: ScienceRepository, profile: MineralProfile, favorite: Boolean,
     onFavorite: () -> Unit, onPhoto: (Int) -> Unit, onVariety: (Long) -> Unit,
-    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit
+    onCompare: () -> Unit, onFormula: (String) -> Unit, onReference: (String) -> Unit,
+    onOpenGemstoneProfile: (String) -> Unit,
 ) {
+    val context = LocalContext.current
     val mineral = profile.mineral
+    val gemDataset = remember(context) { GemstoneEncyclopediaStore.loadDataset(context) }
+    val relatedGemstones = remember(mineral.name, gemDataset) {
+        GemMineralRelationshipRegistry.relatedGemstonesForMineral(mineral.name, gemDataset)
+    }
     val dictionaryLinks by produceState(emptyList<DictionaryHit>(), repository, mineral.name) {
         value = repository.dictionary.forProfile(mineral.name)
     }
@@ -128,6 +138,29 @@ private fun ProfileContent(
                 itemsIndexed(profile.photos, key = { _, photo -> photo.id }) { page, photo ->
                     Thumbnail(repository, mineral.copy(thumbnailId = photo.id),
                         Modifier.size(72.dp).clickable(onClickLabel = "Open photograph ${page + 1}") { onPhoto(page) })
+                }
+            }
+        }
+        if (relatedGemstones.isNotEmpty()) item(key = "related_gemstone_profiles") {
+            ElevatedCard(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Related Gemstone Profiles (${relatedGemstones.size})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                    ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
+                        relatedGemstones.forEach { rel ->
+                            ElevatedAssistChip(
+                                onClick = { onOpenGemstoneProfile(rel.gem.id) },
+                                label = { NoWrapLabel(rel.gem.name) },
+                            )
+                        }
+                    }
                 }
             }
         }

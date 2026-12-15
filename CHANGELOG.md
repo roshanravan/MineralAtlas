@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.2.1 Mineralogy Navigation, Responsive Layout Fix, Bidirectional Links & Dynamic Featured Specimens (Official Full Edition) · Build 55
+
+- **Root-Cause Responsive Layout Fix (`ResponsiveLayout.kt`, `EncyclopediaScreens.kt`):**
+  - Fixed the Mineralogy (formerly Explore) result-count vertical character wrapping (`"9 results"`, `"4,144 results"`) and `List` / `Grid` chip overlap caused by unweighted `.fillMaxWidth()` children inside `AdaptiveHeaderActionRow`.
+  - Added `LocalInsideInlineHeaderAction`, `TextMeasurer`-based width checks, and testable `shouldUseInlineHeaderAction(...)` across all `36` header-action call sites so controls stay inline when space permits and stack cleanly across `320–840+ dp` widths, portrait/landscape orientations, and elevated accessibility font scales.
+- **Mineralogy Navigation & 5-Tab Bottom Bar (`MainActivity.kt`, `GemologyScreens.kt`, `PinnedTools.kt`, `HelpRegistry.kt`, `AboutHubScreens.kt`, `TestingRegistry.kt`):**
+  - Renamed user-facing **Explore** to **Mineralogy** (*Mineral Encyclopedia*) across titles, search, settings (`Mineralogy layout`), Help Center, Onboarding, What's New, and QA Testing Assistant.
+  - Simplified primary bottom navigation / NavigationRail to **5 evenly distributed workspaces**: **Discover**, **Identify**, **Gemology**, **Jewelry**, and **Tools**.
+  - Added pinnable Mineralogy access (`ref.mineralogy`) from **Discover**, **Unified Global Search**, **Gemology**, **related Gemstone Profiles**, and **Favorites / Collection** while preserving all 4 approved default homepage Pinned Tools unchanged.
+- **Scientifically Verified Bidirectional Gemstone ↔ Mineral Relationships (`GemMineralRelationships.kt`, `GemstoneEncyclopediaScreen.kt`, `ProfileScreens.kt`):**
+  - Audited all **91** Gemstone Profiles against all **4,144** Mineral Encyclopedia records in `science.sqlite`: established **81** scientifically verified bidirectional mappings across **72** exact canonical mineral species (`MineralSpecies`, `GemstoneVariety`, `Mineraloid`, `SolidSolutionSeries`, `MineralAggregate`) while keeping **10** organic, natural-glass, and synthetic profiles (`Amber`, `Coral`, `Pearl`, `Whitby Jet`, `Ammolite`, `Moldavite`, `Obsidian`, `Synthetic Moissanite`, `Cubic Zirconia`, `Synthetic Emerald`) cleanly unmapped with zero forced links.
+  - Added non-redundant Gemstone Profile subtitles (eliminating `"Corundum (Corundum)"`), `[View Mineral Profile: <Mineral>]` actions (plus series/aggregate chips), and **Related Gemstone Profiles** cards on Mineral Profiles.
+- **Unified Global Search Upgrade (`UniversalSearchEngine.kt`, `UniversalSearchScreen.kt`):**
+  - Verified full offline indexing across all `4,144` minerals, `949` alternate names/varieties, chemical formulas, `91` Gemstone Profiles, `4,410` dictionary terms, and `90` registered features.
+  - Added dedicated **Gemstone Profiles** and **Mineralogy** filter tabs and bidirectional cross-discovery (`Ruby` → surfaces `Corundum`; `Corundum` → surfaces `Ruby` & `Sapphire`) while ranking direct name matches above secondary classification matches.
+- **Discover Page — Dynamic Featured Specimens & Removal of Mineral of the Day (`FeaturedSpecimens.kt`, `ScienceRepository.kt`, `EncyclopediaScreens.kt`):**
+  - Removed the static **Mineral of the Day** section and redundant daily selection logic from Discover without deleting any underlying mineral records or photographs.
+  - Upgraded **Featured Specimens** to randomly select `4` unique minerals on every fresh cold launch from the entire eligible pool (`1,633` minerals with verified, locally bundled readable specimen photographs — strictly excluding missing images, broken references, and placeholders), minimizing consecutive-launch repetition via a persistent offline rolling history (`16` IDs) while keeping the selection consistent throughout the active session across tab switches, Discover revisits, and orientation changes.
+- **Verification & Single-Edition Full Release (`app/build.gradle.kts`, `MineralogyAndRelationshipsTest.kt`, `ResponsiveAndHomePinsTest.kt`, `HelpAndTestingRegistryTest.kt`):**
+  - Verified `70/70` Python scientific tests + `192/192` Kotlin/JVM unit tests = **262 / 262** passing, `0` Android Lint errors, `0` Kotlin warnings; bumped to `v1.2.1` (`versionCode = 55`) and published exclusively as production-signed `MineralAtlas-v1.2.1-full.apk`. [v1.2.1 Release Notes](docs/RELEASE_1.2.1.md)
+
 ## v1.2.0 Diamond Recut & Yield Planner + Inclusion Plotter Scientific Upgrade (Official Full Edition) · Build 54
 
 - **Diamond Recut & Yield Planner (`DiamondRecutEngine.kt`, `DiamondRecutStore.kt`, `DiamondRecutExporter.kt`, `DiamondRecutScreen.kt`):**

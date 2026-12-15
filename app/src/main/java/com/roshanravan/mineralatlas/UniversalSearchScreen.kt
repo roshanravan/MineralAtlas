@@ -22,9 +22,10 @@ import kotlinx.coroutines.withContext
 
 private enum class UniversalFilterTab(val label: String) {
     All("All"),
-    Tools("Tools & Labs"),
-    Minerals("Minerals"),
+    Gemstones("Gemstone Profiles"),
+    Mineralogy("Mineralogy"),
     Dictionary("Dictionary"),
+    Tools("Tools & Labs"),
     Diamonds("Diamonds & Cuts"),
     Pearls("Pearls"),
     History("Jewelry History"),
@@ -32,6 +33,17 @@ private enum class UniversalFilterTab(val label: String) {
     Help("Help & Guides"),
     Publications("Publications"),
 }
+
+private data class UnifiedGemSearchRow(
+    val gem: GemstoneProfile,
+    val relationNote: String? = null,
+)
+
+private data class UnifiedMineralSearchRow(
+    val mineral: MineralSummary,
+    val reason: String? = null,
+    val isSecondaryMatch: Boolean = false,
+)
 
 /**
  * Shared Universal Search Trigger Bar placed consistently across Discover, Gemology, and Tools.
@@ -74,6 +86,7 @@ internal fun UniversalSearchScreen(
     onMineral: (Long) -> Unit,
     onReference: (String) -> Unit,
     onAtlas: () -> Unit,
+    onOpenMineralogy: () -> Unit = {},
     onCollection: () -> Unit = {},
     onTool: (Toolkit, String) -> Unit,
     onIdentify: (IdentifyMode, String?) -> Unit,
@@ -122,6 +135,7 @@ internal fun UniversalSearchScreen(
                 onIdentify(mode, dest.prefillColor)
             }
             UniversalDestination.GemPropertyAtlas -> onAtlas()
+            UniversalDestination.Mineralogy -> onOpenMineralogy()
             UniversalDestination.Collection -> onCollection()
             is UniversalDestination.AboutTarget -> {
                 val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
@@ -160,11 +174,11 @@ internal fun UniversalSearchScreen(
         }
     }
 
-    val minerals by produceState<List<MineralMatch>>(emptyList(), repository, text, activeFilter) {
-        value = if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Minerals)) {
+    val directMinerals by produceState<List<MineralMatch>>(emptyList(), repository, text, activeFilter) {
+        value = if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Mineralogy && activeFilter != UniversalFilterTab.Gemstones)) {
             emptyList()
         } else {
-            repository.search(text).orEmpty().take(12)
+            repository.search(text).orEmpty().take(18)
         }
     }
 
@@ -178,7 +192,7 @@ internal fun UniversalSearchScreen(
     val dictionaryNavigation = LocalDictionaryNavigation.current
 
     val foundationRefs = remember(text, activeFilter) {
-        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Minerals)) emptyList()
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Mineralogy)) emptyList()
         else repository.foundation.search(text).take(6)
     }
 
@@ -253,9 +267,86 @@ internal fun UniversalSearchScreen(
         else TradeColorEngine.filterTerms(tradeColors, query = text).take(5)
     }
 
-    val encyclopediaHits = remember(text, gemEncyclopedia, activeFilter) {
-        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Minerals && activeFilter != UniversalFilterTab.Tools)) emptyList()
-        else GemstoneEncyclopediaEngine.filterGemstones(gemEncyclopedia, query = text).take(5)
+    val directGemHits = remember(text, gemEncyclopedia, activeFilter) {
+        if (text.length < 2 || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Gemstones && activeFilter != UniversalFilterTab.Mineralogy && activeFilter != UniversalFilterTab.Tools)) emptyList()
+        else GemstoneEncyclopediaEngine.filterGemstones(gemEncyclopedia, query = text).take(8)
+    }
+
+    val unifiedGemHits = remember(directGemHits, directMinerals, gemEncyclopedia, activeFilter) {
+        if (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Gemstones) {
+            emptyList()
+        } else {
+            val out = mutableListOf<UnifiedGemSearchRow>()
+            val seen = linkedSetOf<String>()
+            directGemHits.forEach { gem ->
+                if (seen.add(gem.id)) out.add(UnifiedGemSearchRow(gem, relationNote = null))
+            }
+            // Add related gemstone profiles for direct mineral species name matches (e.g., "Corundum" -> Ruby, Sapphire)
+            directMinerals
+                .filter { it.group == MatchGroup.Names }
+                .take(4)
+                .forEach { match ->
+                    GemMineralRelationshipRegistry.relatedGemstonesForMineral(match.mineral.name, gemEncyclopedia)
+                        .forEach { rel ->
+                            if (seen.add(rel.gem.id)) {
+                                out.add(
+                                    UnifiedGemSearchRow(
+                                        gem = rel.gem,
+                                        relationNote = "Related gemstone profile · ${rel.roleLabel} (${match.mineral.name})",
+                                    ),
+                                )
+                            }
+                        }
+                }
+            out.take(10)
+        }
+    }
+
+    val relatedMineralsFromGems by produceState<List<UnifiedMineralSearchRow>>(emptyList(), repository, directGemHits, activeFilter) {
+        value = if (directGemHits.isEmpty() || (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Mineralogy)) {
+            emptyList()
+        } else {
+            GemMineralRelationshipRegistry.relatedMineralsForGemstones(directGemHits.take(4))
+                .mapNotNull { (mineralName, explanation) ->
+                    val mid = repository.exactMineralId(mineralName) ?: return@mapNotNull null
+                    val summary = repository.search(mineralName)
+                        ?.firstOrNull { it.mineral.id == mid }
+                        ?.mineral
+                        ?: MineralSummary(mid, mineralName, null, null)
+                    UnifiedMineralSearchRow(mineral = summary, reason = explanation, isSecondaryMatch = false)
+                }
+        }
+    }
+
+    val unifiedMineralHits = remember(directMinerals, relatedMineralsFromGems, activeFilter) {
+        if (activeFilter != UniversalFilterTab.All && activeFilter != UniversalFilterTab.Mineralogy) {
+            emptyList()
+        } else {
+            val seenIds = linkedSetOf<Long>()
+            val directNames = mutableListOf<UnifiedMineralSearchRow>()
+            val relatedFromGems = mutableListOf<UnifiedMineralSearchRow>()
+            val secondaryMatches = mutableListOf<UnifiedMineralSearchRow>()
+
+            // 1. Direct mineral name & variety matches first (never outranked by secondary classification hits)
+            directMinerals.filter { it.group == MatchGroup.Names }.forEach { match ->
+                if (seenIds.add(match.mineral.id)) {
+                    directNames.add(UnifiedMineralSearchRow(match.mineral, match.reason, isSecondaryMatch = false))
+                }
+            }
+            // 2. Verified related mineral species for matched gemstone profiles (e.g., "Ruby" -> Corundum)
+            relatedMineralsFromGems.forEach { rel ->
+                if (seenIds.add(rel.mineral.id)) {
+                    relatedFromGems.add(rel)
+                }
+            }
+            // 3. Secondary formula / group / classification / locality matches
+            directMinerals.filter { it.group != MatchGroup.Names }.forEach { match ->
+                if (seenIds.add(match.mineral.id)) {
+                    secondaryMatches.add(UnifiedMineralSearchRow(match.mineral, match.reason, isSecondaryMatch = true))
+                }
+            }
+            (directNames + relatedFromGems + secondaryMatches).take(14)
+        }
     }
 
     val helpHits = remember(text, activeFilter) {
@@ -407,9 +498,95 @@ internal fun UniversalSearchScreen(
                 }
             }
 
-            // ── Matched Tools & Laboratories (FeatureRegistry + Intent) ─────
+            // ── 1. Gemstone Profiles (Direct + Related Mineral Varieties) ───
+            if (unifiedGemHits.isNotEmpty()) {
+                item { Text("Gemstone Profiles", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(unifiedGemHits, key = { "enc-${it.gem.id}" }) { row ->
+                    val gem = row.gem
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onTool(Toolkit.GemstoneEncyclopedia, gem.id)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = {
+                                Text(
+                                    row.relationNote ?: "Gemstone Profile · ${GemMineralRelationshipRegistry.displaySubtitle(gem)}",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            headlineContent = { Text(gem.name) },
+                            supportingContent = {
+                                Text(
+                                    "RI ${gem.riDisplay} · SG ${gem.sgDisplay} · ${gem.separationKeys}",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+
+            // ── 2. Mineralogy (Mineral Encyclopedia + Related Species) ─────
+            if (unifiedMineralHits.isNotEmpty()) {
+                item { Text("Mineralogy", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(unifiedMineralHits, key = { "min-${it.mineral.id}" }) { row ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            onMineral(row.mineral.id)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = {
+                                Text(
+                                    if (row.isSecondaryMatch) "Mineralogy · Secondary match" else "Mineralogy · Mineral Encyclopedia",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            headlineContent = { Text(row.mineral.name) },
+                            supportingContent = {
+                                val detail = listOfNotNull(
+                                    row.mineral.formula?.takeIf(String::isNotBlank),
+                                    row.reason?.takeIf(String::isNotBlank),
+                                ).joinToString(" · ")
+                                if (detail.isNotBlank()) {
+                                    Text(detail, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+
+            // ── 3. Dictionary Entries ───────────────────────────────────────
+            if (dictionary.isNotEmpty()) {
+                item { Text("Dictionary", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                items(dictionary, key = { "dict-${it.id}" }) { entry ->
+                    OutlinedCard(
+                        onClick = {
+                            recentSearches = UniversalSearchStore.recordSearch(context, text)
+                            dictionaryNavigation(entry)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ListItem(
+                            overlineContent = { Text("Gem & Mineral Dictionary") },
+                            headlineContent = { Text(entry.title) },
+                        )
+                    }
+                }
+            }
+
+            // ── 4. Tools & References (FeatureRegistry + Intent) ────────────
             if (featureHits.isNotEmpty()) {
-                item { Text("Tools & laboratories", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                item { Text("Tools & References", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
                 items(featureHits, key = { "feat-${it.feature.id}" }) { hit ->
                     val related = remember(hit.feature.id, isPrivateEdition) {
                         FeatureRegistry.relatedFeatures(hit.feature.id, isPrivateEdition).take(3)
@@ -540,26 +717,6 @@ internal fun UniversalSearchScreen(
                 }
             }
 
-            // ── Gemstone Encyclopedia Monographs ───────────────────────────
-            if (encyclopediaHits.isNotEmpty()) {
-                item { Text("Gemstone Encyclopedia", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
-                items(encyclopediaHits, key = { "enc-${it.id}" }) { gem ->
-                    OutlinedCard(
-                        onClick = {
-                            recentSearches = UniversalSearchStore.recordSearch(context, text)
-                            onTool(Toolkit.GemstoneEncyclopedia, gem.id)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        ListItem(
-                            overlineContent = { Text("${gem.group} · RI ${gem.riDisplay} · SG ${gem.sgDisplay}") },
-                            headlineContent = { Text(gem.name) },
-                            supportingContent = { Text(gem.separationKeys, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        )
-                    }
-                }
-            }
-
             // ── Trade Color Terminology Entities ────────────────────────────
             if (tradeColorHits.isNotEmpty()) {
                 item { Text("Trade Color Terminology", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -580,25 +737,6 @@ internal fun UniversalSearchScreen(
                 }
             }
 
-            // ── Dictionary Entries ──────────────────────────────────────────
-            if (dictionary.isNotEmpty()) {
-                item { Text("Gem & Mineral Dictionary", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
-                items(dictionary, key = { "dict-${it.id}" }) { entry ->
-                    OutlinedCard(
-                        onClick = {
-                            recentSearches = UniversalSearchStore.recordSearch(context, text)
-                            dictionaryNavigation(entry)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        ListItem(
-                            overlineContent = { Text("Dictionary") },
-                            headlineContent = { Text(entry.title) },
-                        )
-                    }
-                }
-            }
-
             // ── Scientific Foundation References ────────────────────────────
             if (foundationRefs.isNotEmpty()) {
                 item { Text("Scientific references", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
@@ -613,25 +751,6 @@ internal fun UniversalSearchScreen(
                         ListItem(
                             overlineContent = { Text("Scientific Reference") },
                             headlineContent = { Text(ref.name) },
-                        )
-                    }
-                }
-            }
-
-            // ── Mineral Profiles ────────────────────────────────────────────
-            if (minerals.isNotEmpty()) {
-                item { Text("Mineral profiles", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
-                items(minerals, key = { "min-${it.mineral.id}" }) { match ->
-                    OutlinedCard(
-                        onClick = {
-                            recentSearches = UniversalSearchStore.recordSearch(context, text)
-                            onMineral(match.mineral.id)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        ListItem(
-                            overlineContent = { Text("Mineral Profile") },
-                            headlineContent = { Text(match.mineral.name) },
                         )
                     }
                 }
@@ -721,9 +840,9 @@ internal fun UniversalSearchScreen(
                 }
             }
 
-            val nothingFound = featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
+            val nothingFound = unifiedGemHits.isEmpty() && unifiedMineralHits.isEmpty() && featureHits.isEmpty() && cutHits.isEmpty() && diamondHits.isEmpty() &&
                 pearlHits.isEmpty() && historyHits.isEmpty() && mapNodeHits.isEmpty() && tradeColorHits.isEmpty() && dictionary.isEmpty() && foundationRefs.isEmpty() &&
-                minerals.isEmpty() && helpHits.isEmpty() && publicationHits.isEmpty()
+                helpHits.isEmpty() && publicationHits.isEmpty()
             if (nothingFound) {
                 item {
                     OutlinedCard(modifier = Modifier.fillMaxWidth()) {

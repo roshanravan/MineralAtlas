@@ -45,6 +45,8 @@ internal sealed interface UniversalDestination {
 
     data object GemPropertyAtlas : UniversalDestination
 
+    data object Mineralogy : UniversalDestination
+
     data object Collection : UniversalDestination
 
     data class AboutTarget(
@@ -93,6 +95,20 @@ internal object FeatureRegistry {
 
     val allFeatures: List<RegisteredFeature> = listOf(
         // ── Specialized Laboratories & Subtools ─────────────────────────────
+        RegisteredFeature(
+            id = "ref.mineralogy",
+            displayName = "Mineralogy",
+            alternativeNames = listOf("Mineral Encyclopedia", "Explore Minerals", "Pocket Minerals", "Mineral Profiles"),
+            description = "Mineral Encyclopedia — browse & search 4,144 mineral species, chemical formulas, crystallography, localities, varieties & specimen photographs offline",
+            keywords = listOf("mineralogy", "mineral encyclopedia", "minerals", "mineral profile", "explore", "pocket minerals", "species", "formula", "crystallography", "locality", "specimen"),
+            synonyms = listOf("browse minerals", "mineral database", "mineral catalog", "mineral list", "mineral index"),
+            abbreviations = listOf("IMA"),
+            professionalTerms = listOf("Strunz classification", "crystal system", "mineral group", "type locality", "mineral species"),
+            category = FeatureCategory.REFERENCE_ATLAS,
+            destination = UniversalDestination.Mineralogy,
+            relatedFeatureIds = listOf("ref.gemstone_encyclopedia", "ref.gem_atlas", "calc.compare_minerals", "identify.mineralogy", "ref.dictionary"),
+            editionAvailability = EditionAvailability.ALL_EDITIONS,
+        ),
         RegisteredFeature(
             id = "lab.fancy_diamond",
             displayName = "Fancy Color Diamond Laboratory",

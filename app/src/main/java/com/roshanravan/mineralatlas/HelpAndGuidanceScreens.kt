@@ -169,7 +169,7 @@ internal fun FirstLaunchOnboardingScreen(
                     }
 
                     1 -> {
-                        Text("Six Purpose-Built Workspaces", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        Text("Five Streamlined Workspaces + Mineralogy", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                         Text(
                             "Every discipline has its own home while sharing one canonical set of engines, databases, and saved records.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -177,10 +177,9 @@ internal fun FirstLaunchOnboardingScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         val workspaces = listOf(
-                            "Discover" to "Universal Tool Finder, Collection/Favorites, recent minerals & highlights.",
-                            "Explore" to "Offline Mineral Encyclopedia with crystallographic and chemical filters.",
+                            "Discover" to "Universal Tool Finder, Pinned Tools, Mineralogy shortcut, Collection & highlights.",
                             "Identify" to "Quick, Gemology & Mineralogy diagnostic identification engine.",
-                            "Gemology" to "Diamonds, Pearls, Optics/Spectra/UV, Encyclopedia, Treatments & Plotter.",
+                            "Gemology" to "Diamonds, Pearls, Optics/Spectra/UV, Gemstone Encyclopedia, Mineralogy & Plotter.",
                             "Jewelry" to "Precious Metals, 60 Jeweler's Calculators, Design/Anatomy, History & Workbench.",
                             "Tools" to "Complete catalog of calculators, unit converters, Mohs, Elements & References.",
                         )
@@ -705,7 +704,7 @@ internal fun HelpCenterScreen(
                     } else {
                         item {
                             Text(
-                                "${browseEntries.size} detailed offline guides · 100% tool coverage across all 6 workspaces",
+                                "${browseEntries.size} detailed offline guides · 100% tool coverage across all workspaces",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -168,13 +168,13 @@ private fun atlasColors(dark: Boolean, preferences: AtlasPreferences): ColorSche
 
 private enum class Destination(val icon: ImageVector? = null) {
     Discover(Icons.Filled.Home),
-    Explore(Icons.Filled.Search),
     Identify,
     Gemology,
     Jewelry,
     Tools(Icons.Filled.Build),
 }
 
+private const val MINERALOGY = "Explore"
 private const val PROFILE = "mineral/{id}"
 private const val VARIETY = "mineral/{id}/variety/{variety}"
 private const val VIEWER = "mineral/{id}/photos/{page}"
@@ -226,7 +226,7 @@ private fun resolveContextualHelp(route: String, toolName: String?): FeatureHelp
     }
     val fid = when (route) {
         Destination.Discover.name, RECENTLY_USED, COLLECTION -> "workspace.discover"
-        Destination.Explore.name, PROFILE, VARIETY -> "workspace.explore"
+        MINERALOGY, PROFILE, VARIETY -> "workspace.explore"
         Destination.Identify.name -> "workspace.identify"
         GEMOLOGY -> "workspace.gemology"
         JEWELRY -> "workspace.jewelry"
@@ -316,6 +316,12 @@ private fun Atlas(
         nav.navigate(COLLECTION) { launchSingleTop = true }
     }
 
+    fun openMineralogy() {
+        UniversalSearchStore.recordFeatureLaunch(appContext, "ref.mineralogy")
+        recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
+        nav.navigate(MINERALOGY) { launchSingleTop = true }
+    }
+
     fun launchUniversalDestination(dest: UniversalDestination, featureId: String? = null) {
         if (!featureId.isNullOrBlank()) {
             UniversalSearchStore.recordFeatureLaunch(appContext, featureId)
@@ -345,6 +351,7 @@ private fun Atlas(
                 recentFeatureIds = UniversalSearchStore.loadRecentFeatureIds(appContext)
                 nav.navigate(PROPERTY_ATLAS) { launchSingleTop = true }
             }
+            UniversalDestination.Mineralogy -> openMineralogy()
             UniversalDestination.Collection -> openCollection()
             is UniversalDestination.AboutTarget -> {
                 val section = AboutSection.entries.firstOrNull { it.name == dest.sectionName } ?: AboutSection.AboutMineralAtlas
@@ -471,6 +478,7 @@ private fun Atlas(
                                 FOUNDATION_REFERENCE -> "Scientific reference"
                                 GEMOLOGY -> "Gemology"
                                 JEWELRY -> "Jewelry"
+                                MINERALOGY -> "Mineralogy"
                                 COLLECTION -> "Collection"
                                 RECENTLY_USED -> "Recently Used"
                                 PROPERTY_ATLAS -> "Gem Property Atlas"
@@ -491,6 +499,7 @@ private fun Atlas(
                         val pinnablePair = remember(route, activeToolName, activeToolValue, homePinCatalog) {
                             when (route) {
                                 PROPERTY_ATLAS -> "ref.gem_atlas" to "Gem Property Atlas"
+                                MINERALOGY -> "ref.mineralogy" to "Mineralogy"
                                 TOOL -> {
                                     val tk = Toolkit.entries.firstOrNull { it.name == activeToolName }
                                     if (tk != null) {
@@ -577,6 +586,7 @@ private fun Atlas(
                             homePinCatalog = homePinCatalog,
                             onOpen = ::open,
                             onAtlasSearch = ::openSearch,
+                            onOpenMineralogy = ::openMineralogy,
                             onCollection = ::openCollection,
                             onOpenWorkbench = { openTool(Toolkit.ExaminationWorkbench) },
                             onOpenJewelryId = { openTool(Toolkit.PeriodAssistant) },
@@ -592,7 +602,7 @@ private fun Atlas(
                             onOpenPinnedDestination = ::launchUniversalDestination,
                         )
                     }
-                    composable(Destination.Explore.name) { Explore(repository, personal, preferences, ::open) }
+                    composable(MINERALOGY) { Explore(repository, personal, preferences, ::open) }
                     composable(Destination.Identify.name) {
                         IdentificationScreen(
                             repository, identificationHistory, preferences,
@@ -633,6 +643,7 @@ private fun Atlas(
                             homePinnedIds = homePinnedSet,
                             onToggleHomePin = toggleHomePin,
                             openAtlas = ::openAtlas,
+                            openMineralogy = ::openMineralogy,
                             openIdentify = {
                                 personal.update { it.copy(identifyMode = IdentifyMode.Gemology) }
                                 goTo(Destination.Identify)
@@ -674,6 +685,7 @@ private fun Atlas(
                             onMineral = ::open,
                             onReference = ::openReference,
                             onAtlas = ::openAtlas,
+                            onOpenMineralogy = ::openMineralogy,
                             onCollection = ::openCollection,
                             onTool = { tool, query -> openTool(tool, query) },
                             onIdentify = { mode, prefillColor ->
@@ -788,6 +800,7 @@ private fun Atlas(
                             onCompare = { compare(id) },
                             onFormula = { openTool(Toolkit.Formula, it) },
                             onReference = ::openReference,
+                            onOpenGemstoneProfile = { gemId -> openTool(Toolkit.GemstoneEncyclopedia, gemId) },
                         )
                     }
                     composable(
@@ -917,6 +930,8 @@ private fun ToolRouteContent(
         )
         Toolkit.GemstoneEncyclopedia -> GemstoneEncyclopediaScreen(
             initialQuery = value,
+            repository = repository,
+            onOpenMineralProfile = onOpenMineral,
             onOpenIdentify = onOpenGemologyIdentify,
             onOpenWeight = { gem -> onOpenTool(Toolkit.Carats, gem) },
             onOpenCalibrated = { gem -> onOpenTool(Toolkit.Calibrated, gem) },
@@ -1070,7 +1085,7 @@ private fun Settings(
         item {
             ListItem(
                 headlineContent = { Text("Show Pinned Tools on Discover") },
-                supportingContent = { Text("Display your customizable direct tool shortcuts above Mineral of the day") },
+                supportingContent = { Text("Display your customizable direct tool shortcuts on the Discover homepage") },
                 trailingContent = {
                     Switch(
                         checked = preferences.showHomePinnedTools,
@@ -1101,7 +1116,7 @@ private fun Settings(
                 }
             }
         }
-        item { Text("Explore layout", style = MaterialTheme.typography.titleMedium) }
+        item { Text("Mineralogy layout", style = MaterialTheme.typography.titleMedium) }
         item {
             ResponsiveChipFlow {
                 BrowseLayout.entries.forEach { layout ->

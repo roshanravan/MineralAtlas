@@ -36,6 +36,7 @@ internal fun GemologyHome(
     homePinnedIds: Set<String> = emptySet(),
     onToggleHomePin: (String) -> Unit = {},
     openAtlas: () -> Unit,
+    openMineralogy: () -> Unit = {},
     openIdentify: () -> Unit,
     openTool: (Toolkit) -> Unit,
     onSearch: () -> Unit = {},
@@ -70,6 +71,20 @@ internal fun GemologyHome(
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
+        }
+        OutlinedCard(onClick = openMineralogy, modifier = Modifier.fillMaxWidth()) {
+            ListItem(
+                headlineContent = { Text("Mineralogy") },
+                supportingContent = { Text("Mineral Encyclopedia · Browse species, chemical formulas, crystallography & specimen photos") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(30.dp)) },
+                trailingContent = {
+                    PinToggleIconButton(
+                        isPinned = "ref.mineralogy" in homePinnedIds,
+                        label = "Mineralogy",
+                        onToggle = { onToggleHomePin("ref.mineralogy") },
+                    )
+                },
+            )
         }
         OutlinedCard(onClick = openIdentify, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Gemstone Identification") },

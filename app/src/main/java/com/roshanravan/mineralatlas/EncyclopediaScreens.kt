@@ -27,13 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
@@ -101,8 +101,8 @@ internal fun Explore(
                 onValueChange = { query = it.take(160); showSuggestions = true },
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
                 shape = RoundedCornerShape(24.dp), leadingIcon = { Icon(Icons.Filled.Search, null) },
-                placeholder = { Text("Minerals, formulas or varieties") },
-                label = { Text("Search encyclopedia") },
+                placeholder = { Text("Minerals, varieties, synonyms or formulas") },
+                label = { Text("Search Mineralogy") },
                 trailingIcon = if (query.isNotEmpty()) {
                     { IconButton(onClick = { query = ""; showSuggestions = false }) {
                         Icon(Icons.Filled.Close, "Clear search")
@@ -142,20 +142,21 @@ internal fun Explore(
                         }
                     }
                 }
+                val formattedCount = remember(results.size) {
+                    if (results.size == 1) "1 result" else "%,d results".format(java.util.Locale.US, results.size)
+                }
                 AdaptiveHeaderActionRow(
-                    title = if (results.size == 1) "1 result" else "${results.size} results",
+                    title = formattedCount,
                     titleStyle = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    inlineThresholdDp = 320.dp,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                    inlineThresholdDp = 340.dp,
                 ) {
-                    ResponsiveChipFlow {
-                        BrowseLayout.entries.forEach { layout ->
-                            FilterChip(
-                                selected = preferences.layout == layout,
-                                onClick = { personal.update { it.copy(layout = layout) } },
-                                label = { NoWrapLabel(layout.label) },
-                            )
-                        }
+                    BrowseLayout.entries.forEach { layout ->
+                        FilterChip(
+                            selected = preferences.layout == layout,
+                            onClick = { personal.update { it.copy(layout = layout) } },
+                            label = { NoWrapLabel(layout.label) },
+                        )
                     }
                 }
                 if (results.isEmpty()) {
@@ -202,6 +203,7 @@ internal fun Discover(
     homePinCatalog: List<HomePinEntry>,
     onOpen: (Long) -> Unit,
     onAtlasSearch: () -> Unit,
+    onOpenMineralogy: () -> Unit = {},
     onCollection: () -> Unit,
     onOpenWorkbench: () -> Unit = {},
     onOpenJewelryId: () -> Unit = {},
@@ -213,15 +215,17 @@ internal fun Discover(
     onChangeHomePinLayoutMode: (HomePinnedLayoutMode) -> Unit = {},
     onOpenPinnedDestination: (UniversalDestination, String) -> Unit = { _, _ -> },
 ) {
+    val context = LocalContext.current
     val browsing = rememberBrowse(repository)
     val all = (browsing as? BrowseState.Results)?.matches?.map { it.mineral }.orEmpty()
     val byId = remember(all) { all.associateBy(MineralSummary::id) }
-    val day = LocalDate.now().toEpochDay()
-    val specimens = remember(all) { all.filter { it.thumbnailId != null }.ifEmpty { all } }
-    val daily = if (specimens.isNotEmpty()) specimens[Math.floorMod(day, specimens.size.toLong()).toInt()] else null
-    val featured = if (specimens.size > 1) (1..minOf(3, specimens.lastIndex)).map { offset ->
-        specimens[Math.floorMod(day + offset * 173L, specimens.size.toLong()).toInt()]
-    }.filter { it != daily }.distinctBy(MineralSummary::id) else emptyList()
+    val gemDataset = remember(context) { GemstoneEncyclopediaStore.loadDataset(context) }
+    val featured by produceState<List<MineralSummary>>(
+        initialValue = FeaturedSpecimensSession.currentSelectionOrNull().orEmpty(),
+        repository,
+    ) {
+        value = repository.featuredSpecimensForSession(FeaturedSpecimensEngine.DEFAULT_FEATURED_COUNT)
+    }
     val quickNavTiles = remember(onOpenWorkbench, onOpenJewelryId, onOpenRecentlyUsed) {
         listOf(
             AdaptiveNavTile(
@@ -282,14 +286,38 @@ internal fun Discover(
                 )
             }
         }
-        if (daily != null) {
-            item(span = { GridItemSpan(maxLineSpan) }) { Text("Mineral of the day", style = MaterialTheme.typography.titleMedium) }
-            item(span = { GridItemSpan(maxLineSpan) }) { MineralRow(repository, MineralMatch(daily)) { onOpen(daily.id) } }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            val mineralogyPinned = "ref.mineralogy" in normalizeFeatureIds(preferences.homePinnedFeatureIds)
+            val mineralCountLabel = if (all.isNotEmpty()) {
+                "Mineral Encyclopedia · %,d minerals, formulas, photos & localities".format(java.util.Locale.US, all.size)
+            } else {
+                "Mineral Encyclopedia · Browse species, formulas, varieties & localities"
+            }
+            OutlinedCard(onClick = onOpenMineralogy, modifier = Modifier.fillMaxWidth()) {
+                ListItem(
+                    headlineContent = { Text("Mineralogy", style = MaterialTheme.typography.titleMedium) },
+                    supportingContent = { Text(mineralCountLabel, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    leadingContent = { ScienceIcon(ScienceGlyph.Crystal, Modifier.size(30.dp)) },
+                    trailingContent = {
+                        PinToggleIconButton(
+                            isPinned = mineralogyPinned,
+                            label = "Mineralogy",
+                            onToggle = { onToggleHomePin("ref.mineralogy") },
+                        )
+                    },
+                )
+            }
         }
         if (featured.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) { Text("Featured specimens", style = MaterialTheme.typography.titleMedium) }
             items(featured, key = { "featured-${it.id}" }) { mineral ->
-                MineralTile(repository, MineralMatch(mineral)) { onOpen(mineral.id) }
+                val relatedGems = remember(mineral.name, gemDataset) {
+                    GemMineralRelationshipRegistry.relatedGemstonesForMineral(mineral.name, gemDataset)
+                        .take(2)
+                        .joinToString(", ") { it.gem.name }
+                }
+                val reason = if (relatedGems.isNotBlank()) "Gemstones: $relatedGems" else null
+                MineralTile(repository, MineralMatch(mineral, reason = reason)) { onOpen(mineral.id) }
             }
         }
         val groups = listOf("Recently viewed" to preferences.recent, "Favorites" to preferences.favorites)

@@ -90,6 +90,8 @@ internal class ScienceRepository(private val context: Context) {
     private val databaseLock = Mutex()
     private var index: MineralSearch? = null
     private var rawMinerals: Map<Long, JSONObject>? = null
+    @Volatile
+    private var verifiedAssetPhotoIds: Set<String>? = null
     private val images = object : LruCache<String, Bitmap>(16 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
     }
@@ -99,6 +101,54 @@ internal class ScienceRepository(private val context: Context) {
             index ?: withDatabase(::loadIndex)?.also { index = it }
         }
         withContext(Dispatchers.Default) { search?.search(query) }
+    }
+
+    /**
+     * Returns all minerals from the complete database that have at least one genuine,
+     * locally available, readable specimen photograph asset (never placeholders or broken refs).
+     */
+    suspend fun eligibleFeaturedSpecimens(): List<MineralSummary> = withContext(Dispatchers.IO) {
+        val search = indexLock.withLock {
+            index ?: withDatabase(::loadIndex)?.also { index = it }
+        } ?: return@withContext emptyList()
+        val availableIds = availableSpecimenAssetIds()
+        if (availableIds.isEmpty()) return@withContext emptyList()
+        search.alphabetical.filter { m ->
+            val tid = m.thumbnailId
+            !tid.isNullOrBlank() && tid in availableIds
+        }
+    }
+
+    /**
+     * Session-stable dynamic Featured Specimens selection: picks a fresh random set of
+     * verified-photo minerals once per cold launch and preserves it across tab switches,
+     * Discover revisits, and orientation changes.
+     */
+    suspend fun featuredSpecimensForSession(
+        count: Int = FeaturedSpecimensEngine.DEFAULT_FEATURED_COUNT,
+    ): List<MineralSummary> = withContext(Dispatchers.IO) {
+        FeaturedSpecimensSession.currentSelectionOrNull()?.takeIf { it.isNotEmpty() }?.let { return@withContext it }
+        val eligible = eligibleFeaturedSpecimens()
+        if (eligible.isEmpty()) return@withContext emptyList()
+        FeaturedSpecimensSession.getOrSelectForSession(context, eligible, count)
+    }
+
+    private fun availableSpecimenAssetIds(): Set<String> {
+        verifiedAssetPhotoIds?.let { return it }
+        val ids = buildSet {
+            runCatching { context.assets.list("thumbnails").orEmpty() }.getOrDefault(emptyArray()).forEach { name ->
+                if (name.endsWith(".webp", ignoreCase = true)) {
+                    add(name.substringBeforeLast('.'))
+                }
+            }
+            runCatching { context.assets.list("photos").orEmpty() }.getOrDefault(emptyArray()).forEach { name ->
+                if (name.endsWith(".jpg", ignoreCase = true) || name.endsWith(".jpeg", ignoreCase = true)) {
+                    add(name.substringBeforeLast('.'))
+                }
+            }
+        }
+        verifiedAssetPhotoIds = ids
+        return ids
     }
 
     suspend fun identificationCatalog(): List<IdentificationRecord>? = withContext(Dispatchers.IO) {

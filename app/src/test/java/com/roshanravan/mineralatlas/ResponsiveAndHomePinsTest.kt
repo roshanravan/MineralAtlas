@@ -141,7 +141,7 @@ class ResponsiveAndHomePinsTest {
         )
         val catalog = eligibleHomePinEntries(isPrivateEdition = true, jewelerCalcs = sampleCalcs)
         val workspaces = catalog.map { it.workspaceLabel }.toSet()
-        for (expected in listOf("Discover", "Explore", "Identify", "Gemology", "Jewelry", "Tools")) {
+        for (expected in listOf("Discover", "Mineralogy", "Identify", "Gemology", "Jewelry", "Tools")) {
             assertTrue("Expected workspace $expected in home pin catalog", expected in workspaces)
         }
 

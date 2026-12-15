@@ -128,17 +128,17 @@ class HelpAndTestingRegistryTest {
         assertEquals(TestingRegistry.allCases.size, TestingRegistry.byId.size)
 
         val sampleCase = TestingRegistry.byId.getValue("TC-NAV-01")
-        // Tested on Build 42, modified on Build 43 -> Retest recommended!
+        // Tested before sampleCase.lastModifiedBuild -> Retest recommended!
         val olderRecord = TestExecutionRecord(
             caseId = sampleCase.id,
             status = TestStatus.Pass,
-            testedBuildCode = 42,
+            testedBuildCode = sampleCase.lastModifiedBuild - 1,
             testedAtUtc = "2026-12-06T00:00:00Z",
         )
         assertTrue(TestingRegistry.needsRegressionRetest(sampleCase, olderRecord))
 
-        // Tested on Build 43 -> No retest needed
-        val currentRecord = olderRecord.copy(testedBuildCode = 43)
+        // Tested on sampleCase.lastModifiedBuild -> No retest needed
+        val currentRecord = olderRecord.copy(testedBuildCode = sampleCase.lastModifiedBuild)
         assertFalse(TestingRegistry.needsRegressionRetest(sampleCase, currentRecord))
     }
 
@@ -198,7 +198,7 @@ class HelpAndTestingRegistryTest {
         assertTrue(afterHintReset.seenFeatureHints.isEmpty())
         assertTrue(PinSurface.Jewelry.defaults.contains(Toolkit.PreciousMetalsLab))
         assertNotNull(HelpRegistry.latestWhatsNew)
-        assertEquals(54, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals(55, HelpRegistry.latestWhatsNew.versionCode)
     }
 
     @Test
