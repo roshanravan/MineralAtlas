@@ -127,18 +127,18 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=LfjczfsedfI) |
 | br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Pmbg4jcOb5M) |
 | br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=50HBTgTS9Os) |
-| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
+| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mihTmiv-5aI) |
+| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Oa4vgnuAnC4) |
+| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=cVRCiQZv-dY) |
+| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=G4dnMDT9jwU) |
+| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mexszxuclv4) |
+| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=4Lx7M-BLeP8) |
+| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=PddCG6a8OSw) |
+| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=2DTzQm4ChRU) |
+| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7Bic7ExO22o) |
+| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=djiqFzaFNrw) |
+| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=hM6C3IvvOFw) |
+| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=RGB7UJh48pU) |
 | er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Completed calculator demonstration · local owner copy |
 | er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Completed calculator demonstration · local owner copy |
 | er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Completed calculator demonstration · local owner copy |

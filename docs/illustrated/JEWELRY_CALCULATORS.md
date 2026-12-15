@@ -537,6 +537,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-tennis-result.webp)
 ### Tennis Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Tennis Bracelet Calculator](https://www.youtube.com/watch?v=mihTmiv-5aI)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_tennis` · Geometric Estimate
 
@@ -560,6 +566,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-link-result.webp)
 ### Link Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Link Bracelet Calculator](https://www.youtube.com/watch?v=Oa4vgnuAnC4)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_link` · Geometric Estimate
 
@@ -583,6 +595,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-resize-result.webp)
 ### Bracelet Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Bracelet Resizing Calculator](https://www.youtube.com/watch?v=cVRCiQZv-dY)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_resize` · Geometric Formula
 
@@ -606,6 +624,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-beaded-result.webp)
 ### Beaded Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Beaded Bracelet Calculator](https://www.youtube.com/watch?v=G4dnMDT9jwU)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_beaded` · Reuses PearlEngine Strand Core
 
@@ -631,6 +655,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-length-ref-result.webp)
 ### Necklace Length Reference & Converter
+<!-- verified-youtube-inline -->
+
+- [Necklace Length Reference & Converter](https://www.youtube.com/watch?v=mexszxuclv4)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_length_ref` · Exact Conversion + Standards
 
@@ -654,6 +684,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-chain-weight-result.webp)
 ### Chain Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Chain Weight Estimator](https://www.youtube.com/watch?v=4Lx7M-BLeP8)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_chain_weight` · Empirical / Solid-Hollow Ratio
 
@@ -677,6 +713,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-chain-len-wt-result.webp)
 ### Chain Length & Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Chain Length & Weight Calculator](https://www.youtube.com/watch?v=PddCG6a8OSw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_chain_len_wt` · Exact Proportional (Forward/Reverse)
 
@@ -700,6 +742,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-diamond-riviere-result.webp)
 ### Diamond Necklace / Rivière Calculator
+<!-- verified-youtube-inline -->
+
+- [Diamond Necklace / Rivière Calculator](https://www.youtube.com/watch?v=2DTzQm4ChRU)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_diamond_riviere` · Geometric Estimate
 
@@ -723,6 +771,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-graduated-layout-result.webp)
 ### Graduated Gemstone Layout Calculator
+<!-- verified-youtube-inline -->
+
+- [Graduated Gemstone Layout Calculator](https://www.youtube.com/watch?v=7Bic7ExO22o)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_graduated_layout` · Reuses PearlEngine Graduated Series
 
@@ -746,6 +800,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-bead-strand-result.webp)
 ### Bead Strand Calculator
+<!-- verified-youtube-inline -->
+
+- [Bead Strand Calculator](https://www.youtube.com/watch?v=djiqFzaFNrw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_bead_strand` · Reuses PearlEngine Strand Core
 
@@ -769,6 +829,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-multi-strand-result.webp)
 ### Multi-Strand Necklace Calculator
+<!-- verified-youtube-inline -->
+
+- [Multi-Strand Necklace Calculator](https://www.youtube.com/watch?v=hM6C3IvvOFw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_multi_strand` · Reuses PearlEngine Strand Core
 
@@ -792,6 +858,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-resize-result.webp)
 ### Necklace Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Necklace Resizing Calculator](https://www.youtube.com/watch?v=RGB7UJh48pU)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_resize` · Exact Proportional / Pitch
 
