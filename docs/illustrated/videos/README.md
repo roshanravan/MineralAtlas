@@ -139,18 +139,18 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=djiqFzaFNrw) |
 | nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=hM6C3IvvOFw) |
 | nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=RGB7UJh48pU) |
-| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Completed calculator demonstration · local owner copy |
-| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Completed calculator demonstration · local owner copy |
-| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Completed calculator demonstration · local owner copy |
-| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Completed calculator demonstration · local owner copy |
-| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Completed calculator demonstration · local owner copy |
-| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Completed calculator demonstration · local owner copy |
+| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=1HciTr16LKg) |
+| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CopGvQYfcpM) |
+| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=auYfIu7TYaE) |
+| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7zpYP5Nuq-o) |
+| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7xB5tcOoNgA) |
+| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=VG1RtQnZky8) |
+| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=NgmJeNCamqg) |
+| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=g8r3oYBKVvM) |
+| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=I9VQXN4kxuM) |
+| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=ddOENW_dYT0) |
+| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CNhamszf1LM) |
+| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=nTb-XRWSnks) |
 | rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Completed calculator demonstration · local owner copy |
 | mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
 | mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Completed calculator demonstration · local owner copy |

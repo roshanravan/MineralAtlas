@@ -889,6 +889,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-diamond-stud-result.webp)
 ### Diamond Stud Calculator
+<!-- verified-youtube-inline -->
+
+- [Diamond Stud Calculator](https://www.youtube.com/watch?v=1HciTr16LKg)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_diamond_stud` · Exact + Geometric Estimate
 
@@ -910,6 +916,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-hoop-weight-result.webp)
 ### Hoop Earring Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Hoop Earring Weight Calculator](https://www.youtube.com/watch?v=CopGvQYfcpM)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_hoop_weight` · Geometric Estimate
 
@@ -933,6 +945,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-inside-out-hoop-result.webp)
 ### Inside-Out Hoop Calculator
+<!-- verified-youtube-inline -->
+
+- [Inside-Out Hoop Calculator](https://www.youtube.com/watch?v=auYfIu7TYaE)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_inside_out_hoop` · Geometric Estimate
 
@@ -956,6 +974,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-pair-calc-result.webp)
 ### Earring Pair Calculator
+<!-- verified-youtube-inline -->
+
+- [Earring Pair Calculator](https://www.youtube.com/watch?v=7zpYP5Nuq-o)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_pair_calc` · Exact Mathematical
 
@@ -979,6 +1003,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-matching-assist-result.webp)
 ### Earring Matching Assistant
+<!-- verified-youtube-inline -->
+
+- [Earring Matching Assistant](https://www.youtube.com/watch?v=7xB5tcOoNgA)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_matching_assist` · User-Tolerance Comparison (Zero Universal Score)
 
@@ -1004,6 +1034,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-band-weight-result.webp)
 ### Ring Band Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Ring Band Weight Calculator](https://www.youtube.com/watch?v=VG1RtQnZky8)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_band_weight` · Geometric Estimate (Pappus)
 
@@ -1027,6 +1063,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-resize-result.webp)
 ### Ring Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Ring Resizing Calculator](https://www.youtube.com/watch?v=NgmJeNCamqg)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_resize` · Exact Circumference Delta
 
@@ -1050,6 +1092,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-eternity-result.webp)
 ### Eternity Band Calculator
+<!-- verified-youtube-inline -->
+
+- [Eternity Band Calculator](https://www.youtube.com/watch?v=g8r3oYBKVvM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_eternity` · Geometric Estimate
 
@@ -1073,6 +1121,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-half-eternity-result.webp)
 ### Half-Eternity Calculator
+<!-- verified-youtube-inline -->
+
+- [Half-Eternity Calculator](https://www.youtube.com/watch?v=I9VQXN4kxuM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_half_eternity` · Geometric Estimate
 
@@ -1096,6 +1150,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-halo-result.webp)
 ### Halo Stone Calculator
+<!-- verified-youtube-inline -->
+
+- [Halo Stone Calculator](https://www.youtube.com/watch?v=ddOENW_dYT0)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_halo` · Geometric Estimate
 
@@ -1119,6 +1179,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-pave-result.webp)
 ### Pavé Stone Calculator
+<!-- verified-youtube-inline -->
+
+- [Pavé Stone Calculator](https://www.youtube.com/watch?v=CNhamszf1LM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_pave` · Geometric Packing Estimate
 
@@ -1142,6 +1208,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-channel-result.webp)
 ### Channel Setting Calculator
+<!-- verified-youtube-inline -->
+
+- [Channel Setting Calculator](https://www.youtube.com/watch?v=nTb-XRWSnks)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_channel` · Geometric Estimate
 
