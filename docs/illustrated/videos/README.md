@@ -151,18 +151,18 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=ddOENW_dYT0) |
 | rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CNhamszf1LM) |
 | rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=nTb-XRWSnks) |
-| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Manufacturing | Completed calculator demonstration · local owner copy |
+| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Ie35_zemsJ4) |
+| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=-E46_axiohk) |
+| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=sfJvJTUMqgM) |
+| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=f4lTg3iFYiY) |
+| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=WHetOZy6Hrg) |
+| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=NC5xtav-yxQ) |
+| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mEq05KeAXhg) |
+| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=N904I8pv_Fg) |
+| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=6T3AFGpNctY) |
+| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mqfFKjLP4lc) |
+| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=JbZ36wnAg1k) |
+| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=qLezFN6IpRQ) |
 | pl_thickness_conv | [Coating Thickness Converter](../JEWELRY_CALCULATORS.md#pl-thickness-conv) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
 | pl_metal_qty | [Plating Metal Quantity Estimator](../JEWELRY_CALCULATORS.md#pl-metal-qty) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
 | pl_surface_area | [Surface Area Estimator](../JEWELRY_CALCULATORS.md#pl-surface-area) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |

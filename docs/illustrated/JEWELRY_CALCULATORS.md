@@ -1237,6 +1237,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-bezel-result.webp)
 ### Bezel Metal Calculator
+<!-- verified-youtube-inline -->
+
+- [Bezel Metal Calculator](https://www.youtube.com/watch?v=Ie35_zemsJ4)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_bezel` · Exact Neutral-Axis Strip Formula
 
@@ -1262,6 +1268,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wire-weight-result.webp)
 ### Wire Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Wire Weight Calculator](https://www.youtube.com/watch?v=-E46_axiohk)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wire_weight` · Exact Geometric Formula
 
@@ -1285,6 +1297,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wire-gauge-result.webp)
 ### Wire Gauge Converter
+<!-- verified-youtube-inline -->
+
+- [Wire Gauge Converter](https://www.youtube.com/watch?v=sfJvJTUMqgM)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wire_gauge` · Exact ASTM B258 / BSI SWG
 
@@ -1306,6 +1324,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-sheet-weight-result.webp)
 ### Sheet Metal Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Sheet Metal Weight Calculator](https://www.youtube.com/watch?v=f4lTg3iFYiY)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_sheet_weight` · Exact Geometric Formula
 
@@ -1329,6 +1353,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-tube-weight-result.webp)
 ### Metal Tube Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Metal Tube Weight Calculator](https://www.youtube.com/watch?v=WHetOZy6Hrg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_tube_weight` · Exact Geometric Formula
 
@@ -1352,6 +1382,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wax-to-metal-result.webp)
 ### Wax-to-Metal Calculator
+<!-- verified-youtube-inline -->
+
+- [Wax-to-Metal Calculator](https://www.youtube.com/watch?v=NC5xtav-yxQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wax_to_metal` · Exact Density Ratio + Button
 
@@ -1375,6 +1411,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-casting-shrink-result.webp)
 ### Casting Shrinkage Calculator
+<!-- verified-youtube-inline -->
+
+- [Casting Shrinkage Calculator](https://www.youtube.com/watch?v=mEq05KeAXhg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_casting_shrink` · User-Defined Linear Scaling
 
@@ -1398,6 +1440,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-casting-yield-result.webp)
 ### Casting Yield Calculator
+<!-- verified-youtube-inline -->
+
+- [Casting Yield Calculator](https://www.youtube.com/watch?v=N904I8pv_Fg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_casting_yield` · Exact Mass Balance
 
@@ -1421,6 +1469,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-metal-volume-result.webp)
 ### Metal Volume Calculator
+<!-- verified-youtube-inline -->
+
+- [Metal Volume Calculator](https://www.youtube.com/watch?v=6T3AFGpNctY)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_metal_volume` · Exact Physical Relation
 
@@ -1444,6 +1498,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-jump-ring-result.webp)
 ### Jump Ring Calculator
+<!-- verified-youtube-inline -->
+
+- [Jump Ring Calculator](https://www.youtube.com/watch?v=mqfFKjLP4lc)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_jump_ring` · Exact Mandrel & Aspect Ratio
 
@@ -1467,6 +1527,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-material-cost-result.webp)
 ### Material Cost Calculator
+<!-- verified-youtube-inline -->
+
+- [Material Cost Calculator](https://www.youtube.com/watch?v=JbZ36wnAg1k)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_material_cost` · Commercial Costing
 
@@ -1490,6 +1556,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-jewelry-pricing-result.webp)
 ### Jewelry Pricing Calculator
+<!-- verified-youtube-inline -->
+
+- [Jewelry Pricing Calculator](https://www.youtube.com/watch?v=qLezFN6IpRQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_jewelry_pricing` · Exact Markup vs. Gross Margin
 
