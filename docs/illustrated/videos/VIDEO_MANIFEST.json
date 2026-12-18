@@ -1942,11 +1942,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "2ivW9_bCEQw",
+    "publication": "Public",
     "duration": 20.63,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.5 µm = 0.0025 mm."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.5 µm = 0.0025 mm.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pl_metal_qty",
@@ -1960,11 +1962,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "BkLZrIOetJ8",
+    "publication": "Public",
     "duration": 29.67,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.205 mg."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.205 mg.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pl_surface_area",
@@ -1978,11 +1982,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "0CiUjMMsMD0",
+    "publication": "Public",
     "duration": 21.23,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: ring circumference about 54.51 mm."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: ring circumference about 54.51 mm.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pl_material_cost",
@@ -1996,11 +2002,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "Y7_XJJpHeuI",
+    "publication": "Public",
     "duration": 27.07,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about USD 1.50 with allowance."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about USD 1.50 with allowance.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pl_current_density",
@@ -2014,11 +2022,13 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "JDZYdVM0RXQ",
+    "publication": "Public",
     "duration": 24.33,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10 cm² = 0.10 dm²."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10 cm² = 0.10 dm².",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   },
   {
     "id": "pl_deposition_time",
@@ -2032,10 +2042,12 @@
     "build": 45,
     "edition": "Standard",
     "status": "Completed calculator demonstration · local owner copy",
-    "youtube_id": null,
-    "publication": "Owner copy available; YouTube URL pending",
+    "youtube_id": "q5bvFetZ6cY",
+    "publication": "Public",
     "duration": 24.43,
     "resolution": "1920x1080",
-    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: approximately 43.6 seconds."
+    "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: approximately 43.6 seconds.",
+    "youtube_playlist": "PLQm3M0Adqh64",
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
   }
 ]

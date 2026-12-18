@@ -1587,6 +1587,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-thickness-conv-result.webp)
 ### Coating Thickness Converter
+<!-- verified-youtube-inline -->
+
+- [Coating Thickness Converter](https://www.youtube.com/watch?v=2ivW9_bCEQw)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_thickness_conv` · Exact Unit Conversion
 
@@ -1610,6 +1616,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-metal-qty-result.webp)
 ### Plating Metal Quantity Estimator
+<!-- verified-youtube-inline -->
+
+- [Plating Metal Quantity Estimator](https://www.youtube.com/watch?v=BkLZrIOetJ8)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_metal_qty` · Exact Geometric Film Mass
 
@@ -1633,6 +1645,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-surface-area-result.webp)
 ### Surface Area Estimator
+<!-- verified-youtube-inline -->
+
+- [Surface Area Estimator](https://www.youtube.com/watch?v=0CiUjMMsMD0)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_surface_area` · Geometric Estimate
 
@@ -1656,6 +1674,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-material-cost-result.webp)
 ### Theoretical Plating Material Cost Calculator
+<!-- verified-youtube-inline -->
+
+- [Theoretical Plating Material Cost Calculator](https://www.youtube.com/watch?v=Y7_XJJpHeuI)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_material_cost` · Theoretical Material Cost Only
 
@@ -1679,6 +1703,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-current-density-result.webp)
 ### Electroplating Current Density Calculator
+<!-- verified-youtube-inline -->
+
+- [Electroplating Current Density Calculator](https://www.youtube.com/watch?v=JDZYdVM0RXQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_current_density` · Exact Electrical Formula
 
@@ -1702,6 +1732,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-deposition-time-result.webp)
 ### Theoretical Electroplating Deposition Time Calculator
+<!-- verified-youtube-inline -->
+
+- [Theoretical Electroplating Deposition Time Calculator](https://www.youtube.com/watch?v=q5bvFetZ6cY)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_deposition_time` · Faraday's Law of Electrolysis
 
