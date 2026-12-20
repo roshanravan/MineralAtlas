@@ -85,7 +85,7 @@ function init({features,modes,screens,videos,docs}) {
   get('previous').onclick=()=>{stop();move(-1);};
   get('next').onclick=()=>{stop();move(1);};
   get('play').onclick=()=>{if(timer){stop();return;}timer=setInterval(()=>move(1),4500);get('play').textContent='Pause slideshow';};
-  get('zoom').onclick=()=>{const s=active[current];stop();get('full-image').src='assets/screens/'+s.image;get('full-image').alt=s.title;get('full').showModal();};
+  get('zoom').onclick=()=>{const s=active[current];stop();get('full-image').src='assets/screens/'+s.image;get('full-image').alt=s.title;const cap=get('full-caption');if(cap)cap.textContent=s.title;get('full').showModal();};
   get('viewer').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();stop();move(e.key==='ArrowLeft'?-1:1);});
   get('viewer').addEventListener('touchstart',e=>{touch=e.changedTouches[0].clientX;},{passive:true});
   get('viewer').addEventListener('touchend',e=>{if(touch===null)return;const delta=e.changedTouches[0].clientX-touch;touch=null;if(Math.abs(delta)>50){stop();move(delta>0?-1:1);}},{passive:true});
@@ -152,3 +152,204 @@ function init({features,modes,screens,videos,docs}) {
   get('doc-links').replaceChildren(...docs.map(([title,url])=>{const a=link(title,url);a.className='card';return a;}));
   featureRender();filter();calcRender();videoRender();
 }
+
+/* ── MineralAtlas v1.5.0 Animated 3-Smartphone Hero Showcase Controller ── */
+(function initHeroShowcase() {
+  const root = get('hero-showcase');
+  if (!root) return;
+
+  const PLAYLISTS = {
+    left: {
+      domain: 'Mineralogy & Gemology',
+      intervalMs: 3900,
+      initialDelayMs: 1400,
+      slides: [
+        { img: 'v150-hero-mineralogy.webp', label: 'Mineralogy Database (4,144 Species)', alt: 'MineralAtlas v1.5.0 Build 57 Mineralogy database with 4,144 mineral species and photographs' },
+        { img: 'v150-hero-gemstone-encyclopedia.webp', label: 'Gemstone Encyclopedia (91 Profiles)', alt: 'MineralAtlas v1.5.0 Build 57 Gemstone Encyclopedia with 91 gemstone profiles and comparison' },
+        { img: 'v150-hero-identification.webp', label: 'Advanced Gemstone Identification', alt: 'MineralAtlas v1.5.0 Build 57 Advanced Gemstone Identification diagnostic filter' },
+        { img: 'v150-hero-crystals.webp', label: 'Crystallography & Crystal Systems', alt: 'MineralAtlas v1.5.0 Build 57 Crystal Systems reference with unit cell axes' },
+      ],
+    },
+    center: {
+      domain: 'Scientific Laboratories',
+      intervalMs: 4600,
+      initialDelayMs: 2800,
+      slides: [
+        { img: 'v150-hero-fancy-diamond.webp', label: 'Fancy Color Diamond Laboratory', alt: 'MineralAtlas v1.5.0 Build 57 Fancy Color Diamond Laboratory with GIA 27-hue wheel' },
+        { img: 'v150-03-advanced-spectroscopy.webp', label: 'Advanced 7-Modality Spectroscopy', alt: 'MineralAtlas v1.5.0 Build 57 Advanced 7-Modality Spectroscopy Companion' },
+        { img: 'v150-04-opal-lab.webp', label: 'Opal Laboratory & Hydrophane Safety', alt: 'MineralAtlas v1.5.0 Build 57 Opal Laboratory with N1-N9 tone and hydrophane safety' },
+        { img: 'v150-hero-optics-lab.webp', label: 'Optical Analysis & Absorption Spectra', alt: 'MineralAtlas v1.5.0 Build 57 Optical Analysis Spectroscopy, UV and Refractometer Lab' },
+        { img: 'v150-05-shared-record.webp', label: 'Professional Examination Workbench', alt: 'MineralAtlas v1.5.0 Build 57 Unified Professional Examination Workbench' },
+      ],
+    },
+    right: {
+      domain: 'Professional & Trade Tools',
+      intervalMs: 4250,
+      initialDelayMs: 3900,
+      slides: [
+        { img: 'v150-02-appraisal-companion.webp', label: 'Professional Appraisal Companion', alt: 'MineralAtlas v1.5.0 Build 57 Professional Appraisal Companion and Reviewed Export' },
+        { img: 'v150-06-dealer-workbench.webp', label: 'Dealer Inventory & Memo Workbench', alt: 'MineralAtlas v1.5.0 Build 57 Dealer Inventory, Memo and Consignment Workbench' },
+        { img: 'v150-hero-diamond-price.webp', label: 'Diamond Price Calculator', alt: 'MineralAtlas v1.5.0 Build 57 Diamond Price Calculator with Traditional List 5' },
+        { img: 'v150-11-multilab-comparator.webp', label: 'Multi-Lab Report Comparator', alt: 'MineralAtlas v1.5.0 Build 57 Multi-Lab Report Comparator with C08 disclosure alert' },
+        { img: 'v150-09-brokerage-contract.webp', label: 'Brokerage & Trade Contract', alt: 'MineralAtlas v1.5.0 Build 57 Brokerage and Trade Contract largest-remainder split calculator' },
+        { img: 'v150-08-trade-credit.webp', label: 'Trade Credit & Counterparty Risk', alt: 'MineralAtlas v1.5.0 Build 57 Trade Credit and Counterparty Exposure tracker' },
+      ],
+    },
+  };
+
+  const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let userPaused = reduceMotionQuery.matches;
+  let hoverPaused = false;
+  let focusPaused = false;
+  const timers = new Map();
+  const state = {};
+
+  function isEffectivelyPaused() {
+    return userPaused || hoverPaused || focusPaused || document.hidden;
+  }
+
+  const preloaded = new Set();
+  function preload(src) {
+    if (preloaded.has(src)) return;
+    preloaded.add(src);
+    const pre = new Image();
+    pre.decoding = 'async';
+    pre.src = src;
+  }
+
+  function showSlide(key, nextIndex) {
+    const cfg = PLAYLISTS[key];
+    const st = state[key];
+    if (!cfg || !st) return;
+    const idx = ((nextIndex % cfg.slides.length) + cfg.slides.length) % cfg.slides.length;
+    const slide = cfg.slides[idx];
+    const incoming = st.layers[1 - st.activeLayer];
+    const outgoing = st.layers[st.activeLayer];
+    const src = 'assets/screens/' + slide.img;
+
+    const commit = () => {
+      if (incoming.naturalWidth === 0) return;
+      incoming.alt = slide.alt;
+      incoming.removeAttribute('aria-hidden');
+      incoming.classList.add('is-active');
+      outgoing.classList.remove('is-active');
+      outgoing.setAttribute('aria-hidden', 'true');
+      st.activeLayer = 1 - st.activeLayer;
+      st.index = idx;
+      if (st.moduleEl) st.moduleEl.textContent = slide.label;
+      st.btnEl.setAttribute('aria-label', 'Enlarge ' + slide.label + ' (' + cfg.domain + ')');
+      const upcoming = cfg.slides[(idx + 1) % cfg.slides.length];
+      preload('assets/screens/' + upcoming.img);
+    };
+
+    if (incoming.getAttribute('src') === src && incoming.complete && incoming.naturalWidth > 0) {
+      commit();
+    } else {
+      incoming.onload = () => { incoming.onload = null; commit(); };
+      incoming.onerror = () => { incoming.onerror = null; };
+      incoming.src = src;
+    }
+  }
+
+  function schedulePhone(key, delayMs) {
+    clearTimeout(timers.get(key));
+    if (isEffectivelyPaused()) return;
+    timers.set(key, setTimeout(() => {
+      if (!isEffectivelyPaused()) {
+        showSlide(key, state[key].index + 1);
+        schedulePhone(key, PLAYLISTS[key].intervalMs);
+      }
+    }, delayMs));
+  }
+
+  function syncPlaybackUI() {
+    const toggle = get('hero-toggle');
+    const paused = userPaused || hoverPaused || focusPaused;
+    root.classList.toggle('is-paused', paused);
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.textContent = userPaused ? 'Resume showcase' : 'Pause showcase';
+    }
+    if (isEffectivelyPaused()) {
+      timers.forEach(t => clearTimeout(t));
+      timers.clear();
+    } else {
+      Object.keys(PLAYLISTS).forEach((k, i) => {
+        if (!timers.has(k)) schedulePhone(k, PLAYLISTS[k].initialDelayMs + i * 250);
+      });
+    }
+  }
+
+  Object.keys(PLAYLISTS).forEach(key => {
+    const cardEl = root.querySelector('[data-phone="' + key + '"]');
+    if (!cardEl) return;
+    const btnEl = cardEl.querySelector('.phone-frame');
+    const layers = [...cardEl.querySelectorAll('.screen-layer')];
+    const captionEl = root.querySelector('[data-caption="' + key + '"]');
+    const moduleEl = captionEl ? captionEl.querySelector('.phone-module') : null;
+    state[key] = { cardEl, captionEl, btnEl, layers, moduleEl, activeLayer: 0, index: 0 };
+
+    btnEl.addEventListener('click', () => {
+      const cfg = PLAYLISTS[key];
+      const cur = cfg.slides[state[key].index];
+      const dialog = get('full');
+      const img = get('full-image');
+      const cap = get('full-caption');
+      if (!dialog || !img) return;
+      img.src = 'assets/screens/' + cur.img;
+      img.alt = cur.alt;
+      if (cap) cap.textContent = cfg.domain + ' · ' + cur.label + ' (v1.5.0 Build 57)';
+      dialog.showModal();
+    });
+  });
+
+  // Mobile category switcher tabs
+  const tabs = [...root.querySelectorAll('[data-phone-tab]')];
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.phoneTab;
+      tabs.forEach(t => {
+        const sel = t.dataset.phoneTab === target;
+        t.classList.toggle('is-selected', sel);
+        t.setAttribute('aria-selected', String(sel));
+      });
+      Object.keys(state).forEach(k => {
+        state[k].cardEl.classList.toggle('is-mobile-active', k === target);
+        if (state[k].captionEl) state[k].captionEl.classList.toggle('is-mobile-active', k === target);
+      });
+    });
+  });
+
+  // Accessible Pause/Resume & Manual Next controls
+  const toggleBtn = get('hero-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncPlaybackUI();
+    });
+  }
+  const nextBtn = get('hero-next');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      Object.keys(PLAYLISTS).forEach(k => showSlide(k, state[k].index + 1));
+    });
+  }
+
+  // Auto-pause on hover, keyboard focus, or hidden tab
+  root.addEventListener('mouseenter', () => { hoverPaused = true; syncPlaybackUI(); });
+  root.addEventListener('mouseleave', () => { hoverPaused = false; syncPlaybackUI(); });
+  root.addEventListener('focusin', () => { focusPaused = true; syncPlaybackUI(); });
+  root.addEventListener('focusout', e => {
+    if (!root.contains(e.relatedTarget)) { focusPaused = false; syncPlaybackUI(); }
+  });
+  document.addEventListener('visibilitychange', syncPlaybackUI);
+  if (reduceMotionQuery.addEventListener) {
+    reduceMotionQuery.addEventListener('change', e => {
+      userPaused = e.matches;
+      syncPlaybackUI();
+    });
+  }
+
+  // Start staggered playback cleanly
+  syncPlaybackUI();
+})();

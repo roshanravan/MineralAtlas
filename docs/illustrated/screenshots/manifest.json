@@ -6886,5 +6886,194 @@
     "documentation": "../tutorials/11_multi_lab_report_comparator.md",
     "observed_issue": null,
     "image": "v150-11-multilab-comparator.webp"
+  },
+  {
+    "id": "v150-hero-mineralogy",
+    "title": "Mineralogy Database (4,144 Species, Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Explore",
+    "feature_id": "ref.mineralogy",
+    "navigation_path": [
+      "Explore",
+      "Mineralogy Database (4,144 Species, Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-mineralogy.webp"
+  },
+  {
+    "id": "v150-hero-gemstone-encyclopedia",
+    "title": "Gemstone Encyclopedia (91 Profiles, Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "ref.gemstone_encyclopedia",
+    "navigation_path": [
+      "Gemology",
+      "Gemstone Encyclopedia (91 Profiles, Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-gemstone-encyclopedia.webp"
+  },
+  {
+    "id": "v150-hero-identification",
+    "title": "Advanced Gemstone Identification (Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Identify",
+    "feature_id": "identify.gemology",
+    "navigation_path": [
+      "Identify",
+      "Advanced Gemstone Identification (Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-identification.webp"
+  },
+  {
+    "id": "v150-hero-crystals",
+    "title": "Crystallography & Crystal Systems (Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Tools",
+    "feature_id": "ref.crystals",
+    "navigation_path": [
+      "Tools",
+      "Crystallography & Crystal Systems (Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-crystals.webp"
+  },
+  {
+    "id": "v150-hero-fancy-diamond",
+    "title": "Fancy Color Diamond Laboratory (GIA 27-Hue, Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.fancy_diamond",
+    "navigation_path": [
+      "Gemology",
+      "Fancy Color Diamond Laboratory (GIA 27-Hue, Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-fancy-diamond.webp"
+  },
+  {
+    "id": "v150-hero-optics-lab",
+    "title": "Optical Analysis, Absorption Spectra & Refractometer Lab (Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.absorption_spectra",
+    "navigation_path": [
+      "Gemology",
+      "Optical Analysis, Absorption Spectra & Refractometer Lab (Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-optics-lab.webp"
+  },
+  {
+    "id": "v150-hero-diamond-price",
+    "title": "Diamond Price Calculator (Traditional List 5, Build 57)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "calc.diamond_price_calculator",
+    "navigation_path": [
+      "Gemology",
+      "Diamond Price Calculator (Traditional List 5, Build 57)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Genuine Build 57 Full Edition capture"
+    ],
+    "captured": "2026-12-20T19:42:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-hero-diamond-price.webp"
   }
 ]
