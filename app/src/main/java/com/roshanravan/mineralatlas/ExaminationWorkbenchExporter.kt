@@ -27,20 +27,78 @@ internal object ExaminationWorkbenchExporter {
         return raw.replace(Regex("[^A-Za-z0-9_-]"), "_").take(36).ifBlank { "examination_dossier" }
     }
 
+    fun cleanupTemporaryExports(context: Context, maxAgeMs: Long = 24L * 60L * 60L * 1000L): Int {
+        val dir = File(context.cacheDir, EXPORT_SUBDIR)
+        if (!dir.isDirectory) return 0
+        val cutoff = System.currentTimeMillis() - maxAgeMs
+        var deleted = 0
+        dir.listFiles()?.forEach { f ->
+            if (f.isFile && f.lastModified() < cutoff && f.delete()) deleted++
+        }
+        return deleted
+    }
+
+    fun exportReviewedText(context: Context, dossier: ExaminationDossier, output: ReviewedExportOutput): File {
+        cleanupTemporaryExports(context)
+        val file = File(exportDir(context), "${safeBase(dossier)}_${output.profile.id}_${System.currentTimeMillis()}.txt")
+        file.writeText(output.renderedText, Charsets.UTF_8)
+        return file
+    }
+
+    fun exportReviewedJson(context: Context, dossier: ExaminationDossier, output: ReviewedExportOutput): File {
+        cleanupTemporaryExports(context)
+        val file = File(exportDir(context), "${safeBase(dossier)}_${output.profile.id}_${System.currentTimeMillis()}.json")
+        file.writeText(output.renderedJson, Charsets.UTF_8)
+        return file
+    }
+
+    fun exportProtectedEncryptedBackup(context: Context, dossiers: List<ExaminationDossier>, passphrase: CharArray): File {
+        cleanupTemporaryExports(context)
+        val file = File(exportDir(context), "mineralatlas_protected_backup_${System.currentTimeMillis()}.maenc.json")
+        file.writeText(ReviewedExportEngine.createProtectedEncryptedBackupJson(dossiers, passphrase), Charsets.UTF_8)
+        return file
+    }
+
+    fun exportReviewedPdf(context: Context, dossier: ExaminationDossier, output: ReviewedExportOutput): File {
+        cleanupTemporaryExports(context)
+        return renderTextToPdf(
+            context = context,
+            baseName = "${safeBase(dossier)}_${output.profile.id}",
+            text = output.renderedText,
+            footerPrefix = "MineralAtlas ${output.profile.label}",
+        )
+    }
+
     fun exportText(context: Context, dossier: ExaminationDossier): File {
+        cleanupTemporaryExports(context)
         val file = File(exportDir(context), "${safeBase(dossier)}_${System.currentTimeMillis()}.txt")
         file.writeText(ExaminationWorkbenchEngine.formatFullExaminationDossier(dossier), Charsets.UTF_8)
         return file
     }
 
     fun exportJsonBackup(context: Context, dossiers: List<ExaminationDossier>): File {
+        cleanupTemporaryExports(context)
         val file = File(exportDir(context), "mineralatlas_workbench_backup_${System.currentTimeMillis()}.json")
-        file.writeText(ExaminationWorkbenchStore.serializeDossiersJson(dossiers), Charsets.UTF_8)
+        file.writeText(LegacyMigrationPlanner.serializeDossiersList(dossiers), Charsets.UTF_8)
         return file
     }
 
     fun exportPdf(context: Context, dossier: ExaminationDossier): File {
-        val text = ExaminationWorkbenchEngine.formatFullExaminationDossier(dossier)
+        cleanupTemporaryExports(context)
+        return renderTextToPdf(
+            context = context,
+            baseName = safeBase(dossier),
+            text = ExaminationWorkbenchEngine.formatFullExaminationDossier(dossier),
+            footerPrefix = "MineralAtlas Offline Examination Workbench",
+        )
+    }
+
+    private fun renderTextToPdf(
+        context: Context,
+        baseName: String,
+        text: String,
+        footerPrefix: String,
+    ): File {
         val rawLines = text.lines()
         val wrapped = mutableListOf<String>()
         rawLines.forEach { line ->
@@ -93,7 +151,7 @@ internal object ExaminationWorkbenchExporter {
                 y += lineHeight
             }
             canvas.drawText(
-                "MineralAtlas Offline Examination Workbench · Page ${pageIndex + 1} of ${chunks.size}",
+                "$footerPrefix · Page ${pageIndex + 1} of ${chunks.size}",
                 marginX,
                 pageHeight - 24f,
                 footerPaint,
@@ -101,7 +159,7 @@ internal object ExaminationWorkbenchExporter {
             doc.finishPage(page)
         }
 
-        val file = File(exportDir(context), "${safeBase(dossier)}_${System.currentTimeMillis()}.pdf")
+        val file = File(exportDir(context), "${baseName}_${System.currentTimeMillis()}.pdf")
         FileOutputStream(file).use { out -> doc.writeTo(out) }
         doc.close()
         return file

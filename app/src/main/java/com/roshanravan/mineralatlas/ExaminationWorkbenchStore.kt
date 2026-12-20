@@ -17,18 +17,24 @@ internal object ExaminationWorkbenchStore {
     private const val MEDIA_DIR = "workbench_media"
 
     fun loadDossiers(context: Context): List<ExaminationDossier> {
+        if (ProfessionalRecordStore.isSqliteActive(context)) {
+            return ProfessionalRecordStore.loadAllDossiers(context)
+        }
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_DOSSIERS, null) ?: return emptyList()
         return parseDossiersJson(raw)
     }
 
     fun saveDossier(context: Context, dossier: ExaminationDossier): List<ExaminationDossier> {
+        if (ProfessionalRecordStore.isSqliteActive(context)) {
+            return ProfessionalRecordStore.saveDossier(context, dossier)
+        }
         val now = System.currentTimeMillis()
         val stamped = dossier.copy(
             createdEpochMs = if (dossier.createdEpochMs == 0L) now else dossier.createdEpochMs,
             updatedEpochMs = now,
         )
-        val updated = (listOf(stamped) + loadDossiers(context).filterNot { it.id == stamped.id }).take(100)
+        val updated = listOf(stamped) + loadDossiers(context).filterNot { it.id == stamped.id }
         persist(context, updated)
         return updated
     }
@@ -45,12 +51,19 @@ internal object ExaminationWorkbenchStore {
     }
 
     fun deleteDossier(context: Context, id: String): List<ExaminationDossier> {
+        if (ProfessionalRecordStore.isSqliteActive(context)) {
+            return ProfessionalRecordStore.deleteDossier(context, id)
+        }
         val updated = loadDossiers(context).filterNot { it.id == id }
         persist(context, updated)
         return updated
     }
 
     fun mergeImportedDossiers(context: Context, rawJson: String): Pair<Int, List<ExaminationDossier>> {
+        if (ProfessionalRecordStore.isSqliteActive(context)) {
+            return runCatching { ProfessionalRecordStore.mergeImportedDossiers(context, rawJson) }
+                .getOrElse { 0 to ProfessionalRecordStore.loadAllDossiers(context) }
+        }
         val imported = parseDossiersJson(rawJson)
         if (imported.isEmpty()) return 0 to loadDossiers(context)
         val existing = loadDossiers(context)
@@ -60,7 +73,7 @@ internal object ExaminationWorkbenchStore {
             byId[d.id] = d
             addedOrUpdated++
         }
-        val merged = byId.values.sortedByDescending { it.updatedEpochMs }.take(120)
+        val merged = byId.values.sortedByDescending { it.updatedEpochMs }
         persist(context, merged)
         return addedOrUpdated to merged
     }

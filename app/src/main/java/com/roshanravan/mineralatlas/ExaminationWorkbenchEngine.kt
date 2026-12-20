@@ -26,7 +26,7 @@ internal enum class ExamFactBasis(val key: String, val label: String) {
 
     companion object {
         fun fromKey(raw: String?): ExamFactBasis =
-            entries.firstOrNull { it.key.equals(raw, true) || it.label.equals(raw, true) } ?: Observed
+            entries.firstOrNull { it.key.equals(raw, true) || it.label.equals(raw, true) } ?: NotExamined
     }
 }
 

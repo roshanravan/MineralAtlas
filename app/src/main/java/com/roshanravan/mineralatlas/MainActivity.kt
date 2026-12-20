@@ -992,6 +992,9 @@ private fun ToolRouteContent(
             onOpenDesignAtlas = { onOpenTool(Toolkit.JewelryDesignAtlas, "") },
             onOpenPeriodAssistant = { onOpenTool(Toolkit.PeriodAssistant, "") },
         )
+        Toolkit.OpalLab -> OpalLabScreen(onOpenTool = onOpenTool)
+        Toolkit.TradeDisclosure -> TradeDisclosureScreen(initialQuery = value)
+        Toolkit.DealerWorkbench -> DealerWorkbenchScreen()
         Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
             initialQuery = value,
             homePinnedIds = normalizeFeatureIds(preferences.homePinnedFeatureIds).toSet(),

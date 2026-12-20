@@ -198,7 +198,7 @@ class HelpAndTestingRegistryTest {
         assertTrue(afterHintReset.seenFeatureHints.isEmpty())
         assertTrue(PinSurface.Jewelry.defaults.contains(Toolkit.PreciousMetalsLab))
         assertNotNull(HelpRegistry.latestWhatsNew)
-        assertEquals(55, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals(56, HelpRegistry.latestWhatsNew.versionCode)
     }
 
     @Test

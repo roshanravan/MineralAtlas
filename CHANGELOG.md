@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.3.0 Professional Workstation Update (Official Full Edition) · Build 56
+
+- **Shared Jewelry Record SQLite Store & Lossless Legacy Migration (`schema_v1.sql`, `ProfessionalRecordStore.kt`, `LegacyMigrationPlanner.kt`, `StrictJson.kt`, `ProfessionalCrypto.kt`):**
+  - Added dedicated offline transactional SQLite professional database (`mineralatlas_professional.db`, `PRAGMA foreign_keys = ON`, API 26 compatible without `json_valid()`), atomic SHA-256-verified lossless migration from legacy `dossiers_v1_json` (removing `100`/`120` caps, preserving unknown fields & attachments, reporting missing media, keeping original preferences untouched), hardware-backed AndroidKeyStore AES-256-GCM confidential vault, and explicit platform cloud-backup/device-transfer exclusions.
+  - Fixed unknown `ExamFactBasis` fallback so unknown values map to `NotExamined` instead of silently becoming `Observed`.
+- **Opal Laboratory (`OpalLabEngine.kt`, `OpalLabScreen.kt` — `C12`):**
+  - Dual-layer `Opal-A/CT/C` vs. commercial classification, uncalibrated `N1–N9` neutral tone guide, explicit brightness polarity, play-of-color vs. matrix pattern contradiction guard (`C12`), hydrophane non-immersion safety protocol (`CONF-OP-005`), original schematic construction diagrams (`Solid`, `Boulder`, `Doublet`, `Triplet`), and Shared Record persistence.
+- **Advanced 7-Modality Spectroscopy Companion (`AdvancedSpectroscopyEngine.kt`, `AdvancedSpectroscopyPanel.kt`, `OpticsLabScreen.kt` — `C11`):**
+  - Extended existing `OpticsLab` with Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF, and XRD reference bands, COD unit-cell metadata, Instrument Selection Advisor, local XY file importer with modality-specific axis validation (`C11`, allowing anti-Stokes negative Raman shifts), unfiltered local maxima detection, and Shared Record attachment (zero bundled RRUFF experimental curves).
+- **Trade Disclosure & Misnomer Checker (`TradeDisclosureEngine.kt`, `TradeDisclosureScreen.kt` — `C08`):**
+  - U.S. FTC 16 CFR Part 23 advisory rules (`T1–T4`, `G1–G4`, `P1–P2`, `M1–M3`, `R1–R2`), treatment-vs-description contradiction detection (`C08`), 13 misnomer cautions, and live Examination Workbench checks.
+- **Appraisal Companion, Reviewed Redacted Exports & Cross-Tool Calculation Transfers (`ExaminationWorkbenchProPanels.kt`, `ReviewedExportEngine.kt`, `ExaminationWorkbenchExporter.kt`, `CalculationTransferAdapter.kt` — `C03`, `C04`, `C06`):**
+  - Added append-only idempotent calculation transfers (`C03`) from Weight Estimator, Diamond Price Calculator, Precious Metals Lab (60 calculators), and Diamond Recut Planner.
+  - Added 7 profile-scoped reviewed exports enforcing scalar-only allowlists (`C04`) and explicit user-reviewed free-text (`C06`), PBKDF2 + AES-256-GCM passphrase-encrypted full backups, and structured Appraisal Assignments/Valuations/Market Comparables (strictly human-entered values, explicit USPAP/ASA/NAJA/IVS gate).
+- **Dealer Inventory, Memo & Consignment Workbench (`DealerWorkbenchScreen.kt`, `DealerLedger.kt` — `C10`):**
+  - Exact integer minor currency units and milli-carats, atomic `C10` stock allocation with unknown-weight gating, incoming/outgoing memos & consignments, partial parcel sale/return reconciliation, settlement ledger with explicit rounding, and separate ownership vs. append-only physical custody trails.
+- **Track G Clean-Room Taxonomy & Full App Wiring (`TrackGEnhancements.kt`, `UniversalSearchEngine.kt`, `HelpRegistry.kt`):**
+  - Added 30 clean-room factual jewelry terminology supplements & conditional field sets; expanded FeatureRegistry to `95` features with `100%` `HelpCoverageAuditor` coverage while preserving the 5-tab navigation bar and 4 default homepage Pinned Tools.
+- **Verification & Single-Edition Full Release (`Production020AcceptanceTest.kt`, `tools/science/test_professional_schema.py`):**
+  - Verified `201/201` Kotlin/JVM JUnit tests + `76/76` Python science/schema tests + `7/7` `019D` migration tests = **284 / 284** passing, `0` Android Lint errors; bumped to `v1.3.0` (`versionCode = 56`) and published exclusively as production-signed `MineralAtlas-v1.3.0-full.apk`. [v1.3.0 Release Notes](docs/RELEASE_1.3.0.md)
+
 ## v1.2.1 Mineralogy Navigation, Responsive Layout Fix, Bidirectional Links & Dynamic Featured Specimens (Official Full Edition) · Build 55
 
 - **Root-Cause Responsive Layout Fix (`ResponsiveLayout.kt`, `EncyclopediaScreens.kt`):**

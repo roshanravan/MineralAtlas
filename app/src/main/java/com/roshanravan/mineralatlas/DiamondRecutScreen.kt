@@ -838,6 +838,22 @@ internal fun DiamondRecutPlannerScreen(
                 ResponsiveActionRow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
                     OutlinedButton(onClick = onOpenInclusionPlotter) { NoWrapLabel("Open Inclusion Plotter") }
                     OutlinedButton(onClick = onOpenWorkbench) { NoWrapLabel("Open Examination Workbench") }
+                    activeScenario?.let { sc ->
+                        val likely = sc.calibratedModeledWeightCt ?: sc.sensitivityRange?.centralWeightCt ?: 0.0
+                        if (likely > 0.0) {
+                            TransferToSharedRecordButton(buttonLabel = "Save Recut to Record") { itemId, compId ->
+                                CalculationTransferAdapter.diamondRecutEvent(
+                                    itemId = itemId,
+                                    componentId = compId,
+                                    originalCt = sc.originalMeasuredWeightCt ?: 0.0,
+                                    minCt = sc.sensitivityRange?.lowWeightCt ?: likely,
+                                    likelyCt = likely,
+                                    maxCt = sc.sensitivityRange?.highWeightCt ?: likely,
+                                    retentionPct = sc.retentionPct ?: 0.0,
+                                )
+                            }
+                        }
+                    }
                 }
                 OutlinedTextField(
                     value = examNotes,

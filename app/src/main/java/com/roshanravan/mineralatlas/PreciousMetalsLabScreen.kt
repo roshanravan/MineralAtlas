@@ -346,6 +346,17 @@ internal fun JewelerResultPanel(
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) { NoWrapLabel("Save to History") }
                 CopyValue(value = result.toCopyText(), label = "Copy Result")
+                TransferToSharedRecordButton(buttonLabel = "Transfer to Record") { itemId, compId ->
+                    CalculationTransferAdapter.preciousMetalsEvent(
+                        itemId = itemId,
+                        componentId = compId,
+                        calculatorId = result.calcId,
+                        calculatorTitle = result.title,
+                        inputsSummary = mapOf("formula" to result.formulaUsed),
+                        primaryOutput = result.primaryHeadline,
+                        units = result.classification,
+                    )
+                }
             }
         }
     }

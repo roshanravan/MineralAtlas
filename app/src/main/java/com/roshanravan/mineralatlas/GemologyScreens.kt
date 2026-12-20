@@ -105,9 +105,21 @@ internal fun GemologyHome(
         }
         ElevatedCard(onClick = { openTool(Toolkit.ExaminationWorkbench) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Professional Examination Workbench", style = MaterialTheme.typography.titleMedium) },
-                supportingContent = { Text("Multi-stone & multi-metal dossiers, condition/damage/repairs, provenance, photos, cost worksheet & PDF/JSON export") },
+                supportingContent = { Text("Shared Jewelry Record, multi-stone dossiers, Appraisal Companion, reviewed exports & encrypted backup") },
                 leadingContent = { ScienceIcon(ScienceGlyph.Book, Modifier.size(32.dp)) },
                 trailingContent = { ToolPinAction(Toolkit.ExaminationWorkbench) })
+        }
+        ElevatedCard(onClick = { openTool(Toolkit.OpalLab) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Opal Laboratory", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Opal-A/CT/C classification, N1–N9 tone guide, play-of-color vs. matrix patterns, hydrophane safety & doublet/triplet diagrams") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Color, Modifier.size(32.dp)) },
+                trailingContent = { ToolPinAction(Toolkit.OpalLab) })
+        }
+        ElevatedCard(onClick = { openTool(Toolkit.TradeDisclosure) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Trade Disclosure & Misnomer Checker", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("U.S. FTC 16 CFR Part 23 advisory rules, treatment contradiction checks & misnomer cautions") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Treatment, Modifier.size(32.dp)) },
+                trailingContent = { ToolPinAction(Toolkit.TradeDisclosure) })
         }
         ElevatedCard(onClick = { openTool(Toolkit.PreciousMetalsLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Precious Metals & Jeweler's Laboratory", style = MaterialTheme.typography.titleMedium) },

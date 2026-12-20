@@ -230,9 +230,21 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
         items = listOf(
             JewelryWorkspaceItem(
                 "Unified Professional Examination Workbench",
-                "Multi-gemstone & multi-metal dossiers, linked inclusion plots, condition/damage/repairs, provenance, photos & PDF/JSON export",
+                "Shared Jewelry Record, multi-stone & metal dossiers, Appraisal Companion, condition/repairs, reviewed exports & PDF/JSON",
                 ScienceGlyph.Book,
                 Toolkit.ExaminationWorkbench,
+            ),
+            JewelryWorkspaceItem(
+                "Dealer Inventory, Memo & Consignment Workbench",
+                "Shared-record inventory, incoming/outgoing memo & consignment ledger, parcel reconciliation, ownership vs. custody & settlements",
+                ScienceGlyph.Scale,
+                Toolkit.DealerWorkbench,
+            ),
+            JewelryWorkspaceItem(
+                "Trade Disclosure & Misnomer Checker",
+                "U.S. FTC 16 CFR Part 23 advisory disclosure review, treatment contradiction detection & misnomer cautions",
+                ScienceGlyph.Treatment,
+                Toolkit.TradeDisclosure,
             ),
             JewelryWorkspaceItem(
                 "Professional Jewelry Description Builder",

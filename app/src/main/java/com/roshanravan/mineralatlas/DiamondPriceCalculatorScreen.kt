@@ -869,6 +869,21 @@ internal fun DiamondPriceCalculatorScreen(
                                         },
                                     ) { NoWrapLabel("Copy") }
 
+                                    if (liveResult.valid) {
+                                        TransferToSharedRecordButton(buttonLabel = "Save to Record") { itemId, compId ->
+                                            CalculationTransferAdapter.diamondPriceEvent(
+                                                itemId = itemId,
+                                                componentId = compId,
+                                                shape = shape.label,
+                                                carat = liveResult.weightCt.toDouble(),
+                                                color = colorGrade,
+                                                clarity = clarityGrade,
+                                                pricePerCt = liveResult.netPerCt.toDouble(),
+                                                totalPrice = liveResult.netTotal.toDouble(),
+                                            )
+                                        }
+                                    }
+
                                     OutlinedButton(
                                         enabled = liveResult.valid,
                                         modifier = Modifier.heightIn(min = 48.dp),

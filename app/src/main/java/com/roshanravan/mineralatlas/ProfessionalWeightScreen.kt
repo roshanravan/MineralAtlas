@@ -298,6 +298,19 @@ internal fun ProfessionalWeightTool(
                         page = "history"
                     }) { Text("Save estimate") }
                 }
+                TransferToSharedRecordButton(buttonLabel = "Transfer to Shared Record") { itemId, compId ->
+                    CalculationTransferAdapter.weightEstimateEvent(
+                        itemId = itemId,
+                        componentId = compId,
+                        shapeName = cut.label,
+                        lengthMm = scientificNumber(values[WeightField.Length].orEmpty()) ?: 0.0,
+                        widthMm = scientificNumber(values[WeightField.Width].orEmpty()) ?: 0.0,
+                        depthMm = scientificNumber(values[WeightField.Depth].orEmpty()) ?: 0.0,
+                        sg = scientificNumber(values[WeightField.Sg].orEmpty()) ?: 0.0,
+                        estimatedCt = estimate.carats,
+                        methodVersion = "weight_${cut.method.name.lowercase()}_v1",
+                    )
+                }
             }
         }
         TextButton(onClick = { page = "history" }) { Text("Calculation history") }

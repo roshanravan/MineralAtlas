@@ -26,6 +26,7 @@ private enum class OpticsLabTab(val label: String) {
     Uv("UV Fluorescence"),
     Refractometer("Refractometer"),
     UnitsRaman("Units & Raman"),
+    AdvancedSpec("Advanced Spectroscopy"),
 }
 
 private fun opticsRefs(dataset: OpticsLabDataset): List<SourceReferenceDetail> =
@@ -77,6 +78,10 @@ internal fun OpticsLabScreen(
         val q = initialQuery.trim()
         if (q.isEmpty()) return@LaunchedEffect
         when {
+            q.startsWith("subtool:advanced", ignoreCase = true) ||
+                listOf("ftir", "libs", "edxrf", "xrd", "photoluminescence", "import spectrum", "siv", "3309").any { q.contains(it, true) } -> {
+                activeTab = OpticsLabTab.AdvancedSpec
+            }
             q.startsWith("subtool:raman", ignoreCase = true) ||
                 listOf("raman", "wavenumber", "cm-1", "cm⁻¹", "photon energy", "ev", "terahertz", "thz").any { q.contains(it, true) } -> {
                 activeTab = OpticsLabTab.UnitsRaman
@@ -429,6 +434,7 @@ internal fun OpticsLabScreen(
             }
 
             OpticsLabTab.UnitsRaman -> SpectroscopyUnitsRamanTab()
+            OpticsLabTab.AdvancedSpec -> AdvancedSpectroscopyPanel()
         }
     }
 }

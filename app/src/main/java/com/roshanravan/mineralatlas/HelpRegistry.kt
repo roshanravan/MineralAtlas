@@ -411,6 +411,24 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 56,
+            versionName = "1.3.0",
+            headline = "MineralAtlas v1.3.0 — Professional Workstation Update (Full Edition)",
+            summary = "Introduces the transactional Shared Jewelry Record SQLite store with lossless legacy migration, Opal Laboratory, Advanced 7-Modality Spectroscopy Companion, FTC Trade Disclosure & Misnomer Checker, Professional Appraisal Companion, Dealer Inventory/Memo/Consignment Workbench, reviewed redacted exports, and encrypted local vault storage.",
+            highlights = listOf(
+                "Shared Jewelry Record & Lossless Migration: Dedicated SQLite database (PRAGMA foreign_keys = ON) migrating legacy Examination Workbench dossiers atomically with SHA-256 staging, zero 100/120 caps, missing-media auditing, AndroidKeyStore AES-256-GCM confidential vault, and immutable cross-tool calculation history (C03).",
+                "Opal Laboratory & Advanced Spectroscopy: Dual-layer Opal-A/CT/C vs. commercial classification, N1–N9 tone guide, C12 play-of-color vs. matrix guard, hydrophane safety, assembled opal diagrams, plus 7-modality Spectroscopy (Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF, XRD) with C11 modality-specific axis validation and local XY file importer.",
+                "Trade Disclosure Checker, Appraisal Companion & Reviewed Exports: U.S. FTC 16 CFR Part 23 advisory rules with C08 treatment-contradiction detection, structured Appraisal documentation (human-entered values only, explicit standards gate), profile-based redacted exports (C04/C06), and passphrase-encrypted full backups.",
+                "Dealer Inventory, Memo & Consignment Workbench: Exact integer minor currency units and milli-carats, atomic C10 stock allocation with unknown-weight gating, partial parcel sale/return reconciliation, ownership vs. custody separation, and settlement ledger.",
+            ),
+            quickLaunchTools = listOf(
+                "Opal Lab" to Toolkit.OpalLab,
+                "Trade Disclosure" to Toolkit.TradeDisclosure,
+                "Dealer Workbench" to Toolkit.DealerWorkbench,
+                "Examination Workbench" to Toolkit.ExaminationWorkbench,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 55,
             versionName = "1.2.1",
             headline = "MineralAtlas v1.2.1 — Mineralogy Navigation, Layout Fix & Bidirectional Gem–Mineral Links",
@@ -640,6 +658,116 @@ internal object HelpRegistry {
      */
     private val coreEntries: List<FeatureHelpEntry> = listOf(
         // ── Workspaces & General Guides ──────────────────────────────────────
+        FeatureHelpEntry(
+            featureId = "lab.opal_lab",
+            title = "Opal Laboratory",
+            category = HelpCategory.GemstoneEncyclopedia,
+            briefSummary = "Dual-layer Opal-A/CT/C vs. commercial classification, N1–N9 body tone, hydrophane safety & C12 pattern guard.",
+            whatItDoes = "Provides structured opal observation recording separating scientific silica structure from commercial variety names, uncalibrated N1–N9 body tone guide, explicit brightness scale polarity, play-of-color vs. matrix pattern separation, assembled opal schematics, and Shared Jewelry Record persistence.",
+            whenToUse = "When examining solid, boulder, matrix, hydrophane, doublet, or triplet opals at the bench.",
+            requiredInputs = listOf("Structure/construction", "Body tone (N1–N9)", "Play-of-color & pattern", "Hydrophane & treatment status"),
+            inputUnits = "Neutral N1–N9, explicit 1–5 or 1–7 brightness scale",
+            howToUseSteps = listOf(
+                "Select scientific structure (Opal-A/CT/C) separately from commercial description and construction.",
+                "Record play-of-color pattern only when play-of-color is Present; use Matrix/Body Pattern for host-rock or dendritic features.",
+                "Review scientific conflict warnings (CONF-OP-001..005) and save directly to a Shared Jewelry Record.",
+            ),
+            howToInterpret = "Blocking errors indicate logical contradictions such as selecting a play-of-color pattern when play-of-color is Absent (C12).",
+            assumptions = listOf("Phone screens are uncalibrated; physical neutral N1–N9 reference cards and standardized lighting are required for formal tone calls."),
+            scientificLimitations = listOf("Not automated phone grading or geographic origin determination. Never immerse suspected hydrophane or assembled opals routinely in water."),
+            scientificReferences = listOf("Gaillou et al. (2008)", "Rondeau et al. (GIA G&G 2010)", "GIA CS-19 Opal", "LMHC IS #13 principles"),
+            relatedFeatureIds = listOf("lab.trade_disclosure", "lab.treatments_synthetics", "calc.cabochon"),
+            firstUseHint = "Keep scientific structure, body tone, and hydrophane stability separate from commercial variety names.",
+            howDoIQueries = listOf("How do I classify opal?", "How do I test hydrophane opal safely?", "What is N1 to N9 opal body tone?"),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.trade_disclosure",
+            title = "Trade Disclosure & Misnomer Checker",
+            category = HelpCategory.TreatmentsSynthetics,
+            briefSummary = "U.S. FTC 16 CFR Part 23 advisory disclosure checker, C08 treatment contradiction guard & misnomer alerts.",
+            whatItDoes = "Reviews merchandise descriptions against 15 U.S. FTC Jewelry Guides advisory principles, flags contradictions between structured treatment status and untreated/unheated wording (C08), and highlights misleading trade misnomers.",
+            whenToUse = "Before printing or sharing client descriptions, invoices, memos, or trade listings.",
+            requiredInputs = listOf("Merchandise description text", "Known treatment / synthetic / composite / pearl / metal status toggles"),
+            inputUnits = "Text + structured flags",
+            howToUseSteps = listOf(
+                "Enter or paste the proposed merchandise description.",
+                "Set known treatment, permanence, care, synthetic, composite, pearl, and precious metal flags.",
+                "Resolve all CONFLICT items (such as C08 treated vs. untreated wording) and save the advisory review to a Shared Record.",
+            ),
+            howToInterpret = "CONFLICT flags indicate direct contradictions or FTC-prohibited phrasing; REVIEW flags require human evidence verification.",
+            assumptions = listOf("Scoped to U.S. FTC 16 CFR Part 23 principles only."),
+            scientificLimitations = listOf("Advisory workflow check only — NOT legal advice or a compliance guarantee. Current AGTA, CIBJO, and LMHC full texts are not bundled."),
+            scientificReferences = listOf("U.S. FTC Guides for the Jewelry, Precious Metals, and Pewter Industries (16 CFR Part 23)"),
+            relatedFeatureIds = listOf("lab.treatments_synthetics", "lab.examination_workbench", "lab.opal_lab"),
+            firstUseHint = "Always verify structured treatment status matches your written description before sharing.",
+            howDoIQueries = listOf("How do I check gemstone disclosure?", "Is smoky topaz a misnomer?", "How do I check FTC jewelry rules?"),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.dealer_workbench",
+            title = "Dealer Inventory, Memo & Consignment Workbench",
+            category = HelpCategory.ExaminationWorkbench,
+            briefSummary = "Shared-record inventory, incoming/outgoing memo & consignment ledger, parcel reconciliation, ownership vs. custody & settlements.",
+            whatItDoes = "Manages inventory SKU/quantity/weight, incoming and outgoing memos and consignments, partial parcel sales and returns, integer minor-unit settlements, and separate ownership vs. physical custody trails atop the Shared Jewelry Record.",
+            whenToUse = "When tracking stock availability, issuing or receiving memos/consignments, reconciling partial parcel returns, or recording custody handoffs.",
+            requiredInputs = listOf("Shared Jewelry Record", "Counterparty name", "Integer quantity", "Known weight in carats (milli-carats) for outgoing stock allocation"),
+            inputUnits = "Integer pieces, milli-carats (0.001 ct), integer minor currency units",
+            howToUseSteps = listOf(
+                "Register a Shared Jewelry Record in Inventory with integer quantity and known carat weight.",
+                "Create an incoming or outgoing Memo/Consignment and set explicit Sale Authorization.",
+                "Record partial returns/sales, add commission/expense/payment settlements, and close the trade once every line is reconciled.",
+            ),
+            howToInterpret = "Unknown-weight parcels are intentionally blocked from outgoing allocation until weight is reconciled manually (C10). Trades cannot close while quantity or weight remains unreconciled.",
+            assumptions = listOf("Monetary math uses exact integer minor currency units and explicit rounding modes."),
+            scientificLimitations = listOf("Operational record-keeping ledger only — NOT a binding legal memo or consignment contract."),
+            scientificReferences = listOf("MineralAtlas Production020 Shared Jewelry Record & DealerLedger Specification"),
+            relatedFeatureIds = listOf("lab.examination_workbench", "calc.diamond_price_calculator", "lab.trade_disclosure"),
+            firstUseHint = "Ownership shares and physical custody events are tracked separately so memo/consignment location never alters legal title.",
+            howDoIQueries = listOf("How do I track jewelry memo or consignment?", "How do I record a partial parcel sale?", "How do I separate ownership and custody?"),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.advanced_spectroscopy",
+            title = "Advanced Spectroscopy Companion (7 Modalities)",
+            category = HelpCategory.OpticalTools,
+            briefSummary = "Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF & XRD references, instrument advisor & local spectrum importer (C11).",
+            whatItDoes = "Extends Optics Lab with multi-modality reference bands, COD crystal structure metadata, an instrument selection advisor, and a local XY spectrum importer with modality-specific axis validation and unfiltered local maxima inspection.",
+            whenToUse = "When reviewing lab spectroscopy concepts, choosing an analytical modality, or inspecting your own local XY spectrum exports offline.",
+            requiredInputs = listOf("Modality selection", "Axis/units", "Optional local two-column numeric XY text/CSV/RRUFF file"),
+            inputUnits = "cm⁻¹, nm, keV, 2θ degrees",
+            howToUseSteps = listOf(
+                "Open Optics Lab -> Advanced Spectroscopy tab.",
+                "Select your modality (Raman allows negative anti-Stokes shifts; wavelength/wavenumber/keV require x > 0; XRD requires 0–180°).",
+                "Import a local XY file or load the explicitly labeled Synthetic Demo, inspect unfiltered maxima, and optionally attach to a Shared Record.",
+            ),
+            howToInterpret = "Local maxima are unfiltered without baseline fitting or calibration. Preserved ambiguities (such as 3309/3543 cm⁻¹ in sapphire and SiV 737 nm in diamond) must be evaluated with full gemological evidence.",
+            assumptions = listOf("Zero third-party RRUFF experimental curves are bundled; NIST atomic emission lines and COD unit cells are strictly separated from measured gem spectra."),
+            scientificLimitations = listOf("Not a calibrated laboratory instrument; never identify species, origin, or synthesis from a peak position alone."),
+            scientificReferences = listOf("NIST Atomic Spectra Database principles", "Crystallography Open Database (COD) unit-cell metadata", "GIA Gems & Gemology spectroscopy literature"),
+            relatedFeatureIds = listOf("lab.absorption_spectra", "lab.spectroscopy_units", "lab.examination_workbench"),
+            firstUseHint = "Use the Instrument Advisor tab to match your gemological question to non-destructive vs. micro-destructive techniques.",
+            howDoIQueries = listOf("How do I import a Raman or FTIR spectrum?", "Which spectroscopy detects beryllium or polymer?", "Does 3309 cm-1 prove heated sapphire?"),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.appraisal_companion",
+            title = "Professional Appraisal Companion & Reviewed Exports",
+            category = HelpCategory.ExportsBackup,
+            briefSummary = "Appraisal assignment documentation, human-entered valuation snapshots, market comparables & redacted exports (C04/C06).",
+            whatItDoes = "Extends Examination Workbench with structured appraisal assignment metadata, market evidence comparables, human-entered valuation snapshots, AndroidKeyStore encrypted internal notes, profile-based redacted exports, and passphrase-encrypted full backups.",
+            whenToUse = "When organizing appraisal documentation, logging comparable sales, or sharing client-safe redacted examination reports.",
+            requiredInputs = listOf("Examination dossier", "Assignment purpose, intended users, scope, effective date & limiting conditions", "User-researched valuation amount (optional)"),
+            inputUnits = "ISO currency minor units, ISO dates",
+            howToUseSteps = listOf(
+                "Open Examination Workbench -> Appraisal & Export tab.",
+                "Document assignment scope, intended users, effective date, market comparables, and any independently researched user-entered value.",
+                "Select an Export Profile (e.g., Client Examination Summary), review redacted categories and explicit free-text fields, and export PDF/TXT/JSON.",
+            ),
+            howToInterpret = "Client and Trade export profiles strip internal costs, margins, counterparties, and unreviewed notes automatically (C04/C06).",
+            assumptions = listOf("All valuations are strictly human-entered and never auto-calculated as an appraisal opinion."),
+            scientificLimitations = listOf("Current USPAP, ASA, NAJA, and IVS standards texts are not bundled or verified. MineralAtlas does NOT certify appraisal compliance."),
+            scientificReferences = listOf("MineralAtlas Production020 Appraisal Documentation & Export Policy Specification"),
+            relatedFeatureIds = listOf("lab.examination_workbench", "lab.trade_disclosure", "lab.dealer_workbench"),
+            firstUseHint = "Use Reviewed Export Profiles whenever sharing reports externally so confidential cost basis and internal notes never leak.",
+            howDoIQueries = listOf("How do I create a client-safe redacted export?", "How do I document an appraisal assignment?", "How do I create an encrypted full backup?"),
+        ),
         FeatureHelpEntry(
             featureId = "guide.getting_started",
             title = "Getting Started with MineralAtlas",
@@ -2870,6 +2998,9 @@ internal object HelpRegistry {
             Toolkit.PreciousMetalsLab -> "lab.precious_metals"
             Toolkit.JewelryDesignAtlas -> "atlas.jewelry_styles"
             Toolkit.BirthstonesTraditions -> "ref.birthstones_traditions"
+            Toolkit.OpalLab -> "lab.opal_lab"
+            Toolkit.TradeDisclosure -> "lab.trade_disclosure"
+            Toolkit.DealerWorkbench -> "lab.dealer_workbench"
             Toolkit.HelpCenter -> "help.center"
             Toolkit.TestingAssistant -> "tool.testing_assistant"
         }

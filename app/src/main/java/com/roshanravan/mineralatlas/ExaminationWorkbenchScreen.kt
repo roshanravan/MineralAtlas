@@ -32,6 +32,7 @@ private enum class WorkbenchTab(val label: String) {
     Condition("Condition"),
     Provenance("Provenance"),
     Report("Worksheet & Report"),
+    ProWorkstation("Appraisal & Export"),
 }
 
 /**
@@ -109,6 +110,7 @@ internal fun ExaminationWorkbenchScreen(
         val q = initialQuery.trim().lowercase(Locale.US)
         if (q.isEmpty()) return@LaunchedEffect
         activeTab = when {
+            q.contains("appraisal") || q.contains("disclosure") || q.contains("vault") || q.contains("reviewed") || q.contains("calculation") -> WorkbenchTab.ProWorkstation
             q.contains("condition") || q.contains("damage") || q.contains("repair") -> WorkbenchTab.Condition
             q.contains("provenance") || q.contains("photo") || q.contains("attach") -> WorkbenchTab.Provenance
             q.contains("worksheet") || q.contains("report") || q.contains("pdf") || q.contains("backup") -> WorkbenchTab.Report
@@ -278,6 +280,13 @@ internal fun ExaminationWorkbenchScreen(
                     importBackupLauncher.launch(arrayOf("application/json", "text/*"))
                 },
             )
+
+            WorkbenchTab.ProWorkstation -> ToolPage {
+                ExaminationProWorkstationPanel(
+                    dossier = dossier,
+                    allDossiers = if (savedDossiers.isEmpty()) listOf(dossier) else savedDossiers,
+                )
+            }
         }
     }
 }
