@@ -127,45 +127,45 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | br_size_conv | [Bracelet Size Converter](../JEWELRY_CALCULATORS.md#br-size-conv) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=LfjczfsedfI) |
 | br_bangle_size | [Bangle Size Calculator](../JEWELRY_CALCULATORS.md#br-bangle-size) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Pmbg4jcOb5M) |
 | br_bangle_weight | [Bangle Metal Weight Estimator](../JEWELRY_CALCULATORS.md#br-bangle-weight) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=50HBTgTS9Os) |
-| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Bracelets & Bangles | Completed calculator demonstration · local owner copy |
-| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Completed calculator demonstration · local owner copy |
-| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Completed calculator demonstration · local owner copy |
-| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Completed calculator demonstration · local owner copy |
-| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Completed calculator demonstration · local owner copy |
-| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Completed calculator demonstration · local owner copy |
-| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Completed calculator demonstration · local owner copy |
-| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Completed calculator demonstration · local owner copy |
-| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Manufacturing | Completed calculator demonstration · local owner copy |
-| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Manufacturing | Completed calculator demonstration · local owner copy |
-| pl_thickness_conv | [Coating Thickness Converter](../JEWELRY_CALCULATORS.md#pl-thickness-conv) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
-| pl_metal_qty | [Plating Metal Quantity Estimator](../JEWELRY_CALCULATORS.md#pl-metal-qty) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
-| pl_surface_area | [Surface Area Estimator](../JEWELRY_CALCULATORS.md#pl-surface-area) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
-| pl_material_cost | [Theoretical Plating Material Cost Calculator](../JEWELRY_CALCULATORS.md#pl-material-cost) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
-| pl_current_density | [Electroplating Current Density Calculator](../JEWELRY_CALCULATORS.md#pl-current-density) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
-| pl_deposition_time | [Theoretical Electroplating Deposition Time Calculator](../JEWELRY_CALCULATORS.md#pl-deposition-time) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy |
+| br_tennis | [Tennis Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-tennis) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mihTmiv-5aI) |
+| br_link | [Link Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-link) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Oa4vgnuAnC4) |
+| br_resize | [Bracelet Resizing Calculator](../JEWELRY_CALCULATORS.md#br-resize) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=cVRCiQZv-dY) |
+| br_beaded | [Beaded Bracelet Calculator](../JEWELRY_CALCULATORS.md#br-beaded) | Bracelets & Bangles | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=G4dnMDT9jwU) |
+| nk_length_ref | [Necklace Length Reference & Converter](../JEWELRY_CALCULATORS.md#nk-length-ref) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mexszxuclv4) |
+| nk_chain_weight | [Chain Weight Estimator](../JEWELRY_CALCULATORS.md#nk-chain-weight) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=4Lx7M-BLeP8) |
+| nk_chain_len_wt | [Chain Length & Weight Calculator](../JEWELRY_CALCULATORS.md#nk-chain-len-wt) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=PddCG6a8OSw) |
+| nk_diamond_riviere | [Diamond Necklace / Rivière Calculator](../JEWELRY_CALCULATORS.md#nk-diamond-riviere) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=2DTzQm4ChRU) |
+| nk_graduated_layout | [Graduated Gemstone Layout Calculator](../JEWELRY_CALCULATORS.md#nk-graduated-layout) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7Bic7ExO22o) |
+| nk_bead_strand | [Bead Strand Calculator](../JEWELRY_CALCULATORS.md#nk-bead-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=djiqFzaFNrw) |
+| nk_multi_strand | [Multi-Strand Necklace Calculator](../JEWELRY_CALCULATORS.md#nk-multi-strand) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=hM6C3IvvOFw) |
+| nk_resize | [Necklace Resizing Calculator](../JEWELRY_CALCULATORS.md#nk-resize) | Necklaces & Chains | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=RGB7UJh48pU) |
+| er_diamond_stud | [Diamond Stud Calculator](../JEWELRY_CALCULATORS.md#er-diamond-stud) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=1HciTr16LKg) |
+| er_hoop_weight | [Hoop Earring Weight Calculator](../JEWELRY_CALCULATORS.md#er-hoop-weight) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CopGvQYfcpM) |
+| er_inside_out_hoop | [Inside-Out Hoop Calculator](../JEWELRY_CALCULATORS.md#er-inside-out-hoop) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=auYfIu7TYaE) |
+| er_pair_calc | [Earring Pair Calculator](../JEWELRY_CALCULATORS.md#er-pair-calc) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7zpYP5Nuq-o) |
+| er_matching_assist | [Earring Matching Assistant](../JEWELRY_CALCULATORS.md#er-matching-assist) | Earrings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=7xB5tcOoNgA) |
+| rg_band_weight | [Ring Band Weight Calculator](../JEWELRY_CALCULATORS.md#rg-band-weight) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=VG1RtQnZky8) |
+| rg_resize | [Ring Resizing Calculator](../JEWELRY_CALCULATORS.md#rg-resize) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=NgmJeNCamqg) |
+| rg_eternity | [Eternity Band Calculator](../JEWELRY_CALCULATORS.md#rg-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=g8r3oYBKVvM) |
+| rg_half_eternity | [Half-Eternity Calculator](../JEWELRY_CALCULATORS.md#rg-half-eternity) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=I9VQXN4kxuM) |
+| rg_halo | [Halo Stone Calculator](../JEWELRY_CALCULATORS.md#rg-halo) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=ddOENW_dYT0) |
+| rg_pave | [Pavé Stone Calculator](../JEWELRY_CALCULATORS.md#rg-pave) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=CNhamszf1LM) |
+| rg_channel | [Channel Setting Calculator](../JEWELRY_CALCULATORS.md#rg-channel) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=nTb-XRWSnks) |
+| rg_bezel | [Bezel Metal Calculator](../JEWELRY_CALCULATORS.md#rg-bezel) | Rings & Settings | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Ie35_zemsJ4) |
+| mf_wire_weight | [Wire Weight Calculator](../JEWELRY_CALCULATORS.md#mf-wire-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=-E46_axiohk) |
+| mf_wire_gauge | [Wire Gauge Converter](../JEWELRY_CALCULATORS.md#mf-wire-gauge) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=sfJvJTUMqgM) |
+| mf_sheet_weight | [Sheet Metal Weight Calculator](../JEWELRY_CALCULATORS.md#mf-sheet-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=f4lTg3iFYiY) |
+| mf_tube_weight | [Metal Tube Weight Calculator](../JEWELRY_CALCULATORS.md#mf-tube-weight) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=WHetOZy6Hrg) |
+| mf_wax_to_metal | [Wax-to-Metal Calculator](../JEWELRY_CALCULATORS.md#mf-wax-to-metal) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=NC5xtav-yxQ) |
+| mf_casting_shrink | [Casting Shrinkage Calculator](../JEWELRY_CALCULATORS.md#mf-casting-shrink) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mEq05KeAXhg) |
+| mf_casting_yield | [Casting Yield Calculator](../JEWELRY_CALCULATORS.md#mf-casting-yield) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=N904I8pv_Fg) |
+| mf_metal_volume | [Metal Volume Calculator](../JEWELRY_CALCULATORS.md#mf-metal-volume) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=6T3AFGpNctY) |
+| mf_jump_ring | [Jump Ring Calculator](../JEWELRY_CALCULATORS.md#mf-jump-ring) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=mqfFKjLP4lc) |
+| mf_material_cost | [Material Cost Calculator](../JEWELRY_CALCULATORS.md#mf-material-cost) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=JbZ36wnAg1k) |
+| mf_jewelry_pricing | [Jewelry Pricing Calculator](../JEWELRY_CALCULATORS.md#mf-jewelry-pricing) | Manufacturing | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=qLezFN6IpRQ) |
+| pl_thickness_conv | [Coating Thickness Converter](../JEWELRY_CALCULATORS.md#pl-thickness-conv) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=2ivW9_bCEQw) |
+| pl_metal_qty | [Plating Metal Quantity Estimator](../JEWELRY_CALCULATORS.md#pl-metal-qty) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=BkLZrIOetJ8) |
+| pl_surface_area | [Surface Area Estimator](../JEWELRY_CALCULATORS.md#pl-surface-area) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=0CiUjMMsMD0) |
+| pl_material_cost | [Theoretical Plating Material Cost Calculator](../JEWELRY_CALCULATORS.md#pl-material-cost) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=Y7_XJJpHeuI) |
+| pl_current_density | [Electroplating Current Density Calculator](../JEWELRY_CALCULATORS.md#pl-current-density) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=JDZYdVM0RXQ) |
+| pl_deposition_time | [Theoretical Electroplating Deposition Time Calculator](../JEWELRY_CALCULATORS.md#pl-deposition-time) | Plating & Surface Treatments | Completed calculator demonstration · local owner copy · [Watch](https://www.youtube.com/watch?v=q5bvFetZ6cY) |

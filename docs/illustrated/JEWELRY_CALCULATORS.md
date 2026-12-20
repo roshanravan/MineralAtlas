@@ -537,6 +537,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-tennis-result.webp)
 ### Tennis Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Tennis Bracelet Calculator](https://www.youtube.com/watch?v=mihTmiv-5aI)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_tennis` · Geometric Estimate
 
@@ -560,6 +566,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-link-result.webp)
 ### Link Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Link Bracelet Calculator](https://www.youtube.com/watch?v=Oa4vgnuAnC4)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_link` · Geometric Estimate
 
@@ -583,6 +595,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-resize-result.webp)
 ### Bracelet Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Bracelet Resizing Calculator](https://www.youtube.com/watch?v=cVRCiQZv-dY)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_resize` · Geometric Formula
 
@@ -606,6 +624,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-br-beaded-result.webp)
 ### Beaded Bracelet Calculator
+<!-- verified-youtube-inline -->
+
+- [Beaded Bracelet Calculator](https://www.youtube.com/watch?v=G4dnMDT9jwU)
+
+<!-- /verified-youtube-inline -->
+
 
 `br_beaded` · Reuses PearlEngine Strand Core
 
@@ -631,6 +655,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-length-ref-result.webp)
 ### Necklace Length Reference & Converter
+<!-- verified-youtube-inline -->
+
+- [Necklace Length Reference & Converter](https://www.youtube.com/watch?v=mexszxuclv4)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_length_ref` · Exact Conversion + Standards
 
@@ -654,6 +684,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-chain-weight-result.webp)
 ### Chain Weight Estimator
+<!-- verified-youtube-inline -->
+
+- [Chain Weight Estimator](https://www.youtube.com/watch?v=4Lx7M-BLeP8)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_chain_weight` · Empirical / Solid-Hollow Ratio
 
@@ -677,6 +713,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-chain-len-wt-result.webp)
 ### Chain Length & Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Chain Length & Weight Calculator](https://www.youtube.com/watch?v=PddCG6a8OSw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_chain_len_wt` · Exact Proportional (Forward/Reverse)
 
@@ -700,6 +742,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-diamond-riviere-result.webp)
 ### Diamond Necklace / Rivière Calculator
+<!-- verified-youtube-inline -->
+
+- [Diamond Necklace / Rivière Calculator](https://www.youtube.com/watch?v=2DTzQm4ChRU)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_diamond_riviere` · Geometric Estimate
 
@@ -723,6 +771,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-graduated-layout-result.webp)
 ### Graduated Gemstone Layout Calculator
+<!-- verified-youtube-inline -->
+
+- [Graduated Gemstone Layout Calculator](https://www.youtube.com/watch?v=7Bic7ExO22o)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_graduated_layout` · Reuses PearlEngine Graduated Series
 
@@ -746,6 +800,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-bead-strand-result.webp)
 ### Bead Strand Calculator
+<!-- verified-youtube-inline -->
+
+- [Bead Strand Calculator](https://www.youtube.com/watch?v=djiqFzaFNrw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_bead_strand` · Reuses PearlEngine Strand Core
 
@@ -769,6 +829,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-multi-strand-result.webp)
 ### Multi-Strand Necklace Calculator
+<!-- verified-youtube-inline -->
+
+- [Multi-Strand Necklace Calculator](https://www.youtube.com/watch?v=hM6C3IvvOFw)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_multi_strand` · Reuses PearlEngine Strand Core
 
@@ -792,6 +858,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-nk-resize-result.webp)
 ### Necklace Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Necklace Resizing Calculator](https://www.youtube.com/watch?v=RGB7UJh48pU)
+
+<!-- /verified-youtube-inline -->
+
 
 `nk_resize` · Exact Proportional / Pitch
 
@@ -817,6 +889,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-diamond-stud-result.webp)
 ### Diamond Stud Calculator
+<!-- verified-youtube-inline -->
+
+- [Diamond Stud Calculator](https://www.youtube.com/watch?v=1HciTr16LKg)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_diamond_stud` · Exact + Geometric Estimate
 
@@ -838,6 +916,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-hoop-weight-result.webp)
 ### Hoop Earring Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Hoop Earring Weight Calculator](https://www.youtube.com/watch?v=CopGvQYfcpM)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_hoop_weight` · Geometric Estimate
 
@@ -861,6 +945,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-inside-out-hoop-result.webp)
 ### Inside-Out Hoop Calculator
+<!-- verified-youtube-inline -->
+
+- [Inside-Out Hoop Calculator](https://www.youtube.com/watch?v=auYfIu7TYaE)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_inside_out_hoop` · Geometric Estimate
 
@@ -884,6 +974,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-pair-calc-result.webp)
 ### Earring Pair Calculator
+<!-- verified-youtube-inline -->
+
+- [Earring Pair Calculator](https://www.youtube.com/watch?v=7zpYP5Nuq-o)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_pair_calc` · Exact Mathematical
 
@@ -907,6 +1003,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-er-matching-assist-result.webp)
 ### Earring Matching Assistant
+<!-- verified-youtube-inline -->
+
+- [Earring Matching Assistant](https://www.youtube.com/watch?v=7xB5tcOoNgA)
+
+<!-- /verified-youtube-inline -->
+
 
 `er_matching_assist` · User-Tolerance Comparison (Zero Universal Score)
 
@@ -932,6 +1034,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-band-weight-result.webp)
 ### Ring Band Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Ring Band Weight Calculator](https://www.youtube.com/watch?v=VG1RtQnZky8)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_band_weight` · Geometric Estimate (Pappus)
 
@@ -955,6 +1063,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-resize-result.webp)
 ### Ring Resizing Calculator
+<!-- verified-youtube-inline -->
+
+- [Ring Resizing Calculator](https://www.youtube.com/watch?v=NgmJeNCamqg)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_resize` · Exact Circumference Delta
 
@@ -978,6 +1092,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-eternity-result.webp)
 ### Eternity Band Calculator
+<!-- verified-youtube-inline -->
+
+- [Eternity Band Calculator](https://www.youtube.com/watch?v=g8r3oYBKVvM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_eternity` · Geometric Estimate
 
@@ -1001,6 +1121,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-half-eternity-result.webp)
 ### Half-Eternity Calculator
+<!-- verified-youtube-inline -->
+
+- [Half-Eternity Calculator](https://www.youtube.com/watch?v=I9VQXN4kxuM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_half_eternity` · Geometric Estimate
 
@@ -1024,6 +1150,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-halo-result.webp)
 ### Halo Stone Calculator
+<!-- verified-youtube-inline -->
+
+- [Halo Stone Calculator](https://www.youtube.com/watch?v=ddOENW_dYT0)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_halo` · Geometric Estimate
 
@@ -1047,6 +1179,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-pave-result.webp)
 ### Pavé Stone Calculator
+<!-- verified-youtube-inline -->
+
+- [Pavé Stone Calculator](https://www.youtube.com/watch?v=CNhamszf1LM)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_pave` · Geometric Packing Estimate
 
@@ -1070,6 +1208,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-channel-result.webp)
 ### Channel Setting Calculator
+<!-- verified-youtube-inline -->
+
+- [Channel Setting Calculator](https://www.youtube.com/watch?v=nTb-XRWSnks)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_channel` · Geometric Estimate
 
@@ -1093,6 +1237,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-rg-bezel-result.webp)
 ### Bezel Metal Calculator
+<!-- verified-youtube-inline -->
+
+- [Bezel Metal Calculator](https://www.youtube.com/watch?v=Ie35_zemsJ4)
+
+<!-- /verified-youtube-inline -->
+
 
 `rg_bezel` · Exact Neutral-Axis Strip Formula
 
@@ -1118,6 +1268,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wire-weight-result.webp)
 ### Wire Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Wire Weight Calculator](https://www.youtube.com/watch?v=-E46_axiohk)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wire_weight` · Exact Geometric Formula
 
@@ -1141,6 +1297,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wire-gauge-result.webp)
 ### Wire Gauge Converter
+<!-- verified-youtube-inline -->
+
+- [Wire Gauge Converter](https://www.youtube.com/watch?v=sfJvJTUMqgM)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wire_gauge` · Exact ASTM B258 / BSI SWG
 
@@ -1162,6 +1324,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-sheet-weight-result.webp)
 ### Sheet Metal Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Sheet Metal Weight Calculator](https://www.youtube.com/watch?v=f4lTg3iFYiY)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_sheet_weight` · Exact Geometric Formula
 
@@ -1185,6 +1353,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-tube-weight-result.webp)
 ### Metal Tube Weight Calculator
+<!-- verified-youtube-inline -->
+
+- [Metal Tube Weight Calculator](https://www.youtube.com/watch?v=WHetOZy6Hrg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_tube_weight` · Exact Geometric Formula
 
@@ -1208,6 +1382,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-wax-to-metal-result.webp)
 ### Wax-to-Metal Calculator
+<!-- verified-youtube-inline -->
+
+- [Wax-to-Metal Calculator](https://www.youtube.com/watch?v=NC5xtav-yxQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_wax_to_metal` · Exact Density Ratio + Button
 
@@ -1231,6 +1411,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-casting-shrink-result.webp)
 ### Casting Shrinkage Calculator
+<!-- verified-youtube-inline -->
+
+- [Casting Shrinkage Calculator](https://www.youtube.com/watch?v=mEq05KeAXhg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_casting_shrink` · User-Defined Linear Scaling
 
@@ -1254,6 +1440,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-casting-yield-result.webp)
 ### Casting Yield Calculator
+<!-- verified-youtube-inline -->
+
+- [Casting Yield Calculator](https://www.youtube.com/watch?v=N904I8pv_Fg)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_casting_yield` · Exact Mass Balance
 
@@ -1277,6 +1469,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-metal-volume-result.webp)
 ### Metal Volume Calculator
+<!-- verified-youtube-inline -->
+
+- [Metal Volume Calculator](https://www.youtube.com/watch?v=6T3AFGpNctY)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_metal_volume` · Exact Physical Relation
 
@@ -1300,6 +1498,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-jump-ring-result.webp)
 ### Jump Ring Calculator
+<!-- verified-youtube-inline -->
+
+- [Jump Ring Calculator](https://www.youtube.com/watch?v=mqfFKjLP4lc)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_jump_ring` · Exact Mandrel & Aspect Ratio
 
@@ -1323,6 +1527,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-material-cost-result.webp)
 ### Material Cost Calculator
+<!-- verified-youtube-inline -->
+
+- [Material Cost Calculator](https://www.youtube.com/watch?v=JbZ36wnAg1k)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_material_cost` · Commercial Costing
 
@@ -1346,6 +1556,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-mf-jewelry-pricing-result.webp)
 ### Jewelry Pricing Calculator
+<!-- verified-youtube-inline -->
+
+- [Jewelry Pricing Calculator](https://www.youtube.com/watch?v=qLezFN6IpRQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `mf_jewelry_pricing` · Exact Markup vs. Gross Margin
 
@@ -1371,6 +1587,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-thickness-conv-result.webp)
 ### Coating Thickness Converter
+<!-- verified-youtube-inline -->
+
+- [Coating Thickness Converter](https://www.youtube.com/watch?v=2ivW9_bCEQw)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_thickness_conv` · Exact Unit Conversion
 
@@ -1394,6 +1616,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-metal-qty-result.webp)
 ### Plating Metal Quantity Estimator
+<!-- verified-youtube-inline -->
+
+- [Plating Metal Quantity Estimator](https://www.youtube.com/watch?v=BkLZrIOetJ8)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_metal_qty` · Exact Geometric Film Mass
 
@@ -1417,6 +1645,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-surface-area-result.webp)
 ### Surface Area Estimator
+<!-- verified-youtube-inline -->
+
+- [Surface Area Estimator](https://www.youtube.com/watch?v=0CiUjMMsMD0)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_surface_area` · Geometric Estimate
 
@@ -1440,6 +1674,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-material-cost-result.webp)
 ### Theoretical Plating Material Cost Calculator
+<!-- verified-youtube-inline -->
+
+- [Theoretical Plating Material Cost Calculator](https://www.youtube.com/watch?v=Y7_XJJpHeuI)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_material_cost` · Theoretical Material Cost Only
 
@@ -1463,6 +1703,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-current-density-result.webp)
 ### Electroplating Current Density Calculator
+<!-- verified-youtube-inline -->
+
+- [Electroplating Current Density Calculator](https://www.youtube.com/watch?v=JDZYdVM0RXQ)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_current_density` · Exact Electrical Formula
 
@@ -1486,6 +1732,12 @@ Open **Jewelry → Professional Jeweler’s Laboratory**, choose the category, t
 
 [Captured result panel](screenshots/jewelry-pl-deposition-time-result.webp)
 ### Theoretical Electroplating Deposition Time Calculator
+<!-- verified-youtube-inline -->
+
+- [Theoretical Electroplating Deposition Time Calculator](https://www.youtube.com/watch?v=q5bvFetZ6cY)
+
+<!-- /verified-youtube-inline -->
+
 
 `pl_deposition_time` · Faraday's Law of Electrolysis
 
