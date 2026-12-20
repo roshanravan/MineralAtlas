@@ -411,6 +411,25 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 57,
+            versionName = "1.5.0",
+            headline = "MineralAtlas v1.5.0 — Unified Professional Gemology & Jewelry Trade Suite (Full Edition)",
+            summary = "Combines the complete 7-track Professional Workstation (Shared Jewelry Record, Opal Lab, Advanced 7-Modality Spectroscopy, FTC Trade Disclosure Checker, Appraisal Companion, and Dealer Inventory/Memo/Consignment) with 4 new hardened trade & lab tools: Trade Credit & Counterparty Risk, Brokerage & Trade Contract, AML/KYC Organizational Companion, and Multi-Lab Report Comparator on an additive SQLite v2 schema.",
+            highlights = listOf(
+                "Trade Credit & Counterparty Risk: Checked-integer exposure ledger with historical as-of reconstruction, aging buckets, partial & full memo-to-invoice conversion without double counting, and separate multi-currency totals.",
+                "Brokerage & Trade Contract: Flat, progressive, and whole-amount commission tiers, deterministic largest-remainder multi-broker payout splits, and evidence-reconciled settlement locks.",
+                "AML / KYC Organizational Companion: Strict zero-free-text structured storage, authenticated session scope checks, validated encrypted vault references, conservative expiration handling, and user-defined review thresholds (no hardcoded statutory rules).",
+                "Multi-Lab Report Comparator: Verbatim side-by-side gemological report comparison preserving Observed, Negative Finding, Opinion, and Not Reported states with user-defined weight tolerance parameters and composite revision identity.",
+                "Complete Professional Workstation Foundation: Transactional Shared Jewelry Record (SQLite v1 -> v2 additive upgrade), Opal Laboratory, Advanced 7-Modality Spectroscopy, FTC 16 CFR Part 23 Disclosure Checker, Professional Appraisal Companion, and Dealer Inventory/Memo/Consignment Workbench.",
+            ),
+            quickLaunchTools = listOf(
+                "Trade Credit" to Toolkit.TradeCredit,
+                "Brokerage" to Toolkit.BrokerageContract,
+                "AML / KYC" to Toolkit.AmlKycCompanion,
+                "Multi-Lab Comparator" to Toolkit.MultiLabComparator,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 56,
             versionName = "1.3.0",
             headline = "MineralAtlas v1.3.0 — Professional Workstation Update (Full Edition)",
@@ -2944,6 +2963,137 @@ internal object HelpRegistry {
             firstUseHint = "Use Testing Assistant for full structured device checklists, or compose a quick single-issue report right here.",
             howDoIQueries = listOf("How do I report a scientific inaccuracy?", "How do I join the MineralAtlas Telegram community?"),
         ),
+        FeatureHelpEntry(
+            featureId = "lab.trade_credit",
+            title = "Trade Credit & Counterparty Risk",
+            category = HelpCategory.JewelryWorkspace,
+            briefSummary = "Track counterparty credit limits, invoices, memos, historical as-of aging, and partial memo-to-invoice conversions in exact integer minor units.",
+            whatItDoes = "Maintains an offline counterparty exposure ledger using checked 64-bit integer arithmetic with explicit currency precision, separate currency totals, historical as-of exposure reconstruction, and atomic memo-to-invoice conversion links that prevent double counting.",
+            whenToUse = "When tracking open invoices, outgoing memos, overdue receivables, or evaluating whether a proposed addition fits within a user-defined counterparty credit limit.",
+            requiredInputs = listOf("Counterparty identifier, currency code, exposure kind (Invoice or Memo), principal amount, and issue date"),
+            optionalInputs = listOf("User-entered credit limit, due date, partial conversion amount, and as-of evaluation date"),
+            inputUnits = "Exact integer minor currency units (e.g. cents for USD/EUR, whole units for JPY) and ISO-8601 dates (YYYY-MM-DD)",
+            howToUseSteps = listOf(
+                "Enter or select a counterparty profile, currency, and optional credit limit (leave blank to preserve as Unknown rather than zero).",
+                "Record invoices or outgoing memos with issue dates and optional due dates.",
+                "Enter any historical or current as-of date to reconstruct exact open exposure and aging buckets without future payment or conversion leakage.",
+                "Convert a memo partially or fully into an invoice atomically while keeping total exposure unchanged.",
+            ),
+            howToInterpret = "Unknown credit limits and unknown due dates are preserved explicitly as Unknown rather than coerced to zero. Currencies are never blended; each currency displays its own reconciled subtotal.",
+            assumptions = listOf(
+                "All calculations use checked integer minor units to prevent floating-point rounding drift and integer overflow.",
+                "An exposure cannot be marked Paid until recorded payments exactly equal principal minus converted principal.",
+            ),
+            scientificLimitations = listOf(
+                "Operational record-keeping tool only; does not pull external credit bureau scores or provide financial/legal advice.",
+                "Does not perform automated FX conversion across currencies; inspect each currency total independently.",
+            ),
+            scientificReferences = listOf("MineralAtlas Trade Credit & Counterparty Ledger Specification (SQLite Schema v2)"),
+            relatedFeatureIds = listOf("lab.dealer_workbench", "lab.brokerage_contract", "lab.aml_kyc_companion", "lab.examination_workbench"),
+            firstUseHint = "Leave the credit limit or due date blank whenever unknown — MineralAtlas preserves unknown values explicitly instead of defaulting to zero.",
+            howDoIQueries = listOf(
+                "How do I convert a memo into an invoice without double counting?",
+                "How do I check historical counterparty exposure as of an earlier date?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.brokerage_contract",
+            title = "Brokerage & Trade Contract",
+            category = HelpCategory.JewelryWorkspace,
+            briefSummary = "Calculate flat, progressive, or whole-amount brokerage commissions, exact multi-broker splits, and evidence-reconciled settlement summaries.",
+            whatItDoes = "Computes exact brokerage commissions across flat, progressive-bracket, and whole-amount tier schedules, allocates multi-broker splits deterministically via largest-remainder rounding so payouts always sum exactly to total commission, and validates settlement evidence balances.",
+            whenToUse = "When structuring co-brokered stone or jewelry transactions, comparing progressive vs. whole-amount commission tiers, or preparing a non-legal operational deal summary.",
+            requiredInputs = listOf("Gross sale price, currency, commission schedule (Flat, Progressive, or Whole-Amount), commission payer, and broker split shares summing to 100%"),
+            optionalInputs = listOf("Seller expenses and settlement payment tranche evidence"),
+            inputUnits = "Exact integer minor currency units and basis points (100% = 10,000 bp)",
+            howToUseSteps = listOf(
+                "Enter the item description, parties, currency, and gross sale amount.",
+                "Choose Flat, Progressive, or Whole-Amount commission tiering and select whether the Seller, Buyer, or Split pays commission.",
+                "Enter co-broker split percentages summing to exactly 100% (10,000 basis points).",
+                "Review exact seller net proceeds, buyer total due, deterministic per-broker payouts, and toggle whether internal splits appear on external summaries.",
+            ),
+            howToInterpret = "Every minor unit of commission is allocated deterministically using the largest-remainder method (breaking ties lexicographically by broker ID), guaranteeing zero rounding loss even on edge cases like a 2-cent commission split 30/30/30/10.",
+            assumptions = listOf(
+                "Split allocations must total exactly 10,000 basis points before a deal can settle.",
+                "Negative settlement balances are rejected rather than silently clamped to zero.",
+            ),
+            scientificLimitations = listOf(
+                "Non-legal operational summary only; NOT an enforceable legal contract or escrow instrument.",
+                "Have qualified legal counsel review any binding brokerage or consignment agreement.",
+            ),
+            scientificReferences = listOf("Largest-Remainder (Hamilton) Exact Allocation Method", "MineralAtlas Brokerage Ledger Specification (SQLite Schema v2)"),
+            relatedFeatureIds = listOf("lab.dealer_workbench", "lab.trade_credit", "lab.aml_kyc_companion", "lab.trade_disclosure"),
+            firstUseHint = "Internal co-broker splits are hidden from external deal summaries by default; verify split shares sum to 100% before settling.",
+            howDoIQueries = listOf(
+                "How do I split a brokerage commission among multiple brokers without rounding errors?",
+                "What is the difference between progressive and whole-amount commission tiers?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.aml_kyc_companion",
+            title = "AML / KYC Organizational Companion",
+            category = HelpCategory.JewelryWorkspace,
+            briefSummary = "Organize structured KYC checklists with zero unprotected free text, scoped session controls, encrypted vault references, and user-defined review thresholds.",
+            whatItDoes = "Provides an offline organizational checklist for counterparty due diligence using strictly validated structured codes and encrypted vault references (vault:*) while preventing unprotected free-text PII storage and requiring explicit user-configured review thresholds.",
+            whenToUse = "When organizing verification document status, tracking expired IDs or beneficial ownership items, or reviewing high-value transactions against your own compliance officer's thresholds.",
+            requiredInputs = listOf("Structured counterparty code, jurisdiction code, entity kind, and authenticated local session unlock"),
+            optionalInputs = listOf("User-entered review threshold, payment rail, cross-border flag, and encrypted vault document references"),
+            inputUnits = "Structured uppercase code tokens ([A-Z0-9_-]{2,24}), encrypted vault references (vault:*), and integer minor currency units",
+            howToUseSteps = listOf(
+                "Unlock the local authenticated session scope before reading, editing, or exporting KYC dossier status.",
+                "Enter structured counterparty and jurisdiction codes (never type names, passport numbers, or free-text PII into unprotected fields).",
+                "Mark checklist items verified only when backed by a registered encrypted vault reference and valid non-expired date.",
+                "Optionally enter your organization's own review threshold to evaluate transaction review flags.",
+            ),
+            howToInterpret = "Empty, incomplete, missing, or expired checklists are conservatively marked Incomplete/Expired and cannot be saved as Reviewed. Regulatory rule packs remain disabled by default; all statutory obligations must be verified with qualified compliance counsel.",
+            assumptions = listOf(
+                "Zero hardcoded statutory thresholds or automated compliance determinations are active.",
+                "Unprotected database columns strictly reject arbitrary free text and require structured code tokens or vault:* references.",
+            ),
+            scientificLimitations = listOf(
+                "Organizational checklist aid only — NOT legal advice, NOT a regulatory filing system, and NOT a substitute for a qualified AML compliance program or sanctions screening provider.",
+                "Sanctions/PEP screening is offline and unavailable unless performed via an authorized external compliance service.",
+            ),
+            scientificReferences = listOf("MineralAtlas Privacy-Isolated Structured KYC Specification (SQLite Schema v2)"),
+            relatedFeatureIds = listOf("lab.trade_credit", "lab.brokerage_contract", "lab.dealer_workbench", "lab.trade_disclosure"),
+            firstUseHint = "Statutory thresholds are intentionally blank by default. Enter only thresholds approved by your own compliance officer or legal counsel.",
+            howDoIQueries = listOf(
+                "How do I organize a KYC verification checklist offline?",
+                "Why are AML thresholds blank by default in MineralAtlas?",
+            ),
+        ),
+        FeatureHelpEntry(
+            featureId = "lab.multi_lab_comparator",
+            title = "Multi-Lab Report Comparator",
+            category = HelpCategory.ExaminationWorkbench,
+            briefSummary = "Compare two or more gemological laboratory reports side-by-side while preserving verbatim observation states and user-defined tolerances.",
+            whatItDoes = "Performs structured side-by-side comparison of gemological reports across weight, species/variety, treatment observations, and geographic origin opinions without collapsing verbatim wording or assuming undisclosed equivalence across laboratories.",
+            whenToUse = "When reviewing multiple laboratory reports for the same stone (e.g., original vs. recheck or two different laboratories) to highlight factual variances and opinion differences.",
+            requiredInputs = listOf("At least two structured laboratory report entries with composite identity (Lab, Report Number, Revision, Report Kind)"),
+            optionalInputs = listOf("User-defined weight tolerance in carats and written parameter basis"),
+            inputUnits = "Carats (ct) and verbatim structured observation states (Observed, Negative Finding, Opinion, Not Reported)",
+            howToUseSteps = listOf(
+                "Enter composite identity and verbatim fields for Report A and Report B, explicitly selecting the observation state for each call.",
+                "Optionally enter your own numeric weight comparison tolerance and document the basis for that parameter.",
+                "Inspect the generated comparison rows showing Verbatim Match, Exact Discrepancy, Opinion Difference, Missing/Unreported, or User-Tolerance Review.",
+            ),
+            howToInterpret = "Absence of a remark (Not Reported) is strictly distinguished from an explicit Negative Finding (e.g., 'No indications of heating'). Origin differences are labeled as Opinion Divergences rather than factual errors.",
+            assumptions = listOf(
+                "No fixed laboratory weight, color, or treatment equivalence tables are hardcoded.",
+                "Composite report identity preserves Original, Recheck, Update, and Consultation revisions without overwriting history.",
+            ),
+            scientificLimitations = listOf(
+                "Does NOT verify laboratory report authenticity online or reconcile differing laboratory grading philosophies automatically.",
+                "Always inspect original physical or official online-verified laboratory reports before making purchase or disclosure decisions.",
+            ),
+            scientificReferences = listOf("MineralAtlas Multi-Lab Structured Report Comparison Specification (SQLite Schema v2)"),
+            relatedFeatureIds = listOf("lab.examination_workbench", "lab.trade_disclosure", "lab.treatments_synthetics", "ref.origins_atlas"),
+            firstUseHint = "Weight tolerance starts blank so no unverified lab rule is assumed; enter your own comparison tolerance whenever needed.",
+            howDoIQueries = listOf(
+                "How do I compare two gemological lab reports side by side?",
+                "How does MineralAtlas distinguish Not Reported from No Indications of Heating?",
+            ),
+        ),
     )
 
     val allEntries: List<FeatureHelpEntry> = coreEntries
@@ -3001,6 +3151,10 @@ internal object HelpRegistry {
             Toolkit.OpalLab -> "lab.opal_lab"
             Toolkit.TradeDisclosure -> "lab.trade_disclosure"
             Toolkit.DealerWorkbench -> "lab.dealer_workbench"
+            Toolkit.TradeCredit -> "lab.trade_credit"
+            Toolkit.BrokerageContract -> "lab.brokerage_contract"
+            Toolkit.AmlKycCompanion -> "lab.aml_kyc_companion"
+            Toolkit.MultiLabComparator -> "lab.multi_lab_comparator"
             Toolkit.HelpCenter -> "help.center"
             Toolkit.TestingAssistant -> "tool.testing_assistant"
         }

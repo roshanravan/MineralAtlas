@@ -30,7 +30,7 @@ for m in coverage['calculation_modes']:
   m['independent_example'].pop('displayed',None)
 for s in screens:
  name=s['image']
- if s['edition']!='Standard' or s['build']!=45 or not re.fullmatch('[a-z-]+[.]webp',name):
+ if not ((s['edition']=='Standard' and s['build']==45) or (s['edition']=='Full' and s['build']==57)) or not re.fullmatch('[a-z0-9-]+[.]webp',name):
   raise RuntimeError('Unapproved gallery record')
  p=docs/'screenshots'/name
  shutil.copyfile(p,out/'assets/screens'/name)
@@ -50,7 +50,7 @@ links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manua
  ('Scientific formulas','docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md'),('Practical examples','docs/PRACTICAL_EXAMPLES.md'),
  ('Workspaces and scientific tools','docs/illustrated/REGISTERED_FEATURE_INDEX.md'),
  ('Examination Workbench','docs/illustrated/REGISTERED_FEATURE_INDEX.md#lab-examination-workbench'),
- ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('License','LICENSE')]
+ ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('11-Track Professional Tutorials','docs/tutorials/README.md'),('Cross-Tool Workflows','docs/CROSS_TOOL_WORKFLOWS.md'),('Backup, Migration & Security','docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md'),('Jewelry Data Requirements Audit','docs/JEWELRY_DATA_REQUIREMENTS_AUDIT.md'),('v1.5.0 Release Notes','docs/RELEASE_1.5.0.md'),('License','LICENSE')]
 revision='529d6f1c41c4d80a13b1902ae44592e7fb2e7568'
 docs_links=[[name,(base if (a.repo/path.split('#')[0]).exists() else base.replace('/main/','/'+revision+'/'))+path] for name,path in links]
 payload={'features':coverage['features'],'modes':coverage['calculation_modes'],'screens':screens,'videos':videos,'docs':docs_links}

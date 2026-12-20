@@ -45,6 +45,10 @@ internal val Toolkit.glyph: ScienceGlyph get() = when (this) {
     Toolkit.OpalLab -> ScienceGlyph.Color
     Toolkit.TradeDisclosure -> ScienceGlyph.Treatment
     Toolkit.DealerWorkbench -> ScienceGlyph.Scale
+    Toolkit.TradeCredit -> ScienceGlyph.Scale
+    Toolkit.BrokerageContract -> ScienceGlyph.Book
+    Toolkit.AmlKycCompanion -> ScienceGlyph.Lens
+    Toolkit.MultiLabComparator -> ScienceGlyph.Comparison
     Toolkit.Formula -> ScienceGlyph.Molecule
     Toolkit.Units -> ScienceGlyph.Convert
     Toolkit.Index -> ScienceGlyph.Lens

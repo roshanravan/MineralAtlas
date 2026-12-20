@@ -121,6 +121,12 @@ internal fun GemologyHome(
                 leadingContent = { ScienceIcon(ScienceGlyph.Treatment, Modifier.size(32.dp)) },
                 trailingContent = { ToolPinAction(Toolkit.TradeDisclosure) })
         }
+        ElevatedCard(onClick = { openTool(Toolkit.MultiLabComparator) }, modifier = Modifier.fillMaxWidth()) {
+            ListItem(headlineContent = { Text("Multi-Lab Report Comparator", style = MaterialTheme.typography.titleMedium) },
+                supportingContent = { Text("Side-by-side structured gemological report comparison with verbatim observation states & user-defined tolerances") },
+                leadingContent = { ScienceIcon(ScienceGlyph.Comparison, Modifier.size(32.dp)) },
+                trailingContent = { ToolPinAction(Toolkit.MultiLabComparator) })
+        }
         ElevatedCard(onClick = { openTool(Toolkit.PreciousMetalsLab) }, modifier = Modifier.fillMaxWidth()) {
             ListItem(headlineContent = { Text("Precious Metals & Jeweler's Laboratory", style = MaterialTheme.typography.titleMedium) },
                 supportingContent = { Text("60 validated calculators: precious metals, bracelets, necklaces, earrings, rings, casting, plating & metallurgy") },

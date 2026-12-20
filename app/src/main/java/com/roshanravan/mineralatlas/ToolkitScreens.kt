@@ -61,12 +61,16 @@ internal enum class Toolkit(val label: String, val description: String) {
     OpalLab("Opal Laboratory", "Opal-A/CT/C vs. commercial classification, N1–N9 tone, play-of-color vs. matrix patterns, hydrophane safety & assembled schematics"),
     TradeDisclosure("Trade Disclosure & Misnomer Checker", "U.S. FTC 16 CFR Part 23 advisory rules, treatment contradiction checks & misnomer cautions"),
     DealerWorkbench("Dealer Inventory, Memo & Consignment", "Shared-record inventory, incoming/outgoing memo & consignment ledger, parcel reconciliation, ownership vs. custody & settlements"),
+    TradeCredit("Trade Credit & Counterparty Risk", "Checked integer exposure ledger, historical as-of aging, partial memo-to-invoice conversion & multi-currency totals"),
+    BrokerageContract("Brokerage & Trade Contract", "Flat, progressive & whole-amount commission schedules, largest-remainder multi-broker splits & evidence-reconciled settlement"),
+    AmlKycCompanion("AML / KYC Companion", "Structured zero-free-text organizational KYC checklists, scoped encrypted vault references & user-defined threshold flags"),
+    MultiLabComparator("Multi-Lab Report Comparator", "Side-by-side structured gemological report comparison with verbatim observation states & user-defined tolerance parameters"),
     HelpCenter("Offline Help Center & User Guide", "22-category searchable offline help, formulas, limitations & 18 verified practical examples"),
     TestingAssistant("In-App Testing Assistant", "14-category structured physical-device checklist (120 cases) with status tracking & TXT/CSV/JSON/PDF export")
 }
 
 internal val laboratoryGroups = listOf(
-    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.DealerWorkbench, Toolkit.OpalLab, Toolkit.TradeDisclosure, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.DiamondPriceCalculator, Toolkit.DiamondRecutPlanner, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.BirthstonesTraditions, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
+    "Specialized laboratories" to listOf(Toolkit.ExaminationWorkbench, Toolkit.DealerWorkbench, Toolkit.TradeCredit, Toolkit.BrokerageContract, Toolkit.AmlKycCompanion, Toolkit.MultiLabComparator, Toolkit.OpalLab, Toolkit.TradeDisclosure, Toolkit.PreciousMetalsLab, Toolkit.JewelryDesignAtlas, Toolkit.InclusionPlotter, Toolkit.FancyDiamondLab, Toolkit.DiamondGrading, Toolkit.DiamondPriceCalculator, Toolkit.DiamondRecutPlanner, Toolkit.ColoredStoneClarity, Toolkit.PearlLab, Toolkit.OpticsLab, Toolkit.GemstoneEncyclopedia, Toolkit.TreatmentsSynthetics, Toolkit.OriginsPhenomena, Toolkit.TradeColorTerms, Toolkit.JewelryHistory, Toolkit.BirthstonesTraditions, Toolkit.PeriodAssistant, Toolkit.KnowledgeMaps),
     "Weight and dimensions" to listOf(Toolkit.Carats, Toolkit.Cabochon, Toolkit.Calibrated, Toolkit.ReverseWeight, Toolkit.Parcel),
     "Scientific calculators" to listOf(Toolkit.Gravity, Toolkit.Birefringence, Toolkit.CriticalAngle,
         Toolkit.RingSize, Toolkit.Formula, Toolkit.Units),

@@ -241,6 +241,24 @@ private val JEWELRY_WORKSPACE_SECTIONS = listOf(
                 Toolkit.DealerWorkbench,
             ),
             JewelryWorkspaceItem(
+                "Trade Credit & Counterparty Risk",
+                "Checked integer exposure ledger, historical as-of aging, partial memo-to-invoice conversion & separate currency totals",
+                ScienceGlyph.Scale,
+                Toolkit.TradeCredit,
+            ),
+            JewelryWorkspaceItem(
+                "Brokerage & Trade Contract",
+                "Flat, progressive & whole-amount commissions, deterministic multi-broker splits & evidence-reconciled settlement",
+                ScienceGlyph.Book,
+                Toolkit.BrokerageContract,
+            ),
+            JewelryWorkspaceItem(
+                "AML / KYC Organizational Companion",
+                "Structured zero-free-text KYC checklists, scoped encrypted vault references & user-defined review threshold flags",
+                ScienceGlyph.Lens,
+                Toolkit.AmlKycCompanion,
+            ),
+            JewelryWorkspaceItem(
                 "Trade Disclosure & Misnomer Checker",
                 "U.S. FTC 16 CFR Part 23 advisory disclosure review, treatment contradiction detection & misnomer cautions",
                 ScienceGlyph.Treatment,

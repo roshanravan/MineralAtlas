@@ -6481,5 +6481,410 @@
     "observed_issue": null,
     "image": "fancy-interpreter-detail.webp",
     "apk_sha256": "e264b81c8ef20d84832c414cfc21cbbc69e04fd0c1cac85244f314d2cd241ffd"
+  },
+  {
+    "id": "v150-discover-dark",
+    "title": "Discover Workspace (v1.5.0 Build 57, Dark)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "discover.home",
+    "navigation_path": [
+      "Discover",
+      "Discover Workspace (v1.5.0 Build 57, Dark)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-discover-dark.webp"
+  },
+  {
+    "id": "v150-discover-light",
+    "title": "Discover Workspace (v1.5.0 Build 57, Light)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Light",
+    "workspace": "Discover",
+    "feature_id": "discover.home",
+    "navigation_path": [
+      "Discover",
+      "Discover Workspace (v1.5.0 Build 57, Light)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-discover-light.webp"
+  },
+  {
+    "id": "v150-accessibility-130",
+    "title": "Discover Workspace at 1.3x Accessibility Font Scale",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "discover.home",
+    "navigation_path": [
+      "Discover",
+      "Discover Workspace at 1.3x Accessibility Font Scale"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-accessibility-130.webp"
+  },
+  {
+    "id": "v150-search-100",
+    "title": "Universal Tool Finder (100 Registered Features)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "discover.search",
+    "navigation_path": [
+      "Discover",
+      "Universal Tool Finder (100 Registered Features)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../RELEASE_1.5.0.md",
+    "observed_issue": null,
+    "image": "v150-search-100.webp"
+  },
+  {
+    "id": "v150-01-trade-disclosure",
+    "title": "Trade Disclosure & Misnomer Checker (Track 1)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.trade_disclosure",
+    "navigation_path": [
+      "Gemology",
+      "Trade Disclosure & Misnomer Checker (Track 1)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/01_trade_disclosure_checker.md",
+    "observed_issue": null,
+    "image": "v150-01-trade-disclosure.webp"
+  },
+  {
+    "id": "v150-02-appraisal-companion",
+    "title": "Professional Appraisal Companion, Vault & Reviewed Export (Track 2)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Jewelry",
+      "Professional Appraisal Companion, Vault & Reviewed Export (Track 2)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/02_professional_appraisal_companion.md",
+    "observed_issue": null,
+    "image": "v150-02-appraisal-companion.webp"
+  },
+  {
+    "id": "v150-03-advanced-spectroscopy",
+    "title": "Advanced 7-Modality Spectroscopy Companion (Track 3)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.advanced_spectroscopy",
+    "navigation_path": [
+      "Gemology",
+      "Advanced 7-Modality Spectroscopy Companion (Track 3)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/03_advanced_spectroscopy.md",
+    "observed_issue": null,
+    "image": "v150-03-advanced-spectroscopy.webp"
+  },
+  {
+    "id": "v150-04-opal-lab",
+    "title": "Opal Laboratory (Track 4)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.opal_lab",
+    "navigation_path": [
+      "Gemology",
+      "Opal Laboratory (Track 4)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/04_opal_laboratory.md",
+    "observed_issue": null,
+    "image": "v150-04-opal-lab.webp"
+  },
+  {
+    "id": "v150-05-shared-record",
+    "title": "Shared Jewelry Record & Examination Workbench (Track 5)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.examination_workbench",
+    "navigation_path": [
+      "Jewelry",
+      "Shared Jewelry Record & Examination Workbench (Track 5)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/05_shared_jewelry_record_and_calculations.md",
+    "observed_issue": null,
+    "image": "v150-05-shared-record.webp"
+  },
+  {
+    "id": "v150-06-dealer-workbench",
+    "title": "Dealer Inventory, Memo & Consignment Workbench (Track 6)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.dealer_workbench",
+    "navigation_path": [
+      "Jewelry",
+      "Dealer Inventory, Memo & Consignment Workbench (Track 6)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/06_dealer_inventory_memo_consignment.md",
+    "observed_issue": null,
+    "image": "v150-06-dealer-workbench.webp"
+  },
+  {
+    "id": "v150-07-design-taxonomy",
+    "title": "Jewelry Design, Settings & Anatomy Atlas (Track 7)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "atlas.jewelry_styles",
+    "navigation_path": [
+      "Jewelry",
+      "Jewelry Design, Settings & Anatomy Atlas (Track 7)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/07_jewelry_design_and_taxonomy_enhancements.md",
+    "observed_issue": null,
+    "image": "v150-07-design-taxonomy.webp"
+  },
+  {
+    "id": "v150-08-trade-credit",
+    "title": "Trade Credit & Counterparty Exposure (Track 8)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.trade_credit",
+    "navigation_path": [
+      "Jewelry",
+      "Trade Credit & Counterparty Exposure (Track 8)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/08_trade_credit_and_counterparty_risk.md",
+    "observed_issue": null,
+    "image": "v150-08-trade-credit.webp"
+  },
+  {
+    "id": "v150-09-brokerage-contract",
+    "title": "Brokerage & Trade Contract Worksheet (Track 9)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.brokerage_contract",
+    "navigation_path": [
+      "Jewelry",
+      "Brokerage & Trade Contract Worksheet (Track 9)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/09_brokerage_and_trade_contract.md",
+    "observed_issue": null,
+    "image": "v150-09-brokerage-contract.webp"
+  },
+  {
+    "id": "v150-10-aml-kyc",
+    "title": "AML / KYC Organizational Companion (Track 10)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.aml_kyc_companion",
+    "navigation_path": [
+      "Jewelry",
+      "AML / KYC Organizational Companion (Track 10)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/10_aml_kyc_companion.md",
+    "observed_issue": null,
+    "image": "v150-10-aml-kyc.webp"
+  },
+  {
+    "id": "v150-11-multilab-comparator",
+    "title": "Multi-Lab Report Comparator (Track 11)",
+    "version": "1.5.0",
+    "build": 57,
+    "edition": "Full",
+    "commit": "v1.5.0-candidate-build57",
+    "configuration": "Pixel 6 profile · Android API 36 x86_64 · 420 dpi · Airplane Mode Offline",
+    "resolution": "1080×2400",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.multi_lab_comparator",
+    "navigation_path": [
+      "Gemology",
+      "Multi-Lab Report Comparator (Track 11)"
+    ],
+    "inputs": [
+      "Synthetic demonstration data"
+    ],
+    "outputs": [
+      "Verified live on Android API 36 with zero fatal crashes"
+    ],
+    "captured": "2026-12-20T18:55:00Z",
+    "documentation": "../tutorials/11_multi_lab_report_comparator.md",
+    "observed_issue": null,
+    "image": "v150-11-multilab-comparator.webp"
   }
 ]

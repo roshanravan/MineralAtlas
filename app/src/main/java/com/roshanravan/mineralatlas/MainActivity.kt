@@ -995,6 +995,10 @@ private fun ToolRouteContent(
         Toolkit.OpalLab -> OpalLabScreen(onOpenTool = onOpenTool)
         Toolkit.TradeDisclosure -> TradeDisclosureScreen(initialQuery = value)
         Toolkit.DealerWorkbench -> DealerWorkbenchScreen()
+        Toolkit.TradeCredit -> TradeCreditScreen()
+        Toolkit.BrokerageContract -> BrokerageContractScreen()
+        Toolkit.AmlKycCompanion -> AmlKycCompanionScreen()
+        Toolkit.MultiLabComparator -> MultiLabComparatorScreen()
         Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
             initialQuery = value,
             homePinnedIds = normalizeFeatureIds(preferences.homePinnedFeatureIds).toSet(),

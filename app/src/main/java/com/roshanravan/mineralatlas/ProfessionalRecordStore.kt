@@ -181,8 +181,9 @@ internal data class HistoryEventRecord(
 
 internal object ProfessionalRecordStore {
     private const val DB_NAME = "mineralatlas_professional.db"
-    private const val DB_VERSION = 1
+    private const val DB_VERSION = 2
     private const val SCHEMA_ASSET = "professional/schema_v1.sql"
+    private const val SCHEMA_V2_UPGRADE_ASSET = "professional/schema_v2_upgrade.sql"
     private const val LEGACY_PREFS = "mineralatlas_exam_workbench"
     private const val LEGACY_KEY = "dossiers_v1_json"
     private const val MEDIA_DIR = "workbench_media"
@@ -207,15 +208,12 @@ internal object ProfessionalRecordStore {
         }
 
         override fun onCreate(db: SQLiteDatabase) {
-            val sqlText = appContext.assets.open(SCHEMA_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val statements = sqlText.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }
+            val sqlV1 = appContext.assets.open(SCHEMA_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val sqlV2 = appContext.assets.open(SCHEMA_V2_UPGRADE_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
             db.beginTransaction()
             try {
-                statements.forEach { db.execSQL(it) }
-                db.execSQL(
-                    "INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', ?)",
-                    arrayOf(DB_VERSION.toString()),
-                )
+                sqlV1.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
+                sqlV2.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -223,9 +221,20 @@ internal object ProfessionalRecordStore {
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            // Schema v1 baseline; future v2 (Cycle II) will use additive migrations only.
+            if (oldVersion < 2 && newVersion >= 2) {
+                val sqlV2 = appContext.assets.open(SCHEMA_V2_UPGRADE_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                db.beginTransaction()
+                try {
+                    sqlV2.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
+                    db.setTransactionSuccessful()
+                } finally {
+                    db.endTransaction()
+                }
+            }
         }
     }
+
+    internal fun openWritableDb(context: Context): SQLiteDatabase = db(context)
 
     private fun db(context: Context): SQLiteDatabase {
         val h = helperInstance ?: synchronized(lock) {

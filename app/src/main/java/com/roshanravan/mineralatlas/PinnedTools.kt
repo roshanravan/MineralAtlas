@@ -122,7 +122,8 @@ internal fun workspaceLabelForFeature(feature: RegisteredFeature): String = when
         feature.id.startsWith("ref.birthstones") ||
         feature.id.startsWith("tool.birthstone") ||
         feature.id.startsWith("tool.anniversary") ||
-        feature.id.startsWith("tool.jewelry_gift") -> "Jewelry"
+        feature.id.startsWith("tool.jewelry_gift") ||
+        feature.id in setOf("lab.dealer_workbench", "lab.trade_credit", "lab.brokerage_contract", "lab.aml_kyc_companion") -> "Jewelry"
     feature.id in setOf("ref.mineralogy", "ref.mohs", "ref.periodic_table", "ref.crystals", "ref.dictionary", "ref.optics", "calc.compare_minerals") -> "Mineralogy"
     feature.id.startsWith("maps.") || feature.id.startsWith("pub.") || feature.id.startsWith("beta.") || feature.id == "help.center" || feature.id == "tool.testing_assistant" -> "Discover"
     feature.category == FeatureCategory.CALCULATOR -> "Tools"

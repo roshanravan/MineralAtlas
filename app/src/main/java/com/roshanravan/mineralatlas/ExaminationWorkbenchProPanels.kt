@@ -1,5 +1,7 @@
 package com.roshanravan.mineralatlas
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -315,18 +317,38 @@ internal fun ExaminationProWorkstationPanel(
                     singleLine = true,
                     label = { Text("Backup Passphrase (min 8 characters)") },
                 )
-                OutlinedButton(
-                    onClick = {
+                val restoreEncryptedLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                    if (uri != null) {
                         feedback = runCatching {
-                            val file = ExaminationWorkbenchExporter.exportProtectedEncryptedBackup(context, allDossiers, backupPassphrase.toCharArray())
-                            ExaminationWorkbenchExporter.shareFile(context, file, "application/json", "MineralAtlas Protected Full Backup")
+                            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                                ?: error("Unable to read selected backup file")
+                            val restored = ReviewedExportEngine.decryptProtectedBackupJson(raw, backupPassphrase.toCharArray())
+                            restored.forEach { ProfessionalRecordStore.saveDossier(context, it) }
                             backupPassphrase = ""
-                            "Exported AES-256-GCM encrypted backup (${allDossiers.size} record(s))."
-                        }.getOrElse { "Encrypted backup failed: ${it.message}" }
-                    },
-                    enabled = backupPassphrase.length >= 8,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) { NoWrapLabel("Export Encrypted Full Backup") }
+                            refreshKey++
+                            "Restored ${restored.size} record(s) from AES-256-GCM encrypted backup."
+                        }.getOrElse { "Encrypted restore failed (verify passphrase & file): ${it.message}" }
+                    }
+                }
+                ResponsiveActionRow {
+                    OutlinedButton(
+                        onClick = {
+                            feedback = runCatching {
+                                val file = ExaminationWorkbenchExporter.exportProtectedEncryptedBackup(context, allDossiers, backupPassphrase.toCharArray())
+                                ExaminationWorkbenchExporter.shareFile(context, file, "application/json", "MineralAtlas Protected Full Backup")
+                                backupPassphrase = ""
+                                "Exported AES-256-GCM encrypted backup (${allDossiers.size} record(s))."
+                            }.getOrElse { "Encrypted backup failed: ${it.message}" }
+                        },
+                        enabled = backupPassphrase.length >= 8,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Export Encrypted Full Backup") }
+                    OutlinedButton(
+                        onClick = { restoreEncryptedLauncher.launch(arrayOf("application/json", "application/octet-stream", "*/*")) },
+                        enabled = backupPassphrase.length >= 8,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Restore Encrypted Backup") }
+                }
             }
         }
     }
