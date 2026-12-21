@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.DualIlluminantColorChangePanel
+import com.roshanravan.mineralatlas.visualizer.PolarizedPleochroismDialPanel
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -224,6 +226,12 @@ internal fun OriginsPhenomenaScreen(
                             modifier = Modifier.fillMaxWidth(),
                             label = { Text("Search Asterism, Chatoyancy, Color Change, Play-of-Color, Adularescence...") },
                         )
+                    }
+                    if (phQuery.isBlank() || phQuery.contains("color", true) || phQuery.contains("alexandrite", true) || phQuery.contains("change", true)) {
+                        item { DualIlluminantColorChangePanel() }
+                    }
+                    if (phQuery.isBlank() || phQuery.contains("pleochro", true) || phQuery.contains("dichro", true) || phQuery.contains("tanzanite", true)) {
+                        item { PolarizedPleochroismDialPanel() }
                     }
                     items(filtered, key = { it.id }) { ph ->
                         ElevatedCard(Modifier.fillMaxWidth()) {

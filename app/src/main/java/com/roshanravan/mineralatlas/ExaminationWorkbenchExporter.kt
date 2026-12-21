@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import androidx.core.content.FileProvider
+import com.roshanravan.mineralatlas.color.GemColorSqliteStore
 import java.io.File
 import java.io.FileOutputStream
 
@@ -54,8 +55,9 @@ internal object ExaminationWorkbenchExporter {
 
     fun exportProtectedEncryptedBackup(context: Context, dossiers: List<ExaminationDossier>, passphrase: CharArray): File {
         cleanupTemporaryExports(context)
+        val v3Json = runCatching { GemColorSqliteStore.exportV3BackupSnapshotJson(context) }.getOrNull()
         val file = File(exportDir(context), "mineralatlas_protected_backup_${System.currentTimeMillis()}.maenc.json")
-        file.writeText(ReviewedExportEngine.createProtectedEncryptedBackupJson(dossiers, passphrase), Charsets.UTF_8)
+        file.writeText(ReviewedExportEngine.createProtectedEncryptedBackupJson(dossiers, passphrase, v3Json), Charsets.UTF_8)
         return file
     }
 

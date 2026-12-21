@@ -16,6 +16,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.color.GemColorEngine
+import com.roshanravan.mineralatlas.color.SpectralSample
+import com.roshanravan.mineralatlas.visualizer.DualIlluminantColorChangePanel
+import com.roshanravan.mineralatlas.visualizer.GemColorFeatureGateConfig
+import com.roshanravan.mineralatlas.visualizer.PolarizedPleochroismDialPanel
 import java.time.Instant
 import java.util.Locale
 
@@ -198,6 +203,39 @@ internal fun AdvancedSpectroscopyPanel() {
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
+                                if (selectedModality == SpectroscopyModality.UV_VIS_NIR && parsed.points.isNotEmpty()) {
+                                    val specSamples = remember(parsed.points) {
+                                        parsed.points.map { SpectralSample(it.x, it.y) }
+                                    }
+                                    val valError = remember(specSamples) {
+                                        runCatching { GemColorEngine.validateSpectrumInput(specSamples) }.exceptionOrNull()?.message
+                                    }
+                                    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Text("CIE 1931 2° Spectral Color-Change Pre-Flight (WP-06)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                            if (valError == null) {
+                                                Text(
+                                                    "Transmittance input passed all 8 CIE spectral validation rules (400–700 nm, T ∈ [0,1], gap ≤ 20 nm).",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                )
+                                            } else {
+                                                Text(
+                                                    "Spectral transmittance pre-flight note: $valError",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.error,
+                                                )
+                                            }
+                                            if (!GemColorFeatureGateConfig.CIE_CC_BY_SA_DATASET_CLEARED) {
+                                                Text(
+                                                    "Dataset Gate VAL-02 Active: Bundled CIE 1931 2° CMF & D65/D55 CSV integration is intentionally disabled pending CC BY-SA 4.0 redistribution clearance. Analytical Planckian Illuminant A physics and educational optical simulators remain available below.",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                                 if (parsed.points.isNotEmpty()) {
                                     Button(
                                         onClick = { showAttachDialog = true },
@@ -209,6 +247,8 @@ internal fun AdvancedSpectroscopyPanel() {
                         }
                     }
                 }
+                item { DualIlluminantColorChangePanel() }
+                item { PolarizedPleochroismDialPanel() }
             }
 
             1 -> {

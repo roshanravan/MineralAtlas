@@ -2,9 +2,9 @@
 
 ![MineralAtlas. Mineralogy, Gemology and Jewelry Science. Build 45 Release Candidate.](docs/illustrated/videos/hero.webp)
 
-**Android 8+ · Free · Offline-first · Official Release v1.5.0 (Build 57 — Full Edition)**
+**Android 8+ · Free · Offline-first · v1.7.0 (Build 58 — Full Edition, GemColor Science Integration)**
 
-[Download v1.5.0 Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/tag/v1.5.0) · [v1.5.0 Release Notes](docs/RELEASE_1.5.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.github.io/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download Latest Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases) · [v1.7.0 Release Notes](docs/RELEASE_1.7.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.github.io/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -23,7 +23,9 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 | **Gemology** | **Jewelry** | **Tools** |
 | [Gemstone, diamond, opal, spectroscopy & multi-lab tools](docs/FEATURE_CATALOG.md) | [Fabrication, inventory, credit, brokerage & KYC tools](docs/illustrated/JEWELRY_CALCULATORS.md) | [Bench tools and scientific formulas](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md) |
 
-## Complete 11-Track Professional Suite (`v1.5.0` Full Edition)
+## Consolidated GemColor Science & 11-Track Professional Suite (`v1.7.0` Full Edition)
+
+> **New in `v1.7.0` (Build 58):** Shared pure-Kotlin `GemColorEngine` (CIE 15:2018 XYZ/CIELAB/CIEDE2000, W3C OKLab/OKLCH, Display P3, ASTM D1535 `N1–N9` neutral grays), watertight 7-cut `303`-facet `ProceduralGemFacetCanvas` (`ColorLab`, `CutLibrary`, `ColoredStoneClarity`), upgraded 31-hue / Tone `0–10` / Saturation `1–6` `ColorLab`, `FancyDiamondLab` perceptual $\Delta E_{00}$ telemetry, `OpalLab` & `PearlLab` Munsell `N6` visual upgrades, additive SQLite `v2 → v3` (`51` DDL tables, `75` triggers, `4` indexes), `ExaminationWorkbench` Structured Color & Cut-Optics Sheet + C04/C06 reviewed exports & encrypted v3 backup, embedded Color-Change (`D65`/`D55 → CIE A`) & Malus Pleochroism simulators, and `DealerWorkbench` user-private colored-stone valuation ledger. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
 
 | Track | Module | Guide & Worked Example |
 | :--- | :--- | :--- |

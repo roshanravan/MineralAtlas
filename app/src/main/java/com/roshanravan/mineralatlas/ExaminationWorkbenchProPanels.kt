@@ -10,6 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.color.*
+import com.roshanravan.mineralatlas.visualizer.ColorVisualizerEngine
+import com.roshanravan.mineralatlas.visualizer.CutShapePreset
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.ProceduralGemFacetCanvas
 import java.time.Instant
 
 /**
@@ -36,7 +41,24 @@ internal fun ExaminationProWorkstationPanel(
     val specRecs = remember(dossier.id, refreshKey) { ProfessionalRecordStore.listSpectrumRecords(context, dossier.id) }
     val assignments = remember(refreshKey) { ProfessionalRecordStore.listAppraisalAssignments(context) }
     val valuations = remember(dossier.id, refreshKey) { ProfessionalRecordStore.listValuationsForItem(context, dossier.id) }
+    val colorAssessments = remember(dossier.id, refreshKey) {
+        runCatching { GemColorSqliteStore.listColorAssessments(context, dossier.id) }.getOrDefault(emptyList())
+    }
     val disclosureResult = remember(dossier) { TradeDisclosureEngine.evaluateDossier(dossier) }
+
+    // Structured Color & Cut-Optics Sheet (WP-05, schema v3)
+    var showColorSheet by rememberSaveable(dossier.id) { mutableStateOf(false) }
+    var cgHueId by rememberSaveable(dossier.id) { mutableIntStateOf(15) }
+    var cgTone by rememberSaveable(dossier.id) { mutableIntStateOf(5) }
+    var cgSat by rememberSaveable(dossier.id) { mutableIntStateOf(5) }
+    var cgIlluminant by rememberSaveable(dossier.id) { mutableStateOf("D65") }
+    var cgBasis by rememberSaveable(dossier.id) { mutableStateOf("observed") }
+    var cgTier by rememberSaveable(dossier.id) { mutableStateOf("visual_controlled") }
+    var cgDistribution by rememberSaveable(dossier.id) { mutableStateOf("even") }
+    var cgPleochroism by rememberSaveable(dossier.id) { mutableStateOf("none") }
+    var cgColorChange by rememberSaveable(dossier.id) { mutableStateOf("none") }
+    var cgWindowPct by rememberSaveable(dossier.id) { mutableIntStateOf(0) }
+    var cgExtinctionPct by rememberSaveable(dossier.id) { mutableIntStateOf(15) }
 
     // Appraisal Companion fields (Track D — strictly human-entered value opinion!)
     var appClient by rememberSaveable(dossier.id) { mutableStateOf(dossier.clientOrLotRef) }
@@ -73,13 +95,35 @@ internal fun ExaminationProWorkstationPanel(
         if (reviewedCondText.isNotBlank()) put(ProfessionalValidation.ExportField.CONDITION, reviewedCondText)
         if (reviewedDisclText.isNotBlank()) put(ProfessionalValidation.ExportField.DISCLOSURES, reviewedDisclText)
     }
-    val previewExport = remember(dossier, exportProfile, reviewedMap, assignments, valuations, disclosureResult) {
+    val latestColorSummary = remember(colorAssessments) {
+        val latest = colorAssessments.firstOrNull() ?: return@remember "" to ""
+        val prim = latest.observations.firstOrNull { it.role == "primary_faceup" }
+        val hLabel = if (prim?.hueSector31 != null && prim.toneLevel != null && prim.saturationLevel != null) {
+            runCatching {
+                GemNomenclatureValidator.formatColoredStoneNotation(prim.hueSector31, prim.toneLevel, prim.saturationLevel)
+            }.getOrDefault(prim.hueLabel ?: "Structured Color")
+        } else prim?.hueLabel ?: latest.materialMode
+        val optics = listOfNotNull(
+            latest.lightReturnPct?.let { "Return ~$it%" },
+            latest.windowingPct?.let { "Window $it%" },
+            latest.extinctionPct?.let { "Extinction $it%" },
+        ).joinToString(" / ")
+        val summary = buildString {
+            append("$hLabel · Illuminant: ${latest.viewingIlluminant} (${latest.surroundMunsell})")
+            if (optics.isNotBlank()) append(" · $optics")
+        }
+        val basis = "${latest.basis} / ${latest.confidenceTier} (${latest.measurementMethod})"
+        summary to basis
+    }
+    val previewExport = remember(dossier, exportProfile, reviewedMap, assignments, valuations, disclosureResult, latestColorSummary) {
         ReviewedExportEngine.buildExport(
             dossier = dossier,
             selection = ReviewedExportSelection(profile = exportProfile, reviewedFreeText = reviewedMap),
             assignment = assignments.firstOrNull(),
             valuation = valuations.firstOrNull(),
             disclosureFindingsSummary = disclosureResult.findings.joinToString("\n") { "[${it.ruleId}] ${it.message}" },
+            structuredColorSummary = latestColorSummary.first,
+            structuredColorBasis = latestColorSummary.second,
         )
     }
 
@@ -247,6 +291,143 @@ internal fun ExaminationProWorkstationPanel(
             }
         }
 
+        // 4b. Structured Color & Cut-Optics Grading Sheet (WP-05, SQLite schema v3)
+        OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Structured Color & Cut-Optics Sheet (v3)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    TextButton(onClick = { showColorSheet = !showColorSheet }) {
+                        Text(if (showColorSheet) "Collapse" else "Record / Edit (${colorAssessments.size})")
+                    }
+                }
+                Text(
+                    "Persists standardized 31-hue / Tone 0–10 / Saturation 1–6 coordinates, viewing illuminant, pleochroism, color change, and visual cut-optics estimates alongside free-text colorNote (USER_OBSERVATION — not a laboratory certificate).",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (colorAssessments.isNotEmpty()) {
+                    Text("Saved Color Assessments (${colorAssessments.size}):", style = MaterialTheme.typography.labelMedium)
+                    colorAssessments.take(3).forEach { ca ->
+                        val p = ca.observations.firstOrNull { it.role == "primary_faceup" }
+                        Text(
+                            "• ${p?.hueLabel ?: ca.materialMode} · ${ca.viewingIlluminant} (${ca.surroundMunsell}) · Return ${ca.lightReturnPct ?: 0}% / Win ${ca.windowingPct ?: 0}% / Ext ${ca.extinctionPct ?: 0}% [${ca.basis}/${ca.confidenceTier}]",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+                if (showColorSheet) {
+                    val cgLch = remember(cgHueId, cgTone, cgSat) { ColorVisualizerEngine.educationalHtsToOkLch(cgHueId, cgTone, cgSat) }
+                    val cgXyz = remember(cgLch) { GemColorEngine.okLchToXyzD65(cgLch) }
+                    val cgLab = remember(cgXyz) { GemColorEngine.xyzToLab(cgXyz) }
+                    val cgRgb = remember(cgXyz) { GemColorEngine.xyzD65ToDisplayRgb(cgXyz) }
+                    val cgRender = remember(cgLch, cgWindowPct, cgExtinctionPct) {
+                        ColorVisualizerEngine.renderFacetCut(cgLch, CutShapePreset.OVAL, 1.77, cgWindowPct, cgExtinctionPct)
+                    }
+                    ProceduralGemFacetCanvas(
+                        renderResult = cgRender,
+                        description = "Structured grading sheet perceptual color preview on Munsell N6",
+                        surround = MunsellSurroundOption.MUNSELL_N6,
+                        modifier = Modifier.fillMaxWidth().height(124.dp),
+                    )
+                    ToolChoice(
+                        label = "31-Hue Sector",
+                        options = GemNomenclatureValidator.COLORED_STONE_HUES_31.map { it.id },
+                        selected = cgHueId,
+                        display = { id ->
+                            val h = GemNomenclatureValidator.COLORED_STONE_HUES_31.first { it.id == id }
+                            "${h.abbr} — ${h.name}"
+                        },
+                        change = { cgHueId = it },
+                    )
+                    ResponsiveChipFlow {
+                        ToolChoice("Tone (0–10)", (0..10).toList(), cgTone, { "$it · ${GemNomenclatureValidator.TONE_LABELS[it]}" }) { cgTone = it }
+                        ToolChoice("Saturation (1–6)", (1..6).toList(), cgSat, { "$it" }) { cgSat = it }
+                        ToolChoice("Illuminant", listOf("D65", "D55", "C", "A", "LED_UNKNOWN", "MIXED", "UNKNOWN"), cgIlluminant, { it }) { cgIlluminant = it }
+                    }
+                    ResponsiveChipFlow {
+                        ToolChoice("Basis", listOf("observed", "measured", "estimated", "reported", "opinion", "unknown"), cgBasis, { it }) { cgBasis = it }
+                        ToolChoice("Confidence Tier", listOf("visual_controlled", "visual_casual", "tier_a_spectroscopic", "tier_b_calibrated", "tier_c_experimental"), cgTier, { it }) { cgTier = it }
+                        ToolChoice("Distribution", listOf("even", "moderately_even", "uneven", "zoned", "parti_colored", "unknown"), cgDistribution, { it }) { cgDistribution = it }
+                        ToolChoice("Pleochroism", listOf("none", "dichroic", "trichroic", "unknown"), cgPleochroism, { it }) { cgPleochroism = it }
+                        ToolChoice("Color Change", listOf("none", "weak_shift", "moderate", "strong", "dramatic", "unknown"), cgColorChange, { it }) { cgColorChange = it }
+                    }
+                    Text("Visual Cut Optics: Return ~${(100 - cgWindowPct - cgExtinctionPct).coerceIn(0, 100)}% · Window $cgWindowPct% · Extinction $cgExtinctionPct%", style = MaterialTheme.typography.labelMedium)
+                    Slider(
+                        value = cgWindowPct.toFloat(),
+                        onValueChange = { next ->
+                            cgWindowPct = next.toInt().coerceIn(0, 80)
+                            if (cgWindowPct + cgExtinctionPct > 100) cgExtinctionPct = (100 - cgWindowPct).coerceIn(0, 80)
+                        },
+                        valueRange = 0f..80f,
+                    )
+                    Slider(
+                        value = cgExtinctionPct.toFloat(),
+                        onValueChange = { next ->
+                            cgExtinctionPct = next.toInt().coerceIn(0, 80)
+                            if (cgWindowPct + cgExtinctionPct > 100) cgWindowPct = (100 - cgExtinctionPct).coerceIn(0, 80)
+                        },
+                        valueRange = 0f..80f,
+                    )
+                    Button(
+                        onClick = {
+                            feedback = runCatching {
+                                val now = Instant.now().toString()
+                                val aid = "cga_${System.currentTimeMillis()}"
+                                val notation = GemNomenclatureValidator.formatColoredStoneNotation(cgHueId, cgTone, cgSat)
+                                val retPct = (100 - cgWindowPct - cgExtinctionPct).coerceIn(0, 100)
+                                GemColorSqliteStore.saveColorAssessment(
+                                    context,
+                                    PersistedColorGradingAssessment(
+                                        id = aid,
+                                        itemId = dossier.id,
+                                        componentId = dossier.gemstones.firstOrNull()?.id,
+                                        materialMode = "colored_stone",
+                                        basis = cgBasis,
+                                        confidenceTier = cgTier,
+                                        measurementMethod = "visual_graded",
+                                        viewingIlluminant = cgIlluminant,
+                                        surroundMunsell = "N6",
+                                        colorDistribution = cgDistribution,
+                                        pleochroismType = cgPleochroism,
+                                        colorChangeStrength = cgColorChange,
+                                        lightReturnPct = retPct,
+                                        windowingPct = cgWindowPct,
+                                        extinctionPct = cgExtinctionPct,
+                                        cutOpticsBasis = "visual_estimate",
+                                        createdAt = now,
+                                        updatedAt = now,
+                                        observations = listOf(
+                                            PersistedColorObservation(
+                                                id = "cgo_${System.currentTimeMillis()}",
+                                                assessmentId = aid,
+                                                role = "primary_faceup",
+                                                illuminantCode = if (cgIlluminant in setOf("D65", "D55", "C", "A")) cgIlluminant else "UNKNOWN",
+                                                hueSector31 = cgHueId,
+                                                hueLabel = notation,
+                                                toneLevel = cgTone,
+                                                saturationLevel = cgSat,
+                                                cieLabL = cgLab.l,
+                                                cieLabA = cgLab.a,
+                                                cieLabB = cgLab.b,
+                                                okLchL = cgLch.l,
+                                                okLchC = cgLch.c,
+                                                okLchH = cgLch.hDeg,
+                                                srgbHexMapped = cgRgb.toHex(),
+                                                isInSrgbGamut = cgRgb.isInSrgbGamut,
+                                            ),
+                                        ),
+                                    ),
+                                )
+                                refreshKey++
+                                showColorSheet = false
+                                "Saved structured color grading ($notation) to SQLite v3."
+                            }.getOrElse { "Color grading save failed: ${it.message}" }
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { NoWrapLabel("Save Structured Color Assessment") }
+                }
+            }
+        }
+
         // 5. Confidential Encrypted Vault Note (AndroidKeyStore AES-256-GCM)
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -322,11 +503,12 @@ internal fun ExaminationProWorkstationPanel(
                         feedback = runCatching {
                             val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
                                 ?: error("Unable to read selected backup file")
-                            val restored = ReviewedExportEngine.decryptProtectedBackupJson(raw, backupPassphrase.toCharArray())
+                            val (restored, v3Json) = ReviewedExportEngine.decryptProtectedBackupWithV3(raw, backupPassphrase.toCharArray())
                             restored.forEach { ProfessionalRecordStore.saveDossier(context, it) }
+                            val v3Count = v3Json?.let { GemColorSqliteStore.restoreV3BackupSnapshotJson(context, it) } ?: 0
                             backupPassphrase = ""
                             refreshKey++
-                            "Restored ${restored.size} record(s) from AES-256-GCM encrypted backup."
+                            "Restored ${restored.size} dossier(s)" + (if (v3Count > 0) " and $v3Count v3 color/valuation record(s)" else "") + " from AES-256-GCM encrypted backup."
                         }.getOrElse { "Encrypted restore failed (verify passphrase & file): ${it.message}" }
                     }
                 }

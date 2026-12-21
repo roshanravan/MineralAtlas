@@ -1,5 +1,8 @@
 package com.roshanravan.mineralatlas
 
+import com.roshanravan.mineralatlas.color.GemColorEngine
+import kotlin.math.roundToInt
+
 /**
  * Pure Kotlin (zero Android dependencies) Opal Classification, Play-of-Color,
  * Hydrophane & Stability Laboratory Engine (Production020 Track A).
@@ -189,17 +192,23 @@ internal object OpalLabEngine {
         )
     }
 
-    /** Neutral grayscale RGB preview hex for N1–N9 (explicitly uncalibrated display approximation). */
-    fun neutralToneHex(tone: String): Long = when (tone) {
-        "N1" -> 0xFF121212
-        "N2" -> 0xFF262626
-        "N3" -> 0xFF3E3E3E
-        "N4" -> 0xFF565656
-        "N5" -> 0xFF727272
-        "N6" -> 0xFF8E8E8E
-        "N7" -> 0xFFACACAC
-        "N8" -> 0xFFCCCCCC
-        "N9" -> 0xFFEBEBEB
-        else -> 0xFF9E9E9E
+    /**
+     * ASTM D1535-08 perceptual neutral grayscale sRGB preview hex for Munsell N1–N9
+     * computed via [GemColorEngine.munsellNeutralGray] (illustrative display guide only —
+     * never a calibrated physical master chart; CONF-OP-002).
+     */
+    fun neutralToneHex(tone: String): Long {
+        val munsellValue = tone.removePrefix("N").toDoubleOrNull()?.takeIf { it in 1.0..9.0 } ?: 6.0
+        val rgb = GemColorEngine.munsellNeutralGray(munsellValue)
+        val r = (rgb.r * 255.0).roundToInt().coerceIn(0, 255).toLong()
+        val g = (rgb.g * 255.0).roundToInt().coerceIn(0, 255).toLong()
+        val b = (rgb.b * 255.0).roundToInt().coerceIn(0, 255).toLong()
+        return (0xFFL shl 24) or (r shl 16) or (g shl 8) or b
+    }
+
+    /** Normalized ASTM D1535-08 relative luminance Y ∈ [0, 1] for N1–N9. */
+    fun neutralToneLuminanceY(tone: String): Double? {
+        val v = tone.removePrefix("N").toDoubleOrNull()?.takeIf { it in 1.0..9.0 } ?: return null
+        return GemColorEngine.munsellValueToY(v)
     }
 }

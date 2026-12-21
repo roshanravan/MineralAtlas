@@ -88,6 +88,49 @@ private val KNOWN_SOURCE_MAP: List<KnownSourceSpec> = listOf(
         Regex("""Diamond Shapes Collection""", RegexOption.IGNORE_CASE),
         title = "Diamond Shapes Reference Collection",
     ),
+    KnownSourceSpec(
+        Regex("""CIE\s*15(?::2018)?|CIE\s*1931""", RegexOption.IGNORE_CASE),
+        title = "CIE 15:2018 Colorimetry (4th Edition)",
+        author = "International Commission on Illumination (CIE)",
+        year = "2018",
+    ),
+    KnownSourceSpec(
+        Regex("""Sharma.*2005|CIEDE2000""", RegexOption.IGNORE_CASE),
+        title = "The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations",
+        author = "G. Sharma, W. Wu & E. N. Dalal",
+        publisher = "Color Research & Application 30(1), 21–30",
+        year = "2005",
+    ),
+    KnownSourceSpec(
+        Regex("""W3C CSS Color.*4|Ottosson.*OKLab|OKLab/OKLCH""", RegexOption.IGNORE_CASE),
+        title = "W3C CSS Color Module Level 4 / OKLab Perceptual Color Space",
+        author = "B. Ottosson & W3C CSS Working Group",
+        year = "2020–2024",
+    ),
+    KnownSourceSpec(
+        Regex("""ASTM\s*D1535|Newhall.*1943|Munsell\s+Renotation""", RegexOption.IGNORE_CASE),
+        title = "Final Report of the O.S.A. Subcommittee on the Spacing of the Munsell Colors / ASTM D1535-08",
+        author = "S. M. Newhall, D. Nickerson & D. B. Judd / ASTM International",
+        year = "1943 / 2008",
+    ),
+    KnownSourceSpec(
+        Regex("""Lam\s*1985|Bradford\s+CAT""", RegexOption.IGNORE_CASE),
+        title = "Metamerism and Colour Constancy (Bradford Chromatic Adaptation Transform / ICC v4)",
+        author = "K. M. Lam",
+        year = "1985",
+    ),
+    KnownSourceSpec(
+        Regex("""IEC\s*61966-2-1""", RegexOption.IGNORE_CASE),
+        title = "IEC 61966-2-1:1999 Default RGB Colour Space — sRGB",
+        author = "International Electrotechnical Commission",
+        year = "1999",
+    ),
+    KnownSourceSpec(
+        Regex("""Liu\s+et\s+al\.\s*1994|Sun\s+et\s+al\.\s*2017""", RegexOption.IGNORE_CASE),
+        title = "Quantitative Color-Change & Cross-Illuminant Appearance Evaluation in Gemstones",
+        author = "Y. Liu et al. (1994) / Z. Sun et al. (2017, Gems & Gemology)",
+        year = "1994 / 2017",
+    ),
 )
 
 /**

@@ -20,6 +20,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.ColorVisualizerEngine
+import com.roshanravan.mineralatlas.visualizer.CutShapePreset
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.ProceduralGemFacetCanvas
+import java.util.Locale
 import kotlin.math.min
 import kotlin.math.sqrt
 
@@ -265,82 +270,54 @@ private fun CuttingQualityTabContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
+            var previewCutCode by rememberSaveable { mutableStateOf(CutShapePreset.OVAL.code) }
+            var previewHueId by rememberSaveable { mutableIntStateOf(25) } // Violetish Blue sapphire default
+            val previewCut = remember(previewCutCode) {
+                CutShapePreset.entries.firstOrNull { it.code == previewCutCode } ?: CutShapePreset.OVAL
+            }
+            val facetRender = remember(previewHueId, previewCut, windowingPct, extinctionPct) {
+                ColorVisualizerEngine.renderFacetCut(
+                    bodyOkLch = ColorVisualizerEngine.educationalHtsToOkLch(previewHueId, tone = 5, saturation = 5),
+                    shape = previewCut,
+                    refractiveIndex = 1.77,
+                    windowingPct = windowingPct,
+                    extinctionPct = extinctionPct,
+                    surroundMunsellValue = 6.0,
+                )
+            }
             ElevatedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Face-Up Optical Return Preview", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Face-Up Optical Return Preview (Perceptual OKLCH)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Illustrative simulation of active brilliance (${assessment.brillianceEstimatePct}%), central see-through windowing ($windowingPct%), and dark extinction ($extinctionPct%).",
+                        "Educational simulation on Munsell N6 neutral surround: active brilliance (~${assessment.brillianceEstimatePct}%), table windowing ($windowingPct%), and dark pavilion extinction ($extinctionPct%). Critical angle θc ≈ ${String.format(Locale.US, "%.1f°", facetRender.opticalPhysics.criticalAngleDeg)} (RI 1.77).",
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    val jewelBright = Color(0xFF1A6FA8)
-                    val extinctionDark = Color(0xFF10141A)
-                    val windowPale = Color(0xFFD8E6F2)
-                    val strokeColor = MaterialTheme.colorScheme.outline
-                    Canvas(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(175.dp)
-                            .semantics {
-                                contentDescription = "Colored stone face-up optical return diagram showing ${assessment.brillianceEstimatePct} percent brilliance, $windowingPct percent windowing, and $extinctionPct percent extinction."
-                            }
-                    ) {
-                        val cx = size.width / 2f
-                        val cy = size.height / 2f
-                        val rx = min(size.width * 0.34f, size.height * 0.44f)
-                        val ry = rx * 0.78f
-                        val ovalTopLeft = Offset(cx - rx, cy - ry)
-                        val ovalSize = Size(rx * 2f, ry * 2f)
-
-                        drawOval(color = jewelBright, topLeft = ovalTopLeft, size = ovalSize)
-
-                        if (extinctionPct > 0) {
-                            val sweep = (extinctionPct / 100f) * 360f
-                            val halfSweep = sweep / 2f
-                            drawArc(
-                                color = extinctionDark.copy(alpha = 0.88f),
-                                startAngle = -halfSweep / 2f,
-                                sweepAngle = halfSweep,
-                                useCenter = true,
-                                topLeft = ovalTopLeft,
-                                size = ovalSize,
-                            )
-                            drawArc(
-                                color = extinctionDark.copy(alpha = 0.88f),
-                                startAngle = 180f - halfSweep / 2f,
-                                sweepAngle = halfSweep,
-                                useCenter = true,
-                                topLeft = ovalTopLeft,
-                                size = ovalSize,
+                    ProceduralGemFacetCanvas(
+                        renderResult = facetRender,
+                        description = "Colored stone face-up optical return procedural preview showing ${assessment.brillianceEstimatePct} percent brilliance, $windowingPct percent windowing, and $extinctionPct percent extinction in ${previewCut.label} cut.",
+                        surround = MunsellSurroundOption.MUNSELL_N6,
+                        modifier = Modifier.fillMaxWidth().height(186.dp),
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(CutShapePreset.OVAL, CutShapePreset.ROUND_BRILLIANT, CutShapePreset.CUSHION, CutShapePreset.EMERALD_STEP, CutShapePreset.PEAR).forEach { shape ->
+                            FilterChip(
+                                selected = previewCut == shape,
+                                onClick = { previewCutCode = shape.code },
+                                label = { Text(shape.label, style = MaterialTheme.typography.labelSmall) },
                             )
                         }
-
-                        if (windowingPct > 0) {
-                            val scale = sqrt(windowingPct / 100f).coerceIn(0.12f, 0.88f)
-                            val wrx = rx * scale
-                            val wry = ry * scale
-                            drawOval(
-                                color = windowPale.copy(alpha = 0.86f),
-                                topLeft = Offset(cx - wrx, cy - wry),
-                                size = Size(wrx * 2f, wry * 2f),
-                            )
-                            drawOval(
-                                color = strokeColor.copy(alpha = 0.55f),
-                                topLeft = Offset(cx - wrx, cy - wry),
-                                size = Size(wrx * 2f, wry * 2f),
-                                style = Stroke(1.2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))),
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("Sapphire" to 25, "Ruby" to 31, "Emerald" to 15, "Citrine" to 8).forEach { (lbl, hid) ->
+                            FilterChip(
+                                selected = previewHueId == hid,
+                                onClick = { previewHueId = hid },
+                                label = { Text(lbl, style = MaterialTheme.typography.labelSmall) },
                             )
                         }
-
-                        drawOval(color = strokeColor, topLeft = ovalTopLeft, size = ovalSize, style = Stroke(2.dp.toPx()))
-                        drawOval(
-                            color = Color.White.copy(alpha = 0.45f),
-                            topLeft = Offset(cx - rx * 0.55f, cy - ry * 0.55f),
-                            size = Size(rx * 1.1f, ry * 1.1f),
-                            style = Stroke(1.dp.toPx()),
-                        )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("■ Return ~${assessment.brillianceEstimatePct}%", style = MaterialTheme.typography.labelSmall, color = Color(0xFF1A6FA8))
+                        Text("■ Return ~${assessment.brillianceEstimatePct}%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         Text("■ Window $windowingPct%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text("■ Extinction $extinctionPct%", style = MaterialTheme.typography.labelSmall)
                     }

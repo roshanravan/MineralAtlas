@@ -39,6 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundSelector
+import com.roshanravan.mineralatlas.visualizer.resolveSurroundColor
+import com.roshanravan.mineralatlas.visualizer.resolveSurroundOnColor
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -509,6 +513,10 @@ private fun PearlColorAndShapesTab(dataset: PearlLabDataset, initialQuery: Strin
     var selectedOvertoneName by rememberSaveable { mutableStateOf(dataset.overtones.getOrNull(1)?.name ?: "None (Bodycolor Only)") }
     var showOrient by rememberSaveable { mutableStateOf(true) }
     var selectedShapeName by rememberSaveable { mutableStateOf("Round") }
+    var surroundCode by rememberSaveable { mutableStateOf(MunsellSurroundOption.MUNSELL_N6.code) }
+    val activeSurround = remember(surroundCode) {
+        MunsellSurroundOption.entries.firstOrNull { it.code == surroundCode } ?: MunsellSurroundOption.MUNSELL_N6
+    }
 
     LaunchedEffect(initialQuery) {
         dataset.findHue(initialQuery)?.let { selectedHueName = it.name }
@@ -548,7 +556,14 @@ private fun PearlColorAndShapesTab(dataset: PearlLabDataset, initialQuery: Strin
                             selectedHue = selectedHue,
                             onSelect = { selectedHueName = it.name },
                         )
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(resolveSurroundColor(activeSurround))
+                                .padding(10.dp),
+                        ) {
                             IllustrativePearlOrb(
                                 bodyHex = selectedHue.swatchHex,
                                 overtoneHex = if (selectedOvertone.name.startsWith("None")) null else selectedOvertone.swatchHex,
@@ -556,9 +571,16 @@ private fun PearlColorAndShapesTab(dataset: PearlLabDataset, initialQuery: Strin
                                 lusterGrade = "Excellent",
                                 sizeDp = 104,
                             )
-                            Text("Illustrative preview only", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                "Educational preview · ${activeSurround.code}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = resolveSurroundOnColor(activeSurround),
+                            )
                         }
                     }
+
+                    Text("Neutral Viewing Surround (ASTM D1535)", style = MaterialTheme.typography.labelMedium)
+                    MunsellSurroundSelector(selected = activeSurround, onSelect = { surroundCode = it.code })
 
                     Text("Neutrals & Near-Neutrals", style = MaterialTheme.typography.labelMedium)
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
