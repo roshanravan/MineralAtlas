@@ -303,24 +303,20 @@ private fun TestCaseCard(
 
     OutlinedCard(onClick = onToggleExpand, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "${testCase.id} · ${testCase.priority.name} · ${testCase.workspace}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    status.label + if (needsRetest) " · Retest" else "",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = when (status) {
-                        TestStatus.Pass -> MaterialTheme.colorScheme.primary
-                        TestStatus.Fail -> MaterialTheme.colorScheme.error
-                        TestStatus.PartiallyWorking -> MaterialTheme.colorScheme.tertiary
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-            }
+            AdaptiveLabelValueRow(
+                label = "${testCase.id} · ${testCase.priority.name} · ${testCase.workspace}",
+                value = status.label + if (needsRetest) " · Retest" else "",
+                labelStyle = MaterialTheme.typography.labelMedium,
+                labelColor = MaterialTheme.colorScheme.primary,
+                valueStyle = MaterialTheme.typography.labelMedium,
+                valueFontWeight = FontWeight.SemiBold,
+                valueColor = when (status) {
+                    TestStatus.Pass -> MaterialTheme.colorScheme.primary
+                    TestStatus.Fail -> MaterialTheme.colorScheme.error
+                    TestStatus.PartiallyWorking -> MaterialTheme.colorScheme.tertiary
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
             Text(testCase.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(testCase.objective, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 

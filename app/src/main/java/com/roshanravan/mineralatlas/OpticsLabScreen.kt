@@ -158,12 +158,15 @@ internal fun OpticsLabScreen(
                         item {
                             ElevatedCard(Modifier.fillMaxWidth()) {
                                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Side-by-Side Spectroscope View", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                    AdaptiveHeaderActionRow(
+                                        title = "Side-by-Side Spectroscope View",
+                                        titleStyle = MaterialTheme.typography.titleSmall,
+                                        titleFontWeight = FontWeight.Bold,
+                                    ) {
                                         FilterChip(
                                             selected = prismScale,
                                             onClick = { prismScale = !prismScale },
-                                            label = { Text(if (prismScale) "Prism Scale" else "Diffraction Scale") },
+                                            label = { NoWrapLabel(if (prismScale) "Prism Scale" else "Diffraction Scale") },
                                         )
                                     }
                                     Text("A: ${specA.gemName}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -337,12 +340,15 @@ internal fun OpticsLabScreen(
                     item {
                         ElevatedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Eyepiece Scale (Contact Liquid Limit 1.81)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                AdaptiveHeaderActionRow(
+                                    title = "Eyepiece Scale (Contact Liquid Limit 1.81)",
+                                    titleStyle = MaterialTheme.typography.labelLarge,
+                                    titleFontWeight = FontWeight.SemiBold,
+                                ) {
                                     FilterChip(
                                         selected = polarizer90,
                                         onClick = { polarizer90 = !polarizer90 },
-                                        label = { Text(if (polarizer90) "Polarizer 90°" else "Polarizer 0°") },
+                                        label = { NoWrapLabel(if (polarizer90) "Polarizer 90°" else "Polarizer 0°") },
                                     )
                                 }
                                 RefractometerScaleCanvas(

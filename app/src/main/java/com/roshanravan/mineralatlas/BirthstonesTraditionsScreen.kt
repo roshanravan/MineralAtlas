@@ -727,10 +727,14 @@ private fun MonthBirthstoneDetailCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(gem.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            Text("Mohs ${gem.mohs} · ${gem.durability}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        }
+                        AdaptiveLabelValueRow(
+                            label = gem.name,
+                            value = "Mohs ${gem.mohs} · ${gem.durability}",
+                            labelStyle = MaterialTheme.typography.titleSmall,
+                            labelFontWeight = FontWeight.SemiBold,
+                            valueStyle = MaterialTheme.typography.labelSmall,
+                            valueColor = MaterialTheme.colorScheme.primary,
+                        )
                         Text("Color Range: ${gem.color}", style = MaterialTheme.typography.bodySmall)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilledTonalButton(
@@ -1111,9 +1115,12 @@ private fun GiftFinderTab(
         items(recommendations, key = { "gift_${it.gemEncyclopediaId}" }) { rec ->
             ElevatedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(rec.gemstoneName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        AssistChip(onClick = {}, label = { Text("Mohs ${rec.mohs} · ${rec.durability}", style = MaterialTheme.typography.labelSmall) })
+                    AdaptiveHeaderActionRow(
+                        title = rec.gemstoneName,
+                        titleStyle = MaterialTheme.typography.titleMedium,
+                        titleFontWeight = FontWeight.SemiBold,
+                    ) {
+                        AssistChip(onClick = {}, label = { NoWrapLabel("Mohs ${rec.mohs} · ${rec.durability}", style = MaterialTheme.typography.labelSmall) })
                     }
                     Text(rec.matchReason, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     Text("Colors: ${rec.color}", style = MaterialTheme.typography.bodySmall)
@@ -1315,8 +1322,8 @@ private fun SymbolismFolkloreTab(
                 items(list, key = { it.favoriteKey }) { s ->
                     OutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text(s.gemstone, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(s.gemstone, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                                 IconButton(onClick = { onToggleFavorite(s.favoriteKey) }) {
                                     Icon(
                                         if (s.favoriteKey in favorites) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,

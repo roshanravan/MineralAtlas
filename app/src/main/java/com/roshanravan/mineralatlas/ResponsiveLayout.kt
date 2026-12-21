@@ -10,6 +10,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -41,12 +42,14 @@ internal fun NoWrapLabel(
     text: String,
     style: TextStyle = LocalTextStyle.current,
     fontWeight: FontWeight? = null,
+    color: Color = Color.Unspecified,
     modifier: Modifier = Modifier,
 ) {
     Text(
         text = text,
         style = style,
         fontWeight = fontWeight,
+        color = color,
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,
@@ -257,6 +260,106 @@ internal fun shouldUseInlineHeaderAction(
     if (effectiveFontScale > 1.12f) return false
     if (titleLength > 28) return false
     return (measuredTitleWidthDp + minActionReserveDp + 16f) <= availableWidthDp
+}
+
+/**
+ * Pure deterministic layout decision helper for label + trailing value / badge rows.
+ *
+ * Ensures that neither the label nor the trailing value is squeezed into narrow vertical
+ * letter-by-letter columns at any screen width or accessibility font scale.
+ */
+internal fun shouldUseInlineLabelValue(
+    availableWidthDp: Float,
+    measuredLabelWidthDp: Float,
+    measuredValueWidthDp: Float,
+    spacingDp: Float = 10f,
+    minLabelWidthDp: Float = 96f,
+): Boolean {
+    if (availableWidthDp <= 0f) return false
+    val safeValue = measuredValueWidthDp.coerceAtLeast(0f)
+    val remainingForLabel = availableWidthDp - safeValue - spacingDp
+    if (remainingForLabel < minLabelWidthDp) return false
+    // Keep inline when value takes <= 52% of width and label fits cleanly in <= 2 natural lines
+    if (safeValue > availableWidthDp * 0.52f) return false
+    return measuredLabelWidthDp <= remainingForLabel * 1.85f
+}
+
+/**
+ * Measurement-driven responsive label + trailing value / status / badge row.
+ *
+ * Places label and trailing value side-by-side (with `Modifier.weight(1f)` on the label and
+ * non-wrapping single-line protection on the value) when both fit cleanly; otherwise stacks the
+ * value cleanly beneath the label without character-by-character wrapping.
+ */
+@Composable
+internal fun AdaptiveLabelValueRow(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    labelStyle: TextStyle = MaterialTheme.typography.bodySmall,
+    labelFontWeight: FontWeight? = null,
+    labelColor: Color = Color.Unspecified,
+    valueStyle: TextStyle = MaterialTheme.typography.bodySmall,
+    valueFontWeight: FontWeight? = null,
+    valueColor: Color = Color.Unspecified,
+    spacing: Dp = 10.dp,
+) {
+    val density = LocalDensity.current
+    val textMeasurer = rememberTextMeasurer()
+    val effectiveLabelStyle = if (labelFontWeight != null) labelStyle.copy(fontWeight = labelFontWeight) else labelStyle
+    val effectiveValueStyle = if (valueFontWeight != null) valueStyle.copy(fontWeight = valueFontWeight) else valueStyle
+    val (labelDp, valueDp) = remember(label, value, effectiveLabelStyle, effectiveValueStyle, density) {
+        val lPx = textMeasurer.measure(label, style = effectiveLabelStyle, maxLines = 1, softWrap = false).size.width
+        val vPx = textMeasurer.measure(value, style = effectiveValueStyle, maxLines = 1, softWrap = false).size.width
+        with(density) { lPx.toDp().value to vPx.toDp().value }
+    }
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val inline = shouldUseInlineLabelValue(
+            availableWidthDp = maxWidth.value,
+            measuredLabelWidthDp = labelDp,
+            measuredValueWidthDp = valueDp,
+            spacingDp = spacing.value,
+        )
+        if (inline) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(spacing),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = label,
+                    style = labelStyle,
+                    fontWeight = labelFontWeight,
+                    color = labelColor,
+                    modifier = Modifier.weight(1f),
+                )
+                NoWrapLabel(
+                    text = value,
+                    style = valueStyle,
+                    fontWeight = valueFontWeight,
+                    color = valueColor,
+                )
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = label,
+                    style = labelStyle,
+                    fontWeight = labelFontWeight,
+                    color = labelColor,
+                )
+                Text(
+                    text = value,
+                    style = valueStyle,
+                    fontWeight = valueFontWeight,
+                    color = valueColor,
+                )
+            }
+        }
+    }
 }
 
 /**

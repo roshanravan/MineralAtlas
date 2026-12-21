@@ -404,15 +404,15 @@ private fun PearlExamineAndBuildTab(
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("Professional Description Builder", style = MaterialTheme.typography.titleMedium)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Professional Description Builder", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         ContextualSourceInfoIcon(
                             references = listOf(PearlStore.toSourceReference(dataset, if (dataset.isPrivateDatabase) "cibjo20" else "pearl_public_core", "Clauses 4.1–4.5")),
                         )
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
                         PearlDescriptionStyle.entries.forEach { st ->
-                            FilterChip(selected = descStyle == st, onClick = { descStyle = st }, label = { Text(st.label) })
+                            FilterChip(selected = descStyle == st, onClick = { descStyle = st }, label = { NoWrapLabel(st.label) })
                         }
                     }
                     Surface(
@@ -1005,16 +1005,16 @@ private fun PearlWeightAndStrandTab(
             item {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("Pearl Weight Estimator", style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("Pearl Weight Estimator", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                             ContextualSourceInfoIcon(
                                 references = listOf(PearlStore.toSourceReference(dataset, "gia11", "Assignment 4 p. 155; CIBJO 2020 p. 12")),
                             )
                         }
 
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = !weightReverse, onClick = { weightReverse = false }, label = { Text("Forward (mm → wt)") })
-                            FilterChip(selected = weightReverse, onClick = { weightReverse = true }, label = { Text("Reverse (wt → mm/qty)") })
+                        ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
+                            FilterChip(selected = !weightReverse, onClick = { weightReverse = false }, label = { NoWrapLabel("Forward (mm → wt)") })
+                            FilterChip(selected = weightReverse, onClick = { weightReverse = true }, label = { NoWrapLabel("Reverse (wt → mm/qty)") })
                         }
 
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1164,8 +1164,8 @@ private fun PearlWeightAndStrandTab(
             item {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("Professional Strand Calculator", style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("Professional Strand Calculator", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                             ContextualSourceInfoIcon(
                                 references = listOf(PearlStore.toSourceReference(dataset, "gia11", "Assignment 8, p. 294; CIBJO 2020 p. 13")),
                             )
@@ -1645,14 +1645,14 @@ private fun PearlEncyclopediaTab(
                                 val maxVal = st.series.maxOfOrNull { it.numericValue }?.coerceAtLeast(1.0) ?: 1.0
                                 st.series.forEach { pt ->
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                            Text(pt.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                                            Text(
-                                                "${pt.countValue ?: decimal(pt.numericValue, 1)} ${pt.metricUnit}",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.primary,
-                                            )
-                                        }
+                                        AdaptiveLabelValueRow(
+                                            label = pt.label,
+                                            value = "${pt.countValue ?: decimal(pt.numericValue, 1)} ${pt.metricUnit}",
+                                            labelStyle = MaterialTheme.typography.bodySmall,
+                                            labelFontWeight = FontWeight.Medium,
+                                            valueStyle = MaterialTheme.typography.bodySmall,
+                                            valueColor = MaterialTheme.colorScheme.primary,
+                                        )
                                         Box(
                                             Modifier.fillMaxWidth().height(9.dp)
                                                 .clip(RoundedCornerShape(5.dp))

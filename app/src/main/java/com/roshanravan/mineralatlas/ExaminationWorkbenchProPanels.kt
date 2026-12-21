@@ -294,10 +294,13 @@ internal fun ExaminationProWorkstationPanel(
         // 4b. Structured Color & Cut-Optics Grading Sheet (WP-05, SQLite schema v3)
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Structured Color & Cut-Optics Sheet (v3)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                AdaptiveHeaderActionRow(
+                    title = "Structured Color & Cut-Optics Sheet (v3)",
+                    titleStyle = MaterialTheme.typography.titleSmall,
+                    titleFontWeight = FontWeight.Bold,
+                ) {
                     TextButton(onClick = { showColorSheet = !showColorSheet }) {
-                        Text(if (showColorSheet) "Collapse" else "Record / Edit (${colorAssessments.size})")
+                        NoWrapLabel(if (showColorSheet) "Collapse" else "Record / Edit (${colorAssessments.size})")
                     }
                 }
                 Text(

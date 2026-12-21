@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.7.1 Responsive UI & Compatibility Update (Official Full Edition) · Build 60
+
+- **Fancy Color Diamond Laboratory Responsive Fix (`FancyDiamondLabScreen.kt`):**
+  - Replaced the unweighted `Row(Arrangement.SpaceBetween)` header pairing `"GIA 27-Hue Circle & Special Categories"` with `"Illustrative only"` with measurement-driven `AdaptiveHeaderActionRow` + `NoWrapLabel`, eliminating vertical character-by-character disclaimer wrapping observed on physical portrait phones (including OnePlus 8T) and elevated accessibility font scales.
+  - Upgraded the Description & Shorthand Interpreter header (`Modifier.weight(1f)`), switched its `NomenclatureSystem` chips from a plain `Row` to `ResponsiveChipFlow`, and upgraded G&G study breakdown rows to `AdaptiveLabelValueRow`.
+- **Shared Measurement-Driven Responsive Primitive (`ResponsiveLayout.kt`):**
+  - Added `AdaptiveLabelValueRow` with pure-Kotlin deterministic decision helper `shouldUseInlineLabelValue()` (measuring label and value widths via Compose `TextMeasurer` against live container width and effective font scale) and added optional `color` support to `NoWrapLabel`.
+- **Application-Wide Responsive Layout Audit & Fixes (10 Audited Screens, 20+ Confirmed Instances):**
+  - **`OpticsLabScreen.kt`:** Upgraded `"Side-by-Side Spectroscope View"` + scale `FilterChip` and `"Eyepiece Scale (Contact Liquid Limit 1.81)"` + polarizer `FilterChip` headers to `AdaptiveHeaderActionRow`.
+  - **`PearlLabScreen.kt`:** Added `Modifier.weight(1f)` to Description Builder, Weight Estimator, and Strand Calculator headers; switched `PearlDescriptionStyle` and Forward/Reverse weight chips to `ResponsiveChipFlow`; upgraded Pearl study breakdown rows to `AdaptiveLabelValueRow`.
+  - **`ExaminationWorkbenchProPanels.kt` & `color/ColoredStoneValuationPanel.kt`:** Upgraded `"Structured Color & Cut-Optics Sheet (v3)"` + `Record / Edit` and `"User-Defined Adjustment Rules"` + `Add Rule` headers to `AdaptiveHeaderActionRow`.
+  - **`PreciousMetalPriceRef.kt`:** Upgraded `"Market Reference (Manual Entry · Not a Live Quote)"` + `"Local override"` header to `AdaptiveHeaderActionRow`.
+  - **`BirthstonesTraditionsScreen.kt`:** Upgraded gemstone durability rows to `AdaptiveLabelValueRow`, Gift Finder recommendation headers to `AdaptiveHeaderActionRow`, and symbolism card titles to `Modifier.weight(1f)`.
+  - **`DiamondPriceWorkbenchComponents.kt`:** Upgraded all 7 Benchmark, Discount/Premium, Adjusted $/ct, Adjusted Total, Gross Profit, and Net Profit (with expenses) rows to `AdaptiveLabelValueRow`.
+  - **`TestingAssistantScreen.kt` & `AboutHubScreens.kt`:** Upgraded test-case header/status rows and identification catalog property-count rows to `AdaptiveLabelValueRow`.
+- **Version Synchronization & Compatibility (`HelpRegistry.kt`, `AboutHubScreens.kt`, `app/build.gradle.kts`):**
+  - Synchronized `v1.7.1 (Build 60)` across in-app What's New, About Version History, documentation, release metadata, and official website while preserving all `v1.7.0` GemColor engines, SQLite v3 schemas, user data, permissions, and permanent RSA-4096 signing continuity.
+  - Added Linux KVM Android emulator BEFORE (`v1.7.0`) vs. AFTER (`v1.7.1`) responsive layout verification (`tools/science/verify_v171_responsive_ui.py`) covering OnePlus 8T geometry (`1080×2400 @ 420 dpi`), Light/Dark theme, `1.0×`/`1.3×` font scale, and Portrait/Landscape orientation.
+
 ## v1.7.0 Consolidated GemColor Science, Procedural Facet Optics & Private Valuation Release (Official Full Edition) · Build 59
 
 - **Shared Gemological Colorimetry Engine (`WP-01` — `color/GemColorEngine.kt`, `color/GemNomenclatureValidator.kt`, `color/MunsellRenotationEngine.kt`, `SourceAttribution.kt`):**

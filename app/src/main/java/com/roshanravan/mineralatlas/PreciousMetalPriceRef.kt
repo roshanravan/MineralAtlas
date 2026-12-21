@@ -231,20 +231,14 @@ internal fun PreciousMetalPriceReferenceBar(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            AdaptiveHeaderActionRow(
+                title = "Market Reference (Manual Entry · Not a Live Quote)",
+                titleStyle = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.primary),
+                titleFontWeight = FontWeight.SemiBold,
             ) {
-                Text(
-                    "Market Reference (Manual Entry · Not a Live Quote)",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
                 if (isLocalOverride) {
-                    Text(
-                        "Local override",
+                    NoWrapLabel(
+                        text = "Local override",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.tertiary,
                     )
