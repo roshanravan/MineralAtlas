@@ -421,3 +421,51 @@ function init({features,modes,screens,videos,docs}) {
   // Start staggered playback cleanly
   syncPlaybackUI();
 })();
+
+/* Scientific release illustrations retain their original full-resolution sources. */
+(function initScienceLightbox() {
+  const dialog = get('science-lightbox');
+  if (!dialog) return;
+  const img = get('science-lightbox-image');
+  const viewport = get('science-lightbox-scroll');
+  const status = get('science-zoom-status');
+  const zoomIn = get('science-zoom-in');
+  const zoomOut = get('science-zoom-out');
+  const actual = get('science-zoom-actual');
+  let scale = 1;
+  const fitScale = () => Math.min(1, viewport.clientWidth / img.naturalWidth, viewport.clientHeight / img.naturalHeight);
+  function update(next) {
+    if (!img.naturalWidth) return;
+    const fit = fitScale();
+    scale = Math.max(fit, Math.min(4, next));
+    const fitted = Math.abs(scale-fit) < .001;
+    img.classList.toggle('is-zoomed', !fitted);
+    img.style.width = fitted ? '' : (img.naturalWidth * scale) + 'px';
+    status.textContent = Math.round(scale*100) + '% · Original ' + img.naturalWidth + ' × ' + img.naturalHeight + ' px';
+    zoomOut.disabled = fitted;
+    zoomIn.disabled = scale>=4;
+    actual.disabled = Math.abs(scale-1)<.001;
+    if (fitted) { viewport.scrollTop = 0; viewport.scrollLeft = 0; }
+  }
+  img.onload = () => update(fitScale());
+  img.onerror = () => { status.textContent = 'The full-resolution illustration could not load.'; };
+  document.querySelectorAll('.science-preview').forEach(button => {
+    button.onclick = () => {
+      const preview = button.querySelector('img');
+      get('science-lightbox-title').textContent = button.getAttribute('aria-label').replace(/^Enlarge /,'');
+      img.alt = preview.alt;
+      img.classList.remove('is-zoomed');
+      img.style.width = '';
+      zoomIn.disabled = zoomOut.disabled = actual.disabled = true;
+      status.textContent = 'Loading original illustration…';
+      dialog.showModal();
+      img.src = preview.src;
+      if (img.complete && img.naturalWidth) update(fitScale());
+    };
+  });
+  zoomIn.onclick = () => update(scale * 1.5);
+  zoomOut.onclick = () => update(scale / 1.5);
+  get('science-zoom-fit').onclick = () => update(fitScale());
+  actual.onclick = () => update(1);
+  window.addEventListener('resize', () => { if (dialog.open && img.naturalWidth) update(fitScale()); });
+})();
