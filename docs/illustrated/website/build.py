@@ -67,6 +67,7 @@ links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manua
 revision='529d6f1c41c4d80a13b1902ae44592e7fb2e7568'
 docs_links=[[name,(base if (a.repo/path.split('#')[0]).exists() else base.replace('/main/','/'+revision+'/'))+path] for name,path in links]
 payload={'features':coverage['features'],'modes':coverage['calculation_modes'],'screens':screens,'videos':videos,'docs':docs_links}
+payload['docs'].append(['Master Tutorial Register',base+'docs/illustrated/MASTER_TUTORIAL_REGISTER.md'])
 (out/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
 (out/'.nojekyll').touch()
 print(f"{len(payload['features'])} features, {len(payload['modes'])} calculation modes, {len(screens)} screenshots, {len(videos)} video entries")

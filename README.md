@@ -4,7 +4,7 @@
 
 **Android 8+ · Free · Offline-first · Official Release v1.7.0 (Build 59 — Full Edition, GemColor Science Integration)**
 
-[Download v1.7.0 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.0/MineralAtlas-v1.7.0-full.apk) · [v1.7.0 Release Notes](docs/RELEASE_1.7.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download v1.7.0 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.0/MineralAtlas-v1.7.0-full.apk) · [v1.7.0 Release Notes](docs/RELEASE_1.7.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -43,7 +43,7 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 
 ## Application and practical workflows
 
-[Open the 239-image verified screenshot gallery](docs/illustrated/screenshots/README.md) (including [15 new Android API 36 Build 57 Full Edition captures](docs/SCREENSHOT_CAPTURE_PLAN_v1.5.0.md)). Explore [End-to-End Cross-Tool Professional Workflows](docs/CROSS_TOOL_WORKFLOWS.md) and [Worked Bench Examples](docs/PRACTICAL_EXAMPLES.md) covering unknown gemstones, mounted stone weight, gold purity and melt value, tennis bracelet layout, estate opal examination, multi-lab report comparison, memo-to-invoice conversion, and co-brokered settlements.
+[Open the 246-image screenshot gallery](docs/illustrated/screenshots/README.md) (including [22 Android API 36 Build 57 Full Edition captures](docs/SCREENSHOT_CAPTURE_PLAN_v1.5.0.md)). Explore [End-to-End Cross-Tool Professional Workflows](docs/CROSS_TOOL_WORKFLOWS.md) and [Worked Bench Examples](docs/PRACTICAL_EXAMPLES.md) covering unknown gemstones, mounted stone weight, gold purity and melt value, tennis bracelet layout, estate opal examination, multi-lab report comparison, memo-to-invoice conversion, and co-brokered settlements.
 
 ## Video tutorials
 

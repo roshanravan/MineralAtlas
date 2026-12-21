@@ -1,6 +1,9 @@
 # Registered Feature Index
 > MineralAtlas v1.0.0-rc4 (Build 45) is a Release Candidate. Features, content, calculations and interface may change before official release.
 
+
+> Current feature catalog: v1.7.0 Build 59 Full Edition. The legacy screenshots, worked examples and edition labels below retain their recording context. Current operation is documented in the [release notes](../RELEASE_1.7.0.md) and [feature catalog](../FEATURE_CATALOG.md).
+
 Select **Discover → Universal Tool Finder** and search by the listed title. Shared routes can select different views.
 
 <a id="lab-fancy-diamond"></a>
@@ -479,11 +482,13 @@ Compare up to four mineral profiles side by side across physical, optical, and c
 [Actual Standard screenshot](screenshots/feature-calc-compare-minerals.webp)
 
 <a id="ref-gem-atlas"></a>
+
+[Current documentation](../FEATURE_CATALOG.md).
 ### Gem Property Atlas
 
 `ref.gem_atlas` · `GemPropertyAtlas`
 
-Searchable GIA Charts A & B property atlas with pinned-column comparison table and direct handoffs to Identify & SG
+Searchable gemstone property atlas with pinned-column comparison table and direct handoffs to Identify & SG
 
 **Edition registry:** Private Only.
 
@@ -723,6 +728,8 @@ Compare up to 4 gemstones side by side with automated RI/SG/optic/durability sep
 [Actual Standard screenshot](screenshots/trade-color.webp)
 
 <a id="ref-color-lab"></a>
+
+[Current documentation](../RELEASE_1.7.0.md).
 ### Hue, Tone and Saturation
 <!-- verified-youtube-inline -->
 
@@ -733,7 +740,7 @@ Compare up to 4 gemstones side by side with automated RI/SG/optic/durability sep
 
 `ref.color_lab` · `ColorReference`
 
-Illustrative Hue, Tone & Saturation progressions with searchable local gemstone color & absorption/pleochroism library
+Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround & live CIEDE2000 ΔE00 comparison
 
 **Edition registry:** Private Enriched.
 
@@ -960,6 +967,8 @@ Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 
 [Actual Standard screenshot](screenshots/inclusion-plotter.webp)
 
 <a id="lab-examination-workbench"></a>
+
+[Current documentation](../CROSS_TOOL_WORKFLOWS.md).
 ### Unified Professional Examination Workbench
 <!-- verified-youtube-inline -->
 
@@ -972,7 +981,7 @@ Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 
 
 `lab.examination_workbench` · `ExaminationWorkbench`
 
-Offline multi-gemstone & multi-metal examination environment combining trade description builder, linked inclusion plots, condition/damage/repairs logs, provenance, attachments, cost/value worksheet & printable PDF/JSON backup
+Shared Jewelry Record (SQLite v3), Structured Color & Cut-Optics Grading Sheet, multi-gemstone & multi-metal dossiers, Appraisal Companion, condition/damage/repairs, provenance, attachments, reviewed C04/C06 exports & AES-256-GCM encrypted backup
 
 **Edition registry:** All Editions.
 
@@ -1426,3 +1435,147 @@ Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
 [Actual Standard screenshot](screenshots/testing-assistant.webp)
+
+
+<a id="ref-mineralogy"></a>
+### Mineralogy
+
+`ref.mineralogy` · Reference Atlas
+
+Mineral Encyclopedia — browse & search 4,144 mineral species, chemical formulas, crystallography, localities, varieties & specimen photographs offline
+
+[Current documentation](../FEATURE_CATALOG.md). · [Historical Capture](screenshots/v150-hero-mineralogy.webp).
+
+Related: [ref.gemstone_encyclopedia](#ref-gemstone-encyclopedia), [ref.gem_atlas](#ref-gem-atlas), [calc.compare_minerals](#calc-compare-minerals), [identify.mineralogy](#identify-mineralogy), [ref.dictionary](#ref-dictionary).
+
+<a id="lab-opal-lab"></a>
+### Opal Laboratory
+
+`lab.opal_lab` · Laboratory
+
+Dual-layer Opal-A/CT/C vs. commercial classification, ASTM D1535 N1–N9 neutral body tone guide on Munsell N6 mat, play-of-color vs. matrix pattern guard, hydrophane safety & assembled doublet/triplet schematics
+
+[Current documentation](../tutorials/04_opal_laboratory.md). · [Historical Capture](screenshots/v150-04-opal-lab.webp).
+
+Related: [lab.trade_disclosure](#lab-trade-disclosure), [lab.treatments_synthetics](#lab-treatments-synthetics), [ref.origins_atlas](#ref-origins-atlas), [calc.cabochon](#calc-cabochon).
+
+<a id="lab-trade-disclosure"></a>
+### Trade Disclosure & Misnomer Checker
+
+`lab.trade_disclosure` · Laboratory
+
+U.S. FTC 16 CFR Part 23 advisory disclosure review, treatment vs. description contradiction detection & gemstone, pearl, and precious metal misnomer warnings
+
+[Current documentation](../tutorials/01_trade_disclosure_checker.md). · [Historical Capture](screenshots/v150-01-trade-disclosure.webp).
+
+Related: [lab.treatments_synthetics](#lab-treatments-synthetics), [lab.examination_workbench](#lab-examination-workbench), [lab.opal_lab](#lab-opal-lab), [ref.dictionary](#ref-dictionary).
+
+<a id="lab-dealer-workbench"></a>
+### Dealer Inventory, Memo & Consignment Workbench
+
+`lab.dealer_workbench` · Laboratory
+
+Unified offline dealer workbench on Shared Jewelry Record (SQLite v3): stock tracking, incoming/outgoing memo & consignment, partial sale/return reconciliation, ownership vs. custody, integer-minor-unit settlements & private Colored-Stone Valuation Ledger
+
+[Current documentation](../tutorials/06_dealer_inventory_memo_consignment.md). · [Historical Capture](screenshots/v150-06-dealer-workbench.webp).
+
+Related: [lab.examination_workbench](#lab-examination-workbench), [lab.trade_credit](#lab-trade-credit), [lab.brokerage_contract](#lab-brokerage-contract), [calc.diamond_price_calculator](#calc-diamond-price-calculator), [lab.trade_disclosure](#lab-trade-disclosure).
+
+<a id="lab-trade-credit"></a>
+### Trade Credit & Counterparty Risk
+
+`lab.trade_credit` · Laboratory
+
+Checked-integer counterparty exposure ledger with historical as-of reconstruction, aging buckets, partial memo-to-invoice conversion without double counting, and separate multi-currency totals
+
+[Current documentation](../tutorials/08_trade_credit_and_counterparty_risk.md). · [Historical Capture](screenshots/v150-08-trade-credit.webp).
+
+Related: [lab.dealer_workbench](#lab-dealer-workbench), [lab.brokerage_contract](#lab-brokerage-contract), [lab.aml_kyc_companion](#lab-aml-kyc-companion), [lab.examination_workbench](#lab-examination-workbench).
+
+<a id="lab-brokerage-contract"></a>
+### Brokerage & Trade Contract
+
+`lab.brokerage_contract` · Laboratory
+
+Operational jewelry brokerage calculator with flat, progressive, and whole-amount commission tiers, deterministic largest-remainder multi-broker splits, and evidence-reconciled settlement
+
+[Current documentation](../tutorials/09_brokerage_and_trade_contract.md). · [Historical Capture](screenshots/v150-09-brokerage-contract.webp).
+
+Related: [lab.dealer_workbench](#lab-dealer-workbench), [lab.trade_credit](#lab-trade-credit), [lab.aml_kyc_companion](#lab-aml-kyc-companion), [lab.trade_disclosure](#lab-trade-disclosure).
+
+<a id="lab-aml-kyc-companion"></a>
+### AML / KYC Organizational Companion
+
+`lab.aml_kyc_companion` · Laboratory
+
+Offline organizational KYC checklist with strict zero-free-text storage, authenticated scope enforcement, encrypted vault references, conservative expiration checks, and user-defined review thresholds
+
+[Current documentation](../tutorials/10_aml_kyc_companion.md). · [Historical Capture](screenshots/v150-10-aml-kyc.webp).
+
+Related: [lab.trade_credit](#lab-trade-credit), [lab.brokerage_contract](#lab-brokerage-contract), [lab.dealer_workbench](#lab-dealer-workbench), [lab.trade_disclosure](#lab-trade-disclosure).
+
+<a id="lab-multi-lab-comparator"></a>
+### Multi-Lab Report Comparator
+
+`lab.multi_lab_comparator` · Laboratory
+
+Side-by-side structured gemological report comparison preserving verbatim observation states (Observed, Negative Finding, Opinion, Not Reported) with user-defined tolerance parameters and revision lineage
+
+[Current documentation](../tutorials/11_multi_lab_report_comparator.md). · [Historical Capture](screenshots/v150-11-multilab-comparator.webp).
+
+Related: [lab.examination_workbench](#lab-examination-workbench), [lab.trade_disclosure](#lab-trade-disclosure), [lab.treatments_synthetics](#lab-treatments-synthetics), [ref.origins_atlas](#ref-origins-atlas).
+
+<a id="lab-advanced-spectroscopy"></a>
+### Advanced Spectroscopy Companion (7 Modalities)
+
+`lab.advanced_spectroscopy` · Laboratory
+
+Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF & XRD reference bands, COD crystal metadata, instrument advisor & local spectrum importer with modality-specific axis validation
+
+[Current documentation](../tutorials/03_advanced_spectroscopy.md). · [Historical Capture](screenshots/v150-03-advanced-spectroscopy.webp).
+
+Related: [lab.absorption_spectra](#lab-absorption-spectra), [lab.spectroscopy_units](#lab-spectroscopy-units), [lab.examination_workbench](#lab-examination-workbench).
+
+<a id="lab-appraisal-companion"></a>
+### Professional Appraisal Companion
+
+`lab.appraisal_companion` · Laboratory
+
+Structured appraisal assignment metadata, intended use/users, scope, dates, limiting conditions, market comparables, human-entered valuation snapshots & reviewed redacted exports
+
+[Current documentation](../tutorials/02_professional_appraisal_companion.md).
+
+Related: [lab.examination_workbench](#lab-examination-workbench), [lab.trade_disclosure](#lab-trade-disclosure), [lab.dealer_workbench](#lab-dealer-workbench).
+
+<a id="calc-diamond-price-calculator"></a>
+### Diamond Price Calculator
+
+`calc.diamond_price_calculator` · Calculator
+
+Exact-decimal bidirectional diamond price calculator (discount %, net $/ct, net total), quick presets, authorized CSV import, price matrix & memory
+
+[Current documentation](../FEATURE_CATALOG.md). · [Historical Capture](screenshots/v150-hero-diamond-price.webp).
+
+Related: [lab.diamond_grading](#lab-diamond-grading), [lab.fancy_diamond](#lab-fancy-diamond), [calc.weight_estimator](#calc-weight-estimator), [lab.diamond_recut_planner](#lab-diamond-recut-planner).
+
+<a id="lab-diamond-recut-planner"></a>
+### Diamond Recut & Yield Planner
+
+`lab.diamond_recut_planner` · Laboratory
+
+Scientifically qualified Round Brilliant diamond recutting workbench: geometry consistency, idealized 2D/3D containment, modeled weight retention range, commercial thresholds & financial recut analysis
+
+[Current documentation](../FEATURE_CATALOG.md).
+
+Related: [calc.diamond_price_calculator](#calc-diamond-price-calculator), [lab.diamond_grading](#lab-diamond-grading), [lab.inclusion_plotter](#lab-inclusion-plotter), [lab.examination_workbench](#lab-examination-workbench).
+
+<a id="discover-collection"></a>
+### Saved Mineral Collection & Favorites
+
+`discover.collection` · Reference Atlas
+
+Review your favorited minerals and launch side-by-side specimen comparisons offline
+
+[Current documentation](../MINERALATLAS_USER_GUIDE.md).
+
+Related: [calc.compare_minerals](#calc-compare-minerals), [ref.gem_atlas](#ref-gem-atlas).

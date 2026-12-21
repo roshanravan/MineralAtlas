@@ -18,7 +18,9 @@ function init({features,modes,screens,videos,docs}) {
   const byImage = new Map(screens.map(s=>[s.image,s]));
   const group = f => f.id.split('.')[0];
   const featureLabels = {lab:'Laboratories',calc:'Calculators',identify:'Identification',ref:'Reference',history:'Jewelry history',atlas:'Atlases',tool:'Professional tools',pub:'Educational resources',beta:'Testing and feedback',maps:'Knowledge maps',help:'Help'};
-  const featureCategory = f => featureLabels[group(f)] || group(f);
+  const categories = {LABORATORY:'Laboratories',CALCULATOR:'Calculators',IDENTIFICATION:'Identification',REFERENCE_ATLAS:'Reference',JEWELRY_HISTORY:'Jewelry history',KNOWLEDGE_MAPS:'Knowledge maps',DICTIONARY_TERMINOLOGY:'Dictionary & terms',PUBLICATIONS:'Educational resources',BETA_FEEDBACK:'Testing and feedback'};
+  const featureCategory = f => categories[f.category] || featureLabels[group(f)] || group(f);
+  const featureById = new Map(features.map(f => [f.id, f]));
   options(get('feature-filter'),features.map(featureCategory));
   const featureRender = () => {
     const category=get('feature-filter').value;
@@ -26,12 +28,29 @@ function init({features,modes,screens,videos,docs}) {
     get('feature-count').textContent=list.length+' matching features';
     get('feature-list').replaceChildren(...list.map(f=>{
       const el=card(f.displayName);
-      el.append(node('p',f.description),node('p',f.edition.replaceAll('_',' ').toLowerCase()));
+      el.id = 'feature-' + f.id;
+      el.append(node('p',f.description));
       const shot=f.screenshot&&byImage.get(f.screenshot.split('/').at(-1));
       if(shot) {const a=link('','#gallery');a.append(image('assets/screens/'+shot.image,shot.title));a.onclick=()=>openShot(shot.id);el.append(a);}
       el.append(link('Feature documentation',reference(f.documentation)));
+      if(f.current_documentation) el.append(' · ',link('Current release guide',reference(f.current_documentation)));
       if(f.operating_instructions) el.append(' · ',link('Operating instructions',reference(f.operating_instructions)));
       if(f.example) el.append(' · ',link('Worked example',reference(f.example)));
+      const related = (f.relatedFeatureIds || []).map(id => featureById.get(id)).filter(Boolean);
+      if (related.length) {
+        const group = node('p','Related: ');
+        related.forEach((target, i) => {
+          const anchor = link(target.displayName, '#feature-' + target.id);
+          anchor.onclick = () => {
+            get('feature-filter').value = '';
+            get('feature-query').value = target.id;
+            featureRender();
+          };
+          if(i) group.append(' · ');
+          group.append(anchor);
+        });
+        el.append(group);
+      }
       return el;
     }));
   };

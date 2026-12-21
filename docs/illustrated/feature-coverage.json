@@ -4,6 +4,25 @@
   "commit": "4abe4202ecca1b9f5004dd5f1002ed7f748fb108",
   "features": [
     {
+      "id": "ref.mineralogy",
+      "displayName": "Mineralogy",
+      "description": "Mineral Encyclopedia — browse & search 4,144 mineral species, chemical formulas, crystallography, localities, varieties & specimen photographs offline",
+      "category": "REFERENCE_ATLAS",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "ref.gemstone_encyclopedia",
+        "ref.gem_atlas",
+        "calc.compare_minerals",
+        "identify.mineralogy",
+        "ref.dictionary"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#ref-mineralogy",
+      "screenshot": "screenshots/v150-hero-mineralogy.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../FEATURE_CATALOG.md"
+    },
+    {
       "id": "lab.fancy_diamond",
       "displayName": "Fancy Color Diamond Laboratory",
       "description": "GIA 27-hue color wheel, fancy grade builder, Gemewizard interpreter, compare, causes of color, diamond types & G&G studies",
@@ -19,7 +38,14 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond.interpreter",
+        "lab.fancy_diamond.compare",
+        "ref.cut_library",
+        "ref.color_lab"
+      ]
     },
     {
       "id": "lab.fancy_diamond.builder",
@@ -34,7 +60,12 @@
       "screenshot": "screenshots/feature-lab-fancy-diamond-builder.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-builder"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-builder",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond.interpreter",
+        "lab.fancy_diamond.compare"
+      ]
     },
     {
       "id": "lab.fancy_diamond.interpreter",
@@ -49,7 +80,12 @@
       "screenshot": "screenshots/fancy-interpreter-detail.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-interpreter"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-interpreter",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond.builder",
+        "lab.fancy_diamond.compare"
+      ]
     },
     {
       "id": "lab.fancy_diamond.compare",
@@ -64,7 +100,12 @@
       "screenshot": "screenshots/fancy-diamond-compare.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-compare"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-compare",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond",
+        "lab.fancy_diamond.studies"
+      ]
     },
     {
       "id": "lab.fancy_diamond.science",
@@ -79,7 +120,12 @@
       "screenshot": "screenshots/fancy-diamond-science.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-science"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-science",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond",
+        "ref.dictionary"
+      ]
     },
     {
       "id": "lab.fancy_diamond.studies",
@@ -94,7 +140,12 @@
       "screenshot": null,
       "video": "pending",
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-studies"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-fancy-diamond-studies",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond.compare",
+        "ref.cut_library"
+      ]
     },
     {
       "id": "lab.pearl",
@@ -112,7 +163,14 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.pearl.strand",
+        "lab.pearl.weight",
+        "lab.pearl.color_shapes",
+        "lab.pearl.encyclopedia"
+      ]
     },
     {
       "id": "lab.pearl.examine",
@@ -127,7 +185,12 @@
       "screenshot": "screenshots/feature-lab-pearl-examine.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-examine"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-examine",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.pearl.compare",
+        "lab.pearl.color_shapes"
+      ]
     },
     {
       "id": "lab.pearl.color_shapes",
@@ -142,7 +205,12 @@
       "screenshot": "screenshots/pearl-color.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-color-shapes"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-color-shapes",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.pearl",
+        "ref.color_lab"
+      ]
     },
     {
       "id": "lab.pearl.weight",
@@ -157,7 +225,13 @@
       "screenshot": "screenshots/feature-lab-pearl-weight.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-weight"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-weight",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.pearl.strand",
+        "calc.weight_estimator",
+        "calc.units"
+      ]
     },
     {
       "id": "lab.pearl.strand",
@@ -172,7 +246,12 @@
       "screenshot": "screenshots/pearl-strand.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-strand"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-strand",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.pearl.weight",
+        "calc.parcel"
+      ]
     },
     {
       "id": "lab.pearl.compare",
@@ -187,7 +266,12 @@
       "screenshot": "screenshots/feature-lab-pearl-compare.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-compare"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-compare",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.pearl.examine",
+        "lab.pearl"
+      ]
     },
     {
       "id": "lab.pearl.encyclopedia",
@@ -202,7 +286,12 @@
       "screenshot": "screenshots/feature-lab-pearl-encyclopedia.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-encyclopedia"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-pearl-encyclopedia",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.pearl",
+        "ref.dictionary"
+      ]
     },
     {
       "id": "calc.weight_estimator",
@@ -220,7 +309,14 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-weight-estimator"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-weight-estimator",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.calibrated",
+        "calc.reverse_weight",
+        "calc.cabochon",
+        "calc.parcel"
+      ]
     },
     {
       "id": "calc.cabochon",
@@ -235,7 +331,12 @@
       "screenshot": "screenshots/feature-calc-cabochon.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-cabochon"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-cabochon",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.weight_estimator",
+        "calc.calibrated"
+      ]
     },
     {
       "id": "calc.calibrated",
@@ -250,7 +351,13 @@
       "screenshot": "screenshots/feature-calc-calibrated.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-calibrated"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-calibrated",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "calc.weight_estimator",
+        "calc.reverse_weight",
+        "calc.parcel"
+      ]
     },
     {
       "id": "calc.reverse_weight",
@@ -268,7 +375,12 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-reverse-weight"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-reverse-weight",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.weight_estimator",
+        "calc.calibrated"
+      ]
     },
     {
       "id": "calc.parcel",
@@ -283,7 +395,13 @@
       "screenshot": "screenshots/feature-calc-parcel.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-parcel"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-parcel",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.calibrated",
+        "calc.weight_estimator",
+        "lab.pearl.strand"
+      ]
     },
     {
       "id": "calc.specific_gravity",
@@ -301,7 +419,13 @@
         "status": "pending"
       },
       "runtime": "calculated",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-specific-gravity"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-specific-gravity",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "identify.gemology",
+        "ref.gem_atlas",
+        "calc.weight_estimator"
+      ]
     },
     {
       "id": "calc.birefringence",
@@ -319,7 +443,13 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-birefringence"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-birefringence",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.ri_lookup",
+        "calc.critical_angle",
+        "identify.gemology"
+      ]
     },
     {
       "id": "calc.critical_angle",
@@ -334,7 +464,12 @@
       "screenshot": "screenshots/feature-calc-critical-angle-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-critical-angle"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-critical-angle",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.birefringence",
+        "calc.ri_lookup"
+      ]
     },
     {
       "id": "calc.ring_size",
@@ -349,7 +484,12 @@
       "screenshot": "screenshots/feature-calc-ring-size.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ring-size"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ring-size",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.units",
+        "calc.calibrated"
+      ]
     },
     {
       "id": "calc.formula",
@@ -364,7 +504,12 @@
       "screenshot": "screenshots/feature-calc-formula.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-formula"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-formula",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "ref.periodic_table",
+        "calc.units"
+      ]
     },
     {
       "id": "calc.units",
@@ -379,7 +524,13 @@
       "screenshot": "screenshots/unit-converter.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-units"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-units",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.pearl.weight",
+        "calc.ring_size",
+        "calc.weight_estimator"
+      ]
     },
     {
       "id": "identify.gemology",
@@ -397,7 +548,14 @@
         "status": "pending"
       },
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-gemology"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-gemology",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "identify.mineralogy",
+        "ref.gem_atlas",
+        "calc.specific_gravity",
+        "calc.ri_lookup"
+      ]
     },
     {
       "id": "identify.quick",
@@ -412,7 +570,12 @@
       "screenshot": null,
       "video": "pending",
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-quick"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-quick",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "identify.gemology",
+        "identify.mineralogy"
+      ]
     },
     {
       "id": "identify.mineralogy",
@@ -427,7 +590,13 @@
       "screenshot": null,
       "video": "pending",
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-mineralogy"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#identify-mineralogy",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "identify.gemology",
+        "ref.mohs",
+        "ref.crystals"
+      ]
     },
     {
       "id": "calc.ri_lookup",
@@ -442,7 +611,13 @@
       "screenshot": "screenshots/feature-calc-ri-lookup.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ri-lookup"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-ri-lookup",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "calc.birefringence",
+        "ref.gem_atlas",
+        "identify.gemology"
+      ]
     },
     {
       "id": "calc.compare_minerals",
@@ -457,12 +632,17 @@
       "screenshot": "screenshots/feature-calc-compare-minerals.webp",
       "video": "pending",
       "runtime": "Standard comparison form only",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-compare-minerals"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#calc-compare-minerals",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "ref.gem_atlas",
+        "identify.mineralogy"
+      ]
     },
     {
       "id": "ref.gem_atlas",
       "displayName": "Gem Property Atlas",
-      "description": "Searchable GIA Charts A & B property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
+      "description": "Searchable gemstone property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "GemPropertyAtlas",
@@ -472,7 +652,14 @@
       "screenshot": null,
       "video": "pending",
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gem-atlas"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gem-atlas",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "identify.gemology",
+        "calc.ri_lookup",
+        "calc.specific_gravity"
+      ],
+      "current_documentation": "../FEATURE_CATALOG.md"
     },
     {
       "id": "ref.cut_library",
@@ -487,7 +674,14 @@
       "screenshot": null,
       "video": "pending",
       "runtime": "unverified",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-cut-library"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-cut-library",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.inclusion_plotter",
+        "lab.fancy_diamond",
+        "calc.calibrated",
+        "calc.weight_estimator"
+      ]
     },
     {
       "id": "lab.diamond_grading",
@@ -502,7 +696,14 @@
       "screenshot": "screenshots/diamond-grading.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-diamond-grading"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-diamond-grading",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.inclusion_plotter",
+        "lab.diamond_proportions",
+        "lab.lgd_screening",
+        "lab.fancy_diamond"
+      ]
     },
     {
       "id": "lab.diamond_proportions",
@@ -517,7 +718,13 @@
       "screenshot": "screenshots/diamond-proportions.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-diamond-proportions"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-diamond-proportions",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.diamond_grading",
+        "ref.cut_library",
+        "history.cut_evolution"
+      ]
     },
     {
       "id": "lab.lgd_screening",
@@ -532,7 +739,13 @@
       "screenshot": "screenshots/diamond-screening.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-lgd-screening"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-lgd-screening",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "lab.diamond_grading",
+        "lab.fancy_diamond",
+        "lab.treatments_synthetics"
+      ]
     },
     {
       "id": "lab.absorption_spectra",
@@ -547,7 +760,13 @@
       "screenshot": "screenshots/optics-lab.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-absorption-spectra"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-absorption-spectra",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.uv_fluorescence",
+        "lab.refractometer",
+        "ref.gemstone_encyclopedia"
+      ]
     },
     {
       "id": "lab.uv_fluorescence",
@@ -562,7 +781,12 @@
       "screenshot": "screenshots/feature-lab-uv-fluorescence-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-uv-fluorescence"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-uv-fluorescence",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.absorption_spectra",
+        "lab.treatments_synthetics"
+      ]
     },
     {
       "id": "lab.refractometer",
@@ -577,7 +801,13 @@
       "screenshot": "screenshots/feature-lab-refractometer-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-refractometer"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-refractometer",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "calc.birefringence",
+        "calc.ri_lookup",
+        "identify.gemology"
+      ]
     },
     {
       "id": "lab.spectroscopy_units",
@@ -592,7 +822,13 @@
       "screenshot": "screenshots/optics-raman-detail.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-spectroscopy-units"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-spectroscopy-units",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.absorption_spectra",
+        "lab.uv_fluorescence",
+        "lab.lgd_screening"
+      ]
     },
     {
       "id": "ref.origins_atlas",
@@ -607,7 +843,13 @@
       "screenshot": "screenshots/origins.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-origins-atlas"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-origins-atlas",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.optical_phenomena",
+        "ref.trade_color_terms",
+        "ref.gemstone_encyclopedia"
+      ]
     },
     {
       "id": "ref.optical_phenomena",
@@ -622,7 +864,13 @@
       "screenshot": "screenshots/feature-ref-optical-phenomena.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optical-phenomena"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optical-phenomena",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.origins_atlas",
+        "ref.optics",
+        "ref.gemstone_encyclopedia"
+      ]
     },
     {
       "id": "lab.treatments_synthetics",
@@ -637,7 +885,13 @@
       "screenshot": "screenshots/treatments.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-treatments-synthetics"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-treatments-synthetics",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.separation_assistant",
+        "ref.gemstone_encyclopedia",
+        "ref.trade_color_terms"
+      ]
     },
     {
       "id": "lab.separation_assistant",
@@ -652,7 +906,13 @@
       "screenshot": "screenshots/feature-lab-separation-assistant.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-separation-assistant"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-separation-assistant",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "lab.treatments_synthetics",
+        "ref.gemstone_encyclopedia",
+        "identify.gemology"
+      ]
     },
     {
       "id": "ref.gemstone_encyclopedia",
@@ -667,7 +927,14 @@
       "screenshot": "screenshots/gemstone-encyclopedia.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gemstone-encyclopedia"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gemstone-encyclopedia",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.trade_color_terms",
+        "identify.gemology",
+        "calc.calibrated",
+        "ref.gem_atlas"
+      ]
     },
     {
       "id": "ref.gemstone_comparison",
@@ -682,7 +949,12 @@
       "screenshot": "screenshots/feature-ref-gemstone-comparison.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gemstone-comparison"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-gemstone-comparison",
+      "category": "IDENTIFICATION",
+      "relatedFeatureIds": [
+        "ref.gemstone_encyclopedia",
+        "identify.gemology"
+      ]
     },
     {
       "id": "ref.trade_color_terms",
@@ -697,12 +969,20 @@
       "screenshot": "screenshots/trade-color.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-trade-color-terms"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-trade-color-terms",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.color_lab",
+        "lab.fancy_diamond",
+        "lab.pearl",
+        "maps.explorer",
+        "ref.dictionary"
+      ]
     },
     {
       "id": "ref.color_lab",
       "displayName": "Hue, Tone and Saturation",
-      "description": "Illustrative Hue, Tone & Saturation progressions with searchable local gemstone color & absorption/pleochroism library",
+      "description": "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround & live CIEDE2000 ΔE00 comparison",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "ColorReference",
@@ -712,7 +992,14 @@
       "screenshot": "screenshots/feature-ref-color-lab.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-color-lab"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-color-lab",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.fancy_diamond",
+        "lab.pearl.color_shapes",
+        "ref.dictionary"
+      ],
+      "current_documentation": "../RELEASE_1.7.0.md"
     },
     {
       "id": "ref.dictionary",
@@ -727,7 +1014,13 @@
       "screenshot": "screenshots/dictionary-definition-hydrothermal.webp",
       "video": "pending",
       "runtime": "search screen captured",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-dictionary"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-dictionary",
+      "category": "DICTIONARY_TERMINOLOGY",
+      "relatedFeatureIds": [
+        "ref.optics",
+        "lab.fancy_diamond",
+        "lab.pearl"
+      ]
     },
     {
       "id": "ref.optics",
@@ -742,7 +1035,13 @@
       "screenshot": "screenshots/feature-ref-optics.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optics"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-optics",
+      "category": "DICTIONARY_TERMINOLOGY",
+      "relatedFeatureIds": [
+        "calc.birefringence",
+        "calc.critical_angle",
+        "ref.dictionary"
+      ]
     },
     {
       "id": "ref.mohs",
@@ -757,7 +1056,12 @@
       "screenshot": "screenshots/feature-ref-mohs-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-mohs"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-mohs",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "identify.mineralogy",
+        "ref.crystals"
+      ]
     },
     {
       "id": "ref.periodic_table",
@@ -772,7 +1076,12 @@
       "screenshot": "screenshots/feature-ref-periodic-table-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-periodic-table"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-periodic-table",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "calc.formula",
+        "ref.crystals"
+      ]
     },
     {
       "id": "ref.crystals",
@@ -787,7 +1096,12 @@
       "screenshot": "screenshots/feature-ref-crystals-light.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-crystals"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-crystals",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "identify.mineralogy",
+        "ref.mohs"
+      ]
     },
     {
       "id": "history.jewelry_atlas",
@@ -802,7 +1116,14 @@
       "screenshot": "screenshots/feature-history-jewelry-atlas.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-jewelry-atlas"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-jewelry-atlas",
+      "category": "JEWELRY_HISTORY",
+      "relatedFeatureIds": [
+        "history.cut_evolution",
+        "history.mourning",
+        "history.houses",
+        "ref.cut_library"
+      ]
     },
     {
       "id": "history.cut_evolution",
@@ -817,7 +1138,12 @@
       "screenshot": "screenshots/feature-history-cut-evolution.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-cut-evolution"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-cut-evolution",
+      "category": "JEWELRY_HISTORY",
+      "relatedFeatureIds": [
+        "ref.cut_library",
+        "history.jewelry_atlas"
+      ]
     },
     {
       "id": "history.mourning",
@@ -832,7 +1158,11 @@
       "screenshot": "screenshots/feature-history-mourning.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-mourning"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-mourning",
+      "category": "JEWELRY_HISTORY",
+      "relatedFeatureIds": [
+        "history.jewelry_atlas"
+      ]
     },
     {
       "id": "history.houses",
@@ -847,7 +1177,11 @@
       "screenshot": "screenshots/feature-history-houses.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-houses"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-houses",
+      "category": "JEWELRY_HISTORY",
+      "relatedFeatureIds": [
+        "history.jewelry_atlas"
+      ]
     },
     {
       "id": "history.period_assistant",
@@ -865,7 +1199,13 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-period-assistant"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#history-period-assistant",
+      "category": "JEWELRY_HISTORY",
+      "relatedFeatureIds": [
+        "history.jewelry_atlas",
+        "history.cut_evolution",
+        "ref.cut_library"
+      ]
     },
     {
       "id": "maps.explorer",
@@ -880,7 +1220,12 @@
       "screenshot": "screenshots/knowledge-maps.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#maps-explorer"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#maps-explorer",
+      "category": "KNOWLEDGE_MAPS",
+      "relatedFeatureIds": [
+        "history.jewelry_atlas",
+        "pub.research"
+      ]
     },
     {
       "id": "lab.colored_stone_clarity",
@@ -895,7 +1240,13 @@
       "screenshot": "screenshots/colored-stone-clarity.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-colored-stone-clarity"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-colored-stone-clarity",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.cutting_quality",
+        "lab.inclusion_plotter",
+        "ref.gemstone_encyclopedia"
+      ]
     },
     {
       "id": "lab.cutting_quality",
@@ -910,7 +1261,13 @@
       "screenshot": "screenshots/feature-lab-cutting-quality.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-cutting-quality"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-cutting-quality",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.colored_stone_clarity",
+        "calc.critical_angle",
+        "calc.weight_estimator"
+      ]
     },
     {
       "id": "lab.inclusion_plotter",
@@ -928,12 +1285,20 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-inclusion-plotter"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-inclusion-plotter",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.examination_workbench",
+        "lab.diamond_grading",
+        "lab.colored_stone_clarity",
+        "ref.cut_library",
+        "lab.treatments_synthetics"
+      ]
     },
     {
       "id": "lab.examination_workbench",
       "displayName": "Unified Professional Examination Workbench",
-      "description": "Offline multi-gemstone & multi-metal examination environment combining trade description builder, linked inclusion plots, condition/damage/repairs logs, provenance, attachments, cost/value worksheet & printable PDF/JSON backup",
+      "description": "Shared Jewelry Record (SQLite v3), Structured Color & Cut-Optics Grading Sheet, multi-gemstone & multi-metal dossiers, Appraisal Companion, condition/damage/repairs, provenance, attachments, reviewed C04/C06 exports & AES-256-GCM encrypted backup",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "ExaminationWorkbench",
@@ -946,7 +1311,176 @@
         "status": "pending"
       },
       "runtime": "fictional backup restored into cleared demo app state",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-examination-workbench"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-examination-workbench",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.appraisal_companion",
+        "lab.dealer_workbench",
+        "lab.trade_disclosure",
+        "lab.inclusion_plotter",
+        "lab.precious_metals"
+      ],
+      "current_documentation": "../CROSS_TOOL_WORKFLOWS.md"
+    },
+    {
+      "id": "lab.opal_lab",
+      "displayName": "Opal Laboratory",
+      "description": "Dual-layer Opal-A/CT/C vs. commercial classification, ASTM D1535 N1–N9 neutral body tone guide on Munsell N6 mat, play-of-color vs. matrix pattern guard, hydrophane safety & assembled doublet/triplet schematics",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.trade_disclosure",
+        "lab.treatments_synthetics",
+        "ref.origins_atlas",
+        "calc.cabochon"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-opal-lab",
+      "screenshot": "screenshots/v150-04-opal-lab.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/04_opal_laboratory.md"
+    },
+    {
+      "id": "lab.trade_disclosure",
+      "displayName": "Trade Disclosure & Misnomer Checker",
+      "description": "U.S. FTC 16 CFR Part 23 advisory disclosure review, treatment vs. description contradiction detection & gemstone, pearl, and precious metal misnomer warnings",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.treatments_synthetics",
+        "lab.examination_workbench",
+        "lab.opal_lab",
+        "ref.dictionary"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-trade-disclosure",
+      "screenshot": "screenshots/v150-01-trade-disclosure.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/01_trade_disclosure_checker.md"
+    },
+    {
+      "id": "lab.dealer_workbench",
+      "displayName": "Dealer Inventory, Memo & Consignment Workbench",
+      "description": "Unified offline dealer workbench on Shared Jewelry Record (SQLite v3): stock tracking, incoming/outgoing memo & consignment, partial sale/return reconciliation, ownership vs. custody, integer-minor-unit settlements & private Colored-Stone Valuation Ledger",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.examination_workbench",
+        "lab.trade_credit",
+        "lab.brokerage_contract",
+        "calc.diamond_price_calculator",
+        "lab.trade_disclosure"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-dealer-workbench",
+      "screenshot": "screenshots/v150-06-dealer-workbench.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/06_dealer_inventory_memo_consignment.md"
+    },
+    {
+      "id": "lab.trade_credit",
+      "displayName": "Trade Credit & Counterparty Risk",
+      "description": "Checked-integer counterparty exposure ledger with historical as-of reconstruction, aging buckets, partial memo-to-invoice conversion without double counting, and separate multi-currency totals",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.dealer_workbench",
+        "lab.brokerage_contract",
+        "lab.aml_kyc_companion",
+        "lab.examination_workbench"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-trade-credit",
+      "screenshot": "screenshots/v150-08-trade-credit.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/08_trade_credit_and_counterparty_risk.md"
+    },
+    {
+      "id": "lab.brokerage_contract",
+      "displayName": "Brokerage & Trade Contract",
+      "description": "Operational jewelry brokerage calculator with flat, progressive, and whole-amount commission tiers, deterministic largest-remainder multi-broker splits, and evidence-reconciled settlement",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.dealer_workbench",
+        "lab.trade_credit",
+        "lab.aml_kyc_companion",
+        "lab.trade_disclosure"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-brokerage-contract",
+      "screenshot": "screenshots/v150-09-brokerage-contract.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/09_brokerage_and_trade_contract.md"
+    },
+    {
+      "id": "lab.aml_kyc_companion",
+      "displayName": "AML / KYC Organizational Companion",
+      "description": "Offline organizational KYC checklist with strict zero-free-text storage, authenticated scope enforcement, encrypted vault references, conservative expiration checks, and user-defined review thresholds",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.trade_credit",
+        "lab.brokerage_contract",
+        "lab.dealer_workbench",
+        "lab.trade_disclosure"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-aml-kyc-companion",
+      "screenshot": "screenshots/v150-10-aml-kyc.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/10_aml_kyc_companion.md"
+    },
+    {
+      "id": "lab.multi_lab_comparator",
+      "displayName": "Multi-Lab Report Comparator",
+      "description": "Side-by-side structured gemological report comparison preserving verbatim observation states (Observed, Negative Finding, Opinion, Not Reported) with user-defined tolerance parameters and revision lineage",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.examination_workbench",
+        "lab.trade_disclosure",
+        "lab.treatments_synthetics",
+        "ref.origins_atlas"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-multi-lab-comparator",
+      "screenshot": "screenshots/v150-11-multilab-comparator.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/11_multi_lab_report_comparator.md"
+    },
+    {
+      "id": "lab.advanced_spectroscopy",
+      "displayName": "Advanced Spectroscopy Companion (7 Modalities)",
+      "description": "Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF & XRD reference bands, COD crystal metadata, instrument advisor & local spectrum importer with modality-specific axis validation",
+      "category": "LABORATORY",
+      "parentFeatureId": "lab.absorption_spectra",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.absorption_spectra",
+        "lab.spectroscopy_units",
+        "lab.examination_workbench"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-advanced-spectroscopy",
+      "screenshot": "screenshots/v150-03-advanced-spectroscopy.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../tutorials/03_advanced_spectroscopy.md"
+    },
+    {
+      "id": "lab.appraisal_companion",
+      "displayName": "Professional Appraisal Companion",
+      "description": "Structured appraisal assignment metadata, intended use/users, scope, dates, limiting conditions, market comparables, human-entered valuation snapshots & reviewed redacted exports",
+      "category": "LABORATORY",
+      "parentFeatureId": "lab.examination_workbench",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.examination_workbench",
+        "lab.trade_disclosure",
+        "lab.dealer_workbench"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-appraisal-companion",
+      "runtime": "Current screenshot pending",
+      "current_documentation": "../tutorials/02_professional_appraisal_companion.md"
     },
     {
       "id": "lab.precious_metals",
@@ -964,7 +1498,13 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-precious-metals"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-precious-metals",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.rings_settings",
+        "lab.manufacturing_bench",
+        "ref.precious_metals"
+      ]
     },
     {
       "id": "lab.bracelets_bangles",
@@ -979,7 +1519,13 @@
       "screenshot": "screenshots/jewelry-br-size-conv.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-bracelets-bangles"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-bracelets-bangles",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.necklaces_chains",
+        "calc.parcel",
+        "lab.pearl.strand"
+      ]
     },
     {
       "id": "lab.necklaces_chains",
@@ -994,7 +1540,12 @@
       "screenshot": "screenshots/jewelry-nk-length-ref.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-necklaces-chains"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-necklaces-chains",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.pearl.strand",
+        "lab.bracelets_bangles"
+      ]
     },
     {
       "id": "lab.earrings",
@@ -1009,7 +1560,12 @@
       "screenshot": "screenshots/jewelry-er-diamond-stud.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-earrings"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-earrings",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.parcel",
+        "calc.weight_estimator"
+      ]
     },
     {
       "id": "lab.rings_settings",
@@ -1024,7 +1580,13 @@
       "screenshot": "screenshots/jewelry-rg-band-weight.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-rings-settings"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-rings-settings",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "calc.ring_size",
+        "calc.parcel",
+        "calc.calibrated"
+      ]
     },
     {
       "id": "lab.manufacturing_bench",
@@ -1039,7 +1601,12 @@
       "screenshot": "screenshots/jewelry-mf-wire-weight.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-manufacturing-bench"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-manufacturing-bench",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.precious_metals",
+        "lab.plating_surface"
+      ]
     },
     {
       "id": "lab.plating_surface",
@@ -1054,7 +1621,12 @@
       "screenshot": "screenshots/jewelry-pl-thickness-conv.webp",
       "video": "pending",
       "runtime": "category form opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-plating-surface"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#lab-plating-surface",
+      "category": "CALCULATOR",
+      "relatedFeatureIds": [
+        "lab.manufacturing_bench",
+        "ref.precious_metals"
+      ]
     },
     {
       "id": "ref.precious_metals",
@@ -1069,7 +1641,12 @@
       "screenshot": "screenshots/feature-ref-precious-metals.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-precious-metals"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-precious-metals",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.precious_metals",
+        "lab.plating_surface"
+      ]
     },
     {
       "id": "atlas.jewelry_styles",
@@ -1084,7 +1661,13 @@
       "screenshot": "screenshots/jewelry-design.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-jewelry-styles"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-jewelry-styles",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "atlas.gemstone_settings",
+        "atlas.jewelry_anatomy",
+        "history.jewelry_atlas"
+      ]
     },
     {
       "id": "atlas.gemstone_settings",
@@ -1099,7 +1682,12 @@
       "screenshot": "screenshots/feature-atlas-gemstone-settings.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-gemstone-settings"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-gemstone-settings",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.rings_settings",
+        "atlas.jewelry_anatomy"
+      ]
     },
     {
       "id": "atlas.surface_finishes",
@@ -1114,7 +1702,12 @@
       "screenshot": "screenshots/feature-atlas-surface-finishes.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-surface-finishes"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-surface-finishes",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "atlas.plating_coatings",
+        "atlas.decorative_enameling"
+      ]
     },
     {
       "id": "atlas.plating_coatings",
@@ -1129,7 +1722,12 @@
       "screenshot": "screenshots/feature-atlas-plating-coatings.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-plating-coatings"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-plating-coatings",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.plating_surface",
+        "ref.precious_metals"
+      ]
     },
     {
       "id": "atlas.chain_constructions",
@@ -1144,7 +1742,12 @@
       "screenshot": "screenshots/feature-atlas-chain-constructions.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-chain-constructions"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-chain-constructions",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "lab.necklaces_chains",
+        "atlas.clasps_findings"
+      ]
     },
     {
       "id": "atlas.clasps_findings",
@@ -1159,7 +1762,12 @@
       "screenshot": "screenshots/feature-atlas-clasps-findings.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-clasps-findings"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-clasps-findings",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "history.period_assistant",
+        "atlas.jewelry_anatomy"
+      ]
     },
     {
       "id": "atlas.decorative_enameling",
@@ -1174,7 +1782,12 @@
       "screenshot": "screenshots/feature-atlas-decorative-enameling.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-decorative-enameling"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-decorative-enameling",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "atlas.surface_finishes",
+        "lab.manufacturing_bench"
+      ]
     },
     {
       "id": "atlas.jewelry_anatomy",
@@ -1189,7 +1802,12 @@
       "screenshot": "screenshots/feature-atlas-jewelry-anatomy.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-jewelry-anatomy"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#atlas-jewelry-anatomy",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.dictionary",
+        "atlas.gemstone_settings"
+      ]
     },
     {
       "id": "tool.jewelry_description_builder",
@@ -1204,7 +1822,14 @@
       "screenshot": "screenshots/feature-tool-jewelry-description-builder.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-jewelry-description-builder"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-jewelry-description-builder",
+      "category": "LABORATORY",
+      "relatedFeatureIds": [
+        "lab.examination_workbench",
+        "lab.pearl",
+        "lab.fancy_diamond.builder",
+        "history.period_assistant"
+      ]
     },
     {
       "id": "pub.research",
@@ -1219,7 +1844,13 @@
       "screenshot": "screenshots/feature-pub-research.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#pub-research"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#pub-research",
+      "category": "PUBLICATIONS",
+      "relatedFeatureIds": [
+        "pub.mind_maps",
+        "ref.color_lab",
+        "ref.dictionary"
+      ]
     },
     {
       "id": "pub.mind_maps",
@@ -1234,7 +1865,11 @@
       "screenshot": "screenshots/feature-pub-mind-maps.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#pub-mind-maps"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#pub-mind-maps",
+      "category": "PUBLICATIONS",
+      "relatedFeatureIds": [
+        "pub.research"
+      ]
     },
     {
       "id": "beta.feedback",
@@ -1249,7 +1884,48 @@
       "screenshot": "screenshots/feature-beta-feedback.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#beta-feedback"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#beta-feedback",
+      "category": "BETA_FEEDBACK",
+      "relatedFeatureIds": [
+        "tool.testing_assistant",
+        "help.center",
+        "pub.research"
+      ]
+    },
+    {
+      "id": "calc.diamond_price_calculator",
+      "displayName": "Diamond Price Calculator",
+      "description": "Exact-decimal bidirectional diamond price calculator (discount %, net $/ct, net total), quick presets, authorized CSV import, price matrix & memory",
+      "category": "CALCULATOR",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "lab.diamond_grading",
+        "lab.fancy_diamond",
+        "calc.weight_estimator",
+        "lab.diamond_recut_planner"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#calc-diamond-price-calculator",
+      "screenshot": "screenshots/v150-hero-diamond-price.webp",
+      "runtime": "Historical Build 57 screenshot",
+      "current_documentation": "../FEATURE_CATALOG.md"
+    },
+    {
+      "id": "lab.diamond_recut_planner",
+      "displayName": "Diamond Recut & Yield Planner",
+      "description": "Scientifically qualified Round Brilliant diamond recutting workbench: geometry consistency, idealized 2D/3D containment, modeled weight retention range, commercial thresholds & financial recut analysis",
+      "category": "LABORATORY",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "calc.diamond_price_calculator",
+        "lab.diamond_grading",
+        "lab.inclusion_plotter",
+        "lab.examination_workbench"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#lab-diamond-recut-planner",
+      "runtime": "Current screenshot pending",
+      "current_documentation": "../FEATURE_CATALOG.md"
     },
     {
       "id": "ref.birthstones_traditions",
@@ -1267,7 +1943,15 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-birthstones-traditions"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-birthstones-traditions",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "tool.birthstone_finder",
+        "tool.anniversary_finder",
+        "tool.jewelry_gift_finder",
+        "ref.gemstone_encyclopedia",
+        "history.jewelry_atlas"
+      ]
     },
     {
       "id": "tool.birthstone_finder",
@@ -1282,7 +1966,13 @@
       "screenshot": "screenshots/feature-tool-birthstone-finder.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-birthstone-finder"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-birthstone-finder",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.birthstones_traditions",
+        "ref.gemstone_encyclopedia",
+        "tool.jewelry_gift_finder"
+      ]
     },
     {
       "id": "tool.anniversary_finder",
@@ -1297,7 +1987,13 @@
       "screenshot": "screenshots/feature-tool-anniversary-finder.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-anniversary-finder"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-anniversary-finder",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.birthstones_traditions",
+        "lab.precious_metals",
+        "tool.jewelry_gift_finder"
+      ]
     },
     {
       "id": "tool.jewelry_gift_finder",
@@ -1312,7 +2008,14 @@
       "screenshot": "screenshots/feature-tool-jewelry-gift-finder.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-jewelry-gift-finder"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-jewelry-gift-finder",
+      "category": "REFERENCE_ATLAS",
+      "relatedFeatureIds": [
+        "ref.birthstones_traditions",
+        "tool.birthstone_finder",
+        "tool.anniversary_finder",
+        "atlas.jewelry_styles"
+      ]
     },
     {
       "id": "help.center",
@@ -1330,7 +2033,12 @@
         "status": "pending"
       },
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#help-center"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#help-center",
+      "category": "BETA_FEEDBACK",
+      "relatedFeatureIds": [
+        "tool.testing_assistant",
+        "beta.feedback"
+      ]
     },
     {
       "id": "tool.testing_assistant",
@@ -1345,7 +2053,27 @@
       "screenshot": "screenshots/testing-assistant.webp",
       "video": "pending",
       "runtime": "page opened",
-      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-testing-assistant"
+      "operating_instructions": "OPERATING_INSTRUCTIONS.md#tool-testing-assistant",
+      "category": "BETA_FEEDBACK",
+      "relatedFeatureIds": [
+        "beta.feedback",
+        "help.center"
+      ]
+    },
+    {
+      "id": "discover.collection",
+      "displayName": "Saved Mineral Collection & Favorites",
+      "description": "Review your favorited minerals and launch side-by-side specimen comparisons offline",
+      "category": "REFERENCE_ATLAS",
+      "parentFeatureId": "",
+      "edition": "ALL_EDITIONS",
+      "relatedFeatureIds": [
+        "calc.compare_minerals",
+        "ref.gem_atlas"
+      ],
+      "documentation": "REGISTERED_FEATURE_INDEX.md#discover-collection",
+      "runtime": "Current screenshot pending",
+      "current_documentation": "../MINERALATLAS_USER_GUIDE.md"
     }
   ],
   "calculation_modes": [
@@ -3022,5 +3750,8 @@
         "displayed": "43.6 seconds"
       }
     }
-  ]
+  ],
+  "catalog_version": "1.7.0",
+  "catalog_build": 59,
+  "catalog_commit": "01ef99ef33fb621c98e1a0ac026701c81387f545"
 }
