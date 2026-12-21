@@ -1,30 +1,29 @@
 # MineralAtlas — Comprehensive Offline User Guide
 
-**Version:** `v1.0.0-rc4` (Build 45) · **Platform:** Android 8.0+ (API 26+) · **100% Offline**
+**Version:** `v1.7.0` (Build 59 — Official Unified Full Edition) · **Platform:** Android 8.0+ (API 26+) · **Offline-First**
 
-[Illustrated guide](illustrated/README.md) · [All feature IDs](illustrated/REGISTERED_FEATURE_INDEX.md) · [Jewelry calculator manual](illustrated/JEWELRY_CALCULATORS.md) · [Screenshot gallery](illustrated/screenshots/README.md)
+[Illustrated guide](illustrated/README.md) · [All feature IDs](illustrated/REGISTERED_FEATURE_INDEX.md) · [Jewelry calculator manual](illustrated/JEWELRY_CALCULATORS.md) · [v1.7.0 Release Notes](RELEASE_1.7.0.md) · [Screenshot gallery](illustrated/screenshots/README.md)
 
-Build 45 is a Release Candidate. The Standard APK does not bundle the private mineral catalog or the GIA Gem Property Atlas. Use the public dictionary and 91-gemstone encyclopedia for Standard reference workflows. The expanded mineral catalog, identification candidate catalog and private artwork require the Private Scientific Edition.
+MineralAtlas distributes as one unified **Full Edition** APK (`MineralAtlas-v1.7.0-full.apk`) bundling the complete mineralogical, gemological, photography, cut artwork, GIA Gem Property Atlas, SQLite v3 Shared Jewelry Record, and GemColor scientific engines offline.
 
 ## 1. Welcome & Core Principles
 
 MineralAtlas is an independent scientific workstation for gemologists, jewelers, mineralogists, appraisers, dealers, collectors, researchers, and students. Originally created in 2009 as **Pocket Minerals** and reimagined in 2026 by **Farshid Roshanravan** (*Gemologist · Appraiser · Author · Independent Developer*), it follows four strict principles:
 
-1. **100% Offline Reliability:** Zero `INTERNET` or `ACCESS_NETWORK_STATE` permissions. Works in bank vaults, trade shows, mines, classrooms, and airplanes.
+1. **Offline-First Reliability:** Every scientific database, calculation engine, procedural facet visualizer, examination store, and trade ledger runs 100% offline. Optional networking (`INTERNET`, `ACCESS_NETWORK_STATE`) is strictly scoped to user-initiated GitHub release update checks (OFF by default) and authorized subscriber Diamond Price List downloads.
 2. **Scientific Integrity:** Every calculation clearly distinguishes **Exact Mathematical Identities**, **Empirical Estimates**, and **Theoretical Physical Models**. Missing data is never fabricated.
 3. **Observed vs. Verified Discipline:** In dossiers and descriptions, stamped purity marks, visual observations, measured constants, estimated mounted weights, and user-supplied provenance are kept strictly separate.
 4. **Complete Privacy & Free Access:** Zero ads, zero telemetry, zero accounts, and zero paywalls.
 
-## 2. Six Primary Workspaces
+## 2. Five Primary Workspaces
 
-- **Discover:** Universal Tool Finder (supports natural-language tasks, typos, and `"How do I ...?"` help queries), Collection/Favorites, recently viewed minerals, and quick jumps.
-- **Explore:** Offline Mineral Encyclopedia with crystal-system, chemical, and hardness filters, linked to Molar Mass, Periodic Table, Mohs/Knoop Scale, and Crystal Systems.
+- **Discover:** Universal Tool Finder (supports natural-language tasks, typos, and `"How do I ...?"` help queries), customizable Homepage Pinned Tools, Quick Navigation (Examination Workbench, Jewelry Identification, Recently Used), Dynamic Featured Specimens, and direct Mineralogy access.
 - **Identify:** Quick, Gemology, and Mineralogy diagnostic engines with Strict/Flexible range matching and instant measurement handoffs from Specific Gravity, Birefringence, Critical Angle, and Refractometer.
-- **Gemology:** Dedicated gemology hub housing Gem Property Atlas (Private Edition), Gemstone Identification, Dictionary, Fancy Color Diamond Lab (27-hue wheel), Diamond D–Z/Clarity/Proportions/LGD Screening, Pearl Lab (7 Value Factors, 2025 Nacre, 19-hue wheel, weight & strands), Optics/Spectra/UV/Refractometer/Raman Lab, 91-Gemstone Encyclopedia & 4-stone Comparison, Treatments/Synthetics, Origins/Phenomena, Trade Color Terminology, Colored Stone Clarity, and Unified Inclusion Plotter.
-- **Jewelry:** Dedicated 6-category jewelry hub uniting Precious Metals & Metallurgy (31 alloys), 60 Jeweler's Calculators (alloys, rings, bangles, necklaces, earrings, casting, Faraday plating), Jewelry Design/Settings/Finishes/Chains/Clasps/Enameling/Anatomy Atlas (208 profiles + 10 zoomable diagrams + native English 2011 vintage and estate reference), Jewelry History (42 global/Western eras, 14 houses), Period Identification Assistant, 12 overhauled Interactive Knowledge Maps (748 nodes), and the Unified Professional Examination Workbench.
-- **Tools:** Full grouped directory of calculators, laboratories, references, the 22-category Offline Help Center, and the 14-category In-App Testing Assistant.
+- **Gemology:** Dedicated gemology hub housing the 4,144-species Mineralogy Encyclopedia, 91-Gemstone Encyclopedia (bidirectionally linked), Gem Property Atlas, Dictionary, **Perceptual ColorLab (`WP-01`/`WP-02`/`WP-04`: 31 hues, Tone 0–10, Sat 1–6, CIEDE2000 ΔE00, Cut-Optics Simulator & Munsell N6)**, **Fancy Color Diamond Lab (with D65 CIELAB/OKLCH & Compare ΔE00)**, Diamond D–Z/Clarity/Proportions/LGD Screening, Diamond Recut & Yield Planner, **Opal Laboratory (ASTM D1535 N1–N9 on N6 mat)**, **Pearl Lab (with N6 viewing surround)**, **Optics/Advanced 7-Modality Spectroscopy (with 8-rule UV-Vis-NIR pre-flight & embedded Color-Change/Pleochroism simulators)**, Treatments/Synthetics, Trade Disclosure Checker, Origins/Phenomena, Trade Color Terminology, Colored Stone Clarity (upgraded 7-cut Cutting Quality Evaluator), Multi-Lab Report Comparator, and Unified Inclusion Plotter (26 GIA DDG-11 symbols).
+- **Jewelry:** Dedicated jewelry hub uniting Precious Metals & Metallurgy (31 alloys), 60 Jeweler's Calculators, Jewelry Design/Settings/Anatomy Atlas (208 profiles + 10 zoomable diagrams + Periods of Vintage & Estate Jewelry), Jewelry History (42 eras, 14 houses), Period Identification Assistant, 12 Interactive Knowledge Maps (748 nodes), **Examination Workbench (SQLite v3 Structured Color Grading Sheet, Appraisal Companion, C04/C06 reviewed exports & AES-256-GCM encrypted backup)**, **Dealer Workbench (Inventory/Memo/Consignment + private Colored-Stone Valuation Ledger)**, Trade Credit, Brokerage & Trade Contract, and AML/KYC Companion.
+- **Tools:** Full grouped directory of calculators, laboratories, references, the Offline Help Center, and the In-App Testing Assistant.
 
-*Portrait phones display a compact 6-tab bottom bar; landscape phones and tablets (`≥ 600 dp`) automatically switch to a left-hand `NavigationRail`.*
+*Portrait phones display a balanced 5-tab bottom bar; landscape phones and tablets (`≥ 600 dp`) automatically switch to a left-hand `NavigationRail`.*
 
 ## 3. Contextual Help (`?`), Onboarding & Practical Examples
 

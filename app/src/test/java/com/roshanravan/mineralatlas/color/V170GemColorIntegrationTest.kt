@@ -194,4 +194,12 @@ class V170GemColorIntegrationTest {
         assertEquals("item_v170_1", restoredDossiers.first().id)
         assertEquals(v3Sample, restoredV3)
     }
+
+    @Test
+    fun testV170ToolsDiscoverableInUniversalSearch() {
+        assertEquals("ref.color_lab", UniversalSearchEngine.searchFeatures("ciede2000 munsell n6", true).first().feature.id)
+        assertEquals("lab.dealer_workbench", UniversalSearchEngine.searchFeatures("colored stone valuation ledger", true).first().feature.id)
+        assertEquals("lab.examination_workbench", UniversalSearchEngine.searchFeatures("structured color grading sheet", true).first().feature.id)
+        assertEquals("lab.opal_lab", UniversalSearchEngine.searchFeatures("astm d1535 opal", true).first().feature.id)
+    }
 }

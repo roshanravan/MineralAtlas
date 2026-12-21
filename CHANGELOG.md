@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.7.0 Consolidated GemColor Science, Procedural Facet Optics & Private Valuation Release (Full Edition) · Build 58
+## v1.7.0 Consolidated GemColor Science, Procedural Facet Optics & Private Valuation Release (Official Full Edition) · Build 59
 
 - **Shared Gemological Colorimetry Engine (`WP-01` — `color/GemColorEngine.kt`, `color/GemNomenclatureValidator.kt`, `color/MunsellRenotationEngine.kt`, `SourceAttribution.kt`):**
   - Pure-Kotlin, zero-dependency scientific colorimetry engine implementing CIE 15:2018 XYZ/xyY/CIELAB/CIELCh, Sharma et al. (2005) CIEDE2000 (verified across 34/34 reference pairs, max error `4.95e-5`, ~322 ns/op; strictly split into same-illuminant `deltaE2000()`, explicit `deltaE2000WithBradfordCat()`, and observer-adapted `deltaE2000ColorChangeAppearance()`), W3C CSS Color 4 OKLab/OKLCH (`< 1e-14` white residual), IEC 61966-2-1 sRGB & API 26+ Display P3 gamut mapping with `gamutDeltaE00`, ASTM D1535-08 neutral Munsell gray scale (`N1–N9`), analytical Planckian Illuminant A (`T = 2855.54 K`), 8-rule `validateSpectrumInput()`, and polar-cylindrical + cubic Lagrange Munsell renotation engine (table bundling cleanly gated behind `VAL-01`).
@@ -21,6 +21,8 @@
   - Added 8-rule `validateSpectrumInput()` pre-flight diagnostics for `uvvisnir` traces while keeping bundled CIE 1931 2° `CC BY-SA 4.0` CSV integration explicitly gated (`CIE_CC_BY_SA_DATASET_CLEARED = false`) pending `VAL-02`.
 - **Private Colored-Stone Valuation Ledger (`WP-07` — `color/ColoredStoneValuationEngine.kt`, `color/ColoredStoneValuationPanel.kt`, `DealerWorkbenchScreen.kt`):**
   - Added user-private & auction-comparable colored-stone valuation brackets (`carat_range` & `calibrated_mm`), user-defined adjustment rules (`[500..50,000] bp`), overflow-checked exact integer minor-unit arithmetic (`CheckedMoneyMath` + `CurrencySpec` + `BigDecimal`), staleness detection, and immutable `calculation_event` audit snapshots. Ships **zero** commercial prices or fabricated multipliers (`DEC-08` / `VAL-08`).
+- **In-App Discovery, What's New & Version History (`HelpRegistry.kt`, `AboutHubScreens.kt`, `UniversalSearchEngine.kt`):**
+  - Added the `v1.7.0 (Build 59)` offline What's New entry with quick-launch shortcuts (`ColorLab`, `Fancy Diamond Lab`, `Examination Workbench`, `Dealer Workbench`), brought About Version History current through `v1.5.0 (Build 57)` and `v1.7.0 (Build 59)`, and expanded Universal Tool Finder keywords (`CIEDE2000`, `OKLCH`, `Display P3`, `Munsell N6`, `31 hues`, `cut optics`, `structured color grading`, `colored stone valuation`, `ASTM D1535`).
 - **Research-Only & Licensing Governance Preserved:**
   - `WP-08` (`PhotoColorAnalyzerEngine`) remains strictly **`RESEARCH ONLY` (disabled in production)** per `DEC-06`, `VAL-04`, and `VAL-07`. Unresolved external gates (`VAL-01`–`VAL-08`) and Cycle II gates remain transparently enforced.
 

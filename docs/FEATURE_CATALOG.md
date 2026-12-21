@@ -1,10 +1,10 @@
 # MineralAtlas — Feature Catalog
 
-Build 45 is a Release Candidate. Browse the [87-entry registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
+**Current Release:** MineralAtlas **v1.7.0 (Build 59 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.0 Release Notes](RELEASE_1.7.0.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
 
-[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md)
+[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.0 Release Notes](RELEASE_1.7.0.md)
 
-This catalog describes the documented RC4 capabilities, grouped by professional task rather than duplicating shortcuts. Expanded private datasets are identified separately. Physical-device verification remains in progress.
+This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
 
 ## Mineralogy and identification
 
@@ -77,7 +77,10 @@ This catalog describes the documented RC4 capabilities, grouped by professional 
 | UV Fluorescence Atlas | Consult 32 long-wave/short-wave UV profiles. |
 | Interactive Refractometer | Learn to interpret modeled readings over 1.30–1.81; not a phone-based physical measurement. |
 | Colored Stone Clarity | Study Type I/II/III clarity expectations across 63 gems. |
-| Cutting Quality Evaluator | Examine cutting characteristics and quality considerations. |
+| Cutting Quality Evaluator | Examine cutting characteristics with live watertight 7-cut procedural facet optics (windowing & extinction on a Munsell N6 surround). |
+| Perceptual ColorLab (WP-01 / WP-02 / WP-04) | CIE 15:2018 / CIEDE2000 / W3C OKLab / Display P3 31-hue, Tone 0–10 & Saturation 1–6 (warm/cool) explorer with watertight 303-facet 7-cut visualization, expandable Cut-Optics Simulator, Munsell N6 surround, and live pairwise ΔE00 pinned swatches. |
+| Opal Laboratory | Dual-layer Opal-A/CT/C vs. commercial classification, ASTM D1535-08 N1–N9 neutral body tone guide on a Munsell N6 mat, play-of-color vs. matrix guard, hydrophane safety, and assembled doublet/triplet schematics. |
+| Advanced 7-Modality Spectroscopy & Color-Change/Pleochroism (WP-06) | Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF, and XRD workflows with C11 axis guards, 8-rule UV-Vis-NIR spectral pre-flight validation, plus embedded Dual-Illuminant Color-Change (`D65`/`D55 → A`) and Polarized Malus Pleochroism simulators. |
 
 ## Pearl Laboratory
 
@@ -150,8 +153,22 @@ Trade conventions vary by region. Folklore and astrological associations are cul
 | Linked Inclusion Plots | Associate observed features with the examined item. |
 | Cost & Value Worksheet | Distinguish markup from gross margin and record assumptions. |
 | Trade Description Builder | Assemble professional descriptions from recorded information. |
-| PDF/TXT/JSON Export | Produce portable records and printable reports. |
-| Offline Backup & Restore | Export and restore dossiers and saved plots locally. |
+| PDF/TXT/JSON Export | Produce reviewed C04/C06 portable records and printable reports including structured color grading scalars (zero unreviewed/vault leakage). |
+| Structured Color & Cut-Optics Sheet (v3, WP-05) | Persist 31-hue/tone/saturation, viewing illuminant, surround, distribution, pleochroism, color change, visual cut optics (`≤ 100%`), `basis`, and `confidence_tier` in SQLite v3 with optional Track 11 `lab_report_id` cross-links. |
+| Offline Encrypted Backup & Restore | Export and restore dossiers, saved plots, and SQLite v3 color/valuation records locally via PBKDF2 + AES-256-GCM (excluding `confidential_vault`). |
+
+## Professional Trade, Compliance & Multi-Lab Companions (v1.3.0 – v1.7.0)
+
+| Tool | Practical application |
+| --- | --- |
+| Dealer Inventory, Memo & Consignment Workbench | Offline stock tracking, incoming/outgoing memo & consignment, partial parcel sale/return reconciliation, ownership vs. custody separation, and exact integer-minor-unit settlements. |
+| Colored-Stone Valuation Ledger (WP-07) | User-private and auction-comparable brackets (`carat_range` & `calibrated_mm`), user-defined `[500..50,000] bp` adjustment rules, 157 ISO 4217 currencies, staleness checks, and immutable audit snapshots inside Dealer Workbench (zero commercial prices bundled). |
+| Trade Disclosure & Misnomer Checker | U.S. FTC 16 CFR Part 23 advisory screening and C08 treatment-contradiction detection (disclosed advisory scope; no automated legal determination). |
+| Professional Appraisal Companion | Structured appraisal documentation supporting human-entered values only with explicit standards/USPAP/ASA/NAJA/IVS gating. |
+| Trade Credit & Counterparty Risk | Checked-integer exposure ledger with historical as-of reconstruction, aging buckets, and atomic partial/full memo-to-invoice conversion. |
+| Brokerage & Trade Contract | Flat, progressive, and whole-amount commission tiers, deterministic largest-remainder multi-broker payout splits, and evidence-reconciled settlement locks. |
+| AML / KYC Organizational Companion | Structured zero-free-text compliance checklists, authenticated session scope checks, and user-defined review thresholds (no hardcoded statutory rules). |
+| Multi-Lab Report Comparator | Verbatim side-by-side gemological report comparison preserving Observed, Negative Finding, Opinion, and Not Reported states with user-defined weight tolerances. |
 
 ## Navigation, guidance and testing
 
@@ -159,4 +176,4 @@ Universal Tool Finder supports natural-language tasks and help queries; favorite
 
 ## Edition and evidence notes
 
-The standard and community editions use the public baseline. The private scientific edition adds expanded mineral data, photographs, Gem Property Atlas and cut artwork. This catalog is grounded in the consolidated feature inventory, user guide and RC4 release notes. The inventory and user guide predate RC4; the English-only and traditions updates supersede their older descriptions. Exact names of all 60 jewelry calculation modes require a separate registry-level audit; the family breakdown above is not a claim that each mode has been individually inspected.
+MineralAtlas is published as one unified official **Full Edition** (`MineralAtlas-v1.7.0-full.apk`, `com.roshanravan.mineralatlas`, Android 8.0+ / API 26+). Unresolved research and licensing gates—including `WP-08` Photographic Color Analyzer (`DEC-06` research-only), `VAL-01` (RIT MCSL Munsell tables), `VAL-02` (CIE `CC BY-SA 4.0` CSV tables), `VAL-03`–`VAL-08`, unverified lab tolerances, statutory AML thresholds, and automated compliance decisions—remain disabled and transparently disclosed.

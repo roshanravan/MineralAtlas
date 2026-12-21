@@ -411,6 +411,25 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 59,
+            versionName = "1.7.0",
+            headline = "MineralAtlas v1.7.0 — Consolidated GemColor Science, Procedural Facet Optics & Private Valuation (Full Edition)",
+            summary = "Unites the pure-Kotlin CIE 15:2018 / CIEDE2000 / W3C OKLab / Display P3 / ASTM D1535 GemColor scientific engine, watertight 7-cut 303-facet procedural gemstone visualization, perceptual upgrades across ColorLab, Fancy Diamond Lab, Opal Lab, Pearl Lab, Cut Library, and Colored Stone Clarity, additive SQLite v3 Structured Color Grading & C04/C06 Reviewed Exports, embedded Dual-Illuminant Color-Change & Malus Pleochroism simulators, and the user-private Colored-Stone Valuation Ledger.",
+            highlights = listOf(
+                "Shared GemColor Engine (WP-01) & Watertight 7-Cut Visualizer (WP-04): Pure-Kotlin CIE 15:2018 XYZ/CIELAB/CIEDE2000, Bradford CAT, OKLab/OKLCH, Display P3 gamut mapping, ASTM D1535 N1–N9 neutral grays, and 303 closed facets across 7 analytical cuts (Round, Oval, Cushion, Emerald Step, Pear, Princess, Cabochon) with zero raster assets and Munsell N6 neutral surrounds.",
+                "Perceptual ColorLab, Fancy Diamond Lab, Opal Lab, Pearl Lab, Cut Library & Clarity Upgrades (WP-02, WP-03): 31 GIA-aligned colored-stone hues, Tone 0–10, Saturation 1–6 (warm/cool), live pairwise ΔE00 on pinned swatches, expandable Cut-Optics Simulator, Fancy Diamond Compare ΔE00/ΔL*/ΔC*/Δh° telemetry, ASTM D1535 Opal N1–N9 neutral luminance, and Munsell N6 surrounds.",
+                "SQLite v3 Structured Color Grading & Reviewed Exports (WP-05): Additive v2 -> v3 migration (47 -> 51 tables, 71 -> 75 triggers) with collapsible Structured Color & Cut-Optics Sheet in Examination Workbench, C04/C06 scalar export allowlist, and PBKDF2 + AES-256-GCM encrypted v3 backup/restore.",
+                "Embedded Color-Change, Pleochroism & Spectral Pre-Flight (WP-06): Interactive D65/D55 -> CIE A Dual-Illuminant Color-Change Simulator and Polarized Malus Pleochroism Dial embedded in Origins & Phenomena and Advanced Spectroscopy, plus 8-rule UV-Vis-NIR spectrum validation.",
+                "Local Private Colored-Stone Valuation Ledger (WP-07): User-private and auction-comparable brackets (carat_range & calibrated_mm), [500..50,000] bp adjustment rules, exact integer minor-unit arithmetic across 157 ISO 4217 currencies, quote staleness alerts, and immutable audit snapshots inside Dealer Workbench (zero commercial prices bundled; WP-08 Photo Color Analyzer remains research-only).",
+            ),
+            quickLaunchTools = listOf(
+                "ColorLab" to Toolkit.ColorReference,
+                "Fancy Diamond Lab" to Toolkit.FancyDiamondLab,
+                "Examination Workbench" to Toolkit.ExaminationWorkbench,
+                "Dealer Workbench" to Toolkit.DealerWorkbench,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 57,
             versionName = "1.5.0",
             headline = "MineralAtlas v1.5.0 — Unified Professional Gemology & Jewelry Trade Suite (Full Edition)",

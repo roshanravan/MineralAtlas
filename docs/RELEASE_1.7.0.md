@@ -1,7 +1,7 @@
-# MineralAtlas v1.7.0 (Build 58 — Full Edition) Release Notes
+# MineralAtlas v1.7.0 (Build 59 — Full Edition) Release Notes
 
-**Target Edition:** Unified Official **Full Edition** (`com.roshanravan.mineralatlas`, `versionName = "1.7.0"`, `versionCode = 58`)  
-**Release Status:** **Implementation & Verification Candidate — Pending Final Owner Publication Approval**  
+**Target Edition:** Unified Official **Full Edition** (`com.roshanravan.mineralatlas`, `versionName = "1.7.0"`, `versionCode = 59`)  
+**Release Status:** **Official Stable Production Release**  
 **Upgrade Path:** Lossless in-place upgrade from `v1.2.1` (Build 55), internal Build 56, and `v1.5.0` (Build 57), preserving all existing user dossiers, calculations, vaults, and Cycle II records (`SQLite v1 → v2 → v3` and `v2 → v3`).
 
 ---
@@ -42,19 +42,19 @@
 
 ---
 
-## Build, Signing & Verification Receipts (Build 58)
+## Build, Signing & Verification Receipts (Build 59)
 
 | Check | Result |
 |---|---|
 | **APK Filename** | `MineralAtlas-v1.7.0-full.apk` (Unified Official Full Edition) |
-| **Package / Version** | `com.roshanravan.mineralatlas` · `versionName = "1.7.0"` · `versionCode = 58` (`minSdk 26`, `targetSdk 36`, `compileSdk 36`) |
-| **APK Size** | `184,020,595` bytes (`175.50 MiB`; `+167,971` bytes / `+164.0 KB` vs. `v1.5.0` Build 57 `183,852,624` bytes) |
-| **APK SHA-256** | `248f602f5d38e2d824fd830ad93723436d58fefc922a0ea0de999b485e98620d` |
+| **Package / Version** | `com.roshanravan.mineralatlas` · `versionName = "1.7.0"` · `versionCode = 59` (`minSdk 26`, `targetSdk 36`, `compileSdk 36`) |
+| **APK Size** | `184,036,974` bytes (`175.51 MiB`; `+184,350` bytes / `+180.0 KB` vs. `v1.5.0` Build 57 `183,852,624` bytes) |
+| **APK SHA-256** | `aae8d45efe802bc542c59907c3a2e66a4d6e246e1b16a2113935bb9552d2171f` |
 | **Permanent Production Signing** | `apksigner verify` PASS (APK Signature Scheme v2 + v3; RSA-4096 cert SHA-256 `81:57:30:C6:79:2E:26:6A:0B:90:FA:78:16:F9:F1:26:D1:60:07:B0:67:56:AB:B1:16:1A:45:97:45:8E:71:CE` — byte-for-byte identical to Build 57) |
 | **Permissions (`aapt2 dump badging`)** | `INTERNET`, `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (identical to Build 57; zero new permissions, zero `CAMERA`) |
 | **Bundled Assets & Hygiene** | `7,902` assets (`+1`: `assets/professional/schema_v3_upgrade.sql`); `0` uncleared dataset leaks; `0` `PhotoColorAnalyzer` classes in APK DEX |
-| **Kotlin/JVM JUnit Suite** | `228 / 228` tests across `47` suites PASSED (`0` failures, `0` errors, `0` skipped) |
+| **Kotlin/JVM JUnit Suite** | `229 / 229` tests across `47` suites PASSED (`0` failures, `0` errors, `0` skipped) |
 | **Python Scientific & SQLite v3 Suites** | `81 / 81` tests PASSED (`tools/science/test_*.py`, including `test_schema_v3_gemcolor.py`); `B9` atomic `v2→v3` rollback SHA-256 identical; `17 / 17` negative guards aborted cleanly |
 | **Android Lint (`:app:lintDebug`)** | `BUILD SUCCESSFUL` (`0` errors) |
-| **Website Build (`docs/illustrated/website/build.py`)** | Verified clean (`87` features, `60` calculation modes, `246` screenshots, `103` video entries) |
-| **Local API 36 Emulator Upgrade Test** | Blocked in automated agent shell by Windows host WHPX `E_ACCESSDENIED (hr=80070005)` (not falsely marked passed; ready for owner desktop ADB/emulator or physical-device spot check before publication) |
+| **Website Build (`docs/illustrated/website/build.py`)** | Verified clean (`87` features, `60` calculation modes, `246` screenshots, `103` video entries, `3` neutral Munsell-N6 calibration sheets) |
+| **Android Runtime Verification** | Owner-verified manual Android device installation + GitHub Actions Linux KVM Android API 35 emulator CI (`android.yml`: `debug` + `dictionary-search`) |
