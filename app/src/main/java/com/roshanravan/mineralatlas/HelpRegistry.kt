@@ -411,6 +411,24 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 60,
+            versionName = "1.7.1",
+            headline = "MineralAtlas v1.7.1 — Responsive UI & Compatibility Update (Full Edition)",
+            summary = "Corrects horizontal header and label/value wrapping defects across portrait phones, tablets, landscape views, and accessibility font scales—including the Fancy Color Diamond Laboratory 'Illustrative only' disclaimer reported on physical devices—while preserving all v1.7.0 GemColor scientific engines, SQLite v3 data, and user settings.",
+            highlights = listOf(
+                "Fancy Color Diamond Laboratory Fix: Replaced unweighted Row headers with measurement-driven AdaptiveHeaderActionRow, ResponsiveChipFlow, and AdaptiveLabelValueRow so 'Illustrative only' never wraps vertically beside 'GIA 27-Hue Circle & Special Categories', and nomenclature chips and G&G study bars adapt cleanly on narrow phones and enlarged font scales.",
+                "Application-Wide Responsive Layout Audit (10 Screens): Upgraded OpticsLab (Spectroscope View & Eyepiece Scale headers), PearlLab (Description Builder, Weight Estimator, Strand Calculator & study bars), Examination Workbench (Structured Color & Cut-Optics Sheet header), Dealer Workbench (Colored-Stone Valuation Rules header), Precious Metal Market Reference, Birthstones & Traditions, Diamond Price Calculator profit/benchmark rows, Testing Assistant, and About catalog counts.",
+                "Measurement-Driven AdaptiveLabelValueRow: New TextMeasurer-backed responsive primitive in ResponsiveLayout.kt automatically preserves single-line values beside word-wrapped labels when space allows and stacks cleanly on narrow screens or 1.3x–1.5x accessibility font scales.",
+                "Full Upgrade Compatibility: Lossless in-place upgrade from v1.7.0 (Build 59), v1.5.0 (Build 57), and prior Full Edition builds using the same permanent RSA-4096 signing certificate with zero changes to SQLite schemas or permissions.",
+            ),
+            quickLaunchTools = listOf(
+                "Fancy Diamond Lab" to Toolkit.FancyDiamondLab,
+                "Optics & Spectra" to Toolkit.OpticsLab,
+                "Pearl Lab" to Toolkit.PearlLab,
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 59,
             versionName = "1.7.0",
             headline = "MineralAtlas v1.7.0 — Consolidated GemColor Science, Procedural Facet Optics & Private Valuation (Full Edition)",

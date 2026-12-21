@@ -458,44 +458,52 @@ internal fun DiamondPricingTransparencyCard(
             if (result.valid) {
                 HorizontalDivider(Modifier.padding(vertical = 2.dp))
                 if (result.hasReferenceBenchmark && result.benchmarkPerCt != null && result.benchmarkTotal != null) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Benchmark $/ct", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("$${DiamondPriceEngine.formatGroupedCurrency(result.benchmarkPerCt, currencyDecimals)}/ct", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Benchmark Total ($weightLabel)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("$${DiamondPriceEngine.formatGroupedCurrency(result.benchmarkTotal, currencyDecimals)}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    }
+                    AdaptiveLabelValueRow(
+                        label = "Benchmark $/ct",
+                        value = "$${DiamondPriceEngine.formatGroupedCurrency(result.benchmarkPerCt, currencyDecimals)}/ct",
+                        labelStyle = MaterialTheme.typography.bodySmall,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        valueStyle = MaterialTheme.typography.bodySmall,
+                        valueFontWeight = FontWeight.Medium,
+                    )
+                    AdaptiveLabelValueRow(
+                        label = "Benchmark Total ($weightLabel)",
+                        value = "$${DiamondPriceEngine.formatGroupedCurrency(result.benchmarkTotal, currencyDecimals)}",
+                        labelStyle = MaterialTheme.typography.bodySmall,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        valueStyle = MaterialTheme.typography.bodySmall,
+                        valueFontWeight = FontWeight.Medium,
+                    )
                     result.adjustmentPct?.let { adj ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Discount / Premium", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(
-                                if (adj.compareTo(BigDecimal.ZERO) == 0) "RAP (0%)" else DiamondPriceEngine.formatPercent(adj, adjustmentDecimals),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Bold,
-                                color = adjColor,
-                            )
-                        }
+                        AdaptiveLabelValueRow(
+                            label = "Discount / Premium",
+                            value = if (adj.compareTo(BigDecimal.ZERO) == 0) "RAP (0%)" else DiamondPriceEngine.formatPercent(adj, adjustmentDecimals),
+                            labelStyle = MaterialTheme.typography.bodySmall,
+                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            valueStyle = MaterialTheme.typography.bodySmall,
+                            valueFontWeight = FontWeight.Bold,
+                            valueColor = adjColor,
+                        )
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Adjusted $/ct (USD)", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        "$${DiamondPriceEngine.formatGroupedCurrency(result.netPerCt, currencyDecimals)}/ct",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Adjusted Total (USD)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text(
-                        "$${DiamondPriceEngine.formatGroupedCurrency(result.netTotal, currencyDecimals)}",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                AdaptiveLabelValueRow(
+                    label = "Adjusted $/ct (USD)",
+                    value = "$${DiamondPriceEngine.formatGroupedCurrency(result.netPerCt, currencyDecimals)}/ct",
+                    labelStyle = MaterialTheme.typography.bodyMedium,
+                    labelFontWeight = FontWeight.SemiBold,
+                    valueStyle = MaterialTheme.typography.bodyMedium,
+                    valueFontWeight = FontWeight.Bold,
+                    valueColor = MaterialTheme.colorScheme.primary,
+                )
+                AdaptiveLabelValueRow(
+                    label = "Adjusted Total (USD)",
+                    value = "$${DiamondPriceEngine.formatGroupedCurrency(result.netTotal, currencyDecimals)}",
+                    labelStyle = MaterialTheme.typography.titleSmall,
+                    labelFontWeight = FontWeight.Bold,
+                    valueStyle = MaterialTheme.typography.titleSmall,
+                    valueFontWeight = FontWeight.Bold,
+                    valueColor = MaterialTheme.colorScheme.primary,
+                )
 
                 // Optional Secondary Currency Conversion (USD remains primary!)
                 if (settings.currencyEnabled && !settings.currencyCode.equals("USD", ignoreCase = true) && convRate != null) {
@@ -787,24 +795,22 @@ internal fun DiamondTradingProfitCard(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Gross Profit (excl. expenses)", style = MaterialTheme.typography.bodySmall)
-                                Text(
-                                    DiamondPriceEngine.formatSignedMoney(profitRes.grossProfit, currencyDecimals),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = grossColor,
-                                )
-                            }
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Net Profit (after $${DiamondPriceEngine.formatGroupedCurrency(profitRes.additionalExpenses, currencyDecimals)} expenses)", style = MaterialTheme.typography.bodySmall)
-                                Text(
-                                    DiamondPriceEngine.formatSignedMoney(profitRes.netProfit, currencyDecimals),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = netColor,
-                                )
-                            }
+                            AdaptiveLabelValueRow(
+                                label = "Gross Profit (excl. expenses)",
+                                value = DiamondPriceEngine.formatSignedMoney(profitRes.grossProfit, currencyDecimals),
+                                labelStyle = MaterialTheme.typography.bodySmall,
+                                valueStyle = MaterialTheme.typography.bodyMedium,
+                                valueFontWeight = FontWeight.Bold,
+                                valueColor = grossColor,
+                            )
+                            AdaptiveLabelValueRow(
+                                label = "Net Profit (after $${DiamondPriceEngine.formatGroupedCurrency(profitRes.additionalExpenses, currencyDecimals)} expenses)",
+                                value = DiamondPriceEngine.formatSignedMoney(profitRes.netProfit, currencyDecimals),
+                                labelStyle = MaterialTheme.typography.bodySmall,
+                                valueStyle = MaterialTheme.typography.titleSmall,
+                                valueFontWeight = FontWeight.Bold,
+                                valueColor = netColor,
+                            )
                             HorizontalDivider(Modifier.padding(vertical = 2.dp))
                             Text(
                                 "Markup % (Gross / Buy): ${profitRes.grossMarkupPct?.let { DiamondPriceEngine.formatPercent(it, 2) } ?: "N/A"}  ·  " +

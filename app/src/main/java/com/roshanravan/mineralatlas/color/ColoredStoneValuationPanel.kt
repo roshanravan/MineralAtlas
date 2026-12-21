@@ -189,9 +189,14 @@ internal fun ColoredStoneValuationLedgerPanel(
         // 2. User-Defined Adjustment Rules (500..50000 bp)
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("User-Defined Adjustment Rules (${rules.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    TextButton(onClick = { showRuleForm = !showRuleForm }) { Text(if (showRuleForm) "Hide" else "Add Rule") }
+                AdaptiveHeaderActionRow(
+                    title = "User-Defined Adjustment Rules (${rules.size})",
+                    titleStyle = MaterialTheme.typography.titleSmall,
+                    titleFontWeight = FontWeight.SemiBold,
+                ) {
+                    TextButton(onClick = { showRuleForm = !showRuleForm }) {
+                        NoWrapLabel(if (showRuleForm) "Hide" else "Add Rule")
+                    }
                 }
                 if (showRuleForm) {
                     OutlinedTextField(ruleSource, { ruleSource = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Rule Source (e.g., Dealer Schedule)") })

@@ -1,10 +1,10 @@
 <div align="center">
 
-![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.7.0 Full Edition.](docs/illustrated/videos/hero.webp)
+![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.7.1 Full Edition.](docs/illustrated/videos/hero.webp)
 
-**Android 8+ · Free · Offline-first · Official Release v1.7.0 (Build 59 — Full Edition, GemColor Science Integration)**
+**Android 8+ · Free · Offline-first · Official Release v1.7.1 (Build 60 — Full Edition, Responsive UI & Compatibility Update)**
 
-[Download v1.7.0 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.0/MineralAtlas-v1.7.0-full.apk) · [v1.7.0 Release Notes](docs/RELEASE_1.7.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download v1.7.1 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.1/MineralAtlas-v1.7.1-full.apk) · [v1.7.1 Release Notes](docs/RELEASE_1.7.1.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -23,9 +23,9 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 | **Gemology** | **Jewelry** | **Tools** |
 | [Gemstone, diamond, opal, spectroscopy & multi-lab tools](docs/FEATURE_CATALOG.md) | [Fabrication, inventory, credit, brokerage & KYC tools](docs/illustrated/JEWELRY_CALCULATORS.md) | [Bench tools and scientific formulas](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md) |
 
-## Consolidated GemColor Science & 11-Track Professional Suite (`v1.7.0` Full Edition)
+## Consolidated GemColor Science & 11-Track Professional Suite (`v1.7.1` Full Edition)
 
-> **What's New in `v1.7.0` (Build 59 — Official Full Edition):** Shared pure-Kotlin `GemColorEngine` (CIE 15:2018 XYZ/CIELAB/CIEDE2000, W3C OKLab/OKLCH, Display P3, ASTM D1535 `N1–N9` neutral grays), watertight 7-cut `303`-facet `ProceduralGemFacetCanvas` (`ColorLab`, `CutLibrary`, `ColoredStoneClarity`), upgraded 31-hue / Tone `0–10` / Saturation `1–6` `ColorLab` (with pairwise ΔE00 & Cut-Optics Simulator), `FancyDiamondLab` perceptual ΔE00 telemetry, `OpalLab` & `PearlLab` Munsell `N6` visual upgrades, additive SQLite `v2 → v3` (`51` DDL tables, `75` triggers, `4` indexes), `ExaminationWorkbench` Structured Color & Cut-Optics Sheet + C04/C06 reviewed exports & AES-256-GCM encrypted v3 backup, embedded Color-Change (`D65`/`D55 → CIE A`) & Malus Pleochroism simulators, `DealerWorkbench` user-private colored-stone valuation ledger, plus updated in-app What's New, Version History, and Universal Tool Finder keywords. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
+> **What's New in `v1.7.1` (Build 60 — Responsive UI & Compatibility Update):** Eliminates horizontal text/disclaimer compression across portrait phones and accessibility font scales—fixing the physical-device `"Illustrative only"` vertical wrap in Fancy Color Diamond Laboratory, adding the measurement-driven `AdaptiveLabelValueRow` primitive, and resolving 20+ confirmed unweighted header, chip, and metric wrapping hazards across 10 screens (`FancyDiamondLab`, `OpticsLab`, `PearlLab`, `ExaminationWorkbench`, `ColoredStoneValuationPanel`, `PreciousMetalPriceRef`, `BirthstonesTraditions`, `DiamondPriceCalculator`, `TestingAssistant`, and `AboutHubScreens`)—while preserving every `v1.7.0` GemColor scientific engine (`WP-01`–`WP-07`), SQLite v3 store (`51` tables, `75` triggers), permanent signing certificate, and user data. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
 
 | Track | Module | Guide & Worked Example |
 | :--- | :--- | :--- |

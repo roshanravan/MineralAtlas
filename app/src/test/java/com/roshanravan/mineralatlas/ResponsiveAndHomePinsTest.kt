@@ -279,4 +279,69 @@ class ResponsiveAndHomePinsTest {
         assertTrue(catalog.any { it.id == "history.jewelry_atlas" })
         assertTrue(catalog.any { it.id == "maps.explorer" })
     }
+
+    @Test
+    fun v171_fancyDiamondHeadingAndLongHeadersStackCleanlyOnPhones() {
+        val heading = "GIA 27-Hue Circle & Special Categories"
+        // On OnePlus 8T portrait (411dp screen -> ~355dp inside card padding) and all phone widths,
+        // shouldUseInlineHeaderAction MUST stack "Illustrative only" cleanly below the heading!
+        for (widthDp in listOf(280f, 320f, 355f, 383f, 411f, 440f)) {
+            assertFalse(
+                "Heading ($heading) must stack disclaimer cleanly at ${widthDp}dp",
+                shouldUseInlineHeaderAction(
+                    availableWidthDp = widthDp,
+                    measuredTitleWidthDp = 290f,
+                    inlineThresholdDp = 420f,
+                    effectiveFontScale = 1.0f,
+                    titleLength = heading.length,
+                ),
+            )
+        }
+        // OpticsLab long heading ("Eyepiece Scale (Contact Liquid Limit 1.81)") must also stack cleanly
+        assertFalse(
+            shouldUseInlineHeaderAction(
+                availableWidthDp = 380f,
+                measuredTitleWidthDp = 285f,
+                inlineThresholdDp = 460f,
+                effectiveFontScale = 1.0f,
+                titleLength = "Eyepiece Scale (Contact Liquid Limit 1.81)".length,
+            ),
+        )
+    }
+
+    @Test
+    fun v171_adaptiveLabelValueRowPreventsVerticalValueSqueezeAcrossFontScales() {
+        // Short label + short value on OnePlus 8T card width (355dp) stays comfortably inline
+        assertTrue(
+            shouldUseInlineLabelValue(
+                availableWidthDp = 355f,
+                measuredLabelWidthDp = 110f,
+                measuredValueWidthDp = 82f,
+            ),
+        )
+        // Very long label ("Net Profit (after $1,250.00 expenses)") + wide value at 1.35x scale stacks cleanly
+        assertFalse(
+            shouldUseInlineLabelValue(
+                availableWidthDp = 310f,
+                measuredLabelWidthDp = 295f,
+                measuredValueWidthDp = 165f,
+            ),
+        )
+        // Narrow phone where value alone exceeds 52% width MUST stack instead of squeezing label into 1-char column
+        assertFalse(
+            shouldUseInlineLabelValue(
+                availableWidthDp = 260f,
+                measuredLabelWidthDp = 120f,
+                measuredValueWidthDp = 148f,
+            ),
+        )
+        // Landscape / wide screen keeps standard rows inline
+        assertTrue(
+            shouldUseInlineLabelValue(
+                availableWidthDp = 680f,
+                measuredLabelWidthDp = 260f,
+                measuredValueWidthDp = 115f,
+            ),
+        )
+    }
 }

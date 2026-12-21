@@ -188,3 +188,23 @@ jobs:
         with:
           name: v101-responsive-ui-verification
           path: ${{ runner.temp }}/v101-responsive-ui
+
+      - name: Verify v1.7.1 responsive UI corrections (Before v1.7.0 vs After v1.7.1, Light/Dark, 1.3x, Landscape)
+        run: |
+          before_v170="$RUNNER_TEMP/before-v1.7.0-full.apk"
+          curl --fail --location --retry 3 \
+            "https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.0/MineralAtlas-v1.7.0-full.apk" \
+            -o "$before_v170" || true
+          python tools/science/verify_v171_responsive_ui.py \
+            --adb "$ANDROID_HOME/platform-tools/adb" \
+            --serial emulator-5554 \
+            --before-apk "$before_v170" \
+            --after-apk app/build/outputs/apk/debug/app-debug.apk \
+            --output "$RUNNER_TEMP/v171-responsive-ui"
+
+      - name: Upload v1.7.1 before/after responsive UI screenshots & audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v171-responsive-ui-verification
+          path: ${{ runner.temp }}/v171-responsive-ui

@@ -323,13 +323,16 @@ private fun ExplorerAndBuilderTab(
         item {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                    AdaptiveHeaderActionRow(
+                        title = "GIA 27-Hue Circle & Special Categories",
+                        titleStyle = MaterialTheme.typography.titleMedium,
+                        inlineThresholdDp = 420.dp,
                     ) {
-                        Text("GIA 27-Hue Circle & Special Categories", style = MaterialTheme.typography.titleMedium)
-                        Text("Illustrative only", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        NoWrapLabel(
+                            text = "Illustrative only",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
 
                     GiaHueWheelCanvas(
@@ -618,10 +621,14 @@ private fun ExplorerAndBuilderTab(
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
                             Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("Description & Shorthand Interpreter", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "Description & Shorthand Interpreter",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f),
+                            )
                             ContextualSourceInfoIcon(
                                 references = listOf(
                                     FancyDiamondStore.toSourceReference(
@@ -633,7 +640,7 @@ private fun ExplorerAndBuilderTab(
                             )
                         }
 
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ResponsiveChipFlow(horizontalSpacing = 8.dp, verticalSpacing = 6.dp) {
                             NomenclatureSystem.entries.forEach { sys ->
                                 FilterChip(
                                     selected = interpreterMode == sys,
@@ -645,7 +652,7 @@ private fun ExplorerAndBuilderTab(
                                             "Fancy slpP"
                                         }
                                     },
-                                    label = { Text(sys.label) },
+                                    label = { NoWrapLabel(sys.label) },
                                 )
                             }
                         }
@@ -1401,20 +1408,17 @@ private fun StudiesAndIconsTab(
                         val maxPct = activePoints.maxOfOrNull { it.percentValue }?.coerceAtLeast(1.0) ?: 100.0
                         activePoints.forEach { pt ->
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Row(
-                                    Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                ) {
-                                    Text(pt.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                                    Text(
-                                        buildString {
-                                            pt.countValue?.let { append("$it (${decimal(pt.percentValue, 1)}%)") }
-                                                ?: append("${decimal(pt.percentValue, 1)}%")
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
+                                AdaptiveLabelValueRow(
+                                    label = pt.label,
+                                    value = buildString {
+                                        pt.countValue?.let { append("$it (${decimal(pt.percentValue, 1)}%)") }
+                                            ?: append("${decimal(pt.percentValue, 1)}%")
+                                    },
+                                    labelStyle = MaterialTheme.typography.bodySmall,
+                                    labelFontWeight = FontWeight.Medium,
+                                    valueStyle = MaterialTheme.typography.bodySmall,
+                                    valueColor = MaterialTheme.colorScheme.primary,
+                                )
                                 // Stacked or single bar
                                 val fraction = (pt.percentValue / maxPct).toFloat().coerceIn(0.02f, 1f)
                                 if (pt.subValueA != null && pt.subValueB != null && pt.countValue != null && pt.countValue > 0) {

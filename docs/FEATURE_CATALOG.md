@@ -1,10 +1,10 @@
 # MineralAtlas — Feature Catalog
 
-**Current Release:** MineralAtlas **v1.7.0 (Build 59 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.0 Release Notes](RELEASE_1.7.0.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
+**Current Release:** MineralAtlas **v1.7.1 (Build 60 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.1 Release Notes](RELEASE_1.7.1.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
 
-[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.0 Release Notes](RELEASE_1.7.0.md)
+[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.1 Release Notes](RELEASE_1.7.1.md)
 
-This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
+This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.1 Responsive UI & Compatibility** refinements, **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
 
 ## Mineralogy and identification
 
@@ -176,4 +176,4 @@ Universal Tool Finder supports natural-language tasks and help queries; favorite
 
 ## Edition and evidence notes
 
-MineralAtlas is published as one unified official **Full Edition** (`MineralAtlas-v1.7.0-full.apk`, `com.roshanravan.mineralatlas`, Android 8.0+ / API 26+). Unresolved research and licensing gates—including `WP-08` Photographic Color Analyzer (`DEC-06` research-only), `VAL-01` (RIT MCSL Munsell tables), `VAL-02` (CIE `CC BY-SA 4.0` CSV tables), `VAL-03`–`VAL-08`, unverified lab tolerances, statutory AML thresholds, and automated compliance decisions—remain disabled and transparently disclosed.
+MineralAtlas is published as one unified official **Full Edition** (`MineralAtlas-v1.7.1-full.apk`, `com.roshanravan.mineralatlas`, Android 8.0+ / API 26+). Unresolved research and licensing gates—including `WP-08` Photographic Color Analyzer (`DEC-06` research-only), `VAL-01` (RIT MCSL Munsell tables), `VAL-02` (CIE `CC BY-SA 4.0` CSV tables), `VAL-03`–`VAL-08`, unverified lab tolerances, statutory AML thresholds, and automated compliance decisions—remain disabled and transparently disclosed.
