@@ -139,16 +139,20 @@ class Driver:
 
     def open_fancy_diamond_lab(self) -> list[ET.Element]:
         self.tap_text("Gemology", exact=True, scroll_attempts=1, sleep_s=1.8)
-        if not self.tap_text("Fancy Color Diamond", exact=False, scroll_attempts=5, sleep_s=2.5):
-            self.tap_text("Fancy Diamond", exact=False, scroll_attempts=3, sleep_s=2.5)
+        found = self.tap_text("Fancy Color Diamond Laboratory", exact=False, scroll_attempts=15, sleep_s=2.5)
+        if not found:
+            found = self.tap_text("Fancy Color Diamond", exact=False, scroll_attempts=10, sleep_s=2.5)
+        if not found:
+            self.report["failures"].append("Could not navigate to Fancy Color Diamond Laboratory")
         time.sleep(1.5)
         return self.dump_nodes()
 
     def record_illustrative_bounds(self, tag: str, nodes: list[ET.Element]) -> dict | None:
         n = self.find_node(nodes, "Illustrative only", exact=False)
-        if n is None:
-            # Scroll slightly down in case top banner pushed card slightly below fold
-            self.adb("shell", "input", "swipe", "540", "1600", "540", "950", "300")
+        for _ in range(3):
+            if n is not None:
+                break
+            self.adb("shell", "input", "swipe", "540", "1700", "540", "1050", "300")
             time.sleep(1.0)
             nodes = self.dump_nodes()
             n = self.find_node(nodes, "Illustrative only", exact=False)
@@ -210,18 +214,21 @@ def main():
         nodes_after = drv.open_fancy_diamond_lab()
         b_light = drv.record_illustrative_bounds("after_v171_light_100", nodes_after)
         drv.screencap("after_v171_fancy_diamond_light_100.png")
-        if b_light is not None:
-            if b_light["aspect_w_over_h"] < 1.8 or b_light["height_px"] > 120:
-                drv.report["failures"].append(f"FancyDiamond 'Illustrative only' still wrapped at 1.0x light: {b_light}")
-            else:
-                drv.report["checks"].append("fancy_diamond_illustrative_single_line_100_light_pass")
+        if b_light is None:
+            drv.report["failures"].append("FancyDiamond 'Illustrative only' node not found at 1.0x light")
+        elif b_light["aspect_w_over_h"] < 1.8 or b_light["height_px"] > 120:
+            drv.report["failures"].append(f"FancyDiamond 'Illustrative only' still wrapped at 1.0x light: {b_light}")
+        else:
+            drv.report["checks"].append("fancy_diamond_illustrative_single_line_100_light_pass")
 
         # 2b. Fancy Diamond Lab — Dark 1.0x
         drv.set_display(1080, 2400, 420, font_scale=1.0, dark=True)
         time.sleep(1.2)
         nodes_dark = drv.dump_nodes()
-        drv.record_illustrative_bounds("after_v171_dark_100", nodes_dark)
+        b_dark = drv.record_illustrative_bounds("after_v171_dark_100", nodes_dark)
         drv.screencap("after_v171_fancy_diamond_dark_100.png")
+        if b_dark is not None and b_dark["aspect_w_over_h"] >= 1.8 and b_dark["height_px"] <= 120:
+            drv.report["checks"].append("fancy_diamond_illustrative_single_line_100_dark_pass")
         drv.report["checks"].append("fancy_diamond_dark_mode_captured")
 
         # 2c. Fancy Diamond Lab — Accessibility Font Scale 1.3x
@@ -230,11 +237,12 @@ def main():
         nodes_130 = drv.dump_nodes()
         b_130 = drv.record_illustrative_bounds("after_v171_scale_130", nodes_130)
         drv.screencap("after_v171_fancy_diamond_scale130.png")
-        if b_130 is not None:
-            if b_130["aspect_w_over_h"] < 1.5 or b_130["height_px"] > 150:
-                drv.report["failures"].append(f"FancyDiamond 'Illustrative only' wrapped at 1.3x font scale: {b_130}")
-            else:
-                drv.report["checks"].append("fancy_diamond_illustrative_single_line_130_pass")
+        if b_130 is None:
+            drv.report["failures"].append("FancyDiamond 'Illustrative only' node not found at 1.3x font scale")
+        elif b_130["aspect_w_over_h"] < 1.5 or b_130["height_px"] > 150:
+            drv.report["failures"].append(f"FancyDiamond 'Illustrative only' wrapped at 1.3x font scale: {b_130}")
+        else:
+            drv.report["checks"].append("fancy_diamond_illustrative_single_line_130_pass")
 
         # 2d. Fancy Diamond Lab — Landscape (2400x1080 @ 420 dpi)
         drv.set_display(2400, 1080, 420, font_scale=1.0, dark=False)
@@ -242,20 +250,20 @@ def main():
         drv.screencap("after_v171_fancy_diamond_landscape.png")
         drv.report["checks"].append("fancy_diamond_landscape_captured")
 
-        # Restore portrait 1.0x for Optics Lab, Pearl Lab & Diamond Price Calculator
+        # Restore portrait 1.0x for Pearl Lab & Optics Lab (both are right below FancyDiamondLab in Gemology!)
         drv.set_display(1080, 2400, 420, font_scale=1.0, dark=False)
         drv.adb("shell", "input", "keyevent", "4")
         time.sleep(1.2)
 
-        if drv.tap_text("Spectroscopy, UV", exact=False, scroll_attempts=5, sleep_s=2.0):
-            drv.screencap("after_v171_optics_lab.png")
-            drv.report["checks"].append("optics_lab_captured")
+        if drv.tap_text("Pearl Laboratory", exact=False, scroll_attempts=12, sleep_s=2.0):
+            drv.screencap("after_v171_pearl_lab.png")
+            drv.report["checks"].append("pearl_lab_captured")
             drv.adb("shell", "input", "keyevent", "4")
             time.sleep(1.2)
 
-        if drv.tap_text("Pearl Laboratory", exact=False, scroll_attempts=5, sleep_s=2.0):
-            drv.screencap("after_v171_pearl_lab.png")
-            drv.report["checks"].append("pearl_lab_captured")
+        if drv.tap_text("Spectroscopy", exact=False, scroll_attempts=12, sleep_s=2.0):
+            drv.screencap("after_v171_optics_lab.png")
+            drv.report["checks"].append("optics_lab_captured")
             drv.adb("shell", "input", "keyevent", "4")
             time.sleep(1.2)
 
