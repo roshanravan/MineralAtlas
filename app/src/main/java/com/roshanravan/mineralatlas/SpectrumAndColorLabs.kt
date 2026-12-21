@@ -18,9 +18,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.color.*
+import com.roshanravan.mineralatlas.visualizer.*
+import java.util.Locale
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -446,6 +451,14 @@ internal fun buildGemColorContexts(
     )
 }
 
+/**
+ * Upgraded Perceptual Gemstone Color Lab (`WP-02` + `WP-04`):
+ * - 31 GIA-aligned colored-stone hues (`GemNomenclatureValidator.COLORED_STONE_HUES_31`)
+ * - Tone 0–10 (`Colorless` to `Black`) & Saturation 1–6 (warm `Brownish` vs cool `Grayish`)
+ * - Perceptual OKLCH / CIELAB / Display P3 rendering via `GemColorEngine` (zero `Color.hsl`)
+ * - Gap-free procedural 7-cut `ProceduralGemFacetCanvas` + expandable Cut-Optics simulator
+ * - Munsell N6 neutral viewing surround toggle + live pairwise CIEDE2000 (ΔE00) across pinned swatches
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ColorLab(
@@ -454,13 +467,21 @@ internal fun ColorLab(
     onProfile: (Long) -> Unit,
     onAtlas: (String) -> Unit
 ) = ToolPage {
-    var hue by rememberSaveable { mutableFloatStateOf(145f) }
-    var saturation by rememberSaveable { mutableFloatStateOf(.65f) }
-    var tone by rememberSaveable { mutableFloatStateOf(.48f) }
-    var pins by rememberSaveable { mutableStateOf(floatArrayOf()) }
+    var hueId by rememberSaveable { mutableIntStateOf(15) } // 15 = Green (classic emerald/peridot anchor)
+    var tone by rememberSaveable { mutableIntStateOf(5) } // Medium
+    var saturation by rememberSaveable { mutableIntStateOf(5) } // Strong
+    var cutCode by rememberSaveable { mutableStateOf(CutShapePreset.OVAL.code) }
+    var surroundCode by rememberSaveable { mutableStateOf(MunsellSurroundOption.MUNSELL_N6.code) }
+    var showOpticsDrawer by rememberSaveable { mutableStateOf(false) }
+    var windowingPct by rememberSaveable { mutableIntStateOf(0) }
+    var extinctionPct by rememberSaveable { mutableIntStateOf(15) }
+    var riPreset by rememberSaveable { mutableDoubleStateOf(1.77) }
+    // Each pin stores 3 ints: [hueId, tone, saturation], up to 3 pins (9 ints)
+    var pins by rememberSaveable { mutableStateOf(intArrayOf()) }
     var selectedId by rememberSaveable { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
     var commonOnly by rememberSaveable { mutableStateOf(false) }
+
     val contexts by produceState<List<GemColorContext>?>(null, repository) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             buildGemColorContexts(
@@ -475,43 +496,233 @@ internal fun ColorLab(
         allContexts.filter { (!commonOnly || isCommonGemstoneContext(it.name)) && it.matches(query) }
     }
 
-    val modifiers = listOf("Red","Orange","Yellow","Yellowish green","Green","Bluish green",
-        "Greenish blue","Blue","Violet","Purplish violet","Purple","Purplish red")
-    val description = modifiers[((hue + 15) / 30).toInt()%12]
-    Text(description,style=MaterialTheme.typography.titleLarge)
-    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-        Column(Modifier.weight(1f)) {
-            FacetedColor(hue,saturation,tone,"Current color, $description",Modifier.fillMaxWidth().height(96.dp))
-            Text("Current",style=MaterialTheme.typography.labelMedium)
+    val hues31 = GemNomenclatureValidator.COLORED_STONE_HUES_31
+    val activeHue = remember(hueId) { hues31.firstOrNull { it.id == hueId } ?: hues31.first() }
+    val activeCut = remember(cutCode) { CutShapePreset.entries.firstOrNull { it.code == cutCode } ?: CutShapePreset.OVAL }
+    val activeSurround = remember(surroundCode) {
+        MunsellSurroundOption.entries.firstOrNull { it.code == surroundCode } ?: MunsellSurroundOption.MUNSELL_N6
+    }
+
+    val currentOkLch = remember(hueId, tone, saturation) {
+        ColorVisualizerEngine.educationalHtsToOkLch(activeHue.id, tone, saturation)
+    }
+    val currentXyz = remember(currentOkLch) { GemColorEngine.okLchToXyzD65(currentOkLch) }
+    val currentLab = remember(currentXyz) { GemColorEngine.xyzToLab(currentXyz) }
+    val currentRgb = remember(currentXyz) { GemColorEngine.xyzD65ToDisplayRgb(currentXyz) }
+    val currentRender = remember(currentOkLch, activeCut, riPreset, windowingPct, extinctionPct, activeSurround) {
+        ColorVisualizerEngine.renderFacetCut(
+            bodyOkLch = currentOkLch,
+            shape = activeCut,
+            refractiveIndex = riPreset,
+            windowingPct = windowingPct,
+            extinctionPct = extinctionPct,
+            surroundMunsellValue = activeSurround.munsellValue ?: 6.0,
+        )
+    }
+    val notation = remember(activeHue.id, tone, saturation) {
+        GemNomenclatureValidator.formatColoredStoneNotation(activeHue.id, tone, saturation)
+    }
+
+    Text("${activeHue.abbr} $tone/$saturation · ${activeHue.name}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+    Text(
+        "${GemNomenclatureValidator.TONE_LABELS[tone]} · ${GemNomenclatureValidator.saturationDescriptor(saturation, activeHue.isWarm)} (${if (activeHue.isWarm) "Warm" else "Cool"} family)",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    GamutAndBasisBadgeRow(mappedRgb = currentRgb, basisLabel = "Educational Simulation · Perceptual OKLCH")
+
+    // Main Procedural Facet Preview + Pinned Swatches with live CIEDE2000 (ΔE00)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.weight(1.35f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            ProceduralGemFacetCanvas(
+                renderResult = currentRender,
+                description = "Current perceptual gemstone preview: $notation in ${activeCut.label} cut",
+                surround = activeSurround,
+                modifier = Modifier.fillMaxWidth().height(148.dp),
+            )
+            Text("Current · ${currentRgb.toHex()}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
         }
-        for (i in pins.indices step 3) Column(Modifier.weight(1f)) {
-            FacetedColor(pins[i],pins[i+1],pins[i+2],"Pinned color ${i/3+1}",Modifier.fillMaxWidth().height(96.dp))
-            Text("Pin ${i/3+1}",style=MaterialTheme.typography.labelMedium)
+        for (i in pins.indices step 3) {
+            val pHueId = pins[i]
+            val pTone = pins[i + 1]
+            val pSat = pins[i + 2]
+            val pHue = hues31.firstOrNull { it.id == pHueId } ?: hues31.first()
+            val pLch = remember(pHueId, pTone, pSat) { ColorVisualizerEngine.educationalHtsToOkLch(pHueId, pTone, pSat) }
+            val pXyz = remember(pLch) { GemColorEngine.okLchToXyzD65(pLch) }
+            val pLab = remember(pXyz) { GemColorEngine.xyzToLab(pXyz) }
+            val pRender = remember(pLch, activeCut, riPreset, activeSurround) {
+                ColorVisualizerEngine.renderFacetCut(
+                    bodyOkLch = pLch,
+                    shape = activeCut,
+                    refractiveIndex = riPreset,
+                    windowingPct = 0,
+                    extinctionPct = 15,
+                    surroundMunsellValue = activeSurround.munsellValue ?: 6.0,
+                )
+            }
+            val de00 = remember(currentLab, pLab) { GemColorEngine.deltaE2000(currentLab, pLab) }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                ProceduralGemFacetCanvas(
+                    renderResult = pRender,
+                    description = "Pinned color ${i / 3 + 1}: ${pHue.abbr} $pTone/$pSat, ΔE00 ${String.format(Locale.US, "%.1f", de00)} from current",
+                    surround = activeSurround,
+                    modifier = Modifier.fillMaxWidth().height(148.dp),
+                )
+                Text(
+                    "Pin ${i / 3 + 1} · ${pHue.abbr} $pTone/$pSat",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    "ΔE00 = ${String.format(Locale.US, "%.2f", de00)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
-    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-        TextButton(enabled=pins.size<9,onClick={ pins += floatArrayOf(hue,saturation,tone) }) { Text("Pin color") }
-        if (pins.isNotEmpty()) TextButton(onClick={ pins=pins.copyOf(pins.size-3) }) { Text("Remove last pin") }
-    }
-    ToolChoice("Hue family", modifiers.indices.toList(), ((hue + 15) / 30).toInt() % 12, { modifiers[it] }) { hue = it * 30f }
-    val tones = listOf("Very dark" to .18f, "Dark" to .31f, "Medium" to .48f, "Light" to .65f, "Very light" to .81f)
-    val strengths = listOf("Grayish" to .13f, "Weak" to .32f, "Moderate" to .49f, "Strong" to .65f, "Vivid" to .87f)
-    Text("Tone progression · lightness", style = MaterialTheme.typography.titleSmall)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        tones.forEach { (label, value) ->
-            FilterChip(tone == value, { tone = value }, { Text(label) }, leadingIcon = {
-                Box(Modifier.size(18.dp).background(Color.hsl(hue, saturation, value), MaterialTheme.shapes.small))
-            })
+
+    // Perceptual Colorimetry Telemetry Strip (CIE L*a*b* / OKLCH / Hex)
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                "CIE L*a*b* (D65): L* ${String.format(Locale.US, "%.1f", currentLab.l)} · a* ${String.format(Locale.US, "%+.1f", currentLab.a)} · b* ${String.format(Locale.US, "%+.1f", currentLab.b)} · C* ${String.format(Locale.US, "%.1f", currentLab.chroma)}",
+                style = MaterialTheme.typography.labelSmall,
+            )
+            Text(
+                "OKLCH: L ${String.format(Locale.US, "%.3f", currentOkLch.l)} · C ${String.format(Locale.US, "%.3f", currentOkLch.c)} · h ${String.format(Locale.US, "%.1f°", currentOkLch.hDeg)} · sRGB ${currentRgb.toHex()}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                "Optical surface (RI ${String.format(Locale.US, "%.3f", riPreset)}): Light Return ~${currentRender.simulatedLightReturnPct}% · Window ${windowingPct}% · Extinction ${extinctionPct}% · θc ${String.format(Locale.US, "%.1f°", currentRender.opticalPhysics.criticalAngleDeg)}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
-    Text("Saturation progression · strength of hue", style = MaterialTheme.typography.titleSmall)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        strengths.forEach { (label, value) ->
-            FilterChip(saturation == value, { saturation = value }, { Text(label) }, leadingIcon = {
-                Box(Modifier.size(18.dp).background(Color.hsl(hue, value, tone), MaterialTheme.shapes.small))
-            })
+
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilledTonalButton(
+            enabled = pins.size < 9,
+            onClick = { pins = pins + intArrayOf(activeHue.id, tone, saturation) },
+        ) { Text("Pin color (${pins.size / 3}/3)") }
+        if (pins.isNotEmpty()) {
+            OutlinedButton(onClick = { pins = pins.copyOf(pins.size - 3) }) { Text("Remove last pin") }
+        }
+        OutlinedButton(onClick = { showOpticsDrawer = !showOpticsDrawer }) {
+            Text(if (showOpticsDrawer) "Hide Cut Optics" else "Cut Optics Simulator")
         }
     }
+
+    // Neutral Viewing Surround Selector (Munsell N6 default)
+    Text("Neutral viewing surround (ASTM D1535)", style = MaterialTheme.typography.titleSmall)
+    MunsellSurroundSelector(selected = activeSurround, onSelect = { surroundCode = it.code })
+
+    // Cut Shape Preset Selector (7 watertight cuts)
+    Text("Procedural cut shape (7 cuts · 0 KB raster)", style = MaterialTheme.typography.titleSmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        CutShapePreset.entries.forEach { preset ->
+            FilterChip(
+                selected = activeCut == preset,
+                onClick = { cutCode = preset.code },
+                label = { Text(preset.label, style = MaterialTheme.typography.labelSmall) },
+            )
+        }
+    }
+
+    // Expandable Cut Optics Simulator (Windowing / Extinction / RI)
+    if (showOpticsDrawer) {
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Cut Optics Simulator (Educational 2.5D Model)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text("Windowing: $windowingPct% (washes table chroma toward neutral background)", style = MaterialTheme.typography.labelMedium)
+                Slider(
+                    value = windowingPct.toFloat(),
+                    onValueChange = { next ->
+                        windowingPct = next.toInt().coerceIn(0, 80)
+                        if (windowingPct + extinctionPct > 100) extinctionPct = (100 - windowingPct).coerceIn(0, 80)
+                    },
+                    valueRange = 0f..80f,
+                )
+                Text("Extinction: $extinctionPct% (darkens deep pavilion facets)", style = MaterialTheme.typography.labelMedium)
+                Slider(
+                    value = extinctionPct.toFloat(),
+                    onValueChange = { next ->
+                        extinctionPct = next.toInt().coerceIn(0, 80)
+                        if (windowingPct + extinctionPct > 100) windowingPct = (100 - extinctionPct).coerceIn(0, 80)
+                    },
+                    valueRange = 0f..80f,
+                )
+                Text("Refractive index preset (Fresnel sheen & critical angle θc)", style = MaterialTheme.typography.labelMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("Quartz 1.544" to 1.544, "Beryl 1.58" to 1.58, "Tourmaline 1.63" to 1.63, "Corundum 1.77" to 1.77, "Diamond 2.417" to 2.417).forEach { (lbl, ri) ->
+                        FilterChip(
+                            selected = abs(riPreset - ri) < 0.002,
+                            onClick = { riPreset = ri },
+                            label = { Text(lbl, style = MaterialTheme.typography.labelSmall) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // 31-Hue Selector
+    ToolChoice(
+        label = "Hue sector (31 GIA-aligned hues)",
+        options = hues31.map { it.id },
+        selected = activeHue.id,
+        display = { id ->
+            val h = hues31.first { it.id == id }
+            "${h.id}. ${h.abbr} — ${h.name}"
+        },
+        change = { hueId = it },
+    )
+
+    // Tone 0–10 Progression
+    Text("Tone progression (0 Colorless → 10 Black) · Currently: $tone (${GemNomenclatureValidator.TONE_LABELS[tone]})", style = MaterialTheme.typography.titleSmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        (0..10).forEach { t ->
+            val swColor = remember(activeHue.id, t, saturation) {
+                GemColorEngine.xyzD65ToDisplayRgb(
+                    GemColorEngine.okLchToXyzD65(ColorVisualizerEngine.educationalHtsToOkLch(activeHue.id, t, saturation))
+                ).toComposeColor()
+            }
+            FilterChip(
+                selected = tone == t,
+                onClick = { tone = t },
+                label = { Text("$t", style = MaterialTheme.typography.labelSmall) },
+                leadingIcon = {
+                    Box(Modifier.size(16.dp).background(swColor, MaterialTheme.shapes.small))
+                },
+            )
+        }
+    }
+
+    // Saturation 1–6 Progression (Dynamic Warm/Cool descriptors)
+    Text(
+        "Saturation progression (1–6 · ${if (activeHue.isWarm) "Warm: Brownish → Vivid" else "Cool: Grayish → Vivid"})",
+        style = MaterialTheme.typography.titleSmall,
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        (1..6).forEach { s ->
+            val swColor = remember(activeHue.id, tone, s) {
+                GemColorEngine.xyzD65ToDisplayRgb(
+                    GemColorEngine.okLchToXyzD65(ColorVisualizerEngine.educationalHtsToOkLch(activeHue.id, tone, s))
+                ).toComposeColor()
+            }
+            FilterChip(
+                selected = saturation == s,
+                onClick = { saturation = s },
+                label = { Text("$s · ${GemNomenclatureValidator.saturationDescriptor(s, activeHue.isWarm)}", style = MaterialTheme.typography.labelSmall) },
+                leadingIcon = {
+                    Box(Modifier.size(16.dp).background(swColor, MaterialTheme.shapes.small))
+                },
+            )
+        }
+    }
+
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         DictionaryLink("Hue")
         DictionaryLink("Tone")
@@ -519,7 +730,7 @@ internal fun ColorLab(
     }
     HorizontalDivider()
     Text("Gemstone scientific color context (optional)", style = MaterialTheme.typography.titleMedium)
-    Text("General Hue, Tone and Saturation controls above operate independently. Select a gemstone below to inspect sourced hues, absorption, fluorescence and pleochroism.",
+    Text("General 31-Hue, Tone and Saturation controls above operate independently. Select a gemstone below to inspect sourced hues, absorption, fluorescence and pleochroism.",
         style = MaterialTheme.typography.bodySmall)
     OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
         label = { Text("Search gemstone contexts, hues, or optical features") })
@@ -582,6 +793,8 @@ internal fun ColorLab(
             }
         }
     }
-    Text("Illustrative comparison swatches only. Display calibration, illumination and viewing conditions affect appearance. Screen colors do not provide calibrated gemstone grading.",
-        style = MaterialTheme.typography.bodySmall)
+    Text(
+        "Educational perceptual simulation only (CIE 15:2018 / W3C OKLab / ASTM D1535 N6 surround). Disable Night Light / Eye Comfort Shield for visual review. Screen colors are NOT official GIA master stones and do not provide calibrated laboratory grading.",
+        style = MaterialTheme.typography.bodySmall,
+    )
 }

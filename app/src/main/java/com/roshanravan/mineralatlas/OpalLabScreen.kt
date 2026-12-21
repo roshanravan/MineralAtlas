@@ -21,7 +21,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.munsellNeutralComposeColor
 import java.time.Instant
+import java.util.Locale
 
 /**
  * Interactive Opal Classification, Play-of-Color, Hydrophane & Stability Laboratory (Track A).
@@ -209,21 +212,46 @@ internal fun OpalLabScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf("N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9").forEach { tone ->
-                        val bg = Color(OpalLabEngine.neutralToneHex(tone))
-                        val fg = if (tone in listOf("N1", "N2", "N3", "N4")) Color.White else Color.Black
-                        val selected = bodyTone == tone
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(54.dp)
-                                .background(bg, RoundedCornerShape(6.dp))
-                                .border(if (selected) 2.5.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Gray, RoundedCornerShape(6.dp))
-                                .clickable { bodyTone = tone },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(tone, color = fg, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(munsellNeutralComposeColor(6.0), RoundedCornerShape(10.dp))
+                        .padding(8.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            "ASTM D1535-08 Perceptual Neutral Grayscale (N1–N9) on Munsell N6 Viewing Mat",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFF141414),
+                        )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            listOf("N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9").forEach { tone ->
+                                val bg = Color(OpalLabEngine.neutralToneHex(tone))
+                                val fg = if (tone in listOf("N1", "N2", "N3", "N4")) Color.White else Color.Black
+                                val selected = bodyTone == tone
+                                val lumY = OpalLabEngine.neutralToneLuminanceY(tone)
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(58.dp)
+                                        .background(bg, RoundedCornerShape(6.dp))
+                                        .border(if (selected) 2.5.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else Color.DarkGray, RoundedCornerShape(6.dp))
+                                        .clickable { bodyTone = tone },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(tone, color = fg, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                        if (lumY != null) {
+                                            Text(
+                                                "${String.format(Locale.US, "%.0f", lumY * 100)}%",
+                                                color = fg.copy(alpha = 0.85f),
+                                                style = MaterialTheme.typography.labelSmall,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

@@ -12,10 +12,14 @@ out=a.output
 out.mkdir(parents=True,exist_ok=True)
 for n in ('index.html','site.css','site.js'):
  shutil.copyfile(site/n,out/n)
-for sub in ('assets/screens','assets/thumbs','thumbnails','previews'):
+for sub in ('assets/screens','assets/thumbs','assets/gemcolor','thumbnails','previews'):
  (out/sub).mkdir(parents=True,exist_ok=True)
 shutil.copyfile(docs/'mineralatlas-logo.png',out/'assets/logo.png')
 shutil.copyfile(docs/'videos/social-preview.png',out/'assets/social-preview.png')
+gemcolor_dir=docs/'gemcolor'
+if gemcolor_dir.exists():
+ for img in sorted(gemcolor_dir.glob('*.png')):
+  shutil.copyfile(img,out/'assets/gemcolor'/img.name)
 coverage=json.loads((docs/'feature-coverage.json').read_text(encoding='utf8'))
 screens=json.loads((docs/'screenshots/manifest.json').read_text(encoding='utf8'))
 videos=json.loads((docs/'videos/VIDEO_MANIFEST.json').read_text(encoding='utf8'))
@@ -50,7 +54,7 @@ links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manua
  ('Scientific formulas','docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md'),('Practical examples','docs/PRACTICAL_EXAMPLES.md'),
  ('Workspaces and scientific tools','docs/illustrated/REGISTERED_FEATURE_INDEX.md'),
  ('Examination Workbench','docs/illustrated/REGISTERED_FEATURE_INDEX.md#lab-examination-workbench'),
- ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('11-Track Professional Tutorials','docs/tutorials/README.md'),('Cross-Tool Workflows','docs/CROSS_TOOL_WORKFLOWS.md'),('Backup, Migration & Security','docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md'),('Jewelry Data Requirements Audit','docs/JEWELRY_DATA_REQUIREMENTS_AUDIT.md'),('v1.5.0 Release Notes','docs/RELEASE_1.5.0.md'),('License','LICENSE')]
+ ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('11-Track Professional Tutorials','docs/tutorials/README.md'),('Cross-Tool Workflows','docs/CROSS_TOOL_WORKFLOWS.md'),('Backup, Migration & Security','docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md'),('Jewelry Data Requirements Audit','docs/JEWELRY_DATA_REQUIREMENTS_AUDIT.md'),('v1.7.0 Release Notes (GemColor Science)','docs/RELEASE_1.7.0.md'),('v1.5.0 Release Notes','docs/RELEASE_1.5.0.md'),('License','LICENSE')]
 revision='529d6f1c41c4d80a13b1902ae44592e7fb2e7568'
 docs_links=[[name,(base if (a.repo/path.split('#')[0]).exists() else base.replace('/main/','/'+revision+'/'))+path] for name,path in links]
 payload={'features':coverage['features'],'modes':coverage['calculation_modes'],'screens':screens,'videos':videos,'docs':docs_links}

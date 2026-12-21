@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.color.ColoredStoneValuationLedgerPanel
 import java.time.Instant
 
 /**
@@ -92,12 +93,26 @@ internal fun DealerWorkbenchScreen() {
         }
 
         ResponsiveChipFlow {
-            listOf("Inventory (${inventory.size})", "Memos & Consign (${trades.size})", "Ownership & Custody", "Audit (${history.size})").forEachIndexed { i, title ->
+            listOf(
+                "Inventory (${inventory.size})",
+                "Memos & Consign (${trades.size})",
+                "Ownership & Custody",
+                "Audit (${history.size})",
+                "Colored Stone Ledger",
+            ).forEachIndexed { i, title ->
                 FilterChip(selected = tab == i, onClick = { tab = i }, label = { NoWrapLabel(title) })
             }
         }
 
-        if (dossiers.isEmpty()) {
+        if (tab == 4) {
+            ColoredStoneValuationLedgerPanel(
+                selectedDossier = dossiers.getOrNull(invItemIdx.coerceIn(0, (dossiers.size - 1).coerceAtLeast(0))),
+                onStatusMessage = { msg ->
+                    statusBanner = msg
+                    refreshKey++
+                },
+            )
+        } else if (dossiers.isEmpty()) {
             OutlinedCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("No Shared Jewelry Records Yet", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)

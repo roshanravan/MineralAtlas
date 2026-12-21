@@ -1,5 +1,6 @@
 package com.roshanravan.mineralatlas
 
+import com.roshanravan.mineralatlas.color.*
 import kotlin.math.abs
 import kotlin.math.min
 
@@ -221,6 +222,20 @@ internal data class ColorComparisonSpecimen(
     val notes: String = "",
 )
 
+internal data class FancyColorPerceptualPoint(
+    val lab: CieLab,
+    val okLch: OkLch,
+    val mappedRgb: GamutMappedRgb,
+    val basis: ColorDataBasis = ColorDataBasis.EDUCATIONAL_SIMULATION,
+)
+
+internal data class FancyColorPerceptualDelta(
+    val deltaE2000: Double,
+    val deltaL: Double,
+    val deltaC: Double,
+    val deltaH: Double,
+)
+
 internal data class FancyColorComparison(
     val left: ColorComparisonSpecimen,
     val right: ColorComparisonSpecimen,
@@ -230,6 +245,9 @@ internal data class FancyColorComparison(
     val gradeRankDelta: Int?,
     val sameWarmthFamily: Boolean,
     val keyDifferences: List<String>,
+    val leftPerceptual: FancyColorPerceptualPoint? = null,
+    val rightPerceptual: FancyColorPerceptualPoint? = null,
+    val perceptualDelta: FancyColorPerceptualDelta? = null,
 )
 
 internal data class SavedDiamondDescription(
@@ -754,6 +772,10 @@ internal object FancyDiamondEngine {
             }
         }
 
+        val leftPerc = perceptualPointFor(leftBuilt.swatchHex, left.grade, left.modifier)
+        val rightPerc = perceptualPointFor(rightBuilt.swatchHex, right.grade, right.modifier)
+        val percDelta = comparePerceptualPoints(leftPerc, rightPerc)
+
         return FancyColorComparison(
             left = left,
             right = right,
@@ -763,7 +785,58 @@ internal object FancyDiamondEngine {
             gradeRankDelta = rankDelta,
             sameWarmthFamily = sameWarmth,
             keyDifferences = diffs,
+            leftPerceptual = leftPerc,
+            rightPerceptual = rightPerc,
+            perceptualDelta = percDelta,
         )
+    }
+
+    /**
+     * Derives illustrative D65 CIELAB / OKLCH / Display P3 perceptual coordinates for a fancy diamond
+     * swatch modulated by GIA grade tone/saturation level (strictly [ColorDataBasis.EDUCATIONAL_SIMULATION];
+     * NEVER represents official GIA physical masterstone thresholds).
+     */
+    fun perceptualPointFor(swatchHex: String, grade: String, modifier: String? = null): FancyColorPerceptualPoint {
+        val clean = swatchHex.trim().removePrefix("#")
+        val r = (clean.substring(0, 2).toIntOrNull(16) ?: 144) / 255.0
+        val g = (clean.substring(2, 4).toIntOrNull(16) ?: 164) / 255.0
+        val b = (clean.substring(4, 6).toIntOrNull(16) ?: 174) / 255.0
+        val baseLch = GemColorEngine.okLabToOkLch(GemColorEngine.xyzD65ToOkLab(GemColorEngine.srgbToXyzD65(r, g, b)))
+        val (lMul, cMul) = when (grade) {
+            "Faint" -> 1.18 to 0.28
+            "Very Light" -> 1.12 to 0.42
+            "Light" -> 1.07 to 0.58
+            "Fancy Light" -> 1.04 to 0.72
+            "Fancy" -> 1.00 to 0.90
+            "Fancy Intense" -> 0.98 to 1.12
+            "Fancy Vivid" -> 1.01 to 1.24
+            "Fancy Deep" -> 0.76 to 1.06
+            "Fancy Dark" -> 0.64 to 0.62
+            else -> 1.00 to 0.90
+        }
+        val modCMul = when {
+            modifier.isNullOrBlank() -> 1.0
+            modifier.contains("Gray", ignoreCase = true) || modifier.contains("Brown", ignoreCase = true) -> 0.72
+            else -> 0.92
+        }
+        val modLch = OkLch(
+            l = (baseLch.l * lMul).coerceIn(0.12, 0.96),
+            c = (baseLch.c * cMul * modCMul).coerceIn(0.0, 0.28),
+            hDeg = baseLch.hDeg,
+        )
+        val xyz = GemColorEngine.okLchToXyzD65(modLch)
+        val lab = GemColorEngine.xyzToLab(xyz)
+        val rgb = GemColorEngine.xyzD65ToDisplayRgb(xyz)
+        return FancyColorPerceptualPoint(lab = lab, okLch = modLch, mappedRgb = rgb)
+    }
+
+    fun comparePerceptualPoints(a: FancyColorPerceptualPoint, b: FancyColorPerceptualPoint): FancyColorPerceptualDelta {
+        val de00 = GemColorEngine.deltaE2000(a.lab, b.lab)
+        val dL = b.lab.l - a.lab.l
+        val dC = b.lab.chroma - a.lab.chroma
+        val rawH = abs(b.lab.hueDeg - a.lab.hueDeg)
+        val dH = min(rawH, 360.0 - rawH)
+        return FancyColorPerceptualDelta(deltaE2000 = de00, deltaL = dL, deltaC = dC, deltaH = dH)
     }
 
     val COMPARISON_PRESETS: List<Pair<String, Pair<ColorComparisonSpecimen, ColorComparisonSpecimen>>> = listOf(

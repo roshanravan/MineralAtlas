@@ -33,6 +33,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.ColorVisualizerEngine
+import com.roshanravan.mineralatlas.visualizer.CutShapePreset
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.ProceduralGemFacetCanvas
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -1247,6 +1252,21 @@ private fun CutDetailDialog(
     val plotCompatibility = remember(cut) { InclusionPlotterEngine.evaluateCutCompatibility(cut) }
     var zoom by remember(cut.id, compareCut?.id) { mutableFloatStateOf(1f) }
     var pan by remember(cut.id, compareCut?.id) { mutableStateOf(Offset.Zero) }
+    var showColorOpticsPreview by remember(cut.id) { mutableStateOf(false) }
+    var previewHueId by remember(cut.id) { mutableIntStateOf(15) }
+    var previewRi by remember(cut.id) { mutableDoubleStateOf(1.77) }
+    val mappedPreset = remember(cut.family, cut.name) {
+        val n = "${cut.family.name} ${cut.name}".lowercase()
+        when {
+            "cabochon" in n -> CutShapePreset.CABOCHON
+            "oval" in n -> CutShapePreset.OVAL
+            "cushion" in n -> CutShapePreset.CUSHION
+            "emerald" in n || "octagon" in n || "step" in n || "baguette" in n -> CutShapePreset.EMERALD_STEP
+            "pear" in n || "drop" in n -> CutShapePreset.PEAR
+            "princess" in n || "square" in n -> CutShapePreset.PRINCESS
+            else -> CutShapePreset.ROUND_BRILLIANT
+        }
+    }
     val siblings = remember(allRefs, cut) { relatedCutViews(allRefs, cut) }
     val tablePeers = remember(allRefs, cut) { relatedTableVariations(allRefs, cut) }
     val verifiedStyleCount = remember(allRefs, cut.cuttingStyle) {
@@ -1349,6 +1369,52 @@ private fun CutDetailDialog(
                 // Inline quick appearance switcher for vector drawings
                 if (cut.hasVector) {
                     PresentationControlsBar(presentation, isDark, onUpdatePresentation)
+                }
+
+                // Optional WP-04 Perceptual Color & Cut-Optics Preview (Munsell N6 surround)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FilterChip(
+                        selected = showColorOpticsPreview,
+                        onClick = { showColorOpticsPreview = !showColorOpticsPreview },
+                        label = { Text("Perceptual Color & Optics Preview", style = MaterialTheme.typography.labelSmall) },
+                    )
+                }
+                if (showColorOpticsPreview) {
+                    val render = remember(mappedPreset, previewHueId, previewRi) {
+                        ColorVisualizerEngine.renderFacetCut(
+                            bodyOkLch = ColorVisualizerEngine.educationalHtsToOkLch(previewHueId, tone = 5, saturation = 5),
+                            shape = mappedPreset,
+                            refractiveIndex = previewRi,
+                            windowingPct = 0,
+                            extinctionPct = 15,
+                            surroundMunsellValue = 6.0,
+                        )
+                    }
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ProceduralGemFacetCanvas(
+                                renderResult = render,
+                                description = "Perceptual OKLCH color preview for ${cut.displayName} (${mappedPreset.label}) on Munsell N6 surround",
+                                surround = MunsellSurroundOption.MUNSELL_N6,
+                                modifier = Modifier.fillMaxWidth().height(150.dp),
+                            )
+                            Text(
+                                "${mappedPreset.label} · Educational Simulation · θc = ${String.format(Locale.US, "%.1f°", render.opticalPhysics.criticalAngleDeg)} · Fresnel R₀ = ${String.format(Locale.US, "%.1f%%", render.opticalPhysics.normalFresnelReflectance * 100.0)}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOf("Emerald" to 15, "Ruby" to 31, "Sapphire" to 25, "Topaz" to 7).forEach { (lbl, hid) ->
+                                    FilterChip(selected = previewHueId == hid, onClick = { previewHueId = hid }, label = { Text(lbl, style = MaterialTheme.typography.labelSmall) })
+                                }
+                            }
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOf("RI 1.54" to 1.544, "RI 1.58" to 1.58, "RI 1.77" to 1.77, "RI 2.42" to 2.417).forEach { (lbl, ri) ->
+                                    FilterChip(selected = kotlin.math.abs(previewRi - ri) < 0.01, onClick = { previewRi = ri }, label = { Text(lbl, style = MaterialTheme.typography.labelSmall) })
+                                }
+                            }
+                        }
+                    }
                 }
 
                 // Related table percentage variations & comparison

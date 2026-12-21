@@ -181,9 +181,11 @@ internal data class HistoryEventRecord(
 
 internal object ProfessionalRecordStore {
     private const val DB_NAME = "mineralatlas_professional.db"
-    private const val DB_VERSION = 2
+    private const val DB_VERSION = 3
     private const val SCHEMA_ASSET = "professional/schema_v1.sql"
     private const val SCHEMA_V2_UPGRADE_ASSET = "professional/schema_v2_upgrade.sql"
+    private const val SCHEMA_V3_UPGRADE_ASSET = "professional/schema_v3_upgrade.sql"
+    private val SQL_DELIMITER_REGEX = Regex("""(?m)^\s*--@@\s*$""")
     private const val LEGACY_PREFS = "mineralatlas_exam_workbench"
     private const val LEGACY_KEY = "dossiers_v1_json"
     private const val MEDIA_DIR = "workbench_media"
@@ -207,13 +209,20 @@ internal object ProfessionalRecordStore {
             db.setForeignKeyConstraintsEnabled(true)
         }
 
+        private fun execScript(db: SQLiteDatabase, assetPath: String) {
+            val sql = appContext.assets.open(assetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            SQL_DELIMITER_REGEX.split(sql)
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && !it.lines().all { ln -> ln.trim().isEmpty() || ln.trim().startsWith("--") } }
+                .forEach { db.execSQL(it) }
+        }
+
         override fun onCreate(db: SQLiteDatabase) {
-            val sqlV1 = appContext.assets.open(SCHEMA_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val sqlV2 = appContext.assets.open(SCHEMA_V2_UPGRADE_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
             db.beginTransaction()
             try {
-                sqlV1.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
-                sqlV2.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
+                execScript(db, SCHEMA_ASSET)
+                execScript(db, SCHEMA_V2_UPGRADE_ASSET)
+                execScript(db, SCHEMA_V3_UPGRADE_ASSET)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -221,15 +230,17 @@ internal object ProfessionalRecordStore {
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            if (oldVersion < 2 && newVersion >= 2) {
-                val sqlV2 = appContext.assets.open(SCHEMA_V2_UPGRADE_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
-                db.beginTransaction()
-                try {
-                    sqlV2.split("\n--@@\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
-                    db.setTransactionSuccessful()
-                } finally {
-                    db.endTransaction()
+            db.beginTransaction()
+            try {
+                if (oldVersion < 2 && newVersion >= 2) {
+                    execScript(db, SCHEMA_V2_UPGRADE_ASSET)
                 }
+                if (oldVersion < 3 && newVersion >= 3) {
+                    execScript(db, SCHEMA_V3_UPGRADE_ASSET)
+                }
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
             }
         }
     }

@@ -36,6 +36,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.roshanravan.mineralatlas.visualizer.GamutAndBasisBadgeRow
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundOption
+import com.roshanravan.mineralatlas.visualizer.MunsellSurroundSelector
+import com.roshanravan.mineralatlas.visualizer.resolveSurroundColor
+import com.roshanravan.mineralatlas.visualizer.toComposeColor
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -870,6 +876,10 @@ private fun CompareTab(
     val comparison = remember(left, right, dataset) {
         FancyDiamondEngine.compareFancyColors(dataset, left, right)
     }
+    var surroundCode by rememberSaveable { mutableStateOf(MunsellSurroundOption.MUNSELL_N6.code) }
+    val activeSurround = remember(surroundCode) {
+        MunsellSurroundOption.entries.firstOrNull { it.code == surroundCode } ?: MunsellSurroundOption.MUNSELL_N6
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -917,6 +927,14 @@ private fun CompareTab(
             }
         }
 
+        // Neutral Munsell Viewing Surround Toggle (WP-03)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Neutral viewing surround (ASTM D1535)", style = MaterialTheme.typography.labelMedium)
+                MunsellSurroundSelector(selected = activeSurround, onSelect = { surroundCode = it.code })
+            }
+        }
+
         // Visual Side-by-Side Swatches & Controls
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -925,6 +943,8 @@ private fun CompareTab(
                     heading = "Specimen A",
                     specimen = left,
                     built = comparison.leftBuilt,
+                    perceptual = comparison.leftPerceptual,
+                    surround = activeSurround,
                     dataset = dataset,
                     onChange = onLeftChange,
                 )
@@ -933,6 +953,8 @@ private fun CompareTab(
                     heading = "Specimen B",
                     specimen = right,
                     built = comparison.rightBuilt,
+                    perceptual = comparison.rightPerceptual,
+                    surround = activeSurround,
                     dataset = dataset,
                     onChange = onRightChange,
                 )
@@ -964,6 +986,23 @@ private fun CompareTab(
                             modifier = Modifier.weight(1f),
                         )
                     }
+                    comparison.perceptualDelta?.let { delta ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MetricPill(
+                                label = "CIEDE2000 (ΔE00)",
+                                value = String.format(Locale.US, "%.2f", delta.deltaE2000),
+                                modifier = Modifier.weight(1f),
+                            )
+                            MetricPill(
+                                label = "ΔL* / ΔC* / Δh°",
+                                value = String.format(Locale.US, "%+.1f / %+.1f / %.1f°", delta.deltaL, delta.deltaC, delta.deltaH),
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                    comparison.leftPerceptual?.let { lp ->
+                        GamutAndBasisBadgeRow(mappedRgb = lp.mappedRgb, basisLabel = "Educational Simulation · CIE D65 / OKLCH")
+                    }
                     if (leftHue != null && rightHue != null) {
                         Text(
                             "Valid Fancy grades: A (${leftHue.name}) = ${leftHue.validGrades.size} tiers · B (${rightHue.name}) = ${rightHue.validGrades.size} tiers",
@@ -991,6 +1030,8 @@ private fun SpecimenCompareCard(
     heading: String,
     specimen: ColorComparisonSpecimen,
     built: BuiltColorDescription,
+    perceptual: FancyColorPerceptualPoint?,
+    surround: MunsellSurroundOption,
     dataset: DiamondLabDataset,
     onChange: (ColorComparisonSpecimen) -> Unit,
 ) {
@@ -998,21 +1039,34 @@ private fun SpecimenCompareCard(
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(heading, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Box(
-                Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(10.dp))
-                    .background(parseSwatchColor(built.swatchHex))
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center,
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                    .background(resolveSurroundColor(surround))
+                    .padding(6.dp),
             ) {
-                Surface(
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.84f),
-                    shape = RoundedCornerShape(6.dp),
+                Box(
+                    Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(8.dp))
+                        .background(perceptual?.mappedRgb?.toComposeColor() ?: parseSwatchColor(built.swatchHex))
+                        .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        specimen.hueName,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                        style = MaterialTheme.typography.labelSmall,
-                    )
+                    Surface(
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.84f),
+                        shape = RoundedCornerShape(6.dp),
+                    ) {
+                        Text(
+                            specimen.hueName,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
                 }
+            }
+            if (perceptual != null) {
+                Text(
+                    "L* ${String.format(Locale.US, "%.1f", perceptual.lab.l)} · a* ${String.format(Locale.US, "%+.1f", perceptual.lab.a)} · b* ${String.format(Locale.US, "%+.1f", perceptual.lab.b)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Text(specimen.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(built.formattedDescription, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
