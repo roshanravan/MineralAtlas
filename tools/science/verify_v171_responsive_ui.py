@@ -137,22 +137,41 @@ class Driver:
             if not tapped:
                 break
 
-    def open_fancy_diamond_lab(self) -> list[ET.Element]:
-        self.tap_text("Gemology", exact=True, scroll_attempts=1, sleep_s=1.8)
-        found = self.tap_text("Fancy Color Diamond Laboratory", exact=False, scroll_attempts=15, sleep_s=2.5)
+    def open_tool_via_search(self, query: str, result_substr: str) -> list[ET.Element]:
+        # Go to Gemology tab and open the visible Universal Search bar at top of Gemology
+        self.tap_text("Gemology", exact=True, scroll_attempts=1, sleep_s=1.2)
+        if not self.tap_text("Search laboratories", exact=False, scroll_attempts=1, sleep_s=1.5):
+            # Fallback: tap top-bar Search icon or Discover search bar
+            self.tap_text("Search", exact=False, scroll_attempts=1, sleep_s=1.5)
+        # Tap the search text field if present, clear any text, then type query
+        nodes = self.dump_nodes()
+        edit = None
+        for n in nodes:
+            if "EditText" in (n.attrib.get("class") or ""):
+                edit = n
+                break
+        if edit is not None:
+            self.tap_node(edit, sleep_s=0.8)
+        self.adb("shell", "input", "text", query.replace(" ", "%s"))
+        time.sleep(1.8)
+        # Hide soft keyboard so results are fully visible
+        self.adb("shell", "input", "keyevent", "111", check=False)
+        time.sleep(0.8)
+        found = self.tap_text(result_substr, exact=False, scroll_attempts=3, sleep_s=2.5)
         if not found:
-            found = self.tap_text("Fancy Color Diamond", exact=False, scroll_attempts=10, sleep_s=2.5)
-        if not found:
-            self.report["failures"].append("Could not navigate to Fancy Color Diamond Laboratory")
+            self.report["failures"].append(f"Could not navigate via search to {result_substr} (query={query})")
         time.sleep(1.5)
         return self.dump_nodes()
+
+    def open_fancy_diamond_lab(self) -> list[ET.Element]:
+        return self.open_tool_via_search("Fancy Color Diamond", "Fancy Color Diamond Laboratory")
 
     def record_illustrative_bounds(self, tag: str, nodes: list[ET.Element]) -> dict | None:
         n = self.find_node(nodes, "Illustrative only", exact=False)
         for _ in range(3):
             if n is not None:
                 break
-            self.adb("shell", "input", "swipe", "540", "1700", "540", "1050", "300")
+            self.adb("shell", "input", "swipe", "540", "1350", "540", "650", "300")
             time.sleep(1.0)
             nodes = self.dump_nodes()
             n = self.find_node(nodes, "Illustrative only", exact=False)
@@ -250,22 +269,18 @@ def main():
         drv.screencap("after_v171_fancy_diamond_landscape.png")
         drv.report["checks"].append("fancy_diamond_landscape_captured")
 
-        # Restore portrait 1.0x for Pearl Lab & Optics Lab (both are right below FancyDiamondLab in Gemology!)
+        # Restore portrait 1.0x for Pearl Lab & Optics Lab via clean search navigation
         drv.set_display(1080, 2400, 420, font_scale=1.0, dark=False)
-        drv.adb("shell", "input", "keyevent", "4")
-        time.sleep(1.2)
+        drv.launch_and_dismiss()
 
-        if drv.tap_text("Pearl Laboratory", exact=False, scroll_attempts=12, sleep_s=2.0):
-            drv.screencap("after_v171_pearl_lab.png")
-            drv.report["checks"].append("pearl_lab_captured")
-            drv.adb("shell", "input", "keyevent", "4")
-            time.sleep(1.2)
+        drv.open_tool_via_search("Pearl Laboratory", "Pearl Laboratory")
+        drv.screencap("after_v171_pearl_lab.png")
+        drv.report["checks"].append("pearl_lab_captured")
 
-        if drv.tap_text("Spectroscopy", exact=False, scroll_attempts=12, sleep_s=2.0):
-            drv.screencap("after_v171_optics_lab.png")
-            drv.report["checks"].append("optics_lab_captured")
-            drv.adb("shell", "input", "keyevent", "4")
-            time.sleep(1.2)
+        drv.launch_and_dismiss()
+        drv.open_tool_via_search("Refractometer", "Spectroscopy")
+        drv.screencap("after_v171_optics_lab.png")
+        drv.report["checks"].append("optics_lab_captured")
 
         # Verify zero fatal crashes in logcat
         lc = drv.adb("logcat", "-d", "*:E", check=False)
