@@ -111,39 +111,107 @@ function init({features,modes,screens,videos,docs}) {
     'Examination workbench':'Gemology'
   })[category] || 'Jewelry';
   options(get('video-workspace'),videos.map(v=>tutorialWorkspace(v.category)));
-  options(get('video-playlist'),videos.filter(v=>v.youtube_playlist).map(v=>v.playlist_title));
-  const completedPrimary = videos.filter(v => v.status.startsWith('Completed primary tutorial')).length;
-  const completedModes = videos.filter(v => v.status.startsWith('Completed calculator demonstration')).length;
-  const publicTutorials = videos.filter(v => v.publication === 'Public' && v.youtube_id).length;
-  get('production-status').textContent = `${completedPrimary} of 41 primary tutorials complete in Standard Edition · ${completedModes} of 60 calculator demonstrations complete · ${publicTutorials} public YouTube videos. Full completed files are in the local owner pack.`;
-  function videoRender(){
-    const list=videos.filter(v=>(!get('video-filter').value||v.category===get('video-filter').value)&&(!get('video-workspace').value||tutorialWorkspace(v.category)===get('video-workspace').value)&&(!get('video-playlist').value||v.playlist_title===get('video-playlist').value)&&matches(query('video-query'),v.title,v.category,v.id,v.scientific_verification||''));
-    get('video-count').textContent=list.length+' matching tutorials and demonstrations';
-    get('video-list').replaceChildren(...list.map(v=>{
-      const el=card(v.id+' · '+v.title);
-      const published = v.publication === 'Public' && /^[A-Za-z0-9_-]{11}$/.test(v.youtube_id || '');
-      const url = published ? 'https://www.youtube.com/watch?v=' + v.youtube_id : '';
-      if (published) {
-        const poster = node('button');
-        poster.className = 'video-poster';
-        poster.setAttribute('aria-label', 'Play ' + v.title);
-        poster.append(image(v.thumbnail || 'https://i.ytimg.com/vi/' + v.youtube_id + '/hqdefault.jpg', v.title));
-        poster.onclick = () => {
-          const player = node('iframe');
-          player.className = 'video-player';
-          player.title = v.title;
-          player.loading = 'lazy';
-          player.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube_id;
-          player.allowFullscreen = true;
-          poster.replaceWith(player);
-        };
-        el.append(poster);
-      } else if (v.thumbnail) el.append(image(v.thumbnail,v.title+' tutorial thumbnail'));
-      el.append(node('p',v.category+' · '+(published?'Public on YouTube':v.status)+(v.duration?' · '+v.duration+' s':'')),link('Tutorial and related documentation',reference(v.documentation)));
-      if(published && v.scientific_verification)el.append(node('p',v.scientific_verification));
-      if(v.preview)el.append(' · ',link('Recorded preview',v.preview));
-      if(published)el.append(' · ',link('Watch on YouTube',url));
-      if(published && /^[A-Za-z0-9_-]+$/.test(v.youtube_playlist || ''))el.append(' · ',link(v.playlist_title,'https://www.youtube.com/playlist?list='+v.youtube_playlist));
+  const playlistLinks = [...get('youtube-playlists').querySelectorAll('a')];
+  const playlistRegistry = new Map(playlistLinks.map(a => [a.textContent, a.href]));
+  options(get('video-playlist'), [...playlistRegistry.keys()]);
+  const isPublished = v => v.publication === 'Public' && /^[A-Za-z0-9_-]{11}$/.test(v.youtube_id || '');
+  const isCalculator = v => (v.tutorial_kind || (v.status.startsWith('Completed calculator demonstration') ? 'calculator' : 'comprehensive')) === 'calculator';
+  const publicVideos = videos.filter(isPublished);
+  const calculatorCount = publicVideos.filter(isCalculator).length;
+  get('production-status').textContent = `${publicVideos.length} publicly available videos · ${publicVideos.length-calculatorCount} comprehensive tutorials · ${calculatorCount} calculator demonstrations · ${playlistRegistry.size} playlist categories`;
+
+  function makeVideoPoster(v, eager) {
+    const poster = node('button');
+    poster.className = 'video-poster';
+    poster.type = 'button';
+    poster.setAttribute('aria-label', 'Play ' + v.title);
+    const frame = node('span');
+    frame.className = 'video-poster-frame';
+    frame.dataset.state = 'loading';
+    const indicator = node('span', 'Loading thumbnail…');
+    indicator.className = 'video-poster-placeholder';
+    indicator.setAttribute('aria-hidden', 'true');
+    const img = Object.assign(node('img'), {
+      alt: v.title + ' tutorial thumbnail', width: 640, height: 360,
+      loading: eager ? 'eager' : 'lazy', decoding: 'async'
+    });
+    const remote = 'https://i.ytimg.com/vi/' + v.youtube_id + '/hqdefault.jpg';
+    let remoteAttempted = !v.thumbnail;
+    img.onload = () => { frame.dataset.state = 'ready'; indicator.hidden = true; };
+    img.onerror = () => {
+      if (!remoteAttempted) {
+        remoteAttempted = true;
+        img.src = remote;
+        return;
+      }
+      img.hidden = true;
+      frame.dataset.state = 'fallback';
+      indicator.hidden = false;
+      indicator.replaceChildren(image('assets/logo.png', ''), node('span', 'MineralAtlas · Play tutorial'));
+    };
+    frame.append(img, indicator);
+    poster.append(frame);
+    img.src = v.thumbnail || remote;
+    poster.onclick = () => {
+      const player = node('iframe');
+      player.className = 'video-player';
+      player.title = v.title;
+      player.loading = 'lazy';
+      player.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube_id;
+      player.allowFullscreen = true;
+      poster.replaceWith(player);
+    };
+    return poster;
+  }
+
+  function publicCard(v, eager) {
+    const el = card(v.title);
+    el.classList.add('tutorial-card');
+    el.append(makeVideoPoster(v, eager));
+    el.append(node('p', v.category + ' · Public on YouTube' + (v.duration ? ' · ' + v.duration + ' s' : '')));
+    const recorded = [v.version, v.build ? 'Build ' + v.build : ''].filter(Boolean).join(' · ');
+    if (recorded) {
+      const compatibility = v.compatibility_status === 'historical-unverified' ? ' · Current release compatibility unverified' :
+        v.compatibility_status === 'verified-current' ? ' · Verified against current release' : '';
+      const version = node('p', 'Recorded: ' + recorded + compatibility);
+      version.className = 'tutorial-version';
+      el.append(version);
+    }
+    if (v.scientific_verification) el.append(node('p', v.scientific_verification));
+    el.append(link('Watch on YouTube', 'https://www.youtube.com/watch?v=' + v.youtube_id),
+      ' · ', link('Tutorial and related documentation', reference(v.documentation)));
+    if (v.preview) el.append(' · ', link('Recorded preview', v.preview));
+    if (playlistRegistry.has(v.playlist_title)) el.append(' · ', link(v.playlist_title, playlistRegistry.get(v.playlist_title)));
+    return el;
+  }
+
+  function videoRender() {
+    const selectedPlaylist = get('video-playlist').value;
+    const matchesFilters = v => (!get('video-filter').value || v.category === get('video-filter').value) &&
+      (!get('video-workspace').value || tutorialWorkspace(v.category) === get('video-workspace').value) &&
+      matches(query('video-query'), v.title, v.category, v.id, v.scientific_verification || '');
+    const list = publicVideos.filter(v => matchesFilters(v) && (!selectedPlaylist || v.playlist_title === selectedPlaylist));
+    const primary = list.filter(v => !isCalculator(v));
+    const calculators = list.filter(isCalculator);
+    get('video-count').textContent = list.length + ' matching public videos';
+    get('video-comprehensive-group').hidden = !primary.length;
+    get('video-calculator-group').hidden = !calculators.length;
+    get('video-comprehensive').replaceChildren(...primary.map((v, i) => publicCard(v, i < 6)));
+    get('video-calculators').replaceChildren(...calculators.map((v, i) => publicCard(v, i + primary.length < 6)));
+    get('video-empty').hidden = !!list.length;
+    get('video-empty').textContent = selectedPlaylist && !publicVideos.some(v => v.playlist_title === selectedPlaylist)
+      ? 'Public tutorials are not currently available in this playlist.'
+      : 'No public tutorials match these filters.';
+    const additional = videos.filter(v => !isPublished(v) && matchesFilters(v) &&
+      (!selectedPlaylist || v.playlist_title === selectedPlaylist ||
+        (v.category === 'Identification' && selectedPlaylist.endsWith('Gemstone Identification'))));
+    get('video-additional-count').textContent = '(' + additional.length + ')';
+    get('video-additional-empty').hidden = !!additional.length;
+    get('video-additional-list').replaceChildren(...additional.map(v => {
+      const el = card(v.title);
+      el.classList.add('tutorial-additional-card');
+      el.append(node('p', v.category + ' · Public tutorial unavailable'),
+        link('Related documentation', reference(v.documentation)));
       return el;
     }));
   }

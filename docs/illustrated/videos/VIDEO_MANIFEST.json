@@ -28,7 +28,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Demonstrated four theme selections, dynamic color, Explore layout and guidance controls. Restarted Build 45 with airplane mode enabled and opened Unit Converter.",
     "youtube_playlist": "PLaJWJ8HEbJAI",
-    "playlist_title": "MineralAtlas — Getting Started"
+    "playlist_title": "MineralAtlas — Getting Started",
+    "thumbnail": "thumbnails/video-02.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "03",
@@ -46,7 +49,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified Finder navigation to Birthstones and Offline Help, inspected workspace pin controls, and confirmed mineral Favorites under Discover > Collection.",
     "youtube_playlist": "PLaJWJ8HEbJAI",
-    "playlist_title": "MineralAtlas — Getting Started"
+    "playlist_title": "MineralAtlas — Getting Started",
+    "thumbnail": "thumbnails/video-03.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "04",
@@ -71,7 +77,9 @@
     "scientific_verification": "Opened an offline guide and a testing case, reviewed report controls, and verified the generated TXT report reached the local Android share sheet without sending it.",
     "file_size": 611317,
     "youtube_playlist": "PLaJWJ8HEbJAI",
-    "playlist_title": "MineralAtlas — Getting Started"
+    "playlist_title": "MineralAtlas — Getting Started",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "05",
@@ -119,7 +127,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified Standard Edition molar masses for SiO2, Al2O3, CaCO3 and FeS2, and filmed the periodic table, crystal systems and Mohs/Knoop reference.",
     "youtube_playlist": "PLTc7J6wPWYXw",
-    "playlist_title": "MineralAtlas — Mineralogy"
+    "playlist_title": "MineralAtlas — Mineralogy",
+    "thumbnail": "thumbnails/video-07.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "08",
@@ -144,7 +155,9 @@
     "scientific_verification": "Expanded ten planned dictionary results and demonstrated partial-word search and bookmarking in Standard Build 45.",
     "file_size": 980284,
     "youtube_playlist": "PLTc7J6wPWYXw",
-    "playlist_title": "MineralAtlas — Mineralogy"
+    "playlist_title": "MineralAtlas — Mineralogy",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "09",
@@ -214,7 +227,9 @@
     "scientific_verification": "Independently calculated 3.36 ct and 3.528 ct at +5 percent using the oval model. Verified Build 45 displayed 3.36 ct and 3.53 ct, with the correct gram equivalents.",
     "file_size": 700639,
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "13",
@@ -234,7 +249,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified inverse oval examples: 3.80 mm at 1.532 ct and 5.00 mm at 3.36 ct. Both forward checks matched the original targets.",
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "thumbnail": "thumbnails/video-13.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "14",
@@ -254,7 +272,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Independently calculated 2.862 ct for an oval cabochon and verified 2.86 ct displayed. Confirmed the double-cabochon option reports an unverified calculation method.",
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "thumbnail": "thumbnails/video-14.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "15",
@@ -274,7 +295,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Captured nominal oval 8 x 6 mm search, comparison controls and published-table navigation in Standard Build 45.",
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "thumbnail": "thumbnails/video-15.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "16",
@@ -299,7 +323,9 @@
     "scientific_verification": "Independently calculated an uncorrected hydrostatic ratio of 4.00 and a 20 °C corrected value of 3.9928 before rounding. Verified the displayed comparison in Build 45.",
     "file_size": 1070810,
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "17",
@@ -319,7 +345,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified birefringence, diamond and quartz critical angles, normal Fresnel reflectance, the air-to-diamond Brewster value, the Raman inverse check and wavelength conversions in Build 45.",
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "thumbnail": "thumbnails/video-17.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "18",
@@ -339,7 +368,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified 3 ct total for 120 stones at 0.025 ct and a count of 200 for 5.00 ct divided by 0.025 ct.",
     "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators"
+    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "thumbnail": "thumbnails/video-18.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "19",
@@ -364,7 +396,9 @@
     "scientific_verification": "Captured the Standard hue builder, verified Hope and Blue Heart preset labels and swap, and documented Standard Edition study-data limits.",
     "file_size": 547641,
     "youtube_playlist": "PLdG3sR7PrvdA",
-    "playlist_title": "MineralAtlas — Diamond Science"
+    "playlist_title": "MineralAtlas — Diamond Science",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "20",
@@ -384,7 +418,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Independently verified crown height, pavilion depth and total depth for the benchmark and shallow presets. The app displayed 61.7 percent benchmark total depth and labels the optical feedback educational.",
     "youtube_playlist": "PLdG3sR7PrvdA",
-    "playlist_title": "MineralAtlas — Diamond Science"
+    "playlist_title": "MineralAtlas — Diamond Science",
+    "thumbnail": "thumbnails/video-20.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "21",
@@ -419,7 +456,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Opened D–Z and clarity references, verified the lab-referral result for a fictional UV-transparent screening signal, and reviewed the instrument limitations.",
     "youtube_playlist": "PLdG3sR7PrvdA",
-    "playlist_title": "MineralAtlas — Diamond Science"
+    "playlist_title": "MineralAtlas — Diamond Science",
+    "thumbnail": "thumbnails/video-22.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "23",
@@ -439,7 +479,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified two pinned faceted examples, the Dark tone and Vivid saturation controls, and a ruby search in Standard Edition foundation contexts.",
     "youtube_playlist": "PLVuz3f7dpQ_I",
-    "playlist_title": "MineralAtlas — Colored Gemstones"
+    "playlist_title": "MineralAtlas — Colored Gemstones",
+    "thumbnail": "thumbnails/video-23.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "24",
@@ -459,7 +502,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified side-by-side ruby and spinel reference spectra with a 694 nm marker, benitoite UV lookup, and simulated refractometer output of 0.008 birefringence.",
     "youtube_playlist": "PLVuz3f7dpQ_I",
-    "playlist_title": "MineralAtlas — Colored Gemstones"
+    "playlist_title": "MineralAtlas — Colored Gemstones",
+    "thumbnail": "thumbnails/video-24.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "25",
@@ -479,7 +525,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified a fictional ruby heat-treatment disclosure, reviewed emerald filler and synthetic references, and captured geographic context in the origin atlas.",
     "youtube_playlist": "PLVuz3f7dpQ_I",
-    "playlist_title": "MineralAtlas — Colored Gemstones"
+    "playlist_title": "MineralAtlas — Colored Gemstones",
+    "thumbnail": "thumbnails/video-25.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "26",
@@ -499,7 +548,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified the symbol count after placement, Undo and Redo, and checked SVG, PDF and PNG exports. Video 42 remains the separate backup and restoration workflow.",
     "youtube_playlist": "PLVuz3f7dpQ_I",
-    "playlist_title": "MineralAtlas — Colored Gemstones"
+    "playlist_title": "MineralAtlas — Colored Gemstones",
+    "thumbnail": "thumbnails/video-26.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "27",
@@ -524,7 +576,9 @@
     "scientific_verification": "Captured a fictional matched 8.0 mm pearl pair and the Standard Seven Value Factors and description workflow.",
     "file_size": 889945,
     "youtube_playlist": "PLdgwm4z8Hyak",
-    "playlist_title": "MineralAtlas — Pearl Laboratory"
+    "playlist_title": "MineralAtlas — Pearl Laboratory",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "28",
@@ -544,7 +598,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Independently verified the 8.0 mm spherical estimate of 0.732 g and 3.66 ct, plus 53 pearls for the 18-inch strand example.",
     "youtube_playlist": "PLdgwm4z8Hyak",
-    "playlist_title": "MineralAtlas — Pearl Laboratory"
+    "playlist_title": "MineralAtlas — Pearl Laboratory",
+    "thumbnail": "thumbnails/video-28.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "29",
@@ -569,7 +626,9 @@
     "scientific_verification": "Verified 18K to 750 fineness, 18.750 g fine metal, USD 1,808.48 hypothetical melt value and USD 1,446.78 example offer in Build 45.",
     "file_size": 490604,
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "30",
@@ -590,7 +649,9 @@
     "scientific_verification": "Verified 20 g master alloy preparation, 2.857 g dilution to exact 14K, a 20 g equal-lot 16K mix, and alloy enrichment in Build 45.",
     "thumbnail": "thumbnails/video-30.webp",
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "31",
@@ -611,7 +672,9 @@
     "scientific_verification": "Verified 48 stones and 4.80 ct for the target layout, 45 stones and 4.50 ct after widening the gap, and 42 stones and 4.20 ct after increasing diameter.",
     "thumbnail": "thumbnails/video-31.webp",
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "32",
@@ -632,7 +695,9 @@
     "scientific_verification": "Verified 11.25 g at 45.0 cm for a 2.5 g / 10 cm reference and included verified construction and clasp examples.",
     "thumbnail": "thumbnails/video-32.webp",
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "33",
@@ -669,7 +734,9 @@
     "scientific_verification": "Verified the approximately 7.04 g ideal solid hoop pair and demonstrated findings, pair totals and dimensional comparisons.",
     "thumbnail": "thumbnails/video-34.webp",
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "35",
@@ -690,7 +757,9 @@
     "scientific_verification": "Verified 31.58 g ideal cast metal, casting yield, 6.205 mg deposited mass and 43.6 s theoretical deposition in Build 45.",
     "thumbnail": "thumbnails/video-35.webp",
     "youtube_playlist": "PLW8YHq2QSgLM",
-    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering"
+    "playlist_title": "MineralAtlas — Precious Metals & Jewelry Engineering",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "36",
@@ -710,7 +779,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified eleven settings and construction queries and opened a numbered Center Gemstone hotspot in the interactive Ring Anatomy diagram.",
     "youtube_playlist": "PLMmy4-G0hsk8",
-    "playlist_title": "MineralAtlas — Jewelry Design & History"
+    "playlist_title": "MineralAtlas — Jewelry Design & History",
+    "thumbnail": "thumbnails/video-36.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "37",
@@ -730,7 +802,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified the Edwardian and Art Deco candidate cards for two fictional examples, including supporting observations and missing evidence.",
     "youtube_playlist": "PLMmy4-G0hsk8",
-    "playlist_title": "MineralAtlas — Jewelry Design & History"
+    "playlist_title": "MineralAtlas — Jewelry Design & History",
+    "thumbnail": "thumbnails/video-37.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "38",
@@ -750,7 +825,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified six period searches, Georgian and early Victorian comparison, historical cuts, important houses, the vintage reference, and map layout, outline, Fit and node search.",
     "youtube_playlist": "PLMmy4-G0hsk8",
-    "playlist_title": "MineralAtlas — Jewelry Design & History"
+    "playlist_title": "MineralAtlas — Jewelry Design & History",
+    "thumbnail": "thumbnails/video-38.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "39",
@@ -770,7 +848,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified the three June birthstones, six anniversary associations, the Gift Finder durability selection and an actual Taurus reference card.",
     "youtube_playlist": "PLMmy4-G0hsk8",
-    "playlist_title": "MineralAtlas — Jewelry Design & History"
+    "playlist_title": "MineralAtlas — Jewelry Design & History",
+    "thumbnail": "thumbnails/video-39.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "40",
@@ -795,7 +876,9 @@
     "scientific_verification": "Verified fictional dimensions and the 3.800 ct total, linked an inclusion plot, documented unverified metal and condition, attached a synthetic image, and exported PDF and text.",
     "file_size": 557794,
     "youtube_playlist": "PLLch36TIgShY",
-    "playlist_title": "MineralAtlas — Professional Examination Workbench"
+    "playlist_title": "MineralAtlas — Professional Examination Workbench",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "41",
@@ -815,7 +898,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Independently verified the 750.00 USD cost basis, 937.50 USD with 20.0% gross margin at 25% markup, and 1,125.00 USD with 33.3% gross margin at 50% markup.",
     "youtube_playlist": "PLLch36TIgShY",
-    "playlist_title": "MineralAtlas — Professional Examination Workbench"
+    "playlist_title": "MineralAtlas — Professional Examination Workbench",
+    "thumbnail": "thumbnails/video-41.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "42",
@@ -835,7 +921,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Verified PDF and text report exports, restored fictional Workbench dossiers from JSON, and separately saved a one-symbol inclusion plot and exported PNG.",
     "youtube_playlist": "PLLch36TIgShY",
-    "playlist_title": "MineralAtlas — Professional Examination Workbench"
+    "playlist_title": "MineralAtlas — Professional Examination Workbench",
+    "thumbnail": "thumbnails/video-42.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "Preview",
@@ -868,7 +957,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 639.00.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_value.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_karat_fineness",
@@ -888,7 +980,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 750.00 ‰.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_karat_fineness.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_pure_content",
@@ -908,7 +1003,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.500 g Fine.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_pure_content.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_alloy_prep",
@@ -928,7 +1026,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.000 g Fine + 5.000 g Master Alloy.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_alloy_prep.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_alloy_dilution",
@@ -948,7 +1049,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.821 g base metal.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_alloy_dilution.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_alloy_enrichment",
@@ -968,7 +1072,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.603 g added.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_alloy_enrichment.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_mixed_karat",
@@ -988,7 +1095,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10.425 g fine; 695 per thousand.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_mixed_karat.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_weight_conv",
@@ -1008,7 +1118,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 1 ozt = 20 dwt = 480 grains.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_weight_conv.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_density_est",
@@ -1028,7 +1141,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.459 g/cm³.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_density_est.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_replacement",
@@ -1048,7 +1164,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.643 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_replacement.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_scrap_parcel",
@@ -1068,7 +1187,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 888.20.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_scrap_parcel.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_refining_return",
@@ -1088,7 +1210,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 591.22.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_refining_return.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_net_weight",
@@ -1108,7 +1233,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 9.550 g net metal.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_net_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_purchase_offer",
@@ -1128,7 +1256,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 511.20 before other costs.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_purchase_offer.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pm_solder_comp",
@@ -1148,7 +1279,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 3.750 g fine gold in a 5.000 g 18K batch.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pm_solder_comp.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_size_conv",
@@ -1168,7 +1302,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 7.25 in finished length.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_size_conv.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_bangle_size",
@@ -1188,7 +1325,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 179.4 mm inner circumference.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_bangle_size.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_bangle_weight",
@@ -1208,7 +1348,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 18.85 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_bangle_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_tennis",
@@ -1228,7 +1371,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 44 stones; 4.40 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_tennis.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_link",
@@ -1248,7 +1394,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 20 links; 14.40 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_link.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_resize",
@@ -1268,7 +1417,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: add 2 links; 190.8 mm final.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_resize.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "br_beaded",
@@ -1288,7 +1440,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 16 beads; 174.5 mm finished length.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-br_beaded.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_length_ref",
@@ -1308,7 +1463,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 18.00 in = 45.72 cm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_length_ref.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_chain_weight",
@@ -1328,7 +1486,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 18.77 g estimated chain mass.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_chain_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_chain_len_wt",
@@ -1348,7 +1509,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 16.11 g at 50.0 cm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_chain_len_wt.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_diamond_riviere",
@@ -1368,7 +1532,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 404.1 mm includes a 12 mm clasp; modeled stone path 392.1 mm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_diamond_riviere.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_graduated_layout",
@@ -1388,7 +1555,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 34 gaps × 0.6 mm = 20.4 mm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_graduated_layout.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_bead_strand",
@@ -1408,7 +1578,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 52 spaces × 0.4 mm = 20.8 mm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_bead_strand.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_multi_strand",
@@ -1428,7 +1601,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 115 estimated beads across two strands.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_multi_strand.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "nk_resize",
@@ -1448,7 +1624,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: add 8 units; about 2.00 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-nk_resize.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "er_diamond_stud",
@@ -1468,7 +1647,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 0.500 ct per stone for a 1.00 ct pair.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-er_diamond_stud.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "er_hoop_weight",
@@ -1488,7 +1670,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: approximately 2.66 g per earring.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-er_hoop_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "er_inside_out_hoop",
@@ -1508,7 +1693,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 54 stones and 1.62 ct per pair.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-er_inside_out_hoop.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "er_pair_calc",
@@ -1528,7 +1716,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 4.80 g metal, 1.00 ct gems and 5.00 g gross.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-er_pair_calc.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "er_matching_assist",
@@ -1548,7 +1739,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 0.04 mm depth and 0.020 ct weight differences.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-er_matching_assist.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_band_weight",
@@ -1568,7 +1762,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 5.74 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_band_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_resize",
@@ -1588,7 +1785,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.64 mm added circumference.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_resize.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_eternity",
@@ -1608,7 +1808,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 23 stones and 1.38 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_eternity.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_half_eternity",
@@ -1628,7 +1831,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 11 stones and 0.66 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_half_eternity.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_halo",
@@ -1648,7 +1854,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 18 stones and 0.18 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_halo.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_pave",
@@ -1668,7 +1877,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 33 stones and 0.33 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_pave.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_channel",
@@ -1688,7 +1900,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 8 stones and 0.80 ct.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_channel.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "rg_bezel",
@@ -1708,7 +1923,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 0.561 g at 15.58 g/cm³.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-rg_bezel.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_wire_weight",
@@ -1728,7 +1946,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.753 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_wire_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_wire_gauge",
@@ -1748,7 +1969,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 1.024 mm for 18 AWG.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_wire_gauge.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_sheet_weight",
@@ -1768,7 +1992,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 15.580 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_sheet_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_tube_weight",
@@ -1788,7 +2015,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 8.566 g.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_tube_weight.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_wax_to_metal",
@@ -1808,7 +2038,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about 27.08 g including reserve.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_wax_to_metal.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_casting_shrink",
@@ -1828,7 +2061,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 17.795 mm master dimension.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_casting_shrink.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_casting_yield",
@@ -1848,7 +2084,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 52.9% finished yield and 0.70 g unrecovered.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_casting_yield.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_metal_volume",
@@ -1868,7 +2107,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 513.5 mm³.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_metal_volume.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_jump_ring",
@@ -1888,7 +2130,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 973.9 mm for 50 rings.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_jump_ring.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_material_cost",
@@ -1908,7 +2153,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 1,089.86 landed cost.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_material_cost.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "mf_jewelry_pricing",
@@ -1928,7 +2176,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: USD 675 wholesale and USD 1,485 retail.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-mf_jewelry_pricing.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_thickness_conv",
@@ -1948,7 +2199,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 2.5 µm = 0.0025 mm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_thickness_conv.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_metal_qty",
@@ -1968,7 +2222,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 6.205 mg.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_metal_qty.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_surface_area",
@@ -1988,7 +2245,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: ring circumference about 54.51 mm.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_surface_area.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_material_cost",
@@ -2008,7 +2268,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: about USD 1.50 with allowance.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_material_cost.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_current_density",
@@ -2028,7 +2291,10 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: 10 cm² = 0.10 dm².",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_current_density.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   },
   {
     "id": "pl_deposition_time",
@@ -2048,6 +2314,9 @@
     "resolution": "1920x1080",
     "scientific_verification": "Recorded on Standard Edition Build 45. Independently verified result: approximately 43.6 seconds.",
     "youtube_playlist": "PLQm3M0Adqh64",
-    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations"
+    "playlist_title": "MineralAtlas — Individual Jewelry Calculator Demonstrations",
+    "thumbnail": "thumbnails/video-pl_deposition_time.webp",
+    "tutorial_kind": "calculator",
+    "compatibility_status": "historical-unverified"
   }
 ]

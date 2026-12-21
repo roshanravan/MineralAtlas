@@ -42,11 +42,20 @@ for s in screens:
   im.thumbnail((95,211))
   im.save(out/'assets/thumbs'/name,format='WEBP',quality=76)
 for v in videos:
+ if v.get('publication')=='Public':
+  if not re.fullmatch(r'[A-Za-z0-9_-]{11}',v.get('youtube_id','')) or not v.get('thumbnail'):
+   raise RuntimeError('Public tutorial requires a valid YouTube ID and site-local thumbnail')
  for key in ('thumbnail','preview'):
   if not v.get(key): continue
   directory='thumbnails' if key=='thumbnail' else 'previews'
-  if not re.fullmatch(directory+r'/video-\d\d\.(webp|gif)',v[key]):
+  allowed_name = directory + '/video-' + re.escape(v['id']) + (r'\.webp' if key=='thumbnail' else r'\.gif')
+  if not re.fullmatch(allowed_name,v[key]):
    raise RuntimeError('Unapproved video asset path')
+  if key=='thumbnail' and v.get('publication')=='Public':
+   with Image.open(docs/'videos'/v[key]) as poster:
+    if poster.width * 9 != poster.height * 16 or poster.format != 'WEBP':
+     raise RuntimeError('Public tutorial thumbnail must be a 16:9 WebP')
+    poster.verify()
   shutil.copyfile(docs/'videos'/v[key],out/v[key])
 base='https://github.com/roshanravan/MineralAtlas/blob/main/'
 links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manual','docs/illustrated/README.md'),
