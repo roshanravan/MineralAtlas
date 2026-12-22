@@ -411,6 +411,23 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 63,
+            versionName = "1.8.1",
+            headline = "MineralAtlas v1.8.1 — Role Picker Mapping & Search Ranking Refinements (Full Edition)",
+            summary = "Fixes mismatched Role Picker feature IDs for Wholesaler / Dealer and Appraiser (Melee & Parcel Calculator, Opal Laboratory, Precious Metals, Jewelry Design Atlas, Pearl & Fancy Diamond sub-tools), tightens Gemologist / Lab scope by excluding commercial trade and fabrication bench tools, adds a minimum relevance floor (base score >= 48) so weak description hits never outrank exact matches from other roles, and reserves balanced \"Other Categories\" slots so high-relevance non-role tools remain visible.",
+            highlights = listOf(
+                "Accurate Role-to-Tool Mappings: Wholesaler / Dealer and Appraiser now properly prioritize Melee & Parcel Calculator (calc.parcel), Opal Laboratory (lab.opal_lab), Precious Metals & Alloy Calculators (lab.precious_metals), fabrication/bench calculators, Jewelry Design Atlases (atlas.*), and Pearl & Fancy Diamond sub-tools (lab.pearl.*, lab.fancy_diamond.*).",
+                "Tightened Gemologist / Lab Scope: Keeps Gemologist / Lab focused on gemology, mineralogy, identification, and lab science by excluding trade and fabrication tools (Dealer Workbench, Trade Credit, Brokerage, AML/KYC, Earrings, Necklaces, Bracelets, Rings & Settings, Bench).",
+                "Minimum Relevance Floor & Balanced \"Other Categories\" Slicing: Only promotes role-matched tools with base relevance >= 48 (keyword/synonym/terminology/title/intent) and reserves balanced slots under \"Other Categories\" so top non-role matches like Diamond Price Calculator and Melee & Parcel Calculator are never sliced off.",
+            ),
+            quickLaunchTools = listOf(
+                "AML / KYC Workbench" to Toolkit.AmlKycCompanion,
+                "Diamond Price Calculator" to Toolkit.DiamondPriceCalculator,
+                "ColorLab (HTS)" to Toolkit.ColorReference,
+                "Opal Laboratory" to Toolkit.OpalLab,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 62,
             versionName = "1.8.0",
             headline = "MineralAtlas v1.8.0 — Role Workspaces, Copy-to-Clipboard & AML/KYC v2 (Full Edition)",

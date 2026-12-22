@@ -1,10 +1,10 @@
 <div align="center">
 
-![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.8.0 Full Edition.](docs/illustrated/videos/hero.webp)
+![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.8.1 Full Edition.](docs/illustrated/videos/hero.webp)
 
-**Android 8+ · Free · Offline-first · Official Release v1.8.0 (Build 62 — Full Edition, Role Workspaces, Copy-to-Clipboard & AML/KYC v2)**
+**Android 8+ · Free · Offline-first · Official Release v1.8.1 (Build 63 — Full Edition, Role Picker Mapping Fixes & Search Ranking Guardrails)**
 
-[Download v1.8.0 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.0/MineralAtlas-v1.8.0-full.apk) · [v1.8.0 Release Notes](docs/RELEASE_1.8.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download v1.8.1 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.1/MineralAtlas-v1.8.1-full.apk) · [v1.8.1 Release Notes](docs/RELEASE_1.8.1.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -23,9 +23,9 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 | **Gemology** | **Jewelry** | **Tools** |
 | [Gemstone, diamond, opal, spectroscopy & multi-lab tools](docs/FEATURE_CATALOG.md) | [Fabrication, inventory, credit, brokerage & KYC tools](docs/illustrated/JEWELRY_CALCULATORS.md) | [Bench tools and scientific formulas](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md) |
 
-## Role Workspaces, Copy-to-Clipboard, AML/KYC v2 & 11-Track Suite (`v1.8.0` Full Edition)
+## Role Workspaces, Copy-to-Clipboard, AML/KYC v2 & 11-Track Suite (`v1.8.1` Full Edition)
 
-> **What's New in `v1.8.0` (Build 62 — Role Workspaces, Copy-to-Clipboard & AML/KYC v2):** Introduces **Workspace Role soft search prioritization** (`Gemologist / Lab`, `Wholesaler / Dealer`, `Appraiser`, `Collector / Student`, `All Tools` default) across First-Launch Onboarding, Discover, Universal Search (with `"Other Categories"` divider and zero hidden tools), and App Settings; rolls out confirmation-toast **Copy-to-Clipboard** across **ColorLab** (`Copy Summary` & `Copy Full Telemetry` with `CIELAB`, `OKLCH`, `Display P3`, `sRGB`), **AML / KYC** (`Copy Audit Snippet` with Android 13+ `EXTRA_IS_SENSITIVE = true`), and all remaining qualifying tools; and upgrades **AML / KYC Companion to v2** on a strictly additive **SQLite v4** schema (`54` tables, `78` triggers; PBKDF2 + AES-256-GCM encrypted backup/restore) with **Dealer Profile & 4 offline Blank Branded PDF Form Templates** (zero buyer PII), scenario checklists with hard-lock review gating, split-tender per-rail & optional user-defined rolling-window evaluation (zero hardcoded statutory thresholds), immutable append-only compliance snapshots with automatic `DOCUMENT_EXPIRED_REVIEW_REQUIRED` staleness alerts, and Reviewed PDF/JSON exports stamped `"Internal Workflow Record — Not a Statutory Filing"`. Preserves all `v1.7.2` Classic Diamond Illustrations (`2,347` cuts), `v1.7.1` responsive layout fixes, `v1.7.0` GemColor engines (`WP-01`–`WP-07`), zero new Android permissions, and permanent RSA-4096 signing. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
+> **What's New in `v1.8.1` (Build 63 — Role Picker Mapping Fixes & Search Ranking Guardrails):** Fixes mismatched Role Picker feature IDs so `Wholesaler / Dealer` (`36` tools) and `Appraiser` (`48` tools) accurately prioritize *Melee & Parcel Calculator*, *Opal Laboratory*, *Precious Metals & Alloy Calculators*, bench/fabrication calculators, *Jewelry Design Atlases*, and all *Pearl* & *Fancy Diamond* sub-tools; tightens `Gemologist / Lab` (`56` tools) by excluding commercial trade and fabrication bench tools; enforces a minimum base relevance floor (`>= 48`) so weak description-only hits never outrank strong title/intent matches from other roles; and reserves balanced `"Other Categories"` slots so top non-role matches stay visible. Preserves all `v1.8.0` Role Workspaces, App-Wide Copy-to-Clipboard, AML/KYC Companion v2 (SQLite v4 `54` tables / `78` triggers), `v1.7.2` Classic Diamond Illustrations (`2,347` cuts), `v1.7.0` GemColor engines (`WP-01`–`WP-07`), zero new Android permissions, and permanent RSA-4096 signing. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
 
 | Track | Module | Guide & Worked Example |
 | :--- | :--- | :--- |

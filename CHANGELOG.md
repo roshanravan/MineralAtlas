@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.8.1 Role Picker Mapping Fixes & Search Ranking Guardrails (Official Full Edition) · Build 63
+
+- **Role Picker Mapping Fixes (`UniversalSearchEngine.kt`):**
+  - Corrected mismatched feature IDs in `FeatureRegistry.rolesForFeature()` for `Wholesaler / Dealer` and `Appraiser`: `calc.parcel` (*Melee and Parcel Calculator*), `lab.opal_lab` (*Opal Laboratory*), `lab.precious_metals` (*Precious Metals & Alloy Calculators*), `atlas.*` (*Jewelry Design, Settings, Finishes, Chains & Anatomy Atlases*), and actual bench/fabrication IDs (`lab.rings_settings`, `lab.necklaces_chains`, `lab.bracelets_bangles`, `lab.earrings`, `lab.manufacturing_bench`).
+  - Expanded `lab.pearl` and `lab.fancy_diamond` to include `lab.pearl.*` and `lab.fancy_diamond.*` sub-tools for `Wholesaler / Dealer` and `Appraiser`.
+  - Tightened `Gemologist / Lab` (`65 → 56` mapped tools) by excluding 9 commercial trade and fabrication bench tools (`lab.dealer_workbench`, `lab.trade_credit`, `lab.brokerage_contract`, `lab.aml_kyc_companion`, `lab.earrings`, `lab.necklaces_chains`, `lab.bracelets_bangles`, `lab.rings_settings`, `lab.manufacturing_bench`).
+- **Search Relevance Floor & Balanced `"Other Categories"` Slicing (`UniversalSearchEngine.kt`):**
+  - Enforced a minimum base relevance floor (`ROLE_PROMOTION_MIN_BASE_SCORE = 48`) so weak description-only hits (`baseScore < 48`) are never role-promoted above strong exact/title matches from other categories.
+  - Added balanced slicing when both prioritized and non-role matches exceed the UI window (`limit = 16`), reserving at least `max(4, limit / 3)` slots for top-scoring `"Other Categories"` tools so high-value non-role tools remain visible.
+- **Regression Tests & Zero Side Effects (`RolePickerSearchRegressionTest.kt`):**
+  - Added automated 100% explicit ID-integrity testing across `FeatureRegistry.allRoleReferencedExplicitIds` and 5-role search benchmarks (`"color"`, `"diamond"`, `"weight"`, `"appraisal"`, `"valuation"`). Zero new Android permissions, zero runtime dependencies, and zero SQLite schema changes.
+
 ## v1.8.0 Role Workspaces, Copy-to-Clipboard & AML/KYC Companion v2 (Official Full Edition) · Build 62
 
 - **Role Workspaces & Soft Search Prioritization (`AtlasPreferences.kt`, `UniversalSearchEngine.kt`, `HelpAndGuidanceScreens.kt`, `EncyclopediaScreens.kt`, `UniversalSearchScreen.kt`, `MainActivity.kt`):**
