@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.8.0 Role Workspaces, Copy-to-Clipboard & AML/KYC Companion v2 (Official Full Edition) · Build 62
+
+- **Role Workspaces & Soft Search Prioritization (`AtlasPreferences.kt`, `UniversalSearchEngine.kt`, `HelpAndGuidanceScreens.kt`, `EncyclopediaScreens.kt`, `UniversalSearchScreen.kt`, `MainActivity.kt`):**
+  - Added 5 persisted workspace roles (`All Tools` default, `Gemologist / Lab`, `Wholesaler / Dealer`, `Appraiser`, `Collector / Student`) selectable in First-Launch Onboarding, App Settings, Discover header chip, and Universal Search.
+  - Added soft search ranking boost (`+45`) with a subtle `"Other Categories"` divider beneath role-prioritized tools while never hiding or locking out any tool and preserving Recent & Pinned intact.
+- **App-Wide Copy-to-Clipboard Rollout (`ToolkitScreens.kt`, `SpectrumAndColorLabs.kt`, `AmlKycCompanionScreen.kt`, and 11 qualifying screens):**
+  - Upgraded `copyTextToClipboard` / `CopyValue` with consistent confirmation toasts and Android 13+ (API 33+) `ClipDescription.EXTRA_IS_SENSITIVE = true` support for sensitive exports.
+  - Added **Copy Summary** and **Copy Full Telemetry** (`CIE L*a*b* D65`, `OKLCH`, `Display P3`, `sRGB hex`, gamut status, optics) to **ColorLab** and sensitive **Copy Audit Snippet** to **AML/KYC Companion**, plus consistent Copy buttons across Trade Credit, Brokerage & Trade Contract, Multi-Lab Report Comparator, Trade Disclosure, Opal Lab, Diamond Grading, Colored Stone Clarity, Colored Stone Valuation, Optics Lab, Trade Color Terms, and Calibrated Size & Weight.
+- **AML / KYC Companion v2 — Offline Dealer Compliance Workbench (`cycle2/AmlKycCompanionEngine.kt`, `AmlKycPdfGenerator.kt`, `AmlKycCompanionScreen.kt`, `schema_v4_upgrade.sql`, `ProfessionalRecordStore.kt`, `Cycle2SqliteStore.kt`, `ReviewedExportEngine.kt`):**
+  - **Dealer Profile & Blank Branded PDF Form Generator:** Persists ONLY the dealer's own business identity (`dealer_profile`) and generates 4 offline Android `PdfDocument` templates (*B2B Trading Partner Verification*, *Enhanced KYC / UBO & PEP*, *Retail Cash & Estate Intake*, *Annual Risk Assessment & Audit*) with completely blank buyer fill lines (zero buyer PII).
+  - **Scenario-Driven Dynamic Checklists & Hard-Lock Gating:** Added `B2B_DOMESTIC`, `B2B_INTERNATIONAL`, `RETAIL_DOMESTIC`, and `RETAIL_INTERNATIONAL` profiles, `MISSING`/`ATTACHED`/`WAIVED` states, strict Zero-PII input rejection (blocking raw names, SSNs, emails, passport numbers), hard-lock blocking `markScenarioDossierReviewed` on any missing or expired required item, and active `AuthenticatedSession` scope enforcement.
+  - **Split-Tender Multi-Rail & User-Defined Rolling Window:** Added per-rail optional user-defined thresholds, overall optional user threshold, and optional user-defined `N`-day rolling cumulative window (`aml_rolling_window_config`, zero hardcoded statutory thresholds).
+  - **Additive SQLite Schema `v3 → v4` & Encrypted Backup v4:** Added `schema_v4_upgrade.sql` (`51 → 54` tables, `75 → 78` triggers, 2 indexes) with append-only immutable `aml_compliance_snapshot` triggers (`v4_aml_snap_no_update`, `v4_aml_snap_no_delete`, `v4_aml_snap_reviewed_guard`), live `DOCUMENT_EXPIRED_REVIEW_REQUIRED` staleness alerts, Reviewed PDF/JSON exports stamped `"Internal Workflow Record — Not a Statutory Filing"`, and full PBKDF2 + AES-256-GCM backup/restore round-trip support.
+
 ## v1.7.2 Classic Diamond Illustrations & Refinements (Official Full Edition) · Build 61
 
 - **Original Classic Pinkish Diamond Illustrations Restored (`tools/science/extract_classic_eps_illustrations.py`, `.local/private-v02/cuts/`):**

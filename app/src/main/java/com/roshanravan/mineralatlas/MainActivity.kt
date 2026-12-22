@@ -102,6 +102,8 @@ class MainActivity : ComponentActivity() {
                     )
                     if (!showStartup && (!preferences.welcomeCompleted || showWelcomeReplay)) {
                         FirstLaunchOnboardingScreen(
+                            selectedRole = preferences.activeRole,
+                            onSelectRole = { role -> personal.update { it.copy(activeRole = role) } },
                             onComplete = {
                                 showWelcomeReplay = false
                                 if (!preferences.welcomeCompleted) {
@@ -600,6 +602,7 @@ private fun Atlas(
                             onToggleHomePinnedCollapsed = { personal.update { it.copy(homePinnedCollapsed = !it.homePinnedCollapsed) } },
                             onChangeHomePinLayoutMode = { mode -> personal.update { it.copy(homePinnedLayoutMode = mode) } },
                             onOpenPinnedDestination = ::launchUniversalDestination,
+                            onSelectRole = { role -> personal.update { it.copy(activeRole = role) } },
                         )
                     }
                     composable(MINERALOGY) { Explore(repository, personal, preferences, ::open) }
@@ -700,6 +703,8 @@ private fun Atlas(
                             onAboutSection = { section ->
                                 nav.navigate("about/${section.name}") { launchSingleTop = true }
                             },
+                            activeRole = preferences.activeRole,
+                            onSelectRole = { role -> personal.update { it.copy(activeRole = role) } },
                         )
                     }
                     composable(FOUNDATION_REFERENCE) { screen ->
@@ -770,6 +775,7 @@ private fun Atlas(
                             onOpenHelpCenter = { openTool(Toolkit.HelpCenter) },
                             onOpenWhatsNew = { manualWhatsNewOpen = true },
                             onOpenTestingAssistant = { openTool(Toolkit.TestingAssistant) },
+                            onOpenDealerProfile = { openTool(Toolkit.AmlKycCompanion, "subtool:forms") },
                         )
                     }
                     composable(ABOUT) {
@@ -997,7 +1003,7 @@ private fun ToolRouteContent(
         Toolkit.DealerWorkbench -> DealerWorkbenchScreen()
         Toolkit.TradeCredit -> TradeCreditScreen()
         Toolkit.BrokerageContract -> BrokerageContractScreen()
-        Toolkit.AmlKycCompanion -> AmlKycCompanionScreen()
+        Toolkit.AmlKycCompanion -> AmlKycCompanionScreen(initialQuery = value)
         Toolkit.MultiLabComparator -> MultiLabComparatorScreen()
         Toolkit.PreciousMetalsLab -> PreciousMetalsLabScreen(
             initialQuery = value,
@@ -1060,6 +1066,7 @@ private fun Settings(
     onOpenHelpCenter: () -> Unit,
     onOpenWhatsNew: () -> Unit,
     onOpenTestingAssistant: () -> Unit,
+    onOpenDealerProfile: () -> Unit,
 ) {
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { Text("Appearance", style = MaterialTheme.typography.titleMedium) }
@@ -1087,6 +1094,32 @@ private fun Settings(
                     )
                 },
             )
+        }
+        item { Text("Workspace Role (Search Prioritization)", style = MaterialTheme.typography.titleMedium) }
+        item {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Soft-prioritizes matching tools to the top of search results with an \"Other Categories\" divider below. Never hides or locks out any tool.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                        UserRole.entries.forEach { role ->
+                            FilterChip(
+                                selected = preferences.activeRole == role,
+                                onClick = { personal.update { it.copy(activeRole = role) } },
+                                label = { NoWrapLabel(role.label) },
+                            )
+                        }
+                    }
+                    Text(
+                        preferences.activeRole.description,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
         }
         item { Text("Discover homepage", style = MaterialTheme.typography.titleMedium) }
         item {
@@ -1149,6 +1182,15 @@ private fun Settings(
                 onOpenHelpCenter = onOpenHelpCenter,
                 onOpenWhatsNew = onOpenWhatsNew,
             )
+        }
+        item {
+            OutlinedCard(onClick = onOpenDealerProfile, modifier = Modifier.fillMaxWidth()) {
+                ListItem(
+                    headlineContent = { Text("Dealer Profile & AML Blank PDF Forms") },
+                    supportingContent = { Text("Configure your own business header & generate 4 blank zero-PII compliance PDFs offline") },
+                    leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
+                )
+            }
         }
         item {
             SettingsOfflineBackupCard()

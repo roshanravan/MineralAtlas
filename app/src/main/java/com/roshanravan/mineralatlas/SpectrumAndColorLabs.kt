@@ -459,6 +459,52 @@ internal fun buildGemColorContexts(
  * - Gap-free procedural 7-cut `ProceduralGemFacetCanvas` + expandable Cut-Optics simulator
  * - Munsell N6 neutral viewing surround toggle + live pairwise CIEDE2000 (ΔE00) across pinned swatches
  */
+internal fun formatColorLabSummary(
+    hueAbbr: String,
+    hueName: String,
+    tone: Int,
+    saturation: Int,
+    isWarm: Boolean,
+    cutLabel: String,
+    surroundLabel: String,
+    pinnedRefLabel: String? = null,
+    deltaE00VsRef: Double? = null,
+): String {
+    val toneDesc = GemNomenclatureValidator.TONE_LABELS[tone] ?: "Tone $tone"
+    val satDesc = GemNomenclatureValidator.saturationDescriptor(saturation, isWarm)
+    val family = if (isWarm) "Warm" else "Cool"
+    val deltaPart = if (pinnedRefLabel != null && deltaE00VsRef != null) {
+        " · ΔE00 vs $pinnedRefLabel: ${String.format(Locale.US, "%.2f", deltaE00VsRef)}"
+    } else ""
+    return "ColorLab Grade: $hueAbbr $tone/$saturation ($hueName) · $toneDesc · $satDesc ($family) · Cut: $cutLabel · Surround: $surroundLabel$deltaPart"
+}
+
+internal fun formatColorLabFullTelemetry(
+    summary: String,
+    lab: com.roshanravan.mineralatlas.color.CieLab,
+    okLch: com.roshanravan.mineralatlas.color.OkLch,
+    rgb: com.roshanravan.mineralatlas.color.GamutMappedRgb,
+    ri: Double,
+    lightReturnPct: Int,
+    windowingPct: Int,
+    extinctionPct: Int,
+    criticalAngleDeg: Double,
+): String = buildString {
+    appendLine(summary)
+    appendLine(
+        "CIE L*a*b* (D65): L*=${String.format(Locale.US, "%.2f", lab.l)}, a*=${String.format(Locale.US, "%+.2f", lab.a)}, b*=${String.format(Locale.US, "%+.2f", lab.b)}, C*=${String.format(Locale.US, "%.2f", lab.chroma)}, h=${String.format(Locale.US, "%.1f°", lab.hueDeg)}"
+    )
+    appendLine(
+        "OKLCH: L=${String.format(Locale.US, "%.4f", okLch.l)}, C=${String.format(Locale.US, "%.4f", okLch.c)}, h=${String.format(Locale.US, "%.1f°", okLch.hDeg)}"
+    )
+    appendLine(
+        "Display P3: R=${String.format(Locale.US, "%.4f", rgb.p3R)}, G=${String.format(Locale.US, "%.4f", rgb.p3G)}, B=${String.format(Locale.US, "%.4f", rgb.p3B)} · sRGB=${rgb.toHex()} · sRGB gamut=${if (rgb.isInSrgbGamut) "in-gamut" else "wide-gamut mapped"}"
+    )
+    append(
+        "Optics (RI ${String.format(Locale.US, "%.3f", ri)}): Return ~$lightReturnPct%, Window $windowingPct%, Extinction $extinctionPct%, θc ${String.format(Locale.US, "%.1f°", criticalAngleDeg)}"
+    )
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ColorLab(
@@ -602,6 +648,41 @@ internal fun ColorLab(
         }
     }
 
+    val firstPinSummary = remember(pins, currentLab, hues31) {
+        if (pins.size < 3) null else {
+            val pHue = hues31.firstOrNull { it.id == pins[0] } ?: hues31.first()
+            val pLch = ColorVisualizerEngine.educationalHtsToOkLch(pins[0], pins[1], pins[2])
+            val pLab = GemColorEngine.xyzToLab(GemColorEngine.okLchToXyzD65(pLch))
+            "${pHue.abbr} ${pins[1]}/${pins[2]}" to GemColorEngine.deltaE2000(currentLab, pLab)
+        }
+    }
+    val copySummaryText = remember(activeHue, tone, saturation, activeCut, activeSurround, firstPinSummary) {
+        formatColorLabSummary(
+            hueAbbr = activeHue.abbr,
+            hueName = activeHue.name,
+            tone = tone,
+            saturation = saturation,
+            isWarm = activeHue.isWarm,
+            cutLabel = activeCut.label,
+            surroundLabel = activeSurround.label,
+            pinnedRefLabel = firstPinSummary?.first,
+            deltaE00VsRef = firstPinSummary?.second,
+        )
+    }
+    val copyFullTelemetryText = remember(copySummaryText, currentLab, currentOkLch, currentRgb, riPreset, currentRender, windowingPct, extinctionPct) {
+        formatColorLabFullTelemetry(
+            summary = copySummaryText,
+            lab = currentLab,
+            okLch = currentOkLch,
+            rgb = currentRgb,
+            ri = riPreset,
+            lightReturnPct = currentRender.simulatedLightReturnPct,
+            windowingPct = windowingPct,
+            extinctionPct = extinctionPct,
+            criticalAngleDeg = currentRender.opticalPhysics.criticalAngleDeg,
+        )
+    }
+
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FilledTonalButton(
             enabled = pins.size < 9,
@@ -613,6 +694,8 @@ internal fun ColorLab(
         OutlinedButton(onClick = { showOpticsDrawer = !showOpticsDrawer }) {
             Text(if (showOpticsDrawer) "Hide Cut Optics" else "Cut Optics Simulator")
         }
+        CopyValue(copySummaryText, "Copy Summary")
+        CopyValue(copyFullTelemetryText, "Copy Full Telemetry")
     }
 
     // Neutral Viewing Surround Selector (Munsell N6 default)

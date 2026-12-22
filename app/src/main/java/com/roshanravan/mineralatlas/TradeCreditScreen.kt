@@ -90,6 +90,14 @@ internal fun TradeCreditScreen() {
                     )
                     Text("Max Days Past Due: ${a.maxDaysPastDue} | Unknown Principals: ${a.unknownPrincipalCount} | Unknown Due Dates: ${a.unknownDueDateCount}", style = MaterialTheme.typography.bodySmall)
                     a.advisoryReasons.forEach { r -> Text("• $r", style = MaterialTheme.typography.bodySmall) }
+                    val creditSummary = buildString {
+                        appendLine("Trade Credit Exposure Summary ($partyId · as of $asOfDate)")
+                        appendLine("Risk Band: ${a.riskBand.label} · Currency: ${a.currency.code}")
+                        appendLine("Known Outstanding: ${a.currency.formatMinor(a.totalKnownOutstandingMinor)} · Limit: ${a.creditLimitMinor?.let { a.currency.formatMinor(it) } ?: "UNKNOWN"} · Available: ${a.availableCreditMinor?.let { a.currency.formatMinor(it) } ?: "UNKNOWN"}")
+                        appendLine("Max Days Past Due: ${a.maxDaysPastDue} · Unknown Principals: ${a.unknownPrincipalCount} · Unknown Due Dates: ${a.unknownDueDateCount}")
+                        a.advisoryReasons.forEach { r -> appendLine("- $r") }
+                    }.trim()
+                    CopyValue(creditSummary, "Copy Credit Summary")
                 }
             }
         }

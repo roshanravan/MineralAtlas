@@ -20,6 +20,20 @@ internal enum class HomePinnedLayoutMode(val label: String) {
     Automatic("Automatic"), Grid("Grid"), List("List")
 }
 
+internal enum class UserRole(val key: String, val label: String, val description: String) {
+    ALL_TOOLS("all_tools", "All Tools", "Neutral search ranking across every workspace"),
+    GEMOLOGIST_LAB("gemologist_lab", "Gemologist / Lab", "Prioritizes identification, optics, spectroscopy, colorimetry & plotting"),
+    WHOLESALER_DEALER("wholesaler_dealer", "Wholesaler / Dealer", "Prioritizes pricing, recut yield, dealer ledger, credit, brokerage & AML/KYC"),
+    APPRAISER("appraiser", "Appraiser", "Prioritizes examination workbench, appraisal, history, period ID & multi-lab reports"),
+    COLLECTOR_STUDENT("collector_student", "Collector / Student", "Prioritizes encyclopedias, dictionary, birthstones, knowledge maps & guides");
+
+    companion object {
+        fun fromKey(raw: String?): UserRole =
+            entries.firstOrNull { it.key.equals(raw, ignoreCase = true) || it.name.equals(raw, ignoreCase = true) }
+                ?: ALL_TOOLS
+    }
+}
+
 internal fun resolveInitialHomePins(
     hasStoredKey: Boolean,
     storedIds: List<String>,
@@ -49,6 +63,7 @@ internal data class AtlasPreferences(
     val seenFeatureHints: Set<String> = emptySet(),
     val lastWhatsNewVersionCode: Int = 0,
     val typographyConfig: AccessibilityTypographyConfig = AccessibilityTypographyConfig.DEFAULT,
+    val activeRole: UserRole = UserRole.ALL_TOOLS,
 ) {
     fun withDictionaryBookmark(id: String) = copy(dictionaryBookmarks =
         if (id in dictionaryBookmarks) dictionaryBookmarks - id else dictionaryBookmarks + id)
@@ -131,6 +146,7 @@ internal class PreferencesRepository(context: Context) {
             spacing = AtlasTextSpacing.entries.firstOrNull { it.name == storage.getString("a11y_text_spacing", null) } ?: AtlasTextSpacing.Standard,
             contrast = AtlasTextContrastPref.entries.firstOrNull { it.name == storage.getString("a11y_text_contrast", null) } ?: AtlasTextContrastPref.Standard,
         ).clamped(),
+        activeRole = UserRole.fromKey(storage.getString("active_role", null)),
     ))
     val state = mutable.asStateFlow()
 
@@ -184,6 +200,9 @@ internal class PreferencesRepository(context: Context) {
                 putString("a11y_font_weight", tc.fontWeight.name)
                 putString("a11y_text_spacing", tc.spacing.name)
                 putString("a11y_text_contrast", tc.contrast.name)
+            }
+            if (updated.activeRole != mutable.value.activeRole) {
+                putString("active_role", updated.activeRole.key)
             }
         }
         mutable.value = updated

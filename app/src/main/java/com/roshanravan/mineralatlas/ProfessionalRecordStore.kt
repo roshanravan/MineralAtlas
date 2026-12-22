@@ -181,10 +181,11 @@ internal data class HistoryEventRecord(
 
 internal object ProfessionalRecordStore {
     private const val DB_NAME = "mineralatlas_professional.db"
-    private const val DB_VERSION = 3
+    private const val DB_VERSION = 4
     private const val SCHEMA_ASSET = "professional/schema_v1.sql"
     private const val SCHEMA_V2_UPGRADE_ASSET = "professional/schema_v2_upgrade.sql"
     private const val SCHEMA_V3_UPGRADE_ASSET = "professional/schema_v3_upgrade.sql"
+    private const val SCHEMA_V4_UPGRADE_ASSET = "professional/schema_v4_upgrade.sql"
     private val SQL_DELIMITER_REGEX = Regex("""(?m)^\s*--@@\s*$""")
     private const val LEGACY_PREFS = "mineralatlas_exam_workbench"
     private const val LEGACY_KEY = "dossiers_v1_json"
@@ -223,6 +224,7 @@ internal object ProfessionalRecordStore {
                 execScript(db, SCHEMA_ASSET)
                 execScript(db, SCHEMA_V2_UPGRADE_ASSET)
                 execScript(db, SCHEMA_V3_UPGRADE_ASSET)
+                execScript(db, SCHEMA_V4_UPGRADE_ASSET)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -237,6 +239,9 @@ internal object ProfessionalRecordStore {
                 }
                 if (oldVersion < 3 && newVersion >= 3) {
                     execScript(db, SCHEMA_V3_UPGRADE_ASSET)
+                }
+                if (oldVersion < 4 && newVersion >= 4) {
+                    execScript(db, SCHEMA_V4_UPGRADE_ASSET)
                 }
                 db.setTransactionSuccessful()
             } finally {

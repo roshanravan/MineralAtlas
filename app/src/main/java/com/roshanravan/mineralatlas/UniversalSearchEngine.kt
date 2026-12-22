@@ -77,9 +77,76 @@ internal data class FeatureSearchHit(
     val score: Int,
     val matchReason: String,
     val resolvedDestination: UniversalDestination = feature.destination,
+    val isRolePrioritized: Boolean = false,
 )
 
 internal object FeatureRegistry {
+
+    /**
+     * Soft role-to-feature tags for search prioritization. Never hides or locks out tools.
+     */
+    fun rolesForFeature(feature: RegisteredFeature): Set<UserRole> {
+        val id = feature.id
+        val out = LinkedHashSet<UserRole>()
+        // Gemologist / Lab
+        if (feature.category in setOf(FeatureCategory.LABORATORY, FeatureCategory.IDENTIFICATION) ||
+            id.startsWith("lab.") || id.startsWith("identify.") ||
+            id in setOf(
+                "ref.gem_atlas", "ref.color_lab", "ref.cut_library", "ref.optics",
+                "ref.gemstone_encyclopedia", "ref.gemstone_comparison", "ref.origins_atlas",
+                "ref.optical_phenomena", "ref.trade_color_terms", "calc.specific_gravity",
+                "calc.birefringence", "calc.ri_lookup", "calc.critical_angle",
+                "calc.weight_estimator", "calc.reverse_weight", "calc.cabochon", "calc.calibrated",
+            )
+        ) {
+            out += UserRole.GEMOLOGIST_LAB
+        }
+        // Wholesaler / Dealer
+        if (id in setOf(
+                "calc.diamond_price_calculator", "lab.diamond_recut_planner", "lab.dealer_workbench",
+                "lab.trade_credit", "lab.brokerage_contract", "lab.aml_kyc_companion",
+                "lab.trade_disclosure", "lab.multi_lab_comparator", "lab.precious_metals_lab",
+                "calc.melee_parcel", "calc.calibrated", "calc.weight_estimator", "calc.reverse_weight",
+                "calc.ring_size", "ref.trade_color_terms", "lab.fancy_diamond", "lab.diamond_grading",
+                "lab.pearl", "lab.opal", "lab.treatments_synthetics",
+            ) || id.startsWith("calc.metal_") || id.startsWith("calc.ring_") || id.startsWith("calc.chain_") || id.startsWith("calc.bracelet_")
+        ) {
+            out += UserRole.WHOLESALER_DEALER
+        }
+        // Appraiser
+        if (id in setOf(
+                "lab.examination_workbench", "lab.appraisal_companion", "lab.multi_lab_comparator",
+                "lab.trade_disclosure", "lab.inclusion_plotter", "lab.diamond_grading",
+                "lab.fancy_diamond", "lab.pearl", "lab.opal", "lab.colored_stone_clarity",
+                "lab.cutting_quality", "lab.treatments_synthetics", "lab.separation_assistant",
+                "lab.precious_metals_lab", "calc.diamond_price_calculator", "calc.weight_estimator",
+                "calc.reverse_weight", "calc.cabochon", "calc.melee_parcel", "calc.calibrated",
+                "ref.cut_library", "ref.trade_color_terms", "ref.origins_atlas", "ref.jewelry_design_atlas",
+                "tool.jewelry_description_builder",
+            ) || feature.category == FeatureCategory.JEWELRY_HISTORY
+        ) {
+            out += UserRole.APPRAISER
+        }
+        // Collector / Student
+        if (feature.category in setOf(
+                FeatureCategory.REFERENCE_ATLAS,
+                FeatureCategory.JEWELRY_HISTORY,
+                FeatureCategory.KNOWLEDGE_MAPS,
+                FeatureCategory.DICTIONARY_TERMINOLOGY,
+                FeatureCategory.PUBLICATIONS,
+            ) || id in setOf(
+                "ref.mineralogy", "ref.gemstone_encyclopedia", "ref.gemstone_comparison",
+                "ref.dictionary", "ref.mohs", "ref.periodic_table", "ref.crystals",
+                "ref.birthstones_traditions", "tool.birthstone_finder", "tool.anniversary_finder",
+                "tool.jewelry_gift_finder", "identify.quick", "identify.mineralogy", "identify.gemology",
+                "calc.compare_minerals", "calc.ring_size", "calc.units", "ref.color_lab", "ref.cut_library",
+            )
+        ) {
+            out += UserRole.COLLECTOR_STUDENT
+        }
+        if (out.isEmpty()) out += UserRole.ALL_TOOLS
+        return out
+    }
 
     val quickSuggestions: List<String> = listOf(
         "8x6 oval sapphire",
@@ -774,9 +841,9 @@ internal object FeatureRegistry {
             id = "ref.color_lab",
             displayName = "Hue, Tone and Saturation",
             alternativeNames = listOf("ColorLab", "Gemstone Color Reference", "Optical Color Contexts", "Cut Optics Simulator"),
-            description = "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround & live CIEDE2000 ΔE00 comparison",
-            keywords = listOf("hue", "tone", "saturation", "color reference", "colorlab", "gemstone color", "pleochroism", "absorption", "ciede2000", "delta e", "munsell n6", "display p3", "oklch", "cut optics", "windowing", "extinction", "31 hues"),
-            synonyms = listOf("color grading reference", "color wheel", "gem color"),
+            description = "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround, live CIEDE2000 ΔE00 comparison & Copy Summary / Full Telemetry",
+            keywords = listOf("hue", "tone", "saturation", "color reference", "colorlab", "gemstone color", "pleochroism", "absorption", "ciede2000", "delta e", "munsell n6", "display p3", "oklch", "cut optics", "windowing", "extinction", "31 hues", "copy telemetry", "cielab"),
+            synonyms = listOf("color grading reference", "color wheel", "gem color", "copy color telemetry"),
             abbreviations = listOf("HTS"),
             professionalTerms = listOf("hue", "tone", "saturation", "pleochroism", "dichroism"),
             category = FeatureCategory.REFERENCE_ATLAS,
@@ -1075,13 +1142,13 @@ internal object FeatureRegistry {
         ),
         RegisteredFeature(
             id = "lab.aml_kyc_companion",
-            displayName = "AML / KYC Organizational Companion",
-            alternativeNames = listOf("KYC Checklist Companion", "Counterparty Verification Vault", "Transaction Review Checklist"),
-            description = "Offline organizational KYC checklist with strict zero-free-text storage, authenticated scope enforcement, encrypted vault references, conservative expiration checks, and user-defined review thresholds",
-            keywords = listOf("aml", "kyc", "due diligence", "beneficial owner", "ubo", "verification checklist", "encrypted vault", "compliance organizer", "counterparty review"),
-            synonyms = listOf("organize kyc checklist", "track counterparty documents", "review high value transaction checklist"),
-            abbreviations = listOf("AML", "KYC", "UBO", "EDD"),
-            professionalTerms = listOf("beneficial ownership checklist", "encrypted vault reference", "scoped session access", "user-defined review threshold"),
+            displayName = "AML / KYC Dealer Compliance Workbench",
+            alternativeNames = listOf("AML / KYC Organizational Companion", "KYC Checklist Companion", "Blank Branded KYC PDF Forms", "Dealer Profile & Compliance Forms"),
+            description = "Offline zero-PII dealer compliance workbench: 4 Dealer-Branded Blank PDF forms, B2B/Retail scenario checklists with hard-lock gating, split-tender & user-defined rolling thresholds, immutable SQLite v4 snapshots with expiry alerts, sensitive clipboard audit snippets & Reviewed PDF/JSON exports",
+            keywords = listOf("aml", "kyc", "due diligence", "beneficial owner", "ubo", "verification checklist", "encrypted vault", "compliance organizer", "counterparty review", "blank pdf forms", "dealer profile", "split tender", "rolling threshold", "form 8300", "pep", "audit snippet"),
+            synonyms = listOf("organize kyc checklist", "track counterparty documents", "review high value transaction checklist", "generate blank kyc pdf", "b2b trading partner form"),
+            abbreviations = listOf("AML", "KYC", "UBO", "EDD", "PEP"),
+            professionalTerms = listOf("beneficial ownership checklist", "encrypted vault reference", "scoped session access", "user-defined review threshold", "split-tender multi-rail", "immutable compliance snapshot"),
             category = FeatureCategory.LABORATORY,
             destination = UniversalDestination.Tool("AmlKycCompanion"),
             relatedFeatureIds = listOf("lab.trade_credit", "lab.brokerage_contract", "lab.dealer_workbench", "lab.trade_disclosure"),
@@ -1657,6 +1724,7 @@ internal object UniversalSearchEngine {
         categoryFilter: FeatureCategory? = null,
         launchCounts: Map<String, Int> = emptyMap(),
         limit: Int = 12,
+        activeRole: UserRole = UserRole.ALL_TOOLS,
     ): List<FeatureSearchHit> {
         val norm = normalize(rawQuery)
         if (norm.isEmpty()) return emptyList()
@@ -1770,18 +1838,40 @@ internal object UniversalSearchEngine {
             if (score > 0) {
                 // Capped local usage boost (never overrides exact/intent matches)
                 val freqBoost = min(8, (launchCounts[feature.id] ?: 0))
+                val roleMatched = activeRole != UserRole.ALL_TOOLS && activeRole in FeatureRegistry.rolesForFeature(feature)
+                val roleBoost = if (roleMatched) 45 else 0
+                val finalReason = if (roleMatched) "$reason · ${activeRole.label}" else reason
                 hits += FeatureSearchHit(
                     feature = feature,
-                    score = score + freqBoost,
-                    matchReason = reason,
+                    score = score + freqBoost + roleBoost,
+                    matchReason = finalReason,
                     resolvedDestination = resolvedDest,
+                    isRolePrioritized = roleMatched,
                 )
             }
         }
 
         return hits
-            .sortedWith(compareByDescending<FeatureSearchHit> { it.score }.thenBy { it.feature.displayName })
+            .sortedWith(
+                compareByDescending<FeatureSearchHit> { it.isRolePrioritized }
+                    .thenByDescending { it.score }
+                    .thenBy { it.feature.displayName }
+            )
             .take(limit)
+    }
+
+    /**
+     * Partitions search hits into role-prioritized tools and non-role tools ("Other Categories")
+     * without hiding or filtering out any matching tool.
+     */
+    fun partitionByRole(
+        hits: List<FeatureSearchHit>,
+        activeRole: UserRole,
+    ): Pair<List<FeatureSearchHit>, List<FeatureSearchHit>> {
+        if (activeRole == UserRole.ALL_TOOLS) return hits to emptyList()
+        val prioritized = hits.filter { it.isRolePrioritized }
+        val other = hits.filterNot { it.isRolePrioritized }
+        return prioritized to other
     }
 
     private data class IntentHit(

@@ -348,6 +348,13 @@ internal fun ColoredStoneValuationLedgerPanel(
                         calcResult.stalenessNote?.let { note ->
                             Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
+                        val valCopyText = buildString {
+                            appendLine("Private Colored-Stone Valuation (${activeBracket.speciesVariety} · ${activeBracket.qualityTier})")
+                            appendLine("Scope: ${activeBracket.licenseScope} · Level: ${activeBracket.marketLevel} · Source: ${activeBracket.sourceName} (${activeBracket.effectiveDate})")
+                            appendLine("Adjusted Range: $lowStr" + (midStr?.let { " · Mid $it" }.orEmpty()) + " · High $highStr")
+                            calcResult.stalenessNote?.let { appendLine("Note: $it") }
+                        }.trim()
+                        com.roshanravan.mineralatlas.CopyValue(valCopyText, "Copy Valuation")
                         if (selectedDossier != null) {
                             Button(
                                 onClick = {

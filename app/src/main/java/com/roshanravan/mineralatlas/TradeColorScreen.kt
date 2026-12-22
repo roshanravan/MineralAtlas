@@ -298,7 +298,16 @@ private fun TradeColorDetailDialog(
                 Block("7. Treatment Considerations", term.treatmentConsiderations)
                 Block("8. Laboratory vs. Trade Conventions", term.labVsTradeDifferences)
 
+                val termSummary = buildString {
+                    appendLine("${term.term} (${term.gemstoneSpecies} · ${term.standardizationStatus})")
+                    appendLine("Scientific: ${term.scientificDescription}")
+                    appendLine("Commercial: ${term.commercialUsage}")
+                    term.labCriteria.forEach { (lab, rule) -> appendLine("- $lab: $rule") }
+                    appendLine("Origin Limitations: ${term.originLimitations}")
+                    append("Treatments: ${term.treatmentConsiderations}")
+                }.trim()
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CopyValue(termSummary, "Copy Term Summary")
                     if (term.canonicalLinkType != null && term.canonicalLinkId != null) {
                         OutlinedButton(onClick = { onOpenCanonical(term.canonicalLinkType, term.canonicalLinkId) }) {
                             Text("Open Related Lab")

@@ -91,6 +91,8 @@ internal fun UniversalSearchScreen(
     onTool: (Toolkit, String) -> Unit,
     onIdentify: (IdentifyMode, String?) -> Unit,
     onAboutSection: (AboutSection) -> Unit,
+    activeRole: UserRole = UserRole.ALL_TOOLS,
+    onSelectRole: (UserRole) -> Unit = {},
 ) {
     val context = LocalContext.current
     val isPrivateEdition = remember(repository) { repository.gemPropertyAtlas is AtlasData.Ready }
@@ -148,7 +150,7 @@ internal fun UniversalSearchScreen(
         UniversalSearchStore.frequentFeatures(context, isPrivateEdition, limit = 5)
     }
 
-    val featureHits = remember(text, isPrivateEdition, launchCounts, activeFilter) {
+    val featureHits = remember(text, isPrivateEdition, launchCounts, activeFilter, activeRole) {
         if (text.isEmpty()) emptyList()
         else {
             val catFilter = when (activeFilter) {
@@ -160,7 +162,8 @@ internal fun UniversalSearchScreen(
                 isPrivateEdition = isPrivateEdition,
                 categoryFilter = catFilter,
                 launchCounts = launchCounts,
-                limit = 12,
+                limit = 16,
+                activeRole = activeRole,
             )
             when (activeFilter) {
                 UniversalFilterTab.All, UniversalFilterTab.Tools -> raw
@@ -394,6 +397,22 @@ internal fun UniversalSearchScreen(
             )
         }
 
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                UserRole.entries.forEach { role ->
+                    FilterChip(
+                        selected = activeRole == role,
+                        onClick = { onSelectRole(role) },
+                        label = { NoWrapLabel(role.label) },
+                    )
+                }
+            }
+        }
+
         if (text.isEmpty()) {
             // ── Zero-Query Discovery State ──────────────────────────────────
             item {
@@ -584,10 +603,21 @@ internal fun UniversalSearchScreen(
                 }
             }
 
-            // ── 4. Tools & References (FeatureRegistry + Intent) ────────────
+            // ── 4. Tools & References (FeatureRegistry + Intent + Soft Role Prioritization) ──
             if (featureHits.isNotEmpty()) {
-                item { Text("Tools & References", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
-                items(featureHits, key = { "feat-${it.feature.id}" }) { hit ->
+                val (prioritizedHits, otherHits) = UniversalSearchEngine.partitionByRole(featureHits, activeRole)
+                item {
+                    Text(
+                        if (activeRole != UserRole.ALL_TOOLS && prioritizedHits.isNotEmpty()) {
+                            "Tools & References · Prioritized for ${activeRole.label}"
+                        } else {
+                            "Tools & References"
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+                items(prioritizedHits, key = { "feat-prio-${it.feature.id}" }) { hit ->
                     val related = remember(hit.feature.id, isPrivateEdition) {
                         FeatureRegistry.relatedFeatures(hit.feature.id, isPrivateEdition).take(3)
                     }
@@ -649,6 +679,91 @@ internal fun UniversalSearchScreen(
                                             onClick = { launchDestination(rel.destination, rel.id) },
                                             label = { Text("Related: ${rel.displayName}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                         )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (otherHits.isNotEmpty()) {
+                    item(key = "feat-other-divider") {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            HorizontalDivider(Modifier.weight(1f))
+                            Text(
+                                "Other Categories",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            HorizontalDivider(Modifier.weight(1f))
+                        }
+                    }
+                    items(otherHits, key = { "feat-other-${it.feature.id}" }) { hit ->
+                        val related = remember(hit.feature.id, isPrivateEdition) {
+                            FeatureRegistry.relatedFeatures(hit.feature.id, isPrivateEdition).take(3)
+                        }
+                        OutlinedCard(
+                            onClick = { launchDestination(hit.resolvedDestination, hit.feature.id) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        hit.feature.displayName,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    PinToggleIconButton(
+                                        isPinned = hit.feature.id in homePinnedIds,
+                                        label = hit.feature.displayName,
+                                        onToggle = { onToggleHomePin(hit.feature.id) },
+                                    )
+                                }
+                                Surface(
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.surfaceVariant,
+                                ) {
+                                    Text(
+                                        hit.feature.category.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                    )
+                                }
+                                Text(
+                                    hit.feature.description,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    hit.matchReason,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                if (related.isNotEmpty()) {
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                        modifier = Modifier.padding(top = 4.dp),
+                                    ) {
+                                        related.forEach { rel ->
+                                            AssistChip(
+                                                onClick = { launchDestination(rel.destination, rel.id) },
+                                                label = { Text("Related: ${rel.displayName}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                            )
+                                        }
                                     }
                                 }
                             }

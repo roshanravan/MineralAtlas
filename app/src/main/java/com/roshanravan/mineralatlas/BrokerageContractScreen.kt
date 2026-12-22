@@ -124,9 +124,11 @@ internal fun BrokerageContractScreen() {
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                         )
-                        Text(
-                            BrokerageContractEngine.renderDealSummary(deal, res, includeInternalBrokerSplits = includeInternalSplits),
-                            style = MaterialTheme.typography.bodySmall,
+                        val summaryText = BrokerageContractEngine.renderDealSummary(deal, res, includeInternalBrokerSplits = includeInternalSplits)
+                        Text(summaryText, style = MaterialTheme.typography.bodySmall)
+                        CopyValue(
+                            summaryText,
+                            if (includeInternalSplits) "Copy Internal Summary" else "Copy Client Summary",
                         )
                     }
                 }

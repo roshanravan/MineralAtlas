@@ -1,7 +1,12 @@
 package com.roshanravan.mineralatlas
 
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.Context
+import android.os.Build
+import android.os.PersistableBundle
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -124,13 +129,51 @@ internal fun ToolPage(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+internal data class ClipboardCopySpec(
+    val label: String,
+    val text: String,
+    val sensitive: Boolean,
+    val shouldMarkExtraIsSensitive: Boolean,
+)
+
+internal fun buildClipboardCopySpec(
+    label: String,
+    text: String,
+    sensitive: Boolean = false,
+    sdkInt: Int = Build.VERSION.SDK_INT,
+): ClipboardCopySpec = ClipboardCopySpec(
+    label = label,
+    text = text,
+    sensitive = sensitive,
+    shouldMarkExtraIsSensitive = sensitive && sdkInt >= 33,
+)
+
+internal fun copyTextToClipboard(
+    context: Context,
+    label: String,
+    value: String,
+    sensitive: Boolean = false,
+    confirmationMessage: String = "$label copied",
+) {
+    val clip = ClipData.newPlainText(label, value)
+    if (sensitive && Build.VERSION.SDK_INT >= 33) {
+        clip.description.extras = PersistableBundle().apply {
+            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+        }
+    }
+    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
+    Toast.makeText(context, confirmationMessage, Toast.LENGTH_SHORT).show()
+}
+
 @Composable
-internal fun CopyValue(value: String, label: String = "Copy result") {
+internal fun CopyValue(
+    value: String,
+    label: String = "Copy result",
+    sensitive: Boolean = false,
+) {
     val context = LocalContext.current
     TextButton(
-        onClick = {
-            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, value))
-        },
+        onClick = { copyTextToClipboard(context, label, value, sensitive = sensitive) },
         modifier = Modifier.heightIn(min = 48.dp),
     ) { NoWrapLabel(label) }
 }
