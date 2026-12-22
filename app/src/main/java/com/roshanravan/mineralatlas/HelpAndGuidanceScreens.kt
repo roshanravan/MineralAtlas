@@ -72,6 +72,8 @@ private fun openUrlGracefully(context: Context, url: String) {
  */
 @Composable
 internal fun FirstLaunchOnboardingScreen(
+    selectedRole: UserRole = UserRole.ALL_TOOLS,
+    onSelectRole: (UserRole) -> Unit = {},
     onComplete: () -> Unit,
     onOpenHelpCenter: (() -> Unit)? = null,
 ) {
@@ -164,6 +166,30 @@ internal fun FirstLaunchOnboardingScreen(
                                     Text("${ProjectIdentity.AFFILIATION} · ${ProjectIdentity.LOCATION}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     Text(ProjectIdentity.CREATOR_PERSONAL_TAGLINE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
+                            }
+                        }
+                        OutlinedCard(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Choose your workspace role (optional)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                Text(
+                                    "Soft-prioritizes matching tools to the top of search results. Every tool stays unlocked and accessible anytime.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                                    UserRole.entries.forEach { role ->
+                                        FilterChip(
+                                            selected = selectedRole == role,
+                                            onClick = { onSelectRole(role) },
+                                            label = { NoWrapLabel(role.label) },
+                                        )
+                                    }
+                                }
+                                Text(
+                                    selectedRole.description,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
                             }
                         }
                     }

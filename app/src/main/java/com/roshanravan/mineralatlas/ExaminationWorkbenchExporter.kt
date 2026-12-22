@@ -56,8 +56,9 @@ internal object ExaminationWorkbenchExporter {
     fun exportProtectedEncryptedBackup(context: Context, dossiers: List<ExaminationDossier>, passphrase: CharArray): File {
         cleanupTemporaryExports(context)
         val v3Json = runCatching { GemColorSqliteStore.exportV3BackupSnapshotJson(context) }.getOrNull()
+        val v4Json = runCatching { Cycle2SqliteStore.exportV4BackupSnapshotJson(context) }.getOrNull()
         val file = File(exportDir(context), "mineralatlas_protected_backup_${System.currentTimeMillis()}.maenc.json")
-        file.writeText(ReviewedExportEngine.createProtectedEncryptedBackupJson(dossiers, passphrase, v3Json), Charsets.UTF_8)
+        file.writeText(ReviewedExportEngine.createProtectedEncryptedBackupJson(dossiers, passphrase, v3Json, v4Json), Charsets.UTF_8)
         return file
     }
 

@@ -126,12 +126,28 @@ internal fun TradeDisclosureScreen(initialQuery: String = "") {
             }
         }
 
+        val disclosureCopyText = buildString {
+            appendLine("Trade Disclosure Review (FTC 16 CFR Part 23 Advisory)")
+            if (description.isNotBlank()) appendLine("Text: ${description.trim()}")
+            appendLine("Status: $treatedState · Permanence: $permanentState")
+            if (result.findings.isEmpty()) {
+                appendLine("Findings: None triggered (independent verification still required).")
+            } else {
+                appendLine("Findings (${result.findings.size}):")
+                result.findings.forEach { f -> appendLine("- [${f.ruleId} §${f.section} ${f.severity.label}] ${f.message}") }
+            }
+            if (result.misnomerHits.isNotEmpty()) {
+                appendLine("Misnomer Alerts:")
+                result.misnomerHits.forEach { (t, n) -> appendLine("- $t: $n") }
+            }
+        }.trim()
         ResponsiveActionRow {
             Button(
                 onClick = { showSaveDialog = true },
                 enabled = description.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) { NoWrapLabel("Save Review to Shared Record") }
+            CopyValue(disclosureCopyText, "Copy Disclosure Review")
             OutlinedButton(
                 onClick = { description = ""; feedback = null },
                 modifier = Modifier.heightIn(min = 48.dp),

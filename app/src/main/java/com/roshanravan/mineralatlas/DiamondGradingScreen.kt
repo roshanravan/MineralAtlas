@@ -243,6 +243,17 @@ internal fun DiamondGradingScreen(
                                 analysis.opticalFeedback.forEach { note ->
                                     Text("• $note", style = MaterialTheme.typography.bodySmall)
                                 }
+                                val propSummary = buildString {
+                                    appendLine("Diamond Proportions Analysis (${analysis.educationalZone})")
+                                    appendLine(
+                                        "Table: ${String.format(Locale.US, "%.1f", tablePct)}% · Crown Angle: ${String.format(Locale.US, "%.1f", crownAngle)}° · Pavilion Angle: ${String.format(Locale.US, "%.2f", pavilionAngle)}° · Girdle: ${String.format(Locale.US, "%.1f", girdlePct)}% · Culet: ${String.format(Locale.US, "%.1f", culetPct)}%"
+                                    )
+                                    appendLine(
+                                        "Crown H: ${String.format(Locale.US, "%.1f", analysis.crownHeightPct)}% · Pavilion D: ${String.format(Locale.US, "%.1f", analysis.pavilionDepthPct)}% · Total Depth: ${String.format(Locale.US, "%.1f", analysis.totalDepthPct)}%"
+                                    )
+                                    analysis.opticalFeedback.forEach { appendLine("- $it") }
+                                }.trim()
+                                CopyValue(propSummary, "Copy Proportions")
                             }
                         }
                     }

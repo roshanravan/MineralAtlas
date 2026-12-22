@@ -1,8 +1,8 @@
-# Track 10 Tutorial: AML / KYC Organizational Companion
+# Track 10 Tutorial: AML / KYC Dealer Compliance Workbench (v2 — v1.8.0)
 
 - **Feature ID:** `lab.aml_kyc_companion`
-- **Access Paths:** **Jewelry → Professional Jewelry Examination → AML / KYC Organizational Companion**, **Tools → Specialized laboratories → AML / KYC Companion**, or Universal Search (`"aml"`, `"kyc"`, `"beneficial owner"`, `"due diligence"`).
-- **Status in v1.5.0 Candidate:** Hardened privacy-isolated checklist engine + SQLite v2 additive tables (`kyc_dossier`, `kyc_checklist_item`, `aml_transaction_review`). **All unapproved statutory/regulatory thresholds and automated compliance decisions remain DISABLED (`Cycle2FeatureGateConfig`).**
+- **Access Paths:** **Jewelry → Professional Jewelry Examination → AML / KYC Dealer Compliance Workbench**, **Tools → Specialized laboratories → AML / KYC Companion**, **Settings → Dealer Profile & AML Blank PDF Forms**, or Universal Search (`"aml"`, `"kyc"`, `"blank pdf forms"`, `"split tender"`, `"rolling threshold"`).
+- **Status in v1.8.0 (Build 62):** Full **AML / KYC Companion v2** offline dealer compliance workbench on additive **SQLite v4** (`dealer_profile`, immutable append-only `aml_compliance_snapshot`, `aml_rolling_window_config` — `54` total tables, `78` triggers) with PBKDF2 + AES-256-GCM encrypted backup/restore. **All unapproved statutory/regulatory thresholds and automated compliance decisions remain DISABLED.**
 
 > **Critical Legal & Compliance Disclaimer:** This tool is an **offline organizational checklist aid only**. It is **NOT** legal advice, **NOT** an AML compliance program, **NOT** a regulatory filing system (SAR/CTR/Form 8300), and **does NOT perform sanctions, PEP, or watchlist screening**. Always consult a qualified compliance officer or attorney for statutory requirements in your jurisdiction.
 
@@ -54,7 +54,29 @@ Because KYC/AML records can involve highly sensitive personal identifiers (passp
 
 ---
 
-## 3. Limitations
+## 3. What's New in AML / KYC v2 (`v1.8.0` Build 62)
+
+1. **Dealer Profile & Blank Branded PDF Form Generator (Tab 3 / Settings):**
+   - Stores ONLY your own business details (`company_name`, `business_address`, `phone_email`, `trade_membership`, `compliance_officer_name`, `arbitration_clause`) in SQLite v4 `dealer_profile`.
+   - Generates 4 offline Android `PdfDocument` forms with **every buyer/counterparty field left completely blank** so zero buyer PII ever enters MineralAtlas:
+     - *B2B Trading Partner Verification Form*
+     - *Enhanced KYC / UBO & PEP Questionnaire*
+     - *Retail Cash & Estate Purchase Intake Sheet*
+     - *Annual Risk Assessment & Program Audit Checklist*
+2. **Scenario-Driven Dynamic Checklists & Hard-Lock Review Gating (Tab 1):**
+   - Choose `B2B_DOMESTIC`, `B2B_INTERNATIONAL`, `RETAIL_DOMESTIC`, or `RETAIL_INTERNATIONAL`.
+   - Mark each required item `ATTACHED` (validated `vault:` reference + optional ISO expiry date) or `WAIVED` (short non-PII reason code). Hard-lock blocks `Mark Dossier Reviewed` while any required item is `MISSING` or expired.
+3. **Split-Tender Multi-Rail & Optional User-Defined Rolling Window:**
+   - Add multiple payment rails with independent optional user-defined per-rail thresholds (`USER_RAIL_THRESHOLD_EXCEEDED`), optional overall threshold, and optional `N`-day rolling window summing saved snapshots for the same `Party Code` + currency (`USER_ROLLING_THRESHOLD_EXCEEDED`).
+4. **Immutable Append-Only Snapshots, Expiry Staleness Alerts, Sensitive Copy & Reviewed Export (Tab 1 & Tab 2):**
+   - Persists immutable snapshots (`v4_aml_snap_no_update`, `v4_aml_snap_no_delete`, `v4_aml_snap_reviewed_guard`) included in PBKDF2 + AES-256-GCM encrypted backups.
+   - Live staleness detection flags `DOCUMENT_EXPIRED_REVIEW_REQUIRED` automatically when any linked `vault:` document passes its expiry date.
+   - **Copy Audit Snippet** copies strictly non-PII text marked with `ClipDescription.EXTRA_IS_SENSITIVE = true` on Android 13+ (API 33+).
+   - **Export Dossier PDF / JSON** stamps every reviewed export with `sessionId`, UTC timestamp, and mandatory footer: `"Internal Workflow Record — Not a Statutory Filing"`.
+
+---
+
+## 4. Limitations
 
 - Does not determine whether a transaction requires a FinCEN Form 8300, SAR, CTR, goAML, or local FIU report.
 - Always perform sanctions/PEP screening using an authorized external screening service and log only the non-PII completion status and encrypted vault receipt inside MineralAtlas.

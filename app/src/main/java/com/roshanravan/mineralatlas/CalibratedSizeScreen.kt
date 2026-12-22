@@ -980,6 +980,26 @@ private fun ColumnScope.CompareGemstonesSection(
         }.maxOrNull()?.coerceAtLeast(0.01) ?: 1.0
     }
 
+    if (rows.isNotEmpty()) {
+        val cmpSummary = buildString {
+            appendLine("Calibrated Gemstone Comparison (${String.format(java.util.Locale.US, "%.2f", safeL)}×${String.format(java.util.Locale.US, "%.2f", safeW)} mm · $outline · ${cuttingType.label} · ${cmpMethod.label})")
+            rows.forEach { row ->
+                val wLabel = if (cmpMethod == CalibratedComparisonMode.Published) {
+                    when {
+                        row.publishedMin == null -> "No commercial reference"
+                        row.publishedMax != null && row.publishedMax != row.publishedMin ->
+                            "${formatCarats(row.publishedMin)}–${formatCarats(row.publishedMax)} ct"
+                        else -> "${formatCarats(row.publishedMin)} ct"
+                    }
+                } else {
+                    row.calculated?.let { "~${formatCarats(it.carats)} ct (Est.)" } ?: "Formula unavailable"
+                }
+                appendLine("- ${row.gemstone.name}: $wLabel")
+            }
+        }.trim()
+        CopyValue(cmpSummary, "Copy Comparison")
+    }
+
     rows.forEach { row ->
         val displayWeight = if (cmpMethod == CalibratedComparisonMode.Published) {
             when {

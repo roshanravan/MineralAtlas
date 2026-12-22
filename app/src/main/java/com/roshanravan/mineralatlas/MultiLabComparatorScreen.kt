@@ -137,6 +137,17 @@ internal fun MultiLabComparatorScreen() {
                         }
                     }
                 }
+                val compSummary = buildString {
+                    appendLine("Multi-Lab Report Comparison (${res.reportIds.joinToString(" vs ")})")
+                    res.crossLaboratoryWarning?.let { appendLine("Note: $it") }
+                    if (res.disclosureReviewFlagged) appendLine("C08 DISCLOSURE ALERT: Treatment disagreement detected.")
+                    res.fieldComparisons.forEach { fc ->
+                        appendLine("${fc.fieldName} [${fc.status.label}]:")
+                        fc.verbatimByReport.forEach { (rep, txt) -> appendLine("  $rep: $txt") }
+                        if (fc.note.isNotBlank()) appendLine("  Note: ${fc.note}")
+                    }
+                }.trim()
+                CopyValue(compSummary, "Copy Comparison Summary")
             },
             onFailure = { err ->
                 Text("Comparison blocked: ${err.message}", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)

@@ -506,12 +506,16 @@ internal fun ExaminationProWorkstationPanel(
                         feedback = runCatching {
                             val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
                                 ?: error("Unable to read selected backup file")
-                            val (restored, v3Json) = ReviewedExportEngine.decryptProtectedBackupWithV3(raw, backupPassphrase.toCharArray())
+                            val (restored, v3Json, v4Json) = ReviewedExportEngine.decryptProtectedBackupAll(raw, backupPassphrase.toCharArray())
                             restored.forEach { ProfessionalRecordStore.saveDossier(context, it) }
                             val v3Count = v3Json?.let { GemColorSqliteStore.restoreV3BackupSnapshotJson(context, it) } ?: 0
+                            val v4Count = v4Json?.let { Cycle2SqliteStore.restoreV4BackupSnapshotJson(context, it) } ?: 0
                             backupPassphrase = ""
                             refreshKey++
-                            "Restored ${restored.size} dossier(s)" + (if (v3Count > 0) " and $v3Count v3 color/valuation record(s)" else "") + " from AES-256-GCM encrypted backup."
+                            "Restored ${restored.size} dossier(s)" +
+                                (if (v3Count > 0) ", $v3Count v3 color/valuation record(s)" else "") +
+                                (if (v4Count > 0) ", and $v4Count v4 AML/dealer record(s)" else "") +
+                                " from AES-256-GCM encrypted backup."
                         }.getOrElse { "Encrypted restore failed (verify passphrase & file): ${it.message}" }
                     }
                 }

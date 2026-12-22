@@ -405,7 +405,15 @@ private fun CuttingQualityTabContent(
                     assessment.benchRecommendations.forEach { r ->
                         Text("→ $r", style = MaterialTheme.typography.bodySmall)
                     }
+                    val cuttingCopyText = buildString {
+                        appendLine("Colored Stone Cutting Quality Assessment")
+                        appendLine(assessment.qualitativeSummary)
+                        appendLine("Return ~${assessment.brillianceEstimatePct}% · Windowing $windowingPct% · Extinction $extinctionPct% · Bulge: $bulgeLevel · Symmetry: $symmetryLevel · Polish: $polishLevel · Style: $cutStyle")
+                        assessment.findings.forEach { appendLine("- $it") }
+                        assessment.benchRecommendations.forEach { appendLine("-> $it") }
+                    }.trim()
                     ResponsiveActionRow {
+                        CopyValue(cuttingCopyText, "Copy Assessment")
                         OutlinedButton(onClick = onOpenCriticalAngle, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Critical Angle Calc") }
                         OutlinedButton(onClick = onOpenWeightEstimator, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Weight Estimator") }
                     }

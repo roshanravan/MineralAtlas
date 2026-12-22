@@ -180,12 +180,26 @@ internal fun OpalLabScreen(
                     }
                 }
 
+                val opalCopySummary = buildString {
+                    appendLine("Opal Laboratory Assessment")
+                    appendLine(eval.structuredSummary)
+                    if (eval.scientificWarnings.isNotEmpty()) {
+                        appendLine("Scientific Guardrails: ${eval.scientificWarnings.joinToString("; ")}")
+                    }
+                    if (eval.disclosureFlags.isNotEmpty()) {
+                        appendLine("Disclosure Flags: ${eval.disclosureFlags.joinToString("; ")}")
+                    }
+                    if (eval.careGuidance.isNotEmpty()) {
+                        appendLine("Care: ${eval.careGuidance.joinToString("; ")}")
+                    }
+                }.trim()
                 ResponsiveActionRow {
                     Button(
                         onClick = { showSaveDialog = true },
                         enabled = eval.isValid,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) { NoWrapLabel("Save to Shared Record") }
+                    CopyValue(opalCopySummary, "Copy Opal Summary")
                     OutlinedButton(
                         onClick = { onOpenTool(Toolkit.Cabochon, "Opal") },
                         modifier = Modifier.heightIn(min = 48.dp),

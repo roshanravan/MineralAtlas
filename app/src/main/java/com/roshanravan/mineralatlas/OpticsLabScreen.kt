@@ -417,9 +417,19 @@ internal fun OpticsLabScreen(
                                     style = MaterialTheme.typography.labelLarge,
                                 )
                                 Text(analysis.opticSignExplanation, style = MaterialTheme.typography.bodySmall)
-                                if (!analysis.isOtl) {
-                                    TextButton(onClick = { onOpenIdentifyWithRi(analysis.nLow, analysis.nHigh) }) {
-                                        Text("Send RI Reading to Identification Engine")
+                                val refSummary = buildString {
+                                    appendLine("Refractometer Analysis: ${analysis.opticDetermination}")
+                                    appendLine("Reading: ${String.format(Locale.US, "%.3f", analysis.nLow)} – ${String.format(Locale.US, "%.3f", analysis.nHigh)} · DR = ${String.format(Locale.US, "%.3f", analysis.birefringence)}")
+                                    appendLine(analysis.opticSignExplanation)
+                                    val topGems = analysis.matchingGems.take(5).joinToString(", ") { it.name }
+                                    if (topGems.isNotBlank()) append("Top Candidates: $topGems")
+                                }.trim()
+                                ResponsiveActionRow {
+                                    CopyValue(refSummary, "Copy RI Summary")
+                                    if (!analysis.isOtl) {
+                                        TextButton(onClick = { onOpenIdentifyWithRi(analysis.nLow, analysis.nHigh) }) {
+                                            Text("Send RI Reading to Identification Engine")
+                                        }
                                     }
                                 }
                             }

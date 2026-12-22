@@ -237,15 +237,19 @@ internal object ReviewedExportEngine {
         )
     }
 
-    /** Wraps an explicit Protected Full Backup in an authenticated AES-256-GCM passphrase envelope. */
+    /** Wraps an explicit Protected Full Backup in an authenticated AES-256-GCM passphrase envelope (v1/v3/v4 compatible). */
     fun createProtectedEncryptedBackupJson(
         dossiers: List<ExaminationDossier>,
         passphrase: CharArray,
         v3ColorAndValuationJson: String? = null,
+        v4AmlComplianceJson: String? = null,
     ): String {
         val rawPayload = LegacyMigrationPlanner.serializeDossiersList(dossiers)
         val env = ProfessionalCrypto.encryptForBackup(rawPayload, passphrase)
         val v3Env = v3ColorAndValuationJson?.takeIf { it.isNotBlank() }?.let {
+            ProfessionalCrypto.encryptForBackup(it, passphrase)
+        }
+        val v4Env = v4AmlComplianceJson?.takeIf { it.isNotBlank() }?.let {
             ProfessionalCrypto.encryptForBackup(it, passphrase)
         }
         val fields = mutableListOf(
@@ -257,11 +261,18 @@ internal object ReviewedExportEngine {
             "ciphertextB64" to StrictJson.str(env.ciphertextB64),
             "recordCount" to StrictJson.num(dossiers.size),
         )
+        if (v3Env != null || v4Env != null) {
+            fields += "schemaVersion" to StrictJson.num(if (v4Env != null) 4 else 3)
+        }
         if (v3Env != null) {
-            fields += "schemaVersion" to StrictJson.num(3)
             fields += "v3SaltB64" to StrictJson.str(v3Env.saltB64)
             fields += "v3IvB64" to StrictJson.str(v3Env.ivB64)
             fields += "v3CiphertextB64" to StrictJson.str(v3Env.ciphertextB64)
+        }
+        if (v4Env != null) {
+            fields += "v4SaltB64" to StrictJson.str(v4Env.saltB64)
+            fields += "v4IvB64" to StrictJson.str(v4Env.ivB64)
+            fields += "v4CiphertextB64" to StrictJson.str(v4Env.ciphertextB64)
         }
         return StrictJson.stringify(StrictJson.obj(*fields.toTypedArray()))
     }
@@ -270,6 +281,11 @@ internal object ReviewedExportEngine {
         decryptProtectedBackupWithV3(encryptedJson, passphrase).first
 
     fun decryptProtectedBackupWithV3(encryptedJson: String, passphrase: CharArray): Pair<List<ExaminationDossier>, String?> {
+        val (dossiers, v3Plain, _) = decryptProtectedBackupAll(encryptedJson, passphrase)
+        return dossiers to v3Plain
+    }
+
+    fun decryptProtectedBackupAll(encryptedJson: String, passphrase: CharArray): Triple<List<ExaminationDossier>, String?, String?> {
         val obj = StrictJson.parse(encryptedJson).asObject()
             ?: throw IllegalArgumentException("Invalid protected backup container")
         require(obj.fields["format"]?.asString() == "mineralatlas_protected_backup_v1") {
@@ -293,6 +309,16 @@ internal object ReviewedExportEngine {
             )
             ProfessionalCrypto.decryptFromBackup(v3Env, passphrase)
         } else null
-        return dossiers to v3Plain
+        val v4Cipher = obj.fields["v4CiphertextB64"]?.asString()
+        val v4Plain = if (!v4Cipher.isNullOrBlank()) {
+            val v4Env = EncryptedEnvelope(
+                ciphertextB64 = v4Cipher,
+                ivB64 = obj.fields["v4IvB64"]?.asString() ?: error("Missing v4 iv"),
+                keyAlias = obj.fields["kdf"]?.asString() ?: "",
+                saltB64 = obj.fields["v4SaltB64"]?.asString() ?: error("Missing v4 salt"),
+            )
+            ProfessionalCrypto.decryptFromBackup(v4Env, passphrase)
+        } else null
+        return Triple(dossiers, v3Plain, v4Plain)
     }
 }

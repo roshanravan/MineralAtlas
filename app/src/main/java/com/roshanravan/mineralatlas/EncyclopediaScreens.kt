@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -214,6 +215,7 @@ internal fun Discover(
     onToggleHomePinnedCollapsed: () -> Unit = {},
     onChangeHomePinLayoutMode: (HomePinnedLayoutMode) -> Unit = {},
     onOpenPinnedDestination: (UniversalDestination, String) -> Unit = { _, _ -> },
+    onSelectRole: (UserRole) -> Unit = {},
 ) {
     val context = LocalContext.current
     val browsing = rememberBrowse(repository)
@@ -251,9 +253,45 @@ internal fun Discover(
     LazyVerticalGrid(columns = GridCells.Adaptive(190.dp), contentPadding = PaddingValues(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
+            var roleMenuOpen by remember { mutableStateOf(false) }
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Discover. Identify. Understand.", style = MaterialTheme.typography.titleLarge)
+                    AdaptiveHeaderActionRow(
+                        title = "Discover. Identify. Understand.",
+                        titleStyle = MaterialTheme.typography.titleLarge,
+                        inlineThresholdDp = 300.dp,
+                    ) {
+                        Box {
+                            FilterChip(
+                                selected = preferences.activeRole != UserRole.ALL_TOOLS,
+                                onClick = { roleMenuOpen = true },
+                                label = { NoWrapLabel("Role: ${preferences.activeRole.label}") },
+                            )
+                            DropdownMenu(expanded = roleMenuOpen, onDismissRequest = { roleMenuOpen = false }) {
+                                UserRole.entries.forEach { role ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Column {
+                                                Text(
+                                                    role.label,
+                                                    fontWeight = if (preferences.activeRole == role) FontWeight.Bold else FontWeight.Normal,
+                                                )
+                                                Text(
+                                                    role.description,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                        },
+                                        onClick = {
+                                            onSelectRole(role)
+                                            roleMenuOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
                     Button(
                         onClick = onAtlasSearch,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

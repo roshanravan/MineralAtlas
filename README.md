@@ -1,10 +1,10 @@
 <div align="center">
 
-![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.7.2 Full Edition.](docs/illustrated/videos/hero.webp)
+![MineralAtlas. Mineralogy, Gemology and Jewelry Science — Official Release v1.8.0 Full Edition.](docs/illustrated/videos/hero.webp)
 
-**Android 8+ · Free · Offline-first · Official Release v1.7.2 (Build 61 — Full Edition, Classic Diamond Illustrations & Refinements)**
+**Android 8+ · Free · Offline-first · Official Release v1.8.0 (Build 62 — Full Edition, Role Workspaces, Copy-to-Clipboard & AML/KYC v2)**
 
-[Download v1.7.2 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.7.2/MineralAtlas-v1.7.2-full.apk) · [v1.7.2 Release Notes](docs/RELEASE_1.7.2.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
+[Download v1.8.0 Official Full Edition APK](https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.0/MineralAtlas-v1.8.0-full.apk) · [v1.8.0 Release Notes](docs/RELEASE_1.8.0.md) · [11-Track Tutorials](docs/tutorials/README.md) · [Project website](https://roshanravan.omg.lol/MineralAtlas/) · [Illustrated manual](docs/illustrated/README.md) · [Video tutorials](docs/illustrated/videos/README.md) · [Master Tutorial Register](docs/illustrated/MASTER_TUTORIAL_REGISTER.md) · [Telegram community](https://roshanravan.url.lol/mineralatlas)
 
 </div>
 
@@ -23,9 +23,9 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 | **Gemology** | **Jewelry** | **Tools** |
 | [Gemstone, diamond, opal, spectroscopy & multi-lab tools](docs/FEATURE_CATALOG.md) | [Fabrication, inventory, credit, brokerage & KYC tools](docs/illustrated/JEWELRY_CALCULATORS.md) | [Bench tools and scientific formulas](docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md) |
 
-## Consolidated GemColor Science, Classic Diamond Illustrations & 11-Track Suite (`v1.7.2` Full Edition)
+## Role Workspaces, Copy-to-Clipboard, AML/KYC v2 & 11-Track Suite (`v1.8.0` Full Edition)
 
-> **What's New in `v1.7.2` (Build 61 — Classic Diamond Illustrations & Refinements):** Restores all **50 original classic pinkish diamond illustrations** (with **49 clean isolated Crown/Girdle/Pavilion side-profile views**) from Plate I & Plate II EPS masters as the default collection in **Diamond Shapes & Cuts** alongside all **2,297 preserved WMF technical line drawings (`2,347` total entries)**; integrates classic multi-view and side-profile templates directly into the **Unified Inclusion Plotter** (with PNG/SVG/PDF export and 100% saved-plot compatibility); embeds zero-duplication classic visual profile references into **Diamond Recut & Yield Planner**, **Diamond Proportions**, **Colored Stone Cutting Quality Evaluator**, and the **Gemological Glossary**; and fixes the About **Version History** dynamically from `v0.1.0` through `v1.7.2 (Build 61)`—while preserving every `v1.7.1` responsive layout fix, `v1.7.0` GemColor scientific engine (`WP-01`–`WP-07`), SQLite v3 store (`51` tables, `75` triggers), permanent signing certificate, and user data. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
+> **What's New in `v1.8.0` (Build 62 — Role Workspaces, Copy-to-Clipboard & AML/KYC v2):** Introduces **Workspace Role soft search prioritization** (`Gemologist / Lab`, `Wholesaler / Dealer`, `Appraiser`, `Collector / Student`, `All Tools` default) across First-Launch Onboarding, Discover, Universal Search (with `"Other Categories"` divider and zero hidden tools), and App Settings; rolls out confirmation-toast **Copy-to-Clipboard** across **ColorLab** (`Copy Summary` & `Copy Full Telemetry` with `CIELAB`, `OKLCH`, `Display P3`, `sRGB`), **AML / KYC** (`Copy Audit Snippet` with Android 13+ `EXTRA_IS_SENSITIVE = true`), and all remaining qualifying tools; and upgrades **AML / KYC Companion to v2** on a strictly additive **SQLite v4** schema (`54` tables, `78` triggers; PBKDF2 + AES-256-GCM encrypted backup/restore) with **Dealer Profile & 4 offline Blank Branded PDF Form Templates** (zero buyer PII), scenario checklists with hard-lock review gating, split-tender per-rail & optional user-defined rolling-window evaluation (zero hardcoded statutory thresholds), immutable append-only compliance snapshots with automatic `DOCUMENT_EXPIRED_REVIEW_REQUIRED` staleness alerts, and Reviewed PDF/JSON exports stamped `"Internal Workflow Record — Not a Statutory Filing"`. Preserves all `v1.7.2` Classic Diamond Illustrations (`2,347` cuts), `v1.7.1` responsive layout fixes, `v1.7.0` GemColor engines (`WP-01`–`WP-07`), zero new Android permissions, and permanent RSA-4096 signing. (`WP-08` Photographic Analyzer remains `RESEARCH ONLY`; `VAL-01` RIT & `VAL-02` CIE datasets remain unbundled pending clearance.)
 
 | Track | Module | Guide & Worked Example |
 | :--- | :--- | :--- |
@@ -38,7 +38,7 @@ A scientific workstation for mineralogy, gemology and professional jewelry. Find
 | **Track 7** | Jewelry Design Taxonomy & Conditional Attribute Enhancements | [Tutorial 07](docs/tutorials/07_jewelry_design_and_taxonomy_enhancements.md) |
 | **Track 8** | Trade Credit & Counterparty Risk (checked integer math, historical `asOf`, partial memo conversion) | [Tutorial 08](docs/tutorials/08_trade_credit_and_counterparty_risk.md) |
 | **Track 9** | Brokerage & Trade Contract (Flat/Progressive/Whole-Amount tiers, Largest-Remainder splits) | [Tutorial 09](docs/tutorials/09_brokerage_and_trade_contract.md) |
-| **Track 10** | AML / KYC Organizational Companion (zero-free-text code storage, scoped auth, `vault:*` refs) | [Tutorial 10](docs/tutorials/10_aml_kyc_companion.md) |
+| **Track 10** | AML / KYC Dealer Compliance Workbench v2 (Zero-PII, 4 Blank Branded PDF Forms, Split-Tender, Rolling Window, SQLite v4) | [Tutorial 10](docs/tutorials/10_aml_kyc_companion.md) |
 | **Track 11** | Multi-Lab Report Comparator (verbatim observation states, user-defined tolerance parameters) | [Tutorial 11](docs/tutorials/11_multi_lab_report_comparator.md) |
 
 ## Application and practical workflows
