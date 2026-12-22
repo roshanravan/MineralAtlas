@@ -82,48 +82,88 @@ internal data class FeatureSearchHit(
 
 internal object FeatureRegistry {
 
+    internal const val ROLE_PROMOTION_MIN_BASE_SCORE = 48
+
+    internal val GEMOLOGIST_LAB_EXPLICIT_IDS: Set<String> = setOf(
+        "ref.gem_atlas", "ref.color_lab", "ref.cut_library", "ref.optics",
+        "ref.gemstone_encyclopedia", "ref.gemstone_comparison", "ref.origins_atlas",
+        "ref.optical_phenomena", "ref.trade_color_terms", "calc.specific_gravity",
+        "calc.birefringence", "calc.ri_lookup", "calc.critical_angle",
+        "calc.weight_estimator", "calc.reverse_weight", "calc.cabochon", "calc.calibrated",
+    )
+
+    internal val GEMOLOGIST_LAB_EXCLUDED_IDS: Set<String> = setOf(
+        "lab.dealer_workbench", "lab.trade_credit", "lab.brokerage_contract",
+        "lab.aml_kyc_companion", "lab.earrings", "lab.necklaces_chains",
+        "lab.bracelets_bangles", "lab.rings_settings", "lab.manufacturing_bench",
+    )
+
+    internal val WHOLESALER_DEALER_EXPLICIT_IDS: Set<String> = setOf(
+        "calc.diamond_price_calculator", "lab.diamond_recut_planner", "lab.dealer_workbench",
+        "lab.trade_credit", "lab.brokerage_contract", "lab.aml_kyc_companion",
+        "lab.trade_disclosure", "lab.multi_lab_comparator", "lab.precious_metals",
+        "calc.parcel", "calc.calibrated", "calc.weight_estimator", "calc.reverse_weight",
+        "calc.ring_size", "ref.trade_color_terms", "lab.fancy_diamond", "lab.diamond_grading",
+        "lab.pearl", "lab.opal_lab", "lab.treatments_synthetics",
+        "lab.rings_settings", "lab.necklaces_chains", "lab.bracelets_bangles",
+        "lab.earrings", "lab.manufacturing_bench",
+    )
+
+    internal val APPRAISER_EXPLICIT_IDS: Set<String> = setOf(
+        "lab.examination_workbench", "lab.appraisal_companion", "lab.multi_lab_comparator",
+        "lab.trade_disclosure", "lab.inclusion_plotter", "lab.diamond_grading",
+        "lab.fancy_diamond", "lab.pearl", "lab.opal_lab", "lab.colored_stone_clarity",
+        "lab.cutting_quality", "lab.treatments_synthetics", "lab.separation_assistant",
+        "lab.precious_metals", "calc.diamond_price_calculator", "calc.weight_estimator",
+        "calc.reverse_weight", "calc.cabochon", "calc.parcel", "calc.calibrated",
+        "ref.cut_library", "ref.trade_color_terms", "ref.origins_atlas",
+        "tool.jewelry_description_builder",
+    )
+
+    internal val COLLECTOR_STUDENT_EXPLICIT_IDS: Set<String> = setOf(
+        "ref.mineralogy", "ref.gemstone_encyclopedia", "ref.gemstone_comparison",
+        "ref.dictionary", "ref.mohs", "ref.periodic_table", "ref.crystals",
+        "ref.birthstones_traditions", "tool.birthstone_finder", "tool.anniversary_finder",
+        "tool.jewelry_gift_finder", "identify.quick", "identify.mineralogy", "identify.gemology",
+        "calc.compare_minerals", "calc.ring_size", "calc.units", "ref.color_lab", "ref.cut_library",
+    )
+
+    /** Every explicit feature ID referenced by [rolesForFeature] for automated ID-integrity tests. */
+    internal val allRoleReferencedExplicitIds: Set<String> =
+        GEMOLOGIST_LAB_EXPLICIT_IDS +
+            GEMOLOGIST_LAB_EXCLUDED_IDS +
+            WHOLESALER_DEALER_EXPLICIT_IDS +
+            APPRAISER_EXPLICIT_IDS +
+            COLLECTOR_STUDENT_EXPLICIT_IDS
+
     /**
      * Soft role-to-feature tags for search prioritization. Never hides or locks out tools.
      */
     fun rolesForFeature(feature: RegisteredFeature): Set<UserRole> {
         val id = feature.id
         val out = LinkedHashSet<UserRole>()
-        // Gemologist / Lab
-        if (feature.category in setOf(FeatureCategory.LABORATORY, FeatureCategory.IDENTIFICATION) ||
-            id.startsWith("lab.") || id.startsWith("identify.") ||
-            id in setOf(
-                "ref.gem_atlas", "ref.color_lab", "ref.cut_library", "ref.optics",
-                "ref.gemstone_encyclopedia", "ref.gemstone_comparison", "ref.origins_atlas",
-                "ref.optical_phenomena", "ref.trade_color_terms", "calc.specific_gravity",
-                "calc.birefringence", "calc.ri_lookup", "calc.critical_angle",
-                "calc.weight_estimator", "calc.reverse_weight", "calc.cabochon", "calc.calibrated",
-            )
+        // Gemologist / Lab (focused on gemology, mineralogy, identification & lab science)
+        if (id !in GEMOLOGIST_LAB_EXCLUDED_IDS && (
+                feature.category in setOf(FeatureCategory.LABORATORY, FeatureCategory.IDENTIFICATION) ||
+                    id.startsWith("lab.") || id.startsWith("identify.") ||
+                    id in GEMOLOGIST_LAB_EXPLICIT_IDS
+                )
         ) {
             out += UserRole.GEMOLOGIST_LAB
         }
         // Wholesaler / Dealer
-        if (id in setOf(
-                "calc.diamond_price_calculator", "lab.diamond_recut_planner", "lab.dealer_workbench",
-                "lab.trade_credit", "lab.brokerage_contract", "lab.aml_kyc_companion",
-                "lab.trade_disclosure", "lab.multi_lab_comparator", "lab.precious_metals_lab",
-                "calc.melee_parcel", "calc.calibrated", "calc.weight_estimator", "calc.reverse_weight",
-                "calc.ring_size", "ref.trade_color_terms", "lab.fancy_diamond", "lab.diamond_grading",
-                "lab.pearl", "lab.opal", "lab.treatments_synthetics",
-            ) || id.startsWith("calc.metal_") || id.startsWith("calc.ring_") || id.startsWith("calc.chain_") || id.startsWith("calc.bracelet_")
+        if (id in WHOLESALER_DEALER_EXPLICIT_IDS ||
+            id.startsWith("lab.pearl.") ||
+            id.startsWith("lab.fancy_diamond.")
         ) {
             out += UserRole.WHOLESALER_DEALER
         }
         // Appraiser
-        if (id in setOf(
-                "lab.examination_workbench", "lab.appraisal_companion", "lab.multi_lab_comparator",
-                "lab.trade_disclosure", "lab.inclusion_plotter", "lab.diamond_grading",
-                "lab.fancy_diamond", "lab.pearl", "lab.opal", "lab.colored_stone_clarity",
-                "lab.cutting_quality", "lab.treatments_synthetics", "lab.separation_assistant",
-                "lab.precious_metals_lab", "calc.diamond_price_calculator", "calc.weight_estimator",
-                "calc.reverse_weight", "calc.cabochon", "calc.melee_parcel", "calc.calibrated",
-                "ref.cut_library", "ref.trade_color_terms", "ref.origins_atlas", "ref.jewelry_design_atlas",
-                "tool.jewelry_description_builder",
-            ) || feature.category == FeatureCategory.JEWELRY_HISTORY
+        if (id in APPRAISER_EXPLICIT_IDS ||
+            feature.category == FeatureCategory.JEWELRY_HISTORY ||
+            id.startsWith("atlas.") ||
+            id.startsWith("lab.pearl.") ||
+            id.startsWith("lab.fancy_diamond.")
         ) {
             out += UserRole.APPRAISER
         }
@@ -134,13 +174,7 @@ internal object FeatureRegistry {
                 FeatureCategory.KNOWLEDGE_MAPS,
                 FeatureCategory.DICTIONARY_TERMINOLOGY,
                 FeatureCategory.PUBLICATIONS,
-            ) || id in setOf(
-                "ref.mineralogy", "ref.gemstone_encyclopedia", "ref.gemstone_comparison",
-                "ref.dictionary", "ref.mohs", "ref.periodic_table", "ref.crystals",
-                "ref.birthstones_traditions", "tool.birthstone_finder", "tool.anniversary_finder",
-                "tool.jewelry_gift_finder", "identify.quick", "identify.mineralogy", "identify.gemology",
-                "calc.compare_minerals", "calc.ring_size", "calc.units", "ref.color_lab", "ref.cut_library",
-            )
+            ) || id in COLLECTOR_STUDENT_EXPLICIT_IDS
         ) {
             out += UserRole.COLLECTOR_STUDENT
         }
@@ -1838,7 +1872,11 @@ internal object UniversalSearchEngine {
             if (score > 0) {
                 // Capped local usage boost (never overrides exact/intent matches)
                 val freqBoost = min(8, (launchCounts[feature.id] ?: 0))
-                val roleMatched = activeRole != UserRole.ALL_TOOLS && activeRole in FeatureRegistry.rolesForFeature(feature)
+                // Minimum relevance floor: only promote role-matched tools with baseScore >= 48
+                // (at least a keyword, synonym, terminology, title, or intent match — never weak +10 prose hits).
+                val roleMatched = activeRole != UserRole.ALL_TOOLS &&
+                    score >= FeatureRegistry.ROLE_PROMOTION_MIN_BASE_SCORE &&
+                    activeRole in FeatureRegistry.rolesForFeature(feature)
                 val roleBoost = if (roleMatched) 45 else 0
                 val finalReason = if (roleMatched) "$reason · ${activeRole.label}" else reason
                 hits += FeatureSearchHit(
@@ -1851,13 +1889,27 @@ internal object UniversalSearchEngine {
             }
         }
 
-        return hits
-            .sortedWith(
-                compareByDescending<FeatureSearchHit> { it.isRolePrioritized }
-                    .thenByDescending { it.score }
-                    .thenBy { it.feature.displayName }
-            )
-            .take(limit)
+        val scoreComparator = compareByDescending<FeatureSearchHit> { it.score }
+            .thenBy { it.feature.displayName }
+
+        if (activeRole == UserRole.ALL_TOOLS) {
+            return hits.sortedWith(scoreComparator).take(limit)
+        }
+
+        val prioritized = hits.filter { it.isRolePrioritized }.sortedWith(scoreComparator)
+        val other = hits.filterNot { it.isRolePrioritized }.sortedWith(scoreComparator)
+
+        if (prioritized.size + other.size <= limit || prioritized.isEmpty() || other.isEmpty()) {
+            return (prioritized + other).take(limit)
+        }
+
+        // Balanced slicing: reserve at least max(4, limit / 3) slots for top-scoring "Other Categories"
+        // so high-relevance non-role tools (e.g. Diamond Price Calculator or Melee & Parcel Calculator)
+        // are never pushed out of the visible UI window when prioritized hits exceed limit.
+        val reservedOther = min(other.size, maxOf(4, limit / 3))
+        val prioTake = min(prioritized.size, (limit - reservedOther).coerceAtLeast(1))
+        val otherTake = min(other.size, limit - prioTake)
+        return prioritized.take(prioTake) + other.take(otherTake)
     }
 
     /**

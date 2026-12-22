@@ -198,8 +198,8 @@ class HelpAndTestingRegistryTest {
         assertTrue(afterHintReset.seenFeatureHints.isEmpty())
         assertTrue(PinSurface.Jewelry.defaults.contains(Toolkit.PreciousMetalsLab))
         assertNotNull(HelpRegistry.latestWhatsNew)
-        assertEquals(62, HelpRegistry.latestWhatsNew.versionCode)
-        assertEquals("1.8.0", HelpRegistry.latestWhatsNew.versionName)
+        assertEquals(63, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals("1.8.1", HelpRegistry.latestWhatsNew.versionName)
         assertTrue(AboutSection.VersionHistory.subtitle.contains(BuildConfig.VERSION_NAME))
         assertFalse(AboutSection.VersionHistory.subtitle.contains("v1.1.0"))
     }
