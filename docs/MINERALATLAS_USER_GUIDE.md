@@ -1,10 +1,10 @@
 # MineralAtlas — Comprehensive Offline User Guide
 
-**Version:** `v1.7.1` (Build 60 — Official Unified Full Edition) · **Platform:** Android 8.0+ (API 26+) · **Offline-First**
+**Version:** `v1.7.2` (Build 61 — Official Unified Full Edition) · **Platform:** Android 8.0+ (API 26+) · **Offline-First**
 
-[Illustrated guide](illustrated/README.md) · [All feature IDs](illustrated/REGISTERED_FEATURE_INDEX.md) · [Jewelry calculator manual](illustrated/JEWELRY_CALCULATORS.md) · [v1.7.1 Release Notes](RELEASE_1.7.1.md) · [Screenshot gallery](illustrated/screenshots/README.md)
+[Illustrated guide](illustrated/README.md) · [All feature IDs](illustrated/REGISTERED_FEATURE_INDEX.md) · [Jewelry calculator manual](illustrated/JEWELRY_CALCULATORS.md) · [v1.7.2 Release Notes](RELEASE_1.7.2.md) · [Screenshot gallery](illustrated/screenshots/README.md)
 
-MineralAtlas distributes as one unified **Full Edition** APK (`MineralAtlas-v1.7.1-full.apk`) bundling the complete mineralogical, gemological, photography, cut artwork, GIA Gem Property Atlas, SQLite v3 Shared Jewelry Record, and GemColor scientific engines offline.
+MineralAtlas distributes as one unified **Full Edition** APK (`MineralAtlas-v1.7.2-full.apk`) bundling the complete mineralogical, gemological, photography, cut artwork (`50` restored Classic Pinkish Diamond Illustrations with `49` side-profile views + `2,297` technical WMF line drawings = `2,347` total entries), GIA Gem Property Atlas, SQLite v3 Shared Jewelry Record, and GemColor scientific engines offline.
 
 ## 1. Welcome & Core Principles
 

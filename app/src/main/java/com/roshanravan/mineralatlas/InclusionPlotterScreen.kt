@@ -220,11 +220,18 @@ internal fun InclusionPlotterScreen(
         if (q.isEmpty()) return@LaunchedEffect
         when {
             q.startsWith("cut:", ignoreCase = true) -> {
-                val targetId = q.substringAfter("cut:").trim()
+                val rawTarget = q.substringAfter("cut:").trim()
+                val preferSide = rawTarget.startsWith("side:", ignoreCase = true)
+                val targetId = if (preferSide) rawTarget.substringAfter("side:").trim() else rawTarget
                 val match = cutReferences.firstOrNull { it.id == targetId }
                 if (match != null && InclusionPlotterEngine.evaluateCutCompatibility(match).compatible) {
                     mode = PlotterMode.Diamond
-                    template = InclusionPlotterEngine.templateSelectionFromCut(match, cutAudit)
+                    template = if (match.isClassicIllustration) {
+                        InclusionPlotterEngine.templateSelectionFromClassicCut(match, useSideProfile = preferSide)
+                    } else {
+                        InclusionPlotterEngine.templateSelectionFromCut(match, cutAudit)
+                    }
+                    dualViewMode = !template.isCombinedSingleArtwork && template.isVerifiedPair
                     val view = match.illustrations.firstOrNull()?.view
                     if (view == CutView.Pavilion && !template.isVerifiedPair) {
                         activeView = PlotViewSide.Pavilion
@@ -274,6 +281,27 @@ internal fun InclusionPlotterScreen(
     val customBitmap by produceState<Bitmap?>(null, template.customImageFilename) {
         val fname = template.customImageFilename
         value = if (fname != null) withContext(Dispatchers.IO) { InclusionPlotterStore.loadCustomDiagramBitmap(context, fname) } else null
+    }
+    val classicTemplateBitmap by produceState<Bitmap?>(null, template.source, template.assetPath, template.crownCutId, cutReferences) {
+        if (template.source != PlotTemplateSource.CutLibraryClassic) {
+            value = null
+            return@produceState
+        }
+        val resolvedPath = template.assetPath ?: cutReferences.firstOrNull { it.id == template.crownCutId }?.let { c ->
+            if (template.isSideProfileTemplate && c.sideProfileIllustration != null) c.sideProfileIllustration!!.assetPath
+            else c.primaryIllustration.assetPath
+        }
+        value = if (resolvedPath != null) {
+            withContext(Dispatchers.IO) {
+                runCatching { context.assets.open(resolvedPath).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
+            }
+        } else null
+    }
+    val activeTemplateBitmap = if (template.source == PlotTemplateSource.CutLibraryClassic) classicTemplateBitmap else customBitmap
+    val activeClassicCut = remember(template.source, template.crownCutId, cutReferences) {
+        if (template.source == PlotTemplateSource.CutLibraryClassic) {
+            cutReferences.firstOrNull { it.id == template.crownCutId && it.isClassicIllustration }
+        } else null
     }
 
     val importDiagramLauncher = rememberLauncherForActivityResult(
@@ -433,6 +461,35 @@ internal fun InclusionPlotterScreen(
             )
         }
 
+        // Optional quick toggle between Complete Multi-View & Side-Profile when using a Classic Illustration
+        val classicCutForToggle = activeClassicCut
+        if (classicCutForToggle != null && classicCutForToggle.sideProfileIllustration != null) {
+            item {
+                ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                    FilterChip(
+                        selected = !template.isSideProfileTemplate,
+                        onClick = {
+                            if (template.isSideProfileTemplate) {
+                                val next = InclusionPlotterEngine.templateSelectionFromClassicCut(classicCutForToggle, useSideProfile = false)
+                                requestTemplateChange(null, next)
+                            }
+                        },
+                        label = { NoWrapLabel("Complete Multi-View") },
+                    )
+                    FilterChip(
+                        selected = template.isSideProfileTemplate,
+                        onClick = {
+                            if (!template.isSideProfileTemplate) {
+                                val next = InclusionPlotterEngine.templateSelectionFromClassicCut(classicCutForToggle, useSideProfile = true)
+                                requestTemplateChange(null, next)
+                            }
+                        },
+                        label = { NoWrapLabel("Side-Profile View") },
+                    )
+                }
+            }
+        }
+
         // 2. Crown / Pavilion / Dual Side-by-Side + Canvas Tool Bar + Undo/Redo/Zoom/Fit
         item {
             val supportsDualView = !template.isCombinedSingleArtwork &&
@@ -523,7 +580,7 @@ internal fun InclusionPlotterScreen(
                                 activeView = side,
                                 template = template,
                                 activeVector = vec,
-                                customBitmap = customBitmap,
+                                customBitmap = activeTemplateBitmap,
                                 symbols = activeSnapshot.symbols.filter { it.view == side },
                                 strokes = activeSnapshot.strokes.filter { it.view == side },
                                 selectedSymbolId = selectedSymbolId,
@@ -573,7 +630,7 @@ internal fun InclusionPlotterScreen(
                     activeView = activeView,
                     template = template,
                     activeVector = activeVector,
-                    customBitmap = customBitmap,
+                    customBitmap = activeTemplateBitmap,
                     symbols = activeSnapshot.symbols.filter { it.view == activeView },
                     strokes = activeSnapshot.strokes.filter { it.view == activeView },
                     selectedSymbolId = selectedSymbolId,
@@ -929,7 +986,7 @@ internal fun InclusionPlotterScreen(
                             val plot = buildCurrentPlot()
                             scope.launch {
                                 val file = withContext(Dispatchers.IO) {
-                                    InclusionPlotterExporter.exportPng(context, plot, crownVector, pavilionVector, customBitmap)
+                                    InclusionPlotterExporter.exportPng(context, plot, crownVector, pavilionVector, activeTemplateBitmap)
                                 }
                                 lastExportedFile = file to "image/png"
                                 statusMessage = "Exported PNG (${file.name}). Tap Share to send."
@@ -939,7 +996,7 @@ internal fun InclusionPlotterScreen(
                             val plot = buildCurrentPlot()
                             scope.launch {
                                 val file = withContext(Dispatchers.IO) {
-                                    InclusionPlotterExporter.exportSvg(context, plot, crownVector, pavilionVector)
+                                    InclusionPlotterExporter.exportSvg(context, plot, crownVector, pavilionVector, activeTemplateBitmap)
                                 }
                                 lastExportedFile = file to "image/svg+xml"
                                 statusMessage = "Exported SVG (${file.name}). Tap Share to send."
@@ -949,7 +1006,7 @@ internal fun InclusionPlotterScreen(
                             val plot = buildCurrentPlot()
                             scope.launch {
                                 val file = withContext(Dispatchers.IO) {
-                                    InclusionPlotterExporter.exportPdf(context, plot, crownVector, pavilionVector, customBitmap)
+                                    InclusionPlotterExporter.exportPdf(context, plot, crownVector, pavilionVector, activeTemplateBitmap)
                                 }
                                 lastExportedFile = file to "application/pdf"
                                 statusMessage = "Exported Printable PDF (${file.name}). Tap Share to send."
@@ -959,7 +1016,7 @@ internal fun InclusionPlotterScreen(
                             val plot = buildCurrentPlot()
                             scope.launch {
                                 val file = withContext(Dispatchers.IO) {
-                                    InclusionPlotterExporter.exportPdf(context, plot, crownVector, pavilionVector, customBitmap)
+                                    InclusionPlotterExporter.exportPdf(context, plot, crownVector, pavilionVector, activeTemplateBitmap)
                                 }
                                 lastExportedFile = file to "application/pdf"
                                 InclusionPlotterExporter.shareExportedFile(context, file, "application/pdf", plot.metadata.stoneTitle)
@@ -1058,6 +1115,13 @@ internal fun InclusionPlotterScreen(
                 showTemplatePicker = false
                 requestTemplateChange(null, next)
                 statusMessage = "Template: ${next.displayLabel}"
+            },
+            onSelectClassicSideProfile = { cut ->
+                val next = InclusionPlotterEngine.templateSelectionFromClassicCut(cut, useSideProfile = true)
+                recentTemplates = InclusionPlotterStore.recordRecentTemplate(context, "cut:${cut.id}")
+                showTemplatePicker = false
+                requestTemplateChange(null, next)
+                statusMessage = "Side-Profile Template: ${next.displayLabel}"
             },
             onSelectPair = { pair ->
                 val next = PlotTemplateSelection(
@@ -1190,6 +1254,10 @@ private fun PlotterHeaderCard(
                 )
                 Text(
                     when {
+                        template.source == PlotTemplateSource.CutLibraryClassic && template.isSideProfileTemplate ->
+                            "Classic Pinkish Side-Profile Illustration (Crown, Girdle & Pavilion)"
+                        template.source == PlotTemplateSource.CutLibraryClassic ->
+                            "Classic Pinkish Multi-View Illustration (Crown, Pavilion & Side Profile)"
                         template.isCombinedSingleArtwork -> "Combined Single Artwork (Crown & Pavilion in one diagram)"
                         template.isVerifiedPair -> "Paired Crown & Pavilion (2 Matched Vector Files · Independent Coordinates)"
                         template.source == PlotTemplateSource.BuiltIn -> "Built-In Public Template (Crown & Pavilion)"
@@ -1519,8 +1587,11 @@ private fun PlotterInteractiveCanvas(
                         drawLine(axisColor, Offset(ox, oy + box / 2f), Offset(ox + box, oy + box / 2f), strokeWidth = 1.4f)
                     }
 
-                    // Diagram Layer: Custom Bitmap -> Cut Library Vector -> Built-In Outline
-                    if (template.source == PlotTemplateSource.UserCustomImage && customBitmap != null) {
+                    // Diagram Layer: Classic / Custom Bitmap -> Cut Library Vector -> Built-In Outline
+                    if ((template.source == PlotTemplateSource.UserCustomImage || template.source == PlotTemplateSource.CutLibraryClassic) && customBitmap != null) {
+                        if (template.source == PlotTemplateSource.CutLibraryClassic) {
+                            drawRect(color = Color.White)
+                        }
                         val pad = box * 0.05f
                         val inner = box - pad * 2f
                         val sc = min(inner / customBitmap.width.toFloat(), inner / customBitmap.height.toFloat())

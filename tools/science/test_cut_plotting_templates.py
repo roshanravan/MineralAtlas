@@ -64,7 +64,22 @@ class CutPlottingAndKnowledgeMapsTest(unittest.TestCase):
 
         data = json.loads(PRIVATE_MANIFEST.read_text(encoding="utf-8"))
         cuts = data.get("cuts", [])
-        self.assertEqual(len(cuts), 2297)
+        classic_cuts = [c for c in cuts if c.get("collection") == "classic"]
+        tech_cuts = [c for c in cuts if c.get("collection") != "classic"]
+
+        # v1.7.2: 50 restored Classic Pinkish Illustrations (49 side profiles) + 2,297 preserved WMF drawings = 2,347
+        self.assertEqual(len(cuts), 2347)
+        self.assertEqual(len(classic_cuts), 50)
+        self.assertEqual(sum(1 for c in classic_cuts if c.get("hasSideProfile")), 49)
+        self.assertEqual(len(tech_cuts), 2297)
+
+        cuts_dir = PRIVATE_MANIFEST.parent
+        for c in classic_cuts:
+            self.assertFalse(c.get("hasVector"), f"Classic illustration {c['id']} should use raster path")
+            self.assertGreaterEqual(len(c["illustrations"]), 1)
+            for ill in c["illustrations"]:
+                self.assertTrue((cuts_dir / ill["file"]).is_file(), f"Missing {ill['file']}")
+                self.assertTrue((cuts_dir / ill["thumbnail"]).is_file(), f"Missing {ill['thumbnail']}")
 
         crown_count = 0
         pav_count = 0
@@ -74,7 +89,7 @@ class CutPlottingAndKnowledgeMapsTest(unittest.TestCase):
         crown_buckets: dict[str, list[dict]] = {}
         pav_buckets: dict[str, list[dict]] = {}
 
-        for c in cuts:
+        for c in tech_cuts:
             view = c["illustrations"][0]["view"]
             name_check = f"{c.get('originalFilename') or ''} {c.get('displayName') or ''} {c.get('name') or ''}"
             self.assertTrue(c.get("hasVector"), f"Cut {c['id']} missing vector geometry")

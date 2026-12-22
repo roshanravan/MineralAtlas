@@ -77,6 +77,7 @@ internal enum class PlotStrokeKind(val key: String, val label: String) {
 internal enum class PlotTemplateSource(val key: String, val label: String) {
     BuiltIn("builtin", "Built-In Public Template"),
     CutLibraryVector("cut_vector", "Diamond Cut Archive Vector"),
+    CutLibraryClassic("cut_classic", "Classic Diamond Illustration"),
     UserCustomImage("custom_image", "User Imported Diagram");
 
     companion object {
@@ -168,6 +169,8 @@ internal data class CutLibraryPlottingAudit(
     val excludedNoVectorCount: Int,
     val verifiedPairs: List<VerifiedCutTemplatePair>,
     val pairByCutId: Map<String, VerifiedCutTemplatePair>,
+    val classicCompatibleCount: Int = 0,
+    val classicSideProfileCount: Int = 0,
 )
 
 internal data class UnifiedPlottedSymbol(
@@ -239,6 +242,8 @@ internal data class PlotTemplateSelection(
     val customImageFilename: String? = null,
     val isVerifiedPair: Boolean = false,
     val isCombinedSingleArtwork: Boolean = false,
+    val assetPath: String? = null,
+    val isSideProfileTemplate: Boolean = false,
 )
 
 internal data class PlotExaminationMetadata(
@@ -495,6 +500,14 @@ internal object InclusionPlotterEngine {
      */
     fun evaluateCutCompatibility(cut: CutReference): CutTemplateCompatibilityResult {
         val view = cut.illustrations.firstOrNull()?.view ?: CutView.Unknown
+        if (cut.isClassicIllustration) {
+            val detail = if (cut.hasSideProfile) {
+                "Classic multi-view & side-profile diamond illustration"
+            } else {
+                "Classic multi-view diamond illustration"
+            }
+            return CutTemplateCompatibilityResult(true, detail, CutView.Combined)
+        }
         if (!cut.hasVector) {
             return CutTemplateCompatibilityResult(false, "Missing lossless vector facet geometry", view)
         }
@@ -648,6 +661,8 @@ internal object InclusionPlotterEngine {
         var excludedSide = 0
         var excludedUnknown = 0
         var excludedNoVector = 0
+        var classicCompatible = 0
+        var classicSideProfiles = 0
 
         val crownBuckets = mutableMapOf<String, MutableList<CutReference>>()
         val pavilionBuckets = mutableMapOf<String, MutableList<CutReference>>()
@@ -662,6 +677,12 @@ internal object InclusionPlotterEngine {
                     else -> excludedUnknown++
                 }
                 return@forEach
+            }
+            if (cut.isClassicIllustration) {
+                classicCompatible++
+                if (cut.hasSideProfile && cut.sideProfileIllustration != null) {
+                    classicSideProfiles++
+                }
             }
             when (res.view) {
                 CutView.Crown -> {
@@ -762,6 +783,8 @@ internal object InclusionPlotterEngine {
             excludedNoVectorCount = excludedNoVector,
             verifiedPairs = pairs,
             pairByCutId = pairByCutId,
+            classicCompatibleCount = classicCompatible,
+            classicSideProfileCount = classicSideProfiles,
         )
     }
 
@@ -804,10 +827,40 @@ internal object InclusionPlotterEngine {
      * `PlotTemplateSelection` for the unified plotter, distinguishing Combined single-file
      * artworks from Paired two-file Crown+Pavilion templates.
      */
+    fun templateSelectionFromClassicCut(
+        cut: CutReference,
+        useSideProfile: Boolean = false,
+    ): PlotTemplateSelection {
+        val chosen = if (useSideProfile && cut.sideProfileIllustration != null) {
+            cut.sideProfileIllustration!!
+        } else {
+            cut.primaryIllustration
+        }
+        val actualSide = chosen.view == CutView.Side
+        return PlotTemplateSelection(
+            source = PlotTemplateSource.CutLibraryClassic,
+            builtInId = builtInFallbackForOutline(cut.family),
+            crownCutId = cut.id,
+            pavilionCutId = cut.id,
+            displayLabel = if (actualSide) {
+                "${cut.displayName} — Classic Side Profile"
+            } else {
+                "${cut.displayName} — Classic Multi-View"
+            },
+            isVerifiedPair = false,
+            isCombinedSingleArtwork = true,
+            assetPath = chosen.assetPath,
+            isSideProfileTemplate = actualSide,
+        )
+    }
+
     fun templateSelectionFromCut(
         cut: CutReference,
         audit: CutLibraryPlottingAudit,
     ): PlotTemplateSelection {
+        if (cut.isClassicIllustration) {
+            return templateSelectionFromClassicCut(cut, useSideProfile = false)
+        }
         val view = cut.illustrations.firstOrNull()?.view ?: CutView.Combined
         if (view == CutView.Combined) {
             return PlotTemplateSelection(
@@ -1265,6 +1318,7 @@ internal object InclusionPlotterEngine {
         plot: UnifiedInclusionPlot,
         crownVector: CutVectorDrawing? = null,
         pavilionVector: CutVectorDrawing? = null,
+        embeddedTemplateDataUri: String? = null,
     ): String {
         val width = 1000
         val height = 760
@@ -1512,25 +1566,44 @@ internal object InclusionPlotterEngine {
             appendLine("""  <text x="40" y="66" font-size="13" fill="#475569" font-family="sans-serif">${esc(subtitle)}</text>""")
             appendLine("""  <text x="40" y="86" font-size="11" fill="#64748B" font-family="sans-serif">Template: ${esc(plot.template.displayLabel)} · Magnification: ${esc(m.magnification)} · Status: ${esc(m.originStatus.label)}</text>""")
 
-            // Crown Panel
-            appendLine("""  <rect x="${fmt(crownOx)}" y="${fmt(crownOy)}" width="${fmt(panelSize)}" height="${fmt(panelSize)}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>""")
-            appendLine("""  <text x="${fmt(crownOx + panelSize / 2f)}" y="${fmt(crownOy - 10f)}" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B" font-family="sans-serif">CROWN</text>""")
-            if (crownVector != null) {
-                appendVectorCut(this, crownVector, crownOx, crownOy, panelSize)
+            if (plot.template.source == PlotTemplateSource.CutLibraryClassic &&
+                !embeddedTemplateDataUri.isNullOrBlank() &&
+                plot.symbols.none { it.view == PlotViewSide.Pavilion } &&
+                plot.strokes.none { it.view == PlotViewSide.Pavilion }
+            ) {
+                val singleBox = 410f
+                val singleOx = (width - singleBox) / 2f
+                val singleOy = 115f
+                val heading = if (plot.template.isSideProfileTemplate) "CLASSIC SIDE PROFILE" else "CLASSIC MULTI-VIEW"
+                appendLine("""  <rect x="${fmt(singleOx)}" y="${fmt(singleOy)}" width="${fmt(singleBox)}" height="${fmt(singleBox)}" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>""")
+                appendLine("""  <text x="${fmt(singleOx + singleBox / 2f)}" y="${fmt(singleOy - 10f)}" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B" font-family="sans-serif">$heading</text>""")
+                appendLine("""  <image href="$embeddedTemplateDataUri" x="${fmt(singleOx + 16f)}" y="${fmt(singleOy + 16f)}" width="${fmt(singleBox - 32f)}" height="${fmt(singleBox - 32f)}" preserveAspectRatio="xMidYMid meet"/>""")
+                appendMarksForSide(this, PlotViewSide.Crown, singleOx, singleOy, singleBox)
             } else {
-                appendBuiltInOutline(this, plot.template.builtInId, crownOx, crownOy, panelSize, false)
-            }
-            appendMarksForSide(this, PlotViewSide.Crown, crownOx, crownOy, panelSize)
+                // Crown Panel
+                appendLine("""  <rect x="${fmt(crownOx)}" y="${fmt(crownOy)}" width="${fmt(panelSize)}" height="${fmt(panelSize)}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>""")
+                appendLine("""  <text x="${fmt(crownOx + panelSize / 2f)}" y="${fmt(crownOy - 10f)}" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B" font-family="sans-serif">CROWN</text>""")
+                if (!embeddedTemplateDataUri.isNullOrBlank() && plot.template.source == PlotTemplateSource.CutLibraryClassic) {
+                    appendLine("""  <image href="$embeddedTemplateDataUri" x="${fmt(crownOx + 14f)}" y="${fmt(crownOy + 14f)}" width="${fmt(panelSize - 28f)}" height="${fmt(panelSize - 28f)}" preserveAspectRatio="xMidYMid meet"/>""")
+                } else if (crownVector != null) {
+                    appendVectorCut(this, crownVector, crownOx, crownOy, panelSize)
+                } else {
+                    appendBuiltInOutline(this, plot.template.builtInId, crownOx, crownOy, panelSize, false)
+                }
+                appendMarksForSide(this, PlotViewSide.Crown, crownOx, crownOy, panelSize)
 
-            // Pavilion Panel
-            appendLine("""  <rect x="${fmt(pavOx)}" y="${fmt(pavOy)}" width="${fmt(panelSize)}" height="${fmt(panelSize)}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>""")
-            appendLine("""  <text x="${fmt(pavOx + panelSize / 2f)}" y="${fmt(pavOy - 10f)}" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B" font-family="sans-serif">PAVILION</text>""")
-            if (pavilionVector != null) {
-                appendVectorCut(this, pavilionVector, pavOx, pavOy, panelSize)
-            } else {
-                appendBuiltInOutline(this, plot.template.builtInId, pavOx, pavOy, panelSize, true)
+                // Pavilion Panel
+                appendLine("""  <rect x="${fmt(pavOx)}" y="${fmt(pavOy)}" width="${fmt(panelSize)}" height="${fmt(panelSize)}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>""")
+                appendLine("""  <text x="${fmt(pavOx + panelSize / 2f)}" y="${fmt(pavOy - 10f)}" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B" font-family="sans-serif">PAVILION</text>""")
+                if (!embeddedTemplateDataUri.isNullOrBlank() && plot.template.source == PlotTemplateSource.CutLibraryClassic) {
+                    appendLine("""  <image href="$embeddedTemplateDataUri" x="${fmt(pavOx + 14f)}" y="${fmt(pavOy + 14f)}" width="${fmt(panelSize - 28f)}" height="${fmt(panelSize - 28f)}" preserveAspectRatio="xMidYMid meet"/>""")
+                } else if (pavilionVector != null) {
+                    appendVectorCut(this, pavilionVector, pavOx, pavOy, panelSize)
+                } else {
+                    appendBuiltInOutline(this, plot.template.builtInId, pavOx, pavOy, panelSize, true)
+                }
+                appendMarksForSide(this, PlotViewSide.Pavilion, pavOx, pavOy, panelSize)
             }
-            appendMarksForSide(this, PlotViewSide.Pavilion, pavOx, pavOy, panelSize)
 
             // Legend & Notes Footer
             val usedSummary = plot.symbols.groupBy { it.symbolId }.entries.take(8).joinToString("   |   ") { (id, list) ->

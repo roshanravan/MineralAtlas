@@ -38,7 +38,7 @@ internal enum class Toolkit(val label: String, val description: String) {
     CriticalAngle("Critical Angle Calculator", "Calculate the angle for a boundary between two media"),
     RingSize("Ring Size Converter", "Look up regional sizes and inside dimensions"),
     ColorReference("Hue, Tone and Saturation", "Compare illustrative color progressions"),
-    CutLibrary("Diamond Shapes & Cuts", "Common diamond shapes, cutting styles, views and table percentages"),
+    CutLibrary("Diamond Shapes & Cuts", "50 Classic pinkish illustrations (49 side profiles) + 2,297 technical drawings, styles & table %"),
     FancyDiamondLab("Fancy Color Diamond Lab", "GIA 27-hue explorer, description builder, types, screening & G&G studies"),
     PearlLab("Pearl Laboratory", "GIA 7 Value Factors, 19-hue color lab, shapes, weight & strand calculators, species & ID"),
     JewelryHistory("Jewelry History Atlas", "42 Western & global periods, timeline, comparison, historical diamond cut evolution & houses"),

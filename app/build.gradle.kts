@@ -14,8 +14,8 @@ android {
         applicationId = "com.roshanravan.mineralatlas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 60
-        versionName = "1.7.1"
+        versionCode = 61
+        versionName = "1.7.2"
         val channel = providers.gradleProperty("editionChannel").orNull?.trim().orEmpty()
             .ifBlank { if (providers.gradleProperty("privateAssets").isPresent) "full" else "standard" }
         buildConfigField("String", "EDITION_CHANNEL", "\"$channel\"")

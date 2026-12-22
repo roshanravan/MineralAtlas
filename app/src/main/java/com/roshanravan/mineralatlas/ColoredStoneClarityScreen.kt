@@ -321,6 +321,21 @@ private fun CuttingQualityTabContent(
                         Text("■ Window $windowingPct%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text("■ Extinction $extinctionPct%", style = MaterialTheme.typography.labelSmall)
                     }
+                    val matchingClassicId = when (previewCut) {
+                        CutShapePreset.OVAL -> "classic_eps_16_oval"
+                        CutShapePreset.ROUND_BRILLIANT -> "classic_eps_01_classic_round"
+                        CutShapePreset.CUSHION -> "classic_eps_19_cushion_old_mine"
+                        CutShapePreset.EMERALD_STEP -> "classic_eps_12_emerald"
+                        CutShapePreset.PEAR -> "classic_eps_04_pear_tear"
+                        else -> "classic_eps_01_classic_round"
+                    }
+                    ClassicDiamondReferenceCard(
+                        cutId = matchingClassicId,
+                        title = "${previewCut.label} — Classic Profile Reference",
+                        caption = "Inspect crown height, girdle, and pavilion depth context for ${previewCut.label.lowercase(Locale.US)} cutting quality evaluation (windowing, extinction, and pavilion bulge).",
+                        showSideProfileByDefault = true,
+                        initiallyExpanded = false,
+                    )
                 }
             }
         }

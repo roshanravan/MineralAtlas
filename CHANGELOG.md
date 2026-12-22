@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.7.2 Classic Diamond Illustrations & Refinements (Official Full Edition) · Build 61
+
+- **Original Classic Pinkish Diamond Illustrations Restored (`tools/science/extract_classic_eps_illustrations.py`, `.local/private-v02/cuts/`):**
+  - Recovered all **50 individual classic pinkish diamond illustrations** from the original Plate I (*Diamond shapes collection - part 1*, 25 shapes) and Plate II (*Diamond shapes collection - part 2*, 25 shapes) EPS vector masters at 450 DPI (`720×720` px WebP + `240×240` px thumbnails), preserving original colors, facet shading, linework, crown, pavilion, and side-profile views — never presenting composite plates as single shapes.
+  - Extracted **49 clean isolated Crown/Girdle/Pavilion side-profile views** (`640×440` px WebP + `240×240` px thumbnails; every shape except `Sphere`) via white-gap segmentation with zero crown bleed and zero clipping.
+  - Preserved all **2,297 existing WMF-derived technical line drawings** untouched in the unified `manifest.json` (`schema = 2`, **`2,347` total verified entries**: `50` Classic + `2,297` Technical).
+- **Diamond Shapes & Cuts Default Collection, Filtering & Sorting (`CutLibrary.kt`):**
+  - Set **`Classic Illustrations` (`50`)** as the **default** collection alongside **`Technical Line Drawings` (`2,297`)** and **`All Illustrations` (`2,347`)**.
+  - Added full view filtering (`Crown`, `Pavilion`, `Side profile`, `Crown & Pavilion`), shape-family filtering, cutting-style filtering, Antique & Historic, Favorites, and full sorting (`Source plate order`, `Name A–Z`, `Name Z–A`, `Shape family`, `Cutting style`, `Table % ↑/↓`).
+  - Added **Complete Multi-View ↔ Side-Profile View** switcher inside the pinch-to-zoom `CutDetailDialog`, displaying exact original names, source plates, cutting styles, and descriptions, with normalized search aliases and direct handoff to Inclusion Plotter (`Use as Plotting Template` and `Plot Side-Profile View Only`).
+- **Unified Inclusion Plotter Classic & Side-Profile Templates (`InclusionPlotterEngine.kt`, `PlotterTemplatePicker.kt`, `InclusionPlotterScreen.kt`, `InclusionPlotterStore.kt`, `InclusionPlotterExporter.kt`):**
+  - Added `PlotTemplateSource.CutLibraryClassic` with **`Classic Illustrations` (`50`)** and **`Classic Side-Profiles` (`49`)** filter tabs in the Template Picker, full-screen Complete ↔ Side-Profile preview toggle, and one-tap canvas view switching while keeping all **`2,270`** preserved WMF technical templates, **`446`** verified pairs, factory defaults, saved plots, and backups 100% backward-compatible.
+  - Updated PNG, printable PDF, and SVG exporters to render classic pinkish multi-view and side-profile templates cleanly with all 26 GIA DDG-11 plotting symbols and 10 vector drawing tools.
+- **Shared Cross-Tool Classic Visual References (`CutLibrary.kt`, `DiamondRecutScreen.kt`, `DiamondGradingScreen.kt`, `ColoredStoneClarityScreen.kt`, `DictionaryScreen.kt`):**
+  - Added zero-duplication collapsible `ClassicDiamondReferenceCard` (explicitly labeled as visual orientation reference only — not a dimensional calculation or grading model) to **Diamond Recut & Yield Planner**, **Diamond Proportions & Cut Geometry**, **Colored Stone Cutting Quality Evaluator** (dynamically synced to selected cut shape), and **Gemological Glossary** (`findClassicCutForGlossaryTerm`).
+- **About & Dynamic Version History Correction (`AboutHubScreens.kt`, `HelpRegistry.kt`, `UniversalSearchEngine.kt`):**
+  - Fixed the outdated About Version History subtitle (`"Verified milestones from v0.1.0 to v1.1.0"`) dynamically using `BuildConfig.VERSION_NAME` / `buildInfo.versionName`, brought the full documented milestone timeline current from `v0.1.0` through `v1.7.2 (Build 61)` (including internal baseline `v1.3.0 Build 56`), refreshed outdated `OpenSource` and `PrivacyOffline` subtitles, and updated `ScientificDatabaseInfo` with live Classic + Side-Profile + Technical cut counts.
+
 ## v1.7.1 Responsive UI & Compatibility Update (Official Full Edition) · Build 60
 
 - **Fancy Color Diamond Laboratory Responsive Fix (`FancyDiamondLabScreen.kt`):**

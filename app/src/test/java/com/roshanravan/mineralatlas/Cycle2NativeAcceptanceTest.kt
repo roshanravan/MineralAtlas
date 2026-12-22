@@ -59,8 +59,9 @@ class Cycle2NativeAcceptanceTest {
             assertNotNull("Missing HelpRegistry entry for $fid", HelpRegistry.forFeatureId(fid))
         }
         assertTrue(HelpCoverageAuditor.audit().isComplete)
-        assertEquals(60, HelpRegistry.latestWhatsNew.versionCode)
-        assertEquals("1.7.1", HelpRegistry.latestWhatsNew.versionName)
+        assertEquals(61, HelpRegistry.latestWhatsNew.versionCode)
+        assertEquals("1.7.2", HelpRegistry.latestWhatsNew.versionName)
+        assertTrue(HelpRegistry.whatsNewReleases.any { it.versionCode == 60 && it.versionName == "1.7.1" })
         assertTrue(HelpRegistry.whatsNewReleases.any { it.versionCode == 59 && it.versionName == "1.7.0" })
         assertTrue(HelpRegistry.whatsNewReleases.any { it.versionCode == 57 && it.versionName == "1.5.0" })
         assertEquals(100, FeatureRegistry.allFeatures.size)
