@@ -54,6 +54,7 @@ google-services.json
 *.webp
 !app/src/main/assets/creator/creator_portrait.webp
 !app/src/main/assets/creator/creator_full.webp
+!docs/illustrated/classic_cuts/*.webp
 *.p12
 *.pfx
 *.pem

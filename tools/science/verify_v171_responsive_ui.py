@@ -221,8 +221,10 @@ def main():
         # Also verify clean in-place replace (-r) preserving app state
         drv.adb("install", "-r", "-g", args.after_apk, timeout=180)
         ver = drv.adb("shell", "dumpsys", "package", PKG)
-        assert "versionName=1.7.1" in ver and "versionCode=60" in ver, "Unexpected version after v1.7.1 install"
-        drv.report["checks"].append("v171_build60_installed_and_inplace_replace_ok")
+        vc_match = re.search(r"versionCode=(\d+)", ver)
+        vn_match = re.search(r"versionName=([^\s]+)", ver)
+        assert vc_match and int(vc_match.group(1)) >= 60 and vn_match, f"Unexpected version after install: {vc_match} {vn_match}"
+        drv.report["checks"].append(f"v{vn_match.group(1)}_build{vc_match.group(1)}_installed_and_inplace_replace_ok")
 
         drv.adb("logcat", "-c", check=False)
         drv.set_display(1080, 2400, 420, font_scale=1.0, dark=False)

@@ -191,6 +191,8 @@ internal object InclusionPlotterStore {
                 customImageFilename = tplObj.optString("customImageFilename").takeIf { it.isNotBlank() && it != "null" },
                 isVerifiedPair = tplObj.optBoolean("isVerifiedPair", false),
                 isCombinedSingleArtwork = tplObj.optBoolean("isCombinedSingleArtwork", false),
+                assetPath = tplObj.optString("assetPath").takeIf { it.isNotBlank() && it != "null" },
+                isSideProfileTemplate = tplObj.optBoolean("isSideProfileTemplate", false),
             )
         }.getOrNull()
     }
@@ -205,6 +207,8 @@ internal object InclusionPlotterStore {
             put("customImageFilename", selection.customImageFilename ?: JSONObject.NULL)
             put("isVerifiedPair", selection.isVerifiedPair)
             put("isCombinedSingleArtwork", selection.isCombinedSingleArtwork)
+            put("assetPath", selection.assetPath ?: JSONObject.NULL)
+            put("isSideProfileTemplate", selection.isSideProfileTemplate)
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_PERSONAL_DEFAULT_PREFIX + mode.key, tpl.toString())
@@ -270,6 +274,8 @@ internal object InclusionPlotterStore {
                 put("customImageFilename", p.template.customImageFilename ?: JSONObject.NULL)
                 put("isVerifiedPair", p.template.isVerifiedPair)
                 put("isCombinedSingleArtwork", p.template.isCombinedSingleArtwork)
+                put("assetPath", p.template.assetPath ?: JSONObject.NULL)
+                put("isSideProfileTemplate", p.template.isSideProfileTemplate)
             }
             val m = p.metadata
             val meta = JSONObject().apply {
@@ -322,6 +328,8 @@ internal object InclusionPlotterStore {
                     customImageFilename = tplObj.optString("customImageFilename").takeIf { it.isNotBlank() && it != "null" },
                     isVerifiedPair = tplObj.optBoolean("isVerifiedPair", false),
                     isCombinedSingleArtwork = tplObj.optBoolean("isCombinedSingleArtwork", false),
+                    assetPath = tplObj.optString("assetPath").takeIf { it.isNotBlank() && it != "null" },
+                    isSideProfileTemplate = tplObj.optBoolean("isSideProfileTemplate", false),
                 )
             } else {
                 PlotTemplateSelection()

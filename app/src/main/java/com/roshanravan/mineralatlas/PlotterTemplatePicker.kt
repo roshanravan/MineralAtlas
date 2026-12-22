@@ -40,6 +40,8 @@ import kotlin.math.sin
  */
 private enum class TemplatePickerFilter(val label: String) {
     AllArchive("All Archive Cuts"),
+    Classic("Classic Illustrations"),
+    ClassicSide("Classic Side-Profiles"),
     Favorites("Favorites"),
     Combined("Combined"),
     Crown("Crown"),
@@ -66,7 +68,7 @@ private enum class TemplateBrowserLayout(val label: String) {
 
 private sealed interface PreviewTemplateTarget {
     data class BuiltIn(val tpl: BuiltInOutlineTemplate) : PreviewTemplateTarget
-    data class Cut(val cut: CutReference) : PreviewTemplateTarget
+    data class Cut(val cut: CutReference, val preferSideProfile: Boolean = false) : PreviewTemplateTarget
     data class PairTarget(val pair: VerifiedCutTemplatePair, val crown: CutReference?, val pav: CutReference?) : PreviewTemplateTarget
 }
 
@@ -81,6 +83,7 @@ internal fun PlotterTemplatePickerDialog(
     onToggleFavorite: (String) -> Unit,
     onSelectBuiltIn: (BuiltInOutlineTemplate) -> Unit,
     onSelectCut: (CutReference) -> Unit,
+    onSelectClassicSideProfile: (CutReference) -> Unit = onSelectCut,
     onSelectPair: (VerifiedCutTemplatePair) -> Unit,
     onImportCustomDiagram: () -> Unit,
     onSelectSavedCustomFile: (String) -> Unit = {},
@@ -196,6 +199,8 @@ internal fun PlotterTemplatePickerDialog(
                 val key = "cut:${cut.id}"
                 val filterMatch = when (activeFilter) {
                     TemplatePickerFilter.AllArchive -> true
+                    TemplatePickerFilter.Classic -> cut.isClassicIllustration
+                    TemplatePickerFilter.ClassicSide -> cut.isClassicIllustration && cut.sideProfileIllustration != null
                     TemplatePickerFilter.Crown -> view == CutView.Crown
                     TemplatePickerFilter.Pavilion -> view == CutView.Pavilion
                     TemplatePickerFilter.Combined -> view == CutView.Combined
@@ -229,10 +234,14 @@ internal fun PlotterTemplatePickerDialog(
             target = target,
             presentation = presentation,
             isDark = isDark,
-            onSelect = {
+            onSelect = { useSide ->
                 when (target) {
                     is PreviewTemplateTarget.BuiltIn -> onSelectBuiltIn(target.tpl)
-                    is PreviewTemplateTarget.Cut -> onSelectCut(target.cut)
+                    is PreviewTemplateTarget.Cut -> if (useSide && target.cut.isClassicIllustration && target.cut.sideProfileIllustration != null) {
+                        onSelectClassicSideProfile(target.cut)
+                    } else {
+                        onSelectCut(target.cut)
+                    }
                     is PreviewTemplateTarget.PairTarget -> onSelectPair(target.pair)
                 }
                 previewTarget = null
@@ -297,16 +306,21 @@ internal fun PlotterTemplatePickerDialog(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     TemplatePickerFilter.entries.forEach { f ->
-                        val enabled = f in setOf(
+                        val enabled = when (f) {
+                            TemplatePickerFilter.Classic -> audit.classicCompatibleCount > 0
+                            TemplatePickerFilter.ClassicSide -> audit.classicSideProfileCount > 0
                             TemplatePickerFilter.Favorites,
                             TemplatePickerFilter.Historic,
                             TemplatePickerFilter.Recent,
                             TemplatePickerFilter.BuiltIn,
-                            TemplatePickerFilter.Custom,
-                        ) || hasArchive
+                            TemplatePickerFilter.Custom -> true
+                            else -> hasArchive
+                        }
                         if (enabled) {
                             val badgeCount = when (f) {
                                 TemplatePickerFilter.AllArchive -> audit.compatibleCount
+                                TemplatePickerFilter.Classic -> audit.classicCompatibleCount
+                                TemplatePickerFilter.ClassicSide -> audit.classicSideProfileCount
                                 TemplatePickerFilter.Favorites -> favoriteKeys.size
                                 TemplatePickerFilter.Combined -> audit.compatibleCombinedCount
                                 TemplatePickerFilter.Crown -> audit.compatibleCrownCount
@@ -587,10 +601,11 @@ internal fun PlotterTemplatePickerDialog(
                             items(rows, key = { "grid_${it.first().id}" }) { rowCuts ->
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     rowCuts.forEach { cut ->
-                                        val ill = cut.illustrations.first()
+                                        val isSideTab = activeFilter == TemplatePickerFilter.ClassicSide && cut.sideProfileIllustration != null
+                                        val ill = if (isSideTab) cut.sideProfileIllustration!! else cut.illustrations.first()
                                         val favKey = "cut:${cut.id}"
                                         OutlinedCard(
-                                            onClick = { onSelectCut(cut) },
+                                            onClick = { if (isSideTab) onSelectClassicSideProfile(cut) else onSelectCut(cut) },
                                             modifier = Modifier.weight(1f),
                                         ) {
                                             Column(
@@ -601,13 +616,13 @@ internal fun PlotterTemplatePickerDialog(
                                                 CutArtworkView(cut, ill, presentation, Modifier.size(84.dp), thumbnail = true)
                                                 Text(cut.displayName, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                                                 Text(
-                                                    "${ill.view.label} · ${cut.family.name}",
+                                                    "${if (isSideTab) "Classic Side Profile" else ill.view.label} · ${cut.family.name}",
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 )
                                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                                     TextButton(
-                                                        onClick = { previewTarget = PreviewTemplateTarget.Cut(cut) },
+                                                        onClick = { previewTarget = PreviewTemplateTarget.Cut(cut, preferSideProfile = isSideTab) },
                                                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
                                                     ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
                                                     IconButton(onClick = { onToggleFavorite(favKey) }, modifier = Modifier.size(28.dp)) {
@@ -627,11 +642,15 @@ internal fun PlotterTemplatePickerDialog(
                             }
                         } else {
                             items(filteredCuts, key = { "cut_${it.id}" }) { cut ->
+                                val isSideTab = activeFilter == TemplatePickerFilter.ClassicSide && cut.sideProfileIllustration != null
                                 val favKey = "cut:${cut.id}"
-                                val ill = cut.illustrations.first()
+                                val ill = if (isSideTab) cut.sideProfileIllustration!! else cut.illustrations.first()
                                 val culet = InclusionPlotterEngine.verifiedCuletSize(cut)
-                                val hasPair = ill.view != CutView.Combined && audit.pairByCutId.containsKey(cut.id)
-                                OutlinedCard(onClick = { onSelectCut(cut) }, modifier = Modifier.fillMaxWidth()) {
+                                val hasPair = ill.view != CutView.Combined && !cut.isClassicIllustration && audit.pairByCutId.containsKey(cut.id)
+                                OutlinedCard(
+                                    onClick = { if (isSideTab) onSelectClassicSideProfile(cut) else onSelectCut(cut) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth().padding(10.dp),
                                         verticalAlignment = Alignment.CenterVertically,
@@ -644,14 +663,19 @@ internal fun PlotterTemplatePickerDialog(
                                             Text(cut.displayName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                                             Text(
                                                 buildList {
-                                                    add(if (ill.view == CutView.Combined) "Combined (1 Artwork)" else ill.view.label)
+                                                    if (cut.isClassicIllustration) {
+                                                        add(if (isSideTab) "Classic Side Profile" else "Classic Multi-View")
+                                                        cut.series?.let { add(it) }
+                                                    } else {
+                                                        add(if (ill.view == CutView.Combined) "Combined (1 Artwork)" else ill.view.label)
+                                                    }
                                                     add(cut.family.name)
                                                     cut.tablePercent?.let { add("Table $it%") }
                                                     if (culet != VerifiedCuletSize.Unknown) add("Culet: ${culet.label}")
                                                     if (hasPair) add("Pairs C+P")
                                                 }.joinToString(" · "),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = if (hasPair) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                color = if (hasPair || cut.isClassicIllustration) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                         }
                                         Column(horizontalAlignment = Alignment.End) {
@@ -663,7 +687,7 @@ internal fun PlotterTemplatePickerDialog(
                                                 )
                                             }
                                             TextButton(
-                                                onClick = { previewTarget = PreviewTemplateTarget.Cut(cut) },
+                                                onClick = { previewTarget = PreviewTemplateTarget.Cut(cut, preferSideProfile = isSideTab) },
                                                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                                             ) { Text("Preview", style = MaterialTheme.typography.labelSmall) }
                                         }
@@ -694,9 +718,12 @@ private fun TemplateFullScreenPreviewDialog(
     target: PreviewTemplateTarget,
     presentation: CutPresentationState,
     isDark: Boolean,
-    onSelect: () -> Unit,
+    onSelect: (useSideProfile: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var previewSideProfile by remember(target) {
+        mutableStateOf(target is PreviewTemplateTarget.Cut && target.preferSideProfile && target.cut.sideProfileIllustration != null)
+    }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -751,22 +778,40 @@ private fun TemplateFullScreenPreviewDialog(
                         }
                     }
                     is PreviewTemplateTarget.Cut -> {
-                        val ill = target.cut.illustrations.first()
+                        val sideIll = target.cut.sideProfileIllustration
+                        val ill = if (previewSideProfile && sideIll != null) sideIll else target.cut.illustrations.first()
                         val culet = InclusionPlotterEngine.verifiedCuletSize(target.cut)
                         Text(target.cut.displayName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         Text(
                             "${ill.view.label} · ${target.cut.family.name}" +
+                                (target.cut.sourcePlate?.let { " · $it" } ?: "") +
                                 (target.cut.tablePercent?.let { " · Table $it%" } ?: "") +
                                 (if (culet != VerifiedCuletSize.Unknown) " · Culet: ${culet.label}" else ""),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
+                        if (target.cut.isClassicIllustration && sideIll != null) {
+                            ResponsiveChipFlow(horizontalSpacing = 6.dp, verticalSpacing = 4.dp) {
+                                FilterChip(
+                                    selected = !previewSideProfile,
+                                    onClick = { previewSideProfile = false },
+                                    label = { NoWrapLabel("Complete Multi-View") },
+                                )
+                                FilterChip(
+                                    selected = previewSideProfile,
+                                    onClick = { previewSideProfile = true },
+                                    label = { NoWrapLabel("Side-Profile View") },
+                                )
+                            }
+                        }
                         CutArtworkView(target.cut, ill, presentation, Modifier.size(260.dp), thumbnail = false)
                     }
                 }
                 ResponsiveActionRow(horizontalSpacing = 8.dp) {
                     TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Cancel") }
-                    Button(onClick = onSelect, modifier = Modifier.heightIn(min = 48.dp)) { NoWrapLabel("Use This Template") }
+                    Button(onClick = { onSelect(previewSideProfile) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        NoWrapLabel(if (previewSideProfile) "Use Side-Profile Template" else "Use This Template")
+                    }
                 }
             }
         }

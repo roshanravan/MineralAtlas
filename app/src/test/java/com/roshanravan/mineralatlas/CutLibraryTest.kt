@@ -56,8 +56,9 @@ class CutLibraryTest {
 
     @Test fun rejectsInvalidSchemaDuplicateIdsAndUnsafeFilenames() {
         assertThrows(IllegalArgumentException::class.java) {
-            validateCutManifest(2, emptyList())
+            validateCutManifest(99, emptyList())
         }
+        assertEquals(3, validateCutManifest(2, sampleEntries).size)
         val duplicate = listOf(sampleEntries[0], sampleEntries[0].copy(name = "Dup"))
         assertThrows(IllegalArgumentException::class.java) { validateCutManifest(1, duplicate) }
 
@@ -475,52 +476,89 @@ class CutLibraryTest {
                 cuttingStyle = item["cuttingStyle"] as? String,
                 classificationStatus = (item["classificationStatus"] as? String) ?: "unresolved",
                 browseCategory = (item["browseCategory"] as? String) ?: "standard",
+                collection = (item["collection"] as? String) ?: "technical",
+                plateOrder = (item["plateOrder"] as? Number)?.toInt(),
+                sourcePlate = item["sourcePlate"] as? String,
+                hasCrownView = (item["hasCrownView"] as? Boolean) ?: false,
+                hasPavilionView = (item["hasPavilionView"] as? Boolean) ?: false,
+                hasSideProfile = (item["hasSideProfile"] as? Boolean) ?: false,
+                description = item["description"] as? String,
             )
         }
         val cuts = validateCutManifest((root["schema"] as Number).toInt(), rawCuts)
-        assertEquals(2297, cuts.size)
-        assertTrue(cuts.none { it.originalFilename.orEmpty().lowercase().contains(".eps") })
-        assertTrue(cuts.all { it.hasVector })
-        assertEquals(27, cuts.count { it.isCommonTier })
-        assertEquals(164, cuts.count { it.browseCategory == "historic" })
+        val classicCuts = cuts.filter { it.isClassicIllustration }
+        val techCuts = cuts.filterNot { it.isClassicIllustration }
 
-        // Exact verified cutting-style counts (never inflated by outline families)
-        assertEquals(9, verifiedStyleVariations(cuts, "Old Mine Cut").size)
-        assertEquals(26, verifiedStyleVariations(cuts, "Old European Cut").size)
-        assertEquals(23, verifiedStyleVariations(cuts, "Transitional Cut").size)
-        assertEquals(6, verifiedStyleVariations(cuts, "Antique Cushion").size)
-        assertEquals(39, verifiedStyleVariations(cuts, "Rose Cut").size)
-        assertEquals(1, verifiedStyleVariations(cuts, "Double Rose Cut").size)
-        assertEquals(6, verifiedStyleVariations(cuts, "Single Cut").size)
-        assertEquals(3, verifiedStyleVariations(cuts, "Swiss Cut").size)
-        assertEquals(6, verifiedStyleVariations(cuts, "Table Cut").size)
-        assertEquals(3, verifiedStyleVariations(cuts, "Mazarin Cut").size)
-        assertEquals(3, verifiedStyleVariations(cuts, "Peruzzi Cut").size)
-        assertEquals(3, verifiedStyleVariations(cuts, "Lisbon Cut").size)
-        assertEquals(3, verifiedStyleVariations(cuts, "Pendeloque Cut").size)
-        assertEquals(103, verifiedStyleVariations(cuts, "Round Brilliant").size)
-        assertEquals(132, verifiedStyleVariations(cuts, "Oval Brilliant").size)
-        assertEquals(73, verifiedStyleVariations(cuts, "Princess Cut (Square)").size)
-        assertEquals(62, verifiedStyleVariations(cuts, "Emerald Cut").size)
+        // v1.7.2: 50 restored Classic Pinkish Illustrations (49 with side-profile views) + 2,297 preserved WMF drawings = 2,347 total
+        assertEquals(2347, cuts.size)
+        assertEquals(50, classicCuts.size)
+        assertEquals(49, classicCuts.count { it.hasSideProfile && it.sideProfileIllustration != null })
+        assertEquals(25, classicCuts.count { it.series == "Plate I" })
+        assertEquals(25, classicCuts.count { it.series == "Plate II" })
+        assertEquals(1..50, classicCuts.mapNotNull { it.plateOrder }.min()..classicCuts.mapNotNull { it.plateOrder }.max())
+        assertTrue(classicCuts.none { it.name.contains("collection", ignoreCase = true) }) // zero composite sheets as shapes
 
-        // Broad outline counts remain distinct from cutting-style variation counts
-        assertEquals(585, outlineFamilyReferences(cuts, Outline.Round).size)
-        assertEquals(212, outlineFamilyReferences(cuts, Outline.Oval).size)
-        assertEquals(257, outlineFamilyReferences(cuts, Outline.Square).size)
-        assertEquals(84, outlineFamilyReferences(cuts, Outline.Octagon).size)
-        assertEquals(79, outlineFamilyReferences(cuts, Outline.Cushion).size)
+        // Glossary mapping & classic sorting verification
+        assertEquals("classic_eps_01_classic_round", findClassicCutForGlossaryTerm("Round Brilliant", cuts)?.id)
+        assertEquals("classic_eps_06_asscher", findClassicCutForGlossaryTerm("Asscher", cuts)?.id)
+        assertEquals("classic_eps_28_briolette", findClassicCutForGlossaryTerm("Briolette", cuts)?.id)
+        assertEquals("classic_eps_19_cushion_old_mine", findClassicCutForGlossaryTerm("Old Mine Cut", cuts)?.id)
+        assertEquals("classic_eps_11_trillion", findClassicCutForGlossaryTerm("Trillion", cuts)?.id)
+        assertEquals("classic_eps_03_trilliant", findClassicCutForGlossaryTerm("Trilliant", cuts)?.id)
+        assertEquals("classic_eps_12_emerald", findClassicCutForGlossaryTerm("Emerald Cut", cuts)?.id)
+        assertEquals(classicCuts.first().id, sortCutReferences(classicCuts.reversed(), CutSortOrder.PlateOrder).first().id)
 
-        // End-to-end historical search & alias verification against real 2,297 manifest
-        assertEquals(9, matchingCutReferences(cuts, "Old Mine").size)
-        assertEquals(9, matchingCutReferences(cuts, "OMC").size)
-        assertEquals(26, matchingCutReferences(cuts, "Old European").size)
-        assertEquals(26, matchingCutReferences(cuts, "OEC").size)
-        assertEquals(23, matchingCutReferences(cuts, "Transitional").size)
-        assertEquals(40, matchingCutReferences(cuts, "Rose Cut").size)
-        assertEquals(6, matchingCutReferences(cuts, "Single Cut").size)
-        assertEquals(3, matchingCutReferences(cuts, "Swiss Cut").size)
-        assertEquals(6, matchingCutReferences(cuts, "Table Cut").size)
-        assertEquals(6, matchingCutReferences(cuts, "Antique Cushion").size)
+        // All 2,297 original WMF technical line drawings remain 100% preserved
+        assertEquals(2297, techCuts.size)
+        assertTrue(techCuts.none { it.originalFilename.orEmpty().lowercase().contains(".eps") })
+        assertTrue(techCuts.all { it.hasVector })
+        assertEquals(27, techCuts.count { it.isCommonTier })
+        assertEquals(164, techCuts.count { it.browseCategory == "historic" })
+
+        // Exact verified technical cutting-style counts remain preserved intact
+        assertEquals(9, verifiedStyleVariations(techCuts, "Old Mine Cut").size)
+        assertEquals(26, verifiedStyleVariations(techCuts, "Old European Cut").size)
+        assertEquals(23, verifiedStyleVariations(techCuts, "Transitional Cut").size)
+        assertEquals(6, verifiedStyleVariations(techCuts, "Antique Cushion").size)
+        assertEquals(39, verifiedStyleVariations(techCuts, "Rose Cut").size)
+        assertEquals(1, verifiedStyleVariations(techCuts, "Double Rose Cut").size)
+        assertEquals(6, verifiedStyleVariations(techCuts, "Single Cut").size)
+        assertEquals(3, verifiedStyleVariations(techCuts, "Swiss Cut").size)
+        assertEquals(6, verifiedStyleVariations(techCuts, "Table Cut").size)
+        assertEquals(3, verifiedStyleVariations(techCuts, "Mazarin Cut").size)
+        assertEquals(3, verifiedStyleVariations(techCuts, "Peruzzi Cut").size)
+        assertEquals(3, verifiedStyleVariations(techCuts, "Lisbon Cut").size)
+        assertEquals(3, verifiedStyleVariations(techCuts, "Pendeloque Cut").size)
+        assertEquals(103, verifiedStyleVariations(techCuts, "Round Brilliant").size)
+        assertEquals(132, verifiedStyleVariations(techCuts, "Oval Brilliant").size)
+        assertEquals(73, verifiedStyleVariations(techCuts, "Princess Cut (Square)").size)
+        assertEquals(62, verifiedStyleVariations(techCuts, "Emerald Cut").size)
+
+        // Broad outline counts remain preserved on technical drawings
+        assertEquals(585, outlineFamilyReferences(techCuts, Outline.Round).size)
+        assertEquals(212, outlineFamilyReferences(techCuts, Outline.Oval).size)
+        assertEquals(257, outlineFamilyReferences(techCuts, Outline.Square).size)
+        assertEquals(84, outlineFamilyReferences(techCuts, Outline.Octagon).size)
+        assertEquals(79, outlineFamilyReferences(techCuts, Outline.Cushion).size)
+
+        // End-to-end historical search & alias verification (exact WMF counts + restored classic matches)
+        assertEquals(9, matchingCutReferences(techCuts, "Old Mine").size)
+        assertEquals(9, matchingCutReferences(techCuts, "OMC").size)
+        assertEquals(26, matchingCutReferences(techCuts, "Old European").size)
+        assertEquals(26, matchingCutReferences(techCuts, "OEC").size)
+        assertEquals(23, matchingCutReferences(techCuts, "Transitional").size)
+        assertEquals(40, matchingCutReferences(techCuts, "Rose Cut").size)
+        assertEquals(6, matchingCutReferences(techCuts, "Single Cut").size)
+        assertEquals(3, matchingCutReferences(techCuts, "Swiss Cut").size)
+        assertEquals(6, matchingCutReferences(techCuts, "Table Cut").size)
+        assertEquals(6, matchingCutReferences(techCuts, "Antique Cushion").size)
+
+        // Unified 2,347 manifest search returns BOTH restored classic illustrations and technical WMF cuts
+        listOf("Old Mine", "Single Cut", "Swiss Cut", "Table Cut", "Rose Cut").forEach { term ->
+            val hits = matchingCutReferences(cuts, term)
+            assertTrue("Expected classic illustration match for $term", hits.any { it.isClassicIllustration })
+            assertTrue("Expected technical WMF match for $term", hits.any { !it.isClassicIllustration })
+        }
 
         val oldSearch = matchingCutReferences(cuts, "old")
         val oldStyles = oldSearch.mapNotNull { it.cuttingStyle }.toSet()

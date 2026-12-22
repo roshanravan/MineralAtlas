@@ -278,4 +278,70 @@ class InclusionPlotterEngineTest {
         val coloredPlot = UniversalSearchEngine.searchFeatures("plot emerald inclusions", isPrivateEdition = false)
         assertEquals("lab.inclusion_plotter", coloredPlot.first().feature.id)
     }
+
+    @Test
+    fun classicIllustrationsAndSideProfilesWorkAsOptionalPlotTemplatesWithSvgSupport() {
+        val classicRound = CutReference(
+            id = "classic_eps_01_classic_round",
+            name = "Classic round",
+            displayName = "Classic round",
+            family = Outline.Round,
+            group = "Classic Illustrations",
+            style = CutStyle.Brilliant,
+            aliases = listOf("Round Brilliant", "Classic round"),
+            illustrations = listOf(
+                CutIllustration(
+                    view = CutView.Combined,
+                    variant = "Complete Classic Multi-View",
+                    source = "Classic Diamond Shapes Archive (Plate I)",
+                    assetPath = "cuts/classic_eps_01_classic_round.webp",
+                    thumbnail = "cuts/thumb_classic_eps_01_classic_round.webp",
+                ),
+                CutIllustration(
+                    view = CutView.Side,
+                    variant = "Side-Profile View",
+                    source = "Classic Diamond Shapes Archive (Plate I)",
+                    assetPath = "cuts/classic_eps_01_classic_round_side.webp",
+                    thumbnail = "cuts/thumb_classic_eps_01_classic_round_side.webp",
+                ),
+            ),
+            hasVector = false,
+            collection = "classic",
+            plateOrder = 1,
+            sourcePlate = "Plate I — Diamond shapes collection - part 1",
+            hasCrownView = true,
+            hasPavilionView = true,
+            hasSideProfile = true,
+        )
+
+        val compat = InclusionPlotterEngine.evaluateCutCompatibility(classicRound)
+        assertTrue(compat.compatible)
+
+        val audit = InclusionPlotterEngine.auditCutLibraryForPlotting(listOf(classicRound))
+        assertEquals(1, audit.classicCompatibleCount)
+        assertEquals(1, audit.classicSideProfileCount)
+        assertEquals(1, audit.compatibleCount)
+
+        val multiSel = InclusionPlotterEngine.templateSelectionFromCut(classicRound, audit)
+        assertEquals(PlotTemplateSource.CutLibraryClassic, multiSel.source)
+        assertEquals("cuts/classic_eps_01_classic_round.webp", multiSel.assetPath)
+        assertFalse(multiSel.isSideProfileTemplate)
+
+        val sideSel = InclusionPlotterEngine.templateSelectionFromClassicCut(classicRound, useSideProfile = true)
+        assertEquals(PlotTemplateSource.CutLibraryClassic, sideSel.source)
+        assertEquals("cuts/classic_eps_01_classic_round_side.webp", sideSel.assetPath)
+        assertTrue(sideSel.isSideProfileTemplate)
+
+        val plot = UnifiedInclusionPlot(
+            id = "classic_side_plot_1",
+            mode = PlotterMode.Diamond,
+            template = sideSel,
+            metadata = PlotExaminationMetadata(stoneTitle = "Girdle Feather Check"),
+            symbols = listOf(UnifiedPlottedSymbol("s1", "sym_feather", PlotViewSide.Crown, 0.5f, 0.5f)),
+            strokes = emptyList(),
+        )
+        val svg = InclusionPlotterEngine.exportPlotToSvg(plot, embeddedTemplateDataUri = "data:image/png;base64,AAAA")
+        assertTrue(svg.contains("CLASSIC SIDE PROFILE"))
+        assertTrue(svg.contains("data:image/png;base64,AAAA"))
+    }
 }

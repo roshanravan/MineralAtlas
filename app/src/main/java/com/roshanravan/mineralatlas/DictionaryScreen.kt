@@ -188,7 +188,23 @@ private fun DictionaryDefinition(entry: DictionaryEntry, repository: ScienceRepo
             }
         }
         for (profile in entry.profiles) MineralReferenceLink(repository, profile, onProfile)
-        if (entry.category == DictionaryCategory.Cutting) CutReferenceLink(entry.title)
+        if (entry.category == DictionaryCategory.Cutting) {
+            val matchedClassicCut by produceState<CutReference?>(null, context, entry.title) {
+                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    findClassicCutForGlossaryTerm(entry.title, loadCutManifest(context))
+                }
+            }
+            matchedClassicCut?.let { classicCut ->
+                ClassicDiamondReferenceCard(
+                    cutId = classicCut.id,
+                    title = "${classicCut.displayName} — Classic Illustration",
+                    caption = classicCut.description ?: "Restored classic pinkish diamond cut illustration for ${entry.title}.",
+                    showSideProfileByDefault = false,
+                    initiallyExpanded = false,
+                )
+            }
+            CutReferenceLink(entry.title)
+        }
         if ((entry.related + entry.aliases + entry.abbreviations).isNotEmpty()) ExpandableSection("Related terminology") {
             if (entry.aliases.isNotEmpty()) Text("Alternative names · ${entry.aliases.joinToString()}")
             if (entry.abbreviations.isNotEmpty()) Text("Abbreviations · ${entry.abbreviations.joinToString()}")

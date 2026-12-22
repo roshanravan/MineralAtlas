@@ -224,6 +224,16 @@ internal fun DiamondGradingScreen(
                         }
                     }
                     item {
+                        ClassicDiamondReferenceCard(
+                            cutId = "classic_eps_01_classic_round",
+                            title = "Classic Round Side-Profile Illustration",
+                            caption = "Compare the live trigonometric proportion cross-section against the restored classic pinkish Round Brilliant side-profile and multi-view illustration.",
+                            showSideProfileByDefault = true,
+                            initiallyExpanded = false,
+                            onOpenInCutLibrary = onOpenCutLibrary,
+                        )
+                    }
+                    item {
                         ElevatedCard(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),

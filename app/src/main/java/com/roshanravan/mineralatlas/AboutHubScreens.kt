@@ -65,15 +65,15 @@ internal enum class AboutSection(val title: String, val subtitle: String) {
     SoftwareProjects("Software & Technology Projects", "MineralAtlas, Pocket Minerals & public repositories"),
     ProjectHistory("Project History", "2009 Pocket Minerals · 2026 MineralAtlas · Future"),
     MissionPhilosophy("Mission & Philosophy", "Independent scientific rigor & practical accessibility"),
-    ContactSupport("Contact & Support", "Closed Beta feedback, bug report template & inquiries"),
+    ContactSupport("Contact & Support", "Feedback, bug report template, Telegram & developer inquiries"),
     BetaFeedback("Beta Testing & Feedback", "Structured bug, scientific accuracy, UX & feature reports"),
     ScientificCorrections("Scientific Corrections & Contributions", "How to report data or scientific refinements"),
-    OpenSource("Open-Source Project", "Apache 2.0 software & future public release plan"),
+    OpenSource("Open-Source Project", "Apache 2.0 public release, source code & attribution"),
     ScientificAcknowledgments("Scientific Acknowledgments", "Distinction of software, publications & references"),
     ScientificDatabaseInfo("Scientific Database Information", "Offline catalog coverage, diagnostic datasets & edition summary"),
     LicensesCopyright("Licenses & Copyright", "Software copyright, third-party notices & licenses"),
-    PrivacyOffline("Privacy & Offline Architecture", "Zero network permission, local-only data & no telemetry"),
-    VersionHistory("Version History", "Verified milestones from v0.1.0 to v1.1.0"),
+    PrivacyOffline("Privacy & Offline Architecture", "Offline-first core, opt-in network features & zero telemetry"),
+    VersionHistory("Version History", "Verified milestones from v0.1.0 to v${BuildConfig.VERSION_NAME}"),
 }
 
 @Composable
@@ -609,10 +609,15 @@ internal fun AboutHub(
             Text("Documentation, Databases & Legal", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         }
         items(AboutSection.entries, key = { it.name }) { section ->
+            val dynamicSubtitle = if (section == AboutSection.VersionHistory) {
+                "Verified milestones from v0.1.0 to v${buildInfo.versionName}"
+            } else {
+                section.subtitle
+            }
             OutlinedCard(onClick = { onSection(section) }, modifier = Modifier.fillMaxWidth()) {
                 ListItem(
                     headlineContent = { Text(section.title, style = MaterialTheme.typography.titleSmall) },
-                    supportingContent = { Text(section.subtitle, style = MaterialTheme.typography.bodySmall) },
+                    supportingContent = { Text(dynamicSubtitle, style = MaterialTheme.typography.bodySmall) },
                     trailingContent = {
                         Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1031,12 +1036,17 @@ internal fun AboutDetailScreen(
                             Text("Gem Property Atlas: ${atlasData.materials.size} material rows", style = MaterialTheme.typography.bodySmall)
                         }
                         if (cuts.isNotEmpty()) {
+                            val classicCount = cuts.count { it.isClassicIllustration }
+                            val sideProfileCount = cuts.count { it.isClassicIllustration && it.hasSideProfile }
+                            val technicalCount = cuts.size - classicCount
                             val historicCount = cuts.count { it.isHistoricCategory }
                             val tableCount = cuts.count { it.tablePercent != null }
-                            Text(
-                                "Diamond Shapes & Cuts: ${cuts.size} verified individual drawings · $historicCount Antique & Historic · $tableCount with verified table %",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+                            val summary = if (classicCount > 0) {
+                                "Diamond Shapes & Cuts: ${cuts.size} verified drawings ($classicCount Classic Illustrations · $sideProfileCount Side Profiles · $technicalCount Technical Line Drawings · $historicCount Antique & Historic · $tableCount with verified table %)"
+                            } else {
+                                "Diamond Shapes & Cuts: ${cuts.size} verified individual drawings · $historicCount Antique & Historic · $tableCount with verified table %"
+                            }
+                            Text(summary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -1112,9 +1122,11 @@ internal fun AboutDetailScreen(
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v1.7.2 (Build 61)" to "Classic Diamond Illustrations & Refinements (Official Single-Edition Full Release): restores all 50 individual classic pinkish diamond illustrations from original Plate I & Plate II EPS vector masters (with 49 clean isolated Crown/Girdle/Pavilion side-profile views, zero composite sheets) while preserving all 2,297 WMF-derived technical line drawings (2,347 total entries); sets Classic Illustrations as the default collection in Diamond Shapes & Cuts alongside Technical Line Drawings and All Illustrations with full view/shape/style filtering, plate-order and alphabetical/family/style sorting, and zoomable Complete Multi-View ↔ Side-Profile switching; integrates classic multi-view and side-profile templates directly into the Unified Inclusion Plotter (preserving all 2,270 technical templates, 446 verified pairs, and saved-plot compatibility with PNG/SVG/PDF export); embeds shared zero-duplication classic profile references across Diamond Recut & Yield Planner, Diamond Proportions, Colored Stone Cutting Quality Evaluator, and the Gemological Glossary; and updates the About Version History dynamically to cover v0.1.0 through v1.7.2.",
                 "v1.7.1 (Build 60)" to "Responsive UI & Compatibility Update (Official Single-Edition Full Release): fixes the physical-device horizontal compression defect in Fancy Color Diamond Laboratory where 'Illustrative only' wrapped vertically beside 'GIA 27-Hue Circle & Special Categories', introduces the measurement-driven AdaptiveLabelValueRow primitive in ResponsiveLayout.kt, and resolves 20+ confirmed unweighted header, chip, and label/value wrapping hazards across FancyDiamondLab, OpticsLab, PearlLab, ExaminationWorkbench, ColoredStoneValuationPanel, PreciousMetalPriceRef, BirthstonesTraditions, DiamondPriceCalculator, TestingAssistant, and AboutHubScreens across 320–840+ dp widths, portrait/landscape, light/dark themes, and 85%–150% accessibility font scales. Preserves all v1.7.0 GemColor engines, SQLite v3 databases, user data, permissions, and permanent RSA-4096 signing compatibility.",
                 "v1.7.0 (Build 59)" to "Consolidated GemColor Science, Watertight 7-Cut Procedural Facet Optics & Private Colored-Stone Valuation (Official Single-Edition Full Release): introduces the zero-dependency pure-Kotlin GemColorEngine (CIE 15:2018 XYZ/CIELAB/CIEDE2000, Bradford CAT, W3C OKLab/OKLCH, Display P3 gamut mapping, ASTM D1535-08 N1–N9 neutral grays, Planckian Illuminant A, 8-rule UV-Vis-NIR spectral validation, 157 ISO 4217 currencies, deterministic Gregorian leap-year validation); watertight 7-cut 303-facet ProceduralGemFacetCanvas integrated across ColorLab (31 GIA-aligned hues, Tone 0–10, Saturation 1–6 warm/cool, pairwise ΔE00 pinned swatches, expandable Cut-Optics Simulator), CutLibrary, ColoredStoneClarityScreen, ExaminationWorkbench, OriginsPhenomena, and AdvancedSpectroscopy; FancyDiamondLab D65 CIELAB/OKLCH & Compare ΔE00/ΔL*/ΔC*/Δh° telemetry; ASTM D1535 N1–N9 OpalLab neutral scale & Munsell N6 surrounds across ColorLab, FancyDiamondLab, OpalLab, and PearlLab; strictly additive SQLite schema_v3_upgrade.sql (47 -> 51 tables, 71 -> 75 triggers, optional Track 11 lab_report_id link, C04/C06 scalar export allowlist & AES-256-GCM v3 encrypted backup/restore); embedded Dual-Illuminant Color-Change (D65/D55 -> A) and Polarized Malus Pleochroism simulators; and Dealer Workbench user-private Colored-Stone Valuation Ledger (zero commercial prices bundled; WP-08 PhotoColorAnalyzer, VAL-01 RIT Munsell, and VAL-02 CIE CC BY-SA 4.0 remain disabled pending clearance).",
                 "v1.5.0 (Build 57)" to "Unified Professional Gemology & Jewelry Trade Suite (Official Single-Edition Full Release): combines all 7 Production020 tracks (Shared Jewelry Record transactional SQLite store, Opal Laboratory, Advanced 7-Modality Spectroscopy, FTC 16 CFR Part 23 Trade Disclosure Checker, Professional Appraisal Companion, Dealer Inventory/Memo/Consignment Workbench, and Jewelry Taxonomy) with all 4 hardened Cycle II trade & lab companions (Trade Credit & Counterparty Risk, Brokerage & Trade Contract, AML/KYC Organizational Companion, and Multi-Lab Report Comparator) on an additive SQLite v2 schema (47 tables, 71 triggers).",
+                "v1.3.0 (Build 56 — Internal Baseline)" to "Production020 Engineering Baseline (unpublished internal milestone folded into v1.5.0): implemented the 7 Production020 professional tracks (Shared Jewelry Record SQLite foundation, Opal Laboratory, Advanced Spectroscopy, Trade Disclosure Checker, Professional Appraisal Companion, Dealer Inventory/Memo/Consignment Workbench, and Jewelry Taxonomy) and verified all QA017C acceptance gates before unifying with Cycle II in v1.5.0.",
                 "v1.2.1 (Build 55)" to "Mineralogy Navigation, Responsive Layout Correction, Dynamic Featured Specimens & Bidirectional Gemstone–Mineral Integration: fixed AdaptiveHeaderActionRow + ResponsiveChipFlow root-cause width starvation eliminating vertical character wrapping and List/Grid overlap in Mineralogy; renamed Explore to Mineralogy (Mineral Encyclopedia); reorganized bottom navigation to 5 evenly distributed workspaces (Discover, Identify, Gemology, Jewelry, Tools) with pinnable Mineralogy access from Discover, Global Search, Gemology, and related Gemstone Profiles; removed Mineral of the Day and upgraded Discover Featured Specimens to randomly select verified-photo minerals from the entire database per cold launch (minimizing consecutive-launch repeats while remaining stable throughout each session); added scientifically verified bidirectional linking across all 91 Gemstone Profiles and 4,144 Mineral Encyclopedia records (81 verified mineral/variety/mineraloid/series/aggregate links + 10 organic/natural-glass/synthetic profiles kept link-free); and upgraded Unified Global Search with Gemstone Profiles, Mineralogy, Dictionary, and Tools & References categories.",
                 "v1.2.0 (Build 54)" to "Diamond Recut & Yield Planner + Inclusion Plotter Scientific Correction & Professional Editing Upgrade (Official Single-Edition Full Release): introduces the scientifically qualified Round Brilliant Diamond Recut & Yield Planner (6 modules: Geometry & Model-Consistency Check, Idealized 2D Meridional Containment & 57-Facet 3D Polyhedral Verification, Modeled Weight/Yield with independent Measurement Sensitivity Range and zero silent clamping, Commercial Weight Threshold Preservation, Synchronized Exact BigDecimal Financial Recut Analysis integrated with Diamond Price Calculator, and Non-Numerical Qualitative Examination Checklist with printable PDF/text export and explicit empirical-limitation disclosures); and overhauls the Unified Inclusion Plotter with all 26 GIA DDG-11 p. 20 standard plotting representations from the centralized InclusionPlotSymbolLibrary (exact Red #CD0D40, Green #00A786, Black #1A1A1A, and custom Blue #1565C0), 5 GIA Non-Plotted Characteristics comments, 10 editable vector drawing tools (Freehand, Line, Dashed Line, Curve, Circle, Polygon, Parallel Lines, Hatched Area, Dot, Text), uniform + optional independent X/Y resizing, rotation, duplication, Z-order, multi-select multicolored Grouping/Ungrouping, searchable vector-preview Symbol Picker, Reference Legend, and unified SVG/PNG/PDF export.",
                 "v1.1.0 (Build 53)" to "Professional Diamond Pricing Workbench (Official Single-Edition Full Release): Traditional List 5 default pricing for all diamonds >= 6.00 ct (with actual weight total valuation and no artificial upper weight cap), optional 'Enable 10-Carat Price List' toggle (OFF by default, automatic fallback to List 5 when unavailable), blank initial carat weight on new sessions, horizontally scrollable snapping Discount/Premium Carousel Picker (1% & 0.5% precision, red/green/RAP color coding, optional haptic feedback, customizable Quick Presets, plus optional Horizontal Slider), customizable Quick Markup controls distinguishing Markup % from Margin %, collapsible Purchase Cost / Selling Price / Expenses / Gross & Net Profit calculator, SQLite v2 historical price list retention & date-to-date benchmark comparisons, Price List Management (List 5/List 10 inspection & user-owned SAF CSV export), enhanced Price Matrix & Memory (Restore Original vs. Recalculate Latest + notes/duplicate), and optional secondary currency conversion (USD always primary).",

@@ -1,10 +1,10 @@
 # MineralAtlas — Feature Catalog
 
-**Current Release:** MineralAtlas **v1.7.1 (Build 60 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.1 Release Notes](RELEASE_1.7.1.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
+**Current Release:** MineralAtlas **v1.7.2 (Build 61 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.2 Release Notes](RELEASE_1.7.2.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
 
-[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.1 Release Notes](RELEASE_1.7.1.md)
+[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.2 Release Notes](RELEASE_1.7.2.md)
 
-This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.1 Responsive UI & Compatibility** refinements, **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
+This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.2 Classic Diamond Illustrations & Refinements** (`50` restored classic pinkish diamond cuts with `49` isolated side-profile views + `2,297` technical WMF line drawings = `2,347` total entries), **v1.7.1 Responsive UI & Compatibility** refinements, **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
 
 ## Mineralogy and identification
 

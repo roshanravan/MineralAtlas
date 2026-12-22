@@ -376,6 +376,16 @@ internal fun DiamondRecutPlannerScreen(
 
         // 1. Original Diamond
         item {
+            ClassicDiamondReferenceCard(
+                cutId = "classic_eps_01_classic_round",
+                title = "Classic Round Profile Reference",
+                caption = "Restored classic pinkish Round Brilliant crown, girdle, pavilion, and side-profile illustration for visual orientation alongside the analytical 2D meridional recut geometry.",
+                showSideProfileByDefault = true,
+                initiallyExpanded = false,
+            )
+        }
+
+        item {
             CollapsibleRecutSection(
                 title = "1. Original Diamond",
                 badge = geomAnalysis.classification.label,

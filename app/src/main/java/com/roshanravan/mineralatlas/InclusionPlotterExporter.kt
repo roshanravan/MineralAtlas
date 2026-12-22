@@ -42,8 +42,16 @@ internal object InclusionPlotterExporter {
         plot: UnifiedInclusionPlot,
         crownVector: CutVectorDrawing?,
         pavilionVector: CutVectorDrawing?,
+        rasterTemplateBitmap: Bitmap? = null,
     ): File {
-        val svg = InclusionPlotterEngine.exportPlotToSvg(plot, crownVector, pavilionVector)
+        val embeddedUri = if (plot.template.source == PlotTemplateSource.CutLibraryClassic && rasterTemplateBitmap != null) {
+            runCatching {
+                val baos = java.io.ByteArrayOutputStream()
+                rasterTemplateBitmap.compress(Bitmap.CompressFormat.PNG, 92, baos)
+                "data:image/png;base64," + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP)
+            }.getOrNull()
+        } else null
+        val svg = InclusionPlotterEngine.exportPlotToSvg(plot, crownVector, pavilionVector, embeddedUri)
         val file = File(exportDir(context), "${safeFileBase(plot)}_${System.currentTimeMillis()}.svg")
         file.writeText(svg, Charsets.UTF_8)
         return file
@@ -178,21 +186,40 @@ internal object InclusionPlotterExporter {
             strokeWidth = 2.2f
         }
 
-        // Crown panel
-        val crownRect = RectF(crownLeft, panelTop, crownLeft + panelSize, panelTop + panelSize)
-        canvas.drawRoundRect(crownRect, 16f, 16f, cardBg)
-        canvas.drawRoundRect(crownRect, 16f, 16f, cardBorder)
-        canvas.drawText("CROWN", crownRect.centerX(), panelTop - 16f, labelPaint)
-        drawTemplateLayer(canvas, crownRect, plot.template, crownVector, customBitmap, isPavilion = false)
-        drawPlotMarks(canvas, crownRect, plot, PlotViewSide.Crown)
+        val isSingleClassicExport = plot.template.source == PlotTemplateSource.CutLibraryClassic &&
+            customBitmap != null &&
+            plot.symbols.none { it.view == PlotViewSide.Pavilion } &&
+            plot.strokes.none { it.view == PlotViewSide.Pavilion }
 
-        // Pavilion panel
-        val pavRect = RectF(pavLeft, panelTop, pavLeft + panelSize, panelTop + panelSize)
-        canvas.drawRoundRect(pavRect, 16f, 16f, cardBg)
-        canvas.drawRoundRect(pavRect, 16f, 16f, cardBorder)
-        canvas.drawText("PAVILION", pavRect.centerX(), panelTop - 16f, labelPaint)
-        drawTemplateLayer(canvas, pavRect, plot.template, pavilionVector, customBitmap, isPavilion = true)
-        drawPlotMarks(canvas, pavRect, plot, PlotViewSide.Pavilion)
+        if (isSingleClassicExport) {
+            val singleRect = RectF((width - panelSize) / 2f, panelTop, (width + panelSize) / 2f, panelTop + panelSize)
+            val whiteCardBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.WHITE
+                style = Paint.Style.FILL
+            }
+            canvas.drawRoundRect(singleRect, 16f, 16f, whiteCardBg)
+            canvas.drawRoundRect(singleRect, 16f, 16f, cardBorder)
+            val labelText = if (plot.template.isSideProfileTemplate) "CLASSIC SIDE PROFILE" else "CLASSIC MULTI-VIEW"
+            canvas.drawText(labelText, singleRect.centerX(), panelTop - 16f, labelPaint)
+            drawTemplateLayer(canvas, singleRect, plot.template, crownVector, customBitmap, isPavilion = false)
+            drawPlotMarks(canvas, singleRect, plot, PlotViewSide.Crown)
+        } else {
+            // Crown panel
+            val crownRect = RectF(crownLeft, panelTop, crownLeft + panelSize, panelTop + panelSize)
+            canvas.drawRoundRect(crownRect, 16f, 16f, cardBg)
+            canvas.drawRoundRect(crownRect, 16f, 16f, cardBorder)
+            canvas.drawText("CROWN", crownRect.centerX(), panelTop - 16f, labelPaint)
+            drawTemplateLayer(canvas, crownRect, plot.template, crownVector, customBitmap, isPavilion = false)
+            drawPlotMarks(canvas, crownRect, plot, PlotViewSide.Crown)
+
+            // Pavilion panel
+            val pavRect = RectF(pavLeft, panelTop, pavLeft + panelSize, panelTop + panelSize)
+            canvas.drawRoundRect(pavRect, 16f, 16f, cardBg)
+            canvas.drawRoundRect(pavRect, 16f, 16f, cardBorder)
+            canvas.drawText("PAVILION", pavRect.centerX(), panelTop - 16f, labelPaint)
+            drawTemplateLayer(canvas, pavRect, plot.template, pavilionVector, customBitmap, isPavilion = true)
+            drawPlotMarks(canvas, pavRect, plot, PlotViewSide.Pavilion)
+        }
 
         // Footer metadata & legend
         var y = panelTop + panelSize + 48f
@@ -242,7 +269,7 @@ internal object InclusionPlotterExporter {
         customBitmap: Bitmap?,
         isPavilion: Boolean,
     ) {
-        if (template.source == PlotTemplateSource.UserCustomImage && customBitmap != null) {
+        if ((template.source == PlotTemplateSource.UserCustomImage || template.source == PlotTemplateSource.CutLibraryClassic) && customBitmap != null) {
             val pad = 18f
             val innerW = rect.width() - pad * 2f
             val innerH = rect.height() - pad * 2f
