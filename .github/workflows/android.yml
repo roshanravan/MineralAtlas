@@ -43,18 +43,23 @@ jobs:
           install_package build-tools_r35_linux.zip 2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc build-tools/35.0.0
           printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
       - name: Build, test and lint
-        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug
-      - name: Verify standard APK
         run: |
-          apk=app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$apk" AndroidManifest.xml > "$RUNNER_TEMP/manifest.txt"
-          grep -q 'android:icon' "$RUNNER_TEMP/manifest.txt"
-          grep -q 'android:roundIcon' "$RUNNER_TEMP/manifest.txt"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/permissions.txt"
-          python - <<'PY'
-          import re
+          ./gradlew --no-daemon --max-workers=2 assembleGithubDebug testGithubDebugUnitTest lintGithubDebug
+          ./gradlew --no-daemon --max-workers=2 assemblePlayDebug testPlayDebugUnitTest
+      - name: Verify standard APKs (github and play flavors)
+        run: |
+          for apk in app/build/outputs/apk/github/debug/app-github-debug.apk app/build/outputs/apk/play/debug/app-play-debug.apk; do
+            echo "=== Verifying $apk ==="
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$apk" AndroidManifest.xml > "$RUNNER_TEMP/manifest.txt"
+            grep -q 'android:icon' "$RUNNER_TEMP/manifest.txt"
+            grep -q 'android:roundIcon' "$RUNNER_TEMP/manifest.txt"
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/permissions.txt"
+            python - "$apk" <<'PY'
+          import re, sys
           from pathlib import Path
+          from zipfile import ZipFile
+          apk_path = sys.argv[1]
           perms = set(re.findall(r"uses-permission: name='([^']+)'", Path(r"${{ runner.temp }}/permissions.txt").read_text(encoding="utf-8")))
           allowed = {
               "android.permission.INTERNET",
@@ -62,13 +67,10 @@ jobs:
               "com.roshanravan.mineralatlas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
           }
           unexpected = perms - allowed
-          assert not unexpected, f"Unexpected APK permissions: {unexpected}"
+          assert not unexpected, f"Unexpected APK permissions in {apk_path}: {unexpected}"
           manifest_txt = Path(r"${{ runner.temp }}/manifest.txt").read_text(encoding="utf-8")
           assert any("usesCleartextTraffic" in ln and "0x0" in ln for ln in manifest_txt.splitlines()), "usesCleartextTraffic=false required"
-          PY
-          python - <<'PY'
-          from zipfile import ZipFile
-          with ZipFile("app/build/outputs/apk/debug/app-debug.apk") as apk:
+          with ZipFile(apk_path) as apk:
               private_names = ("assets/science.sqlite", "assets/gem_property_atlas.json", "assets/dictionary_local_facts.jsonl", "assets/identification_evidence.jsonl", "assets/professional_laboratory.json", "assets/cuts/", "assets/thumbnails/", "assets/photos/")
               names = apk.namelist()
               assert not any(name.startswith(private_names) for name in names)
@@ -85,11 +87,12 @@ jobs:
                              for name in names)
               assert apk.testzip() is None
           PY
+          done
       - name: Upload synthetic-data-safe debug APK
         uses: actions/upload-artifact@v4
         with:
           name: mineralatlas-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/github/debug/app-github-debug.apk
           if-no-files-found: error
 
   dictionary-search:
@@ -131,7 +134,7 @@ jobs:
           printf 'ANDROID_USER_HOME=%s\nANDROID_AVD_HOME=%s\n' "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           echo "$sdk/platform-tools" >> "$GITHUB_PATH"
       - name: Build standard APK
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleGithubDebug
       - name: Verify standard production dictionary through Android search
         run: |
           emulator="$ANDROID_HOME/emulator/emulator"
@@ -153,7 +156,7 @@ jobs:
           done
           adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1
           python tools/science/verify_dictionary_coverage.py --serial emulator-5554 \
-            --apk app/build/outputs/apk/debug/app-debug.apk --output "$RUNNER_TEMP/dictionary-coverage" \
+            --apk app/build/outputs/apk/github/debug/app-github-debug.apk --output "$RUNNER_TEMP/dictionary-coverage" \
             --baseline tools/science/dictionary_standard_baseline.json --require-pass
           python tools/science/android_dictionary_acceptance.py --adb "$ANDROID_HOME/platform-tools/adb" --serial emulator-5554 --open --smoke \
             --report "$RUNNER_TEMP/dictionary-coverage/ui-smoke.json"
@@ -179,7 +182,7 @@ jobs:
             --adb "$ANDROID_HOME/platform-tools/adb" \
             --serial emulator-5554 \
             --before-apk "$before_apk" \
-            --after-apk app/build/outputs/apk/debug/app-debug.apk \
+            --after-apk app/build/outputs/apk/github/debug/app-github-debug.apk \
             --output "$RUNNER_TEMP/v101-responsive-ui"
 
       - name: Upload v1.0.1 before/after responsive UI screenshots & audit report
@@ -199,7 +202,7 @@ jobs:
             --adb "$ANDROID_HOME/platform-tools/adb" \
             --serial emulator-5554 \
             --before-apk "$before_v170" \
-            --after-apk app/build/outputs/apk/debug/app-debug.apk \
+            --after-apk app/build/outputs/apk/github/debug/app-github-debug.apk \
             --output "$RUNNER_TEMP/v171-responsive-ui"
 
       - name: Upload v1.7.1 before/after responsive UI screenshots & audit report

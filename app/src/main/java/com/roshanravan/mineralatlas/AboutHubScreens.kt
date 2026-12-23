@@ -560,25 +560,27 @@ internal fun AboutHub(
             }
         }
 
-        // 5. Support Independent Development (Tasteful Voluntary Ko-fi Support)
-        item {
-            Text("Support Independent Development", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(6.dp))
-            ElevatedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        CoffeeCupGlyph(Modifier.size(28.dp))
-                        Text("Optional Creator Support", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        // 5. Support Independent Development (Tasteful Voluntary Ko-fi Support; omitted in Play flavor)
+        if (BuildConfig.ENABLE_KOFI_LINK) {
+            item {
+                Text("Support Independent Development", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(6.dp))
+                ElevatedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            CoffeeCupGlyph(Modifier.size(28.dp))
+                            Text("Optional Creator Support", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        }
+                        Text(
+                            ProjectIdentity.SUPPORT_DESCRIPTION,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        OutlinedButton(
+                            onClick = { openExternalUrl(context, ProjectContactConfig.koFiUrl) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("Buy Me a Coffee (ko-fi.com/${ProjectContactConfig.koFiUsername})") }
                     }
-                    Text(
-                        ProjectIdentity.SUPPORT_DESCRIPTION,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    OutlinedButton(
-                        onClick = { openExternalUrl(context, ProjectContactConfig.koFiUrl) },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Buy Me a Coffee (ko-fi.com/${ProjectContactConfig.koFiUsername})") }
                 }
             }
         }
@@ -1122,6 +1124,7 @@ internal fun AboutDetailScreen(
             Text("Installed: ${buildInfo.versionName} (Build ${buildInfo.versionCode}) · ${buildInfo.status}",
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             val history = listOf(
+                "v1.8.2 (Build 64)" to "Play Store Readiness (R8 + Flavors + Signed AAB), FileProvider Fix & Role Picker Polish (Official Single-Edition Full Release): enables R8 bytecode shrinking and resource shrinking (app/proguard-rules.pro) on release builds; introduces identical-identity github and play distribution flavors signed with the same permanent RSA-4096 production keystore (gating GitHub Releases APK updater and external Ko-fi support button via BuildConfig in play builds for Google Play policy compliance); adds signed Play App Bundle (.aab) + mapping.txt output alongside the GitHub Full Edition APK; fixes FileProvider cache paths in file_paths.xml (aml_kyc_exports/ and recut_exports/) for seamless AML/KYC and Diamond Recut PDF/JSON sharing; polishes Role Picker assignments (calc.formula mapped to Gemologist / Lab + Collector / Student; lab.plating_surface moved from Gemologist / Lab to Wholesaler / Dealer); and publishes a dedicated Privacy Policy page at roshanravan.omg.lol/MineralAtlas/privacy.html. Zero new Android permissions, zero runtime dependencies, and zero SQLite schema changes.",
                 "v1.8.1 (Build 63)" to "Role Picker Mapping Fixes & Search Ranking Guardrails (Official Single-Edition Full Patch Release): fixes mismatched feature IDs in FeatureRegistry.rolesForFeature() so Wholesaler / Dealer and Appraiser properly prioritize Melee & Parcel Calculator (calc.parcel), Opal Laboratory (lab.opal_lab), Precious Metals & Alloy Calculators (lab.precious_metals), bench/fabrication calculators, Jewelry Design Atlases (atlas.*), and all Pearl & Fancy Diamond sub-tools (lab.pearl.*, lab.fancy_diamond.*); tightens Gemologist / Lab scope by excluding 9 commercial trade and bench/fabrication tools; adds a minimum relevance floor (baseScore >= 48) preventing weak description-only matches from outranking strong title/intent matches from other roles; introduces balanced \"Other Categories\" result slicing so high-relevance non-role tools remain visible when prioritized hits fill the window; and adds automated Role Picker ID-integrity and 5-role search regression tests. Zero new Android permissions, zero runtime dependencies, and zero SQLite schema changes (preserves SQLite v4 and all v1.8.0 features intact).",
                 "v1.8.0 (Build 62)" to "Role Workspaces, App-Wide Copy-to-Clipboard & AML/KYC Companion v2 (Official Single-Edition Full Release): introduces soft Role Workspaces (Gemologist / Lab, Wholesaler / Dealer, Appraiser, Collector / Student, All Tools default) across First-Launch Onboarding, Discover, Universal Search (with \"Other Categories\" divider and zero hidden tools), and App Settings while preserving Recent & Pinned; rolls out consistent confirmation-toast Copy-to-Clipboard across ColorLab (Copy Summary & Copy Full Telemetry with CIELAB, OKLCH, Display P3, sRGB hex, and optics), AML/KYC (sensitive non-PII Copy Audit Snippet with Android 13+ EXTRA_IS_SENSITIVE = true), and all remaining qualifying calculators, labs, and trade tools; and upgrades AML / KYC Companion to v2 on a strictly additive SQLite v4 schema (54 tables, 78 triggers; full PBKDF2 + AES-256-GCM encrypted backup/restore) featuring Dealer Profile & 4 offline Blank Branded PDF Form Templates (zero buyer PII), scenario-driven checklists with hard-locked review gating, split-tender per-rail & optional user-defined rolling-window threshold evaluation (zero hardcoded statutory thresholds), immutable append-only compliance snapshots with automatic DOCUMENT_EXPIRED_REVIEW_REQUIRED staleness alerts, and Reviewed Compliance Dossier PDF/JSON exports stamped \"Internal Workflow Record — Not a Statutory Filing\".",
                 "v1.7.2 (Build 61)" to "Classic Diamond Illustrations & Refinements (Official Single-Edition Full Release): restores all 50 individual classic pinkish diamond illustrations from original Plate I & Plate II EPS vector masters (with 49 clean isolated Crown/Girdle/Pavilion side-profile views, zero composite sheets) while preserving all 2,297 WMF-derived technical line drawings (2,347 total entries); sets Classic Illustrations as the default collection in Diamond Shapes & Cuts alongside Technical Line Drawings and All Illustrations with full view/shape/style filtering, plate-order and alphabetical/family/style sorting, and zoomable Complete Multi-View ↔ Side-Profile switching; integrates classic multi-view and side-profile templates directly into the Unified Inclusion Plotter (preserving all 2,270 technical templates, 446 verified pairs, and saved-plot compatibility with PNG/SVG/PDF export); embeds shared zero-duplication classic profile references across Diamond Recut & Yield Planner, Diamond Proportions, Colored Stone Cutting Quality Evaluator, and the Gemological Glossary; and updates the About Version History dynamically to cover v0.1.0 through v1.7.2.",

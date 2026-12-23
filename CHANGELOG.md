@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.8.2 Play Store Readiness (R8 + Flavors + Signed AAB), FileProvider Fix & Role Polish (Official Full Edition) · Build 64
+
+- **Google Play Store Readiness (`app/build.gradle.kts`, `app/proguard-rules.pro`, `AppUpdateChecker.kt`, `MainActivity.kt`, `AboutHubScreens.kt`, `tools/release/build-production-release.ps1`):**
+  - Enabled R8 bytecode shrinking and resource shrinking (`isMinifyEnabled = true`, `isShrinkResources = true`) with a minimal `app/proguard-rules.pro` and local `mapping.txt` retention — reducing DEX bytecode by **79.9% raw** (`3` DEX `32.74 MiB` → `1` DEX `6.58 MiB`) and cutting Full Edition APK size by **`8.47 MiB`** (`178.89 MiB` → `170.43 MiB`).
+  - Added identical-identity `distribution` product flavors (`github` and `play`, same `applicationId` and permanent RSA-4096 keystore) gating `BuildConfig.ENABLE_GITHUB_UPDATER` and `BuildConfig.ENABLE_KOFI_LINK` in `play` builds for Google Play compliance while preserving GitHub Releases & Obtainium workflows unchanged.
+  - Added signed Play App Bundle (`.aab`, `jarsigner -verify` verified) output alongside the GitHub Full Edition APK in `build-production-release.ps1` and updated GitHub Actions CI (`.github/workflows/android.yml`) to build, test, lint, and verify both flavors.
+- **`FileProvider` Export Path Fix (`app/src/main/res/xml/file_paths.xml`):**
+  - Added `aml_kyc_exports/` and `recut_exports/` cache paths so AML/KYC PDF/JSON exports and Diamond Recut reports share cleanly via `FileProvider.getUriForFile()`.
+- **Role Picker Polish (`UniversalSearchEngine.kt`, `RolePickerSearchRegressionTest.kt`):**
+  - Mapped `calc.formula` (*Molar Mass Calculator*) to `Gemologist / Lab` and `Collector / Student`; excluded `lab.plating_surface` (*Plating & Surface Treatment Calculators*) from `Gemologist / Lab` and mapped it to `Wholesaler / Dealer`.
+- **Privacy Policy Page (`docs/illustrated/website/privacy.html`, `build.py`, `index.html`):**
+  - Added and linked a dedicated offline-first Privacy Policy page at `https://roshanravan.omg.lol/MineralAtlas/privacy.html`. Zero new Android permissions, zero runtime dependencies, and zero SQLite schema changes.
+
 ## v1.8.1 Role Picker Mapping Fixes & Search Ranking Guardrails (Official Full Edition) · Build 63
 
 - **Role Picker Mapping Fixes (`UniversalSearchEngine.kt`):**

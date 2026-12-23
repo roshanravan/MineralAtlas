@@ -60,10 +60,17 @@ class RolePickerSearchRegressionTest {
             "lab.bracelets_bangles",
             "lab.earrings",
             "lab.manufacturing_bench",
+            "lab.plating_surface",
         ).forEach { fid ->
             val roles = FeatureRegistry.rolesForFeature(FeatureRegistry.byId.getValue(fid))
             assertTrue("$fid must map to WHOLESALER_DEALER", UserRole.WHOLESALER_DEALER in roles)
         }
+
+        // Molar Mass Calculator mapped to Gemologist / Lab and Collector / Student (not All Tools-only)
+        val formulaRoles = FeatureRegistry.rolesForFeature(FeatureRegistry.byId.getValue("calc.formula"))
+        assertTrue("calc.formula must map to GEMOLOGIST_LAB", UserRole.GEMOLOGIST_LAB in formulaRoles)
+        assertTrue("calc.formula must map to COLLECTOR_STUDENT", UserRole.COLLECTOR_STUDENT in formulaRoles)
+        assertFalse("calc.formula must not fall back to ALL_TOOLS-only", UserRole.ALL_TOOLS in formulaRoles)
 
         // All atlas.* jewelry design atlases mapped to Appraiser
         val atlasFeatures = FeatureRegistry.allFeatures.filter { it.id.startsWith("atlas.") }
@@ -88,6 +95,7 @@ class RolePickerSearchRegressionTest {
             "lab.bracelets_bangles",
             "lab.rings_settings",
             "lab.manufacturing_bench",
+            "lab.plating_surface",
         )
         excluded.forEach { fid ->
             val feat = FeatureRegistry.byId.getValue(fid)
@@ -228,5 +236,24 @@ class RolePickerSearchRegressionTest {
         assertTrue(acPrio.any { it.feature.id == "lab.opal_lab" })
         assertTrue(acPrio.any { it.feature.id == "lab.pearl.color_shapes" })
         assertTrue(acPrio.any { it.feature.id == "lab.fancy_diamond.builder" })
+    }
+
+    @Test
+    fun distributionFlavorFlagsAndFileProviderExportPathsAreConsistent() {
+        when (BuildConfig.DISTRIBUTION_CHANNEL) {
+            "github" -> {
+                assertTrue(BuildConfig.ENABLE_GITHUB_UPDATER)
+                assertTrue(BuildConfig.ENABLE_KOFI_LINK)
+            }
+            "play" -> {
+                assertFalse(BuildConfig.ENABLE_GITHUB_UPDATER)
+                assertFalse(BuildConfig.ENABLE_KOFI_LINK)
+            }
+            else -> throw AssertionError("Unexpected distribution channel: ${BuildConfig.DISTRIBUTION_CHANNEL}")
+        }
+        val pathsXml = java.io.File("src/main/res/xml/file_paths.xml").readText()
+        listOf("plot_exports/", "workbench_exports/", "testing_exports/", "aml_kyc_exports/", "recut_exports/").forEach { sub ->
+            assertTrue("Missing FileProvider cache-path '$sub' in file_paths.xml", pathsXml.contains("path=\"$sub\""))
+        }
     }
 }

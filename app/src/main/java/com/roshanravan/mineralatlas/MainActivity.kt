@@ -82,12 +82,14 @@ class MainActivity : ComponentActivity() {
                 var showStartup by rememberSaveable { mutableStateOf(true) }
                 var showWelcomeReplay by rememberSaveable { mutableStateOf(false) }
                 var pendingOpenHelpCenter by rememberSaveable { mutableStateOf(false) }
-                // MA-003: Opt-in automatic update check (OFF by default; never blocks startup or runs offline)
+                // MA-003: Opt-in automatic update check (OFF by default; disabled in Play Store flavor)
                 LaunchedEffect(Unit) {
-                    val freq = AppUpdateCheckerStore.loadFrequency(applicationContext)
-                    val lastMs = AppUpdateCheckerStore.loadLastCheckEpochMs(applicationContext)
-                    if (AppUpdateEngine.shouldRunAutomaticCheck(freq, lastMs, System.currentTimeMillis())) {
-                        runCatching { AppUpdateCheckerStore.checkNow(applicationContext) }
+                    if (BuildConfig.ENABLE_GITHUB_UPDATER) {
+                        val freq = AppUpdateCheckerStore.loadFrequency(applicationContext)
+                        val lastMs = AppUpdateCheckerStore.loadLastCheckEpochMs(applicationContext)
+                        if (AppUpdateEngine.shouldRunAutomaticCheck(freq, lastMs, System.currentTimeMillis())) {
+                            runCatching { AppUpdateCheckerStore.checkNow(applicationContext) }
+                        }
                     }
                 }
                 Box(Modifier.fillMaxSize()) {
@@ -1195,8 +1197,10 @@ private fun Settings(
         item {
             SettingsOfflineBackupCard()
         }
-        item {
-            AppUpdateCheckerSettingsCard()
+        if (BuildConfig.ENABLE_GITHUB_UPDATER) {
+            item {
+                AppUpdateCheckerSettingsCard()
+            }
         }
         item {
             OutlinedCard(onClick = onOpenTestingAssistant, modifier = Modifier.fillMaxWidth()) {

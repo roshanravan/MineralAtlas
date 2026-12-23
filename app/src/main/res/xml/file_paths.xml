@@ -3,4 +3,6 @@
     <cache-path name="plot_exports" path="plot_exports/" />
     <cache-path name="workbench_exports" path="workbench_exports/" />
     <cache-path name="testing_exports" path="testing_exports/" />
+    <cache-path name="aml_kyc_exports" path="aml_kyc_exports/" />
+    <cache-path name="recut_exports" path="recut_exports/" />
 </paths>
