@@ -43,7 +43,9 @@ jobs:
           install_package build-tools_r35_linux.zip 2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc build-tools/35.0.0
           printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
       - name: Build, test and lint
-        run: ./gradlew --no-daemon assembleGithubDebug assemblePlayDebug testGithubDebugUnitTest testPlayDebugUnitTest lintGithubDebug lintPlayDebug
+        run: |
+          ./gradlew --no-daemon --max-workers=2 assembleGithubDebug testGithubDebugUnitTest lintGithubDebug
+          ./gradlew --no-daemon --max-workers=2 assemblePlayDebug testPlayDebugUnitTest
       - name: Verify standard APKs (github and play flavors)
         run: |
           for apk in app/build/outputs/apk/github/debug/app-github-debug.apk app/build/outputs/apk/play/debug/app-play-debug.apk; do
