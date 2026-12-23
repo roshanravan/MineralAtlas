@@ -32,6 +32,11 @@ if (-not (Test-Path $javaExe)) {
     $cmd = Get-Command java -ErrorAction SilentlyContinue
     if ($cmd) { $javaExe = $cmd.Source } else { throw "java.exe not found." }
 }
+$jarsignerExe = Join-Path (Split-Path -Parent $javaExe) "jarsigner.exe"
+if (-not (Test-Path $jarsignerExe)) {
+    $jsCmd = Get-Command jarsigner -ErrorAction SilentlyContinue
+    if ($jsCmd) { $jarsignerExe = $jsCmd.Source } else { throw "jarsigner.exe not found." }
+}
 
 if (-not (Test-Path $dpapiStore)) {
     throw "Unattended signing store not initialized at $dpapiStore. Run tools\release\init-production-signing.ps1 once."
@@ -114,8 +119,8 @@ try {
             $env:ANDROID_SDK_ROOT = $sdkRoot
             & python -m unittest discover -s tools/science
             if ($LASTEXITCODE -ne 0) { throw "Python scientific unit tests failed (exit $LASTEXITCODE)" }
-            & (Join-Path $repoRoot "gradlew.bat") --no-daemon testDebugUnitTest lintDebug
-            if ($LASTEXITCODE -ne 0) { throw "Gradle testDebugUnitTest / lintDebug failed (exit $LASTEXITCODE)" }
+            & (Join-Path $repoRoot "gradlew.bat") --no-daemon testGithubDebugUnitTest testPlayDebugUnitTest lintGithubDebug lintPlayDebug
+            if ($LASTEXITCODE -ne 0) { throw "Gradle unit tests / lint failed (exit $LASTEXITCODE)" }
         } finally {
             Pop-Location
         }
@@ -123,10 +128,10 @@ try {
         Write-Host "=== 3/6 Skipping unit tests (-SkipTests specified) ==="
     }
 
-    Write-Host "=== 4/6 Compiling & production-signing MineralAtlas v$versionName (Build $versionCode) Full Edition ==="
+    Write-Host "=== 4/6 Compiling & production-signing MineralAtlas v$versionName (Build $versionCode) GitHub APK + Play AAB ==="
     $gPsi = New-Object System.Diagnostics.ProcessStartInfo
     $gPsi.FileName = "cmd.exe"
-    $gPsi.Arguments = "/c gradlew.bat --no-daemon assembleRelease `"-PprivateAssets=.local/private-v02`" `"-PeditionChannel=full`""
+    $gPsi.Arguments = "/c gradlew.bat --no-daemon assembleGithubRelease bundlePlayRelease `"-PprivateAssets=.local/private-v02`" `"-PeditionChannel=full`""
     $gPsi.WorkingDirectory = $repoRoot
     $gPsi.UseShellExecute = $false
     $gPsi.RedirectStandardOutput = $true
@@ -153,30 +158,47 @@ try {
     if ($gExit -ne 0) {
         Write-Host $gOut
         Write-Host $gErr
-        throw "Gradle assembleRelease failed (exit $gExit)"
+        throw "Gradle assembleGithubRelease / bundlePlayRelease failed (exit $gExit)"
     }
-    Write-Host "Gradle assembleRelease (Full Edition) succeeded cleanly."
+    Write-Host "Gradle assembleGithubRelease + bundlePlayRelease (R8 Full Edition) succeeded cleanly."
 
     $apkName = "MineralAtlas-v$versionName-full.apk"
     $destApk = Join-Path $OutputDir $apkName
-    Copy-Item -Force (Join-Path $repoRoot "app\build\outputs\apk\release\app-release.apk") $destApk
+    Copy-Item -Force (Join-Path $repoRoot "app\build\outputs\apk\github\release\app-github-release.apk") $destApk
 
-    Write-Host "=== 5/6 Verifying production certificate, APK integrity, permissions & Full Edition inventory ==="
+    $aabName = "MineralAtlas-v$versionName-play.aab"
+    $destAab = Join-Path $OutputDir $aabName
+    Copy-Item -Force (Join-Path $repoRoot "app\build\outputs\bundle\playRelease\app-play-release.aab") $destAab
+
+    $playMappingSrc = Join-Path $repoRoot "app\build\outputs\mapping\playRelease\mapping.txt"
+    $destMapping = Join-Path $OutputDir "mapping.txt"
+    if (Test-Path $playMappingSrc) { Copy-Item -Force $playMappingSrc $destMapping }
+    $githubMappingSrc = Join-Path $repoRoot "app\build\outputs\mapping\githubRelease\mapping.txt"
+    if (Test-Path $githubMappingSrc) { Copy-Item -Force $githubMappingSrc (Join-Path $OutputDir "mapping-github.txt") }
+
+    Write-Host "=== 5/6 Verifying production certificates, APK + AAB integrity, R8 DEX size, permissions & Full Edition inventory ==="
     $expectedCompactHex = ($expectedSha256 -replace ':','').ToLowerInvariant()
     $verifyScript = @"
 import hashlib, json, re, subprocess, zipfile
 from pathlib import Path
 
 apk = Path(r'$destApk')
+aab = Path(r'$destAab')
 bt = Path(r'$btRoot')
 apksigner = str(bt / 'apksigner.bat')
 aapt = str(bt / 'aapt.exe')
+jarsigner = r'$jarsignerExe'
 
 sha = hashlib.sha256(apk.read_bytes()).hexdigest()
 (apk.parent / f'{apk.name}.sha256').write_text(f'{sha}  {apk.name}\n', encoding='utf-8')
+aab_sha = hashlib.sha256(aab.read_bytes()).hexdigest()
+(aab.parent / f'{aab.name}.sha256').write_text(f'{aab_sha}  {aab.name}\n', encoding='utf-8')
 
 sig_out = subprocess.check_output([apksigner, 'verify', '--verbose', '--print-certs', str(apk)], text=True, stderr=subprocess.STDOUT)
 assert '$expectedCompactHex' in sig_out.lower(), f'Production cert fingerprint mismatch:\n{sig_out}'
+
+js_out = subprocess.check_output([jarsigner, '-verify', '-verbose', '-certs', str(aab)], text=True, stderr=subprocess.STDOUT)
+assert 'jar verified.' in js_out.lower(), f'AAB jarsigner verification failed:\n{js_out}'
 
 badging = subprocess.check_output([aapt, 'dump', 'badging', str(apk)], text=True)
 pkg_line = [l for l in badging.splitlines() if l.startswith('package:')][0]
@@ -198,13 +220,23 @@ assert any('usesCleartextTraffic' in ln and '0x0' in ln for ln in manifest_tree.
 
 with zipfile.ZipFile(apk) as z:
     assert z.testzip() is None, 'Corrupt APK ZIP archive'
-    names = z.namelist()
+    infos = z.infolist()
+    names = [i.filename for i in infos]
+    dex_infos = [i for i in infos if i.filename.endswith('.dex')]
+    dex_raw = sum(i.file_size for i in dex_infos)
+    dex_comp = sum(i.compress_size for i in dex_infos)
     assets = [n for n in names if n.startswith('assets/')]
     cuts = [n for n in names if n.startswith('assets/cuts/')]
     photos = [n for n in names if n.startswith('assets/photos/')]
     thumbs = [n for n in names if n.startswith('assets/thumbnails/')]
     assert len(assets) > 7000, f'Full Edition asset count too low: {len(assets)}'
     assert not any('rapaport' in n.lower() and n.lower().endswith('.csv') for n in names), 'Bundled Rapaport CSV prohibited'
+
+with zipfile.ZipFile(aab) as zb:
+    assert zb.testzip() is None, 'Corrupt AAB ZIP archive'
+    aab_dex = [i for i in zb.infolist() if i.filename.endswith('.dex')]
+    aab_dex_raw = sum(i.file_size for i in aab_dex)
+    aab_dex_comp = sum(i.compress_size for i in aab_dex)
 
 manifest = {
     'apkName': apk.name,
@@ -214,6 +246,14 @@ manifest = {
     'edition': 'full',
     'sizeBytes': apk.stat().st_size,
     'sha256': sha,
+    'dexCount': len(dex_infos),
+    'dexRawBytes': dex_raw,
+    'dexCompressedBytes': dex_comp,
+    'playAabSizeBytes': aab.stat().st_size,
+    'playAabSha256': aab_sha,
+    'playAabDexCount': len(aab_dex),
+    'playAabDexRawBytes': aab_dex_raw,
+    'playAabDexCompressedBytes': aab_dex_comp,
     'certSha256': '$expectedSha256',
     'totalAssets': len(assets),
     'cutAssets': len(cuts),

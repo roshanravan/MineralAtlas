@@ -14,8 +14,8 @@ android {
         applicationId = "com.roshanravan.mineralatlas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 63
-        versionName = "1.8.1"
+        versionCode = 64
+        versionName = "1.8.2"
         val channel = providers.gradleProperty("editionChannel").orNull?.trim().orEmpty()
             .ifBlank { if (providers.gradleProperty("privateAssets").isPresent) "full" else "standard" }
         buildConfigField("String", "EDITION_CHANNEL", "\"$channel\"")
@@ -66,10 +66,30 @@ android {
         }
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "true")
+            buildConfigField("boolean", "ENABLE_KOFI_LINK", "true")
+            buildConfigField("String", "DISTRIBUTION_CHANNEL", "\"github\"")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "false")
+            buildConfigField("boolean", "ENABLE_KOFI_LINK", "false")
+            buildConfigField("String", "DISTRIBUTION_CHANNEL", "\"play\"")
+        }
+    }
+
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }

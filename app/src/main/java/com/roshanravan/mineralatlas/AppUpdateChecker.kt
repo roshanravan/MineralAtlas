@@ -480,6 +480,7 @@ internal object AppUpdateCheckerStore {
 
 @Composable
 internal fun AppUpdateCheckerSettingsCard() {
+    if (!BuildConfig.ENABLE_GITHUB_UPDATER) return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var frequency by remember { mutableStateOf(AppUpdateCheckerStore.loadFrequency(context)) }

@@ -10,7 +10,7 @@ docs=a.repo/'docs/illustrated'
 site=docs/'website'
 out=a.output
 out.mkdir(parents=True,exist_ok=True)
-for n in ('index.html','site.css','site.js'):
+for n in ('index.html','privacy.html','site.css','site.js'):
  shutil.copyfile(site/n,out/n)
 for sub in ('assets/screens','assets/thumbs','assets/gemcolor','assets/classic_cuts','thumbnails','previews'):
  (out/sub).mkdir(parents=True,exist_ok=True)
@@ -67,7 +67,7 @@ links=[('Getting started','docs/MINERALATLAS_USER_GUIDE.md'),('Illustrated manua
  ('Scientific formulas','docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md'),('Practical examples','docs/PRACTICAL_EXAMPLES.md'),
  ('Workspaces and scientific tools','docs/illustrated/REGISTERED_FEATURE_INDEX.md'),
  ('Examination Workbench','docs/illustrated/REGISTERED_FEATURE_INDEX.md#lab-examination-workbench'),
- ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('11-Track Professional Tutorials','docs/tutorials/README.md'),('Cross-Tool Workflows','docs/CROSS_TOOL_WORKFLOWS.md'),('Backup, Migration & Security','docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md'),('Jewelry Data Requirements Audit','docs/JEWELRY_DATA_REQUIREMENTS_AUDIT.md'),('v1.8.1 Release Notes (Role Picker & Search Guardrails)','docs/RELEASE_1.8.1.md'),('v1.8.0 Release Notes (Role Workspaces, Clipboard & AML/KYC v2)','docs/RELEASE_1.8.0.md'),('v1.7.2 Release Notes (Classic Diamond Illustrations)','docs/RELEASE_1.7.2.md'),('v1.7.1 Release Notes (Responsive UI Update)','docs/RELEASE_1.7.1.md'),('v1.7.0 Release Notes (GemColor Science)','docs/RELEASE_1.7.0.md'),('v1.5.0 Release Notes','docs/RELEASE_1.5.0.md'),('License','LICENSE')]
+ ('Roadmap','ROADMAP.md'),('Runtime observations','docs/illustrated/RUNTIME_OBSERVATION_REPORT.md'),('11-Track Professional Tutorials','docs/tutorials/README.md'),('Cross-Tool Workflows','docs/CROSS_TOOL_WORKFLOWS.md'),('Backup, Migration & Security','docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md'),('Jewelry Data Requirements Audit','docs/JEWELRY_DATA_REQUIREMENTS_AUDIT.md'),('v1.8.2 Release Notes (Play Store Readiness, R8 & FileProvider Fix)','docs/RELEASE_1.8.2.md'),('v1.8.1 Release Notes (Role Picker & Search Guardrails)','docs/RELEASE_1.8.1.md'),('v1.8.0 Release Notes (Role Workspaces, Clipboard & AML/KYC v2)','docs/RELEASE_1.8.0.md'),('v1.7.2 Release Notes (Classic Diamond Illustrations)','docs/RELEASE_1.7.2.md'),('v1.7.1 Release Notes (Responsive UI Update)','docs/RELEASE_1.7.1.md'),('v1.7.0 Release Notes (GemColor Science)','docs/RELEASE_1.7.0.md'),('v1.5.0 Release Notes','docs/RELEASE_1.5.0.md'),('License','LICENSE')]
 revision='529d6f1c41c4d80a13b1902ae44592e7fb2e7568'
 docs_links=[[name,(base if (a.repo/path.split('#')[0]).exists() else base.replace('/main/','/'+revision+'/'))+path] for name,path in links]
 payload={'features':coverage['features'],'modes':coverage['calculation_modes'],'screens':screens,'videos':videos,'docs':docs_links}

@@ -411,6 +411,23 @@ internal object HelpRegistry {
      */
     val whatsNewReleases: List<WhatsNewRelease> = listOf(
         WhatsNewRelease(
+            versionCode = 64,
+            versionName = "1.8.2",
+            headline = "MineralAtlas v1.8.2 — Play Store Readiness, R8 Optimization, FileProvider Fix & Role Polish (Full Edition)",
+            summary = "Enables R8 bytecode shrinking and resource optimization on release builds, introduces identical-identity github and play distribution flavors (keeping Play App Bundle compliance clean while preserving GitHub/Obtainium updates), fixes FileProvider cache sharing paths for AML/KYC PDF/JSON and Diamond Recut exports, polishes Role Picker assignments for Molar Mass Calculator and Plating & Surface Treatment Calculators, and adds a public offline-first Privacy Policy page.",
+            highlights = listOf(
+                "R8 Bytecode & Resource Shrinking + Play App Bundle (.aab): Release builds now ship with R8 optimization and resource shrinking for smaller downloads and faster startup, alongside separate github and play distribution flavors sharing identical applicationId and RSA-4096 signing.",
+                "FileProvider Export Path Fix: Registered aml_kyc_exports/ and recut_exports/ cache paths so sharing AML/KYC Blank Branded PDFs, Reviewed Dossier PDF/JSON files, and Diamond Recut reports works cleanly across Android 8–16.",
+                "Role Picker Polish: Mapped Molar Mass Calculator (calc.formula) to Gemologist / Lab and Collector / Student, and moved Plating & Surface Treatment Calculators (lab.plating_surface) to Wholesaler / Dealer alongside bench/fabrication tools.",
+            ),
+            quickLaunchTools = listOf(
+                "AML / KYC Workbench" to Toolkit.AmlKycCompanion,
+                "Diamond Recut Planner" to Toolkit.DiamondRecutPlanner,
+                "Molar Mass Calculator" to Toolkit.Formula,
+                "Precious Metals Lab" to Toolkit.PreciousMetalsLab,
+            ),
+        ),
+        WhatsNewRelease(
             versionCode = 63,
             versionName = "1.8.1",
             headline = "MineralAtlas v1.8.1 — Role Picker Mapping & Search Ranking Refinements (Full Edition)",

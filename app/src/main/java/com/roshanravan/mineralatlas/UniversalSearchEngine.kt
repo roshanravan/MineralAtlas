@@ -90,12 +90,14 @@ internal object FeatureRegistry {
         "ref.optical_phenomena", "ref.trade_color_terms", "calc.specific_gravity",
         "calc.birefringence", "calc.ri_lookup", "calc.critical_angle",
         "calc.weight_estimator", "calc.reverse_weight", "calc.cabochon", "calc.calibrated",
+        "calc.formula",
     )
 
     internal val GEMOLOGIST_LAB_EXCLUDED_IDS: Set<String> = setOf(
         "lab.dealer_workbench", "lab.trade_credit", "lab.brokerage_contract",
         "lab.aml_kyc_companion", "lab.earrings", "lab.necklaces_chains",
         "lab.bracelets_bangles", "lab.rings_settings", "lab.manufacturing_bench",
+        "lab.plating_surface",
     )
 
     internal val WHOLESALER_DEALER_EXPLICIT_IDS: Set<String> = setOf(
@@ -106,7 +108,7 @@ internal object FeatureRegistry {
         "calc.ring_size", "ref.trade_color_terms", "lab.fancy_diamond", "lab.diamond_grading",
         "lab.pearl", "lab.opal_lab", "lab.treatments_synthetics",
         "lab.rings_settings", "lab.necklaces_chains", "lab.bracelets_bangles",
-        "lab.earrings", "lab.manufacturing_bench",
+        "lab.earrings", "lab.manufacturing_bench", "lab.plating_surface",
     )
 
     internal val APPRAISER_EXPLICIT_IDS: Set<String> = setOf(
@@ -125,7 +127,7 @@ internal object FeatureRegistry {
         "ref.dictionary", "ref.mohs", "ref.periodic_table", "ref.crystals",
         "ref.birthstones_traditions", "tool.birthstone_finder", "tool.anniversary_finder",
         "tool.jewelry_gift_finder", "identify.quick", "identify.mineralogy", "identify.gemology",
-        "calc.compare_minerals", "calc.ring_size", "calc.units", "ref.color_lab", "ref.cut_library",
+        "calc.compare_minerals", "calc.ring_size", "calc.units", "calc.formula", "ref.color_lab", "ref.cut_library",
     )
 
     /** Every explicit feature ID referenced by [rolesForFeature] for automated ID-integrity tests. */

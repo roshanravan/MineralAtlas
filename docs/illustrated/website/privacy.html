@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MineralAtlas Privacy Policy — Offline-first Android scientific workstation with zero analytics, zero ads, and zero personal data collection.">
+<title>Privacy Policy · MineralAtlas</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="./">MineralAtlas</a>
+    <a href="./#whats-new">What's New</a>
+    <a href="./#features">Features</a>
+    <a href="./#docs">Documentation</a>
+    <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+  </nav>
+</header>
+<main id="content">
+  <section>
+    <h1>MineralAtlas Privacy Policy</h1>
+    <p class="eyebrow">Effective Date: December 22, 2026 · Applies to MineralAtlas for Android (<code>com.roshanravan.mineralatlas</code>)</p>
+    <p><strong>MineralAtlas</strong> is built as an <strong>offline-first</strong> scientific reference and professional gemology &amp; jewelry workstation created by Farshid Roshanravan. Protecting user privacy and professional confidentiality is a core architectural rule of the application.</p>
+
+    <h2>1. Zero Data Collection, Zero Analytics &amp; Zero Ads</h2>
+    <ul>
+      <li><strong>No developer servers:</strong> MineralAtlas operates without any developer-run backend servers, cloud databases, or user accounts.</li>
+      <li><strong>Zero tracking or telemetry:</strong> MineralAtlas contains <strong>no</strong> advertising SDKs, <strong>no</strong> analytics trackers, <strong>no</strong> crash-reporting SDKs, and <strong>no</strong> Advertising ID (<code>AD_ID</code>) collection.</li>
+      <li><strong>100% offline core:</strong> Every mineralogical database, gemstone profile, optical calculator, colorimetry engine, inclusion plotter, jewelry calculator, and examination workbench operates completely offline without requiring an internet connection.</li>
+    </ul>
+
+    <h2>2. Local On-Device Storage &amp; Confidential Records</h2>
+    <ul>
+      <li>All local databases (including Examination Workbench dossiers, Dealer Workbench inventory/memo records, Trade Credit, Brokerage, Multi-Lab Comparator records, and AML/KYC v2 non-PII snapshots), saved calculations, preferences, and user notes remain <strong>strictly on your device</strong>.</li>
+      <li>Android cloud Auto Backup is disabled (<code>android:allowBackup="false"</code> with full domain exclusions) so confidential local records are never silently copied to unencrypted cloud storage.</li>
+      <li>When you choose to export a backup, MineralAtlas supports local passphrase-protected <strong>PBKDF2 + AES-256-GCM</strong> encrypted backup files that stay entirely under your control.</li>
+      <li><strong>AML / KYC Zero-PII Architecture:</strong> MineralAtlas rejects raw buyer/counterparty PII (names, SSNs, emails, passport numbers) in persisted compliance records, storing only non-PII structured codes and external <code>vault:</code> pointers. Blank Branded PDF forms pre-fill only your own Dealer Profile details and leave all buyer fields blank for external completion.</li>
+    </ul>
+
+    <h2>3. Optional User-Initiated Network Features</h2>
+    <p>MineralAtlas requests only standard <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions (strictly HTTPS, <code>usesCleartextTraffic="false"</code>) solely for optional, user-initiated features:</p>
+    <ul>
+      <li><strong>Diamond Price Calculator — Optional Rapaport Subscriber Login:</strong> If you are an active Rapaport subscriber and explicitly choose <em>Login to Rapaport</em>, your Rapaport username and password are transmitted over HTTPS <strong>directly to Rapaport</strong> solely to authenticate your session and download your authorized Round and Pear CSV price lists to local device storage.</li>
+      <li><strong>Local Credential Encryption &amp; Removal:</strong> If you opt into <em>Remember Credentials</em>, your Rapaport credentials are encrypted locally using <strong>Android Keystore</strong> and are never transmitted to the developer or any third party. You can disconnect and erase stored credentials at any time using <strong>Remove Saved Credentials</strong> inside the Diamond Price Calculator.</li>
+      <li><strong>GitHub Releases Update Check (GitHub Edition only):</strong> On the direct GitHub APK edition (disabled in the Google Play build), an optional, OFF-by-default check queries public GitHub Releases metadata with zero personal identifiers.</li>
+    </ul>
+
+    <h2>4. File Sharing &amp; Exports</h2>
+    <p>When you tap Export or Share (e.g., PNG, SVG, PDF, CSV, or JSON reports), MineralAtlas writes temporary export files to its private app cache and shares them solely with the Android app you explicitly select via Android's scoped <code>FileProvider</code>.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>MineralAtlas is a general-audience scientific reference and professional gemology/jewelry application. Because MineralAtlas collects no personal data from any user, it does not knowingly collect personal information from children.</p>
+
+    <h2>6. Changes &amp; Contact</h2>
+    <p>Any future changes to this Privacy Policy will be published on this page with an updated effective date. For privacy questions or data inquiries, contact the developer directly:</p>
+    <ul>
+      <li><strong>Developer:</strong> Farshid Roshanravan</li>
+      <li><strong>Email:</strong> <a href="mailto:roshanravan@gmail.com">roshanravan@gmail.com</a></li>
+      <li><strong>Project Repository:</strong> <a href="https://github.com/roshanravan/MineralAtlas">https://github.com/roshanravan/MineralAtlas</a></li>
+    </ul>
+    <p><a class="button" href="./">← Back to MineralAtlas Home</a></p>
+  </section>
+</main>
+<footer>MineralAtlas · Independent scientific software · <a href="./privacy.html">Privacy Policy</a></footer>
+</body>
+</html>
