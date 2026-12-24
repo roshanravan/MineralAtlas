@@ -17,7 +17,7 @@
 
 ## Current release
 
-The official release is v1.7.0 Build 59 Full Edition. See the [Master Tutorial Register](MASTER_TUTORIAL_REGISTER.md), [current release notes](../RELEASE_1.7.0.md), and [feature catalog](../FEATURE_CATALOG.md). The tutorial and installation material below describes the historical Build 45 capture. Current primary navigation is Discover, Identify, Gemology, Jewelry and Tools; Mineralogy and Collection are accessible from Discover.
+The official release is **v1.8.2 (Build 64) Full Edition**, available via **Google Play Closed Testing** and direct **GitHub Releases** APK. See the [Master Tutorial Register](MASTER_TUTORIAL_REGISTER.md), [v1.8.2 release notes](../RELEASE_1.8.2.md), [Workspace Role Picker & Clipboard guide](../tutorials/12_workspace_roles_and_clipboard.md), and [feature catalog](../FEATURE_CATALOG.md). The historical Build 45 material below is retained for provenance. Current primary navigation is **Discover**, **Identify**, **Gemology**, **Jewelry**, and **Tools**, with a Workspace Role Picker quick-switch chip on Discover and direct Mineralogy access.
 
 ## Historical installation and edition context (Build 45)
 

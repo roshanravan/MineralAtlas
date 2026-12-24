@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "baseline": {
-    "version": "1.7.0",
-    "build": 59,
-    "commit": "01ef99ef33fb621c98e1a0ac026701c81387f545"
+    "version": "1.8.2",
+    "build": 64,
+    "commit": "c53b8031fc0ec0174387b6956e38718b3a0c92b9"
   },
   "history": {
     "original_version": "1.0.0-rc4",
@@ -52,7 +52,8 @@
       ],
       "screenshot_ids": [
         "fancy-diamond",
-        "v150-hero-fancy-diamond"
+        "v150-hero-fancy-diamond",
+        "v182-fancy-diamond-responsive"
       ],
       "documentation_status": "catalog synchronized; runtime review pending",
       "pending_update": "check on affected release"
@@ -646,7 +647,7 @@
     {
       "id": "ref.cut_library",
       "name": "Diamond Shapes & Cuts",
-      "description": "2,297 lossless vector diamond drawings across Common Cuts, Antique & Historic (Old Mine, Old European, Rose, Transitional) & Specialty Cuts with verified table %",
+      "description": "2,347 diamond illustrations: 50 restored Classic Pinkish Illustrations (with 49 side profiles, default) + 2,297 lossless technical WMF line drawings across Common, Antique & Historic & Specialty cuts",
       "category": "REFERENCE_ATLAS",
       "related_ids": [
         "lab.inclusion_plotter",
@@ -654,17 +655,17 @@
         "calc.calibrated",
         "calc.weight_estimator"
       ],
-      "change_since_build45": "retained",
+      "change_since_build45": "modified",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-cut-library",
-      "current_documentation": null,
+      "current_documentation": "../RELEASE_1.7.2.md",
       "tutorial_ids": [
         "21"
       ],
       "screenshot_ids": [
         "feature-ref-cut-library"
       ],
-      "documentation_status": "catalog synchronized; runtime review pending",
-      "pending_update": "check on affected release"
+      "documentation_status": "synchronized with v1.8.2 Build 64",
+      "pending_update": "none"
     },
     {
       "id": "lab.diamond_grading",
@@ -961,7 +962,7 @@
     {
       "id": "ref.color_lab",
       "name": "Hue, Tone and Saturation",
-      "description": "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround & live CIEDE2000 ΔE00 comparison",
+      "description": "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround, live CIEDE2000 ΔE00 comparison & Copy Summary / Full Telemetry",
       "category": "REFERENCE_ATLAS",
       "related_ids": [
         "lab.fancy_diamond",
@@ -970,15 +971,16 @@
       ],
       "change_since_build45": "modified",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-color-lab",
-      "current_documentation": "../RELEASE_1.7.0.md",
+      "current_documentation": "../tutorials/12_workspace_roles_and_clipboard.md",
       "tutorial_ids": [
         "23"
       ],
       "screenshot_ids": [
-        "feature-ref-color-lab"
+        "feature-ref-color-lab",
+        "v182-colorlab-telemetry-copy"
       ],
-      "documentation_status": "catalog synchronized; runtime review pending",
-      "pending_update": "capture Build 59 evidence"
+      "documentation_status": "synchronized with v1.8.2 Build 64",
+      "pending_update": "none"
     },
     {
       "id": "ref.dictionary",
@@ -1254,7 +1256,7 @@
     {
       "id": "lab.inclusion_plotter",
       "name": "Gemstone & Diamond Inclusion Plotter",
-      "description": "Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 vector cut templates (392 verified C+P pairs), 14 public templates, custom diagram import, move/resize/rotate, freehand/line/curve, Undo/Redo, plot compare & PNG/SVG/PDF export",
+      "description": "Unified Diamond, Colored Gemstone & Custom plotter with 2,270 vector cut templates (446 verified C+P pairs), 50 Classic Pinkish Illustrations (49 side profiles), 14 built-in templates, 26 GIA DDG-11 symbols, 10 drawing tools, grouping, Undo/Redo & PNG/SVG/PDF export",
       "category": "LABORATORY",
       "related_ids": [
         "lab.examination_workbench",
@@ -1263,17 +1265,17 @@
         "ref.cut_library",
         "lab.treatments_synthetics"
       ],
-      "change_since_build45": "retained",
+      "change_since_build45": "modified",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-inclusion-plotter",
-      "current_documentation": null,
+      "current_documentation": "../RELEASE_1.7.2.md",
       "tutorial_ids": [
         "26"
       ],
       "screenshot_ids": [
         "inclusion-plotter"
       ],
-      "documentation_status": "catalog synchronized; runtime review pending",
-      "pending_update": "check on affected release"
+      "documentation_status": "synchronized with v1.8.2 Build 64",
+      "pending_update": "none"
     },
     {
       "id": "lab.examination_workbench",
@@ -1416,8 +1418,8 @@
     },
     {
       "id": "lab.aml_kyc_companion",
-      "name": "AML / KYC Organizational Companion",
-      "description": "Offline organizational KYC checklist with strict zero-free-text storage, authenticated scope enforcement, encrypted vault references, conservative expiration checks, and user-defined review thresholds",
+      "name": "AML / KYC Dealer Compliance Workbench",
+      "description": "Offline zero-PII dealer compliance workbench: 4 Dealer-Branded Blank PDF forms, B2B/Retail scenario checklists with hard-lock gating, split-tender & user-defined rolling thresholds, immutable SQLite v4 snapshots with expiry alerts, sensitive clipboard audit snippets & Reviewed PDF/JSON exports",
       "category": "LABORATORY",
       "related_ids": [
         "lab.trade_credit",
@@ -1425,15 +1427,15 @@
         "lab.dealer_workbench",
         "lab.trade_disclosure"
       ],
-      "change_since_build45": "added",
+      "change_since_build45": "modified",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-aml-kyc-companion",
       "current_documentation": "../tutorials/10_aml_kyc_companion.md",
       "tutorial_ids": [],
       "screenshot_ids": [
         "v150-10-aml-kyc"
       ],
-      "documentation_status": "catalog synchronized; runtime review pending",
-      "pending_update": "capture Build 59 evidence"
+      "documentation_status": "synchronized with v1.8.2 Build 64",
+      "pending_update": "none"
     },
     {
       "id": "lab.multi_lab_comparator",
@@ -1601,7 +1603,8 @@
         "jewelry-pm-refining-return-result",
         "jewelry-pm-net-weight-result",
         "jewelry-pm-purchase-offer-result",
-        "jewelry-pm-solder-comp-result"
+        "jewelry-pm-solder-comp-result",
+        "v182-precious-metals-copy"
       ],
       "documentation_status": "catalog synchronized; runtime review pending",
       "pending_update": "check on affected release"
@@ -2738,15 +2741,22 @@
   "tutorials": [
     {
       "id": "01",
-      "title": "Introducing MineralAtlas",
-      "feature_ids": [],
-      "recording_version": "1.0.0-rc4",
-      "recording_build": 45,
-      "youtube_id": null,
-      "publication_status": "URL pending owner",
-      "compatibility": "Owner review / not public",
-      "production_status": "Owner-produced",
-      "pending_update": "per compatibility assessment"
+      "title": "Introducing MineralAtlas — Official v1.8.2 App Preview (48s)",
+      "feature_ids": [
+        "ref.mineralogy",
+        "ref.color_lab",
+        "lab.fancy_diamond",
+        "lab.absorption_spectra",
+        "lab.inclusion_plotter",
+        "lab.precious_metals"
+      ],
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "qoy-iZByBxg",
+      "publication_status": "Public",
+      "compatibility": "verified-current",
+      "production_status": "Published official v1.8.2 preview",
+      "pending_update": "none"
     },
     {
       "id": "02",
@@ -6137,6 +6147,46 @@
       "capture_build": 57,
       "capture_version": "1.5.0",
       "compatibility": "still representative, current runtime unverified"
+    },
+    {
+      "id": "v182-discover-role-picker",
+      "feature_id": "discover.home",
+      "image": "v182-discover-role-picker.webp",
+      "capture_build": 64,
+      "capture_version": "1.8.2",
+      "compatibility": "verified-current"
+    },
+    {
+      "id": "v182-role-picker-menu",
+      "feature_id": "discover.home",
+      "image": "v182-role-picker-menu.webp",
+      "capture_build": 64,
+      "capture_version": "1.8.2",
+      "compatibility": "verified-current"
+    },
+    {
+      "id": "v182-colorlab-telemetry-copy",
+      "feature_id": "ref.color_lab",
+      "image": "v182-colorlab-telemetry-copy.webp",
+      "capture_build": 64,
+      "capture_version": "1.8.2",
+      "compatibility": "verified-current"
+    },
+    {
+      "id": "v182-fancy-diamond-responsive",
+      "feature_id": "lab.fancy_diamond",
+      "image": "v182-fancy-diamond-responsive.webp",
+      "capture_build": 64,
+      "capture_version": "1.8.2",
+      "compatibility": "verified-current"
+    },
+    {
+      "id": "v182-precious-metals-copy",
+      "feature_id": "lab.precious_metals",
+      "image": "v182-precious-metals-copy.webp",
+      "capture_build": 64,
+      "capture_version": "1.8.2",
+      "compatibility": "verified-current"
     }
   ]
 }

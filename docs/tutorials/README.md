@@ -1,8 +1,8 @@
-# MineralAtlas v1.5.0 — Complete 11-Track Professional Tutorials & Guides
+# MineralAtlas v1.8.2 — Complete Professional Tutorials & Guides
 
-> **Official Release Notice:** These tutorials document **MineralAtlas v1.5.0 (Build 57) Full Edition**, combining the 7-track Professional Workstation foundation (Production020) and the 4 hardened Cycle II tools (Tracks 8–11), with genuine Android API 36 runtime screenshots embedded in every tutorial. All worked examples use **synthetic / fictional trade scenarios** and illustrative numbers. Unverified scientific tolerances, hardcoded statutory AML thresholds, automated compliance verdicts, and restricted regulatory rules remain **disabled** pending independent specialist and legal review.
+> **Official Release Notice:** These tutorials document **MineralAtlas v1.8.2 (Build 64) Full Edition**, covering the 7-track Professional Workstation foundation (Production020), the 4 hardened Cycle II tools (Tracks 8–11), and the **v1.8.x Workspace Role Picker, App-Wide Copy-to-Clipboard & AML/KYC v2** workflows (Track 12), with genuine Android API 36 runtime screenshots embedded across the library. All worked examples use **synthetic / fictional trade scenarios** and illustrative numbers. Unverified scientific tolerances, hardcoded statutory AML thresholds, automated compliance verdicts, and restricted regulatory rules remain **disabled** pending independent specialist and legal review.
 
-## Tutorial Index (All 11 Development Tracks)
+## Tutorial Index (All 12 Professional Tracks)
 
 ### Production020 Professional Workstation Foundation (Tracks 1–7)
 
@@ -22,12 +22,17 @@
 | :--- | :--- | :--- | :--- |
 | **Track 8** | Trade Credit & Counterparty Risk | Jewelry, Tools | [08 — Trade Credit & Counterparty Risk](08_trade_credit_and_counterparty_risk.md) |
 | **Track 9** | Brokerage & Trade Contract | Jewelry, Tools | [09 — Brokerage & Trade Contract](09_brokerage_and_trade_contract.md) |
-| **Track 10** | AML / KYC Organizational Companion | Jewelry, Tools | [10 — AML / KYC Organizational Companion](10_aml_kyc_companion.md) |
+| **Track 10** | AML / KYC Dealer Compliance Workbench (v2) | Jewelry, Tools | [10 — AML / KYC Organizational Companion & v2 Workbench](10_aml_kyc_companion.md) |
 | **Track 11** | Multi-Lab Report Comparator | Gemology, Tools | [11 — Multi-Lab Report Comparator](11_multi_lab_report_comparator.md) |
+
+### v1.8.x Productivity & Workspace Workflows (Track 12)
+
+| Track | Module | Workspace(s) | Tutorial |
+| :--- | :--- | :--- | :--- |
+| **Track 12** | Workspace Role Picker & App-Wide Copy-to-Clipboard | All Workspaces | [12 — Workspace Role Picker & App-Wide Copy-to-Clipboard](12_workspace_roles_and_clipboard.md) |
 
 ## Companion Technical & Operational Guides
 
 - [Cross-Tool End-to-End Professional Workflows](../CROSS_TOOL_WORKFLOWS.md) — Three realistic fictional jewelry trade workflows spanning Examination Workbench, Opal Lab, Spectroscopy, Multi-Lab Comparator, Disclosure Checker, Appraisal, Dealer Workbench, Trade Credit, Brokerage, and AML/KYC.
-- [Backup, Restore, Migration, Privacy & Security Architecture](../BACKUP_MIGRATION_PRIVACY_SECURITY.md) — Lossless `SharedPreferences` → `schema_v1` → `schema_v2` SQLite upgrade, `AndroidKeyStore` AES-256-GCM vault, PBKDF2 encrypted backups, `C04`/`C06` export redaction, and zero-free-text AML architecture.
-- [v1.5.0 Annotated Screenshot Inventory & Capture Plan](../SCREENSHOT_CAPTURE_PLAN_v1.5.0.md) — Honest index of existing verified Build 45–49 captures and the exact pending API 36 capture matrix for new v1.5.0 screens.
-- [MineralAtlas v1.5.0 Release Notes](../RELEASE_1.5.0.md)
+- [Backup, Restore, Migration, Privacy & Security Architecture](../BACKUP_MIGRATION_PRIVACY_SECURITY.md) — Lossless `SharedPreferences` → `schema_v1` → `schema_v4` SQLite upgrade, `AndroidKeyStore` AES-256-GCM vault, PBKDF2 encrypted backups, `C04`/`C06` export redaction, and zero-free-text AML architecture.
+- [MineralAtlas v1.8.2 Release Notes](../RELEASE_1.8.2.md) · [v1.8.1 Release Notes](../RELEASE_1.8.1.md) · [v1.8.0 Release Notes](../RELEASE_1.8.0.md) · [v1.5.0 Release Notes](../RELEASE_1.5.0.md)

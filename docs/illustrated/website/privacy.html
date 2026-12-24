@@ -7,18 +7,30 @@
 <meta name="description" content="MineralAtlas Privacy Policy — Offline-first Android scientific workstation with zero analytics, zero ads, and zero personal data collection.">
 <title>Privacy Policy · MineralAtlas</title>
 <link rel="icon" href="assets/logo.png">
+<script>(function(){try{var t=localStorage.getItem('mineralatlas-theme')||'';if(t==='light'||t==='dark'||t==='amoled')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
-  <nav aria-label="Main navigation">
-    <a class="brand" href="./">MineralAtlas</a>
-    <a href="./#whats-new">What's New</a>
-    <a href="./#features">Features</a>
-    <a href="./#docs">Documentation</a>
-    <a href="./privacy.html" aria-current="page">Privacy Policy</a>
-  </nav>
+  <div class="header-inner">
+    <a class="brand" href="./"><img src="assets/logo.png" width="28" height="28" alt="">MineralAtlas</a>
+    <nav aria-label="Main navigation">
+      <a href="./#install">Downloads</a>
+      <a href="./#whats-new">What's New</a>
+      <a href="./#features">Features</a>
+      <a href="./#docs">Documentation</a>
+      <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+    </nav>
+    <label class="theme-control" for="theme">Theme
+      <select id="theme" aria-label="Color theme">
+        <option value="">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="amoled">AMOLED</option>
+      </select>
+    </label>
+  </div>
 </header>
 <main id="content">
   <section>
@@ -65,6 +77,7 @@
     <p><a class="button" href="./">← Back to MineralAtlas Home</a></p>
   </section>
 </main>
-<footer>MineralAtlas · Independent scientific software · <a href="./privacy.html">Privacy Policy</a></footer>
+<footer>MineralAtlas · Independent scientific software · Official Release v1.8.2 (Build 64) · <a href="./privacy.html">Privacy Policy</a></footer>
+<script>(function(){var s=document.getElementById('theme');if(!s)return;var apply=function(v){if(v==='light'||v==='dark'||v==='amoled')document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;};try{var cur=localStorage.getItem('mineralatlas-theme')||'';s.value=cur;apply(cur);}catch(e){}s.addEventListener('change',function(){apply(s.value);try{if(s.value)localStorage.setItem('mineralatlas-theme',s.value);else localStorage.removeItem('mineralatlas-theme');}catch(e){}});window.addEventListener('storage',function(e){if(e.key==='mineralatlas-theme'){var v=e.newValue||'';s.value=v;apply(v);}});})();</script>
 </body>
 </html>

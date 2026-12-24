@@ -7075,5 +7075,140 @@
     "documentation": "../RELEASE_1.5.0.md",
     "observed_issue": null,
     "image": "v150-hero-diamond-price.webp"
+  },
+  {
+    "id": "v182-discover-role-picker",
+    "title": "Discover Hub & Workspace Role Picker (Build 64)",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "commit": "v1.8.2-build64",
+    "configuration": "Android API 36 x86_64 · 420 dpi · play flavor",
+    "resolution": "1080×1920",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "discover.home",
+    "navigation_path": [
+      "Discover",
+      "Workspace Role Picker quick-switch chip"
+    ],
+    "inputs": [
+      "Active role: Gemologist / Lab"
+    ],
+    "outputs": [
+      "Genuine v1.8.2 Build 64 Full Edition capture"
+    ],
+    "captured": "2026-12-23T16:15:30Z",
+    "documentation": "../tutorials/12_workspace_roles_and_clipboard.md",
+    "observed_issue": null,
+    "image": "v182-discover-role-picker.webp"
+  },
+  {
+    "id": "v182-role-picker-menu",
+    "title": "Workspace Role Picker — 5 Soft-Prioritized Roles (Build 64)",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "commit": "v1.8.2-build64",
+    "configuration": "Android API 36 x86_64 · 420 dpi · play flavor",
+    "resolution": "1080×1920",
+    "theme": "Dark",
+    "workspace": "Discover",
+    "feature_id": "discover.home",
+    "navigation_path": [
+      "Discover",
+      "Role Picker dropdown"
+    ],
+    "inputs": [
+      "All Tools, Gemologist / Lab, Wholesaler / Dealer, Appraiser, Collector / Student"
+    ],
+    "outputs": [
+      "Genuine v1.8.2 Build 64 Full Edition capture"
+    ],
+    "captured": "2026-12-23T16:08:00Z",
+    "documentation": "../tutorials/12_workspace_roles_and_clipboard.md",
+    "observed_issue": null,
+    "image": "v182-role-picker-menu.webp"
+  },
+  {
+    "id": "v182-colorlab-telemetry-copy",
+    "title": "Perceptual ColorLab with Cut Optics & Copy Telemetry (Build 64)",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "commit": "v1.8.2-build64",
+    "configuration": "Android API 36 x86_64 · 420 dpi · play flavor",
+    "resolution": "1080×1920",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "ref.color_lab",
+    "navigation_path": [
+      "Gemology",
+      "Hue, Tone and Saturation (Perceptual ColorLab)"
+    ],
+    "inputs": [
+      "G 5/5 Green · Munsell N6 surround · RI 1.770"
+    ],
+    "outputs": [
+      "CIE L*a*b* D65, OKLCH, Display P3, Copy Summary & Copy Full Telemetry"
+    ],
+    "captured": "2026-12-23T16:20:00Z",
+    "documentation": "../tutorials/12_workspace_roles_and_clipboard.md",
+    "observed_issue": null,
+    "image": "v182-colorlab-telemetry-copy.webp"
+  },
+  {
+    "id": "v182-fancy-diamond-responsive",
+    "title": "Fancy Color Diamond Lab — GIA 27-Hue Circle Responsive Fix (Build 64)",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "commit": "v1.8.2-build64",
+    "configuration": "Android API 36 x86_64 · 420 dpi · play flavor",
+    "resolution": "1080×1920",
+    "theme": "Dark",
+    "workspace": "Gemology",
+    "feature_id": "lab.fancy_diamond",
+    "navigation_path": [
+      "Gemology",
+      "Fancy Color Diamond Laboratory"
+    ],
+    "inputs": [
+      "#19/27 Blue · Illustrative GIA 27-Hue Circle"
+    ],
+    "outputs": [
+      "Clean non-wrapping disclaimer header & responsive category chips"
+    ],
+    "captured": "2026-12-23T16:20:30Z",
+    "documentation": "../RELEASE_1.7.1.md",
+    "observed_issue": null,
+    "image": "v182-fancy-diamond-responsive.webp"
+  },
+  {
+    "id": "v182-precious-metals-copy",
+    "title": "Precious Metals Melt Value with Copy Result & Transfer (Build 64)",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "commit": "v1.8.2-build64",
+    "configuration": "Android API 36 x86_64 · 420 dpi · play flavor",
+    "resolution": "1080×1920",
+    "theme": "Dark",
+    "workspace": "Jewelry",
+    "feature_id": "lab.precious_metals",
+    "navigation_path": [
+      "Jewelry",
+      "Precious Metals & Alloy Calculators"
+    ],
+    "inputs": [
+      "10.0 g · 750‰ (18K) · Manual Reference USD 2650/ozt"
+    ],
+    "outputs": [
+      "USD 639.00 · 75.0% Pure / 25.0% Alloy bar · Copy Result & Transfer to Record"
+    ],
+    "captured": "2026-12-23T16:22:00Z",
+    "documentation": "../tutorials/12_workspace_roles_and_clipboard.md",
+    "observed_issue": null,
+    "image": "v182-precious-metals-copy.webp"
   }
 ]

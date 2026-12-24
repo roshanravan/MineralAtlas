@@ -2,18 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="MineralAtlas documentation for mineralogy, gemology and professional jewelry on Android.">
+<meta name="color-scheme" content="light dark"><meta name="description" content="MineralAtlas v1.8.2 (Build 64) — Offline Android scientific workstation for mineralogy, gemology, and jewelry science. Now open for Google Play Closed Testing.">
 <title>MineralAtlas · Offline scientific workstation</title>
-<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css">
+<link rel="icon" href="assets/logo.png">
+<script>(function(){try{var t=localStorage.getItem('mineralatlas-theme')||'';if(t==='light'||t==='dark'||t==='amoled')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><nav aria-label="Main navigation"><a class="brand" href="#home">MineralAtlas</a><a href="#whats-new">What's New</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#calculators">Calculators</a><a href="#videos">Videos</a><a href="#docs">Documentation</a><a href="#about">About</a><a href="privacy.html">Privacy</a></nav></header>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#home"><img src="assets/logo.png" width="28" height="28" alt="">MineralAtlas</a>
+    <nav aria-label="Main navigation">
+      <a href="#install">Downloads</a>
+      <a href="#whats-new">What's New</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#videos">Videos</a>
+      <a href="#docs">Documentation</a>
+      <a href="#about">About</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <label class="theme-control" for="theme">Theme
+      <select id="theme" aria-label="Color theme">
+        <option value="">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="amoled">AMOLED</option>
+      </select>
+    </label>
+  </div>
+</header>
 <main id="content">
 <section class="hero" id="home">
-<div class="hero-copy"><img class="logo" src="assets/logo.png" alt="" width="64" height="64"><p class="eyebrow">Android 8+ · Offline-first · Official Release v1.8.2 (Build 64 — Full Edition)</p><h1>MineralAtlas</h1><p class="lead">Mineralogy · Gemology · Jewelry Science</p><p>R8-optimized offline Android workstation featuring role-prioritized workspaces, app-wide Copy-to-Clipboard, zero-PII AML/KYC Dealer Compliance Workbench v2 with Blank Branded PDF Forms, 2,347 diamond cut illustrations (50 restored classic pinkish multi-view &amp; side-profile cuts + 2,297 technical drawings), perceptual CIE/OKLCH colorimetry, watertight 7-cut procedural facet optics, bench calculations and professional examination records.</p><div class="actions"><a class="button primary" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk">Download v1.8.2 Full Edition APK</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/tag/v1.8.2">Release notes &amp; SHA-256</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/">GitHub repository</a></div></div>
-<div class="hero-showcase" id="hero-showcase" role="region" aria-label="MineralAtlas v1.5.0 Build 57 interactive three-smartphone application showcase">
+<div class="hero-copy"><img class="logo" src="assets/logo.png" alt="" width="64" height="64"><p class="eyebrow">Android 8+ · Offline-first · Official Release v1.8.2 (Build 64 — Full Edition)</p><h1>MineralAtlas</h1><p class="lead">Mineralogy · Gemology · Jewelry Science</p><p>R8-optimized offline Android workstation featuring Workspace Role Picker with search ranking guardrails, app-wide Copy-to-Clipboard, zero-PII AML/KYC Dealer Compliance Workbench v2 with Blank Branded PDF Forms, 2,347 diamond cut illustrations (50 restored classic pinkish multi-view &amp; side-profile cuts + 2,297 technical drawings), perceptual CIE/OKLCH colorimetry, watertight 7-cut procedural facet optics, 60 bench calculators, and professional examination records.</p><div class="actions"><a class="button primary" href="#install">Join Google Play Closed Testing</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk">Download v1.8.2 APK</a><a class="button" href="https://youtu.be/qoy-iZByBxg">Watch 48s Preview</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/">GitHub</a></div></div>
+<div class="hero-showcase" id="hero-showcase" role="region" aria-label="MineralAtlas v1.8.2 Build 64 interactive three-smartphone application showcase">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-mobile-tabs" role="tablist" aria-label="Showcase category">
     <button type="button" role="tab" class="hero-tab" data-phone-tab="left" aria-selected="false">Mineralogy</button>
@@ -22,12 +47,12 @@
   </div>
   <div class="hero-phones">
     <div class="phone-card phone-left" data-phone="left">
-      <button type="button" class="phone-frame" aria-label="Enlarge Mineralogy and Gemology screenshot">
+      <button type="button" class="phone-frame" aria-label="Enlarge Discover and Mineralogy screenshot">
         <span class="phone-bezel">
           <span class="phone-speaker" aria-hidden="true"></span>
           <span class="phone-screen">
-            <img class="screen-layer is-active" src="assets/screens/v150-hero-mineralogy.webp" width="1080" height="2400" alt="MineralAtlas v1.5.0 Build 57 Mineralogy database showing 4,144 mineral species" decoding="async">
-            <img class="screen-layer" src="assets/screens/v150-hero-gemstone-encyclopedia.webp" width="1080" height="2400" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="screen-layer is-active" src="assets/screens/v182-discover-role-picker.webp" width="1080" height="1920" alt="MineralAtlas v1.8.2 Build 64 Discover Hub with Workspace Role Picker and Universal Search" decoding="async">
+            <img class="screen-layer" src="assets/screens/v150-hero-mineralogy.webp" width="1080" height="2400" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span class="phone-glare" aria-hidden="true"></span>
           </span>
         </span>
@@ -38,8 +63,8 @@
         <span class="phone-bezel">
           <span class="phone-speaker" aria-hidden="true"></span>
           <span class="phone-screen">
-            <img class="screen-layer is-active" src="assets/screens/v150-hero-fancy-diamond.webp" width="1080" height="2400" alt="MineralAtlas v1.5.0 Build 57 Fancy Color Diamond Laboratory with GIA 27-hue circle" fetchpriority="high" decoding="async">
-            <img class="screen-layer" src="assets/screens/v150-03-advanced-spectroscopy.webp" width="1080" height="2400" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="screen-layer is-active" src="assets/screens/v182-colorlab-telemetry-copy.webp" width="1080" height="1920" alt="MineralAtlas v1.8.2 Build 64 Perceptual ColorLab with procedural emerald cut, Cut Optics and Copy Telemetry" fetchpriority="high" decoding="async">
+            <img class="screen-layer" src="assets/screens/v182-fancy-diamond-responsive.webp" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span class="phone-glare" aria-hidden="true"></span>
           </span>
         </span>
@@ -50,8 +75,8 @@
         <span class="phone-bezel">
           <span class="phone-speaker" aria-hidden="true"></span>
           <span class="phone-screen">
-            <img class="screen-layer is-active" src="assets/screens/v150-02-appraisal-companion.webp" width="1080" height="2400" alt="MineralAtlas v1.5.0 Build 57 Professional Appraisal Companion and Reviewed Export" decoding="async">
-            <img class="screen-layer" src="assets/screens/v150-06-dealer-workbench.webp" width="1080" height="2400" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="screen-layer is-active" src="assets/screens/v182-precious-metals-copy.webp" width="1080" height="1920" alt="MineralAtlas v1.8.2 Build 64 Precious Metals melt valuation with gold purity bar and Copy Result" decoding="async">
+            <img class="screen-layer" src="assets/screens/v150-02-appraisal-companion.webp" width="1080" height="2400" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span class="phone-glare" aria-hidden="true"></span>
           </span>
         </span>
@@ -60,41 +85,105 @@
   </div>
   <div class="hero-legend" aria-live="polite">
     <div class="phone-caption" data-caption="left">
-      <span class="phone-domain">Mineralogy &amp; Gemology</span>
-      <span class="phone-module">Mineralogy Database (4,144 Species)</span>
+      <span class="phone-domain">Discover &amp; Mineralogy</span>
+      <span class="phone-module">Discover Hub &amp; Role Picker (v1.8.2)</span>
     </div>
     <div class="phone-caption is-center-caption is-mobile-active" data-caption="center">
       <span class="phone-domain">Scientific Laboratories</span>
-      <span class="phone-module">Fancy Color Diamond Laboratory</span>
+      <span class="phone-module">Perceptual ColorLab &amp; Optics (v1.8.2)</span>
     </div>
     <div class="phone-caption" data-caption="right">
       <span class="phone-domain">Professional &amp; Trade Tools</span>
-      <span class="phone-module">Professional Appraisal Companion</span>
+      <span class="phone-module">Precious Metals &amp; Copy Result (v1.8.2)</span>
     </div>
   </div>
   <div class="hero-controls">
     <button type="button" id="hero-toggle" class="hero-control-btn" aria-pressed="false">Pause showcase</button>
     <button type="button" id="hero-next" class="hero-control-btn">Next screens</button>
-    <span class="hero-meta" id="hero-status">Genuine v1.5.0 Build 57 Android captures · Click any phone to enlarge</span>
+    <span class="hero-meta" id="hero-status">Genuine Android API 36 captures (v1.8.2 Build 64 &amp; v1.5.0 Build 57) · Click any phone to enlarge</span>
   </div>
 </div>
 </section>
-<aside class="notice"><strong>Official Production Release: MineralAtlas v1.8.2 (Build 64 — Play Store Readiness, R8 Optimization, FileProvider Fix &amp; Role Polish · Full Edition)</strong> is available on <a href="https://github.com/roshanravan/MineralAtlas/releases/tag/v1.8.2">GitHub Releases</a> as one unified <strong>Full Edition</strong> APK (<a href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk"><code>MineralAtlas-v1.8.2-full.apk</code></a>, 170.43 MiB · <a href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk.sha256">SHA-256</a>: <code>fe2f33c0c35dfc97bcc2538a1f96180c71719f3a0ea854c1e096bf9ac9c1f958</code>). Lossless in-place upgrade from <code>v1.8.1</code> (Build 63), <code>v1.8.0</code> (Build 62), and earlier Full Edition releases with identical permanent RSA-4096 signing, R8 shrinking (79.9% raw DEX reduction), unchanged SQLite v4 schema (54 tables, 78 triggers), and zero new Android permissions. Obtainium filter: <code>MineralAtlas-.*-full\.apk$</code> · <a href="privacy.html">Privacy Policy</a>. Uncleared datasets (<code>VAL-01</code> RIT Munsell, <code>VAL-02</code> CIE CC BY-SA 4.0), <code>WP-08</code> Photographic Color Analyzer (<code>DEC-06</code>), unverified lab tolerances, statutory AML thresholds, and automated compliance decisions remain disabled pending independent review.</aside>
+
+<aside class="play-banner" aria-label="Google Play Closed Testing announcement">
+  <div class="play-banner-copy">
+    <span class="play-banner-badge">Google Play Closed Testing · Open Now</span>
+    <h2>MineralAtlas v1.8.2 (Build 64) is now open for Google Play Closed Testing</h2>
+    <p>Install the full offline Android workstation directly through Google Play in 3 quick steps — or download the signed GitHub Releases APK anytime. Watch the 48-second preview and join our closed testers group below.</p>
+  </div>
+  <div class="actions">
+    <a class="button primary" href="#install">Join Closed Testing (3 Steps)</a>
+    <a class="button" href="https://youtu.be/qoy-iZByBxg">Watch 48s Preview</a>
+    <a class="button" href="#install-github">GitHub APK &amp; SHA-256</a>
+  </div>
+</aside>
+
+<section id="install">
+  <h2>Download &amp; Google Play Closed Testing</h2>
+  <p>Choose either <strong>Google Play Closed Testing</strong> for automatic Play Store delivery or direct <strong>GitHub Releases</strong> APK installation (including Obtainium tracking). Both channels deliver the complete offline Full Edition signed with the exact same permanent RSA-4096 production key.</p>
+  <div class="install-grid">
+    <article class="install-card is-featured">
+      <p class="eyebrow">Option 1 · Recommended for Android Testers</p>
+      <h3>Join Google Play Closed Testing (v1.8.2 · Build 64)</h3>
+      <p class="install-note"><strong>Important for Android testers:</strong> Please complete all 3 steps using the <strong>same Google account signed in on your Android phone</strong>, and <strong>stay opted in for at least 14 consecutive days</strong> to help MineralAtlas complete Google Play closed testing.</p>
+      <ol class="install-steps">
+        <li><strong>Join the tester Google Group:</strong><br><a href="https://groups.google.com/g/mineralatlas-closed-testers">https://groups.google.com/g/mineralatlas-closed-testers</a></li>
+        <li><strong>Opt in on the web ("Become a tester"):</strong><br><a href="https://play.google.com/apps/testing/com.roshanravan.mineralatlas">https://play.google.com/apps/testing/com.roshanravan.mineralatlas</a></li>
+        <li><strong>Install MineralAtlas from Google Play:</strong><br><a href="https://play.google.com/store/apps/details?id=com.roshanravan.mineralatlas">https://play.google.com/store/apps/details?id=com.roshanravan.mineralatlas</a></li>
+      </ol>
+      <div class="actions">
+        <a class="button primary" href="https://groups.google.com/g/mineralatlas-closed-testers">Step 1: Join Google Group</a>
+        <a class="button" href="https://play.google.com/apps/testing/com.roshanravan.mineralatlas">Step 2: Become a Tester</a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.roshanravan.mineralatlas">Step 3: Open Play Store</a>
+      </div>
+    </article>
+
+    <article class="install-card">
+      <p class="eyebrow">Official App Preview · 48 Seconds</p>
+      <h3>Watch MineralAtlas v1.8.2 in Action</h3>
+      <p>Recorded live on Android API 36 running the Full Edition <code>play</code> build: Discover &amp; Role Picker, Perceptual ColorLab, Fancy Color Diamond Lab, Beryl Encyclopedia, Absorption Spectrum Atlas, Inclusion Plotter, and Precious Metals Calculator.</p>
+      <div class="preview-video-box" id="preview-video-box">
+        <button type="button" class="preview-video-trigger" id="preview-video-btn" aria-label="Play 48-second MineralAtlas v1.8.2 app preview video">
+          <img src="thumbnails/video-01.webp" width="960" height="540" alt="MineralAtlas v1.8.2 Build 64 official 48-second app preview video poster" decoding="async">
+          <span class="preview-play-pill">▶ Play 48s Preview</span>
+        </button>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://youtu.be/qoy-iZByBxg">Watch on YouTube (youtu.be/qoy-iZByBxg)</a>
+        <a class="button" href="#videos">Browse all 95 videos</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="install-github-card" id="install-github">
+    <p class="eyebrow">Option 2 · Direct Sideload &amp; Obtainium</p>
+    <h3>Official GitHub Releases APK (v1.8.2 · Build 64 — Full Edition)</h3>
+    <p>Download the single unified <strong>Full Edition</strong> APK (<a href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk"><code>MineralAtlas-v1.8.2-full.apk</code></a>, 170.43 MiB · <a href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk.sha256">SHA-256</a>: <code>fe2f33c0c35dfc97bcc2538a1f96180c71719f3a0ea854c1e096bf9ac9c1f958</code>). Supports lossless in-place upgrades from <code>v1.8.1</code> (Build 63), <code>v1.8.0</code> (Build 62), and earlier Full Edition releases with identical permanent RSA-4096 signing, unchanged SQLite v4 schema (54 tables, 78 triggers), and zero new Android permissions.</p>
+    <p><strong>Obtainium APK filter:</strong> <code>MineralAtlas-.*-full\.apk$</code> · <a href="privacy.html">Offline-First Privacy Policy</a></p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk">Download v1.8.2 Full Edition APK</a>
+      <a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk.sha256">SHA-256 Checksum</a>
+      <a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/tag/v1.8.2">v1.8.2 Release Notes</a>
+      <a class="button" href="https://github.com/roshanravan/MineralAtlas/">GitHub Repository</a>
+    </div>
+  </div>
+</section>
+
 <section id="whats-new">
-<h2>What's New in v1.8.2 (Build 64) — Play Store Readiness, R8 Optimization, FileProvider Fix &amp; Role Polish</h2>
-<p><strong>v1.8.2 (Build 64):</strong> Enables <strong>R8 bytecode &amp; resource shrinking</strong> (cutting DEX from <code>3</code> unshrunk files / <code>32.74 MiB</code> down to <code>1</code> DEX / <code>6.58 MiB</code> and shrinking the Full Edition APK by <code>8.47 MiB</code> to <code>170.43 MiB</code>); adds identical-identity <code>github</code> and <code>play</code> distribution flavors signed with the same permanent RSA-4096 keystore (plus signed Play App Bundle <code>.aab</code> generation); fixes <code>FileProvider</code> cache export paths (<code>aml_kyc_exports/</code> &amp; <code>recut_exports/</code>) for clean PDF/JSON sharing; polishes <strong>Role Picker</strong> assignments (<em>Molar Mass Calculator</em> → <strong>Gemologist / Lab</strong> + <strong>Collector / Student</strong>; <em>Plating &amp; Surface Treatment Calculators</em> → <strong>Wholesaler / Dealer</strong>); and publishes a dedicated offline-first <a href="privacy.html">Privacy Policy</a>. Preserves all <strong>v1.8.1</strong> Role Picker &amp; search guardrails, <strong>v1.8.0</strong> Copy-to-Clipboard &amp; AML/KYC v2 (SQLite v4), <strong>v1.7.2</strong> 50 Classic Pinkish Diamond Illustrations (<code>2,347</code> cuts), and <strong>v1.7.0 GemColor Science (<code>WP-01</code>–<code>WP-07</code>)</strong>.</p>
+<h2>What's New in v1.8.2 (Build 64) — Complete v1.7.0 → v1.8.2 Highlights</h2>
+<p><strong>v1.8.2 (Build 64)</strong> completes Google Play Store readiness with <strong>R8 bytecode &amp; resource shrinking</strong> (79.9% raw DEX reduction from <code>3</code> DEX / <code>32.74 MiB</code> down to <code>1</code> DEX / <code>6.58 MiB</code>, cutting APK size by <code>8.47 MiB</code> to <code>170.43 MiB</code>), identical-identity <code>github</code> and <code>play</code> distribution flavors signed with the same RSA-4096 keystore, <code>FileProvider</code> cache export path fixes (<code>aml_kyc_exports/</code> &amp; <code>recut_exports/</code>), Role Picker refinements, and a dedicated <a href="privacy.html">Privacy Policy</a>. Uncleared datasets (<code>VAL-01</code> RIT Munsell, <code>VAL-02</code> CIE CC BY-SA 4.0), <code>WP-08</code> Photographic Color Analyzer (<code>DEC-06</code>), unverified lab tolerances, statutory AML thresholds, and automated compliance decisions remain explicitly disabled pending independent review.</p>
+<div class="cards">
+<article class="card"><h3>Workspace Role Picker &amp; Search Guardrails (v1.8.0–v1.8.2)</h3><p>Choose from 5 persisted workspace roles (<strong>All Tools</strong>, <strong>Gemologist / Lab</strong>, <strong>Wholesaler / Dealer</strong>, <strong>Appraiser</strong>, <strong>Collector / Student</strong>) on the Welcome Screen, Discover chip, Universal Search, or Settings. Softly boosts role-aligned tools (<code>+45</code>) only when base relevance is <code>&gt;= 48</code>, reserves balanced <code>"Other Categories"</code> slots, and never locks out any tool or alters Recent &amp; Pinned. <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/tutorials/12_workspace_roles_and_clipboard.md">Read Role Picker guide</a></p></article>
+<article class="card"><h3>App-Wide Copy-to-Clipboard &amp; Telemetry Export (v1.8.0)</h3><p>One-tap structured clipboard actions across calculators, optics, colorimetry, and trade workbenches: <strong>Copy Summary</strong> &amp; <strong>Copy Full Telemetry</strong> (<code>CIE L*a*b* D65</code>, <code>OKLCH</code>, <code>Display P3</code>, <code>ΔE00</code>, optics) in ColorLab, <strong>Copy Result</strong> across jewelry calculators, and Android 13+ <code>EXTRA_IS_SENSITIVE</code> protection for AML/KYC audit snippets. <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/tutorials/12_workspace_roles_and_clipboard.md">Read Clipboard guide</a></p></article>
+<article class="card"><h3>AML / KYC Dealer Compliance Workbench v2 (v1.8.0 / v1.8.2)</h3><p>Offline zero-PII dealer compliance workbench on additive <strong>SQLite v4</strong> (<code>54</code> tables, <code>78</code> triggers): 4 Dealer-Branded Blank PDF forms (zero buyer PII), B2B/Retail scenario checklists with hard-lock gating, split-tender &amp; user-defined rolling windows (zero hardcoded statutory thresholds), immutable compliance snapshots with expiry alerts, and <code>FileProvider</code> Reviewed PDF/JSON exports. <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/tutorials/10_aml_kyc_companion.md">Read AML/KYC v2 tutorial</a></p></article>
+<article class="card"><h3>50 Classic Pinkish Diamond Cuts &amp; Responsive UI (v1.7.1–v1.7.2)</h3><p>Restored all <strong>50 Classic Pinkish Diamond Illustrations</strong> (with <strong>49 isolated side-profile views</strong>) alongside <strong>2,297 lossless technical WMF line drawings</strong> (<code>2,347</code> unified cuts) in Cut Library and Inclusion Plotter (<code>446</code> verified C+P pairs), plus measurement-driven responsive UI fixes across 10 audited screens including the GIA 27-Hue Circle. <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/RELEASE_1.7.2.md">Read v1.7.2 notes</a></p></article>
+<article class="card"><h3>GemColor Science, 7-Cut Facet Optics &amp; Private Valuation (v1.7.0)</h3><p>Pure-Kotlin CIE 15:2018 / CIEDE2000 (34/34 reference pairs verified) / OKLCH / Display P3 engine, watertight 303-facet 7-cut procedural visualizer (0 KB rasters) on ASTM D1535 Munsell <code>N6</code> surrounds, Dual-Illuminant Color-Change &amp; Malus Pleochroism simulators, SQLite v3 Structured Color Grading, and private local Colored-Stone Valuation brackets (<code>DEC-08</code>). <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/RELEASE_1.7.0.md">Read v1.7.0 notes</a></p></article>
+<article class="card"><h3>R8 Play Store Readiness &amp; Unified Signing (v1.8.2)</h3><p>R8 code &amp; resource shrinking reduces raw DEX size by <code>79.9%</code> and trims Full Edition APK size to <code>170.43 MiB</code> while keeping <code>github</code> and <code>play</code> flavors identical in package ID (<code>com.roshanravan.mineralatlas</code>) and permanent RSA-4096 certificate continuity for seamless updates. <a href="https://github.com/roshanravan/MineralAtlas/blob/main/docs/RELEASE_1.8.2.md">Read v1.8.2 notes</a></p></article>
+</div>
 <div class="science-illustration-grid">
 <figure class="card science-illustration"><button type="button" class="science-preview" aria-label="Enlarge Classic Round Diamond Illustration"><img src="assets/classic_cuts/classic_eps_01_classic_round.webp" alt="Restored Classic Round pinkish diamond illustration showing crown, pavilion, and side-profile views" loading="lazy"></button><figcaption style="margin-top:.5rem;font-size:.9rem"><strong>Classic Round (Plate I):</strong> Restored pinkish multi-view &amp; isolated side-profile template.</figcaption></figure>
 <figure class="card science-illustration"><button type="button" class="science-preview" aria-label="Enlarge Classic Asscher Diamond Illustration"><img src="assets/classic_cuts/classic_eps_06_asscher.webp" alt="Restored Classic Asscher pinkish diamond illustration showing crown, pavilion, and side-profile views" loading="lazy"></button><figcaption style="margin-top:.5rem;font-size:.9rem"><strong>Asscher (Plate I):</strong> Step-cut crown, pavilion tiers, and Crown/Girdle/Pavilion side profile.</figcaption></figure>
 <figure class="card science-illustration"><button type="button" class="science-preview" aria-label="Enlarge Classic Briolette Diamond Illustration"><img src="assets/classic_cuts/classic_eps_28_briolette.webp" alt="Restored Classic Briolette pinkish diamond illustration showing elevation, side-profile, and cross-section" loading="lazy"></button><figcaption style="margin-top:.5rem;font-size:.9rem"><strong>Briolette (Plate II):</strong> Historic all-around faceted pendant cut with full side-profile view.</figcaption></figure>
-</div>
-<div class="cards">
-<article class="card"><h3>Shared GemColor Engine (WP-01)</h3><p>Pure-Kotlin CIE 15:2018 XYZ/xyY/CIELAB/CIELCh, Sharma et al. (2005) CIEDE2000 (34/34 pairs verified, max error <code>4.95e-5</code>), Bradford CAT, W3C OKLab/OKLCH, API 26+ Display P3 gamut mapping, ASTM D1535-08 neutral gray (<code>N1–N9</code>), Planckian Illuminant A (<code>2855.54 K</code>), 157 ISO 4217 currencies, and API 26–safe Gregorian calendar validation.</p></article>
-<article class="card"><h3>Watertight 7-Cut Procedural Visualizer (WP-04)</h3><p><code>303</code> closed facets across Round Brilliant, Oval, Cushion, Emerald Step, Pear, Princess, and Oval Cabochon with <strong>0 KB raster assets</strong> and verified zero interior bleed holes. Integrated into <strong>ColorLab</strong>, <strong>Cut Library</strong>, <strong>Colored Stone Clarity</strong>, <strong>Examination Workbench</strong>, <strong>Origins &amp; Phenomena</strong>, and <strong>Advanced Spectroscopy</strong>.</p></article>
-<article class="card"><h3>Perceptual ColorLab, Fancy Diamond, Opal &amp; Pearl Upgrades (WP-02, WP-03)</h3><p><strong>ColorLab:</strong> 31 GIA-aligned hues, Tone <code>0–10</code>, Saturation <code>1–6</code> (warm/cool), live pairwise CIEDE2000 (ΔE<sub>00</sub>) pinned swatches, expandable Cut-Optics Simulator, Display P3 badge, and Munsell <code>N6</code> surround. <strong>Fancy Diamond Lab:</strong> CIELAB/OKLCH &amp; Compare ΔE<sub>00</sub>/ΔL*/ΔC*/Δh° telemetry. <strong>Opal &amp; Pearl Labs:</strong> ASTM D1535 <code>N1–N9</code> luminance scale and <code>N6</code> neutral viewing surrounds.</p></article>
-<article class="card"><h3>SQLite v3 Structured Color Grading &amp; Reviewed Exports (WP-05)</h3><p>Strictly additive <code>v2 → v3</code> migration (<code>47 → 51</code> tables, <code>71 → 75</code> triggers, optional Track 11 <code>lab_report_id</code> link), collapsible Structured Color &amp; Cut-Optics Sheet in Examination Workbench, C04/C06 scalar export allowlist, and PBKDF2 + AES-256-GCM encrypted v3 backup/restore.</p></article>
-<article class="card"><h3>Embedded Color-Change, Pleochroism &amp; Spectral Pre-Flight (WP-06)</h3><p>Interactive <strong>Dual-Illuminant Color-Change Simulator</strong> (<code>D65</code>/<code>D55 → CIE A</code>) and <strong>Polarized Malus Pleochroism Dial</strong> embedded in Origins &amp; Phenomena and Advanced Spectroscopy, plus 8-rule UV-Vis-NIR spectrum pre-flight validation (<code>VAL-02</code> CIE CSV gate preserved).</p></article>
-<article class="card"><h3>Local Private Colored-Stone Valuation Ledger (WP-07)</h3><p>User-private &amp; auction-comparable brackets (<code>carat_range</code> &amp; <code>calibrated_mm</code>), <code>[500..50,000] bp</code> adjustment rules, exact minor-unit integer arithmetic, staleness detection, and immutable audit snapshots inside Dealer Workbench. Ships zero commercial prices (<code>DEC-08</code>).</p></article>
 </div>
 <div class="science-illustration-grid">
 <figure class="card science-illustration"><button type="button" class="science-preview" aria-label="Enlarge Perceptual 31-Hue &amp; Tone Calibration Sheet"><img src="assets/gemcolor/01_perceptual_31hue_tone_sheet_N6.png" alt="31-hue GIA-aligned perceptual tone progression rendered on neutral Munsell N6 surround" loading="lazy"></button><figcaption style="margin-top:.5rem;font-size:.9rem"><strong>Perceptual 31-Hue &amp; Tone Calibration Sheet (N6):</strong> Generated by the shared OKLCH / CIELAB engine for independent gemologist review (<code>VAL-03</code>).</figcaption></figure>
@@ -117,12 +206,12 @@
 </dialog>
 </section>
 <section><h2>From reference to examination</h2><div class="stats"><strong>100 <small>registered features</small></strong><strong>60 <small>jewelry calculation modes</small></strong><strong>91 <small>gemstone profiles</small></strong><strong>208 <small>jewelry design profiles</small></strong></div><div class="cards workspace">
-<a href="#features" data-workspace="">Discover <span>Find tools and references</span></a><a href="#features" data-workspace="ref">Mineralogy <span>Minerals, chemistry and optical properties</span></a><a href="#features" data-workspace="identify">Identify <span>Compare diagnostic observations</span></a><a href="#features" data-workspace="lab">Gemology <span>Diamond, pearl, opal &amp; color laboratories</span></a><a href="#calculators">Jewelry <span>Design, fabrication, examination &amp; trade</span></a><a href="#calculators">Tools <span>Calculators and practical guides</span></a></div></section>
-<section id="features"><h2>Feature explorer</h2><p>Browse all 100 registered MineralAtlas destinations in v1.8.2 Build 64. The 60 individual jewelry calculation modes are counted separately. Legacy screenshots and tutorials retain their recording versions.</p><div class="filters"><label>Search features<input id="feature-query" type="search" placeholder="Ruby, refractometer, CIEDE2000, gold…"></label><label>Category<select id="feature-filter"></select></label></div><p id="feature-count" aria-live="polite"></p><div id="feature-list" class="cards"></div></section>
-<section id="gallery"><h2>Screenshot gallery</h2><p>Genuine Build 45 Standard Edition &amp; Build 57 Full Edition (Android API 36) captures.</p><div class="filters"><label>Workspace<select id="shot-workspace"></select></label><label>Subject<select id="shot-subject"></select></label><label>Theme<select id="shot-theme"></select></label></div><div id="viewer" class="viewer" tabindex="0" aria-label="Screenshot viewer. Use left and right arrows."><img id="shot" width="1080" height="2400" alt=""><div><p id="shot-index" aria-live="polite"></p><h3 id="shot-title"></h3><p id="shot-description"></p><p id="shot-detail"></p><a id="shot-doc">Related documentation</a><div class="actions"><button id="previous">Previous</button><button id="next">Next</button><button id="play">Play slideshow</button><button id="zoom">Full-size view</button></div></div></div><div id="thumbs" class="thumbs" aria-label="Screenshot thumbnails"></div><dialog id="full"><form method="dialog" class="dialog-bar"><span id="full-caption" class="dialog-caption"></span><button>Close full-size view</button></form><img id="full-image" alt=""></dialog></section>
+<a href="#features" data-workspace="">Discover <span>Role Picker, Universal Search &amp; Pinned Tools</span></a><a href="#features" data-workspace="ref">Mineralogy <span>4,144 minerals, chemistry &amp; optical properties</span></a><a href="#features" data-workspace="identify">Identify <span>Compare diagnostic observations</span></a><a href="#features" data-workspace="lab">Gemology <span>Diamond, pearl, opal, spectroscopy &amp; ColorLab</span></a><a href="#calculators">Jewelry <span>Design, fabrication, examination, AML/KYC &amp; trade</span></a><a href="#calculators">Tools <span>Calculators and practical guides</span></a></div></section>
+<section id="features"><h2>Feature explorer</h2><p>Browse all 100 registered MineralAtlas destinations in v1.8.2 (Build 64). The 60 individual jewelry calculation modes are counted separately. Legacy screenshots and tutorials retain their original recording versions.</p><div class="filters"><label>Search features<input id="feature-query" type="search" placeholder="Ruby, refractometer, CIEDE2000, AML, gold…"></label><label>Category<select id="feature-filter"></select></label></div><p id="feature-count" aria-live="polite"></p><div id="feature-list" class="cards"></div></section>
+<section id="gallery"><h2>Screenshot gallery</h2><p>Genuine Android captures across <strong>v1.8.2 Build 64 Full Edition</strong> (incremental new &amp; updated screens), <strong>v1.5.0 Build 57 Full Edition</strong>, and historical <strong>v1.0.0-rc4 Build 45 Standard Edition</strong>.</p><div class="filters"><label>Workspace<select id="shot-workspace"></select></label><label>Subject<select id="shot-subject"></select></label><label>Theme<select id="shot-theme"></select></label></div><div id="viewer" class="viewer" tabindex="0" aria-label="Screenshot viewer. Use left and right arrows."><img id="shot" width="1080" height="2400" alt=""><div><p id="shot-index" aria-live="polite"></p><h3 id="shot-title"></h3><p id="shot-description"></p><p id="shot-detail"></p><a id="shot-doc">Related documentation</a><div class="actions"><button id="previous">Previous</button><button id="next">Next</button><button id="play">Play slideshow</button><button id="zoom">Full-size view</button></div></div></div><div id="thumbs" class="thumbs" aria-label="Screenshot thumbnails"></div><dialog id="full"><form method="dialog" class="dialog-bar"><span id="full-caption" class="dialog-caption"></span><button>Close full-size view</button></form><img id="full-image" alt=""></dialog></section>
 <section id="calculators"><h2>Jewelry engineering calculators</h2><p>Bench examples, results and formula references for the 60 Android calculation modes.</p><div class="filters"><label>Search calculators<input id="calc-query" type="search"></label><label>Family<select id="calc-filter"></select></label></div><p id="calc-count" aria-live="polite"></p><div id="calc-list" class="items"></div></section>
-<section id="videos"><h2>Video tutorial library</h2><p id="production-status" aria-live="polite"></p><p class="notice">The original tutorials were recorded using MineralAtlas v1.0.0-rc4 (Build 45). New and updated tutorials will be added progressively. Historical demonstrations may differ from the current application.</p><details id="youtube-playlists"><summary>Browse YouTube playlists</summary><ul><li><a href="https://www.youtube.com/playlist?list=PLaJWJ8HEbJAI">MineralAtlas — Getting Started</a></li><li><a href="https://www.youtube.com/playlist?list=PLTc7J6wPWYXw">MineralAtlas — Mineralogy</a></li><li><a href="https://www.youtube.com/playlist?list=PLbkIPIDHU0eo">MineralAtlas — Gemstone Identification</a></li><li><a href="https://www.youtube.com/playlist?list=PLbfLDe3-V5gU">MineralAtlas — Gemological Calculators</a></li><li><a href="https://www.youtube.com/playlist?list=PLdG3sR7PrvdA">MineralAtlas — Diamond Science</a></li><li><a href="https://www.youtube.com/playlist?list=PLVuz3f7dpQ_I">MineralAtlas — Colored Gemstones</a></li><li><a href="https://www.youtube.com/playlist?list=PLdgwm4z8Hyak">MineralAtlas — Pearl Laboratory</a></li><li><a href="https://www.youtube.com/playlist?list=PLW8YHq2QSgLM">MineralAtlas — Precious Metals &amp; Jewelry Engineering</a></li><li><a href="https://www.youtube.com/playlist?list=PLMmy4-G0hsk8">MineralAtlas — Jewelry Design &amp; History</a></li><li><a href="https://www.youtube.com/playlist?list=PLLch36TIgShY">MineralAtlas — Professional Examination Workbench</a></li><li><a href="https://www.youtube.com/playlist?list=PLQm3M0Adqh64">MineralAtlas — Individual Jewelry Calculator Demonstrations</a></li></ul></details><div class="filters"><label>Search tutorials<input id="video-query" type="search"></label><label>Category<select id="video-filter"></select></label><label>Workspace<select id="video-workspace"></select></label><label>YouTube playlist<select id="video-playlist"></select></label></div><p id="video-count" aria-live="polite"></p><div id="video-list">
-<div id="video-comprehensive-group"><h3>Comprehensive tutorials</h3><div id="video-comprehensive" class="cards"></div></div>
+<section id="videos"><h2>Video tutorial library</h2><p id="production-status" aria-live="polite"></p><p class="notice">Includes the official <strong>48-second v1.8.2 (Build 64) App Preview</strong> (<a href="https://youtu.be/qoy-iZByBxg">youtu.be/qoy-iZByBxg</a>) alongside 94 historical tutorials recorded on MineralAtlas v1.0.0-rc4 (Build 45). Historical demonstrations retain their original build provenance and may differ from current v1.8.2 screens.</p><details id="youtube-playlists"><summary>Browse YouTube playlists</summary><ul><li><a href="https://www.youtube.com/playlist?list=PLaJWJ8HEbJAI">MineralAtlas — Getting Started</a></li><li><a href="https://www.youtube.com/playlist?list=PLTc7J6wPWYXw">MineralAtlas — Mineralogy</a></li><li><a href="https://www.youtube.com/playlist?list=PLbkIPIDHU0eo">MineralAtlas — Gemstone Identification</a></li><li><a href="https://www.youtube.com/playlist?list=PLbfLDe3-V5gU">MineralAtlas — Gemological Calculators</a></li><li><a href="https://www.youtube.com/playlist?list=PLdG3sR7PrvdA">MineralAtlas — Diamond Science</a></li><li><a href="https://www.youtube.com/playlist?list=PLVuz3f7dpQ_I">MineralAtlas — Colored Gemstones</a></li><li><a href="https://www.youtube.com/playlist?list=PLdgwm4z8Hyak">MineralAtlas — Pearl Laboratory</a></li><li><a href="https://www.youtube.com/playlist?list=PLW8YHq2QSgLM">MineralAtlas — Precious Metals &amp; Jewelry Engineering</a></li><li><a href="https://www.youtube.com/playlist?list=PLMmy4-G0hsk8">MineralAtlas — Jewelry Design &amp; History</a></li><li><a href="https://www.youtube.com/playlist?list=PLLch36TIgShY">MineralAtlas — Professional Examination Workbench</a></li><li><a href="https://www.youtube.com/playlist?list=PLQm3M0Adqh64">MineralAtlas — Individual Jewelry Calculator Demonstrations</a></li></ul></details><div class="filters"><label>Search tutorials<input id="video-query" type="search"></label><label>Category<select id="video-filter"></select></label><label>Workspace<select id="video-workspace"></select></label><label>YouTube playlist<select id="video-playlist"></select></label></div><p id="video-count" aria-live="polite"></p><div id="video-list">
+<div id="video-comprehensive-group"><h3>Comprehensive tutorials &amp; official preview</h3><div id="video-comprehensive" class="cards"></div></div>
 <div id="video-calculator-group"><h3>Calculator demonstrations</h3><div id="video-calculators" class="cards"></div></div>
 <p id="video-empty" class="notice" hidden></p>
 </div><details id="video-additional"><summary>Upcoming &amp; Additional Tutorials <span id="video-additional-count"></span></summary><p>These entries are retained for reference. Public videos are not currently available.</p><div id="video-additional-list" class="cards"></div><p id="video-additional-empty" hidden>No additional entries match these filters.</p></details></section>
@@ -130,4 +219,4 @@
 <section id="about"><h2>About and community</h2><p>Farshid Roshanravan, Gemologist · Appraiser · Author · Independent Developer. Owner of Rayan Gems Inc., New York, USA.</p><p>Originally Pocket Minerals, established in 2009 and reimagined in 2026. Jewelry by Profession, Geek by Passion.</p><div class="actions"><a href="https://github.com/roshanravan">Creator on GitHub</a><a href="https://roshanravan.url.lol/mineralatlas">Telegram</a><a href="mailto:roshanravan@gmail.com">Contact</a><a href="https://ko-fi.com/roshanravan">Optional support</a></div></section>
 <noscript><p>Interactive listings require JavaScript. <a href="https://github.com/roshanravan/MineralAtlas/tree/main/docs/illustrated">Read the complete documentation on GitHub.</a></p></noscript>
 <p id="error" role="alert"></p>
-</main><footer>MineralAtlas · Independent scientific software · Official Release v1.8.2 (Build 64) documentation · <a href="privacy.html">Privacy Policy</a></footer></body></html>
+</main><footer>MineralAtlas · Independent scientific software · Official Release v1.8.2 (Build 64) documentation · <a href="#install">Google Play Closed Testing</a> · <a href="privacy.html">Privacy Policy</a></footer></body></html>

@@ -1,16 +1,29 @@
 [
   {
     "id": "01",
-    "title": "Introducing MineralAtlas",
+    "title": "Introducing MineralAtlas — Official v1.8.2 App Preview (48s)",
     "category": "Getting started",
-    "feature_ids": [],
-    "documentation": "README.md",
-    "version": "1.0.0-rc4",
-    "build": 45,
-    "edition": "Owner edition unverified",
-    "status": "Owner-produced",
-    "youtube_id": null,
-    "publication": "URL pending owner"
+    "feature_ids": [
+      "ref.mineralogy",
+      "ref.color_lab",
+      "lab.fancy_diamond",
+      "lab.absorption_spectra",
+      "lab.inclusion_plotter",
+      "lab.precious_metals"
+    ],
+    "documentation": "../RELEASE_1.8.2.md",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Full",
+    "status": "Completed official app preview",
+    "youtube_id": "qoy-iZByBxg",
+    "publication": "Public",
+    "duration": 48,
+    "thumbnail": "thumbnails/video-01.webp",
+    "playlist_title": "MineralAtlas — Getting Started",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "verified-current",
+    "scientific_verification": "Recorded live on Android API 36 running MineralAtlas v1.8.2 (Build 64) Full Edition."
   },
   {
     "id": "02",

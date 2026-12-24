@@ -1,10 +1,10 @@
 # MineralAtlas — Feature Catalog
 
-**Current Release:** MineralAtlas **v1.7.2 (Build 61 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.7.2 Release Notes](RELEASE_1.7.2.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
+**Current Release:** MineralAtlas **v1.8.2 (Build 64 — Official Unified Full Edition)** · Browse the [registered index](illustrated/REGISTERED_FEATURE_INDEX.md), [Workspace Roles & Clipboard guide](tutorials/12_workspace_roles_and_clipboard.md), [60-mode calculator manual](illustrated/JEWELRY_CALCULATORS.md), [v1.8.2 Release Notes](RELEASE_1.8.2.md), and [capture evidence](illustrated/DOCUMENTATION_COVERAGE_REPORT.md).
 
-[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.7.2 Release Notes](RELEASE_1.7.2.md)
+[Home](../README.md) · [Practical examples](PRACTICAL_EXAMPLES.md) · [v1.8.2 Release Notes](RELEASE_1.8.2.md)
 
-This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.7.2 Classic Diamond Illustrations & Refinements** (`50` restored classic pinkish diamond cuts with `49` isolated side-profile views + `2,297` technical WMF line drawings = `2,347` total entries), **v1.7.1 Responsive UI & Compatibility** refinements, **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
+This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped by professional task, including all **v1.8.2 Play Store Readiness (R8 + Flavors + Signed AAB), `FileProvider` Export & Role Polish**, **v1.8.1 Role Picker Mapping & Search Ranking Guardrails**, **v1.8.0 Workspace Role Picker, App-Wide Copy-to-Clipboard & AML/KYC Dealer Compliance Workbench v2 (SQLite v4)**, **v1.7.2 Classic Diamond Illustrations** (`50` restored classic pinkish diamond cuts with `49` isolated side-profile views + `2,297` technical WMF line drawings = `2,347` total entries), **v1.7.1 Responsive UI** refinements, **v1.7.0 GemColor Science (`WP-01`–`WP-07`)**, **v1.5.0 Cycle II Trade & Multi-Lab**, and **v1.3.0 Professional Workstation** modules. Unresolved scientific and legal gates remain explicitly disclosed and disabled where applicable.
 
 ## Mineralogy and identification
 
@@ -59,7 +59,7 @@ This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped
 | Diamond Clarity Reference | Consult FL–I3 terminology and characteristics. |
 | Diamond Proportions | Explore a live trigonometric cross-section and proportion relationships. |
 | LGD Screening Workflow | Review screening observations and when further laboratory testing is needed. |
-| Diamond Shapes & Cuts | Study cut geometry; 2,297 expanded vector drawings in the private edition. |
+| Diamond Shapes & Cuts | Study cut geometry across 2,347 illustrations: 50 restored Classic Pinkish Illustrations (49 isolated side-profile views, default) plus 2,297 lossless technical WMF line drawings. |
 
 ## Colored gemstones and optical laboratories
 
@@ -78,7 +78,7 @@ This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped
 | Interactive Refractometer | Learn to interpret modeled readings over 1.30–1.81; not a phone-based physical measurement. |
 | Colored Stone Clarity | Study Type I/II/III clarity expectations across 63 gems. |
 | Cutting Quality Evaluator | Examine cutting characteristics with live watertight 7-cut procedural facet optics (windowing & extinction on a Munsell N6 surround). |
-| Perceptual ColorLab (WP-01 / WP-02 / WP-04) | CIE 15:2018 / CIEDE2000 / W3C OKLab / Display P3 31-hue, Tone 0–10 & Saturation 1–6 (warm/cool) explorer with watertight 303-facet 7-cut visualization, expandable Cut-Optics Simulator, Munsell N6 surround, and live pairwise ΔE00 pinned swatches. |
+| Perceptual ColorLab (WP-01 / WP-02 / WP-04) | CIE 15:2018 / CIEDE2000 / W3C OKLab / Display P3 31-hue, Tone 0–10 & Saturation 1–6 (warm/cool) explorer with watertight 303-facet 7-cut visualization, expandable Cut-Optics Simulator, Munsell N6 surround, live pairwise ΔE00 pinned swatches, and one-tap Copy Summary / Copy Full Telemetry. |
 | Opal Laboratory | Dual-layer Opal-A/CT/C vs. commercial classification, ASTM D1535-08 N1–N9 neutral body tone guide on a Munsell N6 mat, play-of-color vs. matrix guard, hydrophane safety, and assembled doublet/triplet schematics. |
 | Advanced 7-Modality Spectroscopy & Color-Change/Pleochroism (WP-06) | Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF, and XRD workflows with C11 axis guards, 8-rule UV-Vis-NIR spectral pre-flight validation, plus embedded Dual-Illuminant Color-Change (`D65`/`D55 → A`) and Polarized Malus Pleochroism simulators. |
 
@@ -95,7 +95,7 @@ This catalog summarizes MineralAtlas's unified Full Edition capabilities grouped
 
 ## Unified Inclusion Plotter
 
-Choose diamond, colored gemstone or custom crown/pavilion diagrams. Place and manipulate inclusion symbols, draw freehand or with lines and curves, undo/redo, compare and export PNG, SVG or PDF. The documented public baseline contains 14 templates; the private library offers 2,270 plotting templates including 392 verified crown/pavilion pairs. A plot records observations, not a laboratory clarity grade.
+Choose diamond, colored gemstone or custom crown/pavilion diagrams. Place and manipulate inclusion symbols (26 GIA DDG-11 symbols + 10 vector drawing tools), draw freehand or with lines and curves, undo/redo, compare and export PNG, SVG or PDF. The unified Full Edition offers 50 Classic Pinkish Illustrations (49 side-profile views), 2,270 technical vector cut templates (446 verified crown/pavilion pairs), and 14 built-in public templates. A plot records observations, not a laboratory clarity grade.
 
 ## Jewelry engineering and precious metals
 

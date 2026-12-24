@@ -1,6 +1,6 @@
 # Master Tutorial Register
 
-The [machine-readable register](MASTER_TUTORIAL_REGISTER.json) tracks current v1.7.0 Build 59 registered destinations, all 60 calculator modes, historical tutorial and screenshot identities, compatibility, cross-links and pending work. The source baseline is the verified official release and main at `01ef99ef33fb621c98e1a0ac026701c81387f545`. Original recordings retain their Build 45 provenance.
+The [machine-readable register](MASTER_TUTORIAL_REGISTER.json) tracks current **v1.8.2 (Build 64)** registered destinations, all 60 calculator modes, historical and current tutorial and screenshot identities, compatibility, cross-links, and pending work. Original tutorial recordings retain their Build 45 provenance, while the official 48-second v1.8.2 App Preview (`qoy-iZByBxg`) and incremental Build 64 captures are verified against the current release.
 
 ## Maintenance workflow
 
@@ -11,6 +11,6 @@ The [machine-readable register](MASTER_TUTORIAL_REGISTER.json) tracks current v1
 5. Build and test the website bundle locally. Compare counts and verify documentation anchors, links, poster assets and responsive behavior. Publish documentation with approval through the existing Pages workflow.
 6. Obtain owner approval for new video publication. Record actual YouTube IDs and publication status only after verified successful processing. Preserve previous video links and publication history.
 
-## Stage 2 checkpoint
+## v1.8.2 (Build 64) checkpoint
 
-The catalog synchronizes 100 registered features. Historical coverage includes 94 public videos and 246 gallery screenshots. The 13 additions and three modified descriptions are reflected in the register. Current-device validation is pending. Replacement videos 23, 26, 40 and 42 are approved for local production, without upload approval. Video 17 has scientifically correct directional captions; the current calculator UI's grouping requires clarification, documented in the formula reference. No new replacement has been published.
+The catalog synchronizes all **100 registered features**, **60 jewelry calculation modes**, **95 public YouTube videos** (including the official 48-second v1.8.2 App Preview `qoy-iZByBxg`), and **251 gallery screenshots** (224 Build 45 + 22 Build 57 + 5 incremental Build 64 captures). All four features updated since Build 59 (`lab.aml_kyc_companion`, `lab.inclusion_plotter`, `ref.color_lab`, `ref.cut_library`) are reconciled with `UniversalSearchEngine.kt` (`check_tutorial_register.py` passing with zero drift).

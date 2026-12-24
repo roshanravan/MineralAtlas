@@ -1,5 +1,53 @@
 'use strict';
 const get = id => document.getElementById(id);
+
+/* ── WearCast-style 4-Mode Theme Switcher (System / Light / Dark / AMOLED) ── */
+(function initThemeSwitcher() {
+  const select = get('theme');
+  const STORAGE_KEY = 'mineralatlas-theme';
+  const VALID = new Set(['light', 'dark', 'amoled']);
+  const apply = value => {
+    if (VALID.has(value)) document.documentElement.dataset.theme = value;
+    else delete document.documentElement.dataset.theme;
+  };
+  let saved = '';
+  try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch {}
+  if (!VALID.has(saved)) saved = '';
+  apply(saved);
+  if (select) {
+    select.value = saved;
+    select.addEventListener('change', () => {
+      const next = VALID.has(select.value) ? select.value : '';
+      apply(next);
+      try {
+        if (next) localStorage.setItem(STORAGE_KEY, next);
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+    });
+  }
+  window.addEventListener('storage', e => {
+    if (e.key !== STORAGE_KEY) return;
+    const next = VALID.has(e.newValue || '') ? e.newValue : '';
+    apply(next);
+    if (select) select.value = next;
+  });
+})();
+
+/* ── Official 48-Second App Preview Video (Privacy-First Click-to-Play) ── */
+(function initPreviewVideo() {
+  const btn = get('preview-video-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.className = 'video-player';
+    iframe.title = 'MineralAtlas v1.8.2 Official 48-Second App Preview';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/qoy-iZByBxg?autoplay=1&rel=0';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
+})();
+
 const repo = 'https://github.com/roshanravan/MineralAtlas/blob/main/';
 const reference = path => repo + (path.startsWith('../') ? 'docs/' + path.slice(3) : 'docs/illustrated/' + path);
 const node = (tag, text) => Object.assign(document.createElement(tag), text ? {textContent:text} : {});
@@ -240,21 +288,22 @@ function init({features,modes,screens,videos,docs}) {
   featureRender();filter();calcRender();videoRender();
 }
 
-/* ── MineralAtlas v1.5.0 Animated 3-Smartphone Hero Showcase Controller ── */
+/* ── MineralAtlas v1.8.2 Animated 3-Smartphone Hero Showcase Controller ── */
 (function initHeroShowcase() {
   const root = get('hero-showcase');
   if (!root) return;
 
   const PLAYLISTS = {
     left: {
-      domain: 'Mineralogy & Gemology',
+      domain: 'Discover & Mineralogy',
       intervalMs: 3900,
       initialDelayMs: 1400,
       slides: [
-        { img: 'v150-hero-mineralogy.webp', label: 'Mineralogy Database (4,144 Species)', alt: 'MineralAtlas v1.5.0 Build 57 Mineralogy database with 4,144 mineral species and photographs' },
-        { img: 'v150-hero-gemstone-encyclopedia.webp', label: 'Gemstone Encyclopedia (91 Profiles)', alt: 'MineralAtlas v1.5.0 Build 57 Gemstone Encyclopedia with 91 gemstone profiles and comparison' },
-        { img: 'v150-hero-identification.webp', label: 'Advanced Gemstone Identification', alt: 'MineralAtlas v1.5.0 Build 57 Advanced Gemstone Identification diagnostic filter' },
-        { img: 'v150-hero-crystals.webp', label: 'Crystallography & Crystal Systems', alt: 'MineralAtlas v1.5.0 Build 57 Crystal Systems reference with unit cell axes' },
+        { img: 'v182-discover-role-picker.webp', ver: 'v1.8.2 Build 64', label: 'Discover Hub & Role Picker (v1.8.2)', alt: 'MineralAtlas v1.8.2 Build 64 Discover Hub with Workspace Role Picker and Universal Search' },
+        { img: 'v182-role-picker-menu.webp', ver: 'v1.8.2 Build 64', label: '5 Soft-Prioritized Roles (v1.8.2)', alt: 'MineralAtlas v1.8.2 Build 64 Workspace Role Picker menu showing all 5 roles' },
+        { img: 'v150-hero-mineralogy.webp', ver: 'v1.5.0 Build 57', label: 'Mineralogy Database (4,144 Species)', alt: 'MineralAtlas v1.5.0 Build 57 Mineralogy database with 4,144 mineral species and photographs' },
+        { img: 'v150-hero-gemstone-encyclopedia.webp', ver: 'v1.5.0 Build 57', label: 'Gemstone Encyclopedia (91 Profiles)', alt: 'MineralAtlas v1.5.0 Build 57 Gemstone Encyclopedia with 91 gemstone profiles and comparison' },
+        { img: 'v150-hero-identification.webp', ver: 'v1.5.0 Build 57', label: 'Advanced Gemstone Identification', alt: 'MineralAtlas v1.5.0 Build 57 Advanced Gemstone Identification diagnostic filter' },
       ],
     },
     center: {
@@ -262,11 +311,11 @@ function init({features,modes,screens,videos,docs}) {
       intervalMs: 4600,
       initialDelayMs: 2800,
       slides: [
-        { img: 'v150-hero-fancy-diamond.webp', label: 'Fancy Color Diamond Laboratory', alt: 'MineralAtlas v1.5.0 Build 57 Fancy Color Diamond Laboratory with GIA 27-hue wheel' },
-        { img: 'v150-03-advanced-spectroscopy.webp', label: 'Advanced 7-Modality Spectroscopy', alt: 'MineralAtlas v1.5.0 Build 57 Advanced 7-Modality Spectroscopy Companion' },
-        { img: 'v150-04-opal-lab.webp', label: 'Opal Laboratory & Hydrophane Safety', alt: 'MineralAtlas v1.5.0 Build 57 Opal Laboratory with N1-N9 tone and hydrophane safety' },
-        { img: 'v150-hero-optics-lab.webp', label: 'Optical Analysis & Absorption Spectra', alt: 'MineralAtlas v1.5.0 Build 57 Optical Analysis Spectroscopy, UV and Refractometer Lab' },
-        { img: 'v150-05-shared-record.webp', label: 'Professional Examination Workbench', alt: 'MineralAtlas v1.5.0 Build 57 Unified Professional Examination Workbench' },
+        { img: 'v182-colorlab-telemetry-copy.webp', ver: 'v1.8.2 Build 64', label: 'Perceptual ColorLab & Optics (v1.8.2)', alt: 'MineralAtlas v1.8.2 Build 64 Perceptual ColorLab with procedural emerald cut, Cut Optics and Copy Telemetry' },
+        { img: 'v182-fancy-diamond-responsive.webp', ver: 'v1.8.2 Build 64', label: 'Fancy Color Diamond Lab (v1.8.2)', alt: 'MineralAtlas v1.8.2 Build 64 Fancy Color Diamond Laboratory with GIA 27-hue circle' },
+        { img: 'v150-03-advanced-spectroscopy.webp', ver: 'v1.5.0 Build 57', label: 'Advanced 7-Modality Spectroscopy', alt: 'MineralAtlas v1.5.0 Build 57 Advanced 7-Modality Spectroscopy Companion' },
+        { img: 'v150-04-opal-lab.webp', ver: 'v1.5.0 Build 57', label: 'Opal Laboratory & Hydrophane Safety', alt: 'MineralAtlas v1.5.0 Build 57 Opal Laboratory with N1-N9 tone and hydrophane safety' },
+        { img: 'v150-hero-optics-lab.webp', ver: 'v1.5.0 Build 57', label: 'Optical Analysis & Absorption Spectra', alt: 'MineralAtlas v1.5.0 Build 57 Optical Analysis Spectroscopy, UV and Refractometer Lab' },
       ],
     },
     right: {
@@ -274,12 +323,12 @@ function init({features,modes,screens,videos,docs}) {
       intervalMs: 4250,
       initialDelayMs: 3900,
       slides: [
-        { img: 'v150-02-appraisal-companion.webp', label: 'Professional Appraisal Companion', alt: 'MineralAtlas v1.5.0 Build 57 Professional Appraisal Companion and Reviewed Export' },
-        { img: 'v150-06-dealer-workbench.webp', label: 'Dealer Inventory & Memo Workbench', alt: 'MineralAtlas v1.5.0 Build 57 Dealer Inventory, Memo and Consignment Workbench' },
-        { img: 'v150-hero-diamond-price.webp', label: 'Diamond Price Calculator', alt: 'MineralAtlas v1.5.0 Build 57 Diamond Price Calculator with Traditional List 5' },
-        { img: 'v150-11-multilab-comparator.webp', label: 'Multi-Lab Report Comparator', alt: 'MineralAtlas v1.5.0 Build 57 Multi-Lab Report Comparator with C08 disclosure alert' },
-        { img: 'v150-09-brokerage-contract.webp', label: 'Brokerage & Trade Contract', alt: 'MineralAtlas v1.5.0 Build 57 Brokerage and Trade Contract largest-remainder split calculator' },
-        { img: 'v150-08-trade-credit.webp', label: 'Trade Credit & Counterparty Risk', alt: 'MineralAtlas v1.5.0 Build 57 Trade Credit and Counterparty Exposure tracker' },
+        { img: 'v182-precious-metals-copy.webp', ver: 'v1.8.2 Build 64', label: 'Precious Metals & Copy Result (v1.8.2)', alt: 'MineralAtlas v1.8.2 Build 64 Precious Metals melt valuation with gold purity bar and Copy Result' },
+        { img: 'v150-02-appraisal-companion.webp', ver: 'v1.5.0 Build 57', label: 'Professional Appraisal Companion', alt: 'MineralAtlas v1.5.0 Build 57 Professional Appraisal Companion and Reviewed Export' },
+        { img: 'v150-06-dealer-workbench.webp', ver: 'v1.5.0 Build 57', label: 'Dealer Inventory & Memo Workbench', alt: 'MineralAtlas v1.5.0 Build 57 Dealer Inventory, Memo and Consignment Workbench' },
+        { img: 'v150-hero-diamond-price.webp', ver: 'v1.5.0 Build 57', label: 'Diamond Price Calculator', alt: 'MineralAtlas v1.5.0 Build 57 Diamond Price Calculator with Traditional List 5' },
+        { img: 'v150-11-multilab-comparator.webp', ver: 'v1.5.0 Build 57', label: 'Multi-Lab Report Comparator', alt: 'MineralAtlas v1.5.0 Build 57 Multi-Lab Report Comparator with C08 disclosure alert' },
+        { img: 'v150-09-brokerage-contract.webp', ver: 'v1.5.0 Build 57', label: 'Brokerage & Trade Contract', alt: 'MineralAtlas v1.5.0 Build 57 Brokerage and Trade Contract largest-remainder split calculator' },
       ],
     },
   };
@@ -385,7 +434,7 @@ function init({features,modes,screens,videos,docs}) {
       if (!dialog || !img) return;
       img.src = 'assets/screens/' + cur.img;
       img.alt = cur.alt;
-      if (cap) cap.textContent = cfg.domain + ' · ' + cur.label + ' (v1.5.0 Build 57)';
+      if (cap) cap.textContent = cfg.domain + ' · ' + cur.label + (cur.ver ? ' (' + cur.ver + ')' : '');
       dialog.showModal();
     });
   });

@@ -32,7 +32,7 @@
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-fancy-diamond",
       "example": "../PRACTICAL_EXAMPLES.md#7-examine-a-fancy-color-diamond",
-      "screenshot": "screenshots/fancy-diamond.webp",
+      "screenshot": "screenshots/v182-fancy-diamond-responsive.webp",
       "video": {
         "number": 20,
         "status": "pending"
@@ -45,7 +45,8 @@
         "lab.fancy_diamond.compare",
         "ref.cut_library",
         "ref.color_lab"
-      ]
+      ],
+      "current_documentation": "../RELEASE_1.7.1.md"
     },
     {
       "id": "lab.fancy_diamond.builder",
@@ -664,7 +665,7 @@
     {
       "id": "ref.cut_library",
       "displayName": "Diamond Shapes & Cuts",
-      "description": "2,297 lossless vector diamond drawings across Common Cuts, Antique & Historic (Old Mine, Old European, Rose, Transitional) & Specialty Cuts with verified table %",
+      "description": "2,347 diamond illustrations: 50 restored Classic Pinkish Illustrations (with 49 side profiles, default) + 2,297 lossless technical WMF line drawings across Common, Antique & Historic & Specialty cuts",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "CutLibrary",
@@ -681,7 +682,8 @@
         "lab.fancy_diamond",
         "calc.calibrated",
         "calc.weight_estimator"
-      ]
+      ],
+      "current_documentation": "../RELEASE_1.7.2.md"
     },
     {
       "id": "lab.diamond_grading",
@@ -982,14 +984,14 @@
     {
       "id": "ref.color_lab",
       "displayName": "Hue, Tone and Saturation",
-      "description": "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround & live CIEDE2000 ΔE00 comparison",
+      "description": "Perceptual CIE/OKLCH/Display P3 31-hue, Tone 0–10 & Saturation 1–6 ColorLab with watertight 7-cut facet optics, Munsell N6 surround, live CIEDE2000 ΔE00 comparison & Copy Summary / Full Telemetry",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "ColorReference",
       "edition": "PRIVATE_ENRICHED",
       "documentation": "REGISTERED_FEATURE_INDEX.md#ref-color-lab",
       "example": null,
-      "screenshot": "screenshots/feature-ref-color-lab.webp",
+      "screenshot": "screenshots/v182-colorlab-telemetry-copy.webp",
       "video": "pending",
       "runtime": "page opened",
       "operating_instructions": "OPERATING_INSTRUCTIONS.md#ref-color-lab",
@@ -999,7 +1001,7 @@
         "lab.pearl.color_shapes",
         "ref.dictionary"
       ],
-      "current_documentation": "../RELEASE_1.7.0.md"
+      "current_documentation": "../tutorials/12_workspace_roles_and_clipboard.md"
     },
     {
       "id": "ref.dictionary",
@@ -1272,7 +1274,7 @@
     {
       "id": "lab.inclusion_plotter",
       "displayName": "Gemstone & Diamond Inclusion Plotter",
-      "description": "Unified Diamond, Colored Gemstone & Custom Crown/Pavilion plotter reusing 2,270 vector cut templates (392 verified C+P pairs), 14 public templates, custom diagram import, move/resize/rotate, freehand/line/curve, Undo/Redo, plot compare & PNG/SVG/PDF export",
+      "description": "Unified Diamond, Colored Gemstone & Custom plotter with 2,270 vector cut templates (446 verified C+P pairs), 50 Classic Pinkish Illustrations (49 side profiles), 14 built-in templates, 26 GIA DDG-11 symbols, 10 drawing tools, grouping, Undo/Redo & PNG/SVG/PDF export",
       "parentFeatureId": "",
       "subtoolId": "",
       "route": "InclusionPlotter",
@@ -1293,7 +1295,8 @@
         "lab.colored_stone_clarity",
         "ref.cut_library",
         "lab.treatments_synthetics"
-      ]
+      ],
+      "current_documentation": "../RELEASE_1.7.2.md"
     },
     {
       "id": "lab.examination_workbench",
@@ -1415,8 +1418,8 @@
     },
     {
       "id": "lab.aml_kyc_companion",
-      "displayName": "AML / KYC Organizational Companion",
-      "description": "Offline organizational KYC checklist with strict zero-free-text storage, authenticated scope enforcement, encrypted vault references, conservative expiration checks, and user-defined review thresholds",
+      "displayName": "AML / KYC Dealer Compliance Workbench",
+      "description": "Offline zero-PII dealer compliance workbench: 4 Dealer-Branded Blank PDF forms, B2B/Retail scenario checklists with hard-lock gating, split-tender & user-defined rolling thresholds, immutable SQLite v4 snapshots with expiry alerts, sensitive clipboard audit snippets & Reviewed PDF/JSON exports",
       "category": "LABORATORY",
       "parentFeatureId": "",
       "edition": "ALL_EDITIONS",
@@ -1492,7 +1495,7 @@
       "edition": "ALL_EDITIONS",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-precious-metals",
       "example": "../PRACTICAL_EXAMPLES.md#10-dilute-18k-gold-to-14k",
-      "screenshot": "screenshots/jewelry-engineering.webp",
+      "screenshot": "screenshots/v182-precious-metals-copy.webp",
       "video": {
         "number": 34,
         "status": "pending"
@@ -1504,7 +1507,8 @@
         "lab.rings_settings",
         "lab.manufacturing_bench",
         "ref.precious_metals"
-      ]
+      ],
+      "current_documentation": "../tutorials/12_workspace_roles_and_clipboard.md"
     },
     {
       "id": "lab.bracelets_bangles",
@@ -2038,7 +2042,8 @@
       "relatedFeatureIds": [
         "tool.testing_assistant",
         "beta.feedback"
-      ]
+      ],
+      "current_documentation": "../tutorials/12_workspace_roles_and_clipboard.md"
     },
     {
       "id": "tool.testing_assistant",
@@ -3751,7 +3756,7 @@
       }
     }
   ],
-  "catalog_version": "1.7.0",
-  "catalog_build": 59,
-  "catalog_commit": "01ef99ef33fb621c98e1a0ac026701c81387f545"
+  "catalog_version": "1.8.2",
+  "catalog_build": 64,
+  "catalog_commit": "c53b8031fc0ec0174387b6956e38718b3a0c92b9"
 }
