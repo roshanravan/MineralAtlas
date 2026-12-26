@@ -85,7 +85,7 @@ export const WORKBENCH_ROLES = [
       'pearl-lab', 'pearl-examine', 'pearl-compare', 'pearl-encyclopedia', 'ri-lookup',
       'identify-gemology', 'identify-quick',
       'gemstone-encyclopedia', 'gemstone-comparison', 'research-publications',
-      'lab-appraisal-companion', 'lab-examination-workbench', 'lab-multi-lab-comparator',
+      'lab-appraisal-companion', 'lab-examination-workbench', 'lab-multi-lab-comparator', 'lab-brokerage-contract',
     ],
   },
   {

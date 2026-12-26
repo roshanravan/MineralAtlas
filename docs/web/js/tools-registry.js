@@ -1,12 +1,36 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 83 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–12
- * - 16 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 85 Complete / Scoped-Lite Web Tools (androidOnly: false) — Waves 1–13a
+ * - 14 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (83) ─────────────────────────────────
+  // ── Complete & Scoped-Lite Web Tools (85) ───────────────────────────────
+  {
+    id: "lab-brokerage-contract",
+    androidId: "lab.brokerage_contract",
+    name: "Brokerage & Trade Contract",
+    shortName: "Brokerage Calculator",
+    category: "Laboratories",
+    icon: "\u25c9",
+    badge: "Scoped Lite / BigInt",
+    summary: "Stateless BigInt minor-unit commission calculator (flat, progressive slices, whole-amount cliff) & exact largest-remainder multi-broker splits (no SQLite settlement persistence)",
+    androidOnly: false,
+    load: () => import('./tools/brokerage-contract.js'),
+  },
+  {
+    id: "lab-multi-lab-comparator",
+    androidId: "lab.multi_lab_comparator",
+    name: "Multi-Lab Report Comparator",
+    shortName: "Multi-Lab Comparator",
+    category: "Laboratories",
+    icon: "\u25c9",
+    badge: "Scoped Lite / JSON",
+    summary: "Session-only side-by-side GIA, SSEF, G\u00fcbelin & AGL report comparator preserving verbatim wording, observation states, user-defined tolerances & JSON export (no SQLite revision vault)",
+    androidOnly: false,
+    load: () => import('./tools/multi-lab-comparator.js'),
+  },
   {
     id: "identify-gemology",
     androidId: "identify.gemology",
@@ -1003,7 +1027,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (16) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (14) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -1101,18 +1125,6 @@ export const TOOLS_REGISTRY = [
     androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
   },
   {
-    id: "lab-brokerage-contract",
-    androidId: "lab.brokerage_contract",
-    name: "Brokerage & Trade Contract",
-    shortName: "Brokerage & Trade Contract",
-    category: "Laboratories",
-    icon: "\u25c9",
-    badge: "Android Only",
-    summary: "Operational jewelry brokerage calculator with flat, progressive, and whole-amount commission tiers, deterministic largest-remainder multi-broker splits, and evidence-reconciled settlement",
-    androidOnly: true,
-    androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
-  },
-  {
     id: "lab-aml-kyc-companion",
     androidId: "lab.aml_kyc_companion",
     name: "AML / KYC Dealer Compliance Workbench",
@@ -1121,18 +1133,6 @@ export const TOOLS_REGISTRY = [
     icon: "\u25c9",
     badge: "Android Only",
     summary: "Offline zero-PII dealer compliance workbench: 4 Dealer-Branded Blank PDF forms, B2B/Retail scenario checklists with hard-lock gating, split-tender & user-defined rolling thresholds, immutable SQLite v4 snapshots with expiry alerts, sensitive clipboard audit snippets & Reviewed PDF/JSON exports",
-    androidOnly: true,
-    androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
-  },
-  {
-    id: "lab-multi-lab-comparator",
-    androidId: "lab.multi_lab_comparator",
-    name: "Multi-Lab Report Comparator",
-    shortName: "Multi-Lab Report Comparator",
-    category: "Laboratories",
-    icon: "\u25c9",
-    badge: "Android Only",
-    summary: "Side-by-side structured gemological report comparison preserving verbatim observation states (Observed, Negative Finding, Opinion, Not Reported) with user-defined tolerance parameters and revision lineage",
     androidOnly: true,
     androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
   },
