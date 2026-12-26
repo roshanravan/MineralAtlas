@@ -1,12 +1,48 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 69 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–7
- * - 30 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 72 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–8
+ * - 27 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (69) ─────────────────────────────────
+  // ── Complete Full-Parity Web Tools (72) ─────────────────────────────────
+  {
+    id: "diamond-recut-planner",
+    androidId: "lab.diamond_recut_planner",
+    name: "Diamond Recut & Yield Planner",
+    shortName: "Recut & Yield Planner",
+    category: "Laboratories",
+    icon: "\u25c9",
+    badge: "Meridional LP",
+    summary: "Scientifically qualified Round Brilliant diamond recutting workbench: geometry consistency, 2D meridional containment, 57-facet modeled weight yield, sensitivity range, thresholds & manual financial analysis",
+    androidOnly: false,
+    load: () => import('./tools/diamond-recut-planner.js'),
+  },
+  {
+    id: "maps-explorer",
+    androidId: "maps.explorer",
+    name: "Interactive Knowledge Map Explorer",
+    shortName: "Knowledge Maps",
+    category: "Knowledge Maps",
+    icon: "\u2726",
+    badge: "12 Maps / 748",
+    summary: "Interactive collapsible tree & cross-map search across all 12 original Mermaid mind maps & timelines (748 searchable nodes) with breadcrumb navigation",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/knowledge-maps-suite.js'); return { mount: m.mountKnowledgeMapExplorer }; },
+  },
+  {
+    id: "pub-mind-maps",
+    androidId: "pub.mind_maps",
+    name: "Educational Mind Maps",
+    shortName: "Mind Maps",
+    category: "Publications",
+    icon: "\u25a4",
+    badge: "Visual SVG",
+    summary: "Interactive radial SVG branch explorer for all 12 visual mind maps & timelines covering jewelry history, trade color terms, ruby/sapphire/emerald evaluation & diamond strategy",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/knowledge-maps-suite.js'); return { mount: m.mountEducationalMindMaps }; },
+  },
   {
     id: "fancy-diamond",
     androidId: "lab.fancy_diamond",
@@ -835,7 +871,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (30) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (27) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -1017,18 +1053,6 @@ export const TOOLS_REGISTRY = [
     androidReason: "Depends on the bundled offline illustrated atlases, 1,100+ gemological glossary database, zoomable jewelry anatomy plates, and historical reference datasets in the Android APK.",
   },
   {
-    id: "maps-explorer",
-    androidId: "maps.explorer",
-    name: "Interactive Knowledge Map Explorer",
-    shortName: "Interactive Knowledge Map\u2026",
-    category: "Knowledge Maps",
-    icon: "\u2726",
-    badge: "Android Only",
-    summary: "Interactive visual graph & collapsible tree explorer for all 12 original Mermaid mind maps & timelines (748 searchable nodes) with canonical MineralAtlas links",
-    androidOnly: true,
-    androidReason: "Depends on bundled offline knowledge-graph assets, illustrated publication diagrams, and native pan/zoom viewer in the Android Full Edition.",
-  },
-  {
     id: "lab-inclusion-plotter",
     androidId: "lab.inclusion_plotter",
     name: "Gemstone & Diamond Inclusion Plotter",
@@ -1125,18 +1149,6 @@ export const TOOLS_REGISTRY = [
     androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
   },
   {
-    id: "pub-mind-maps",
-    androidId: "pub.mind_maps",
-    name: "Educational Mind Maps",
-    shortName: "Educational Mind Maps",
-    category: "Publications",
-    icon: "\u25a4",
-    badge: "Android Only",
-    summary: "11 verified visual mind maps & timelines covering jewelry history, trade color terms, ruby/sapphire/emerald evaluation & diamond strategy",
-    androidOnly: true,
-    androidReason: "Depends on bundled offline knowledge-graph assets, illustrated publication diagrams, and native pan/zoom viewer in the Android Full Edition.",
-  },
-  {
     id: "beta-feedback",
     androidId: "beta.feedback",
     name: "Beta Testing & Feedback",
@@ -1147,18 +1159,6 @@ export const TOOLS_REGISTRY = [
     summary: "Compose structured Technical Bug, Scientific Inaccuracy, Usability Issue, or Feature Suggestion reports offline",
     androidOnly: true,
     androidReason: "Tied to Android OS diagnostics, in-app interactive Help Registry, and device/APK runtime integration.",
-  },
-  {
-    id: "lab-diamond-recut-planner",
-    androidId: "lab.diamond_recut_planner",
-    name: "Diamond Recut & Yield Planner",
-    shortName: "Diamond Recut & Yield Plan\u2026",
-    category: "Laboratories",
-    icon: "\u25c9",
-    badge: "Android Only",
-    summary: "Scientifically qualified Round Brilliant diamond recutting workbench: geometry consistency, idealized 2D/3D containment, modeled weight retention range, commercial thresholds & financial recut analysis",
-    androidOnly: true,
-    androidReason: "Requires the native 58 KB convex meridional linear-programming recut engine, multi-archetype weight-yield solver, and Android PDF report exporter.",
   },
   {
     id: "help-center",

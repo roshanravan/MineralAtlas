@@ -30,7 +30,7 @@ export const WORKBENCH_ROLES = [
       'origins-atlas', 'cabochon-weight', 'reverse-weight', 'precious-metals-ref',
       'jewelry-gift-finder', 'anniversary-finder', 'birthstone-finder',
       'lab-dealer-workbench', 'lab-trade-credit', 'lab-brokerage-contract',
-      'lab-aml-kyc-companion', 'lab-appraisal-companion', 'lab-diamond-recut-planner',
+      'lab-aml-kyc-companion', 'lab-appraisal-companion', 'diamond-recut-planner',
     ],
   },
   {
@@ -46,7 +46,7 @@ export const WORKBENCH_ROLES = [
       'cutting-quality', 'origins-atlas', 'optical-phenomena', 'trade-color-terms',
       'molar-mass', 'fancy-diamond', 'fancy-diamond-builder', 'fancy-diamond-interpreter',
       'fancy-diamond-compare', 'pearl-lab', 'pearl-examine', 'pearl-color-shapes',
-      'pearl-compare', 'gemstone-encyclopedia', 'gemstone-comparison',
+      'pearl-compare', 'gemstone-encyclopedia', 'gemstone-comparison', 'diamond-recut-planner',
       'lab-inclusion-plotter', 'lab-examination-workbench', 'lab-multi-lab-comparator', 'identify-gemology',
     ],
   },
@@ -95,8 +95,8 @@ export const WORKBENCH_ROLES = [
       'anniversary-finder', 'jewelry-gift-finder', 'jewelry-history',
       'cut-evolution', 'jewelry-styles', 'jewelry-anatomy', 'gemstone-encyclopedia',
       'gemstone-comparison', 'periodic-table', 'crystal-systems', 'research-publications',
-      'fancy-diamond', 'pearl-lab', 'pearl-color-shapes', 'ref-mineralogy',
-      'ref-dictionary', 'maps-explorer',
+      'fancy-diamond', 'pearl-lab', 'pearl-color-shapes', 'maps-explorer', 'pub-mind-maps',
+      'ref-mineralogy', 'ref-dictionary',
     ],
   },
 ];
