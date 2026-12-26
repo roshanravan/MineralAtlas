@@ -30,10 +30,20 @@
         <img src="./assets/icon.svg" width="28" height="28" alt="">
         <span>MineralAtlas <small class="brand-badge">Web</small></span>
       </a>
-      <nav class="topbar-nav" id="topbar-nav" aria-label="Pinned tools and workspace shortcuts"></nav>
+      <div class="topbar-search" id="topbar-search">
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="global-search" autocomplete="off" spellcheck="false"
+                 placeholder="Search 99 tools, formulas, labs…"
+                 aria-label="Search all 99 MineralAtlas tools"
+                 aria-autocomplete="list" aria-controls="global-search-results" aria-expanded="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="search-dropdown" id="global-search-results" role="listbox" hidden></div>
+      </div>
       <div class="topbar-right">
         <span class="offline-pill" id="offline-status" title="100% client-side offline PWA">Offline Ready</span>
-        <a class="concierge-pill" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer" title="Rayan Gems Inc. Smart Jewelry Concierge Platform · NYC">Concierge ↗</a>
+        <a class="concierge-pill" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer" title="Rayan Gems Inc. Smart Jewelry Concierge Platform · NYC">Jewelry Concierge ↗</a>
         <button type="button" id="pwa-install-btn" class="btn-sm primary" hidden>Install App</button>
         <label class="theme-control" for="theme"><span class="theme-label">Theme</span>
           <select id="theme" aria-label="Color theme">
@@ -61,6 +71,10 @@
           <span class="nav-icon" aria-hidden="true">◆</span>
           <span>Tool Hub</span>
         </a>
+        <div class="sidebar-role-box">
+          <label class="sidebar-role-label" for="sidebar-role">Workbench Role</label>
+          <select id="sidebar-role" aria-label="Workbench role"></select>
+        </div>
       </div>
       <div class="sidebar-section">
         <p class="sidebar-label" id="sidebar-web-label">Available on Web</p>

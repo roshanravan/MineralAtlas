@@ -7,16 +7,96 @@ import {
 } from './tools-registry.js';
 
 const THEME_KEY = 'mineralatlas-theme';
-const PINNED_KEY = 'mineralatlas-pinned-tools';
-const MAX_PINNED = 6;
-const DEFAULT_PINNED_IDS = [
-  'precious-metals',
-  'weight-estimator',
-  'parcel-calculator',
-  'rings-settings',
-  'pearl-weight',
-];
+const ROLE_KEY = 'mineralatlas-role';
 const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
+
+export const WORKBENCH_ROLES = [
+  {
+    id: 'all',
+    label: 'All Tools',
+    desc: 'Canonical catalog order across all 99 MineralAtlas tools',
+    categories: [],
+    boostIds: [],
+  },
+  {
+    id: 'dealer',
+    label: 'Jewelry Dealer',
+    desc: 'Prioritizes precious metals, weight/parcel pricing, jewelry sizing, trade disclosure, treatments & gift finders',
+    categories: ['Calculators', 'Laboratories'],
+    boostIds: [
+      'precious-metals', 'weight-estimator', 'parcel-calculator', 'rings-settings',
+      'pearl-weight', 'pearl-strand', 'bracelets-bangles', 'necklaces-chains',
+      'earrings', 'trade-disclosure', 'treatments-synthetics', 'trade-color-terms',
+      'origins-atlas', 'cabochon-weight', 'reverse-weight', 'precious-metals-ref',
+      'jewelry-gift-finder', 'anniversary-finder', 'birthstone-finder',
+      'lab-dealer-workbench', 'lab-trade-credit', 'lab-brokerage-contract',
+      'lab-aml-kyc-companion', 'lab-appraisal-companion', 'lab-diamond-recut-planner',
+    ],
+  },
+  {
+    id: 'gemologist',
+    label: 'Gemologist',
+    desc: 'Prioritizes optics, spectroscopy, refractometry, ColorLab, diamond screening, opal lab & synthetic separation',
+    categories: ['Laboratories', 'Identification'],
+    boostIds: [
+      'colorlab', 'absorption-spectra', 'uv-fluorescence', 'refractometer',
+      'advanced-spectroscopy', 'opal-lab', 'separation-assistant', 'treatments-synthetics',
+      'diamond-grading', 'diamond-proportions', 'lgd-screening', 'specific-gravity',
+      'birefringence', 'critical-angle', 'spectroscopy-units', 'colored-stone-clarity',
+      'cutting-quality', 'origins-atlas', 'optical-phenomena', 'trade-color-terms',
+      'molar-mass', 'lab-fancy-diamond', 'lab-pearl', 'lab-inclusion-plotter',
+      'lab-examination-workbench', 'lab-multi-lab-comparator', 'identify-gemology',
+    ],
+  },
+  {
+    id: 'bench',
+    label: 'Bench / Metalsmith',
+    desc: 'Prioritizes casting, wire/sheet/tube math, ring/setting fabrication, plating, alloy dilution & sizing',
+    categories: ['Calculators'],
+    boostIds: [
+      'precious-metals', 'manufacturing-bench', 'rings-settings', 'plating-surface',
+      'precious-metals-ref', 'bracelets-bangles', 'necklaces-chains', 'earrings',
+      'weight-estimator', 'parcel-calculator', 'unit-converter', 'cutting-quality',
+      'mohs-scale', 'cabochon-weight', 'reverse-weight', 'calc-ring-size',
+      'calc-calibrated', 'atlas-gemstone-settings', 'atlas-surface-finishes',
+      'atlas-plating-coatings', 'atlas-chain-constructions', 'atlas-clasps-findings',
+      'atlas-decorative-enameling', 'atlas-jewelry-anatomy',
+    ],
+  },
+  {
+    id: 'appraiser',
+    label: 'Appraiser / Trade',
+    desc: 'Prioritizes FTC disclosure, mounted weight estimation, diamond cut/clarity, treatments, origins & provenance',
+    categories: ['Laboratories', 'Jewelry History', 'Reference & Atlases'],
+    boostIds: [
+      'trade-disclosure', 'precious-metals', 'weight-estimator', 'cabochon-weight',
+      'reverse-weight', 'parcel-calculator', 'diamond-grading', 'diamond-proportions',
+      'lgd-screening', 'treatments-synthetics', 'trade-color-terms', 'origins-atlas',
+      'colored-stone-clarity', 'cutting-quality', 'opal-lab', 'pearl-weight',
+      'pearl-strand', 'precious-metals-ref', 'lab-appraisal-companion',
+      'lab-examination-workbench', 'lab-multi-lab-comparator', 'history-jewelry-atlas',
+      'history-period-assistant', 'tool-jewelry-description-builder',
+    ],
+  },
+  {
+    id: 'reference',
+    label: 'Reference / Student',
+    desc: 'Prioritizes atlases, hardness, chemistry, optical phenomena, ColorLab, origins & gemstone traditions',
+    categories: ['Reference & Atlases', 'Dictionary & Optics', 'Knowledge Maps'],
+    boostIds: [
+      'mohs-scale', 'molar-mass', 'unit-converter', 'optical-phenomena',
+      'origins-atlas', 'trade-color-terms', 'colored-stone-clarity', 'colorlab',
+      'absorption-spectra', 'uv-fluorescence', 'refractometer', 'diamond-grading',
+      'precious-metals-ref', 'birthstones-traditions', 'birthstone-finder',
+      'anniversary-finder', 'jewelry-gift-finder', 'ref-mineralogy',
+      'ref-gemstone-encyclopedia', 'ref-dictionary', 'ref-periodic-table',
+      'ref-crystals', 'maps-explorer', 'history-jewelry-atlas',
+    ],
+  },
+];
+
+const DEFAULT_ROLE_ID = 'dealer';
+const VALID_ROLE_IDS = new Set(WORKBENCH_ROLES.map(r => r.id));
 
 let activeUnmount = null;
 let currentRouteId = 'home';
@@ -24,108 +104,65 @@ let toastTimer = null;
 let deferredInstallPrompt = null;
 let hubFilter = { scope: 'all', category: 'All', query: '' };
 
-function sanitizePinnedIds(rawIds) {
-  const validWebIds = new Set(WEB_TOOLS.map(t => t.id));
-  const out = [];
-  for (const id of rawIds || []) {
-    if (validWebIds.has(id) && !out.includes(id)) {
-      out.push(id);
-      if (out.length >= MAX_PINNED) break;
-    }
-  }
-  return out;
-}
-
-function getPinnedIds() {
-  try {
-    const raw = localStorage.getItem(PINNED_KEY);
-    if (raw === null) return sanitizePinnedIds(DEFAULT_PINNED_IDS);
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return sanitizePinnedIds(parsed);
-  } catch {}
-  return sanitizePinnedIds(DEFAULT_PINNED_IDS);
-}
-
-function savePinnedIds(ids) {
-  const clean = sanitizePinnedIds(ids);
-  try { localStorage.setItem(PINNED_KEY, JSON.stringify(clean)); } catch {}
-  return clean;
-}
-
-function isToolPinned(toolId) {
-  return getPinnedIds().includes(toolId);
-}
-
-function togglePinTool(toolId) {
-  const tool = findTool(toolId);
-  if (!tool || tool.androidOnly) return false;
-  const current = getPinnedIds();
-  const exists = current.includes(tool.id);
-  let next;
-  if (exists) {
-    next = current.filter(id => id !== tool.id);
-    savePinnedIds(next);
-    showToast(`Unpinned ${tool.shortName} from top bar`);
-  } else {
-    if (current.length >= MAX_PINNED) {
-      showToast(`Top bar holds up to ${MAX_PINNED} pinned tools — unpin one first`);
-      return false;
-    }
-    next = [...current, tool.id];
-    savePinnedIds(next);
-    showToast(`Pinned ${tool.shortName} to top bar`);
-  }
-  renderTopbarNav();
-  updateActiveNav(currentRouteId);
-  syncPinButtons();
-  return !exists;
-}
-
-function syncPinButtons() {
-  const pinnedSet = new Set(getPinnedIds());
-  document.querySelectorAll('[data-pin-tool]').forEach(btn => {
-    const id = btn.dataset.pinTool;
-    const pinned = pinnedSet.has(id);
-    const label = btn.dataset.pinName || 'tool';
-    btn.setAttribute('aria-pressed', String(pinned));
-    btn.setAttribute('aria-label', pinned ? `Unpin ${label} from top bar` : `Pin ${label} to top bar`);
-    btn.title = pinned ? `Unpin ${label} from top bar` : `Pin ${label} to top bar`;
-    if (btn.classList.contains('tool-pin-btn')) {
-      btn.textContent = pinned ? '★ Pinned' : '☆ Pin to Top Bar';
-    } else {
-      btn.textContent = pinned ? '★' : '☆';
-    }
-  });
-}
-
-function renderTopbarNav() {
-  const topNav = document.getElementById('topbar-nav');
-  if (!topNav) return;
-  topNav.innerHTML = '';
-
-  const homeTop = document.createElement('a');
-  homeTop.href = '#home';
-  homeTop.dataset.route = 'home';
-  homeTop.textContent = `Tool Hub (${TOOLS_REGISTRY.length})`;
-  topNav.appendChild(homeTop);
-
-  for (const id of getPinnedIds()) {
-    const t = findTool(id);
-    if (!t || t.androidOnly) continue;
-    const topLink = document.createElement('a');
-    topLink.href = `#${t.id}`;
-    topLink.dataset.route = t.id;
-    topLink.textContent = t.shortName;
-    topNav.appendChild(topLink);
-  }
-}
-
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function getRoleId() {
+  try {
+    const raw = localStorage.getItem(ROLE_KEY);
+    if (raw && VALID_ROLE_IDS.has(raw)) return raw;
+  } catch {}
+  return DEFAULT_ROLE_ID;
+}
+
+function getRoleSpec(roleId = getRoleId()) {
+  return WORKBENCH_ROLES.find(r => r.id === roleId) || WORKBENCH_ROLES[0];
+}
+
+function setRoleId(roleId) {
+  const next = VALID_ROLE_IDS.has(roleId) ? roleId : DEFAULT_ROLE_ID;
+  try { localStorage.setItem(ROLE_KEY, next); } catch {}
+  syncRoleControls(next);
+  renderSidebarTools();
+  updateActiveNav(currentRouteId);
+  if (currentRouteId === 'home') {
+    const view = document.getElementById('app-view');
+    if (view) renderHome(view);
+  }
+  return next;
+}
+
+function syncRoleControls(roleId = getRoleId()) {
+  const sideSel = document.getElementById('sidebar-role');
+  if (sideSel && sideSel.value !== roleId) sideSel.value = roleId;
+}
+
+function roleBoostRank(tool, roleSpec) {
+  if (!roleSpec || roleSpec.id === 'all') return -1;
+  const idx = roleSpec.boostIds.indexOf(tool.id);
+  return idx >= 0 ? idx : -1;
+}
+
+function sortByRole(tools, roleSpec = getRoleSpec()) {
+  if (!roleSpec || roleSpec.id === 'all') return [...tools];
+  return [...tools].sort((a, b) => {
+    const ra = roleBoostRank(a, roleSpec);
+    const rb = roleBoostRank(b, roleSpec);
+    const aBoost = ra >= 0;
+    const bBoost = rb >= 0;
+    if (aBoost && bBoost) return ra - rb;
+    if (aBoost) return -1;
+    if (bBoost) return 1;
+    const aCat = roleSpec.categories.includes(a.category) ? 0 : 1;
+    const bCat = roleSpec.categories.includes(b.category) ? 0 : 1;
+    if (aCat !== bCat) return aCat - bCat;
+    return 0;
+  });
 }
 
 function showToast(message) {
@@ -207,38 +244,193 @@ function initDrawer() {
   return { closeDrawer: () => setOpen(false) };
 }
 
-function buildNavMenus() {
+function scoreToolForSearch(tool, query, roleSpec) {
+  const q = query.trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const nameL = tool.name.toLowerCase();
+  const shortL = tool.shortName.toLowerCase();
+  const catL = tool.category.toLowerCase();
+  const sumL = tool.summary.toLowerCase();
+  const aidL = tool.androidId.toLowerCase();
+  const hay = `${nameL} ${shortL} ${catL} ${sumL} ${aidL}`;
+
+  if (!tokens.length) {
+    const r = roleBoostRank(tool, roleSpec);
+    const webBonus = tool.androidOnly ? 0 : 120;
+    const roleBonus = r >= 0 ? (100 - r) : (roleSpec.categories.includes(tool.category) ? 10 : 0);
+    return webBonus + roleBonus;
+  }
+
+  if (!tokens.every(t => hay.includes(t))) return -1;
+
+  let score = 0;
+  if (nameL === q || shortL === q) score += 200;
+  else if (nameL.startsWith(q) || shortL.startsWith(q)) score += 140;
+  else if (nameL.includes(q) || shortL.includes(q)) score += 100;
+  else if (tokens.every(t => nameL.includes(t) || shortL.includes(t))) score += 85;
+  else if (catL.includes(q)) score += 60;
+  else score += 45;
+
+  if (!tool.androidOnly) score += 24;
+  // Soft role boost only above relevance floor (matching Android v1.8.1 guardrails)
+  if (score >= 48 && roleBoostRank(tool, roleSpec) >= 0) score += 35;
+  return score;
+}
+
+function initUniversalSearch() {
+  const wrap = document.getElementById('topbar-search');
+  const input = document.getElementById('global-search');
+  const dropdown = document.getElementById('global-search-results');
+  if (!wrap || !input || !dropdown) return;
+
+  let activeIndex = -1;
+  let currentHits = [];
+
+  const close = ({ clear = false } = {}) => {
+    dropdown.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    activeIndex = -1;
+    if (clear) input.value = '';
+  };
+
+  const renderDropdown = () => {
+    const q = input.value;
+    const roleSpec = getRoleSpec();
+    const scored = [];
+    for (const tool of TOOLS_REGISTRY) {
+      const s = scoreToolForSearch(tool, q, roleSpec);
+      if (s >= 0) scored.push({ tool, score: s });
+    }
+    scored.sort((a, b) => b.score - a.score || (a.tool.androidOnly - b.tool.androidOnly) || a.tool.name.localeCompare(b.tool.name));
+    currentHits = scored.slice(0, 14).map(x => x.tool);
+    activeIndex = currentHits.length ? 0 : -1;
+
+    const metaText = q.trim()
+      ? `${scored.length} match${scored.length === 1 ? '' : 'es'} across ${TOOLS_REGISTRY.length} tools`
+      : `Top picks for ${roleSpec.label} · ${TOOLS_REGISTRY.length} total tools`;
+
+    if (!currentHits.length) {
+      dropdown.innerHTML = `
+        <div class="search-dropdown-meta"><span>${esc(metaText)}</span><span>Esc to close</span></div>
+        <div class="search-empty">No tools match "<strong>${esc(q)}</strong>". Try "gold", "weight", "ruby", "opal", or "FTC".</div>
+      `;
+    } else {
+      dropdown.innerHTML = `
+        <div class="search-dropdown-meta"><span>${esc(metaText)}</span><span>↑↓ · Enter · Esc</span></div>
+        ${currentHits.map((t, idx) => {
+          const isRole = roleBoostRank(t, roleSpec) >= 0;
+          return `
+            <a class="search-hit${idx === activeIndex ? ' is-active' : ''}" role="option" aria-selected="${idx === activeIndex}" href="#${t.id}" data-hit-idx="${idx}">
+              <span class="search-hit-main">
+                <span class="nav-icon" aria-hidden="true">${t.icon}</span>
+                <span class="search-hit-text">
+                  <span class="search-hit-title">${esc(t.name)}</span>
+                  <span class="search-hit-cat">${esc(t.category)}${isRole ? ` · ${esc(roleSpec.label)}` : ''}</span>
+                </span>
+              </span>
+              <span class="search-hit-badges">
+                <span class="tag ${t.androidOnly ? 'warn' : 'accent'}">${t.androidOnly ? 'Android Only' : 'Web'}</span>
+              </span>
+            </a>
+          `;
+        }).join('')}
+      `;
+    }
+
+    dropdown.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+
+  const syncHighlight = () => {
+    dropdown.querySelectorAll('.search-hit').forEach((el, i) => {
+      const on = i === activeIndex;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', String(on));
+      if (on) el.scrollIntoView({ block: 'nearest' });
+    });
+  };
+
+  input.addEventListener('focus', renderDropdown);
+  input.addEventListener('input', renderDropdown);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close({ clear: true });
+      input.blur();
+      return;
+    }
+    if (dropdown.hidden) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (currentHits.length) { activeIndex = (activeIndex + 1) % currentHits.length; syncHighlight(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (currentHits.length) { activeIndex = (activeIndex - 1 + currentHits.length) % currentHits.length; syncHighlight(); }
+    } else if (e.key === 'Enter') {
+      if (currentHits.length) {
+        e.preventDefault();
+        const chosen = currentHits[Math.max(0, activeIndex)];
+        close({ clear: true });
+        input.blur();
+        location.hash = `#${chosen.id}`;
+      }
+    }
+  });
+
+  dropdown.addEventListener('click', e => {
+    const hit = e.target.closest('.search-hit');
+    if (!hit) return;
+    close({ clear: true });
+  });
+
+  document.addEventListener('click', e => {
+    if (!wrap.contains(e.target)) close();
+  });
+
+  window.addEventListener('keydown', e => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const editing = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      input.focus();
+      input.select();
+      renderDropdown();
+    } else if (e.key === '/' && !editing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+      renderDropdown();
+    }
+  });
+}
+
+function renderSidebarTools() {
   const sideTools = document.getElementById('sidebar-tools');
   const sideAndroid = document.getElementById('sidebar-android-tools');
   const webLabel = document.getElementById('sidebar-web-label');
   const androidLabel = document.getElementById('sidebar-android-label');
+  const roleSpec = getRoleSpec();
 
   if (webLabel) webLabel.textContent = `Available on Web (${WEB_TOOLS.length})`;
   if (androidLabel) androidLabel.textContent = `Android-Only Catalog (${ANDROID_ONLY_TOOLS.length})`;
 
-  renderTopbarNav();
-
-  window.addEventListener('storage', e => {
-    if (e.key !== PINNED_KEY) return;
-    renderTopbarNav();
-    updateActiveNav(currentRouteId);
-    syncPinButtons();
-  });
-
-  // All complete Web tools directly in sidebar
-  for (const tool of WEB_TOOLS) {
-    const sideLink = document.createElement('a');
-    sideLink.className = 'nav-item';
-    sideLink.href = `#${tool.id}`;
-    sideLink.dataset.route = tool.id;
-    sideLink.innerHTML = `<span class="nav-icon" aria-hidden="true">${tool.icon}</span><span>${esc(tool.shortName)}<span class="nav-meta">${esc(tool.category)}</span></span>`;
-    sideTools.appendChild(sideLink);
+  if (sideTools) {
+    sideTools.innerHTML = '';
+    for (const tool of sortByRole(WEB_TOOLS, roleSpec)) {
+      const boosted = roleBoostRank(tool, roleSpec) >= 0;
+      const sideLink = document.createElement('a');
+      sideLink.className = 'nav-item';
+      sideLink.href = `#${tool.id}`;
+      sideLink.dataset.route = tool.id;
+      sideLink.innerHTML = `<span class="nav-icon" aria-hidden="true">${tool.icon}</span><span>${esc(tool.shortName)}${boosted ? '<span class="nav-role-dot" title="Prioritized for your active role"></span>' : ''}<span class="nav-meta">${esc(tool.category)}</span></span>`;
+      sideTools.appendChild(sideLink);
+    }
   }
 
-  // All Android-only tools grouped by category in collapsible sections
   if (sideAndroid) {
+    sideAndroid.innerHTML = '';
     const byCat = new Map();
-    for (const tool of ANDROID_ONLY_TOOLS) {
+    for (const tool of sortByRole(ANDROID_ONLY_TOOLS, roleSpec)) {
       if (!byCat.has(tool.category)) byCat.set(tool.category, []);
       byCat.get(tool.category).push(tool);
     }
@@ -260,6 +452,28 @@ function buildNavMenus() {
       sideAndroid.appendChild(det);
     }
   }
+}
+
+function initRoleSelector() {
+  const sideSel = document.getElementById('sidebar-role');
+  if (sideSel) {
+    sideSel.innerHTML = WORKBENCH_ROLES.map(r => `<option value="${r.id}">${esc(r.label)}</option>`).join('');
+    sideSel.value = getRoleId();
+    sideSel.addEventListener('change', () => {
+      const next = setRoleId(sideSel.value);
+      showToast(`Workbench role: ${getRoleSpec(next).label}`);
+    });
+  }
+  window.addEventListener('storage', e => {
+    if (e.key !== ROLE_KEY) return;
+    syncRoleControls(getRoleId());
+    renderSidebarTools();
+    updateActiveNav(currentRouteId);
+    if (currentRouteId === 'home') {
+      const view = document.getElementById('app-view');
+      if (view) renderHome(view);
+    }
+  });
 }
 
 function updateActiveNav(routeId) {
@@ -287,23 +501,23 @@ function renderPartnerCardHtml() {
           <p class="muted" style="font-size:.8rem;margin:0">50 West 47th Street, #1101, New York, NY 10036</p>
         </div>
         <div class="partner-card-cta">
-          <a class="btn" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer">Open Concierge ↗</a>
+          <a class="btn" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer">Open Jewelry Concierge ↗</a>
         </div>
       </div>
     </aside>
   `;
 }
 
-function renderToolCardHtml(tool, pinnedSet) {
-  const pinned = !tool.androidOnly && pinnedSet.has(tool.id);
+function renderToolCardHtml(tool, roleSpec) {
+  const boosted = roleBoostRank(tool, roleSpec) >= 0;
   return `
-    <article class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''}" data-card-href="#${tool.id}">
+    <article class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''} ${boosted && !tool.androidOnly ? 'tool-card-role' : ''}" data-card-href="#${tool.id}">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-icon ${tool.androidOnly ? 'is-android' : ''}" aria-hidden="true">${tool.icon}</span>
           <div class="tool-card-top-right">
+            ${boosted ? `<span class="tag">${esc(roleSpec.label)}</span>` : ''}
             <span class="tag ${tool.androidOnly ? 'warn' : 'accent'}">${esc(tool.androidOnly ? 'Android Only' : tool.badge)}</span>
-            ${tool.androidOnly ? '' : `<button type="button" class="pin-btn" data-pin-tool="${esc(tool.id)}" data-pin-name="${esc(tool.shortName)}" aria-pressed="${pinned}" aria-label="${pinned ? `Unpin ${esc(tool.shortName)} from top bar` : `Pin ${esc(tool.shortName)} to top bar`}" title="${pinned ? `Unpin ${esc(tool.shortName)} from top bar` : `Pin ${esc(tool.shortName)} to top bar`}">${pinned ? '★' : '☆'}</button>`}
           </div>
         </div>
         <h2 style="margin-top:.7rem;font-size:1.05rem"><a class="tool-card-link" href="#${tool.id}">${esc(tool.name)}</a></h2>
@@ -321,7 +535,7 @@ function renderToolCardHtml(tool, pinnedSet) {
 
 function renderHome(container) {
   const q = hubFilter.query.trim().toLowerCase();
-  const pinnedSet = new Set(getPinnedIds());
+  const roleSpec = getRoleSpec();
   const filtered = TOOLS_REGISTRY.filter(t => {
     if (hubFilter.scope === 'web' && t.androidOnly) return false;
     if (hubFilter.scope === 'android' && !t.androidOnly) return false;
@@ -333,8 +547,8 @@ function renderHome(container) {
     return true;
   });
 
-  const webFiltered = filtered.filter(t => !t.androidOnly);
-  const androidFiltered = filtered.filter(t => t.androidOnly);
+  const webFiltered = sortByRole(filtered.filter(t => !t.androidOnly), roleSpec);
+  const androidFiltered = sortByRole(filtered.filter(t => t.androidOnly), roleSpec);
 
   let catalogHtml = '';
   if (!filtered.length) {
@@ -346,9 +560,9 @@ function renderHome(container) {
     catalogHtml = `
       <div class="hub-section-head">
         <h2>Available on Web (${webFiltered.length})</h2>
-        <span class="muted" style="font-size:.82rem">Click ★ on any card to pin up to ${MAX_PINNED} shortcuts to your top bar</span>
+        <span class="muted" style="font-size:.82rem">${roleSpec.id === 'all' ? 'All tools in canonical order' : `Prioritized for ${esc(roleSpec.label)} — all tools remain accessible`}</span>
       </div>
-      <div class="hub-grid">${webFiltered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+      <div class="hub-grid">${webFiltered.map(t => renderToolCardHtml(t, roleSpec)).join('')}</div>
 
       ${renderPartnerCardHtml()}
 
@@ -356,11 +570,12 @@ function renderHome(container) {
         <h2>Android-Only Catalog (${androidFiltered.length})</h2>
         <span class="muted" style="font-size:.82rem">Archive, encrypted SQLite vault, and native Android modules</span>
       </div>
-      <div class="hub-grid">${androidFiltered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+      <div class="hub-grid">${androidFiltered.map(t => renderToolCardHtml(t, roleSpec)).join('')}</div>
     `;
   } else {
+    const ordered = [...webFiltered, ...androidFiltered];
     catalogHtml = `
-      <div class="hub-grid">${filtered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+      <div class="hub-grid">${ordered.map(t => renderToolCardHtml(t, roleSpec)).join('')}</div>
       ${renderPartnerCardHtml()}
     `;
   }
@@ -380,18 +595,27 @@ function renderHome(container) {
       </div>
 
       <div class="card" style="margin-bottom:1rem">
+        <div class="role-bar" role="radiogroup" aria-label="Workbench role selector">
+          <span class="role-bar-label">Workbench Role</span>
+          ${WORKBENCH_ROLES.map(r =>
+            `<button type="button" class="chip" data-hub-role="${r.id}" aria-pressed="${roleSpec.id === r.id}" title="${esc(r.desc)}">${esc(r.label)}</button>`
+          ).join('')}
+        </div>
+        <p class="muted" style="font-size:.82rem;margin:-.25rem 0 .75rem">${esc(roleSpec.desc)}</p>
+
         <div class="hub-controls">
           <div class="chip-row" role="tablist" aria-label="Availability filter">
             <button type="button" class="chip" data-hub-scope="all" aria-pressed="${hubFilter.scope === 'all'}">All Tools (${TOOLS_REGISTRY.length})</button>
             <button type="button" class="chip" data-hub-scope="web" aria-pressed="${hubFilter.scope === 'web'}">Available on Web (${WEB_TOOLS.length})</button>
             <button type="button" class="chip" data-hub-scope="android" aria-pressed="${hubFilter.scope === 'android'}">Android Only (${ANDROID_ONLY_TOOLS.length})</button>
           </div>
-          <input type="search" id="hub-search" placeholder="Search all ${TOOLS_REGISTRY.length} tools (e.g. weight, color, SG, optics, pearl, plotter)…" value="${esc(hubFilter.query)}" style="max-width:340px">
+          <input type="search" id="hub-search" placeholder="Filter hub grid (or press / for Universal Search)…" value="${esc(hubFilter.query)}" style="max-width:340px">
         </div>
         <div class="chip-row" style="margin-top:.65rem" aria-label="Category filter">
-          ${['All', ...TOOL_CATEGORIES].map(cat =>
-            `<button type="button" class="chip" data-hub-cat="${esc(cat)}" aria-pressed="${hubFilter.category === cat}">${esc(cat)}</button>`
-          ).join('')}
+          ${['All', ...TOOL_CATEGORIES].map(cat => {
+            const isRoleCat = roleSpec.id !== 'all' && roleSpec.categories.includes(cat);
+            return `<button type="button" class="chip${isRoleCat ? ' is-role-cat' : ''}" data-hub-cat="${esc(cat)}" aria-pressed="${hubFilter.category === cat}">${esc(cat)}</button>`;
+          }).join('')}
         </div>
       </div>
 
@@ -409,12 +633,11 @@ function renderHome(container) {
     </section>
   `;
 
-  container.querySelectorAll('[data-pin-tool]').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      togglePinTool(btn.dataset.pinTool);
-    });
+  container.querySelectorAll('[data-hub-role]').forEach(btn => {
+    btn.onclick = () => {
+      const next = setRoleId(btn.dataset.hubRole);
+      showToast(`Workbench role: ${getRoleSpec(next).label}`);
+    };
   });
   container.querySelectorAll('.tool-card[data-card-href]').forEach(card => {
     card.style.cursor = 'pointer';
@@ -442,7 +665,8 @@ function renderHome(container) {
 }
 
 function renderAndroidOnly(container, tool) {
-  const quickWeb = WEB_TOOLS.slice(0, 6).map(t =>
+  const roleSpec = getRoleSpec();
+  const quickWeb = sortByRole(WEB_TOOLS, roleSpec).slice(0, 6).map(t =>
     `<a class="chip" style="text-decoration:none" href="#${t.id}">${t.icon} ${esc(t.shortName)}</a>`
   ).join('');
 
@@ -478,7 +702,7 @@ function renderAndroidOnly(container, tool) {
 
       <div class="card">
         <h3>Complete Full-Parity Tools Available Right Now on Web (${WEB_TOOLS.length})</h3>
-        <p class="muted" style="font-size:.86rem">Every Web-enabled tool below implements the full Android scientific engine with zero compromises:</p>
+        <p class="muted" style="font-size:.86rem">Top Web tools for your active <strong>${esc(roleSpec.label)}</strong> workbench:</p>
         <div class="chip-row">${quickWeb}</div>
       </div>
     </section>
@@ -513,23 +737,6 @@ function initPwa() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-}
-
-function attachToolHeaderPin(view, tool) {
-  const head = view.querySelector('.page-head');
-  if (!head || head.querySelector('[data-pin-tool]')) return;
-  const pinned = isToolPinned(tool.id);
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'pin-btn tool-pin-btn';
-  btn.dataset.pinTool = tool.id;
-  btn.dataset.pinName = tool.shortName;
-  btn.setAttribute('aria-pressed', String(pinned));
-  btn.setAttribute('aria-label', pinned ? `Unpin ${tool.shortName} from top bar` : `Pin ${tool.shortName} to top bar`);
-  btn.title = pinned ? `Unpin ${tool.shortName} from top bar` : `Pin ${tool.shortName} to top bar`;
-  btn.textContent = pinned ? '★ Pinned' : '☆ Pin to Top Bar';
-  btn.addEventListener('click', () => togglePinTool(tool.id));
-  head.appendChild(btn);
 }
 
 async function route(drawer) {
@@ -571,7 +778,6 @@ async function route(drawer) {
     view.innerHTML = '';
     const cleanup = mod.mount(view, { showToast, copyText });
     if (typeof cleanup === 'function') activeUnmount = cleanup;
-    attachToolHeaderPin(view, tool);
     document.getElementById('app-main')?.focus({ preventScroll: true });
   } catch (err) {
     view.innerHTML = `<div class="notice-banner err"><strong>Failed to load ${esc(tool.name)}:</strong> ${esc(err?.message || err)}</div>`;
@@ -580,7 +786,9 @@ async function route(drawer) {
 
 function boot() {
   initThemeSwitcher();
-  buildNavMenus();
+  initRoleSelector();
+  renderSidebarTools();
+  initUniversalSearch();
   const drawer = initDrawer();
   initPwa();
   window.addEventListener('hashchange', () => route(drawer));
