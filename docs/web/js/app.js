@@ -7,12 +7,118 @@ import {
 } from './tools-registry.js';
 
 const THEME_KEY = 'mineralatlas-theme';
+const PINNED_KEY = 'mineralatlas-pinned-tools';
+const MAX_PINNED = 6;
+const DEFAULT_PINNED_IDS = [
+  'precious-metals',
+  'weight-estimator',
+  'parcel-calculator',
+  'rings-settings',
+  'pearl-weight',
+];
 const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
 
 let activeUnmount = null;
+let currentRouteId = 'home';
 let toastTimer = null;
 let deferredInstallPrompt = null;
 let hubFilter = { scope: 'all', category: 'All', query: '' };
+
+function sanitizePinnedIds(rawIds) {
+  const validWebIds = new Set(WEB_TOOLS.map(t => t.id));
+  const out = [];
+  for (const id of rawIds || []) {
+    if (validWebIds.has(id) && !out.includes(id)) {
+      out.push(id);
+      if (out.length >= MAX_PINNED) break;
+    }
+  }
+  return out;
+}
+
+function getPinnedIds() {
+  try {
+    const raw = localStorage.getItem(PINNED_KEY);
+    if (raw === null) return sanitizePinnedIds(DEFAULT_PINNED_IDS);
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return sanitizePinnedIds(parsed);
+  } catch {}
+  return sanitizePinnedIds(DEFAULT_PINNED_IDS);
+}
+
+function savePinnedIds(ids) {
+  const clean = sanitizePinnedIds(ids);
+  try { localStorage.setItem(PINNED_KEY, JSON.stringify(clean)); } catch {}
+  return clean;
+}
+
+function isToolPinned(toolId) {
+  return getPinnedIds().includes(toolId);
+}
+
+function togglePinTool(toolId) {
+  const tool = findTool(toolId);
+  if (!tool || tool.androidOnly) return false;
+  const current = getPinnedIds();
+  const exists = current.includes(tool.id);
+  let next;
+  if (exists) {
+    next = current.filter(id => id !== tool.id);
+    savePinnedIds(next);
+    showToast(`Unpinned ${tool.shortName} from top bar`);
+  } else {
+    if (current.length >= MAX_PINNED) {
+      showToast(`Top bar holds up to ${MAX_PINNED} pinned tools — unpin one first`);
+      return false;
+    }
+    next = [...current, tool.id];
+    savePinnedIds(next);
+    showToast(`Pinned ${tool.shortName} to top bar`);
+  }
+  renderTopbarNav();
+  updateActiveNav(currentRouteId);
+  syncPinButtons();
+  return !exists;
+}
+
+function syncPinButtons() {
+  const pinnedSet = new Set(getPinnedIds());
+  document.querySelectorAll('[data-pin-tool]').forEach(btn => {
+    const id = btn.dataset.pinTool;
+    const pinned = pinnedSet.has(id);
+    const label = btn.dataset.pinName || 'tool';
+    btn.setAttribute('aria-pressed', String(pinned));
+    btn.setAttribute('aria-label', pinned ? `Unpin ${label} from top bar` : `Pin ${label} to top bar`);
+    btn.title = pinned ? `Unpin ${label} from top bar` : `Pin ${label} to top bar`;
+    if (btn.classList.contains('tool-pin-btn')) {
+      btn.textContent = pinned ? '★ Pinned' : '☆ Pin to Top Bar';
+    } else {
+      btn.textContent = pinned ? '★' : '☆';
+    }
+  });
+}
+
+function renderTopbarNav() {
+  const topNav = document.getElementById('topbar-nav');
+  if (!topNav) return;
+  topNav.innerHTML = '';
+
+  const homeTop = document.createElement('a');
+  homeTop.href = '#home';
+  homeTop.dataset.route = 'home';
+  homeTop.textContent = `Tool Hub (${TOOLS_REGISTRY.length})`;
+  topNav.appendChild(homeTop);
+
+  for (const id of getPinnedIds()) {
+    const t = findTool(id);
+    if (!t || t.androidOnly) continue;
+    const topLink = document.createElement('a');
+    topLink.href = `#${t.id}`;
+    topLink.dataset.route = t.id;
+    topLink.textContent = t.shortName;
+    topNav.appendChild(topLink);
+  }
+}
 
 function esc(s) {
   return String(s ?? '')
@@ -102,7 +208,6 @@ function initDrawer() {
 }
 
 function buildNavMenus() {
-  const topNav = document.getElementById('topbar-nav');
   const sideTools = document.getElementById('sidebar-tools');
   const sideAndroid = document.getElementById('sidebar-android-tools');
   const webLabel = document.getElementById('sidebar-web-label');
@@ -111,23 +216,14 @@ function buildNavMenus() {
   if (webLabel) webLabel.textContent = `Available on Web (${WEB_TOOLS.length})`;
   if (androidLabel) androidLabel.textContent = `Android-Only Catalog (${ANDROID_ONLY_TOOLS.length})`;
 
-  const homeTop = document.createElement('a');
-  homeTop.href = '#home';
-  homeTop.dataset.route = 'home';
-  homeTop.textContent = `Tool Hub (${TOOLS_REGISTRY.length})`;
-  topNav.appendChild(homeTop);
+  renderTopbarNav();
 
-  // Keep topbar concise with flagship Web tools
-  const topQuickIds = ['weight-estimator', 'colorlab', 'specific-gravity', 'unit-converter'];
-  for (const id of topQuickIds) {
-    const t = findTool(id);
-    if (!t) continue;
-    const topLink = document.createElement('a');
-    topLink.href = `#${t.id}`;
-    topLink.dataset.route = t.id;
-    topLink.textContent = t.shortName;
-    topNav.appendChild(topLink);
-  }
+  window.addEventListener('storage', e => {
+    if (e.key !== PINNED_KEY) return;
+    renderTopbarNav();
+    updateActiveNav(currentRouteId);
+    syncPinButtons();
+  });
 
   // All complete Web tools directly in sidebar
   for (const tool of WEB_TOOLS) {
@@ -173,8 +269,59 @@ function updateActiveNav(routeId) {
   });
 }
 
+function renderPartnerCardHtml() {
+  return `
+    <aside class="card partner-card" aria-label="First-party trade concierge partner">
+      <div class="partner-card-body">
+        <div>
+          <span class="partner-kicker">First-Party Trade Partner · New York Diamond District</span>
+          <h3 style="margin:.2rem 0 .35rem">Rayan Gems Inc. · Smart Jewelry Concierge Platform</h3>
+          <p class="muted" style="font-size:.88rem;margin:0 0 .55rem;max-width:68ch">Direct trade and client routing for bespoke gemstone &amp; diamond sourcing, estates, trade RFQ, memo requests, and independent appraisal routing.</p>
+          <div class="chip-row" style="margin-bottom:.5rem">
+            <span class="tag">Sourcing</span>
+            <span class="tag">Estates</span>
+            <span class="tag">Trade RFQ</span>
+            <span class="tag">Memo</span>
+            <span class="tag">Appraisal Routing</span>
+          </div>
+          <p class="muted" style="font-size:.8rem;margin:0">50 West 47th Street, #1101, New York, NY 10036</p>
+        </div>
+        <div class="partner-card-cta">
+          <a class="btn" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer">Open Concierge ↗</a>
+        </div>
+      </div>
+    </aside>
+  `;
+}
+
+function renderToolCardHtml(tool, pinnedSet) {
+  const pinned = !tool.androidOnly && pinnedSet.has(tool.id);
+  return `
+    <article class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''}" data-card-href="#${tool.id}">
+      <div>
+        <div class="tool-card-top">
+          <span class="tool-card-icon ${tool.androidOnly ? 'is-android' : ''}" aria-hidden="true">${tool.icon}</span>
+          <div class="tool-card-top-right">
+            <span class="tag ${tool.androidOnly ? 'warn' : 'accent'}">${esc(tool.androidOnly ? 'Android Only' : tool.badge)}</span>
+            ${tool.androidOnly ? '' : `<button type="button" class="pin-btn" data-pin-tool="${esc(tool.id)}" data-pin-name="${esc(tool.shortName)}" aria-pressed="${pinned}" aria-label="${pinned ? `Unpin ${esc(tool.shortName)} from top bar` : `Pin ${esc(tool.shortName)} to top bar`}" title="${pinned ? `Unpin ${esc(tool.shortName)} from top bar` : `Pin ${esc(tool.shortName)} to top bar`}">${pinned ? '★' : '☆'}</button>`}
+          </div>
+        </div>
+        <h2 style="margin-top:.7rem;font-size:1.05rem"><a class="tool-card-link" href="#${tool.id}">${esc(tool.name)}</a></h2>
+        <p class="muted" style="font-size:.86rem;margin-bottom:0">${esc(tool.summary)}</p>
+      </div>
+      <div class="actions" style="justify-content:space-between;margin-top:.35rem">
+        <span class="tag">${esc(tool.category)}</span>
+        <a style="color:${tool.androidOnly ? 'var(--muted)' : 'var(--accent)'};font-size:.84rem;font-weight:700;text-decoration:none" href="#${tool.id}">
+          ${tool.androidOnly ? 'Android info →' : 'Open tool →'}
+        </a>
+      </div>
+    </article>
+  `;
+}
+
 function renderHome(container) {
   const q = hubFilter.query.trim().toLowerCase();
+  const pinnedSet = new Set(getPinnedIds());
   const filtered = TOOLS_REGISTRY.filter(t => {
     if (hubFilter.scope === 'web' && t.androidOnly) return false;
     if (hubFilter.scope === 'android' && !t.androidOnly) return false;
@@ -186,26 +333,37 @@ function renderHome(container) {
     return true;
   });
 
-  const cardsHtml = filtered.length
-    ? filtered.map(tool => `
-        <a class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''}" href="#${tool.id}">
-          <div>
-            <div class="tool-card-top">
-              <span class="tool-card-icon ${tool.androidOnly ? 'is-android' : ''}" aria-hidden="true">${tool.icon}</span>
-              <span class="tag ${tool.androidOnly ? 'warn' : 'accent'}">${esc(tool.androidOnly ? 'Android Only' : tool.badge)}</span>
-            </div>
-            <h2 style="margin-top:.7rem;font-size:1.05rem">${esc(tool.name)}</h2>
-            <p class="muted" style="font-size:.86rem;margin-bottom:0">${esc(tool.summary)}</p>
-          </div>
-          <div class="actions" style="justify-content:space-between;margin-top:.35rem">
-            <span class="tag">${esc(tool.category)}</span>
-            <strong style="color:${tool.androidOnly ? 'var(--muted)' : 'var(--accent)'};font-size:.84rem">
-              ${tool.androidOnly ? 'Android info →' : 'Open tool →'}
-            </strong>
-          </div>
-        </a>
-      `).join('')
-    : `<div class="card"><p class="muted" style="margin:0">No tools match your current filter. Try clearing the search or selecting <strong>All Tools</strong>.</p></div>`;
+  const webFiltered = filtered.filter(t => !t.androidOnly);
+  const androidFiltered = filtered.filter(t => t.androidOnly);
+
+  let catalogHtml = '';
+  if (!filtered.length) {
+    catalogHtml = `
+      <div class="card"><p class="muted" style="margin:0">No tools match your current filter. Try clearing the search or selecting <strong>All Tools</strong>.</p></div>
+      ${renderPartnerCardHtml()}
+    `;
+  } else if (hubFilter.scope === 'all' && webFiltered.length && androidFiltered.length) {
+    catalogHtml = `
+      <div class="hub-section-head">
+        <h2>Available on Web (${webFiltered.length})</h2>
+        <span class="muted" style="font-size:.82rem">Click ★ on any card to pin up to ${MAX_PINNED} shortcuts to your top bar</span>
+      </div>
+      <div class="hub-grid">${webFiltered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+
+      ${renderPartnerCardHtml()}
+
+      <div class="hub-section-head">
+        <h2>Android-Only Catalog (${androidFiltered.length})</h2>
+        <span class="muted" style="font-size:.82rem">Archive, encrypted SQLite vault, and native Android modules</span>
+      </div>
+      <div class="hub-grid">${androidFiltered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+    `;
+  } else {
+    catalogHtml = `
+      <div class="hub-grid">${filtered.map(t => renderToolCardHtml(t, pinnedSet)).join('')}</div>
+      ${renderPartnerCardHtml()}
+    `;
+  }
 
   container.innerHTML = `
     <section>
@@ -238,7 +396,7 @@ function renderHome(container) {
       </div>
 
       <p class="muted" style="font-size:.84rem;margin:0 0 .5rem">Showing <strong>${filtered.length}</strong> of ${TOOLS_REGISTRY.length} MineralAtlas tools</p>
-      <div class="hub-grid">${cardsHtml}</div>
+      ${catalogHtml}
 
       <div class="card" style="margin-top:1.35rem">
         <h3>Install as an Offline App (PWA)</h3>
@@ -248,30 +406,23 @@ function renderHome(container) {
           <div class="panel"><strong>Full Android Workstation</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Need all ${TOOLS_REGISTRY.length} tools, 4,144 mineral photos, Inclusion Plotter &amp; encrypted SQLite vaults? <a href="../#install">Get Android v1.8.2</a>.</p></div>
         </div>
       </div>
-
-      <aside class="card partner-card" aria-label="First-party trade concierge partner">
-        <div class="partner-card-body">
-          <div>
-            <span class="partner-kicker">First-Party Trade Partner · New York Diamond District</span>
-            <h3 style="margin:.2rem 0 .35rem">Rayan Gems Inc. · Smart Jewelry Concierge Platform</h3>
-            <p class="muted" style="font-size:.88rem;margin:0 0 .55rem;max-width:68ch">Direct trade and client routing for bespoke gemstone &amp; diamond sourcing, estates, trade RFQ, memo requests, and independent appraisal routing.</p>
-            <div class="chip-row" style="margin-bottom:.5rem">
-              <span class="tag">Sourcing</span>
-              <span class="tag">Estates</span>
-              <span class="tag">Trade RFQ</span>
-              <span class="tag">Memo</span>
-              <span class="tag">Appraisal Routing</span>
-            </div>
-            <p class="muted" style="font-size:.8rem;margin:0">50 West 47th Street, #1101, New York, NY 10036</p>
-          </div>
-          <div class="partner-card-cta">
-            <a class="btn" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer">Open Concierge →</a>
-          </div>
-        </div>
-      </aside>
     </section>
   `;
 
+  container.querySelectorAll('[data-pin-tool]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      togglePinTool(btn.dataset.pinTool);
+    });
+  });
+  container.querySelectorAll('.tool-card[data-card-href]').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      location.hash = card.dataset.cardHref;
+    });
+  });
   container.querySelectorAll('[data-hub-scope]').forEach(btn => {
     btn.onclick = () => { hubFilter.scope = btn.dataset.hubScope; renderHome(container); };
   });
@@ -364,6 +515,23 @@ function initPwa() {
   }
 }
 
+function attachToolHeaderPin(view, tool) {
+  const head = view.querySelector('.page-head');
+  if (!head || head.querySelector('[data-pin-tool]')) return;
+  const pinned = isToolPinned(tool.id);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pin-btn tool-pin-btn';
+  btn.dataset.pinTool = tool.id;
+  btn.dataset.pinName = tool.shortName;
+  btn.setAttribute('aria-pressed', String(pinned));
+  btn.setAttribute('aria-label', pinned ? `Unpin ${tool.shortName} from top bar` : `Pin ${tool.shortName} to top bar`);
+  btn.title = pinned ? `Unpin ${tool.shortName} from top bar` : `Pin ${tool.shortName} to top bar`;
+  btn.textContent = pinned ? '★ Pinned' : '☆ Pin to Top Bar';
+  btn.addEventListener('click', () => togglePinTool(tool.id));
+  head.appendChild(btn);
+}
+
 async function route(drawer) {
   const view = document.getElementById('app-view');
   const rawHash = (location.hash || '#home').replace(/^#/, '').trim();
@@ -378,12 +546,14 @@ async function route(drawer) {
 
   const tool = findTool(routeId);
   if (!tool) {
+    currentRouteId = 'home';
     updateActiveNav('home');
     document.title = 'MineralAtlas Web · Offline Gemology & Jewelry Workstation';
     renderHome(view);
     return;
   }
 
+  currentRouteId = tool.id;
   updateActiveNav(tool.id);
 
   if (tool.androidOnly) {
@@ -401,6 +571,7 @@ async function route(drawer) {
     view.innerHTML = '';
     const cleanup = mod.mount(view, { showToast, copyText });
     if (typeof cleanup === 'function') activeUnmount = cleanup;
+    attachToolHeaderPin(view, tool);
     document.getElementById('app-main')?.focus({ preventScroll: true });
   } catch (err) {
     view.innerHTML = `<div class="notice-banner err"><strong>Failed to load ${esc(tool.name)}:</strong> ${esc(err?.message || err)}</div>`;
