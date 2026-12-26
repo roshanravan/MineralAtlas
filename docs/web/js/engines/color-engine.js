@@ -192,7 +192,7 @@ function srgbCompand(c) {
   return cl <= 0.0031308 ? 12.92 * cl : 1.055 * (cl ** (1 / 2.4)) - 0.055;
 }
 
-function srgbToXyzD65(r, g, b) {
+export function srgbToXyzD65(r, g, b) {
   const out = mul3(M_SRGB_TO_XYZ, [srgbLinearize(r), srgbLinearize(g), srgbLinearize(b)]);
   return { x: out[0], y: out[1], z: out[2] };
 }
