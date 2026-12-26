@@ -25,6 +25,49 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+function statusGlyphSvg(status) {
+  if (status === 'EXACT_TEXT_AND_STATE_MATCH' || status === 'WITHIN_USER_PARAMETER') {
+    return `<span class="ml-glyph" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.8" fill="var(--ok-border)"/></svg></span>`;
+  }
+  if (status === 'CONFLICT_REVIEW_REQUIRED' || status === 'EXCEEDS_USER_PARAMETER') {
+    return `<span class="ml-glyph" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><polygon points="6,1.3 11,10.5 1,10.5" fill="var(--warn-border)"/></svg></span>`;
+  }
+  if (status === 'INCOMPLETE_OR_NON_COMPARABLE') {
+    return `<span class="ml-glyph" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.3" fill="none" stroke="var(--muted)" stroke-width="1.8"/></svg></span>`;
+  }
+  // DIFFERING_TERMINOLOGY_REVIEW / DELTA_REPORTED_NO_TOLERANCE -> half-filled circle
+  return `<span class="ml-glyph" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.3" fill="none" stroke="var(--accent)" stroke-width="1.5"/><path d="M6,1.7 A4.3,4.3 0 0,0 6,10.3 Z" fill="var(--accent)"/></svg></span>`;
+}
+
+function renderToleranceBarSvg(label, spread, threshold, unit, decimals) {
+  if (spread == null || !Number.isFinite(spread)) return '';
+  const hasTol = threshold != null && Number.isFinite(threshold) && threshold > 0;
+  const maxScale = hasTol ? Math.max(threshold * 1.5, spread * 1.15) : Math.max(spread * 1.5, unit === 'ct' ? 0.1 : 0.25);
+  const spreadPct = Math.min(100, (spread / maxScale) * 100);
+  const tolPct = hasTol ? Math.min(96, (threshold / maxScale) * 100) : null;
+  const exceeds = hasTol && spread > threshold + 1e-12;
+  const fillColor = !hasTol ? 'var(--accent)' : (exceeds ? 'var(--err-border)' : 'var(--ok-border)');
+  const stateTxt = !hasTol
+    ? 'Raw \u0394 only (no tolerance set)'
+    : (exceeds ? `Exceeds \u00b1${threshold.toFixed(decimals)} ${unit}` : `Within \u00b1${threshold.toFixed(decimals)} ${unit}`);
+  return `
+    <div class="ml-tol-card">
+      <div class="ml-tol-head">
+        <strong>${esc(label)}</strong>
+        <span class="mono" style="color:${fillColor};font-weight:700;">\u0394 ${spread.toFixed(decimals)} ${unit}</span>
+      </div>
+      <div class="sci-svg-wrap">
+        <svg viewBox="0 0 280 28" role="img" aria-label="${esc(label)}: spread ${spread.toFixed(decimals)} ${unit}, ${esc(stateTxt)}">
+          <rect x="2" y="8" width="276" height="10" rx="5" fill="var(--surface)" stroke="var(--border)" />
+          <rect x="2" y="8" width="${Math.max(4, (276 * spreadPct) / 100).toFixed(1)}" height="10" rx="5" fill="${fillColor}" />
+          ${tolPct != null ? `<line x1="${(2 + (276 * tolPct) / 100).toFixed(1)}" y1="2" x2="${(2 + (276 * tolPct) / 100).toFixed(1)}" y2="24" stroke="var(--warn-border)" stroke-width="2" stroke-dasharray="3,2" />` : ''}
+        </svg>
+      </div>
+      <div class="muted" style="font-size:.74rem;margin-top:2px;">${esc(stateTxt)}</div>
+    </div>
+  `;
+}
+
 function clonePreset(p) {
   return {
     itemId: p.itemId,
@@ -143,6 +186,23 @@ export function mount(container, ctx) {
             <h3 style="margin:0;">Side-by-Side Verbatim Comparison Matrix</h3>
             <span class="badge ${cmp.hasConflictOrParameterExceedance ? 'warn' : 'ok'}">${cmp.hasConflictOrParameterExceedance ? 'Conflicts / Exceedances Flagged' : 'No Direct Polarity Conflicts'}</span>
           </div>
+          ${(() => {
+            const cExact = cmp.fieldComparisons.filter(f => f.status === 'EXACT_TEXT_AND_STATE_MATCH' || f.status === 'WITHIN_USER_PARAMETER').length;
+            const cDiff = cmp.fieldComparisons.filter(f => f.status === 'DIFFERING_TERMINOLOGY_REVIEW' || f.status === 'DELTA_REPORTED_NO_TOLERANCE').length;
+            const cConf = cmp.fieldComparisons.filter(f => f.status === 'CONFLICT_REVIEW_REQUIRED' || f.status === 'EXCEEDS_USER_PARAMETER').length;
+            const cInc = cmp.fieldComparisons.filter(f => f.status === 'INCOMPLETE_OR_NON_COMPARABLE').length;
+            const wtBar = renderToleranceBarSvg('Carat Weight Spread', cmp.weightSpreadCt, cmp.parametersUsed?.weightDeltaThresholdCt, 'ct', 4);
+            const dmBar = renderToleranceBarSvg('Max Dimension Spread', cmp.maxDimensionSpreadMm, cmp.parametersUsed?.dimensionDeltaThresholdMm, 'mm', 2);
+            return `
+              <div class="actions" style="margin-bottom:10px;gap:.45rem;" id="ml-diff-legend">
+                <span class="pill">${statusGlyphSvg('EXACT_TEXT_AND_STATE_MATCH')} Match / Within (${cExact})</span>
+                <span class="pill">${statusGlyphSvg('DIFFERING_TERMINOLOGY_REVIEW')} Differing / Raw \u0394 (${cDiff})</span>
+                <span class="pill">${statusGlyphSvg('CONFLICT_REVIEW_REQUIRED')} Conflict / Exceeds (${cConf})</span>
+                <span class="pill">${statusGlyphSvg('INCOMPLETE_OR_NON_COMPARABLE')} Not Reported (${cInc})</span>
+              </div>
+              ${(wtBar || dmBar) ? `<div class="ml-tol-grid" id="ml-tol-bars">${wtBar}${dmBar}</div>` : ''}
+            `;
+          })()}
           <div class="table-wrap">
             <table>
               <thead>
@@ -162,7 +222,7 @@ export function mount(container, ctx) {
                       <td><strong>${esc(fc.fieldName)}</strong></td>
                       ${cmp.reportLabels.map(lbl => `<td style="font-size:0.86rem;">${esc(fc.verbatimByReport[lbl] || '\u2014')}</td>`).join('')}
                       <td style="font-size:0.82rem;">
-                        <div><span class="badge ${bCls}">${esc(fc.statusLabel)}</span></div>
+                        <div><span class="badge ${bCls}">${statusGlyphSvg(fc.status)}${esc(fc.statusLabel)}</span></div>
                         <div class="muted" style="margin-top:4px;">${esc(fc.note)}</div>
                       </td>
                     </tr>

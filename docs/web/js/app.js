@@ -114,8 +114,58 @@ export const WORKBENCH_ROLES = [
 const DEFAULT_ROLE_ID = 'dealer';
 const VALID_ROLE_IDS = new Set(WORKBENCH_ROLES.map(r => r.id));
 
+const ANDROID_PREVIEW_MAP = {
+  'lab-examination-workbench': {
+    src: '../illustrated/screenshots/workbench.webp',
+    tier: 'Android Vault',
+    caption: 'Unified Examination Workbench · MineralAtlas Android',
+  },
+  'lab-dealer-workbench': {
+    src: '../illustrated/screenshots/v150-06-dealer-workbench.webp',
+    tier: 'Android Vault',
+    caption: 'Dealer Inventory, Memo & Consignment · MineralAtlas Android',
+  },
+  'lab-appraisal-companion': {
+    src: '../illustrated/screenshots/v150-02-appraisal-companion.webp',
+    tier: 'Android Vault',
+    caption: 'Professional Appraisal Companion · MineralAtlas Android',
+  },
+  'lab-inclusion-plotter': {
+    src: '../illustrated/screenshots/inclusion-plotter.webp',
+    tier: 'Android Native',
+    caption: 'Gemstone & Diamond Inclusion Plotter · MineralAtlas Android',
+  },
+  'help-center': {
+    src: '../illustrated/screenshots/help-center.webp',
+    tier: 'Android Native',
+    caption: 'Offline Help Center & User Guide · MineralAtlas Android',
+  },
+  'beta-feedback': {
+    src: '../illustrated/screenshots/feature-beta-feedback.webp',
+    tier: 'Android Native',
+    caption: 'Beta Testing & Feedback · MineralAtlas Android',
+  },
+  'tool-testing-assistant': {
+    src: '../illustrated/screenshots/testing-assistant.webp',
+    tier: 'Android Native',
+    caption: 'In-App Testing Assistant · MineralAtlas Android',
+  },
+};
+
+function getToolTier(tool) {
+  if (tool.androidOnly) {
+    const info = ANDROID_PREVIEW_MAP[tool.id];
+    return { cls: 'tier-android', label: info?.tier || 'Android Only', short: 'Android' };
+  }
+  if (/\b(lite|scoped)\b/i.test(tool.badge || '')) {
+    return { cls: 'tier-lite', label: 'Scoped Lite', short: 'Lite' };
+  }
+  return { cls: 'tier-full', label: 'Full Parity', short: 'Full' };
+}
+
 let activeUnmount = null;
 let currentRouteId = 'home';
+let routeSeq = 0;
 let toastTimer = null;
 let deferredInstallPrompt = null;
 let hubFilter = { scope: 'all', category: 'All', query: '' };
@@ -318,12 +368,37 @@ function initUniversalSearch() {
       if (s >= 0) scored.push({ tool, score: s });
     }
     scored.sort((a, b) => b.score - a.score || (a.tool.androidOnly - b.tool.androidOnly) || a.tool.name.localeCompare(b.tool.name));
-    currentHits = scored.slice(0, 14).map(x => x.tool);
+    const webAll = scored.filter(x => !x.tool.androidOnly).map(x => x.tool);
+    const androidAll = scored.filter(x => x.tool.androidOnly).map(x => x.tool);
+    const androidLimit = webAll.length ? Math.min(4, androidAll.length) : Math.min(14, androidAll.length);
+    const webLimit = Math.min(14 - androidLimit, webAll.length);
+    const webHits = webAll.slice(0, webLimit);
+    const androidHits = androidAll.slice(0, androidLimit);
+    currentHits = [...webHits, ...androidHits];
     activeIndex = currentHits.length ? 0 : -1;
 
     const metaText = q.trim()
       ? `${scored.length} match${scored.length === 1 ? '' : 'es'} across ${TOOLS_REGISTRY.length} tools`
       : `Top picks for ${roleSpec.label} · ${TOOLS_REGISTRY.length} total tools`;
+
+    const renderHitRow = (t, idx) => {
+      const isRole = roleBoostRank(t, roleSpec) >= 0;
+      const tier = getToolTier(t);
+      return `
+        <a class="search-hit${idx === activeIndex ? ' is-active' : ''}" role="option" aria-selected="${idx === activeIndex}" href="#${t.id}" data-hit-idx="${idx}">
+          <span class="search-hit-main">
+            <span class="nav-icon" aria-hidden="true">${t.icon}</span>
+            <span class="search-hit-text">
+              <span class="search-hit-title">${esc(t.name)}</span>
+              <span class="search-hit-cat">${esc(t.category)}${isRole ? ` · ${esc(roleSpec.label)}` : ''}</span>
+            </span>
+          </span>
+          <span class="search-hit-badges">
+            <span class="tag ${tier.cls}">${esc(tier.short)}</span>
+          </span>
+        </a>
+      `;
+    };
 
     if (!currentHits.length) {
       dropdown.innerHTML = `
@@ -331,26 +406,17 @@ function initUniversalSearch() {
         <div class="search-empty">No tools match "<strong>${esc(q)}</strong>". Try "gold", "weight", "ruby", "opal", or "FTC".</div>
       `;
     } else {
-      dropdown.innerHTML = `
-        <div class="search-dropdown-meta"><span>${esc(metaText)}</span><span>↑↓ · Enter · Esc</span></div>
-        ${currentHits.map((t, idx) => {
-          const isRole = roleBoostRank(t, roleSpec) >= 0;
-          return `
-            <a class="search-hit${idx === activeIndex ? ' is-active' : ''}" role="option" aria-selected="${idx === activeIndex}" href="#${t.id}" data-hit-idx="${idx}">
-              <span class="search-hit-main">
-                <span class="nav-icon" aria-hidden="true">${t.icon}</span>
-                <span class="search-hit-text">
-                  <span class="search-hit-title">${esc(t.name)}</span>
-                  <span class="search-hit-cat">${esc(t.category)}${isRole ? ` · ${esc(roleSpec.label)}` : ''}</span>
-                </span>
-              </span>
-              <span class="search-hit-badges">
-                <span class="tag ${t.androidOnly ? 'warn' : 'accent'}">${t.androidOnly ? 'Android Only' : 'Web'}</span>
-              </span>
-            </a>
-          `;
-        }).join('')}
-      `;
+      let html = `<div class="search-dropdown-meta"><span>${esc(metaText)}</span><span>↑↓ · Enter · Esc</span></div>`;
+      let idx = 0;
+      if (webHits.length) {
+        html += `<div class="search-group-head" role="presentation"><span>Web Tools</span><span>${webAll.length}</span></div>`;
+        for (const t of webHits) html += renderHitRow(t, idx++);
+      }
+      if (androidHits.length) {
+        html += `<div class="search-group-head" role="presentation"><span>Android Full Edition</span><span>${androidAll.length}</span></div>`;
+        for (const t of androidHits) html += renderHitRow(t, idx++);
+      }
+      dropdown.innerHTML = html;
     }
 
     dropdown.hidden = false;
@@ -390,6 +456,16 @@ function initUniversalSearch() {
         input.blur();
         location.hash = `#${chosen.id}`;
       }
+    }
+  });
+
+  dropdown.addEventListener('mousemove', e => {
+    const hit = e.target.closest('.search-hit');
+    if (!hit) return;
+    const idx = Number(hit.dataset.hitIdx);
+    if (Number.isInteger(idx) && idx !== activeIndex) {
+      activeIndex = idx;
+      syncHighlight();
     }
   });
 
@@ -526,6 +602,7 @@ function renderPartnerCardHtml() {
 
 function renderToolCardHtml(tool, roleSpec) {
   const boosted = roleBoostRank(tool, roleSpec) >= 0;
+  const tier = getToolTier(tool);
   return `
     <article class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''} ${boosted && !tool.androidOnly ? 'tool-card-role' : ''}" data-card-href="#${tool.id}">
       <div>
@@ -533,14 +610,14 @@ function renderToolCardHtml(tool, roleSpec) {
           <span class="tool-card-icon ${tool.androidOnly ? 'is-android' : ''}" aria-hidden="true">${tool.icon}</span>
           <div class="tool-card-top-right">
             ${boosted ? `<span class="tag">${esc(roleSpec.label)}</span>` : ''}
-            <span class="tag ${tool.androidOnly ? 'warn' : 'accent'}">${esc(tool.androidOnly ? 'Android Only' : tool.badge)}</span>
+            <span class="tag ${tier.cls}">${esc(tier.label)}</span>
           </div>
         </div>
         <h2 style="margin-top:.7rem;font-size:1.05rem"><a class="tool-card-link" href="#${tool.id}">${esc(tool.name)}</a></h2>
         <p class="muted" style="font-size:.86rem;margin-bottom:0">${esc(tool.summary)}</p>
       </div>
       <div class="actions" style="justify-content:space-between;margin-top:.35rem">
-        <span class="tag">${esc(tool.category)}</span>
+        <span class="tag">${esc(tool.category)}${!tool.androidOnly && tool.badge && tool.badge !== 'Full Parity' ? ` · ${esc(tool.badge)}` : ''}</span>
         <a style="color:${tool.androidOnly ? 'var(--muted)' : 'var(--accent)'};font-size:.84rem;font-weight:700;text-decoration:none" href="#${tool.id}">
           ${tool.androidOnly ? 'Android info →' : 'Open tool →'}
         </a>
@@ -565,6 +642,12 @@ function renderHome(container) {
 
   const webFiltered = sortByRole(filtered.filter(t => !t.androidOnly), roleSpec);
   const androidFiltered = sortByRole(filtered.filter(t => t.androidOnly), roleSpec);
+  const prioritizedCount = roleSpec.id === 'all'
+    ? TOOLS_REGISTRY.length
+    : TOOLS_REGISTRY.filter(t => roleBoostRank(t, roleSpec) >= 0).length;
+  const rolePillText = roleSpec.id === 'all'
+    ? `Viewing: All Tools — ${WEB_TOOLS.length} Web · ${ANDROID_ONLY_TOOLS.length} Android`
+    : `Viewing: ${roleSpec.label} — ${prioritizedCount} prioritized tools`;
 
   let catalogHtml = '';
   if (!filtered.length) {
@@ -602,8 +685,9 @@ function renderHome(container) {
         <div>
           <p class="eyebrow">MineralAtlas Web · Complete Tool Catalog (${TOOLS_REGISTRY.length} Tools)</p>
           <h1>Offline Gemology &amp; Jewelry Workstation</h1>
-          <p class="muted" style="max-width:72ch"><strong>${WEB_TOOLS.length} complete full-parity calculators &amp; laboratories</strong> run natively in your browser with exact formulas from MineralAtlas Android <code>v1.8.2 (Build 64)</code>. The remaining <strong>${ANDROID_ONLY_TOOLS.length} archive/native tools</strong> are transparently cataloged with their Android-only requirements.</p>
+          <p class="muted" style="max-width:72ch"><strong>${WEB_TOOLS.length} complete full-parity &amp; scoped-lite calculators and laboratories</strong> run natively in your browser with exact formulas from MineralAtlas Android <code>v1.8.2 (Build 64)</code>. The remaining <strong>${ANDROID_ONLY_TOOLS.length} archive/native tools</strong> are transparently cataloged with real Android previews.</p>
         </div>
+        <span class="role-active-pill" id="hub-role-pill">${esc(rolePillText)}</span>
       </div>
 
       <div class="notice-banner ok" role="note">
@@ -682,6 +766,8 @@ function renderHome(container) {
 
 function renderAndroidOnly(container, tool) {
   const roleSpec = getRoleSpec();
+  const tier = getToolTier(tool);
+  const preview = ANDROID_PREVIEW_MAP[tool.id] || null;
   const quickWeb = sortByRole(WEB_TOOLS, roleSpec).slice(0, 6).map(t =>
     `<a class="chip" style="text-decoration:none" href="#${t.id}">${t.icon} ${esc(t.shortName)}</a>`
   ).join('');
@@ -693,36 +779,72 @@ function renderAndroidOnly(container, tool) {
           <p class="eyebrow">${esc(tool.category)} · Feature ID <code>${esc(tool.androidId)}</code></p>
           <h1>${esc(tool.name)}</h1>
         </div>
-        <span class="tag warn" style="font-size:.82rem;padding:.32rem .75rem">Only available in Android version</span>
+        <span class="tag ${tier.cls}" style="font-size:.82rem;padding:.32rem .75rem">${esc(tier.label)} · Android Only</span>
       </div>
 
       <div class="card android-only-card">
-        <div class="notice-banner warn" role="note" style="margin-bottom:1rem">
-          <strong>Only available in Android version:</strong> This tool is intentionally gated on MineralAtlas Web rather than offered as a partial stub.
-        </div>
+        <div class="android-hero-grid">
+          <div>
+            <div class="notice-banner warn" role="note" style="margin-bottom:1rem">
+              <strong>Only available in Android version:</strong> This tool is intentionally gated on MineralAtlas Web rather than offered as a partial stub.
+            </div>
 
-        <h2>What This Tool Does in MineralAtlas Android</h2>
-        <p>${esc(tool.summary)}</p>
+            <div class="actions" style="margin-bottom:.65rem">
+              <span class="tag ${tier.cls}">${esc(tier.label)}</span>
+              <span class="tag">Android Full Edition v1.8.2</span>
+              <span class="tag">100% Offline</span>
+            </div>
 
-        <div class="panel" style="margin:1rem 0">
-          <strong style="display:block;margin-bottom:.3rem">Why This Tool Requires MineralAtlas Android</strong>
-          <p class="muted" style="margin:0">${esc(tool.androidReason)}</p>
-        </div>
+            <h2 style="margin-top:.2rem">What This Tool Does in MineralAtlas Android</h2>
+            <p>${esc(tool.summary)}</p>
 
-        <div class="actions" style="margin-top:1rem">
-          <a class="btn primary" href="../#install">Get MineralAtlas for Android (v1.8.2)</a>
-          <a class="btn" href="../">Explore Main MineralAtlas Site</a>
-          <a class="btn" href="#home">← Back to Web Tool Hub</a>
+            <div class="panel" style="margin:1rem 0">
+              <strong style="display:block;margin-bottom:.3rem">Why This Tool Requires MineralAtlas Android</strong>
+              <p class="muted" style="margin:0">${esc(tool.androidReason)}</p>
+            </div>
+
+            <div class="actions" style="margin-top:1rem">
+              <a class="btn primary" href="../#install">Get MineralAtlas for Android (v1.8.2)</a>
+              <a class="btn" href="../">Explore Main MineralAtlas Site</a>
+              <a class="btn" href="#home">← Back to Web Tool Hub</a>
+            </div>
+          </div>
+
+          <div class="phone-preview-col">
+            <div class="phone-bezel">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen" id="android-preview-screen">
+                ${preview ? `
+                  <img id="android-preview-img" src="${esc(preview.src)}" alt="${esc(preview.caption)}" loading="lazy" decoding="async">
+                ` : ''}
+                <div class="phone-fallback" id="android-preview-fallback"${preview ? ' hidden' : ''}>
+                  <span class="phone-fallback-icon" aria-hidden="true">${tool.icon}</span>
+                  <strong>${esc(tool.name)}</strong>
+                  <span>Preview image loads on demand when online. Available offline in MineralAtlas Android Full Edition.</span>
+                </div>
+              </div>
+            </div>
+            <span class="phone-caption">${esc(preview ? preview.caption : 'MineralAtlas Android Full Edition')}</span>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Complete Full-Parity Tools Available Right Now on Web (${WEB_TOOLS.length})</h3>
+        <h3>Complete Full-Parity &amp; Scoped-Lite Tools Available Right Now on Web (${WEB_TOOLS.length})</h3>
         <p class="muted" style="font-size:.86rem">Top Web tools for your active <strong>${esc(roleSpec.label)}</strong> workbench:</p>
         <div class="chip-row">${quickWeb}</div>
       </div>
     </section>
   `;
+
+  const img = container.querySelector('#android-preview-img');
+  const fallback = container.querySelector('#android-preview-fallback');
+  if (img && fallback) {
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      fallback.hidden = false;
+    });
+  }
 }
 
 function initPwa() {
@@ -756,6 +878,7 @@ function initPwa() {
 }
 
 async function route(drawer) {
+  const seq = ++routeSeq;
   const view = document.getElementById('app-view');
   const rawHash = (location.hash || '#home').replace(/^#/, '').trim();
   const routeId = rawHash || 'home';
@@ -791,12 +914,18 @@ async function route(drawer) {
 
   try {
     const mod = await tool.load();
+    if (seq !== routeSeq) return;
     view.innerHTML = '';
     const navigate = id => { location.hash = `#${id}`; };
     const cleanup = mod.mount(view, { showToast, copyText, navigate });
+    if (seq !== routeSeq) {
+      if (typeof cleanup === 'function') { try { cleanup(); } catch {} }
+      return;
+    }
     if (typeof cleanup === 'function') activeUnmount = cleanup;
     document.getElementById('app-main')?.focus({ preventScroll: true });
   } catch (err) {
+    if (seq !== routeSeq) return;
     view.innerHTML = `<div class="notice-banner err"><strong>Failed to load ${esc(tool.name)}:</strong> ${esc(err?.message || err)}</div>`;
   }
 }

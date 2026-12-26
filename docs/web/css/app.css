@@ -152,7 +152,7 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:1rem;top:1rem;z-index:100;background:var(--surface);border:2px solid var(--accent);padding:.5rem .8rem;border-radius:.5rem}
 .muted{color:var(--muted)}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
 
 /* ── Persistent Top Header Bar (WearCast-matching Theme selector) ── */
 .topbar{
@@ -215,6 +215,12 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
   display:flex;justify-content:space-between;align-items:center;gap:.5rem;
   padding:.3rem .55rem .4rem;font-size:.74rem;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:.25rem;
 }
+.search-group-head{
+  padding:.38rem .55rem .22rem;margin-top:.2rem;
+  font-size:.69rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;justify-content:space-between;
+}
+.search-group-head:first-of-type{margin-top:0}
 .search-hit{
   display:flex;align-items:center;justify-content:space-between;gap:.65rem;
   width:100%;padding:.5rem .6rem;border-radius:.5rem;border:0;background:transparent;
@@ -336,6 +342,12 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
   font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
   color:var(--accent);margin-right:.2rem;
 }
+.role-active-pill{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.78rem;font-weight:700;padding:.24rem .68rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
 .chip.is-role-cat:not([aria-pressed=true]){
   border-color:var(--accent);color:var(--accent);
 }
@@ -354,8 +366,18 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45}
 
 /* ── Shared UI Primitives ── */
-.page-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.75rem 1.2rem;margin-bottom:1.15rem}
-.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .25rem}
+.page-head,.tool-header{
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
+  gap:.75rem 1.2rem;margin-bottom:1.15rem;padding-bottom:.75rem;
+  border-bottom:1px solid var(--line);
+}
+.page-head h1,.tool-header h2{
+  font-size:clamp(1.48rem,2.7vw,2.05rem);letter-spacing:-.023em;
+  line-height:1.16;margin:.14em 0 .35em;
+}
+.page-head p,.tool-header p{max-width:74ch}
+.page-head p:last-child,.tool-header p:last-child{margin-bottom:0}
+.eyebrow{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .25rem}
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:.9rem;
   padding:1.15rem;box-shadow:var(--shadow);min-width:0;
@@ -371,6 +393,7 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
 
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid-2>*,.grid-3>*,.panel{min-width:0}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-top:1rem}
 .tool-card{
   display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;
@@ -391,6 +414,9 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
 .tag.accent{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .tag.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}
 .tag.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
+.tag.tier-full{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}
+.tag.tier-lite{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tag.tier-android{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
 
 /* ── Forms, Inputs, Buttons, Chips ── */
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
@@ -420,14 +446,13 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .chip[aria-pressed=true],.chip.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 
 /* ── Result Readouts & Tables ── */
-.tool-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.75rem 1.2rem;margin-bottom:1.15rem}
-.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.65rem}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.65rem;font-variant-numeric:tabular-nums}
 .metric{
   background:var(--bg);border:1px solid var(--line);border-radius:.7rem;
   padding:.65rem .8rem;display:flex;flex-direction:column;gap:.2rem;min-width:0;
 }
 .metric-label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.metric .metric-value{font-size:1.05rem;font-weight:800;color:var(--accent);line-height:1.25;overflow-wrap:anywhere}
+.metric .metric-value{font-size:1.05rem;font-weight:800;color:var(--accent);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .pill,.badge{
   display:inline-flex;align-items:center;gap:.3rem;font-size:.73rem;font-weight:700;
   padding:.18rem .58rem;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);white-space:nowrap;
@@ -437,8 +462,8 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .metric-hero{
   background:var(--panel);border:1px solid var(--accent);border-radius:.85rem;padding:1rem 1.15rem;margin-bottom:.9rem;
 }
-.metric-value{font-size:clamp(1.65rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.15}
-.metric-sub{font-size:.9rem;color:var(--muted);margin-top:.2rem}
+.metric-value{font-size:clamp(1.65rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.15;font-variant-numeric:tabular-nums}
+.metric-sub{font-size:.9rem;color:var(--muted);margin-top:.2rem;font-variant-numeric:tabular-nums}
 .kv-list{display:grid;gap:.45rem;margin:.75rem 0}
 .kv-row{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem;
@@ -446,10 +471,11 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 }
 .kv-row:last-child{border-bottom:0}
 .kv-label{color:var(--muted);font-weight:600}
-.kv-val{font-weight:700;text-align:right}
+.kv-val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:.7rem}
-table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);font-variant-numeric:tabular-nums}
 th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+td code{font-variant-numeric:tabular-nums}
 th{background:var(--panel);font-weight:700;color:var(--muted)}
 
 /* ── Weight Estimator Schematics & Pickers ── */
@@ -522,8 +548,89 @@ th{background:var(--panel);font-weight:700;color:var(--muted)}
 .pin-swatch{height:44px;border-radius:.5rem;border:1px solid rgba(128,128,128,.3);margin-bottom:.5rem}
 .telemetry-box{
   background:var(--code-bg);border:1px solid var(--line);border-radius:.65rem;padding:.75rem;
-  font:0.84rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;
+  font:0.84rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;
 }
+
+/* ── Android Gate Hero & Smartphone Bezel ── */
+.android-hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,280px);
+  gap:1.35rem;align-items:center;
+}
+.phone-preview-col{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.phone-bezel{
+  position:relative;width:100%;max-width:252px;
+  padding:10px 8px 12px;border-radius:26px;
+  background:#0a1216;border:2px solid var(--border-strong);
+  box-shadow:0 18px 38px -18px rgba(0,0,0,.65);
+}
+.phone-notch{
+  width:56px;height:5px;border-radius:999px;background:#25353c;
+  margin:0 auto 8px;
+}
+.phone-screen{
+  border-radius:16px;overflow:hidden;background:#0d1a20;
+  border:1px solid rgba(255,255,255,.08);aspect-ratio:9/19.5;
+  display:flex;align-items:center;justify-content:center;
+}
+.phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.phone-fallback{
+  padding:1.1rem .85rem;text-align:center;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
+  font-size:.8rem;line-height:1.4;
+}
+.phone-fallback-icon{font-size:2rem;color:var(--accent);line-height:1}
+.phone-caption{font-size:.75rem;color:var(--muted);text-align:center}
+
+/* ── Scientific Inline SVG Visuals & Cut Inspector ── */
+.sci-svg-card{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:.75rem .85rem;margin-bottom:14px;
+}
+.sci-svg-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;
+  margin-bottom:.5rem;
+}
+.sci-svg-wrap{width:100%;overflow:hidden;border-radius:8px}
+.sci-svg-wrap svg{display:block;width:100%;height:auto}
+.cut-inspector-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;
+  margin-bottom:.55rem;
+}
+.cut-split-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;
+}
+.cut-stage-frame{
+  display:flex;flex-direction:column;gap:.35rem;min-width:0;
+}
+.cut-stage-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+}
+.cut-stage-viewport{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--border);min-height:240px;height:280px;
+  display:flex;align-items:center;justify-content:center;
+  touch-action:none;user-select:none;
+}
+.cut-stage-viewport.is-light-bg{background:#ffffff;color:#111827}
+.cut-stage-viewport.is-dark-bg{background:#0b1418;color:#e8f1f1}
+.cut-stage-viewport.is-pannable{cursor:grab}
+.cut-stage-viewport.is-dragging{cursor:grabbing}
+.cut-stage-inner{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;padding:12px;
+  transform-origin:center center;transition:transform .12s ease-out;
+}
+.cut-stage-viewport.is-dragging .cut-stage-inner{transition:none}
+.cut-stage-inner img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.cut-stage-inner svg{max-width:100%;max-height:100%;pointer-events:none}
+.cut-mobile-only{display:none}
+.ml-glyph{display:inline-flex;align-items:center;vertical-align:middle;margin-right:.28rem;flex-shrink:0}
+.ml-tol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem;margin-bottom:.9rem}
+.ml-tol-card{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+  padding:.65rem .8rem;font-variant-numeric:tabular-nums;
+}
+.ml-tol-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.8rem;margin-bottom:.35rem}
 
 /* ── History List ── */
 .history-list{display:grid;gap:.5rem;margin-top:.65rem}
@@ -565,6 +672,10 @@ th{background:var(--panel);font-weight:700;color:var(--muted)}
   }
   .sidebar.is-open{transform:translateX(0)}
   .grid-2,.grid-3{grid-template-columns:1fr}
+  .android-hero-grid{grid-template-columns:1fr}
+  .cut-split-grid{grid-template-columns:1fr}
+  .cut-split-secondary{display:none}
+  .cut-mobile-only{display:inline-flex}
   .app-main{padding:1rem .95rem 2.5rem}
 }
 @media(max-width:560px){
@@ -579,6 +690,7 @@ th{background:var(--panel);font-weight:700;color:var(--muted)}
   .icon-btn{width:34px;height:34px;font-size:1rem}
   .schematic-box{grid-template-columns:1fr}
   .actions .btn-sm{white-space:normal;max-width:100%;text-align:left}
+  .pill,.badge,.tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}

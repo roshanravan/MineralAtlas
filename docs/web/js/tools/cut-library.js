@@ -57,6 +57,10 @@ export function mount(container, ctx) {
     strokePreset: 'standard',
     selectedId: null,
     showSideProfile: false,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    backdrop: 'auto', // 'auto' | 'light' | 'dark'
     page: 0,
   };
   const PAGE_SIZE = 24;
@@ -134,21 +138,79 @@ export function mount(container, ctx) {
     if (sel && !sel.isClassic && !vectorsLoaded && !vectorsLoading) ensureVectors();
 
     const strokeObj = CUT_STROKES.find(s => s.id === state.strokePreset) || CUT_STROKES[1];
-    const strokeColor = resolveStrokeColor(state.renderStyle);
+    const effectiveBg = state.backdrop === 'auto'
+      ? (sel?.isClassic ? 'light' : 'dark')
+      : state.backdrop;
+    const bgClass = effectiveBg === 'light' ? 'is-light-bg' : 'is-dark-bg';
+    const strokeColor = state.renderStyle === 'auto'
+      ? (effectiveBg === 'light' ? '#1d4ed8' : '#38bdf8')
+      : resolveStrokeColor(state.renderStyle);
+    const transformCss = `translate(${state.panX.toFixed(1)}px, ${state.panY.toFixed(1)}px) scale(${state.zoom})`;
+    const panClass = state.zoom > 1 ? ' is-pannable' : '';
+
+    const inspectorBar = `
+      <div class="cut-inspector-toolbar">
+        <div class="actions" style="gap:.3rem;">
+          ${[1, 1.5, 2].map(z => `<button type="button" class="btn-sm${state.zoom === z ? ' primary' : ''}" data-zoom="${z}">${z}\u00d7</button>`).join('')}
+          <button type="button" class="btn-sm" id="cut-zoom-fit">Fit</button>
+        </div>
+        <div class="actions" style="gap:.3rem;">
+          <button type="button" class="btn-sm${effectiveBg === 'light' ? ' primary' : ''}" data-bg="light">Light Stage</button>
+          <button type="button" class="btn-sm${effectiveBg === 'dark' ? ' primary' : ''}" data-bg="dark">Dark Stage</button>
+        </div>
+      </div>
+    `;
 
     let detailVisual = '';
     if (sel) {
       if (sel.isClassic) {
-        const imgFile = state.showSideProfile && sel.sideFile ? sel.sideFile : sel.imageFile;
-        detailVisual = `
-          <div style="background:#fff;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:260px;border:1px solid var(--border);">
-            <img src="${esc(classicImageUrl(imgFile))}" alt="${esc(sel.title)}" loading="lazy" style="max-width:100%;max-height:300px;object-fit:contain;" />
-          </div>
-        `;
+        if (sel.sideFile) {
+          const primaryFile = state.showSideProfile ? sel.sideFile : sel.imageFile;
+          const primaryLabel = state.showSideProfile ? 'Side Profile' : 'Face-Up Plate';
+          const secondaryFile = state.showSideProfile ? sel.imageFile : sel.sideFile;
+          const secondaryLabel = state.showSideProfile ? 'Face-Up Plate' : 'Side Profile';
+          detailVisual = `
+            ${inspectorBar}
+            <div class="cut-split-grid">
+              <div class="cut-stage-frame">
+                <span class="cut-stage-label">${primaryLabel}</span>
+                <div class="cut-stage-viewport ${bgClass}${panClass}" data-cut-pan="1">
+                  <div class="cut-stage-inner" style="transform:${transformCss}">
+                    <img src="${esc(classicImageUrl(primaryFile))}" alt="${esc(sel.title)} (${primaryLabel})" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="cut-stage-frame cut-split-secondary">
+                <span class="cut-stage-label">${secondaryLabel}</span>
+                <div class="cut-stage-viewport ${bgClass}${panClass}" data-cut-pan="1">
+                  <div class="cut-stage-inner" style="transform:${transformCss}">
+                    <img src="${esc(classicImageUrl(secondaryFile))}" alt="${esc(sel.title)} (${secondaryLabel})" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          detailVisual = `
+            ${inspectorBar}
+            <div class="cut-stage-viewport ${bgClass}${panClass}" data-cut-pan="1">
+              <div class="cut-stage-inner" style="transform:${transformCss}">
+                <img src="${esc(classicImageUrl(sel.imageFile))}" alt="${esc(sel.title)}" loading="lazy" />
+              </div>
+            </div>
+          `;
+        }
       } else if (vectorsLoaded) {
         const drawing = getDecodedVector(sel.vectorId);
         detailVisual = drawing
-          ? `<div style="background:var(--surface-2);border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:260px;max-height:320px;border:1px solid var(--border);">${renderVectorToSvg(drawing, { strokeColor, strokeWidth: strokeObj.width, size: 300, title: sel.title })}</div>`
+          ? `
+            ${inspectorBar}
+            <div class="cut-stage-viewport ${bgClass}${panClass}" data-cut-pan="1">
+              <div class="cut-stage-inner" style="transform:${transformCss}">
+                ${renderVectorToSvg(drawing, { strokeColor, strokeWidth: strokeObj.width, size: 300, title: sel.title })}
+              </div>
+            </div>
+          `
           : `<div class="notice-banner warn"><div>Vector geometry unavailable for ${esc(sel.id)}.</div></div>`;
       } else if (vectorsError) {
         detailVisual = `<div class="notice-banner err"><div>Failed to load vector binary: ${esc(vectorsError)}</div></div>`;
@@ -252,7 +314,7 @@ export function mount(container, ctx) {
                 return cleanAliases.length ? `<p class="muted" style="font-size:0.82rem;margin:0 0 10px;"><strong>Aliases:</strong> ${esc(cleanAliases.join(', '))}</p>` : '';
               })()}
               <div class="actions">
-                ${sel.isClassic && sel.sideFile ? `<button type="button" class="btn-sm primary" id="cut-toggle-side">${state.showSideProfile ? 'Show Face-Up Plate' : 'Show Side Profile'}</button>` : ''}
+                ${sel.isClassic && sel.sideFile ? `<button type="button" class="btn-sm primary cut-mobile-only" id="cut-toggle-side">${state.showSideProfile ? 'Show Face-Up Plate' : 'Show Side Profile'}</button>` : ''}
                 ${!sel.isClassic && vectorsLoaded ? `<button type="button" class="btn-sm primary" id="cut-dl-svg">Download SVG</button>` : ''}
                 <button type="button" class="btn-sm" id="cut-copy">Copy cut details</button>
               </div>
@@ -299,6 +361,7 @@ export function mount(container, ctx) {
         state.collection = btn.dataset.col;
         state.page = 0;
         state.showSideProfile = false;
+        state.zoom = 1; state.panX = 0; state.panY = 0;
         const first = filterCuts(catalog, { collection: state.collection, limit: 1 }).rows[0];
         if (first) state.selectedId = first.id;
         render();
@@ -323,8 +386,53 @@ export function mount(container, ctx) {
       btn.addEventListener('click', () => {
         state.selectedId = btn.dataset.pick;
         state.showSideProfile = false;
+        state.zoom = 1; state.panX = 0; state.panY = 0;
         render();
       });
+    });
+    container.querySelectorAll('[data-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zoom = Number(btn.dataset.zoom) || 1;
+        if (state.zoom <= 1) { state.panX = 0; state.panY = 0; }
+        render();
+      });
+    });
+    container.querySelector('#cut-zoom-fit')?.addEventListener('click', () => {
+      state.zoom = 1; state.panX = 0; state.panY = 0;
+      render();
+    });
+    container.querySelectorAll('[data-bg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.backdrop = btn.dataset.bg;
+        render();
+      });
+    });
+    container.querySelectorAll('[data-cut-pan]').forEach(vp => {
+      let dragging = false;
+      let startX = 0, startY = 0, baseX = 0, baseY = 0;
+      const syncTransforms = () => {
+        container.querySelectorAll('.cut-stage-inner').forEach(inner => {
+          inner.style.transform = `translate(${state.panX.toFixed(1)}px, ${state.panY.toFixed(1)}px) scale(${state.zoom})`;
+        });
+      };
+      vp.addEventListener('pointerdown', e => {
+        if (state.zoom <= 1) return;
+        dragging = true;
+        startX = e.clientX; startY = e.clientY;
+        baseX = state.panX; baseY = state.panY;
+        vp.classList.add('is-dragging');
+        vp.setPointerCapture?.(e.pointerId);
+      });
+      vp.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const limit = (state.zoom - 1) * 140;
+        state.panX = Math.max(-limit, Math.min(limit, baseX + (e.clientX - startX)));
+        state.panY = Math.max(-limit, Math.min(limit, baseY + (e.clientY - startY)));
+        syncTransforms();
+      });
+      const stopDrag = () => { dragging = false; vp.classList.remove('is-dragging'); };
+      vp.addEventListener('pointerup', stopDrag);
+      vp.addEventListener('pointercancel', stopDrag);
     });
     container.querySelector('#cut-toggle-side')?.addEventListener('click', () => {
       state.showSideProfile = !state.showSideProfile;

@@ -23,6 +23,90 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+function renderRiScaleSvg(parsed, candidates) {
+  const W = 720;
+  const LEFT = 20;
+  const OTL_X = 560; // 1.30 .. 1.81 linear
+  const RIGHT = 700; // 1.81 .. 2.75+ OTL compressed zone
+  const mapX = ri => {
+    const v = Math.max(1.30, Math.min(2.75, Number(ri)));
+    if (v <= 1.81) return LEFT + ((v - 1.30) / (1.81 - 1.30)) * (OTL_X - LEFT);
+    return OTL_X + ((v - 1.81) / (2.75 - 1.81)) * (RIGHT - OTL_X);
+  };
+  const top5 = (candidates || []).slice(0, 5);
+  const rowH = 19;
+  const rowsTop = 44;
+  const H = Math.max(82, rowsTop + top5.length * rowH + 16);
+  const ticks = [1.30, 1.40, 1.50, 1.60, 1.70, 1.81, 2.20, 2.65];
+
+  let windowMarkup = '';
+  const rr = parsed?.riRange;
+  if (rr) {
+    const x1 = mapX(rr.min);
+    const x2 = Math.max(x1 + 3, mapX(rr.max));
+    const xl = mapX(rr.low);
+    const xh = mapX(rr.high);
+    windowMarkup = `
+      <rect x="${x1.toFixed(1)}" y="24" width="${(x2 - x1).toFixed(1)}" height="${H - 36}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3,2" rx="3" />
+      <line x1="${xl.toFixed(1)}" y1="22" x2="${xl.toFixed(1)}" y2="${H - 12}" stroke="var(--accent)" stroke-width="1.6" />
+      ${Math.abs(xh - xl) > 1.5 ? `<line x1="${xh.toFixed(1)}" y1="22" x2="${xh.toFixed(1)}" y2="${H - 12}" stroke="var(--accent)" stroke-width="1.6" />` : ''}
+    `;
+  }
+
+  const barsMarkup = top5.map((c, idx) => {
+    const y = rowsTop + idx * rowH;
+    const x1 = mapX(c.riMin);
+    const x2 = Math.max(x1 + 5, mapX(c.riMax));
+    const isOtl = Boolean(c.otl);
+    const barFill = isOtl ? 'var(--warn-border)' : (c.kind === 'G' ? 'var(--ok-border)' : 'var(--accent)');
+    const labelText = `${c.name.length > 26 ? c.name.slice(0, 25) + '\u2026' : c.name} (${c.riDisplay})`;
+    const placeLeft = x2 > 500;
+    const tx = placeLeft ? Math.max(LEFT + 4, x1 - 6) : Math.min(RIGHT - 4, x2 + 6);
+    const anchor = placeLeft ? 'end' : 'start';
+    return `
+      <g>
+        <line x1="${LEFT}" y1="${y + 6}" x2="${RIGHT}" y2="${y + 6}" stroke="var(--border)" stroke-opacity="0.35" stroke-width="1" />
+        <rect x="${x1.toFixed(1)}" y="${y + 1}" width="${(x2 - x1).toFixed(1)}" height="10" rx="3" fill="${barFill}" fill-opacity="0.88" />
+        <text x="${tx.toFixed(1)}" y="${y + 9.5}" text-anchor="${anchor}" fill="var(--text)" font-size="10.5" font-weight="600">${esc(labelText)}</text>
+      </g>
+    `;
+  }).join('');
+
+  return `
+    <div class="sci-svg-card" id="ri-scale-strip">
+      <div class="sci-svg-head">
+        <strong style="font-size:.84rem;">Refractometer Scale Strip (1.30\u20131.81 + OTL Zone)</strong>
+        <span class="muted" style="font-size:.76rem;">
+          ${rr ? `Window: ${rr.min.toFixed(3)}\u2013${rr.max.toFixed(3)} · ` : ''}Top ${top5.length} candidate${top5.length === 1 ? '' : 's'} plotted
+        </span>
+      </div>
+      <div class="sci-svg-wrap">
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Refractometer scale from 1.30 to 1.81 plus Over-the-Limit zone above 1.81 plotting measured RI window against top candidates">
+          <defs>
+            <pattern id="ri-otl-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--warn-border)" stroke-width="1.4" stroke-opacity="0.3" />
+            </pattern>
+          </defs>
+          <rect x="${LEFT}" y="24" width="${OTL_X - LEFT}" height="${H - 36}" fill="var(--surface)" stroke="var(--border)" stroke-width="1" rx="4" />
+          <rect x="${OTL_X}" y="24" width="${RIGHT - OTL_X}" height="${H - 36}" fill="url(#ri-otl-hatch)" stroke="var(--warn-border)" stroke-width="1" rx="4" />
+          <line x1="${OTL_X}" y1="20" x2="${OTL_X}" y2="${H - 10}" stroke="var(--warn-border)" stroke-width="1.8" stroke-dasharray="4,3" />
+          <text x="${OTL_X + 6}" y="36" fill="var(--warn-text)" font-size="10" font-weight="800">OTL (&gt; 1.81)</text>
+          ${ticks.map(t => {
+            const x = mapX(t);
+            const lbl = t === 2.65 ? '2.65+' : t.toFixed(2);
+            return `
+              <line x1="${x.toFixed(1)}" y1="20" x2="${x.toFixed(1)}" y2="26" stroke="var(--muted)" stroke-width="1" />
+              <text x="${x.toFixed(1)}" y="15" text-anchor="middle" fill="${t === 1.81 ? 'var(--warn-text)' : 'var(--muted)'}" font-size="10" font-weight="${t === 1.81 ? '800' : '600'}">${lbl}</text>
+            `;
+          }).join('')}
+          ${windowMarkup}
+          ${barsMarkup || `<text x="${(LEFT + OTL_X) / 2}" y="${rowsTop + 14}" text-anchor="middle" fill="var(--muted)" font-size="11">No candidate ranges to plot for current filter</text>`}
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
 export function mount(container, ctx) {
   let alive = true;
   let data = null;
@@ -176,6 +260,8 @@ export function mount(container, ctx) {
           <button type="button" class="btn-sm${!state.showLowEvidence ? ' primary' : ''}" id="ri-tab-sup">Supported (${res.supported.length})</button>
           <button type="button" class="btn-sm${state.showLowEvidence ? ' primary' : ''}" id="ri-tab-low">Low Evidence (${res.lowEvidence.length})</button>
         </div>
+
+        ${!res.awaitingInput ? renderRiScaleSvg(res.parsed, activeList) : ''}
 
         ${res.awaitingInput ? `
           <div class="card"><p class="muted" style="margin:0;">Enter a refractive index reading, birefringence, optical character, optic sign, or name filter above.</p></div>

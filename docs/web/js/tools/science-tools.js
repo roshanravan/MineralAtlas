@@ -433,12 +433,33 @@ export function mountBirefringence(container, ctx) {
       : 'Very strong birefringence — visible facet doubling expected (e.g., Zircon, Sphene, Calcite, Moissanite)';
 
     lastCopy = `MineralAtlas Birefringence\nRI Range: ${a.toFixed(4)} – ${b.toFixed(4)}\nBirefringence (δ): ${dr.toFixed(4)}\nClass: ${band}`;
+    const pct = Math.min(100, (dr / 0.065) * 100);
+    const drBarSvg = `
+      <div class="sci-svg-card" style="margin-top:.85rem;margin-bottom:.7rem">
+        <div class="sci-svg-head">
+          <strong style="font-size:.82rem;">Double Refraction Magnitude Scale (δ)</strong>
+          <span class="mono muted" style="font-size:.76rem;">δ = ${dr.toFixed(4)}</span>
+        </div>
+        <div class="sci-svg-wrap">
+          <svg viewBox="0 0 420 56" role="img" aria-label="Birefringence magnitude scale from 0.000 to 0.065 showing ${dr.toFixed(4)}">
+            <rect x="14" y="18" width="392" height="12" rx="6" fill="var(--surface)" stroke="var(--border)" />
+            <rect x="14" y="18" width="${Math.max(4, (392 * pct) / 100).toFixed(1)}" height="12" rx="6" fill="var(--accent)" />
+            <circle cx="${(14 + (392 * pct) / 100).toFixed(1)}" cy="24" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" />
+            <text x="14" y="46" fill="var(--muted)" font-size="9.5">0.000 (SR)</text>
+            <text x="115" y="46" fill="var(--muted)" font-size="9.5" text-anchor="middle">0.015 (Mod.)</text>
+            <text x="255" y="46" fill="var(--muted)" font-size="9.5" text-anchor="middle">0.040 (Strong)</text>
+            <text x="406" y="46" fill="var(--muted)" font-size="9.5" text-anchor="end">0.065+ (Doubling)</text>
+          </svg>
+        </div>
+      </div>
+    `;
     out.innerHTML = `
       <div class="metric-hero">
         <div class="eyebrow">Birefringence (δ = |n_high − n_low|)</div>
         <div class="metric-value mono">${dr.toFixed(4)}</div>
         <div class="metric-sub">${esc(band)}</div>
       </div>
+      ${drBarSvg}
       <p class="muted" style="font-size:.82rem;margin:0">Use paired measurements from the same specimen. Crystal orientation can reduce the observed difference below the maximum birefringence.</p>
     `;
   }
@@ -512,12 +533,88 @@ export function mountCriticalAngle(container, ctx) {
     lastCopy = `MineralAtlas Critical Angle & Optical Surface\nn₁ = ${n1} · n₂ = ${n2}\nCritical Angle (θc): ${decimal(tc, 4)}°` +
       (optics ? `\nBrewster Angle (θB): ${decimal(optics.brewsterAngleDeg, 2)}°\nFresnel Normal Reflectance (R): ${decimal(optics.fresnelReflectancePct, 2)}%\nLuster Band: ${optics.lusterClass}\n${optics.lapidaryGuidance}` : '');
 
+    // Build live Snell's Law / TIR inline SVG ray schematic
+    const cx = 230, cy = 108, rayLen = 86;
+    const rad = deg => (deg * Math.PI) / 180;
+    const tcRad = rad(tc);
+    // 1) Sub-critical refracted ray (theta_i = 0.60 * theta_c)
+    const subIncDeg = Math.max(4, tc * 0.6);
+    const subIncRad = rad(subIncDeg);
+    const sinTrans = Math.min(0.995, (n1 / n2) * Math.sin(subIncRad));
+    const subTransRad = Math.asin(sinTrans);
+    const subStartX = cx - Math.sin(subIncRad) * rayLen;
+    const subStartY = cy + Math.cos(subIncRad) * rayLen;
+    const subEndX = cx + Math.sin(subTransRad) * rayLen;
+    const subEndY = cy - Math.cos(subTransRad) * rayLen;
+    // 2) Critical ray (theta_i = theta_c -> skims boundary at 90 deg)
+    const critStartX = cx - Math.sin(tcRad) * rayLen;
+    const critStartY = cy + Math.cos(tcRad) * rayLen;
+    // 3) TIR ray (theta_i > theta_c -> reflects symmetrically back into n1)
+    const tirDeg = Math.min(80, Math.max(tc + 12, tc * 1.32));
+    const tirRad = rad(tirDeg);
+    const tirStartX = cx - Math.sin(tirRad) * rayLen;
+    const tirStartY = cy + Math.cos(tirRad) * rayLen;
+    const tirEndX = cx + Math.sin(tirRad) * rayLen;
+    const tirEndY = cy + Math.cos(tirRad) * rayLen;
+    // TIR cone polygon (escape cone in lower medium: -tc .. +tc)
+    const coneL = `${(cx - Math.sin(tcRad) * 92).toFixed(1)},${(cy + Math.cos(tcRad) * 92).toFixed(1)}`;
+    const coneR = `${(cx + Math.sin(tcRad) * 92).toFixed(1)},${(cy + Math.cos(tcRad) * 92).toFixed(1)}`;
+    // Arc marker for theta_c
+    const arcR = 38;
+    const arcEndX = cx - Math.sin(tcRad) * arcR;
+    const arcEndY = cy + Math.cos(tcRad) * arcR;
+
+    const snellSvg = `
+      <div class="sci-svg-card" id="ca-snell-svg" style="margin-bottom:.85rem">
+        <div class="sci-svg-head">
+          <strong style="font-size:.82rem;">Live Snell's Law &amp; TIR Ray Schematic</strong>
+          <span class="mono muted" style="font-size:.75rem;">n₁ ${n1.toFixed(3)} → n₂ ${n2.toFixed(3)} · θc ${decimal(tc, 2)}°</span>
+        </div>
+        <div class="sci-svg-wrap">
+          <svg viewBox="0 0 460 226" role="img" aria-label="Snell law refraction and total internal reflection ray schematic for critical angle ${decimal(tc, 2)} degrees">
+            <rect x="8" y="8" width="444" height="100" fill="var(--surface)" stroke="var(--border)" stroke-width="1" rx="6" />
+            <rect x="8" y="108" width="444" height="94" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1" rx="6" />
+            <polygon points="${cx},${cy} ${coneL} ${coneR}" fill="var(--ok-bg)" fill-opacity="0.55" />
+            <line x1="8" y1="${cy}" x2="452" y2="${cy}" stroke="var(--border-strong)" stroke-width="1.6" />
+            <line x1="${cx}" y1="16" x2="${cx}" y2="196" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4,3" />
+            <text x="18" y="26" fill="var(--muted)" font-size="10.5" font-weight="700">Transmitted Medium (n₂ = ${n2.toFixed(3)})</text>
+            <text x="18" y="192" fill="var(--text)" font-size="10.5" font-weight="700">Gemstone Medium (n₁ = ${n1.toFixed(3)})</text>
+            <text x="${cx + 6}" y="26" fill="var(--muted)" font-size="9.5">Normal (0°)</text>
+            <text x="${cx}" y="192" text-anchor="middle" fill="var(--ok-text)" font-size="9.5" font-weight="700">Escape Cone (±${decimal(tc, 1)}°)</text>
+
+            <path d="M ${cx} ${cy + arcR} A ${arcR} ${arcR} 0 0 1 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" fill="none" stroke="var(--warn-border)" stroke-width="1.6" />
+            <text x="${(cx - Math.sin(tcRad * 0.55) * (arcR + 13)).toFixed(1)}" y="${(cy + Math.cos(tcRad * 0.55) * (arcR + 13)).toFixed(1)}" text-anchor="middle" fill="var(--warn-text)" font-size="10" font-weight="800">θc</text>
+
+            <line x1="${subStartX.toFixed(1)}" y1="${subStartY.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="var(--ok-border)" stroke-width="2" />
+            <line x1="${cx}" y1="${cy}" x2="${subEndX.toFixed(1)}" y2="${subEndY.toFixed(1)}" stroke="var(--ok-border)" stroke-width="2" stroke-dasharray="5,3" />
+
+            <line x1="${critStartX.toFixed(1)}" y1="${critStartY.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="var(--warn-border)" stroke-width="2.2" />
+            <line x1="${cx}" y1="${cy}" x2="${cx + 120}" y2="${cy}" stroke="var(--warn-border)" stroke-width="2.2" />
+
+            <line x1="${tirStartX.toFixed(1)}" y1="${tirStartY.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="var(--accent)" stroke-width="2.2" />
+            <line x1="${cx}" y1="${cy}" x2="${tirEndX.toFixed(1)}" y2="${tirEndY.toFixed(1)}" stroke="var(--accent)" stroke-width="2.2" />
+            <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--text)" />
+
+            <g font-size="9.8" font-weight="600">
+              <circle cx="24" cy="215" r="4" fill="var(--ok-border)" />
+              <text x="33" y="218.5" fill="var(--text)">Refracted (θᵢ &lt; θc)</text>
+              <circle cx="164" cy="215" r="4" fill="var(--warn-border)" />
+              <text x="173" y="218.5" fill="var(--text)">Critical Ray (θc = ${decimal(tc, 1)}°)</text>
+              <circle cx="326" cy="215" r="4" fill="var(--accent)" />
+              <text x="335" y="218.5" fill="var(--text)">Total Internal Reflection</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    `;
+
     out.innerHTML = `
       <div class="metric-hero">
         <div class="eyebrow">Critical Angle (θc = arcsin(n₂ / n₁))</div>
         <div class="metric-value mono">${decimal(tc, 3)}°</div>
         <div class="metric-sub">Measured from the surface normal</div>
       </div>
+      ${snellSvg}
       ${optics ? `
         <div class="kv-list">
           <div class="kv-row"><span class="kv-label">Brewster Polarizing Angle (θB)</span><span class="kv-val mono">${decimal(optics.brewsterAngleDeg, 2)}°</span></div>
