@@ -1,12 +1,24 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 74 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–9
- * - 25 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 75 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–10
+ * - 24 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (74) ─────────────────────────────────
+  // ── Complete Full-Parity Web Tools (75) ─────────────────────────────────
+  {
+    id: "gem-property-atlas",
+    androidId: "ref.gem_atlas",
+    name: "Gem Property Atlas",
+    shortName: "Gem Property Atlas",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "127 Materials",
+    summary: "Searchable 127-material GIA Charts A & B property atlas with pinned-column table, RI/SG/DR/Mohs range overlap filters, optical term filters & tool handoffs (lazy-loaded)",
+    androidOnly: false,
+    load: () => import('./tools/gem-property-atlas.js'),
+  },
   {
     id: "ring-size-converter",
     androidId: "calc.ring_size",
@@ -895,7 +907,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (25) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (24) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -1001,18 +1013,6 @@ export const TOOLS_REGISTRY = [
     icon: "\u25ce",
     badge: "Android Only",
     summary: "Compare up to four mineral profiles side by side across physical, optical, and chemical properties",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "ref-gem-atlas",
-    androidId: "ref.gem_atlas",
-    name: "Gem Property Atlas",
-    shortName: "Gem Property Atlas",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "Searchable gemstone property atlas with pinned-column comparison table and direct handoffs to Identify & SG",
     androidOnly: true,
     androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
   },
