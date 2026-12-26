@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mineralatlas-web-v1.8.2-p22';
+const CACHE_NAME = 'mineralatlas-web-v1.8.2-p23';
 const PRECACHE_URLS = [
   './',
   './index.html',
