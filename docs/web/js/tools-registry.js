@@ -1,12 +1,48 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 89 Complete / Scoped-Lite Web Tools (androidOnly: false) — Waves 1–13b
- * - 10 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 92 Complete / Scoped-Lite Web Tools (androidOnly: false) — Waves 1–14
+ * - 7 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete & Scoped-Lite Web Tools (89) ───────────────────────────────
+  // ── Complete & Scoped-Lite Web Tools (92) ───────────────────────────────
+  {
+    id: "lab-trade-credit",
+    androidId: "lab.trade_credit",
+    name: "Trade Credit & Counterparty Risk",
+    shortName: "Trade Credit (Lite)",
+    category: "Laboratories",
+    icon: "\u25c9",
+    badge: "Lite / Session-Only",
+    summary: "Stateless BigInt minor-unit credit limit utilization, 6-bucket aging & memo-to-invoice exposure what-if calculator (zero browser persistence; durable SQLite v4 ledgers stay Android-only)",
+    androidOnly: false,
+    load: () => import('./tools/trade-credit.js'),
+  },
+  {
+    id: "lab-aml-kyc-companion",
+    androidId: "lab.aml_kyc_companion",
+    name: "AML / KYC Dealer Compliance Workbench",
+    shortName: "AML / KYC (Lite)",
+    category: "Laboratories",
+    icon: "\u25c9",
+    badge: "Lite / Zero-PII",
+    summary: "Zero-PII user-defined split-tender & rolling-window threshold checker plus 4 printable blank dealer compliance checklists (no saved snapshots; encrypted vault & PDF exports stay Android-only)",
+    androidOnly: false,
+    load: () => import('./tools/aml-kyc-companion.js'),
+  },
+  {
+    id: "discover-collection",
+    androidId: "discover.collection",
+    name: "Saved Mineral Collection & Favorites",
+    shortName: "Mineral Bookmarks",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "Lite / Bookmarks",
+    summary: "Browser localStorage mineral bookmarks shelf tied to text-only Mineralogy & Mineral Comparison with JSON export/import (not an encrypted vault; use Android for durable storage & photos)",
+    androidOnly: false,
+    load: () => import('./tools/mineral-collection.js'),
+  },
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -1075,7 +1111,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (10) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (7) ────────────────────────────────────────
   {
     id: "lab-inclusion-plotter",
     androidId: "lab.inclusion_plotter",
@@ -1109,30 +1145,6 @@ export const TOOLS_REGISTRY = [
     icon: "\u25c9",
     badge: "Android Only",
     summary: "Unified offline dealer workbench on Shared Jewelry Record (SQLite v3): stock tracking, incoming/outgoing memo & consignment, partial sale/return reconciliation, ownership vs. custody, integer-minor-unit settlements & private Colored-Stone Valuation Ledger",
-    androidOnly: true,
-    androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
-  },
-  {
-    id: "lab-trade-credit",
-    androidId: "lab.trade_credit",
-    name: "Trade Credit & Counterparty Risk",
-    shortName: "Trade Credit & Counterpart\u2026",
-    category: "Laboratories",
-    icon: "\u25c9",
-    badge: "Android Only",
-    summary: "Checked-integer counterparty exposure ledger with historical as-of reconstruction, aging buckets, partial memo-to-invoice conversion without double counting, and separate multi-currency totals",
-    androidOnly: true,
-    androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
-  },
-  {
-    id: "lab-aml-kyc-companion",
-    androidId: "lab.aml_kyc_companion",
-    name: "AML / KYC Dealer Compliance Workbench",
-    shortName: "AML / KYC Dealer Complianc\u2026",
-    category: "Laboratories",
-    icon: "\u25c9",
-    badge: "Android Only",
-    summary: "Offline zero-PII dealer compliance workbench: 4 Dealer-Branded Blank PDF forms, B2B/Retail scenario checklists with hard-lock gating, split-tender & user-defined rolling thresholds, immutable SQLite v4 snapshots with expiry alerts, sensitive clipboard audit snippets & Reviewed PDF/JSON exports",
     androidOnly: true,
     androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
   },
@@ -1183,18 +1195,6 @@ export const TOOLS_REGISTRY = [
     summary: "Structured 14-category manual testing checklist (100+ test cases) with Pass/Fail tracking, regression flags, screenshot notes & TXT/CSV/JSON/PDF export",
     androidOnly: true,
     androidReason: "Tied to Android OS diagnostics, in-app interactive Help Registry, and device/APK runtime integration.",
-  },
-  {
-    id: "discover-collection",
-    androidId: "discover.collection",
-    name: "Saved Mineral Collection & Favorites",
-    shortName: "Saved Mineral Collection &\u2026",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "Review your favorited minerals and launch side-by-side specimen comparisons offline",
-    androidOnly: true,
-    androidReason: "Requires MineralAtlas's local encrypted SQLite v4 database, AndroidKeyStore / PBKDF2 + AES-256-GCM encrypted backup vault, and cross-tool Shared Jewelry Record state.",
   },
 ];
 

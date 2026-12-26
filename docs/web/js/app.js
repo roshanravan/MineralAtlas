@@ -86,6 +86,7 @@ export const WORKBENCH_ROLES = [
       'identify-gemology', 'identify-quick',
       'gemstone-encyclopedia', 'gemstone-comparison', 'research-publications',
       'lab-appraisal-companion', 'lab-examination-workbench', 'lab-multi-lab-comparator', 'lab-brokerage-contract',
+      'lab-trade-credit', 'lab-aml-kyc-companion',
     ],
   },
   {
@@ -105,7 +106,7 @@ export const WORKBENCH_ROLES = [
       'pearl-lab', 'pearl-color-shapes', 'pearl-encyclopedia', 'ri-lookup',
       'identify-quick', 'identify-gemology',
       'gem-dictionary', 'optical-properties', 'maps-explorer', 'pub-mind-maps',
-      'ref-mineralogy', 'identify-mineralogy', 'calc-compare-minerals', 'ref-cut-library',
+      'ref-mineralogy', 'identify-mineralogy', 'calc-compare-minerals', 'ref-cut-library', 'discover-collection',
     ],
   },
 ];
@@ -791,7 +792,8 @@ async function route(drawer) {
   try {
     const mod = await tool.load();
     view.innerHTML = '';
-    const cleanup = mod.mount(view, { showToast, copyText });
+    const navigate = id => { location.hash = `#${id}`; };
+    const cleanup = mod.mount(view, { showToast, copyText, navigate });
     if (typeof cleanup === 'function') activeUnmount = cleanup;
     document.getElementById('app-main')?.focus({ preventScroll: true });
   } catch (err) {

@@ -22,6 +22,11 @@ import {
   formatMineralCompareCopy,
   formatIdentifyCopySummary,
 } from '../engines/mineralogy-engine.js';
+import {
+  loadFavoriteMineralIds,
+  toggleFavoriteMineral,
+  consumePendingCompareIds,
+} from '../engines/mineral-collection-engine.js';
 
 function esc(s) {
   return String(s ?? '')
@@ -139,6 +144,7 @@ export function mountMineralogy(container, ctx) {
           <button type="button" class="btn-sm" id="min-reset">Reset filters</button>
           <button type="button" class="btn-sm" id="min-goto-id">Identify a Mineral &rarr;</button>
           <button type="button" class="btn-sm" id="min-goto-cmp">Compare Minerals &rarr;</button>
+          <button type="button" class="btn-sm" id="min-goto-shelf">Bookmarks Shelf (${loadFavoriteMineralIds().length}) &rarr;</button>
         </div>
 
         <div class="actions" style="margin-top:10px;gap:4px;">
@@ -196,6 +202,7 @@ export function mountMineralogy(container, ctx) {
                   ${m.occurrence ? `<p class="muted" style="font-size:0.82rem;margin:6px 0 0;"><strong>Occurrence:</strong> ${esc(m.occurrence)}</p>` : ''}
                   <div class="actions" style="margin-top:10px;">
                     <button type="button" class="btn-sm primary" data-copy-min="${m.id}">Copy profile</button>
+                    <button type="button" class="btn-sm${loadFavoriteMineralIds().includes(m.id) ? ' primary' : ''}" data-fav-min="${m.id}">${loadFavoriteMineralIds().includes(m.id) ? '\u2605 Saved in Shelf' : '\u2606 Bookmark Mineral'}</button>
                   </div>
                 </div>
               ` : ''}
@@ -235,6 +242,14 @@ export function mountMineralogy(container, ctx) {
     });
     container.querySelector('#min-goto-id')?.addEventListener('click', () => ctx.navigate('identify-mineralogy'));
     container.querySelector('#min-goto-cmp')?.addEventListener('click', () => ctx.navigate('calc-compare-minerals'));
+    container.querySelector('#min-goto-shelf')?.addEventListener('click', () => ctx.navigate('discover-collection'));
+    container.querySelectorAll('[data-fav-min]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const resFav = toggleFavoriteMineral(Number(btn.dataset.favMin));
+        ctx.showToast(resFav.saved ? 'Saved to Mineral Bookmarks Shelf' : 'Removed from Mineral Bookmarks Shelf');
+        render();
+      });
+    });
     container.querySelectorAll('[data-letter]').forEach(btn => {
       btn.addEventListener('click', () => { state.letter = btn.dataset.letter; state.page = 0; render(); });
     });
@@ -505,7 +520,11 @@ export function mountCompareMinerals(container, ctx) {
       .then(d => {
         if (!alive) return;
         data = d;
-        selectedIds = ['quartz', 'corundum', 'topaz', 'beryl'].map(n => d.byName.get(n)?.id).filter(Boolean);
+        const pending = consumePendingCompareIds();
+        const validPending = pending ? pending.filter(id => d.byId.has(id)) : [];
+        selectedIds = validPending.length >= 2
+          ? validPending
+          : ['quartz', 'corundum', 'topaz', 'beryl'].map(n => d.byName.get(n)?.id).filter(Boolean);
         render();
       })
       .catch(err => { if (!alive) return; renderError(container, err, load); });
