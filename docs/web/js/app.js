@@ -50,7 +50,7 @@ export const WORKBENCH_ROLES = [
       'pearl-lab', 'pearl-examine', 'pearl-color-shapes', 'pearl-compare', 'pearl-encyclopedia',
       'ri-lookup', 'optical-properties', 'gem-dictionary',
       'gemstone-encyclopedia', 'gemstone-comparison', 'gem-property-atlas', 'diamond-recut-planner',
-      'identify-gemology', 'identify-quick',
+      'identify-gemology', 'identify-quick', 'identify-mineralogy', 'ref-mineralogy', 'calc-compare-minerals', 'ref-cut-library',
       'lab-inclusion-plotter', 'lab-examination-workbench', 'lab-multi-lab-comparator',
     ],
   },
@@ -105,7 +105,7 @@ export const WORKBENCH_ROLES = [
       'pearl-lab', 'pearl-color-shapes', 'pearl-encyclopedia', 'ri-lookup',
       'identify-quick', 'identify-gemology',
       'gem-dictionary', 'optical-properties', 'maps-explorer', 'pub-mind-maps',
-      'ref-mineralogy',
+      'ref-mineralogy', 'identify-mineralogy', 'calc-compare-minerals', 'ref-cut-library',
     ],
   },
 ];

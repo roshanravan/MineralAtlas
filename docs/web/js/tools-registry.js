@@ -1,12 +1,60 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 85 Complete / Scoped-Lite Web Tools (androidOnly: false) — Waves 1–13a
- * - 14 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 89 Complete / Scoped-Lite Web Tools (androidOnly: false) — Waves 1–13b
+ * - 10 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete & Scoped-Lite Web Tools (85) ───────────────────────────────
+  // ── Complete & Scoped-Lite Web Tools (89) ───────────────────────────────
+  {
+    id: "ref-mineralogy",
+    androidId: "ref.mineralogy",
+    name: "Mineralogy",
+    shortName: "Mineralogy (Text Lite)",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "Scoped Lite / 4,144",
+    summary: "Text-only Mineral Encyclopedia across all 4,144 species (formulas, crystal systems, Mohs, SG, RI, cleavage, Strunz codes & occurrences; lazy-loaded, 133.9 MiB photo archive stays Android-only)",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/mineralogy-suite.js'); return { mount: m.mountMineralogy }; },
+  },
+  {
+    id: "identify-mineralogy",
+    androidId: "identify.mineralogy",
+    name: "Mineral Identification (Mineralogy Mode)",
+    shortName: "Mineral ID (Lite)",
+    category: "Identification",
+    icon: "\u25ce",
+    badge: "Scoped Lite / 4,141",
+    summary: "Text-only physical- and crystallographic-first mineral identification engine (hardness, streak, luster, cleavage, habit, crystal system, SG & RI; shared lazy index, zero photos)",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/mineralogy-suite.js'); return { mount: m.mountIdentifyMineralogy }; },
+  },
+  {
+    id: "calc-compare-minerals",
+    androidId: "calc.compare_minerals",
+    name: "Mineral Comparison",
+    shortName: "Compare Minerals",
+    category: "Identification",
+    icon: "\u25ce",
+    badge: "Scoped Lite / 2\u20134",
+    summary: "Compare 2\u20134 mineral profiles side by side across physical, optical, crystallographic & chemical properties (shared text-only lazy index, zero photos)",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/mineralogy-suite.js'); return { mount: m.mountCompareMinerals }; },
+  },
+  {
+    id: "ref-cut-library",
+    androidId: "ref.cut_library",
+    name: "Diamond Shapes & Cuts",
+    shortName: "Diamond Cuts (Lite)",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "Scoped Lite / 2,347",
+    summary: "50 Classic Pinkish Illustrations (49 side profiles, lazy per plate) + 2,297 lossless MAV1 technical vector cuts decoded to SVG on demand (skips 24.7 MiB raster WMF archive)",
+    androidOnly: false,
+    load: () => import('./tools/cut-library.js'),
+  },
   {
     id: "lab-brokerage-contract",
     androidId: "lab.brokerage_contract",
@@ -1027,55 +1075,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (14) ───────────────────────────────────────
-  {
-    id: "ref-mineralogy",
-    androidId: "ref.mineralogy",
-    name: "Mineralogy",
-    shortName: "Mineralogy",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "Mineral Encyclopedia \u2014 browse & search 4,144 mineral species, chemical formulas, crystallography, localities, varieties & specimen photographs offline",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "identify-mineralogy",
-    androidId: "identify.mineralogy",
-    name: "Mineral Identification (Mineralogy Mode)",
-    shortName: "Mineral Identification (Mi\u2026",
-    category: "Identification",
-    icon: "\u25ce",
-    badge: "Android Only",
-    summary: "Physical- and crystallographic-first identification mode tailored to mineral specimens (streak, cleavage, habit, luster, hardness)",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "calc-compare-minerals",
-    androidId: "calc.compare_minerals",
-    name: "Mineral Comparison",
-    shortName: "Mineral Comparison",
-    category: "Identification",
-    icon: "\u25ce",
-    badge: "Android Only",
-    summary: "Compare up to four mineral profiles side by side across physical, optical, and chemical properties",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "ref-cut-library",
-    androidId: "ref.cut_library",
-    name: "Diamond Shapes & Cuts",
-    shortName: "Diamond Shapes & Cuts",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "2,347 diamond illustrations: 50 restored Classic Pinkish Illustrations (with 49 side profiles, default) + 2,297 lossless technical WMF line drawings across Common, Antique & Historic & Specialty cuts",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
+  // ── Android-Only Gated Tools (10) ───────────────────────────────────────
   {
     id: "lab-inclusion-plotter",
     androidId: "lab.inclusion_plotter",
