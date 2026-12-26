@@ -1,12 +1,36 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 81 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–11
- * - 18 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 83 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–12
+ * - 16 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (81) ─────────────────────────────────
+  // ── Complete Full-Parity Web Tools (83) ─────────────────────────────────
+  {
+    id: "identify-gemology",
+    androidId: "identify.gemology",
+    name: "Gemstone Identification (Gemology Mode)",
+    shortName: "Gemstone ID (Gemology)",
+    category: "Identification",
+    icon: "\u25ce",
+    badge: "7 Sections / 606",
+    summary: "Visual-first 7-section diagnostic identification engine matching color, RI, birefringence, SG, hardness, spectroscopy, UV fluorescence & inclusions across 606 text-only gemological profiles (lazy-loaded, zero photos)",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/identify-gemology-suite.js'); return { mount: m.mountIdentifyGemology }; },
+  },
+  {
+    id: "identify-quick",
+    androidId: "identify.quick",
+    name: "Quick Identification",
+    shortName: "Quick Identification",
+    category: "Identification",
+    icon: "\u25ce",
+    badge: "6-Field Fast ID",
+    summary: "Streamlined 6-observation identification mode prioritizing color, transparency, luster, Mohs hardness, SG & RI across 606 text-only gemological profiles (lazy-loaded, zero photos)",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/identify-gemology-suite.js'); return { mount: m.mountIdentifyQuick }; },
+  },
   {
     id: "fancy-diamond-science",
     androidId: "lab.fancy_diamond.science",
@@ -979,7 +1003,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (18) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (16) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -989,30 +1013,6 @@ export const TOOLS_REGISTRY = [
     icon: "\u2756",
     badge: "Android Only",
     summary: "Mineral Encyclopedia \u2014 browse & search 4,144 mineral species, chemical formulas, crystallography, localities, varieties & specimen photographs offline",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "identify-gemology",
-    androidId: "identify.gemology",
-    name: "Gemstone Identification (Gemology Mode)",
-    shortName: "Gemstone Identification (G\u2026",
-    category: "Identification",
-    icon: "\u25ce",
-    badge: "Android Only",
-    summary: "Visual-first 7-section diagnostic identification engine matching color, RI, SG, hardness, spectrum, fluorescence & inclusions",
-    androidOnly: true,
-    androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
-  },
-  {
-    id: "identify-quick",
-    androidId: "identify.quick",
-    name: "Quick Identification",
-    shortName: "Quick Identification",
-    category: "Identification",
-    icon: "\u25ce",
-    badge: "Android Only",
-    summary: "Streamlined identification mode prioritizing common visual and physical observations",
     androidOnly: true,
     androidReason: "Requires the 181.87 MiB offline Android Full Edition scientific archive (4,144 mineral photographs, 353 gemstone profiles, GIA Charts A & B, and bundled SQLite FTS search indexes).",
   },
