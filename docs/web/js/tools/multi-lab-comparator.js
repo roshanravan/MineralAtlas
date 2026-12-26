@@ -122,6 +122,7 @@ export function mount(container, ctx) {
               <button type="button" class="btn-sm primary" id="ml-copy"${!cmp.valid ? ' disabled' : ''}>Copy Comparison</button>
               <button type="button" class="btn-sm" id="ml-export">Export JSON</button>
               <label class="btn-sm" style="cursor:pointer;">Import JSON<input id="ml-import" type="file" accept="application/json" style="display:none;" /></label>
+              <button type="button" class="btn-sm" id="ml-reset">Reset</button>
             </div>
           </div>
         </div>
@@ -355,6 +356,13 @@ export function mount(container, ctx) {
 
     container.querySelector('#ml-copy')?.addEventListener('click', () => {
       if (cmp.valid) ctx.copyText(formatMultiLabCopySummary(cmp), 'Copied multi-lab comparison');
+    });
+
+    container.querySelector('#ml-reset')?.addEventListener('click', () => {
+      state = clonePreset(MULTILAB_PRESETS[0]);
+      activeEditIdx = 0;
+      importMsg = '';
+      render();
     });
 
     container.querySelector('#ml-export')?.addEventListener('click', () => {

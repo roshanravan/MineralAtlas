@@ -61,6 +61,7 @@ export function mount(container, ctx) {
     cuttingType: 'All',
     commercialCategory: 'All',
     toleranceMm: 0.0,
+    onlyWithFormula: false,
   };
   let selectedRecordId = null;
   let depthOverride = '';
@@ -102,7 +103,11 @@ export function mount(container, ctx) {
 
   function render(catalog) {
     if (!alive) return;
-    const matches = filterCalibratedRecords(catalog, filters);
+    const withFormulaTotal = catalog.records.filter(r => computeCalibratedEstimate(r) !== null).length;
+    const rawMatches = filterCalibratedRecords(catalog, filters);
+    const matches = filters.onlyWithFormula
+      ? rawMatches.filter(r => computeCalibratedEstimate(r) !== null)
+      : rawMatches;
     const shown = matches.slice(0, 120);
     const selected = matches.find(r => r.id === selectedRecordId) || matches[0] || null;
     if (selected) selectedRecordId = selected.id;
@@ -182,6 +187,10 @@ export function mount(container, ctx) {
               <input type="range" id="cal-tol" min="0" max="1" step="0.1" value="${filters.toleranceMm}">
             </div>
           </div>
+          <div class="actions" style="margin-top:.55rem">
+            <button type="button" class="btn-sm ${!filters.onlyWithFormula ? 'primary' : ''}" id="cal-scope-all">All (${catalog.records.length.toLocaleString()})</button>
+            <button type="button" class="btn-sm ${filters.onlyWithFormula ? 'primary' : ''}" id="cal-scope-formula">With live formula (${withFormulaTotal.toLocaleString()})</button>
+          </div>
         </section>
 
         <div class="grid-2">
@@ -225,7 +234,7 @@ export function mount(container, ctx) {
                 </div>
                 <div class="metric">
                   <span class="metric-label">Scientific Calculated</span>
-                  <strong class="metric-value">${calcEst ? `${formatCarats(calcEst.carats)} ct` : 'Unverified cut'}</strong>
+                  <strong class="metric-value" style="${calcEst ? '' : 'font-size:.86rem'}">${calcEst ? `${formatCarats(calcEst.carats)} ct` : 'Published chart only (no analytic formula)'}</strong>
                 </div>
                 <div class="metric">
                   <span class="metric-label">SG Reference</span>
@@ -306,7 +315,7 @@ export function mount(container, ctx) {
                   const pub = row.publishedMin !== null
                     ? (row.publishedMin === row.publishedMax ? `${formatCarats(row.publishedMin)} ct` : `${formatCarats(row.publishedMin)}–${formatCarats(row.publishedMax)} ct`)
                     : '—';
-                  const calc = row.calculated ? `${formatCarats(row.calculated.carats)} ct` : 'Unavailable';
+                  const calc = row.calculated ? `${formatCarats(row.calculated.carats)} ct` : 'Published chart only (no analytic formula)';
                   const rng = row.calculated?.sgRange ? `${formatCarats(row.calculated.sgRange.low)}–${formatCarats(row.calculated.sgRange.high)} ct` : '—';
                   return `
                     <tr>
@@ -343,6 +352,8 @@ export function mount(container, ctx) {
     container.querySelector('#cal-cut')?.addEventListener('change', e => { filters.cuttingType = e.target.value; render(catalog); });
     container.querySelector('#cal-cat')?.addEventListener('change', e => { filters.commercialCategory = e.target.value; render(catalog); });
     container.querySelector('#cal-tol')?.addEventListener('input', e => { filters.toleranceMm = Number(e.target.value); render(catalog); });
+    container.querySelector('#cal-scope-all')?.addEventListener('click', () => { filters.onlyWithFormula = false; render(catalog); });
+    container.querySelector('#cal-scope-formula')?.addEventListener('click', () => { filters.onlyWithFormula = true; render(catalog); });
     container.querySelectorAll('[data-calrec]').forEach(b => b.addEventListener('click', () => {
       selectedRecordId = b.getAttribute('data-calrec');
       depthOverride = '';
@@ -359,7 +370,7 @@ export function mount(container, ctx) {
       const lines = [
         `Calibrated Size: ${selected.gemstoneName} · ${selected.dimensionLabel} (${selected.outlineShape} · ${selected.cuttingStyle})`,
         `Published Commercial: ${pub}`,
-        calcEst ? `Scientific Calculated: ${formatCarats(calcEst.carats)} ct (${calcEst.grams.toFixed(3)} g @ ${calcEst.depthPercent.toFixed(1)}% depth, SG ${calcEst.usedSg.toFixed(2)})` : 'Scientific Calculated: Unverified cut',
+        calcEst ? `Scientific Calculated: ${formatCarats(calcEst.carats)} ct (${calcEst.grams.toFixed(3)} g @ ${calcEst.depthPercent.toFixed(1)}% depth, SG ${calcEst.usedSg.toFixed(2)})` : 'Scientific Calculated: Published chart only (no analytic formula)',
         `Evidence: ${selected.evidenceLabel}`,
       ];
       ctx.copyText(lines.join('\n'), 'Calibrated record copied');
@@ -385,12 +396,12 @@ export function mount(container, ctx) {
     container.querySelector('#cal-copy-cmp')?.addEventListener('click', () => {
       const lines = [
         `Calibrated Geometry Comparison: ${preset.outlineShape} ${preset.cuttingType} ${formatMm(preset.lengthMm)}×${formatMm(preset.widthMm)} mm (${cmpDepth.toFixed(1)}% depth)`,
-        ...cmpRows.map(r => `• ${r.gemstone.name}: Pub ${r.publishedMin != null ? `${formatCarats(r.publishedMin)}–${formatCarats(r.publishedMax)} ct` : '—'} | Calc ${r.calculated ? `${formatCarats(r.calculated.carats)} ct` : 'Unavailable'}`),
+        ...cmpRows.map(r => `• ${r.gemstone.name}: Pub ${r.publishedMin != null ? `${formatCarats(r.publishedMin)}–${formatCarats(r.publishedMax)} ct` : '—'} | Calc ${r.calculated ? `${formatCarats(r.calculated.carats)} ct` : 'Published chart only (no analytic formula)'}`),
       ];
       ctx.copyText(lines.join('\n'), 'Calibrated comparison copied');
     });
     container.querySelector('#cal-reset')?.addEventListener('click', () => {
-      filters = { query: '', gemstoneId: 'All', outlineShape: 'All', cuttingType: 'All', commercialCategory: 'All', toleranceMm: 0.0 };
+      filters = { query: '', gemstoneId: 'All', outlineShape: 'All', cuttingType: 'All', commercialCategory: 'All', toleranceMm: 0.0, onlyWithFormula: false };
       depthOverride = '';
       correctionPct = 0;
       cmpPresetIdx = 0;

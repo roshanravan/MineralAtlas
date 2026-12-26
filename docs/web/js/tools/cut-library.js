@@ -247,7 +247,10 @@ export function mount(container, ctx) {
               ${sel.sourcePlate ? `<p class="muted" style="font-size:0.84rem;margin:0 0 6px;">${esc(sel.sourcePlate)}${sel.plateOrder ? ` \u00b7 Plate #${sel.plateOrder}` : ''}</p>` : ''}
               <p class="muted" style="font-size:0.86rem;margin:0 0 8px;"><strong>Group:</strong> ${esc(sel.group)} &middot; <strong>Style:</strong> ${esc(sel.cuttingStyle || sel.style)}</p>
               ${sel.description ? `<p style="font-size:0.9rem;margin:0 0 10px;">${esc(sel.description)}</p>` : ''}
-              ${sel.aliases.length ? `<p class="muted" style="font-size:0.82rem;margin:0 0 10px;"><strong>Aliases:</strong> ${esc(sel.aliases.join(', '))}</p>` : ''}
+              ${(() => {
+                const cleanAliases = (sel.aliases || []).filter(a => !/\.wmf$/i.test(a) && !a.includes('/') && !/^ill_[0-9a-f]{16,}/i.test(a));
+                return cleanAliases.length ? `<p class="muted" style="font-size:0.82rem;margin:0 0 10px;"><strong>Aliases:</strong> ${esc(cleanAliases.join(', '))}</p>` : '';
+              })()}
               <div class="actions">
                 ${sel.isClassic && sel.sideFile ? `<button type="button" class="btn-sm primary" id="cut-toggle-side">${state.showSideProfile ? 'Show Face-Up Plate' : 'Show Side Profile'}</button>` : ''}
                 ${!sel.isClassic && vectorsLoaded ? `<button type="button" class="btn-sm primary" id="cut-dl-svg">Download SVG</button>` : ''}

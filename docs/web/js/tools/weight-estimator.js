@@ -137,7 +137,11 @@ function renderSideSvg(cut, fields, activeField) {
 export function mount(container, ctx, options = {}) {
   const cabochonOnly = Boolean(options.cabochonOnly);
   const initialMode = options.initialMode === 'reverse' ? 'reverse' : 'forward';
+  const SOURCED_SG_GEMS = ESTIMATOR_GEMS.filter(g => g.sg !== null && Number.isFinite(g.sg.representative));
+  const SOURCED_SG_NAMES = new Set(SOURCED_SG_GEMS.map(g => g.name));
   const availableCuts = cabochonOnly ? ESTIMATOR_CUTS.filter(c => c.style === 'Cabochon') : ESTIMATOR_CUTS;
+  const verifiedCuts = availableCuts.filter(c => c.method !== 'Unverified');
+  const refOnlyCutsCount = availableCuts.length - verifiedCuts.length;
   const defaultCutId = cabochonOnly ? 'OvalCab' : 'Oval';
   const defaultCut = getCutById(defaultCutId);
   const defaultRev = defaultReverseProportions(defaultCut);
@@ -146,9 +150,10 @@ export function mount(container, ctx, options = {}) {
     mode: initialMode, // 'forward' | 'reverse'
     picker: null,    // null | 'gem' | 'cut'
     gemQuery: '',
-    gemFilter: 'All', // 'All' | 'Sourced SG' | 'Favorites' | 'Recent'
+    gemFilter: 'Sourced SG', // 'Sourced SG' | 'Favorites' | 'Recent'
     cutQuery: '',
     cutFilter: cabochonOnly ? 'Cabochon' : 'All',
+    showReferenceCuts: false,
     activeField: null,
     showDetails: false,
     editingRecordId: null,
@@ -188,10 +193,10 @@ export function mount(container, ctx, options = {}) {
       ? 'Reverse Weight Calculator'
       : 'Gemstone Weight Estimator';
   const subtitleText = cabochonOnly
-    ? 'Dedicated cabochon weight estimator (Carmona & GIA normal/shallow single-dome formulas, Dome/Base diagrams, 138 gemstone materials & Reverse solver).'
+    ? `Dedicated cabochon weight estimator (Carmona & GIA normal/shallow single-dome formulas, Dome/Base diagrams, ${SOURCED_SG_GEMS.length} sourced-SG materials + Manual SG & Reverse solver).`
     : initialMode === 'reverse'
-      ? 'Solve target carat weight into exact L × W × D, missing depth, length, or width with < 10⁻⁹ forward verification across 43 cuts and 138 gemstones.'
-      : 'Full Android-parity mounted-stone estimator with 43 cuts, 138 gemstone materials, interactive profile diagrams, paired diameters, and Reverse Dimension solver.';
+      ? `Solve target carat weight into exact L × W × D, missing depth, length, or width with < 10⁻⁹ forward verification across ${verifiedCuts.length} verified cuts and ${SOURCED_SG_GEMS.length} sourced-SG materials.`
+      : `Full Android-parity mounted-stone estimator with ${verifiedCuts.length} verified cuts, ${SOURCED_SG_GEMS.length} sourced-SG materials (+ Manual SG override), interactive profile diagrams, paired diameters, and Reverse Dimension solver.`;
 
   container.innerHTML = `
     <div class="page-head">
@@ -210,14 +215,14 @@ export function mount(container, ctx, options = {}) {
       <div class="card">
         <div class="form-grid">
           <div class="field">
-            <label>Gemstone Material (138 Catalog)</label>
+            <label>Gemstone Material (${SOURCED_SG_GEMS.length} Sourced-SG Materials)</label>
             <button type="button" class="picker-trigger" id="we-open-gem">
               <span id="we-gem-trigger-text"></span>
               <span class="tag">Change</span>
             </button>
           </div>
           <div class="field">
-            <label>${cabochonOnly ? `Cabochon Cut (${availableCuts.length} Profiles)` : `Cut Shape &amp; Formula (${availableCuts.length} Cuts)`}</label>
+            <label>${cabochonOnly ? `Cabochon Cut (${verifiedCuts.length} Verified Profiles)` : `Cut Shape &amp; Formula (${verifiedCuts.length} Verified Cuts)`}</label>
             <button type="button" class="picker-trigger" id="we-open-cut">
               <span id="we-cut-trigger-text"></span>
               <span class="tag">Change</span>
@@ -226,6 +231,7 @@ export function mount(container, ctx, options = {}) {
         </div>
 
         <div id="we-gem-meta" class="muted" style="font-size:.82rem;margin-top:.55rem"></div>
+        <div id="we-diamond-guard" class="notice-banner warn" style="margin-top:.55rem" hidden></div>
         <div id="we-picker-host"></div>
 
         <div class="actions" style="justify-content:space-between;margin-top:.75rem">
@@ -417,18 +423,17 @@ export function mount(container, ctx, options = {}) {
     }
 
     if (state.picker === 'gem') {
-      const favSet = new Set(state.favorites);
-      let pool = ESTIMATOR_GEMS;
-      if (state.gemFilter === 'Favorites') pool = ESTIMATOR_GEMS.filter(g => favSet.has(g.name));
-      else if (state.gemFilter === 'Recent') pool = state.recents.map(n => getGemByName(n)).filter(Boolean);
-      else if (state.gemFilter === 'Sourced SG') pool = ESTIMATOR_GEMS.filter(g => g.sg !== null);
+      const favSet = new Set(state.favorites.filter(n => SOURCED_SG_NAMES.has(n)));
+      let pool = SOURCED_SG_GEMS;
+      if (state.gemFilter === 'Favorites') pool = SOURCED_SG_GEMS.filter(g => favSet.has(g.name));
+      else if (state.gemFilter === 'Recent') pool = state.recents.filter(n => SOURCED_SG_NAMES.has(n)).map(n => getGemByName(n)).filter(Boolean);
 
       const visible = pool.filter(g => gemMatchesQuery(g, state.gemQuery));
       const rowsHtml = visible.length
         ? visible.map(g => {
             const selected = state.fields.Gem === g.name;
             const isFav = favSet.has(g.name);
-            const sgText = g.sg ? `${formatInterval(g.sg)} SG` : 'SG unavailable (enter manually)';
+            const sgText = `${formatInterval(g.sg)} SG`;
             const sub = [g.species, g.variety && g.variety !== g.name ? g.variety : null, g.materialLabel].filter(Boolean).join(' · ');
             return `
               <div class="picker-row ${selected ? 'is-selected' : ''}">
@@ -440,20 +445,20 @@ export function mount(container, ctx, options = {}) {
               </div>
             `;
           }).join('')
-        : `<p class="muted" style="font-size:.85rem;margin:.4rem 0">No gemstones match your search.</p>`;
+        : `<p class="muted" style="font-size:.85rem;margin:.4rem 0">No sourced-SG gemstones match your search. Use <strong>Manual SG</strong> to enter any custom SG.</p>`;
 
       host.innerHTML = `
         <div class="picker-panel" role="region" aria-label="Gemstone catalog picker">
           <div class="actions" style="justify-content:space-between;margin-bottom:.5rem">
-            <strong>Select Gemstone (${visible.length} shown)</strong>
+            <strong>Select Gemstone (${visible.length} of ${SOURCED_SG_GEMS.length} sourced-SG)</strong>
             <div class="actions">
-              <button type="button" class="btn-sm" id="we-pick-manual-sg">Manual SG</button>
+              <button type="button" class="btn-sm primary" id="we-pick-manual-sg">Manual SG</button>
               <button type="button" class="btn-sm" id="we-close-picker">Close</button>
             </div>
           </div>
-          <input type="search" id="we-gem-search" placeholder="Search gemstones, species, or aliases (e.g. CZ, sphene, clear quartz)…" value="${esc(state.gemQuery)}">
+          <input type="search" id="we-gem-search" placeholder="Search ${SOURCED_SG_GEMS.length} sourced-SG gemstones, species, or aliases…" value="${esc(state.gemQuery)}">
           <div class="chip-row" style="margin-top:.55rem">
-            ${['All', 'Sourced SG', 'Favorites', 'Recent'].map(f =>
+            ${['Sourced SG', 'Favorites', 'Recent'].map(f =>
               `<button type="button" class="chip" data-gem-filter="${f}" aria-pressed="${state.gemFilter === f}">${f}</button>`
             ).join('')}
           </div>
@@ -506,7 +511,8 @@ export function mount(container, ctx, options = {}) {
 
     if (state.picker === 'cut') {
       const q = state.cutQuery.trim().toLowerCase();
-      const visible = availableCuts.filter(c =>
+      const cutPool = state.showReferenceCuts ? availableCuts : verifiedCuts;
+      const visible = cutPool.filter(c =>
         (cabochonOnly || state.cutFilter === 'All' || c.style === state.cutFilter) &&
         (!q || c.label.toLowerCase().includes(q) || c.outline.toLowerCase().includes(q) || c.style.toLowerCase().includes(q))
       );
@@ -530,8 +536,11 @@ export function mount(container, ctx, options = {}) {
       host.innerHTML = `
         <div class="picker-panel" role="region" aria-label="Cut shape picker">
           <div class="actions" style="justify-content:space-between;margin-bottom:.5rem">
-            <strong>Select Cut Shape (${visible.length} of ${availableCuts.length})</strong>
-            <button type="button" class="btn-sm" id="we-close-picker">Close</button>
+            <strong>Select Cut Shape (${visible.length} of ${cutPool.length}${state.showReferenceCuts ? ' total' : ' verified'})</strong>
+            <div class="actions">
+              ${refOnlyCutsCount > 0 ? `<button type="button" class="btn-sm ${state.showReferenceCuts ? 'primary' : ''}" id="we-toggle-ref-cuts">${state.showReferenceCuts ? 'Verified formulas only' : `Show reference-only cuts (${refOnlyCutsCount})`}</button>` : ''}
+              <button type="button" class="btn-sm" id="we-close-picker">Close</button>
+            </div>
           </div>
           <input type="search" id="we-cut-search" placeholder="Search outlines &amp; cuts…" value="${esc(state.cutQuery)}">
           ${cabochonOnly ? '' : `<div class="chip-row" style="margin-top:.55rem">
@@ -547,6 +556,10 @@ export function mount(container, ctx, options = {}) {
       searchEl.focus();
       searchEl.setSelectionRange(searchEl.value.length, searchEl.value.length);
       searchEl.addEventListener('input', e => { state.cutQuery = e.target.value; renderPicker(); });
+      $('we-toggle-ref-cuts')?.addEventListener('click', () => {
+        state.showReferenceCuts = !state.showReferenceCuts;
+        renderPicker();
+      });
       $('we-close-picker').onclick = () => { state.picker = null; renderPicker(); };
       host.querySelectorAll('[data-cut-filter]').forEach(btn => {
         btn.onclick = () => { state.cutFilter = btn.dataset.cutFilter; renderPicker(); };
@@ -719,6 +732,50 @@ export function mount(container, ctx, options = {}) {
       $('we-gem-meta').innerHTML = `${esc(sub)}<br>${esc(sgLine)}`;
     } else {
       $('we-gem-meta').textContent = 'Manual specific gravity mode · enter a measured SG value.';
+    }
+
+    const guardEl = $('we-diamond-guard');
+    if (diamondModel && (!gem || gem.name !== 'Diamond')) {
+      guardEl.hidden = false;
+      guardEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;width:100%">
+          <span><strong>GIA Diamond Formula Active:</strong> Locks SG to Diamond (3.52) regardless of the selected material (${esc(gem ? gem.name : 'Manual SG')}).</span>
+          <button type="button" class="btn-sm primary" id="we-sync-diamond-gem">Set material to Diamond</button>
+        </div>
+      `;
+      guardEl.querySelector('#we-sync-diamond-gem')?.addEventListener('click', () => {
+        const dia = getGemByName('Diamond');
+        if (dia) {
+          state.fields.Gem = dia.name;
+          state.fields.Sg = dia.sg ? decimal(dia.sg.representative) : '3.52';
+          state.fields.SgOverride = 'false';
+          $('we-sg').value = state.fields.Sg;
+          render();
+        }
+      });
+    } else if (gem && gem.name === 'Diamond' && !cabochonOnly && (cut.id === 'Round' || cut.id === 'Oval')) {
+      const targetDiaCut = cut.id === 'Round' ? 'DiamondRound' : 'DiamondOval';
+      const targetLabel = cut.id === 'Round' ? 'GIA Round Diamond' : 'GIA Oval Diamond';
+      guardEl.hidden = false;
+      guardEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;width:100%">
+          <span><strong>Diamond Tip:</strong> You are using a Carmona colored-stone coefficient on Diamond. Switch to the dedicated <strong>${targetLabel}</strong> formula?</span>
+          <button type="button" class="btn-sm primary" id="we-switch-diamond-cut">Use ${targetLabel}</button>
+        </div>
+      `;
+      guardEl.querySelector('#we-switch-diamond-cut')?.addEventListener('click', () => {
+        state.fields.Cut = targetDiaCut;
+        const nextCut = getCutById(targetDiaCut);
+        const props = defaultReverseProportions(nextCut);
+        state.revRatio = String(props.ratio);
+        state.revDepthPct = String(props.depthPercent);
+        $('we-rev-ratio').value = state.revRatio;
+        $('we-rev-depthpct').value = state.revDepthPct;
+        render();
+      });
+    } else {
+      guardEl.hidden = true;
+      guardEl.innerHTML = '';
     }
 
     renderDiagrams(cut);

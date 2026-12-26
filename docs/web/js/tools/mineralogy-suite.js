@@ -129,7 +129,7 @@ export function mountMineralogy(container, ctx) {
           </div>
           <div class="grid-2">
             <div class="field">
-              <label for="min-hmin">Mohs Min</label>
+              <label for="min-hmin">Mohs Min <span class="muted" style="font-weight:400;">(${data.counts.withHardness.toLocaleString()} with Mohs)</span></label>
               <input id="min-hmin" type="text" inputmode="decimal" value="${esc(state.minHardness)}" placeholder="1" />
             </div>
             <div class="field">

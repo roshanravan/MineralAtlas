@@ -146,6 +146,8 @@ export function mount(container, ctx) {
     }
     const activeTermCount = Object.values(state.terms).filter(Boolean).length;
     const totalActiveFilters = activeRangeKeys.length + activeTermCount;
+    const noDrCount = atlas.materials.filter(m => !m.numbers?.Birefringence).length;
+    const drFilterActive = Boolean(state.endpoints.Birefringence?.[0]?.trim() || state.endpoints.Birefringence?.[1]?.trim());
 
     const results = hasRangeError ? [] : applyAtlasFilter(atlas.materials, {
       query: state.query,
@@ -219,7 +221,7 @@ export function mount(container, ctx) {
 
         ${state.showFilters ? `
           <div class="source-box" style="margin-bottom:.55rem">
-            <p class="muted" style="font-size:.82rem;margin-top:0">Numerical ranges overlap stated chart intervals; leave an endpoint blank for an open bound.</p>
+            <p class="muted" style="font-size:.82rem;margin-top:0">Numerical ranges overlap stated chart intervals; leave an endpoint blank for an open bound.${drFilterActive ? ` <strong>Note:</strong> ${noDrCount} isotropic/opaque materials have no DR.` : ` (${noDrCount} isotropic/opaque materials have no DR.)`}</p>
             <div class="grid-2">
               ${ATLAS_NUMBERS.map(n => `
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem">
