@@ -1,4 +1,10 @@
-import { TOOLS_REGISTRY, findTool } from './tools-registry.js';
+import {
+  TOOLS_REGISTRY,
+  WEB_TOOLS,
+  ANDROID_ONLY_TOOLS,
+  TOOL_CATEGORIES,
+  findTool,
+} from './tools-registry.js';
 
 const THEME_KEY = 'mineralatlas-theme';
 const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
@@ -6,6 +12,15 @@ const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
 let activeUnmount = null;
 let toastTimer = null;
 let deferredInstallPrompt = null;
+let hubFilter = { scope: 'all', category: 'All', query: '' };
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function showToast(message) {
   const el = document.getElementById('toast');
@@ -89,26 +104,65 @@ function initDrawer() {
 function buildNavMenus() {
   const topNav = document.getElementById('topbar-nav');
   const sideTools = document.getElementById('sidebar-tools');
+  const sideAndroid = document.getElementById('sidebar-android-tools');
+  const webLabel = document.getElementById('sidebar-web-label');
+  const androidLabel = document.getElementById('sidebar-android-label');
+
+  if (webLabel) webLabel.textContent = `Available on Web (${WEB_TOOLS.length})`;
+  if (androidLabel) androidLabel.textContent = `Android-Only Catalog (${ANDROID_ONLY_TOOLS.length})`;
 
   const homeTop = document.createElement('a');
   homeTop.href = '#home';
   homeTop.dataset.route = 'home';
-  homeTop.textContent = 'Tool Hub';
+  homeTop.textContent = `Tool Hub (${TOOLS_REGISTRY.length})`;
   topNav.appendChild(homeTop);
 
-  for (const tool of TOOLS_REGISTRY) {
+  // Keep topbar concise with flagship Web tools
+  const topQuickIds = ['weight-estimator', 'colorlab', 'specific-gravity', 'unit-converter'];
+  for (const id of topQuickIds) {
+    const t = findTool(id);
+    if (!t) continue;
     const topLink = document.createElement('a');
-    topLink.href = `#${tool.id}`;
-    topLink.dataset.route = tool.id;
-    topLink.textContent = tool.shortName;
+    topLink.href = `#${t.id}`;
+    topLink.dataset.route = t.id;
+    topLink.textContent = t.shortName;
     topNav.appendChild(topLink);
+  }
 
+  // All complete Web tools directly in sidebar
+  for (const tool of WEB_TOOLS) {
     const sideLink = document.createElement('a');
     sideLink.className = 'nav-item';
     sideLink.href = `#${tool.id}`;
     sideLink.dataset.route = tool.id;
-    sideLink.innerHTML = `<span class="nav-icon" aria-hidden="true">${tool.icon}</span><span>${tool.shortName}<span class="nav-meta">${tool.category}</span></span>`;
+    sideLink.innerHTML = `<span class="nav-icon" aria-hidden="true">${tool.icon}</span><span>${esc(tool.shortName)}<span class="nav-meta">${esc(tool.category)}</span></span>`;
     sideTools.appendChild(sideLink);
+  }
+
+  // All Android-only tools grouped by category in collapsible sections
+  if (sideAndroid) {
+    const byCat = new Map();
+    for (const tool of ANDROID_ONLY_TOOLS) {
+      if (!byCat.has(tool.category)) byCat.set(tool.category, []);
+      byCat.get(tool.category).push(tool);
+    }
+    for (const [cat, list] of byCat.entries()) {
+      const det = document.createElement('details');
+      det.className = 'nav-group';
+      det.innerHTML = `<summary>${esc(cat)} <span class="muted">(${list.length})</span></summary>`;
+      const wrap = document.createElement('div');
+      wrap.className = 'nav-group-list';
+      for (const tool of list) {
+        const a = document.createElement('a');
+        a.className = 'nav-item nav-item-compact';
+        a.href = `#${tool.id}`;
+        a.dataset.route = tool.id;
+        a.innerHTML = `<span class="nav-icon" aria-hidden="true">${tool.icon}</span><span>${esc(tool.shortName)}</span>`;
+        wrap.appendChild(a);
+      }
+      det.appendChild(wrap);
+      sideAndroid.appendChild(det);
+    }
   }
 }
 
@@ -120,47 +174,140 @@ function updateActiveNav(routeId) {
 }
 
 function renderHome(container) {
-  const cardsHtml = TOOLS_REGISTRY.map(tool => `
-    <a class="tool-card" href="#${tool.id}">
-      <div>
-        <div class="tool-card-top">
-          <span class="tool-card-icon" aria-hidden="true">${tool.icon}</span>
-          <span class="tag accent">${tool.badge}</span>
-        </div>
-        <h2 style="margin-top:.75rem">${tool.name}</h2>
-        <p class="muted" style="font-size:.9rem">${tool.summary}</p>
-      </div>
-      <div class="actions" style="justify-content:space-between">
-        <span class="tag">${tool.category}</span>
-        <strong style="color:var(--accent);font-size:.88rem">Open tool →</strong>
-      </div>
-    </a>
-  `).join('');
+  const q = hubFilter.query.trim().toLowerCase();
+  const filtered = TOOLS_REGISTRY.filter(t => {
+    if (hubFilter.scope === 'web' && t.androidOnly) return false;
+    if (hubFilter.scope === 'android' && !t.androidOnly) return false;
+    if (hubFilter.category !== 'All' && t.category !== hubFilter.category) return false;
+    if (q) {
+      const hay = `${t.name} ${t.shortName} ${t.category} ${t.summary} ${t.androidId}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const cardsHtml = filtered.length
+    ? filtered.map(tool => `
+        <a class="tool-card ${tool.androidOnly ? 'tool-card-android' : ''}" href="#${tool.id}">
+          <div>
+            <div class="tool-card-top">
+              <span class="tool-card-icon ${tool.androidOnly ? 'is-android' : ''}" aria-hidden="true">${tool.icon}</span>
+              <span class="tag ${tool.androidOnly ? 'warn' : 'accent'}">${esc(tool.androidOnly ? 'Android Only' : tool.badge)}</span>
+            </div>
+            <h2 style="margin-top:.7rem;font-size:1.05rem">${esc(tool.name)}</h2>
+            <p class="muted" style="font-size:.86rem;margin-bottom:0">${esc(tool.summary)}</p>
+          </div>
+          <div class="actions" style="justify-content:space-between;margin-top:.35rem">
+            <span class="tag">${esc(tool.category)}</span>
+            <strong style="color:${tool.androidOnly ? 'var(--muted)' : 'var(--accent)'};font-size:.84rem">
+              ${tool.androidOnly ? 'Android info →' : 'Open tool →'}
+            </strong>
+          </div>
+        </a>
+      `).join('')
+    : `<div class="card"><p class="muted" style="margin:0">No tools match your current filter. Try clearing the search or selecting <strong>All Tools</strong>.</p></div>`;
 
   container.innerHTML = `
     <section>
       <div class="page-head">
         <div>
-          <p class="eyebrow">MineralAtlas Web · Phase 1 Standalone PWA</p>
+          <p class="eyebrow">MineralAtlas Web · Complete Tool Catalog (${TOOLS_REGISTRY.length} Tools)</p>
           <h1>Offline Gemology &amp; Jewelry Workstation</h1>
-          <p class="muted" style="max-width:68ch">Exact scientific formulas ported directly from MineralAtlas Android <code>v1.8.2 (Build 64)</code>. Runs 100% inside your browser on iPhone, iPad, Android, macOS, and Windows.</p>
+          <p class="muted" style="max-width:72ch"><strong>${WEB_TOOLS.length} complete full-parity calculators &amp; laboratories</strong> run natively in your browser with exact formulas from MineralAtlas Android <code>v1.8.2 (Build 64)</code>. The remaining <strong>${ANDROID_ONLY_TOOLS.length} archive/native tools</strong> are transparently cataloged with their Android-only requirements.</p>
         </div>
       </div>
 
       <div class="notice-banner ok" role="note">
-        <strong>100% Client-Side · Ad-Free · Offline-Capable:</strong> All calculations, imported CSV price lists, colorimetry math, and saved history execute locally in your browser. Zero tracking, zero accounts, and <strong>no data ever leaves your device</strong>.
+        <strong>100% Client-Side · Ad-Free · Offline-Capable:</strong> Zero partial stubs, zero tracking, zero accounts, and <strong>no data ever leaves your device</strong>.
       </div>
 
+      <div class="card" style="margin-bottom:1rem">
+        <div class="hub-controls">
+          <div class="chip-row" role="tablist" aria-label="Availability filter">
+            <button type="button" class="chip" data-hub-scope="all" aria-pressed="${hubFilter.scope === 'all'}">All Tools (${TOOLS_REGISTRY.length})</button>
+            <button type="button" class="chip" data-hub-scope="web" aria-pressed="${hubFilter.scope === 'web'}">Available on Web (${WEB_TOOLS.length})</button>
+            <button type="button" class="chip" data-hub-scope="android" aria-pressed="${hubFilter.scope === 'android'}">Android Only (${ANDROID_ONLY_TOOLS.length})</button>
+          </div>
+          <input type="search" id="hub-search" placeholder="Search all ${TOOLS_REGISTRY.length} tools (e.g. weight, color, SG, optics, pearl, plotter)…" value="${esc(hubFilter.query)}" style="max-width:340px">
+        </div>
+        <div class="chip-row" style="margin-top:.65rem" aria-label="Category filter">
+          ${['All', ...TOOL_CATEGORIES].map(cat =>
+            `<button type="button" class="chip" data-hub-cat="${esc(cat)}" aria-pressed="${hubFilter.category === cat}">${esc(cat)}</button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <p class="muted" style="font-size:.84rem;margin:0 0 .5rem">Showing <strong>${filtered.length}</strong> of ${TOOLS_REGISTRY.length} MineralAtlas tools</p>
       <div class="hub-grid">${cardsHtml}</div>
 
       <div class="card" style="margin-top:1.35rem">
         <h3>Install as an Offline App (PWA)</h3>
-        <p class="muted" style="margin-bottom:.5rem">Add MineralAtlas Web to your Home Screen or Desktop to use every calculator without an internet connection:</p>
         <div class="grid-3" style="margin-top:.65rem">
-          <div class="panel"><strong>iPhone / iPad (Safari)</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. Installed PWAs preserve local history and imported CSVs reliably.</p></div>
-          <div class="panel"><strong>Desktop (Chrome / Edge)</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Click the <strong>Install App</strong> button in the top bar or the address-bar install icon.</p></div>
-          <div class="panel"><strong>Full Android Workstation</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Need all 100 features, 4,144 mineral photos, Inclusion Plotter &amp; Rapaport login? <a href="../#install">Get Android v1.8.2</a>.</p></div>
+          <div class="panel"><strong>iPhone / iPad (Safari)</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to use all ${WEB_TOOLS.length} Web tools offline with persistent local history.</p></div>
+          <div class="panel"><strong>Desktop (Chrome / Edge)</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Click <strong>Install App</strong> in the top bar or the address-bar install icon for an instant offline desktop workstation.</p></div>
+          <div class="panel"><strong>Full Android Workstation</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Need all ${TOOLS_REGISTRY.length} tools, 4,144 mineral photos, Inclusion Plotter &amp; encrypted SQLite vaults? <a href="../#install">Get Android v1.8.2</a>.</p></div>
         </div>
+      </div>
+    </section>
+  `;
+
+  container.querySelectorAll('[data-hub-scope]').forEach(btn => {
+    btn.onclick = () => { hubFilter.scope = btn.dataset.hubScope; renderHome(container); };
+  });
+  container.querySelectorAll('[data-hub-cat]').forEach(btn => {
+    btn.onclick = () => { hubFilter.category = btn.dataset.hubCat; renderHome(container); };
+  });
+  const searchEl = container.querySelector('#hub-search');
+  if (searchEl) {
+    searchEl.addEventListener('input', e => {
+      hubFilter.query = e.target.value;
+      const pos = e.target.selectionStart;
+      renderHome(container);
+      const nextEl = container.querySelector('#hub-search');
+      if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(pos, pos); }
+    });
+  }
+}
+
+function renderAndroidOnly(container, tool) {
+  const quickWeb = WEB_TOOLS.slice(0, 6).map(t =>
+    `<a class="chip" style="text-decoration:none" href="#${t.id}">${t.icon} ${esc(t.shortName)}</a>`
+  ).join('');
+
+  container.innerHTML = `
+    <section>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">${esc(tool.category)} · Feature ID <code>${esc(tool.androidId)}</code></p>
+          <h1>${esc(tool.name)}</h1>
+        </div>
+        <span class="tag warn" style="font-size:.82rem;padding:.32rem .75rem">Only available in Android version</span>
+      </div>
+
+      <div class="card android-only-card">
+        <div class="notice-banner warn" role="note" style="margin-bottom:1rem">
+          <strong>Only available in Android version:</strong> This tool is intentionally gated on MineralAtlas Web rather than offered as a partial stub.
+        </div>
+
+        <h2>What This Tool Does in MineralAtlas Android</h2>
+        <p>${esc(tool.summary)}</p>
+
+        <div class="panel" style="margin:1rem 0">
+          <strong style="display:block;margin-bottom:.3rem">Why This Tool Requires MineralAtlas Android</strong>
+          <p class="muted" style="margin:0">${esc(tool.androidReason)}</p>
+        </div>
+
+        <div class="actions" style="margin-top:1rem">
+          <a class="btn primary" href="../#install">Get MineralAtlas for Android (v1.8.2)</a>
+          <a class="btn" href="../">Explore Main MineralAtlas Site</a>
+          <a class="btn" href="#home">← Back to Web Tool Hub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Complete Full-Parity Tools Available Right Now on Web (${WEB_TOOLS.length})</h3>
+        <p class="muted" style="font-size:.86rem">Every Web-enabled tool below implements the full Android scientific engine with zero compromises:</p>
+        <div class="chip-row">${quickWeb}</div>
       </div>
     </section>
   `;
@@ -217,8 +364,16 @@ async function route(drawer) {
   }
 
   updateActiveNav(tool.id);
+
+  if (tool.androidOnly) {
+    document.title = `${tool.name} (Android Only) · MineralAtlas Web`;
+    renderAndroidOnly(view, tool);
+    document.getElementById('app-main')?.focus({ preventScroll: true });
+    return;
+  }
+
   document.title = `${tool.name} · MineralAtlas Web`;
-  view.innerHTML = `<div class="card"><p class="muted">Loading ${tool.name}…</p></div>`;
+  view.innerHTML = `<div class="card"><p class="muted">Loading ${esc(tool.name)}…</p></div>`;
 
   try {
     const mod = await tool.load();
@@ -227,7 +382,7 @@ async function route(drawer) {
     if (typeof cleanup === 'function') activeUnmount = cleanup;
     document.getElementById('app-main')?.focus({ preventScroll: true });
   } catch (err) {
-    view.innerHTML = `<div class="notice-banner err"><strong>Failed to load ${tool.name}:</strong> ${String(err?.message || err)}</div>`;
+    view.innerHTML = `<div class="notice-banner err"><strong>Failed to load ${esc(tool.name)}:</strong> ${esc(err?.message || err)}</div>`;
   }
 }
 

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0c171d" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)">
-  <meta name="description" content="MineralAtlas Web — Offline-capable, 100% client-side scientific gemology and jewelry workstation PWA. Gemstone Weight Estimator, Diamond Price Calculator (CSV/Manual), and Perceptual ColorLab.">
+  <meta name="description" content="MineralAtlas Web — Offline-capable, 100% client-side scientific gemology and jewelry workstation PWA. Gemstone Weight Estimator and Perceptual ColorLab.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MineralAtlas">
@@ -62,8 +62,12 @@
         </a>
       </div>
       <div class="sidebar-section">
-        <p class="sidebar-label">Phase 1 Tools</p>
+        <p class="sidebar-label" id="sidebar-web-label">Available on Web</p>
         <div id="sidebar-tools"></div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label" id="sidebar-android-label">Android-Only Catalog</p>
+        <div id="sidebar-android-tools"></div>
       </div>
       <div class="sidebar-footer">
         <p class="privacy-mini"><strong>100% Client-Side</strong> · Zero tracking, zero ads, no data leaves your browser.</p>

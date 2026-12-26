@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mineralatlas-web-v1.8.2-p1';
+const CACHE_NAME = 'mineralatlas-web-v1.8.2-p3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -10,10 +10,10 @@ const PRECACHE_URLS = [
   './js/app.js',
   './js/tools-registry.js',
   './js/engines/weight-engine.js',
-  './js/engines/diamond-engine.js',
+  './js/engines/science-engine.js',
   './js/engines/color-engine.js',
   './js/tools/weight-estimator.js',
-  './js/tools/diamond-price.js',
+  './js/tools/science-tools.js',
   './js/tools/colorlab.js',
 ];
 

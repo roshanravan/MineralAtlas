@@ -1,6 +1,6 @@
-# MineralAtlas Web (Standalone Phase 1 PWA)
+# MineralAtlas Web (Standalone Offline PWA)
 
-Completely isolated, zero-build, 100% client-side Web/PWA companion to **MineralAtlas Android (`v1.8.2` Build 64)**, designed to be served at:
+Completely isolated, zero-build, 100% client-side Web/PWA companion to **MineralAtlas Android (`v1.8.2` Build 64)**, served at:
 
 `https://roshanravan.omg.lol/MineralAtlas/web/`
 
@@ -8,18 +8,19 @@ Completely isolated, zero-build, 100% client-side Web/PWA companion to **Mineral
 
 - **Zero backend, zero build tools, zero npm dependencies:** Pure semantic HTML5, CSS custom properties (4-mode WearCast theme system: `System`, `Light`, `Dark`, `AMOLED`), and native ES Modules (`<script type="module">`).
 - **Strictly isolated from Android:** Lives entirely under `docs/web/`. Does not touch `app/` or Gradle build files.
-- **Exact scientific parity:** Formulas, constants, matrices, and validation rules are ported read-only from `WeightEstimator.kt`, `DiamondPriceCalculatorEngine.kt`, `GemColorEngine.kt`, `GemNomenclatureValidator.kt`, and `ColorVisualizerEngine.kt`.
-- **Offline-first PWA:** Includes `manifest.webmanifest`, `sw.js` (precaches all shell, engine, and tool files), and native SVG/PNG icons.
+- **Zero partial stubs:** All **99** MineralAtlas tools (excluding Diamond Price Calculator, which is intentionally omitted on Web) are registered in `docs/web/js/tools-registry.js`:
+  - **10 Complete Full-Parity Web Tools (`androidOnly: false`):** Gemstone Weight Estimator, Cabochon Weight Estimator, Reverse Weight Calculator, Perceptual ColorLab, Melee & Parcel Calculator, Specific Gravity Calculator (Hydrostatic), Birefringence Calculator, Critical Angle Calculator, Scientific Unit Converter, and Spectroscopy Unit & Raman Shift Converter.
+  - **89 Android-Only Gated Tools (`androidOnly: true`):** Render a dedicated "Only available in Android version" card explaining the exact offline-archive, encrypted-SQLite/AndroidKeyStore, or native engine dependency with direct links to the Android release.
+- **Exact scientific parity:** Formulas, constants, diagrams, catalogs, and validation rules are ported read-only from `WeightEstimator.kt`, `WeightDiagrams.kt`, `GemCalculations.kt`, `ProfessionalWeightScreen.kt`, `ProfessionalScientificTools.kt`, `ScientificEnhancementsEngine.kt`, `GemColorEngine.kt`, `GemNomenclatureValidator.kt`, and `ColorVisualizerEngine.kt`.
+- **Offline-first PWA:** `manifest.webmanifest` + `sw.js` (`mineralatlas-web-v1.8.2-p3`) precaching every shell, engine, and tool asset.
 
-## How to Add a New Tool
+## How to Port an Android-Only Tool to Web
 
 1. Create a pure-JS calculation engine in `docs/web/js/engines/<tool>-engine.js` (zero DOM calls).
-2. Create a UI module in `docs/web/js/tools/<tool>.js` exporting `mount(container, ctx)` (where `ctx` provides `showToast` and `copyText`, and `mount` optionally returns a cleanup function).
-3. Register one descriptor object in `docs/web/js/tools-registry.js` (`id`, `name`, `shortName`, `category`, `icon`, `badge`, `summary`, `load`).
+2. Create a complete UI module in `docs/web/js/tools/<tool>.js` exporting `mount(container, ctx)`.
+3. In `docs/web/js/tools-registry.js`, update that tool's entry: set `androidOnly: false`, remove `androidReason`, and add `load: () => import('./tools/<tool>.js')`.
 4. Add the new file paths to `PRECACHE_URLS` in `docs/web/sw.js` and bump `CACHE_NAME`.
-
-The Tool Hub dashboard, desktop sidebar, top bar navigation, mobile drawer, and hash router (`#<id>`) wire up automatically.
 
 ## Publishing to `https://roshanravan.omg.lol/MineralAtlas/web/`
 
-`docs/illustrated/website/build.py` copies `docs/web/` into `site-output/web/`, and `.github/workflows/docs-website.yml` deploys `site-output/` automatically whenever `docs/web/**` is pushed to `main`.
+`docs/illustrated/website/build.py` copies `docs/web/` into `site-output/web/`, and `.github/workflows/docs-website.yml` deploys automatically whenever `docs/web/**` is pushed to `main`.
