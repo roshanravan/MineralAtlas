@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mineralatlas-web-v1.8.2-p4';
+const CACHE_NAME = 'mineralatlas-web-v1.8.2-p5';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -15,12 +15,15 @@ const PRECACHE_URLS = [
   './js/engines/formula-engine.js',
   './js/engines/pearl-engine.js',
   './js/engines/mohs-engine.js',
+  './js/engines/precious-metals-data.js',
+  './js/engines/precious-metals-engine.js',
   './js/tools/weight-estimator.js',
   './js/tools/science-tools.js',
   './js/tools/colorlab.js',
   './js/tools/molar-mass.js',
   './js/tools/pearl-calculators.js',
   './js/tools/mohs-reference.js',
+  './js/tools/precious-metals-suite.js',
 ];
 
 self.addEventListener('install', event => {
