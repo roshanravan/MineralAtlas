@@ -1,0 +1,32 @@
+{
+  "name": "MineralAtlas Web — Offline Gemology & Jewelry Workstation",
+  "short_name": "MineralAtlas",
+  "description": "100% client-side, ad-free, offline-capable gemology and jewelry scientific workstation featuring Gemstone Weight Estimator, Diamond Price Calculator (CSV/Manual), and Perceptual ColorLab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c171d",
+  "theme_color": "#0c171d",
+  "categories": ["education", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

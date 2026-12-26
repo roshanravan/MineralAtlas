@@ -12,6 +12,9 @@ out=a.output
 out.mkdir(parents=True,exist_ok=True)
 for n in ('index.html','privacy.html','site.css','site.js'):
  shutil.copyfile(site/n,out/n)
+web_dir=a.repo/'docs/web'
+if web_dir.exists():
+ shutil.copytree(web_dir,out/'web',dirs_exist_ok=True)
 for sub in ('assets/screens','assets/thumbs','assets/gemcolor','assets/classic_cuts','thumbnails','previews'):
  (out/sub).mkdir(parents=True,exist_ok=True)
 shutil.copyfile(docs/'mineralatlas-logo.png',out/'assets/logo.png')

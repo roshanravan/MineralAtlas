@@ -7,6 +7,7 @@ on:
     paths:
       - 'docs/illustrated/website/**'
       - 'docs/illustrated/screenshots/manifest.json'
+      - 'docs/web/**'
       - '.github/workflows/docs-website.yml'
 permissions:
   contents: read
