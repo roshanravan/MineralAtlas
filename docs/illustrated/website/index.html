@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="MineralAtlas v1.8.2 (Build 64) — Offline Android scientific workstation for mineralogy, gemology, and jewelry science. Now open for Google Play Closed Testing.">
+<meta name="color-scheme" content="light dark"><meta name="description" content="MineralAtlas v1.8.2 (Build 64) — Offline Android scientific workstation and standalone offline Web PWA (56 full-parity tools) for mineralogy, gemology, and jewelry science.">
 <title>MineralAtlas · Offline scientific workstation</title>
 <link rel="icon" href="assets/logo.png">
 <script>(function(){try{var t=localStorage.getItem('mineralatlas-theme')||'';if(t==='light'||t==='dark'||t==='amoled')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -15,6 +15,7 @@
   <div class="header-inner">
     <a class="brand" href="#home"><img src="assets/logo.png" width="28" height="28" alt="">MineralAtlas</a>
     <nav aria-label="Main navigation">
+      <a class="nav-web-link" href="./web/">Web App</a>
       <a href="#install">Downloads</a>
       <a href="#whats-new">What's New</a>
       <a href="#features">Features</a>
@@ -37,7 +38,7 @@
 </header>
 <main id="content">
 <section class="hero" id="home">
-<div class="hero-copy"><img class="logo" src="assets/logo.png" alt="" width="64" height="64"><p class="eyebrow">Android 8+ · Offline-first · Official Release v1.8.2 (Build 64 — Full Edition)</p><h1>MineralAtlas</h1><p class="lead">Mineralogy · Gemology · Jewelry Science</p><p>R8-optimized offline Android workstation featuring Workspace Role Picker with search ranking guardrails, app-wide Copy-to-Clipboard, zero-PII AML/KYC Dealer Compliance Workbench v2 with Blank Branded PDF Forms, 2,347 diamond cut illustrations (50 restored classic pinkish multi-view &amp; side-profile cuts + 2,297 technical drawings), perceptual CIE/OKLCH colorimetry, watertight 7-cut procedural facet optics, 60 bench calculators, and professional examination records.</p><div class="actions"><a class="button primary" href="#install">Join Google Play Closed Testing</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk">Download v1.8.2 APK</a><a class="button" href="https://youtu.be/qoy-iZByBxg">Watch 48s Preview</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/">GitHub</a></div></div>
+<div class="hero-copy"><img class="logo" src="assets/logo.png" alt="" width="64" height="64"><p class="eyebrow">Android 8+ &amp; Offline Web PWA · Official Release v1.8.2 (Build 64 — Full Edition)</p><h1>MineralAtlas</h1><p class="lead">Mineralogy · Gemology · Jewelry Science</p><p>R8-optimized offline Android workstation featuring Workspace Role Picker with search ranking guardrails, app-wide Copy-to-Clipboard, zero-PII AML/KYC Dealer Compliance Workbench v2 with Blank Branded PDF Forms, 2,347 diamond cut illustrations (50 restored classic pinkish multi-view &amp; side-profile cuts + 2,297 technical drawings), perceptual CIE/OKLCH colorimetry, watertight 7-cut procedural facet optics, 60 bench calculators, and professional examination records.</p><div class="actions"><a class="button primary" href="./web/">Launch Web App →</a><a class="button web-cta" href="#install">Join Google Play Closed Testing</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk">Download v1.8.2 APK</a><a class="button" href="https://youtu.be/qoy-iZByBxg">Watch 48s Preview</a><a class="button" href="https://github.com/roshanravan/MineralAtlas/">GitHub</a></div><p class="hero-web-note">56 full-parity tools · Runs offline in any browser · No install required · <a href="#web-app">Web vs. Android</a></p></div>
 <div class="hero-showcase" id="hero-showcase" role="region" aria-label="MineralAtlas v1.8.2 Build 64 interactive three-smartphone application showcase">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-mobile-tabs" role="tablist" aria-label="Showcase category">
@@ -117,6 +118,98 @@
     <a class="button" href="#install-github">GitHub APK &amp; SHA-256</a>
   </div>
 </aside>
+
+<section id="web-app" class="web-spotlight" aria-labelledby="web-app-heading">
+  <div class="web-spotlight-head">
+    <div class="web-spotlight-intro">
+      <p class="eyebrow">Standalone Offline PWA · Desktop, iPhone, iPad &amp; Android Browsers</p>
+      <h2 id="web-app-heading">MineralAtlas Web (PWA)</h2>
+      <p>Run <strong>56 complete, full-parity gemology, optical, colorimetry, precious-metals, and jewelry reference tools</strong> directly in your browser with zero installation, zero sign-in, and exact formula parity with MineralAtlas Android <code>v1.8.2</code> (Build 64).</p>
+    </div>
+    <div class="actions web-spotlight-actions">
+      <a class="button primary" href="./web/">Launch Web App →</a>
+      <a class="button" href="#install">Get Android Full Edition</a>
+    </div>
+  </div>
+
+  <div class="web-highlights">
+    <article class="card web-highlight-card">
+      <span class="web-badge">56 Complete Tools</span>
+      <h3>Full Scientific &amp; Bench Parity</h3>
+      <p>Precious Metals &amp; Bench Calculators (60 modes), Gemstone &amp; Cabochon Weight + Reverse Estimators, Perceptual ColorLab, Optics Lab, Diamond Proportions &amp; LGD Screening, Opal Lab, FTC Trade Disclosure, 7-Modality Spectroscopy, Jewelry History (42 periods), and Design Atlases — zero stubs.</p>
+    </article>
+    <article class="card web-highlight-card">
+      <span class="web-badge">Keyboard-First</span>
+      <h3>Universal Search (<code>/</code> or <code>Ctrl+K</code>)</h3>
+      <p>Instantly search all 99 cataloged MineralAtlas tools, formulas, and laboratories from the persistent top bar, with transparent <code>Web</code> and <code>Android Only</code> availability badges.</p>
+    </article>
+    <article class="card web-highlight-card">
+      <span class="web-badge">Personalized Workflow</span>
+      <h3>6-Role Workbench Selector</h3>
+      <p>Switch cleanly between <strong>Jewelry Dealer</strong>, <strong>Gemologist</strong>, <strong>Bench / Metalsmith</strong>, <strong>Appraiser / Trade</strong>, <strong>Reference / Student</strong>, and <strong>All Tools</strong> — persisted locally in your browser.</p>
+    </article>
+    <article class="card web-highlight-card">
+      <span class="web-badge">WearCast-Matched</span>
+      <h3>4 Adaptive Themes</h3>
+      <p>Choose <strong>System</strong>, <strong>Light</strong>, <strong>Dark</strong>, or pure-black <strong>AMOLED</strong> mode. Applied before first paint and stored locally so there is zero theme flash across sessions.</p>
+    </article>
+    <article class="card web-highlight-card">
+      <span class="web-badge">Works Offline</span>
+      <h3>Installable Offline PWA</h3>
+      <p>Precached with a Service Worker and Web App Manifest. Add MineralAtlas Web to your Home Screen on iPhone, iPad, or desktop and keep calculating without an internet connection.</p>
+    </article>
+    <article class="card web-highlight-card">
+      <span class="web-badge">100% Client-Side</span>
+      <h3>Zero Ads · Zero Tracking</h3>
+      <p>Pure semantic HTML5, CSS, and native ES Modules with no backend, no accounts, no analytics scripts, and no third-party trackers. Every calculation stays strictly inside your browser.</p>
+    </article>
+  </div>
+
+  <div class="web-compare">
+    <div class="web-compare-head">
+      <div>
+        <p class="eyebrow">Transparent Platform Scope</p>
+        <h3>Web vs. Android — Choose the Right Workstation</h3>
+      </div>
+      <p class="web-compare-summary">MineralAtlas Web delivers instant browser access to 56 zero-archive tools. The complete 99-tool suite — including the offline mineral archive, Inclusion Plotter, and encrypted local vault — remains in the native Android Full Edition.</p>
+    </div>
+
+    <div class="web-compare-grid">
+      <article class="web-compare-col is-web">
+        <div class="web-compare-title">
+          <h4>MineralAtlas Web (PWA)</h4>
+          <span class="web-pill">56 Full-Parity Tools</span>
+        </div>
+        <ul class="web-compare-list">
+          <li><strong>Instant access anywhere:</strong> Runs in Chrome, Safari, Edge, and Firefox across Windows, macOS, Linux, iPhone, iPad, and Android — no app store or APK required.</li>
+          <li><strong>Core calculators &amp; labs included:</strong> Weight &amp; Pearl Estimators, Perceptual ColorLab, Precious Metals (60 bench modes), Optics &amp; Refractometer, Diamond Grading &amp; LGD Screening, Opal Lab, Spectroscopy, Trade Disclosure, Jewelry History &amp; Design Atlases.</li>
+          <li><strong>Offline-ready PWA:</strong> Service Worker precache, Universal Search (<code>/</code> / <code>Ctrl+K</code>), 6-role Workbench Selector, and 4 themes (System / Light / Dark / AMOLED).</li>
+          <li><strong>Honest boundaries:</strong> Omits the Diamond Price Calculator and Android-only offline-archive / encrypted-vault modules; all 43 Android-only tools are clearly marked in the Web catalog.</li>
+        </ul>
+        <div class="actions">
+          <a class="button primary" href="./web/">Launch Web App →</a>
+        </div>
+      </article>
+
+      <article class="web-compare-col is-android">
+        <div class="web-compare-title">
+          <h4>MineralAtlas Android (Full Edition)</h4>
+          <span class="web-pill">Complete 99+ Tool Suite</span>
+        </div>
+        <ul class="web-compare-list">
+          <li><strong>181.87 MiB offline mineral database:</strong> Full local archive with <strong>4,144 mineral species</strong>, genuine specimen photography, and <strong>91 gemstone profiles</strong> with bidirectional links.</li>
+          <li><strong>Inclusion Plotter &amp; Cut Library:</strong> Native plotter with <strong>2,347 diamond cut illustrations</strong> (50 classic pinkish multi-view &amp; side-profile plates + 2,297 technical drawings), plus Diamond Price Calculator &amp; Recut Yield Planner.</li>
+          <li><strong>Encrypted SQLite v4 vault:</strong> 54 tables &amp; 78 triggers with hardware-backed storage and passphrase-encrypted <code>PBKDF2 + AES-256-GCM</code> backup &amp; restore.</li>
+          <li><strong>Professional trade &amp; compliance workbenches:</strong> Examination Workbench, Appraisal Companion, Dealer Inventory &amp; Memo, Trade Credit, Brokerage, Multi-Lab Comparator, and zero-PII AML/KYC v2 with Blank Branded PDF forms.</li>
+        </ul>
+        <div class="actions">
+          <a class="button web-cta" href="#install">Join Google Play Closed Testing</a>
+          <a class="button" href="#install-github">Download APK</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="install">
   <h2>Download &amp; Google Play Closed Testing</h2>
@@ -219,4 +312,4 @@
 <section id="about"><h2>About and community</h2><p>Farshid Roshanravan, Gemologist · Appraiser · Author · Independent Developer. Owner of Rayan Gems Inc., New York, USA.</p><p>Originally Pocket Minerals, established in 2009 and reimagined in 2026. Jewelry by Profession, Geek by Passion.</p><div class="actions"><a href="https://github.com/roshanravan">Creator on GitHub</a><a href="https://roshanravan.url.lol/mineralatlas">Telegram</a><a href="mailto:roshanravan@gmail.com">Contact</a><a href="https://ko-fi.com/roshanravan">Optional support</a></div></section>
 <noscript><p>Interactive listings require JavaScript. <a href="https://github.com/roshanravan/MineralAtlas/tree/main/docs/illustrated">Read the complete documentation on GitHub.</a></p></noscript>
 <p id="error" role="alert"></p>
-</main><footer>MineralAtlas · Independent scientific software · Official Release v1.8.2 (Build 64) documentation · <a href="#install">Google Play Closed Testing</a> · <a href="privacy.html">Privacy Policy</a></footer></body></html>
+</main><footer>MineralAtlas · Independent scientific software · Official Release v1.8.2 (Build 64) documentation · <a href="./web/">Web App (PWA)</a> · <a href="#install">Google Play Closed Testing</a> · <a href="privacy.html">Privacy Policy</a></footer></body></html>

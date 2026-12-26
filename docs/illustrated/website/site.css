@@ -129,12 +129,28 @@ th{background:var(--panel);font-weight:700}
 
 /* Sticky top bar with WearCast-style Theme selector */
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.header-inner{max-width:1150px;margin:auto;padding:.65rem 1rem;display:flex;align-items:center;gap:.85rem 1.1rem;flex-wrap:wrap}
+.header-inner{max-width:1150px;margin:auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.65rem .9rem;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand img{border-radius:7px;display:block}
-header nav{display:flex;gap:.85rem;align-items:center;margin-left:auto;overflow-x:auto;white-space:nowrap;max-width:100%}
+header nav{display:flex;gap:.68rem;align-items:center;margin-left:auto;overflow-x:auto;white-space:nowrap;max-width:100%;font-size:.92rem}
 header nav a{text-decoration:none;font-weight:500}
 header nav a:hover{text-decoration:underline}
+header nav a.nav-web-link{
+  display:inline-flex;
+  align-items:center;
+  padding:.2rem .6rem;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--accent);
+  color:var(--accent);
+  font-weight:700;
+  white-space:nowrap;
+}
+header nav a.nav-web-link:hover{
+  background:var(--accent);
+  color:var(--on-accent);
+  text-decoration:none;
+}
 .theme-control{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--text);white-space:nowrap;flex-shrink:0}
 .theme-control select{padding:.34rem .55rem;font-size:.88rem;border-radius:.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);min-height:36px}
 
@@ -158,6 +174,126 @@ input,select,button,.button{font:inherit;color:var(--text);border:1px solid var(
 .button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;font-weight:600}
 .button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .button.primary:hover{filter:brightness(1.06)}
+.button.web-cta{background:var(--panel);border-color:var(--accent);color:var(--accent);font-weight:700}
+.button.web-cta:hover{background:var(--accent);color:var(--on-accent)}
+.hero-web-note{
+  margin:.75rem 0 0;
+  font-size:.84rem;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.25rem .4rem;
+}
+.hero-web-note::before{
+  content:"";
+  width:.52rem;
+  height:.52rem;
+  border-radius:50%;
+  background:var(--accent);
+  flex:none;
+}
+
+/* MineralAtlas Web (PWA) Spotlight Section */
+.web-spotlight-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem 1.5rem;
+  margin-bottom:1.35rem;
+}
+.web-spotlight-intro{flex:1 1 32rem;min-width:0}
+.web-spotlight-intro p:last-child{margin-bottom:0}
+.web-spotlight-actions{flex:none}
+.web-highlights{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.95rem;
+}
+.web-highlight-card{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+  min-width:0;
+}
+.web-highlight-card h3{margin:.15rem 0 .1rem;font-size:1.1rem}
+.web-highlight-card p{margin:0;color:var(--muted);font-size:.94rem}
+.web-badge,.web-pill{
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:.18rem .58rem;
+  border-radius:999px;
+}
+.web-compare{
+  margin-top:1.35rem;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:1rem;
+  padding:1.35rem;
+}
+.web-compare-head{
+  display:grid;
+  gap:.35rem;
+  margin-bottom:1.1rem;
+}
+.web-compare-head h3{margin:.1rem 0 0;font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.web-compare-summary{
+  margin:0;
+  max-width:72ch;
+  color:var(--muted);
+  font-size:.94rem;
+}
+.web-compare-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+  align-items:stretch;
+}
+.web-compare-col{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:.85rem;
+  padding:1.2rem;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.web-compare-col.is-web{
+  border:2px solid var(--banner-border);
+  background:var(--banner-bg);
+}
+.web-compare-title{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  margin-bottom:.75rem;
+}
+.web-compare-title h4{margin:0;font-size:1.14rem;line-height:1.2}
+.web-compare-col.is-web .web-pill{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--on-accent);
+}
+.web-compare-list{
+  margin:0 0 1.1rem;
+  padding-left:1.15rem;
+  display:grid;
+  gap:.55rem;
+  font-size:.93rem;
+  flex:1;
+}
+.web-compare-list li{overflow-wrap:anywhere}
 button,summary{cursor:pointer}
 button[disabled]{opacity:.55;cursor:default}
 
@@ -447,10 +583,15 @@ dialog img{max-height:82vh;width:auto}
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;gap:1.8rem}
   .install-grid{grid-template-columns:1fr}
+  .web-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .web-compare-grid{grid-template-columns:1fr}
   .phone-center{width:clamp(185px,28vw,224px)}
   .phone-left,.phone-right{width:clamp(150px,23vw,186px)}
 }
 @media(max-width:639px){
+  .web-highlights{grid-template-columns:1fr}
+  .web-compare{padding:1rem}
+  .web-compare-col{padding:1rem}
   .header-inner{gap:.55rem .75rem}
   header nav{order:3;width:100%;margin-left:0;padding-bottom:.15rem}
   .theme-control{margin-left:auto}
