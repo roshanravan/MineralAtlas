@@ -219,6 +219,25 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:.3rem;font:0.9em
 .nav-icon{width:1.3rem;text-align:center;flex-shrink:0;font-size:1rem}
 .nav-meta{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
 .sidebar-footer{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line)}
+.partner-mini{
+  display:flex;flex-direction:column;gap:.18rem;
+  padding:.62rem .72rem;margin-bottom:.75rem;border-radius:.65rem;
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--text);text-decoration:none;transition:border-color .15s ease;
+}
+.partner-mini:hover{border-color:var(--accent)}
+.partner-mini strong{font-size:.84rem;color:var(--text);line-height:1.25}
+.partner-kicker{
+  display:block;font-size:.66rem;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);
+}
+.partner-desc{font-size:.74rem;color:var(--muted);line-height:1.35}
+.partner-addr{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+.partner-card{margin-top:1rem;background:var(--surface);border-color:var(--line)}
+.partner-card-body{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+}
+.partner-card-cta{flex-shrink:0}
 .privacy-mini{font-size:.8rem;color:var(--muted);margin:0 0 .6rem}
 .sidebar-links{display:flex;flex-wrap:wrap;gap:.65rem;font-size:.82rem;font-weight:600}
 .app-main{padding:1.4rem 1.5rem 3rem;min-width:0}

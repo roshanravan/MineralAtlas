@@ -1,18 +1,36 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 10 Complete, Full-Android-Parity Web Tools (androidOnly: false)
- * - 89 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 14 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Wave 1 + Wave 2
+ * - 85 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
- *
- * HOW TO PORT AN ANDROID-ONLY TOOL TO WEB:
- * 1. Port its pure calculation engine to `./engines/<tool>-engine.js` (zero DOM).
- * 2. Build the complete UI in `./tools/<tool>.js` exporting `mount(container, ctx)`.
- * 3. Flip `androidOnly: false`, remove `androidReason`, and add `load: () => import(...)` below.
- * 4. Add the new file paths to `PRECACHE_URLS` in `sw.js` and bump `CACHE_NAME`.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (10) ─────────────────────────────────
+  // ── Complete Full-Parity Web Tools (14) ─────────────────────────────────
+  {
+    id: "pearl-weight",
+    androidId: "lab.pearl.weight",
+    name: "Pearl Weight Estimator",
+    shortName: "Pearl Weight",
+    category: "Calculators",
+    icon: "\u25c8",
+    badge: "GIA / CIBJO",
+    summary: "Shape-specific pearl weight estimator with adjustable SG presets, forward/reverse solvers & g/ct/grains/momme/kan units",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/pearl-calculators.js'); return { mount: m.mountPearlWeight }; },
+  },
+  {
+    id: "pearl-strand",
+    androidId: "lab.pearl.strand",
+    name: "Pearl Strand Calculator",
+    shortName: "Pearl Strand",
+    category: "Calculators",
+    icon: "\u25c8",
+    badge: "GIA / CIBJO",
+    summary: "Calculate pearl count, strand length, or average diameter for uniform & graduated knotted necklaces (1\u20135 strands) with visual preview",
+    androidOnly: false,
+    load: async () => { const m = await import('./tools/pearl-calculators.js'); return { mount: m.mountPearlStrand }; },
+  },
   {
     id: "weight-estimator",
     androidId: "calc.weight_estimator",
@@ -98,6 +116,18 @@ export const TOOLS_REGISTRY = [
     load: async () => { const m = await import('./tools/science-tools.js'); return { mount: m.mountCriticalAngle }; },
   },
   {
+    id: "molar-mass",
+    androidId: "calc.formula",
+    name: "Molar Mass Calculator",
+    shortName: "Molar Mass",
+    category: "Calculators",
+    icon: "\u25c8",
+    badge: "118 Elements",
+    summary: "Parse mineral chemical formulas to compute molar mass and elemental weight percentages",
+    androidOnly: false,
+    load: () => import('./tools/molar-mass.js'),
+  },
+  {
     id: "unit-converter",
     androidId: "calc.units",
     name: "Unit Converter",
@@ -133,7 +163,19 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/colorlab.js'),
   },
-  // ── Android-Only Gated Tools (89) ───────────────────────────────────────
+  {
+    id: "mohs-scale",
+    androidId: "ref.mohs",
+    name: "Mohs Hardness Scale",
+    shortName: "Mohs & Knoop",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "Interactive",
+    summary: "Interactive 10-step Mohs hardness scale linking reference minerals from Talc (1) to Diamond (10)",
+    androidOnly: false,
+    load: () => import('./tools/mohs-reference.js'),
+  },
+  // ── Android-Only Gated Tools (85) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -255,30 +297,6 @@ export const TOOLS_REGISTRY = [
     androidReason: "Requires specialized native Kotlin laboratory engines, interactive Canvas spectral/optical diagrams, and bundled offline gemological datasets from the Android Full Edition archive.",
   },
   {
-    id: "lab-pearl-weight",
-    androidId: "lab.pearl.weight",
-    name: "Pearl Weight Estimator",
-    shortName: "Pearl Weight Estimator",
-    category: "Calculators",
-    icon: "\u25c8",
-    badge: "Android Only",
-    summary: "Shape-specific pearl weight estimator with adjustable SG presets, forward/reverse solvers & g/ct/grains/momme/kan units",
-    androidOnly: true,
-    androidReason: "Requires specialized native Kotlin laboratory engines, interactive Canvas spectral/optical diagrams, and bundled offline gemological datasets from the Android Full Edition archive.",
-  },
-  {
-    id: "lab-pearl-strand",
-    androidId: "lab.pearl.strand",
-    name: "Pearl Strand Calculator",
-    shortName: "Pearl Strand Calculator",
-    category: "Calculators",
-    icon: "\u25c8",
-    badge: "Android Only",
-    summary: "Calculate pearl count, strand length, or average diameter for uniform & graduated knotted necklaces (1\u20135 strands) with visual preview",
-    androidOnly: true,
-    androidReason: "Requires specialized native Kotlin laboratory engines, interactive Canvas spectral/optical diagrams, and bundled offline gemological datasets from the Android Full Edition archive.",
-  },
-  {
     id: "lab-pearl-compare",
     androidId: "lab.pearl.compare",
     name: "Pearl Quality Comparison",
@@ -325,18 +343,6 @@ export const TOOLS_REGISTRY = [
     summary: "Convert ring sizes across US/Canada, UK/Australia, EU/ISO, Japan/China, and inside diameter or circumference",
     androidOnly: true,
     androidReason: "Depends on the bundled offline GIA calibrated size-weight tables and 43-row international ring-size chart inside the 181.87 MiB Android Full Edition archive.",
-  },
-  {
-    id: "calc-formula",
-    androidId: "calc.formula",
-    name: "Molar Mass Calculator",
-    shortName: "Molar Mass Calculator",
-    category: "Calculators",
-    icon: "\u25c8",
-    badge: "Android Only",
-    summary: "Parse mineral chemical formulas to compute molar mass and elemental weight percentages",
-    androidOnly: true,
-    androidReason: "Depends on the bundled IUPAC standard atomic weight resource table (element_reference.tsv) and native chemical-formula parser \u2014 not yet ported to Web.",
   },
   {
     id: "identify-gemology",
@@ -599,18 +605,6 @@ export const TOOLS_REGISTRY = [
     icon: "\u00a7",
     badge: "Android Only",
     summary: "Focused offline reference of optical properties, refraction, dispersion, pleochroism, and phenomena terminology",
-    androidOnly: true,
-    androidReason: "Depends on the bundled offline illustrated atlases, 1,100+ gemological glossary database, zoomable jewelry anatomy plates, and historical reference datasets in the Android APK.",
-  },
-  {
-    id: "ref-mohs",
-    androidId: "ref.mohs",
-    name: "Mohs Hardness Scale",
-    shortName: "Mohs Hardness Scale",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "Interactive 10-step Mohs hardness scale linking reference minerals from Talc (1) to Diamond (10)",
     androidOnly: true,
     androidReason: "Depends on the bundled offline illustrated atlases, 1,100+ gemological glossary database, zoomable jewelry anatomy plates, and historical reference datasets in the Android APK.",
   },

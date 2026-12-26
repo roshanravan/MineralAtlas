@@ -248,6 +248,27 @@ function renderHome(container) {
           <div class="panel"><strong>Full Android Workstation</strong><p class="muted" style="font-size:.86rem;margin-bottom:0">Need all ${TOOLS_REGISTRY.length} tools, 4,144 mineral photos, Inclusion Plotter &amp; encrypted SQLite vaults? <a href="../#install">Get Android v1.8.2</a>.</p></div>
         </div>
       </div>
+
+      <aside class="card partner-card" aria-label="First-party trade concierge partner">
+        <div class="partner-card-body">
+          <div>
+            <span class="partner-kicker">First-Party Trade Partner · New York Diamond District</span>
+            <h3 style="margin:.2rem 0 .35rem">Rayan Gems Inc. · Smart Jewelry Concierge Platform</h3>
+            <p class="muted" style="font-size:.88rem;margin:0 0 .55rem;max-width:68ch">Direct trade and client routing for bespoke gemstone &amp; diamond sourcing, estates, trade RFQ, memo requests, and independent appraisal routing.</p>
+            <div class="chip-row" style="margin-bottom:.5rem">
+              <span class="tag">Sourcing</span>
+              <span class="tag">Estates</span>
+              <span class="tag">Trade RFQ</span>
+              <span class="tag">Memo</span>
+              <span class="tag">Appraisal Routing</span>
+            </div>
+            <p class="muted" style="font-size:.8rem;margin:0">50 West 47th Street, #1101, New York, NY 10036</p>
+          </div>
+          <div class="partner-card-cta">
+            <a class="btn" href="https://roshanravan.omg.lol/jewelry" target="_blank" rel="noopener noreferrer">Open Concierge →</a>
+          </div>
+        </div>
+      </aside>
     </section>
   `;
 
