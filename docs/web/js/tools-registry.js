@@ -1,12 +1,36 @@
 /**
  * MineralAtlas Web — Complete Tool Registry (99 MineralAtlas Tools)
  *
- * - 72 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–8
- * - 27 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
+ * - 74 Complete, Full-Android-Parity Web Tools (androidOnly: false) — Waves 1–9
+ * - 25 Android-Only Gated Tools (androidOnly: true) with exact technical rationale
  * - Diamond Price Calculator intentionally excluded from the Web PWA.
  */
 export const TOOLS_REGISTRY = [
-  // ── Complete Full-Parity Web Tools (72) ─────────────────────────────────
+  // ── Complete Full-Parity Web Tools (74) ─────────────────────────────────
+  {
+    id: "ring-size-converter",
+    androidId: "calc.ring_size",
+    name: "Ring Size Converter",
+    shortName: "Ring Size Converter",
+    category: "Calculators",
+    icon: "\u25c8",
+    badge: "43 Rows",
+    summary: "Convert ring sizes across US/Canada, UK/Australia, Switzerland (EU/ISO), Asia (Japan/China), inside diameter (mm) & circumference (mm) with nearest-mm lookup",
+    androidOnly: false,
+    load: () => import('./tools/ring-size-converter.js'),
+  },
+  {
+    id: "calibrated-size",
+    androidId: "calc.calibrated",
+    name: "Calibrated Size & Weight",
+    shortName: "Calibrated Sizes",
+    category: "Reference & Atlases",
+    icon: "\u2756",
+    badge: "1,301 Sizes",
+    summary: "1,301 calibrated millimeter sizes across 38 gemstones with natural-language search, published commercial weights vs. live scientific calculations & multi-gemstone comparison (lazy-loaded)",
+    androidOnly: false,
+    load: () => import('./tools/calibrated-size.js'),
+  },
   {
     id: "diamond-recut-planner",
     androidId: "lab.diamond_recut_planner",
@@ -871,7 +895,7 @@ export const TOOLS_REGISTRY = [
     androidOnly: false,
     load: () => import('./tools/mohs-reference.js'),
   },
-  // ── Android-Only Gated Tools (27) ───────────────────────────────────────
+  // ── Android-Only Gated Tools (25) ───────────────────────────────────────
   {
     id: "ref-mineralogy",
     androidId: "ref.mineralogy",
@@ -919,30 +943,6 @@ export const TOOLS_REGISTRY = [
     summary: "15 mollusk species (Akoya, South Sea, Tahitian, Conch, Melo, Abalone, Pipi, Quahog), X-radiography, micro-CT, SSEF imaging & treatments",
     androidOnly: true,
     androidReason: "Requires the enriched private `pearls.sqlite` laboratory dataset (15 mollusk species, X-radiography, micro-CT, SSEF imaging & detailed treatment testing records) bundled in the Android Full Edition.",
-  },
-  {
-    id: "calc-calibrated",
-    androidId: "calc.calibrated",
-    name: "Calibrated Size & Weight",
-    shortName: "Calibrated Size & Weight",
-    category: "Reference & Atlases",
-    icon: "\u2756",
-    badge: "Android Only",
-    summary: "Common calibrated millimeter sizes, published commercial weight tables & gemstone comparisons across 38 gemstones",
-    androidOnly: true,
-    androidReason: "Depends on the bundled offline GIA calibrated size-weight tables and 43-row international ring-size chart inside the 181.87 MiB Android Full Edition archive.",
-  },
-  {
-    id: "calc-ring-size",
-    androidId: "calc.ring_size",
-    name: "Ring Size Converter",
-    shortName: "Ring Size Converter",
-    category: "Calculators",
-    icon: "\u25c8",
-    badge: "Android Only",
-    summary: "Convert ring sizes across US/Canada, UK/Australia, EU/ISO, Japan/China, and inside diameter or circumference",
-    androidOnly: true,
-    androidReason: "Depends on the bundled offline GIA calibrated size-weight tables and 43-row international ring-size chart inside the 181.87 MiB Android Full Edition archive.",
   },
   {
     id: "identify-gemology",

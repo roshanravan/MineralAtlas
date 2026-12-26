@@ -28,6 +28,7 @@ export const WORKBENCH_ROLES = [
       'pearl-weight', 'pearl-strand', 'bracelets-bangles', 'necklaces-chains',
       'earrings', 'trade-disclosure', 'treatments-synthetics', 'trade-color-terms',
       'origins-atlas', 'cabochon-weight', 'reverse-weight', 'precious-metals-ref',
+      'ring-size-converter', 'calibrated-size',
       'jewelry-gift-finder', 'anniversary-finder', 'birthstone-finder',
       'lab-dealer-workbench', 'lab-trade-credit', 'lab-brokerage-contract',
       'lab-aml-kyc-companion', 'lab-appraisal-companion', 'diamond-recut-planner',
@@ -61,7 +62,7 @@ export const WORKBENCH_ROLES = [
       'weight-estimator', 'parcel-calculator', 'unit-converter', 'cutting-quality',
       'mohs-scale', 'cabochon-weight', 'reverse-weight', 'gemstone-settings',
       'surface-finishes', 'plating-coatings', 'chain-constructions', 'clasps-findings',
-      'decorative-enameling', 'jewelry-anatomy', 'calc-ring-size', 'calc-calibrated',
+      'decorative-enameling', 'jewelry-anatomy', 'ring-size-converter', 'calibrated-size',
     ],
   },
   {
