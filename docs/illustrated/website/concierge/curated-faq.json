@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "2.0",
+  "entries": [
+    {
+      "id": "site.overview.what_is_mineralatlas",
+      "category": "Product Overview",
+      "title": "What is MineralAtlas?",
+      "summary": "MineralAtlas is a free, offline-first scientific workstation for mineralogy, gemology, and jewelry engineering created by Farshid Roshanravan. It spans 100 registered features, 60 jewelry calculation modes, 91 verified gemstone profiles, 208 jewelry design profiles, and 4,144 mineral species.",
+      "details": "Originally established as Pocket Minerals in 2009 and reimagined in 2026, MineralAtlas runs completely offline on Android 8+ (Official Release v1.8.2 Build 64 — Full Edition) with a companion standalone offline Web PWA accessible directly in desktop and mobile browsers without installation.",
+      "keywords": ["mineralatlas", "what is mineralatlas", "overview", "about", "scientific workstation", "pocket minerals", "free", "offline"],
+      "synonyms": ["tell me about mineralatlas", "introduce mineralatlas", "what does mineralatlas do"],
+      "relatedQuestions": [
+        "How do I install MineralAtlas on Android?",
+        "What is the difference between the Web App and Android Full Edition?",
+        "What is new in v1.8.2 (Build 64)?"
+      ],
+      "sourceLabel": "MineralAtlas Overview",
+      "links": [
+        { "label": "Explore Features", "href": "#features" },
+        { "label": "Launch Web App", "href": "./web/" },
+        { "label": "Downloads & Install", "href": "#install" }
+      ]
+    },
+    {
+      "id": "site.install.android_and_play",
+      "category": "Downloads & Installation",
+      "title": "How to Download & Install MineralAtlas (v1.8.2 Build 64)",
+      "summary": "MineralAtlas v1.8.2 (Build 64 — Full Edition) for Android 8+ (API 26+) is available via two official channels: Google Play Closed Testing (3-step opt-in) or direct signed APK download from GitHub Releases (170.43 MiB, SHA-256 verified).",
+      "details": "Both the Google Play flavor and the GitHub Releases APK share the exact same package ID (com.roshanravan.mineralatlas) and permanent RSA-4096 signing certificate, enabling seamless lossless upgrades. Obtainium users can track official releases using the regex filter MineralAtlas-.*-full\\.apk$.",
+      "keywords": ["download", "install", "apk", "google play", "closed testing", "obtainium", "sha-256", "android 8", "build 64", "v1.8.2"],
+      "synonyms": ["how to install", "get mineralatlas", "android download", "join beta"],
+      "relatedQuestions": [
+        "What is the difference between the Web App and Android Full Edition?",
+        "Is MineralAtlas free and offline?",
+        "What is new in v1.8.2 (Build 64)?"
+      ],
+      "sourceLabel": "Downloads & Installation Guide",
+      "links": [
+        { "label": "Downloads & Google Play Guide", "href": "#install" },
+        { "label": "Download v1.8.2 APK", "href": "https://github.com/roshanravan/MineralAtlas/releases/download/v1.8.2/MineralAtlas-v1.8.2-full.apk", "external": true },
+        { "label": "Watch 48s Preview", "href": "https://youtu.be/qoy-iZByBxg", "external": true }
+      ]
+    },
+    {
+      "id": "site.editions.web_vs_android",
+      "category": "Editions & Platforms",
+      "title": "MineralAtlas Web (PWA) vs. Android Full Edition",
+      "summary": "MineralAtlas Web runs directly in desktop, iPhone, iPad, and Android browsers as an installable offline PWA with zero account required. MineralAtlas Android Full Edition (v1.8.2 Build 64) adds the complete 4,144-specimen photo archive, native Inclusion Plotter, Diamond Price Calculator, and AES-256-GCM encrypted SQLite v4 professional workbenches.",
+      "details": "On Android, MineralAtlas ships as a single unified Full Edition APK (separate Standard Edition and Community Beta distributions were discontinued after v1.0.1). On the Web PWA, archive-heavy and encrypted-vault modules are transparently labeled as Android-only rather than offered as incomplete stubs.",
+      "keywords": ["web app", "pwa", "web vs android", "editions", "full edition", "iphone", "ipad", "ios", "desktop", "browser", "platform"],
+      "synonyms": ["does it work on iphone", "ios support", "mac windows", "standard edition"],
+      "relatedQuestions": [
+        "How do I install MineralAtlas on Android?",
+        "Is MineralAtlas offline and private?",
+        "Which calculators are included?"
+      ],
+      "sourceLabel": "Web vs. Android Comparison",
+      "links": [
+        { "label": "Web vs. Android Section", "href": "#web-app" },
+        { "label": "Launch Web App", "href": "./web/" },
+        { "label": "Get Android v1.8.2", "href": "#install" }
+      ]
+    },
+    {
+      "id": "site.release.whats_new_v182",
+      "category": "Release Notes",
+      "title": "What's New in MineralAtlas v1.8.2 (Build 64)",
+      "summary": "v1.8.2 (Build 64) delivers R8 bytecode & resource shrinking (79.9% raw DEX reduction, trimming APK size to 170.43 MiB), identical-identity Google Play and GitHub flavors, FileProvider cache export fixes, Workspace Role Picker polish, and a dedicated offline Privacy Policy.",
+      "details": "It preserves v1.8.0–v1.8.1 Workspace Role Picker with search ranking guardrails, app-wide Copy-to-Clipboard & ColorLab telemetry export, zero-PII AML/KYC Dealer Compliance Workbench v2 with 4 blank dealer-branded PDF forms on SQLite v4 (54 tables, 78 triggers), v1.7.2's 50 restored Classic Pinkish Diamond Cuts + 2,297 vector cuts (2,347 total), and v1.7.0's CIE 15:2018 / OKLCH / CIEDE2000 GemColor engine and 303-facet 7-cut optics visualizer.",
+      "keywords": ["whats new", "what is new", "new", "version", "1.8.2", "v1.8.2", "build 64", "r8", "role picker", "clipboard", "aml", "kyc", "classic cuts", "gemcolor", "release notes"],
+      "synonyms": ["what is new in version 1.8.2", "latest version", "changelog", "recent updates", "what changed"],
+      "relatedQuestions": [
+        "How do I download v1.8.2?",
+        "How does the Workspace Role Picker work?",
+        "Explain the AML/KYC Dealer Compliance Workbench v2"
+      ],
+      "sourceLabel": "v1.8.2 Release Highlights",
+      "links": [
+        { "label": "What's New Section", "href": "#whats-new" },
+        { "label": "v1.8.2 Release Notes", "href": "https://github.com/roshanravan/MineralAtlas/releases/tag/v1.8.2", "external": true }
+      ]
+    },
+    {
+      "id": "site.privacy.offline_security",
+      "category": "Privacy & Offline Security",
+      "title": "Offline-First Architecture, Privacy & Encrypted Backups",
+      "summary": "MineralAtlas is 100% offline-first, ad-free, and requires zero accounts, zero analytics, and zero cloud tracking. Your calculations, dossiers, and inventory records remain strictly on your device.",
+      "details": "On Android Full Edition, sensitive workbench data is stored locally in SQLite v4 with AndroidKeyStore protection and passphrase-encrypted PBKDF2 + AES-256-GCM offline backup/restore. AML/KYC v2 enforces a strict Zero-PII input layer rejecting raw client names, SSNs, emails, and passport numbers. Optional networking on the GitHub flavor is strictly limited to user-initiated update checks and subscriber-authorized Rapaport CSV pricing (disabled in the Play Store flavor).",
+      "keywords": ["privacy", "offline", "security", "tracking", "ads", "account", "cloud", "backup", "encrypted", "aes-256-gcm", "zero pii", "free"],
+      "synonyms": ["does it need internet", "is my data safe", "does it track me", "privacy policy"],
+      "relatedQuestions": [
+        "How does the AML/KYC v2 workbench work?",
+        "Is MineralAtlas free?",
+        "How do I install MineralAtlas?"
+      ],
+      "sourceLabel": "MineralAtlas Privacy Policy",
+      "links": [
+        { "label": "Read Privacy Policy", "href": "privacy.html" },
+        { "label": "Downloads & Install", "href": "#install" }
+      ]
+    },
+    {
+      "id": "site.about.creator_history",
+      "category": "Creator & Project History",
+      "title": "Creator Information, Project History & Community",
+      "summary": "MineralAtlas was created by Farshid Roshanravan — Gemologist, Appraiser, Author, Independent Developer, and owner of Rayan Gems Inc. (New York Diamond District, DDC/WFDB). Originally Pocket Minerals (established 2009), it was reimagined in 2026 as independent scientific software.",
+      "details": "MineralAtlas is free for everyone with no paywalls or locked features. Visitors can follow development on GitHub, join the official Telegram community, email the creator, or leave strictly voluntary support on Ko-fi.",
+      "keywords": ["creator", "farshid roshanravan", "author", "rayan gems", "pocket minerals", "2009", "history", "telegram", "github", "ko-fi", "support", "contact"],
+      "synonyms": ["who made mineralatlas", "who created mineralatlas", "how to contact", "donate"],
+      "relatedQuestions": [
+        "What is MineralAtlas?",
+        "Where can I watch video tutorials?",
+        "How do I download v1.8.2?"
+      ],
+      "sourceLabel": "About & Community",
+      "links": [
+        { "label": "About & Community Section", "href": "#about" },
+        { "label": "Optional Ko-fi Support", "href": "https://ko-fi.com/roshanravan", "external": true },
+        { "label": "Creator on GitHub", "href": "https://github.com/roshanravan", "external": true }
+      ]
+    },
+    {
+      "id": "site.tutorials.videos_docs",
+      "category": "Tutorials & Documentation",
+      "title": "Video Tutorials, Screenshot Gallery & Documentation",
+      "summary": "The website includes the official 48-second v1.8.2 App Preview, 94+ tutorial videos organized across 11 YouTube playlists, a searchable 250+ screenshot gallery, 12-track written tutorials, and scientific formula references.",
+      "details": "Every card in the Feature Explorer also includes a practical bench exercise ('Try a practical example') linked directly to verified documentation and tutorials.",
+      "keywords": ["tutorials", "videos", "youtube", "playlists", "documentation", "manual", "screenshots", "gallery", "user guide", "examples", "preview"],
+      "synonyms": ["how to use mineralatlas", "learning resources", "demo video", "guides"],
+      "relatedQuestions": [
+        "What is MineralAtlas?",
+        "Which calculators are included?",
+        "What is new in v1.8.2?"
+      ],
+      "sourceLabel": "Video Library & Documentation",
+      "links": [
+        { "label": "Video Tutorial Library", "href": "#videos" },
+        { "label": "Screenshot Gallery", "href": "#gallery" },
+        { "label": "Documentation Links", "href": "#docs" }
+      ]
+    },
+    {
+      "id": "site.features.role_picker",
+      "category": "Features & Workspaces",
+      "title": "Workspace Role Picker & Search Ranking Guardrails",
+      "summary": "Choose from 5 workspace roles on Android (All Tools, Gemologist / Lab, Wholesaler / Dealer, Appraiser, Collector / Student) or 6 roles on Web. Roles softly prioritize relevant tools in search without hiding or locking out any feature.",
+      "details": "Search promotion applies only when a query meets a strict base relevance floor (>= 48), keeps balanced 'Other Categories' results visible, and leaves Recent & Pinned shortcuts untouched.",
+      "keywords": ["role picker", "workspace", "gemologist", "dealer", "appraiser", "collector", "student", "universal search", "pinned tools"],
+      "synonyms": ["customize workspace", "search ranking", "roles"],
+      "relatedQuestions": [
+        "What is new in v1.8.2 (Build 64)?",
+        "Explore all 100 registered features"
+      ],
+      "sourceLabel": "Workspace Role Picker Guide",
+      "links": [
+        { "label": "What's New", "href": "#whats-new" },
+        { "label": "Feature Explorer", "href": "#features" }
+      ]
+    },
+    {
+      "id": "site.features.calculators_overview",
+      "category": "Calculators & Formulas",
+      "title": "Scientific & Jewelry Engineering Calculators (60+ Modes)",
+      "summary": "MineralAtlas includes 60 validated jewelry engineering modes across Precious Metals (melt value, karat/millesimal/Zolotnik/Loth fineness, alloy dilution, scrap parcels), Rings & Settings, Bracelets, Necklaces, Earrings, Bench Casting, and Faraday Plating — plus Gemological Weight, Cabochon, Reverse Weight, Melee Sieve, Hydrostatic SG, Birefringence, Critical Angle, Ring Size, Calibrated Sizes, Molar Mass, and Raman/Spectroscopy Unit converters.",
+      "details": "Every calculator uses exact published metrology constants (e.g., 1 troy ounce = 31.1034768 g, Kell 1975 water density temperature correction, Carmona 1998 colored-stone shape factors, and CODATA 2018/2022 photon constants) and supports one-tap Copy Result.",
+      "keywords": ["calculators", "60 modes", "precious metals", "melt value", "karat", "weight estimator", "specific gravity", "birefringence", "critical angle", "ring size", "molar mass", "plating", "casting"],
+      "synonyms": ["jewelry calculators", "bench math", "formulas", "gold calculator"],
+      "relatedQuestions": [
+        "How is mounted gemstone weight calculated?",
+        "How is 18K gold melt value calculated?",
+        "Launch MineralAtlas Web App"
+      ],
+      "sourceLabel": "Jewelry Engineering Calculators",
+      "links": [
+        { "label": "Browse 60 Calculators", "href": "#calculators" },
+        { "label": "Try in Web App", "href": "./web/" }
+      ]
+    },
+    {
+      "id": "site.features.diamond_suite",
+      "category": "Diamond Laboratories",
+      "title": "Diamond Suite: Cuts, Grading, Fancy Color, Recut & Inclusion Plotter",
+      "summary": "MineralAtlas provides a complete diamond science suite: 2,347 diamond cuts (50 restored Classic Pinkish Illustrations with 49 side profiles + 2,297 vector drawings), GIA D-Z color & FL-I3 clarity references, live Cut Proportions geometry, Types IaA-IIb & LGD (CVD/HPHT) screening, 27-Hue Fancy Color Diamond Lab with CIEDE2000 Delta E00, Meridional Diamond Recut & Yield Planner, and the Android Inclusion Plotter (26 GIA DDG-11 symbols).",
+      "details": "Loupe inspection and thermal testers alone cannot separate natural diamonds from modern CVD/HPHT lab-grown diamonds; MineralAtlas's LGD screening workflow teaches Type Ia vs. Type IIa/IIb triage and when to refer stones for FTIR, PL, and growth-structure imaging.",
+      "keywords": ["diamond", "cuts", "2347", "classic pinkish", "inclusion plotter", "ddg-11", "recut", "yield", "fancy color", "27-hue", "d-z", "lgd", "cvd", "hpht", "diamond types"],
+      "synonyms": ["diamond tools", "lab grown diamond", "diamond proportions", "diamond grading"],
+      "relatedQuestions": [
+        "Explain Diamond Types IaA through IIb",
+        "What is the difference between Web App and Android?",
+        "Explore Diamond Features"
+      ],
+      "sourceLabel": "MineralAtlas Diamond Suite",
+      "links": [
+        { "label": "Feature Explorer", "href": "#features" },
+        { "label": "What's New", "href": "#whats-new" },
+        { "label": "Open Web App", "href": "./web/" }
+      ]
+    },
+    {
+      "id": "site.features.colorlab_optics",
+      "category": "Laboratories & Optics",
+      "title": "Perceptual ColorLab, Spectroscopy, Opal & Pearl Laboratories",
+      "summary": "Scientific laboratories include Perceptual ColorLab (31 hues, CIE 15:2018 / OKLCH / Display P3 / CIEDE2000 & watertight 7-cut facet optics on Munsell N6 surround), 7-Modality Advanced Spectroscopy Companion (Raman, FTIR, PL, UV-Vis-NIR, LIBS, EDXRF, XRD), Interactive 1.30-1.81 Refractometer, Absorption Spectra & UV Fluorescence Atlases, Opal Lab (ASTM D1535 N1-N9 & hydrophane safety), and Pearl Lab (GIA 7 Value Factors & 2025 5-Tier Nacre).",
+      "details": "Screen color simulations depend on display calibration and are educational aids rather than official master-stone grading.",
+      "keywords": ["colorlab", "oklch", "ciede2000", "munsell n6", "spectroscopy", "raman", "ftir", "refractometer", "uv fluorescence", "opal", "hydrophane", "pearl", "nacre"],
+      "synonyms": ["scientific labs", "optics lab", "gemcolor"],
+      "relatedQuestions": [
+        "Explain birefringence and optic sign",
+        "What does OTL (> 1.81) mean on a refractometer?",
+        "What are the GIA Seven Value Factors for pearls?"
+      ],
+      "sourceLabel": "MineralAtlas Scientific Laboratories",
+      "links": [
+        { "label": "What's New (GemColor)", "href": "#whats-new" },
+        { "label": "Feature Explorer", "href": "#features" }
+      ]
+    },
+    {
+      "id": "site.features.trade_aml_multilab",
+      "category": "Professional & Trade Workbenches",
+      "title": "Trade Disclosure, AML/KYC v2, Multi-Lab Comparator & Workbenches",
+      "summary": "Professional trade tools cover FTC 16 CFR Part 23 Trade Disclosure & Misnomer Checking, Multi-Lab Report Comparator (verbatim GIA/SSEF/Gubelin/AGL comparison with user-defined tolerances), Brokerage & Trade Contract (largest-remainder multi-broker splits), Trade Credit & Counterparty Risk, AML/KYC Dealer Compliance Workbench v2 (Zero-PII + 4 blank dealer-branded PDF forms), plus Android-only Examination, Dealer Inventory/Memo, and Appraisal Companion workbenches.",
+      "details": "MineralAtlas never hardcodes statutory AML thresholds, never issues automated legal compliance verdicts, and never auto-equates differing laboratory terminology across GIA, SSEF, Gubelin, or AGL reports.",
+      "keywords": ["aml", "kyc", "zero pii", "trade disclosure", "ftc", "16 cfr", "multi-lab", "comparator", "brokerage", "trade credit", "dealer workbench", "appraisal", "examination workbench"],
+      "synonyms": ["dealer tools", "compliance workbench", "compare lab reports"],
+      "relatedQuestions": [
+        "How does MineralAtlas protect privacy?",
+        "What is the difference between Web App and Android?",
+        "What is new in v1.8.2?"
+      ],
+      "sourceLabel": "Professional & Trade Workbenches",
+      "links": [
+        { "label": "What's New", "href": "#whats-new" },
+        { "label": "Feature Explorer", "href": "#features" }
+      ]
+    },
+    {
+      "id": "edu.concept.birefringence",
+      "category": "Gemology Education",
+      "title": "Birefringence (Double Refraction, DR)",
+      "summary": "Birefringence (delta = n_high - n_low) is the numeric difference between the highest and lowest refractive indices of an anisotropic (doubly refractive) crystal. Isotropic materials (cubic crystals and glass) have zero birefringence (SR).",
+      "details": "Typical bench bands: Low (< 0.010: beryl 0.005-0.009, corundum 0.008-0.009, quartz 0.009); Moderate (0.010-0.025: tourmaline 0.018-0.020); Strong (0.025-0.050: peridot 0.036); Very strong (> 0.050: high zircon 0.059, sphene 0.100+, calcite 0.172) where back-facet doubling is visible under 10x magnification.",
+      "keywords": ["birefringence", "double refraction", "dr", "isotropic", "anisotropic", "sr", "facet doubling", "optic sign"],
+      "synonyms": ["doubly refractive", "what is birefringence"],
+      "relatedQuestions": [
+        "What does OTL (> 1.81) mean on a refractometer?",
+        "What is the difference between ruby and red spinel?",
+        "Try Birefringence Calculator in Web App"
+      ],
+      "sourceLabel": "MineralAtlas Optical Reference",
+      "links": [
+        { "label": "Try in Web App", "href": "./web/#birefringence" },
+        { "label": "Explore Optical Tools", "href": "#features" }
+      ]
+    },
+    {
+      "id": "edu.concept.refractive_index_otl",
+      "category": "Gemology Education",
+      "title": "Refractive Index (RI) & Over-the-Limit (OTL > 1.81)",
+      "summary": "Standard gemological refractometers measure refractive index from 1.30 to 1.81 (limited by diiodomethane contact liquid). Gemstones with higher RI read Over-the-Limit (OTL).",
+      "details": "Key OTL gemstones include diamond (2.417), moissanite (2.65-2.69), cubic zirconia (2.15-2.18), high zircon (1.925-1.984), demantoid garnet (1.888), and sphene (1.885-2.050). For OTL stones, combine reflectivity meters, specific gravity, doubling inspection, dispersion, and Raman/FTIR spectroscopy.",
+      "keywords": ["refractive index", "ri", "otl", "over the limit", "1.81", "refractometer", "contact liquid"],
+      "synonyms": ["index of refraction", "what does otl mean"],
+      "relatedQuestions": [
+        "Explain birefringence",
+        "What is the critical angle for diamond vs sapphire?",
+        "Try RI Lookup in Web App"
+      ],
+      "sourceLabel": "MineralAtlas Optical Reference",
+      "links": [
+        { "label": "Open RI Lookup (Web)", "href": "./web/#ri-lookup" },
+        { "label": "Explore Features", "href": "#features" }
+      ]
+    },
+    {
+      "id": "edu.concept.critical_angle",
+      "category": "Gemology Education",
+      "title": "Critical Angle, Total Internal Reflection & Brewster Angle",
+      "summary": "The critical angle theta_c = arcsin(n2 / n1) defines Total Internal Reflection (TIR) at a gemstone-air boundary: Diamond (2.417) = 24.44 deg, Corundum (1.770) = 34.40 deg, Emerald (1.580) = 39.27 deg, Quartz (1.544) = 40.37 deg.",
+      "details": "Pavilion facets cut shallower than theta_c leak light (windowing). Brewster's polarizing angle theta_B = arctan(n1 / n2) and Fresnel normal reflectance R quantify surface polarization and luster.",
+      "keywords": ["critical angle", "total internal reflection", "tir", "brewster", "fresnel", "windowing", "pavilion"],
+      "synonyms": ["snell law", "light return"],
+      "relatedQuestions": [
+        "Explain birefringence",
+        "Try Critical Angle Calculator in Web App"
+      ],
+      "sourceLabel": "MineralAtlas Optical Physics",
+      "links": [
+        { "label": "Open Critical Angle (Web)", "href": "./web/#critical-angle" }
+      ]
+    },
+    {
+      "id": "edu.concept.weight_and_metals_math",
+      "category": "Calculators & Formulas",
+      "title": "Mounted Gemstone Weight & Precious Metals Melt Formulas",
+      "summary": "Mounted gemstone weight uses Weight (ct) = L x W x D x SG x Shape Factor x (1 + adjustment) via Carmona (1998) colored-stone factors and GIA diamond formulas. Precious metal melt value uses (Gross grams x Purity Fraction / 31.1034768) x Spot Price per troy ounce.",
+      "details": "MineralAtlas supports Karat (base 24), Millesimal (base 1000, e.g., 750 = 18K), Russian Zolotnik (base 96), and Germanic Loth (base 16), plus exact alloy dilution and Faraday electroplating formulas. Always record estimated mounted weights separately from scale-weighed loose carats.",
+      "keywords": ["weight estimation", "carmona", "mounted weight", "carat formula", "melt value", "18k gold", "31.1034768", "troy ounce", "zolotnik", "loth", "alloy dilution"],
+      "synonyms": ["how is mounted gemstone weight calculated", "gold melt formula", "mm to ct"],
+      "relatedQuestions": [
+        "Browse all 60 jewelry calculators",
+        "Try Weight Estimator in Web App",
+        "Try Precious Metals Calculator in Web App"
+      ],
+      "sourceLabel": "MineralAtlas Formula Reference",
+      "links": [
+        { "label": "Browse Calculators", "href": "#calculators" },
+        { "label": "Weight Estimator (Web)", "href": "./web/#weight-estimator" },
+        { "label": "Precious Metals (Web)", "href": "./web/#precious-metals" }
+      ]
+    },
+    {
+      "id": "edu.concept.mohs_crystal_sg",
+      "category": "Mineralogy Education",
+      "title": "Crystal Systems, Mohs vs. Knoop Hardness & Hydrostatic SG",
+      "summary": "The 7 crystal systems link directly to optics: Isometric (SR), Tetragonal & Hexagonal/Trigonal (Uniaxial DR), and Orthorhombic, Monoclinic & Triclinic (Biaxial DR). Mohs (1-10) is an ordinal scratch scale, whereas Knoop measures absolute indentation hardness. Hydrostatic SG = rho_liquid / (1 - W_liquid / W_air) uses Kell (1975) water density (0.9982 at 20 C).",
+      "details": "Hardness measures scratch resistance, not toughness (cleavage resistance). Never perform scratch tests on cut gemstones, and never immerse porous stones like hydrophane opal or turquoise in water or heavy liquids.",
+      "keywords": ["crystal systems", "7 crystal systems", "isometric", "uniaxial", "biaxial", "mohs", "knoop", "hardness", "specific gravity", "hydrostatic", "kell", "0.9982", "toughness"],
+      "synonyms": ["seven crystal systems", "mohs vs knoop", "water temperature sg"],
+      "relatedQuestions": [
+        "What is pleochroism?",
+        "Explore Mineralogy Features"
+      ],
+      "sourceLabel": "MineralAtlas Mineralogy Reference",
+      "links": [
+        { "label": "Crystal Systems (Web)", "href": "./web/#crystal-systems" },
+        { "label": "Specific Gravity (Web)", "href": "./web/#specific-gravity" }
+      ]
+    },
+    {
+      "id": "edu.concept.pearl_opal_diamond_types",
+      "category": "Gemology Education",
+      "title": "Diamond Types (IaA-IIb), Pearl 7 Value Factors & Opal N1-N9",
+      "summary": "Diamonds divide into 6 types by nitrogen/boron impurities (IaA, IaB, IaAB, Ib, IIa, IIb; ~98% of natural diamonds are Type Ia, whereas CVD synthetics are nearly all Type IIa). Pearls follow GIA's Seven Value Factors (Size, Shape, Color, Luster, Surface, Nacre including 2025 5-Tier Nacre, and Matching). Opals use ASTM D1535 body tone N1-N4 (Black), N5-N6 (Dark), and N7-N9 (Light/White).",
+      "details": "Natural vs. cultured pearl separation requires X-radiography/micro-CT. Hydrophane opals (e.g., Ethiopian Welo) absorb water and solvents and must never enter ultrasonic, steam, or hydrostatic immersion baths.",
+      "keywords": ["diamond types", "iia", "iib", "ia", "pearl", "seven value factors", "nacre", "momme", "opal", "n1", "n9", "astm d1535", "hydrophane", "black opal"],
+      "synonyms": ["type iia diamond", "pearl grading", "opal body tone"],
+      "relatedQuestions": [
+        "Explore Diamond Suite",
+        "Explore ColorLab, Pearl & Opal Labs"
+      ],
+      "sourceLabel": "MineralAtlas Laboratory References",
+      "links": [
+        { "label": "Feature Explorer", "href": "#features" },
+        { "label": "Open Web App", "href": "./web/" }
+      ]
+    },
+    {
+      "id": "edu.concept.ftc_disclosure_clarity",
+      "category": "Trade & Gemology Education",
+      "title": "FTC 16 CFR Part 23 Disclosure & GIA Colored Stone Clarity Types",
+      "summary": "FTC Jewelry Guides (16 CFR Part 23) require clear disclosure of non-permanent or value-affecting treatments, lab-grown materials, and simulants while prohibiting misleading misnomers (e.g., 'Balas Ruby' for red spinel or 'Herkimer Diamond' for quartz). GIA Colored Stone Clarity Types (I, II, III) benchmark eye-clean expectations by species (e.g., Type I aquamarine, Type II ruby/sapphire, Type III emerald).",
+      "details": "MineralAtlas's Trade Disclosure Checker and Colored Stone Clarity Evaluator are educational advisory tools — never formal legal opinions or laboratory grading certificates.",
+      "keywords": ["ftc", "16 cfr part 23", "disclosure", "misnomer", "clarity type", "type i", "type ii", "type iii", "balas ruby", "herkimer diamond", "eye clean"],
+      "synonyms": ["gia clarity types", "trade disclosure rules"],
+      "relatedQuestions": [
+        "What treatments are common in emerald?",
+        "Explore Trade Disclosure & Clarity Tools"
+      ],
+      "sourceLabel": "MineralAtlas Trade & Clarity Reference",
+      "links": [
+        { "label": "Trade Disclosure (Web)", "href": "./web/#trade-disclosure" },
+        { "label": "Clarity Types (Web)", "href": "./web/#colored-stone-clarity" }
+      ]
+    },
+    {
+      "id": "site.clipboard",
+      "category": "MineralAtlas v1.8.2",
+      "title": "App-Wide Copy-to-Clipboard Support",
+      "summary": "MineralAtlas v1.8.2 provides one-tap Copy-to-Clipboard across calculators, laboratories, and reference tools — including Precious Metals melt summaries, Weight Estimator estimates, Perceptual ColorLab telemetry, Diamond Grading reports, and Mineral/Gemstone summaries.",
+      "details": "Copied summaries are formatted cleanly for pasting into client quotes, lab notes, invoices, or appraisals — 100% offline with zero cloud telemetry.",
+      "keywords": ["copy", "clipboard", "copy to clipboard", "copy result", "copy telemetry", "export text"],
+      "synonyms": ["copy to clipboard", "clipboard support"],
+      "relatedQuestions": [
+        "What is new in version 1.8.2?",
+        "How does the Workspace Role Picker work?"
+      ],
+      "sourceLabel": "MineralAtlas v1.8.2 Release Notes",
+      "links": [
+        { "label": "What's New in v1.8.2", "href": "#whats-new" },
+        { "label": "Launch Web App", "href": "./web/" }
+      ]
+    },
+    {
+      "id": "site.dealer_workbench",
+      "category": "Professional & Trade Tools",
+      "title": "Dealer Workbench — Inventory, Memo & Consignment",
+      "summary": "The Dealer Workbench (Android Full Edition) manages gemstone and jewelry inventory, memo-out / memo-in tracking, consignment workflows, and client trade records inside MineralAtlas's local encrypted SQLite v4 database.",
+      "details": "It pairs with the Shared Jewelry Record, Trade Credit & Counterparty Risk, Brokerage & Trade Contract, and PBKDF2 + AES-256-GCM passphrase-encrypted backups so sensitive business inventory stays strictly offline on your device.",
+      "keywords": ["dealer workbench", "inventory", "memo", "consignment", "stock", "trade records"],
+      "synonyms": ["dealer workbench", "inventory and memo"],
+      "relatedQuestions": [
+        "What is the Examination Workbench?",
+        "What is the difference between the Web App and Android Full Edition?"
+      ],
+      "sourceLabel": "MineralAtlas Feature Catalog",
+      "links": [
+        { "label": "Explore Features", "href": "#features" },
+        { "label": "Download Android v1.8.2", "href": "#install" }
+      ]
+    },
+    {
+      "id": "edu.diamond_vs_moissanite",
+      "category": "Gemology Separations",
+      "title": "Comparing Diamond and Moissanite (SiC)",
+      "summary": "Diamond (Carbon, cubic, singly refractive, RI 2.417, DR 0, SG 3.52, dispersion 0.044, Mohs 10) and synthetic moissanite (SiC, hexagonal, doubly refractive, RI 2.648–2.691, DR 0.043, SG 3.22, dispersion 0.104, Mohs 9.25) both trigger basic thermal-only testers, but separate via back-facet doubling under 10× magnification, electrical conductivity, and twice the spectral fire.",
+      "details": "Look through the bezel facets toward the pavilion with a 10× loupe: moissanite shows crisp back-facet edge doubling while diamond never doubles. Always confirm with a dual thermal + electrical tester and microscopy.",
+      "keywords": ["diamond", "moissanite", "compare", "simulant", "silicon carbide", "doubling", "dispersion", "electrical conductivity"],
+      "synonyms": ["diamond vs moissanite", "moissanite vs diamond", "compare diamond and moissanite"],
+      "relatedQuestions": [
+        "Explain CVD and HPHT lab-grown diamonds",
+        "What is the difference between ruby and red spinel?"
+      ],
+      "sourceLabel": "MineralAtlas Gemology Separation Reference",
+      "links": [
+        { "label": "Gemstone Comparison (Web)", "href": "./web/#gemstone-comparison" },
+        { "label": "Diamond Grading (Web)", "href": "./web/#diamond-grading" }
+      ]
+    },
+    {
+      "id": "site.weight_estimator",
+      "category": "Calculators",
+      "title": "Gemstone & Diamond Weight Estimator",
+      "summary": "The Gemstone Weight Estimator calculates mounted or loose diamond and colored gemstone carat weight from millimeter dimensions, cut/shape factor (23 verified cuts), 43 Sourced-SG materials (or Manual SG), girdle thickness, and pavilion bulge adjustments.",
+      "details": "Also includes Cabochon Weight and Reverse Weight (solving dimensions from known carat weight) in both the Android Full Edition and MineralAtlas Web.",
+      "keywords": ["weight estimator", "diamond weight", "gemstone weight", "carat weight", "mounted stone", "cabochon", "reverse weight", "dimensions"],
+      "synonyms": ["diamond weight estimator", "carat estimator", "gem weight calculator"],
+      "relatedQuestions": [
+        "Which scientific calculators and laboratories are included?",
+        "How do I calculate Precious Metals melt value?"
+      ],
+      "sourceLabel": "MineralAtlas Calculators Reference",
+      "links": [
+        { "label": "Weight Estimator (Web)", "href": "./web/#weight-estimator" },
+        { "label": "Jewelry Calculators", "href": "#calculators" }
+      ]
+    },
+    {
+      "id": "site.troubleshooting",
+      "category": "Troubleshooting & Support",
+      "title": "Troubleshooting Search, Missing Features, Backups & APK Verification",
+      "summary": "If a tool looks missing or search returns unexpected ordering: (1) switch the Workspace Role Picker to All Tools for neutral ranking; (2) check whether the feature is Android-only (7 archive/vault tools are gated on MineralAtlas Web); (3) verify local encrypted backup passphrases and APK SHA-256 checksums before restoring or sideloading.",
+      "details": "On Android, encrypted backups use PBKDF2 + AES-256-GCM and require the exact passphrase used at export. On MineralAtlas Web, all 92 Web tools run offline in the browser; clear site cache or reload to pick up the latest Service Worker version.",
+      "keywords": ["troubleshoot", "troubleshooting", "missing feature", "no results", "search", "edition", "backup restore", "apk verify"],
+      "synonyms": ["feature is missing", "search returns no results", "troubleshoot mineralatlas"],
+      "relatedQuestions": [
+        "How do I create and restore an encrypted backup in MineralAtlas?",
+        "What is the difference between the Web App and Android Full Edition?"
+      ],
+      "sourceLabel": "MineralAtlas User Guide & Field Guide",
+      "links": [
+        { "label": "User Guide", "href": "https://github.com/roshanravan/MineralAtlas/blob/main/docs/MINERALATLAS_USER_GUIDE.md" },
+        { "label": "Downloads & Checksums", "href": "#install" }
+      ]
+    }
+  ]
+}

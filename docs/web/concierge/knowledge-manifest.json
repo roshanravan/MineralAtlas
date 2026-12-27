@@ -1,0 +1,199 @@
+{
+  "docFilesIndexed": 28,
+  "docSectionCount": 95,
+  "entryCount": 694,
+  "gemstoneCount": 91,
+  "indexBytes": 850469,
+  "indexSha256": "622f195d83b9cc49557bb35dba6613565dbd5ef0ad3e8877feea73ab145262a2",
+  "projectId": "mineralatlas-web",
+  "schemaVersion": "2.0",
+  "siteVersion": "1.8.2",
+  "sourceInventory": [
+    {
+      "bytes": 6649,
+      "sha256": "8d79f642de339b7f481ced15c28dc30937078d5e92d80792489b56cc72a18526",
+      "source": "docs/web/concierge/assistant-config.json"
+    },
+    {
+      "bytes": 29137,
+      "sha256": "30095ee93e29610b300ce7f4bea3cd44cd2925f8095369978219a7508e44b18e",
+      "source": "docs/web/concierge/curated-faq.json"
+    },
+    {
+      "bytes": 57244,
+      "sha256": "c52ce17852bb30c5d6d6644d7214f07fa735319bc2b46fd8078ff38eb03ebb80",
+      "source": "docs/web/js/tools-registry.js"
+    },
+    {
+      "bytes": 157177,
+      "sha256": "009f6d4446fa49c21c2b70bbf5f9f470488c343cad44966b2b1067170e873c36",
+      "source": "docs/illustrated/feature-coverage.json"
+    },
+    {
+      "bytes": 906179,
+      "sha256": "304aec9f3723784e8c8861f36c0a8439f33fe4d30e6b7c1e20239f7cfba10ca6",
+      "source": "docs/web/data/dictionary_index.json"
+    },
+    {
+      "bytes": 208966,
+      "sha256": "d883ce4346f3408e1aecab3ce5bd9a6df0840c813a483ff39d263354b9193d0f",
+      "source": "app/src/main/assets/knowledge/gemstone_encyclopedia.json"
+    },
+    {
+      "bytes": 35114,
+      "sha256": "e595bb1dec2b64f1b945f829cbac2a5725b65106c400c3db3ddc16059c88e75e",
+      "source": "app/src/main/assets/knowledge/treatments_synthetics.json"
+    },
+    {
+      "bytes": 32451,
+      "sha256": "230f45ac2056e13a7674d3a1d9aabfd0369c3d5512c7bfe76a248606f0f9a67d",
+      "source": "app/src/main/assets/knowledge/trade_color_terms.json"
+    },
+    {
+      "bytes": 46193,
+      "sha256": "f63b39be15876592e2a9d477b5f240c70056e95f0ab72a4ffdd4bbacb43d2f2a",
+      "source": "app/src/main/assets/knowledge/origins_phenomena.json"
+    },
+    {
+      "bytes": 243396,
+      "sha256": "a72f87eaf0dff65a82f730374fa7d6689c163c7fa85538d1986bb833b226e29d",
+      "source": "docs/illustrated/MASTER_TUTORIAL_REGISTER.json"
+    },
+    {
+      "bytes": 56312,
+      "sha256": "62cfaf598e1b85f63c3c6113d39bf318c0cbb9f585d31bbcfbaf90f9ee7ded96",
+      "source": "docs/illustrated/FIELD_GUIDE.md"
+    },
+    {
+      "bytes": 144401,
+      "sha256": "6356871b4808ee85dfdffede66b03784366f817e5b41bb2acd61afd9bc5e2a14",
+      "source": "docs/illustrated/OPERATING_INSTRUCTIONS.md"
+    },
+    {
+      "bytes": 73679,
+      "sha256": "c0f306360308865f2125b4eaa3746967ad9807d8635d722681a8e3c85cf2304f",
+      "source": "docs/illustrated/JEWELRY_CALCULATORS.md"
+    },
+    {
+      "bytes": 68997,
+      "sha256": "1d93a71ba6b4ae3f36c3430b2a2da04fefc8dd4502160a51d52fc12ec1abf083",
+      "source": "docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md"
+    },
+    {
+      "bytes": 58702,
+      "sha256": "f2a738b5572cb484a04fa4a5e20d24e84ff1a73e7bd9459bd6215e6d7f4911c3",
+      "source": "docs/illustrated/REGISTERED_FEATURE_INDEX.md"
+    },
+    {
+      "bytes": 110609,
+      "sha256": "9ee25f25e3af58e8aa847ea6687225fd072ea4b4a1d3b8930ee890433350cbc7",
+      "source": "docs/illustrated/videos/VIDEO_MANIFEST.json"
+    },
+    {
+      "bytes": 2178,
+      "sha256": "becae2cd2925dae9bf42edd6fae0f6aa94fd0f0dc402df6e29da1d48d46c54b3",
+      "source": "PRIVACY.md"
+    },
+    {
+      "bytes": 6834,
+      "sha256": "df5f78abe2799cc54c4fa86550ed2545255c50f7b4a103be69cd7e47e6daed0e",
+      "source": "docs/CROSS_TOOL_WORKFLOWS.md"
+    },
+    {
+      "bytes": 3926,
+      "sha256": "82356b929f552d39d0993e3618d4276ff5c9507aeefa9c9078ab949f8b922b72",
+      "source": "docs/GEM_PROPERTY_ATLAS.md"
+    },
+    {
+      "bytes": 9642,
+      "sha256": "372f06a1cbc8e2654b5b29f00e9c0a2d820fb397b63f785b42de6a5d93759842",
+      "source": "docs/IDENTIFICATION.md"
+    },
+    {
+      "bytes": 8443,
+      "sha256": "5724657c91fc812f683d335da9b309385392bb2040a4df1b397288f04ca5d120",
+      "source": "docs/MINERALATLAS_USER_GUIDE.md"
+    },
+    {
+      "bytes": 9676,
+      "sha256": "ebfef010cee8a6e9e5cfdd67b8e4720e0777f32f044a096385cc643e3133ee8f",
+      "source": "docs/PRACTICAL_EXAMPLES.md"
+    },
+    {
+      "bytes": 8288,
+      "sha256": "f06e54f153e21e2caa7af9500261ef1d55849801482351c467a32c377bb6f0c5",
+      "source": "docs/TOOLKIT.md"
+    },
+    {
+      "bytes": 8216,
+      "sha256": "fad28b15deffb13f84bc07df407ef66fc59d516c9de975d5dab91a6d4fd48558",
+      "source": "docs/WEIGHT_ESTIMATOR.md"
+    },
+    {
+      "bytes": 5232,
+      "sha256": "20ae190fd351d08803126710bb72d70b6ff797da86aed380f1c1ffc2b18c94cb",
+      "source": "docs/tutorials/01_trade_disclosure_checker.md"
+    },
+    {
+      "bytes": 4995,
+      "sha256": "dd54f2575868d3dff3bb349d05d60cc8782e291760471e68997662cfcb45160d",
+      "source": "docs/tutorials/03_advanced_spectroscopy.md"
+    },
+    {
+      "bytes": 5034,
+      "sha256": "712c98d570f7bb77a46838763b5eb96a21b2a46eecc390a358f856777fafbe93",
+      "source": "docs/tutorials/04_opal_laboratory.md"
+    },
+    {
+      "bytes": 5027,
+      "sha256": "7d93eaa1e11eb13b2557b0fedc8baf9eb437800820f3177a95bf0e5ab67af39d",
+      "source": "docs/tutorials/05_shared_jewelry_record_and_calculations.md"
+    },
+    {
+      "bytes": 4241,
+      "sha256": "cbe77a6eae79985352c896f136bb04d39dac4c91c6a87c099f80e3b47febf1c2",
+      "source": "docs/tutorials/07_jewelry_design_and_taxonomy_enhancements.md"
+    },
+    {
+      "bytes": 5356,
+      "sha256": "bccf078d461b1e93bd8b9475d9d082c95b924a3d3ad43f4a41203d37d34f936b",
+      "source": "docs/tutorials/08_trade_credit_and_counterparty_risk.md"
+    },
+    {
+      "bytes": 5492,
+      "sha256": "3f35f3439281a2524700a3a21b6d799efc33ed346c298b6e7740546e805d7347",
+      "source": "docs/tutorials/09_brokerage_and_trade_contract.md"
+    },
+    {
+      "bytes": 8499,
+      "sha256": "a72ce28016373ca172fb28da2a7770814e6d93bbeafd0f3dd2bc0870601d4128",
+      "source": "docs/tutorials/10_aml_kyc_companion.md"
+    },
+    {
+      "bytes": 5819,
+      "sha256": "9389c52a84d02de80bdd31e4875e18af1f56e0c6f8a0b26c321bb706cc28d901",
+      "source": "docs/tutorials/11_multi_lab_report_comparator.md"
+    },
+    {
+      "bytes": 6053,
+      "sha256": "54ea8c9cf175d55bebd0361e3d41549fd1999913dbaf3c9e74e55bb56408b58b",
+      "source": "docs/tutorials/12_workspace_roles_and_clipboard.md"
+    },
+    {
+      "bytes": 4028,
+      "sha256": "e4e8a336c39f1a1d20fa288baaf1babac9457e6f461c282b5ffdefd00ef03ead",
+      "source": "docs/tutorials/README.md"
+    },
+    {
+      "bytes": 12516,
+      "sha256": "c8ac64ceab5fa1dd99203501127d303699d773565caf1d43ae090dfa03237b5c",
+      "source": "docs/web/README.md"
+    }
+  ],
+  "toolCount": 99,
+  "validation": {
+    "errorCount": 0,
+    "passed": true,
+    "privateSourcesIncluded": false
+  }
+}

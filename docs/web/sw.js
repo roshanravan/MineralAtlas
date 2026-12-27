@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mineralatlas-web-v1.8.2-p23';
+const CACHE_NAME = 'mineralatlas-web-v1.8.2-p24';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -92,6 +92,10 @@ const PRECACHE_URLS = [
   './js/tools/trade-credit.js',
   './js/tools/aml-kyc-companion.js',
   './js/tools/mineral-collection.js',
+  './concierge/concierge-widget.css',
+  './concierge/concierge-widget.js',
+  './concierge/concierge-adapter.js',
+  './concierge/concierge-rag.js',
 ];
 
 self.addEventListener('install', event => {

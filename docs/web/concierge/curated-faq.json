@@ -1,0 +1,318 @@
+[
+  {
+    "id": "sci-birefringence",
+    "category": "Optics",
+    "title": "Birefringence (Double Refraction / DR) & Optic Sign",
+    "keywords": ["birefringence", "double refraction", "dr", "optic sign", "uniaxial", "biaxial", "isotropic", "anisotropic", "doubling", "polariscope", "refractometer"],
+    "summary": "Birefringence (DR = n_max − n_min) is the numerical difference between the highest and lowest refractive indices in an anisotropic (doubly refractive) crystal. Isotropic materials (cubic crystals like diamond, spinel, garnet, and amorphous glass/opal) have DR = 0 (singly refractive, SR). Uniaxial crystals (tetragonal, hexagonal, trigonal — e.g., corundum, beryl, quartz, tourmaline) have two principal RIs (n_o and n_e), while biaxial crystals (orthorhombic, monoclinic, triclinic — e.g., peridot, chrysoberyl, topaz, tanzanite) have three (α, β, γ).",
+    "details": "High birefringence produces visible back-facet edge doubling under 10× magnification (classic examples: moissanite DR 0.043, zircon DR up to 0.059, peridot DR 0.036, calcite DR 0.172). Moderate-to-low DR (corundum 0.008–0.010, quartz 0.009, beryl 0.005–0.009) is measured cleanly with a standard refractometer and polarizing filter.\n\nUse Optics Lab (#lab-optics) to compute critical angle and optic character diagrams, or Refractive Index Lookup (#calc-ri-lookup) to filter stones by RI and DR.",
+    "links": [
+      { "label": "Birefringence Tool", "href": "#birefringence" },
+      { "label": "RI Lookup", "href": "#ri-lookup" },
+      { "label": "Optical Properties", "href": "#optical-properties" }
+    ],
+    "followUps": [
+      "How do I distinguish ruby from red spinel?",
+      "Compare moissanite and diamond",
+      "What does specific gravity indicate?"
+    ]
+  },
+  {
+    "id": "sci-specific-gravity",
+    "category": "Physical Properties",
+    "title": "Specific Gravity (SG) — Meaning, Formula & Hydrostatic Testing",
+    "keywords": ["specific gravity", "sg", "density", "hydrostatic", "archimedes", "heavy liquids", "weight in air", "weight in water", "indicate"],
+    "summary": "Specific gravity (SG) is the ratio of a material's density to the density of pure water at 4 °C (dimensionless). In gemology it is a powerful non-destructive separator for loose stones: e.g., amber ~1.08, quartz ~2.65, beryl ~2.72, diamond ~3.52, corundum ~4.00, cubic zirconia ~5.65–5.95.",
+    "details": "Hydrostatic formula (Archimedes' principle):\nSG = W_air / (W_air − W_water)\nwhere W_air is the stone's mass in air and W_water is its apparent submerged mass in distilled water (using the same unit, grams or carats).\n\nBench cautions:\n• Applies to loose, unmounted stones only (metal mountings invalidate hydrostatic SG).\n• Avoid hydrostatic immersion on porous, fracture-filled, or hydrophane opals.\n• Eliminate air bubbles with a trace of surfactant and keep water near 20 °C.\n\nUse Specific Gravity Calculator (#specific-gravity) for direct hydrostatic computation and candidate matching.",
+    "links": [
+      { "label": "Specific Gravity Calculator", "href": "#specific-gravity" },
+      { "label": "Gem Property Atlas", "href": "#gem-property-atlas" }
+    ],
+    "followUps": [
+      "Which gemstones have SG 3.52?",
+      "How do I use the Gemstone Weight Estimator?",
+      "Which identification tool should I use?"
+    ]
+  },
+  {
+    "id": "sci-refractive-index",
+    "category": "Optics",
+    "title": "Refractive Index (RI), Critical Angle & OTL Stones",
+    "keywords": ["refractive index", "ri", "refractometer", "snell", "critical angle", "tir", "otl", "over the limit", "1.81"],
+    "summary": "Refractive index (n = c / v) measures how much light slows down and bends when entering a gemstone. On a standard gemological refractometer (limited by contact liquid near n = 1.81), RI plus birefringence is the single fastest diagnostic test for most transparent gems.",
+    "details": "Key formulas in Optics Lab (#lab-optics):\n• Snell's Law: n₁ · sin(θ₁) = n₂ · sin(θ₂)\n• Critical angle (Total Internal Reflection, stone-to-air): θ_c = arcsin(1 / n)\n  Example: Diamond (n = 2.417) has θ_c ≈ 24.4° (exceptional light return); Quartz (n = 1.544) has θ_c ≈ 40.4°.\n\nOver-the-Limit (OTL, n > 1.81) stones include diamond (2.417), moissanite (2.648–2.691), cubic zirconia (~2.15), zircon (1.925–1.984), demantoid garnet (~1.89), and sphene (~1.90–2.03). These require alternative tests such as thermal/electrical conductivity, dispersion, doubling inspection, SG, and spectroscopy.",
+    "links": [
+      { "label": "RI Lookup", "href": "#ri-lookup" },
+      { "label": "Critical Angle", "href": "#critical-angle" },
+      { "label": "Refractometer Guide", "href": "#refractometer" }
+    ],
+    "followUps": [
+      "Which gemstones have RI 1.762?",
+      "Explain birefringence",
+      "Compare diamond and moissanite"
+    ]
+  },
+  {
+    "id": "sci-ruby-vs-spinel",
+    "category": "Separations",
+    "title": "Distinguishing Ruby from Red Spinel",
+    "keywords": ["ruby", "red spinel", "spinel", "distinguish", "separate", "difference", "corundum"],
+    "summary": "Ruby (corundum, Al₂O₃) and red spinel (MgAl₂O₄) look nearly identical to the naked eye and share chromium red fluorescence, but separate cleanly on a refractometer and polariscope: Ruby is uniaxial doubly refractive (RI 1.762–1.770, DR 0.008–0.010, SG ~4.00, Mohs 9, distinct dichroism), whereas red spinel is cubic singly refractive (RI ~1.718, DR 0, SG ~3.60, Mohs 8, no pleochroism).",
+    "details": "Quick bench separation checklist:\n1. Polariscope: Ruby blinks 4× in 360° (anisotropic); Spinel stays dark (isotropic, though occasional weak anomalous double refraction/ADR can appear).\n2. Refractometer: Ruby reads 1.762–1.770 (DR 0.008–0.010); Spinel reads a single shadow edge near 1.718.\n3. Dichroscope: Ruby shows purplish-red vs. orangy-red dichroism; Spinel shows zero pleochroism.\n4. Specific Gravity: Ruby ~4.00 vs. Spinel ~3.60.\n5. Inclusions: Ruby often shows silk (rutile needles at 60°/120°) and angular zoning; natural red spinel classically shows octahedral crystals ('organ pipe' rows).",
+    "links": [
+      { "label": "Gemstone Comparison", "href": "#gemstone-comparison" },
+      { "label": "Gemstone Identification", "href": "#identify-gemology" },
+      { "label": "Advanced Spectroscopy", "href": "#advanced-spectroscopy" }
+    ],
+    "followUps": [
+      "What is the difference between natural and synthetic ruby?",
+      "Compare emerald and green tourmaline",
+      "Which gemstones have RI 1.762?"
+    ]
+  },
+  {
+    "id": "sci-natural-vs-synthetic-ruby",
+    "category": "Synthetics",
+    "title": "Natural vs. Synthetic Ruby — Diagnostic Separation",
+    "keywords": ["natural", "synthetic", "ruby", "verneuil", "flame fusion", "flux", "hydrothermal", "curved striae", "gas bubbles", "corundum"],
+    "summary": "Natural and synthetic ruby share the exact same chemical composition (Al₂O₃:Cr), RI (1.762–1.770), DR (0.008–0.010), SG (~4.00), and Mohs hardness (9) — so standard RI/SG tests cannot separate them. Separation relies on internal microscopy, growth zoning, fluorescence patterns, and trace-element/advanced lab spectroscopy.",
+    "details": "Key microscopic & optical clues:\n• Flame-fusion (Verneuil) synthetic ruby: curved color bands (curved striae), rounded or tadpole-shaped gas bubbles, Plato lines under crossed polars.\n• Flux-grown synthetic ruby: wispy veil-like flux fingerprints, opaque metallic platinum platelets (triangular/hexagonal), strong chalky SWUV response.\n• Natural ruby: straight angular hexagonal color zoning (60°/120°), intersecting rutile silk needles, natural mineral crystal inclusions (zircon with tension halos, calcite, apatite), and natural iron-moderated UV behavior.\n\nImportant: High-value natural vs. synthetic or heat/origin determinations should always be confirmed by an accredited laboratory (GIA, AGL, SSEF, Gübelin, GRS).",
+    "links": [
+      { "label": "Treatments & Synthetics", "href": "#treatments-synthetics" },
+      { "label": "Gemstone Identification", "href": "#identify-gemology" }
+    ],
+    "followUps": [
+      "How do I distinguish ruby from red spinel?",
+      "Explain CVD and HPHT lab-grown diamonds",
+      "Explain heat treatment in gemstones"
+    ]
+  },
+  {
+    "id": "sci-diamond-vs-moissanite",
+    "category": "Separations",
+    "title": "Comparing Diamond and Moissanite (SiC)",
+    "keywords": ["compare", "diamond", "moissanite", "simulant", "silicon carbide", "doubling", "dispersion", "thermal", "electrical", "conductivity"],
+    "summary": "Diamond (C, cubic, isotropic) and synthetic moissanite (SiC, hexagonal, uniaxial anisotropic) both test positive on basic thermal-only diamond testers, but separate reliably via birefringence/doubling, electrical conductivity, dispersion, and SG.",
+    "details": "Side-by-side diagnostic properties:\n• Composition & Crystal System: Diamond = Carbon (Cubic, SR) | Moissanite = Silicon Carbide (Hexagonal, DR).\n• Refractive Index & DR: Diamond = 2.417 (DR 0, singly refractive) | Moissanite = 2.648–2.691 (DR 0.043, strong doubling!).\n• 10× Loupe Test: View through the bezel facets toward the pavilion/culet — moissanite shows clear back-facet edge doubling; diamond never doubles.\n• Dispersion (Fire): Diamond = 0.044 | Moissanite = 0.104 (more than double diamond's spectral fire).\n• Specific Gravity: Diamond = 3.52 | Moissanite = 3.22.\n• Hardness: Diamond = 10 | Moissanite = 9.25.\n• Electronic Testers: Moissanite is electrically conductive (requires a dual thermal + electrical tester to flag moissanite).",
+    "links": [
+      { "label": "Gemstone Comparison", "href": "#gemstone-comparison" },
+      { "label": "Diamond Grading Tools", "href": "#diamond-grading" }
+    ],
+    "followUps": [
+      "Explain CVD and HPHT lab-grown diamonds",
+      "Explain birefringence",
+      "How do I use the Gemstone Weight Estimator?"
+    ]
+  },
+  {
+    "id": "sci-identification-workflow",
+    "category": "Workstation Guide",
+    "title": "Which Identification Tool Should I Use?",
+    "keywords": ["which identification tool", "identify", "identification", "gemology mode", "mineralogy mode", "ri lookup", "how to identify"],
+    "summary": "MineralAtlas Web provides three complementary identification tools depending on whether your specimen is a cut/rough gem or a mineral specimen:",
+    "details": "1. Gemstone Identification (#identify-gemology) — Best for faceted gems, cabochons, and gem rough: filter by color, optical character (SR/DR), RI range, SG range, Mohs hardness, luster, and phenomena across the curated gemology index.\n2. Mineral Identification — Text Lite (#identify-mineralogy) — Best for mineral specimens (4,141 species): physical- and crystallographic-first filtering by Mohs hardness, streak, luster, cleavage, crystal habit, crystal system, SG, and RI.\n3. Refractive Index Lookup (#calc-ri-lookup) — Fastest single-number screening when you already have a refractometer reading.\n4. Side-by-side confirmation: Compare 2–4 finalists in Gemstone Comparison (#calc-compare) or Mineral Comparison (#calc-compare-minerals), and cross-check spectra in Advanced Spectroscopy (#lab-spectroscopy).",
+    "links": [
+      { "label": "Gemstone Identification", "href": "#identify-gemology" },
+      { "label": "Mineral Identification (Lite)", "href": "#identify-mineralogy" },
+      { "label": "RI Lookup", "href": "#ri-lookup" }
+    ],
+    "followUps": [
+      "How do I compare two gemstones?",
+      "How do I distinguish ruby from red spinel?",
+      "What does specific gravity indicate?"
+    ]
+  },
+  {
+    "id": "sci-compare-gems",
+    "category": "Workstation Guide",
+    "title": "How to Compare Two Gemstones or Minerals",
+    "keywords": ["compare two gemstones", "compare gemstones", "compare minerals", "side by side", "comparison tool"],
+    "summary": "You can compare gemstones or minerals in three ways right inside MineralAtlas Web: open Gemstone Comparison (#gemstone-comparison) for gem species, open Mineral Comparison (#calc-compare-minerals) for 2–4 of the 4,144 mineral species, or ask me directly right here (e.g., 'Compare emerald and green tourmaline').",
+    "details": "Inside Gemstone Comparison (#gemstone-comparison), pick two or more gemstones to view aligned optical and physical diagnostics (RI, DR, SG, Mohs hardness, crystal system, dispersion, pleochroism, UV response, and key separation highlights). Inside Mineral Comparison (#calc-compare-minerals), compare chemical formulas, crystal systems, Strunz classes, cleavage, luster, hardness, density, and RI.",
+    "links": [
+      { "label": "Gemstone Comparison", "href": "#gemstone-comparison" },
+      { "label": "Mineral Comparison", "href": "#calc-compare-minerals" }
+    ],
+    "followUps": [
+      "Compare emerald and green tourmaline",
+      "Compare sapphire and tanzanite",
+      "Compare diamond and moissanite"
+    ]
+  },
+  {
+    "id": "sci-weight-estimator-guide",
+    "category": "Calculators",
+    "title": "Gemstone Weight Estimator — Formula & Usage",
+    "keywords": ["weight estimator", "carat weight", "mounted stone", "dimensions", "bulge", "girdle", "shape factor", "cabochon", "reverse weight", "how do i use this calculator"],
+    "summary": "The Gemstone Weight Estimator (#weight-estimator) estimates mounted or loose stone carat weight from millimeter dimensions, cut/shape factor, sourced Specific Gravity (SG), and profile adjustments (girdle thickness & pavilion bulge).",
+    "details": "Core formula:\n• Round Brilliant: Carats = D² × Depth × 0.0018 × (SG / 3.52) × profile_adjustments\n• General Rectangular / Oval / Fancy: Carats = L × W × Depth × ShapeFactor × (SG / 3.52) × (1 + GirdleAdj + BulgeAdj)\n\nWorkstation workflow:\n1. Pick a cut from the 23 verified-formula cuts (or enable reference-only cuts when needed).\n2. Choose one of the 43 Sourced-SG materials (or switch to Manual SG for custom density).\n3. Enter Length, Width, and Depth in mm, plus optional girdle thickness and pavilion bulge percentage.\n4. Use Reverse Weight (#reverse-weight) to solve for missing dimensions from known carat weight, or Cabochon Weight (#cabochon-weight) for domed cuts.",
+    "links": [
+      { "label": "Weight Estimator", "href": "#weight-estimator" },
+      { "label": "Cabochon Weight", "href": "#cabochon-weight" },
+      { "label": "Reverse Weight", "href": "#reverse-weight" }
+    ],
+    "followUps": [
+      "What does specific gravity indicate?",
+      "Explain calibrated size and weight",
+      "How does the Melee & Parcel calculator work?"
+    ]
+  },
+  {
+    "id": "sci-precious-metals-guide",
+    "category": "Calculators",
+    "title": "Precious Metals, Karat/Fineness & Alloy Mixing Formulas",
+    "keywords": ["precious metals", "karat", "fineness", "melt value", "troy ounce", "dwt", "pennyweight", "alloy mixing", "pure content", "gold", "platinum", "silver"],
+    "summary": "The Precious Metals & Alloy Suite (#precious-metals) uses exact metrological constants (1 troy oz = 31.1034768 g, 1 dwt = 1.55517384 g, 1 grain = 0.06479891 g) for melt value, pure metal mass, karat-to-fineness conversion, alloy mixing, net metal weight, and purchase offer calculations.",
+    "details": "Key formulas:\n• Pure Gold Fraction: Fineness = Karat / 24 (e.g., 18K = 0.750, 14K = 0.5833 [commercial 585], 22K = 0.9167).\n• Fine Metal Mass: m_pure = m_gross × (Fineness / 1000).\n• Melt Value: Value = (m_pure / 31.1034768) × SpotPricePerTroyOz.\n• Alloy Target Mixing: solves exact fine metal or base alloy additions needed to raise or lower a batch's karatage.\n\nAlways enter your own current verified spot price — MineralAtlas Web runs 100% offline with zero live price feeds.",
+    "links": [
+      { "label": "Precious Metals Suite", "href": "#precious-metals" },
+      { "label": "Ring Size Converter", "href": "#ring-size-converter" }
+    ],
+    "followUps": [
+      "How does the Melee & Parcel calculator work?",
+      "How do I convert ring sizes across US, UK, EU and ISO?",
+      "How do I use the Gemstone Weight Estimator?"
+    ]
+  },
+  {
+    "id": "sci-colorlab-guide",
+    "category": "Laboratories",
+    "title": "Perceptual ColorLab — CIE Lab / OKLCH Colorimetry & Procedural Facet Optics",
+    "keywords": ["colorlab", "perceptual", "cie", "oklch", "hue wheel", "31 hue", "tone", "saturation", "delta e", "ciede2000", "d65", "illuminant", "metamerism", "facet optics"],
+    "summary": "Perceptual ColorLab (#colorlab) evaluates gemstone hue, tone, and saturation using 31-hue perceptual color wheels, CIE L*a*b* / OKLCH coordinates, D65/D55/A/F11 illuminant comparison, CIEDE2000 color difference (ΔE₀₀), and real-time procedural cut optics.",
+    "details": "Key capabilities:\n• Inspect how body color, tone (2–8), and saturation (1–6) shift perceived appearance.\n• Quantify color change between daylight (D65) and incandescent (A) illumination for alexandrite, color-change sapphire, and color-change garnet.\n• Compute perceptual ΔE₀₀ separation between two target colors.\n• Note: Screen rendering is educational/illustrative; formal color grading requires calibrated physical lighting and master stones.",
+    "links": [
+      { "label": "Perceptual ColorLab", "href": "#colorlab" },
+      { "label": "Fancy Color Diamond Lab", "href": "#fancy-diamond" },
+      { "label": "Trade Color Terms", "href": "#trade-color-terms" }
+    ],
+    "followUps": [
+      "What does Padparadscha mean?",
+      "Explain pleochroism and color change",
+      "What is inside the Fancy Color Diamond Lab?"
+    ]
+  },
+  {
+    "id": "sci-crystal-systems",
+    "category": "Mineralogy",
+    "title": "The Seven Crystal Systems & Optical Behavior",
+    "keywords": ["crystal system", "cubic", "isometric", "tetragonal", "hexagonal", "trigonal", "orthorhombic", "monoclinic", "triclinic", "symmetry", "crystallography"],
+    "summary": "Minerals and gemstones crystallize in seven crystal systems, which directly govern their optical character: Cubic/Isometric is isotropic (SR); Tetragonal, Hexagonal, and Trigonal are uniaxial anisotropic (DR); Orthorhombic, Monoclinic, and Triclinic are biaxial anisotropic (DR).",
+    "details": "Quick reference:\n1. Cubic (Isometric): a = b = c, α = β = γ = 90° — SR (Diamond, Spinel, Garnet, Fluorite).\n2. Tetragonal: a = b ≠ c, all 90° — Uniaxial DR (Zircon, Rutile, Vesuvianite).\n3. Hexagonal: a₁ = a₂ = a₃ ≠ c, 120°/90° — Uniaxial DR (Beryl/Emerald/Aquamarine, Apatite, Moissanite).\n4. Trigonal: 3-fold symmetry — Uniaxial DR (Corundum/Ruby/Sapphire, Quartz, Tourmaline, Calcite).\n5. Orthorhombic: a ≠ b ≠ c, all 90° — Biaxial DR (Peridot, Chrysoberyl/Alexandrite, Topaz, Tanzanite/Zoisite).\n6. Monoclinic: a ≠ b ≠ c, β ≠ 90° — Biaxial DR (Kunzite/Spodumene, Orthoclase/Moonstone, Jadeite, Malachite).\n7. Triclinic: a ≠ b ≠ c, α ≠ β ≠ γ ≠ 90° — Biaxial DR (Turquoise, Labradorite, Rhodonite, Kyanite).",
+    "links": [
+      { "label": "Crystal Systems", "href": "#crystal-systems" },
+      { "label": "Mineralogy (Text Lite)", "href": "#ref-mineralogy" }
+    ],
+    "followUps": [
+      "Explain birefringence",
+      "Explain Mohs and Knoop hardness",
+      "What is pleochroism?"
+    ]
+  },
+  {
+    "id": "sci-mohs-knoop",
+    "category": "Physical Properties",
+    "title": "Mohs vs. Knoop Hardness & Toughness",
+    "keywords": ["mohs", "knoop", "hardness", "scratch", "toughness", "tenacity", "cleavage", "durability"],
+    "summary": "Mohs hardness (1 Talc to 10 Diamond) is an ordinal scratch-resistance scale — NOT a linear scale. The absolute indentation hardness jump from Corundum (Mohs 9, Knoop ~2,000) to Diamond (Mohs 10, Knoop ~7,000–8,000) is far larger than the entire span from Talc (1) to Quartz (7).",
+    "details": "Durability involves three distinct properties:\n• Hardness (scratch resistance): measured on Mohs or Knoop scales.\n• Toughness (resistance to chipping/fracture): Nephrite jade (Mohs 6–6.5) has exceptional toughness despite moderate hardness, whereas Diamond (Mohs 10) has perfect octahedral cleavage and can chip on a sharp impact.\n• Stability: resistance to heat, chemicals, and light (e.g., opal dehydration, pearl acid sensitivity).\n\nExplore the interactive scale in Mohs & Knoop Reference (#mohs-reference).",
+    "links": [
+      { "label": "Mohs & Knoop Reference", "href": "#mohs-scale" },
+      { "label": "Gem Property Atlas", "href": "#gem-property-atlas" }
+    ],
+    "followUps": [
+      "Explain the seven crystal systems",
+      "What does specific gravity indicate?",
+      "Explain fracture filling in emerald"
+    ]
+  },
+  {
+    "id": "sci-pleochroism-fluorescence-dispersion",
+    "category": "Optics",
+    "title": "Pleochroism, UV Fluorescence & Dispersion",
+    "keywords": ["pleochroism", "dichroism", "trichroism", "dichroscope", "fluorescence", "uv", "lwuv", "swuv", "dispersion", "fire"],
+    "summary": "Pleochroism is directional color change in doubly refractive colored gems (observed with a calcite or London dichroscope); UV fluorescence is visible light emitted under LWUV (365 nm) or SWUV (254 nm); Dispersion is the separation of white light into spectral colors (n_B − n_G, 'fire').",
+    "details": "• Pleochroism: Never occurs in singly refractive (cubic/amorphous) gems. Uniaxial colored stones can show 2 colors (dichroism — e.g., ruby, sapphire, tourmaline); biaxial colored stones can show up to 3 (trichroism — famously tanzanite: blue / violet / brownish-yellow, and iolite: violet-blue / pale blue / yellow-gray).\n• Dispersion benchmarks: Demantoid garnet (0.057), Sphene (0.051), Diamond (0.044), Zircon (0.039), Moissanite (0.104), Cubic Zirconia (0.060), Corundum (0.018), Quartz (0.013).\n• Fluorescence is a supporting clue (never standalone proof): e.g., chromium red fluorescence in ruby/spinel, blue LWUV in ~30% of diamonds, strong chalky SWUV clues in certain synthetic stones.",
+    "links": [
+      { "label": "Optical Properties", "href": "#optical-properties" },
+      { "label": "Optical Phenomena", "href": "#optical-phenomena" },
+      { "label": "UV Fluorescence", "href": "#uv-fluorescence" }
+    ],
+    "followUps": [
+      "Explain birefringence",
+      "Compare diamond and moissanite",
+      "What is asterism in gemstones?"
+    ]
+  },
+  {
+    "id": "sci-inclusions",
+    "category": "Microscopy",
+    "title": "Gemstone Inclusions & Diagnostic Microscopy",
+    "keywords": ["inclusion", "inclusions", "microscopy", "silk", "jardin", "horsetail", "three phase", "fingerprint", "crystal inclusion", "clarity"],
+    "summary": "Inclusions are internal features (solid crystals, fluid/two-phase/three-phase cavities, growth zoning, rutile silk, cleavage/feathers) that serve both as clarity-grading factors and as vital fingerprints of natural vs. synthetic origin and treatment history.",
+    "details": "Classic diagnostic inclusions:\n• Ruby & Sapphire: intersecting rutile needles ('silk' at 60°/120°), angular hexagonal zoning; melted/dotted silk and discoid tension halos around crystals suggest heat treatment.\n• Emerald: 'jardin' (fractures, mica, pyrite, calcite); jagged three-phase inclusions (liquid + gas bubble + halite crystal) are classic in Colombian emerald.\n• Demantoid Garnet: fibrous golden-brown chrysotile 'horsetail' inclusions (strong natural diagnostic).\n• Natural Spinel: octahedral spinel crystals aligned in rows ('organ pipes').\n• Flame-Fusion Synthetics: curved striae and spherical gas bubbles.\n\nExplore Colored Stone Clarity Types (I / II / III) in #lab-colored-clarity and Diamond Grading in #diamond-grading.",
+    "links": [
+      { "label": "Colored Stone Clarity", "href": "#colored-stone-clarity" },
+      { "label": "Treatments & Synthetics", "href": "#treatments-synthetics" },
+      { "label": "Diamond Grading", "href": "#diamond-grading" }
+    ],
+    "followUps": [
+      "What is the difference between natural and synthetic ruby?",
+      "Explain fracture filling in emerald",
+      "Explain heat treatment in gemstones"
+    ]
+  },
+  {
+    "id": "sci-molar-mass-formulas",
+    "category": "Calculators",
+    "title": "Molar Mass, Chemical Formula & Unit Converters",
+    "keywords": ["molar mass", "formula", "molecular weight", "chemical composition", "unit converter", "carat to gram", "point", "momme", "grain"],
+    "summary": "MineralAtlas Web includes an exact IUPAC Molar Mass Calculator (#molar-mass) supporting nested mineral formulas and hydrates (e.g., Be₃Al₂Si₆O₁₈, CuSO₄·5H₂O, Fe₂O₃) alongside Gem & Weight Unit Converters (#unit-converter).",
+    "details": "Key gemological weight conversions:\n• 1 metric carat (ct) = 0.200 g = 200 mg = 100 points\n• 1 gram (g) = 5.00 ct\n• 1 troy ounce (ozt) = 31.1034768 g = 20 pennyweights (dwt)\n• 1 pearl grain = 0.25 ct = 0.050 g\n• 1 momme (Japanese pearl mass unit) = 3.75 g = 18.75 ct\n\nEnter any chemical formula in #molar-mass to inspect elemental mass percentages and atomic weights.",
+    "links": [
+      { "label": "Molar Mass Calculator", "href": "#molar-mass" },
+      { "label": "Unit Converter", "href": "#unit-converter" },
+      { "label": "Pearl Weight", "href": "#pearl-weight" }
+    ],
+    "followUps": [
+      "How do I calculate pearl strand weight and momme?",
+      "How do I use the Precious Metals calculator?",
+      "Explain the seven crystal systems"
+    ]
+  },
+  {
+    "id": "sci-web-vs-android-tools",
+    "category": "Workstation Guide",
+    "title": "MineralAtlas Web (92 Tools) vs. Android Full Edition (99 Tools)",
+    "keywords": ["android only", "92 tools", "99 tools", "why android", "missing tool", "lite", "vault", "plotter", "offline archive"],
+    "summary": "MineralAtlas Web delivers 92 active client-side tools (complete calculators, labs, interactive atlases, and Scoped-Lite text/vector editions) directly in any browser with zero installation. The remaining 7 tools require the Android Full Edition because they rely on encrypted local SQLite v4 vaults, native Android PDF/Canvas plotting, or the full offline photo archive.",
+    "details": "The 7 Android-only gated tools are:\n1. Examination Workbench (encrypted multi-specimen SQLite dossiers + photo attachments)\n2. Dealer Workbench (encrypted inventory, memo & consignment ledger)\n3. Professional Appraisal Companion (encrypted appraisal records & PDF export)\n4. Diamond Inclusion Plotter (native high-DPI canvas & PDF plot export)\n5. Help Center, Beta Feedback & Tool Testing Assistant (Android app lifecycle tools)\n\nAll calculations, colorimetry, optics, spectroscopy, weight estimation, precious metals, mineralogy (4,144 text species), and 2,347 diamond cuts work right here in MineralAtlas Web.",
+    "links": [
+      { "label": "Tool Hub", "href": "#home" },
+      { "label": "MineralAtlas Android Downloads", "href": "../#install" }
+    ],
+    "followUps": [
+      "Which identification tool should I use?",
+      "How do I use the Gemstone Weight Estimator?",
+      "How does AML / KYC Lite work?"
+    ]
+  },
+  {
+    "id": "sci-aml-trade-credit-brokerage",
+    "category": "Trade Tools",
+    "title": "Stateless Trade Tools — AML/KYC Lite, Trade Credit Lite, Brokerage & Multi-Lab Comparator",
+    "keywords": ["aml", "kyc", "trade credit", "brokerage", "commission", "multi-lab", "comparator", "trade disclosure", "misnomer", "ftc"],
+    "summary": "MineralAtlas Web includes four trade-engineering tools running strictly in-memory/session-only with zero PII storage: Trade Disclosure & Misnomer Checker (#lab-trade-disclosure), Brokerage & Trade Contract (#lab-brokerage-contract), Multi-Lab Report Comparator (#lab-multi-lab-comparator), Trade Credit Lite (#lab-trade-credit), and AML/KYC Lite (#lab-aml-kyc-companion).",
+    "details": "• Trade Disclosure Checker (#lab-trade-disclosure): screens gemstone/jewelry descriptions for misnomers (e.g., 'Herkimer diamond', 'Brazilian emerald') and treatment disclosure prompts aligned with FTC 16 CFR Part 23 / CIBJO principles.\n• Brokerage (#lab-brokerage-contract): exact BigInt minor-unit commission tiers & deterministic largest-remainder multi-broker payout splits.\n• Trade Credit Lite (#lab-trade-credit): checked-integer credit utilization, 6-bucket aging, and memo-to-invoice what-if checks (session-only).\n• AML/KYC Lite (#lab-aml-kyc-companion): user-defined split-tender/rolling-window threshold math and printable blank compliance checklists (strictly rejects raw PII; zero hardcoded statutory thresholds).",
+    "links": [
+      { "label": "Trade Disclosure Checker", "href": "#trade-disclosure" },
+      { "label": "AML / KYC (Lite)", "href": "#lab-aml-kyc-companion" },
+      { "label": "Multi-Lab Comparator", "href": "#lab-multi-lab-comparator" }
+    ],
+    "followUps": [
+      "What is the difference between Web and Android Full Edition?",
+      "How do I use the Precious Metals calculator?",
+      "Explain fracture filling in emerald"
+    ]
+  }
+]

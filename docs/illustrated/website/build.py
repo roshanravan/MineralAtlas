@@ -1,7 +1,7 @@
 """Build the public Pages bundle from the documentation manifests."""
 from pathlib import Path
 from PIL import Image
-import argparse,json,re,shutil
+import argparse,json,re,shutil,subprocess,sys
 p=argparse.ArgumentParser()
 p.add_argument('repo',type=Path)
 p.add_argument('output',type=Path)
@@ -10,11 +10,25 @@ docs=a.repo/'docs/illustrated'
 site=docs/'website'
 out=a.output
 out.mkdir(parents=True,exist_ok=True)
+for gen in (site/'concierge/build_knowledge_index.py', a.repo/'docs/web/concierge/build_knowledge_index.py'):
+ if gen.exists():
+  subprocess.run([sys.executable,str(gen)],cwd=str(a.repo),check=True,stdout=subprocess.DEVNULL)
 for n in ('index.html','privacy.html','site.css','site.js'):
  shutil.copyfile(site/n,out/n)
+concierge_dir=site/'concierge'
+if concierge_dir.exists():
+ (out/'concierge').mkdir(parents=True,exist_ok=True)
+ for n in ('assistant-config.json','knowledge-index.json','knowledge-manifest.json','concierge-rag.js','concierge-adapter.js','concierge-widget.js','concierge-widget.css'):
+  src_file=concierge_dir/n
+  if src_file.exists():
+   shutil.copyfile(src_file,out/'concierge'/n)
 web_dir=a.repo/'docs/web'
 if web_dir.exists():
- shutil.copytree(web_dir,out/'web',dirs_exist_ok=True)
+ def _ignore_web_dev(dirpath,names):
+  if Path(dirpath).name=='concierge':
+   return [x for x in names if x in ('build_knowledge_index.py','test_concierge.py','curated-faq.json','persona-and-rules.md','README.md','__pycache__')]
+  return []
+ shutil.copytree(web_dir,out/'web',dirs_exist_ok=True,ignore=_ignore_web_dev)
 for sub in ('assets/screens','assets/thumbs','assets/gemcolor','assets/classic_cuts','thumbnails','previews'):
  (out/sub).mkdir(parents=True,exist_ok=True)
 shutil.copyfile(docs/'mineralatlas-logo.png',out/'assets/logo.png')

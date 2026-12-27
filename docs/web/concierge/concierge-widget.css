@@ -1,0 +1,459 @@
+/* MineralAtlas Scientific Assistant — Floating Workstation Chat Widget
+ * Inherits System / Light / Dark / AMOLED CSS tokens from ../css/app.css
+ */
+
+.maw-concierge-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 940;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.maw-concierge-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow, 0 10px 28px rgba(0, 0, 0, 0.25));
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.maw-concierge-fab[hidden] {
+  display: none;
+}
+
+.maw-concierge-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.maw-concierge-fab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.maw-concierge-panel {
+  width: min(410px, calc(100vw - 28px));
+  max-height: min(630px, calc(100vh - 90px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.maw-concierge-panel[hidden] {
+  display: none;
+}
+
+.maw-concierge-panel.is-minimized {
+  max-height: none;
+}
+
+.maw-concierge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.maw-concierge-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.maw-concierge-brand img {
+  flex: 0 0 auto;
+  border-radius: 6px;
+}
+
+.maw-concierge-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.maw-concierge-head h2 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.maw-concierge-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.maw-concierge-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.maw-concierge-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.maw-c-icon-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.maw-c-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.maw-c-ctx-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maw-c-ctx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.maw-c-ctx-bar code {
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--code-bg, var(--surface-2));
+  color: var(--accent);
+}
+
+.maw-concierge-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: var(--bg);
+}
+
+.maw-c-welcome {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.maw-c-welcome-text {
+  margin: 0 0 6px;
+  font-size: 0.87rem;
+  line-height: 1.48;
+}
+
+.maw-c-welcome-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+.maw-c-starters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maw-c-starters-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.maw-c-starter {
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.maw-c-starter:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.maw-c-row {
+  display: flex;
+}
+
+.maw-c-row.is-user {
+  justify-content: flex-end;
+}
+
+.maw-c-bubble-user {
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 13px 13px 3px 13px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+  line-height: 1.42;
+  word-break: break-word;
+}
+
+.maw-c-bubble-bot {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 13px 13px 13px 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  line-height: 1.48;
+  word-break: break-word;
+}
+
+.maw-c-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.maw-c-pill {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.maw-c-pill.is-low {
+  background: var(--warn-bg, var(--surface-2));
+  color: var(--warn-text, var(--muted));
+}
+
+.maw-c-copy {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.maw-c-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.maw-c-details {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+
+.maw-c-details summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.maw-c-details-body {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.maw-c-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.maw-c-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.maw-c-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.maw-c-source {
+  margin-top: 7px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.maw-c-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.maw-c-chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.maw-c-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.maw-c-loading,
+.maw-c-alert {
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.maw-c-alert {
+  border-color: var(--err-border, var(--border-strong));
+  color: var(--err-text, var(--text));
+  background: var(--err-bg, var(--surface));
+}
+
+.maw-concierge-form {
+  display: flex;
+  gap: 7px;
+  padding: 10px 11px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.maw-concierge-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.maw-concierge-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.maw-c-send {
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.maw-c-send:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .maw-concierge-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .maw-concierge-panel {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 82px);
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maw-concierge-fab {
+    transition: none;
+  }
+}
