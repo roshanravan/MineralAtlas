@@ -3,15 +3,15 @@
   "docSectionCount": 176,
   "entryCount": 499,
   "gemstoneCount": 91,
-  "indexBytes": 833570,
-  "indexSha256": "168c1623378b555304c51d005dd5ba9281c12ea94d7a126bbd619b2485b59148",
+  "indexBytes": 833584,
+  "indexSha256": "b5da76d44f79b5ee035369cf61641142460b1cccd1c74acb80dc50e942f5a267",
   "projectId": "mineralatlas",
   "schemaVersion": "2.0",
   "siteVersion": "1.8.2",
   "sourceInventory": [
     {
-      "bytes": 6431,
-      "sha256": "aee64d64277471d2dd3c770e7571cd173eca414c37db88e296292cba1bcc0975",
+      "bytes": 6445,
+      "sha256": "4c13ce009b5c03118c3abfc384606e9d4ad26f4c72c74960b3bdcefa5620e8f5",
       "source": "docs/illustrated/website/concierge/assistant-config.json"
     },
     {

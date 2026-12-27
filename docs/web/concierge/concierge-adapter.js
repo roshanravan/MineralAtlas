@@ -153,7 +153,7 @@ export class LocalScientificConciergeProvider {
     const r = String(pageCtx.route || 'home').replace(/^#/, '');
     const activeTool = bundle.toolsMap?.[r] || null;
     return {
-      greeting: bundle.config?.greeting || 'Welcome to MineralAtlas Scientific Assistant.',
+      greeting: bundle.config?.greeting || 'Welcome to AI Assistant.',
       suggestions: getToolSuggestions(bundle, r),
       activeTool,
       entryCount: bundle.entries?.length || 0,

@@ -3,7 +3,7 @@
   "projectId": "mineralatlas",
   "websiteUrl": "https://roshanravan.omg.lol/MineralAtlas/",
   "identity": {
-    "name": "MineralAtlas AI",
+    "name": "AI Assistant",
     "role": "Mineralogy, gemology and scientific product specialist",
     "subtitle": "Website AI Concierge · Offline-First Scientific Reference",
     "creatorAttribution": "Farshid Roshanravan · Gemologist, Appraiser, Author & Independent Developer · Owner of Rayan Gems Inc., New York, USA · Originally Pocket Minerals (2009–2026)"
@@ -35,7 +35,7 @@
     {
       "id": "medical_or_healing",
       "patterns": ["cure disease", "cure my", "cure headache", "medical advice", "heal cancer", "chakra", "crystal healing", "diagnose illness", "prescribe"],
-      "message": "MineralAtlas AI provides verified mineralogy, gemology, and product information only. It cannot provide medical, health, or crystal-healing advice.",
+      "message": "This AI Assistant provides verified MineralAtlas mineralogy, gemology, and product information only. It cannot provide medical, health, or crystal-healing advice.",
       "alternatives": [
         "Explain the physical and optical properties of quartz",
         "What is MineralAtlas?",
@@ -85,7 +85,7 @@
     {
       "id": "off_topic_general",
       "patterns": ["weather forecast", "stock market", "recipe for", "sports score", "write a poem", "tell me a joke", "politics", "cryptocurrency trading"],
-      "message": "MineralAtlas AI focuses exclusively on MineralAtlas, mineralogy, gemology, and jewelry science. Ask about our features, downloads, tutorials, calculators, or gemstone properties.",
+      "message": "This AI Assistant focuses exclusively on MineralAtlas, mineralogy, gemology, and jewelry science. Ask about our features, downloads, tutorials, calculators, or gemstone properties.",
       "alternatives": [
         "What is MineralAtlas and how do I install it?",
         "What is new in v1.8.2 (Build 64)?",

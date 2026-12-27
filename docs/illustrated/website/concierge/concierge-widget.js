@@ -63,10 +63,10 @@ function initWebsiteConcierge() {
   toggleBtn.setAttribute('aria-haspopup', 'dialog');
   toggleBtn.setAttribute('aria-expanded', 'false');
   toggleBtn.setAttribute('aria-controls', 'ma-concierge-panel');
-  toggleBtn.setAttribute('aria-label', 'Open MineralAtlas AI Concierge');
+  toggleBtn.setAttribute('aria-label', 'Open AI Assistant');
   toggleBtn.innerHTML = `
     <img src="assets/logo.png" width="22" height="22" alt="" aria-hidden="true">
-    <span>Ask MineralAtlas AI</span>
+    <span>AI Assistant</span>
   `;
 
   const panel = document.createElement('section');
@@ -126,7 +126,7 @@ function initWebsiteConcierge() {
           <img src="assets/logo.png" width="24" height="24" alt="" aria-hidden="true">
           <div>
             <div class="ma-concierge-title-row">
-              <h2 id="ma-concierge-title">MineralAtlas AI</h2>
+              <h2 id="ma-concierge-title">AI Assistant</h2>
               <span class="ma-concierge-badge">${adapter.enabled ? 'Hybrid AI' : 'Offline Ready'}</span>
             </div>
             <span class="ma-concierge-sub">Mineralogy, Gemology &amp; Product Concierge</span>
@@ -135,7 +135,7 @@ function initWebsiteConcierge() {
         <div class="ma-concierge-head-actions">
           ${turns.length && !isMinimized ? '<button type="button" class="ma-c-icon-btn" id="ma-c-clear" title="Clear conversation" aria-label="Clear conversation">Clear</button>' : ''}
           <button type="button" class="ma-c-icon-btn" id="ma-c-min" title="${isMinimized ? 'Expand chat' : 'Minimize chat'}" aria-label="${isMinimized ? 'Expand chat' : 'Minimize chat'}">${isMinimized ? '▢' : '—'}</button>
-          <button type="button" class="ma-c-icon-btn" id="ma-c-close" title="Close chat" aria-label="Close MineralAtlas AI">✕</button>
+          <button type="button" class="ma-c-icon-btn" id="ma-c-close" title="Close chat" aria-label="Close AI Assistant">✕</button>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ function initWebsiteConcierge() {
         </div>
 
         <form class="ma-concierge-form" id="ma-c-form">
-          <label class="skip" for="ma-c-input">Ask MineralAtlas AI</label>
+          <label class="skip" for="ma-c-input">Ask AI Assistant</label>
           <input id="ma-c-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about features, downloads, gems…" ${isLoading ? 'disabled' : ''}>
           <button type="submit" class="ma-c-send" id="ma-c-send" ${isLoading ? 'disabled' : ''}>Send</button>
         </form>

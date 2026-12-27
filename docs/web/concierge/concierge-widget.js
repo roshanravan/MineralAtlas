@@ -38,7 +38,7 @@ function initScientificAssistant() {
   let isMinimized = false;
   let isLoading = false;
   let errorMsg = '';
-  let greeting = 'Welcome to MineralAtlas Scientific Assistant. Ask about mineralogy, gemological separations, optical and physical properties, formulas, or how to use the open workstation tool.';
+  let greeting = 'Welcome to AI Assistant. Ask about mineralogy, gemological separations, optical and physical properties, formulas, or how to use the open workstation tool.';
   let suggestions = [
     'How do I distinguish ruby from red spinel?',
     'Explain birefringence and optic sign',
@@ -61,10 +61,10 @@ function initScientificAssistant() {
   toggleBtn.setAttribute('aria-haspopup', 'dialog');
   toggleBtn.setAttribute('aria-expanded', 'false');
   toggleBtn.setAttribute('aria-controls', 'maw-concierge-panel');
-  toggleBtn.setAttribute('aria-label', 'Open MineralAtlas Scientific Assistant');
+  toggleBtn.setAttribute('aria-label', 'Open AI Assistant');
   toggleBtn.innerHTML = `
     <img src="./assets/icon.svg" width="20" height="20" alt="" aria-hidden="true">
-    <span>Scientific AI</span>
+    <span>AI Assistant</span>
   `;
 
   const panel = document.createElement('section');
@@ -139,7 +139,7 @@ function initScientificAssistant() {
           <img src="./assets/icon.svg" width="24" height="24" alt="" aria-hidden="true">
           <div>
             <div class="maw-concierge-title-row">
-              <h2 id="maw-concierge-title">Scientific Assistant</h2>
+              <h2 id="maw-concierge-title">AI Assistant</h2>
               <span class="maw-concierge-badge">${adapter.enabled ? 'Hybrid AI' : 'Offline RAG'}</span>
             </div>
             <span class="maw-concierge-sub">Mineralogy · Gemology · Workstation Guide</span>
@@ -148,7 +148,7 @@ function initScientificAssistant() {
         <div class="maw-concierge-head-actions">
           ${turns.length && !isMinimized ? '<button type="button" class="maw-c-icon-btn" id="maw-c-clear" title="Clear conversation" aria-label="Clear conversation">Clear</button>' : ''}
           <button type="button" class="maw-c-icon-btn" id="maw-c-min" title="${isMinimized ? 'Expand assistant' : 'Minimize assistant'}" aria-label="${isMinimized ? 'Expand assistant' : 'Minimize assistant'}">${isMinimized ? '▢' : '—'}</button>
-          <button type="button" class="maw-c-icon-btn" id="maw-c-close" title="Close assistant" aria-label="Close Scientific Assistant">✕</button>
+          <button type="button" class="maw-c-icon-btn" id="maw-c-close" title="Close assistant" aria-label="Close AI Assistant">✕</button>
         </div>
       </div>
 
@@ -220,7 +220,7 @@ function initScientificAssistant() {
         </div>
 
         <form class="maw-concierge-form" id="maw-c-form">
-          <label class="skip" for="maw-c-input">Ask MineralAtlas Scientific Assistant</label>
+          <label class="skip" for="maw-c-input">Ask AI Assistant</label>
           <input id="maw-c-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about RI, SG, formulas, separations…" ${isLoading ? 'disabled' : ''}>
           <button type="submit" class="maw-c-send" id="maw-c-send" ${isLoading ? 'disabled' : ''}>Send</button>
         </form>
