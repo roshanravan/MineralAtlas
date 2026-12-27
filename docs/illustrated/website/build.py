@@ -26,7 +26,7 @@ web_dir=a.repo/'docs/web'
 if web_dir.exists():
  def _ignore_web_dev(dirpath,names):
   if Path(dirpath).name=='concierge':
-   return [x for x in names if x in ('build_knowledge_index.py','test_concierge.py','curated-faq.json','persona-and-rules.md','README.md','__pycache__')]
+   return [x for x in names if x in ('build_knowledge_index.py','test_concierge.py','curated-faq.json','persona-and-rules.md','README.md','worker','tests','__pycache__')]
   return []
  shutil.copytree(web_dir,out/'web',dirs_exist_ok=True,ignore=_ignore_web_dev)
 for sub in ('assets/screens','assets/thumbs','assets/gemcolor','assets/classic_cuts','thumbnails','previews'):

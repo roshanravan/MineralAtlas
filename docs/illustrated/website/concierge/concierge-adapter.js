@@ -1,21 +1,28 @@
 /**
- * MineralAtlas Website AI Concierge — Hybrid Provider Adapter (Pure ES Module, zero DOM)
+ * MineralAtlas Main Website AI Concierge — Hybrid Provider Adapter (Pure ES Module, zero DOM)
  *
- * Architecture aligned with roshanravan/occulta1337 & roshanravan/jewelry patterns:
- * 1. Always computes grounded local retrieval + refusal check first (zero network latency).
- * 2. Default mode: 100% offline deterministic local RAG (zero API keys, zero external calls).
- * 3. Optional hosted mode: Cloudflare Worker proxy (`projectId: "mineralatlas"`), DISABLED by default
- *    until the site owner connects a multi-project Worker endpoint.
- *    Includes client-side sliding-window RateLimiter, optional Cloudflare Turnstile token hook,
- *    AbortController timeout, HTTP 429 handling, strict response sanitization, and automatic
- *    offline fallback to the grounded local answer.
+ * v2.1 Hybrid Intent-First Architecture:
+ * 1. Tier 1 (Online): Shared Cloudflare Workers AI (`POST /api/chat`) running
+ *    `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, grounded in the structured Tool Catalog JSON
+ *    and top-K retrieved documentation snippets (`projectId: "mineralatlas"`).
+ *    Returns calibrated badge: `AI GUIDED`.
+ * 2. Tier 2 (Offline / Automatic Fallback): Upgraded Intent-First Offline Router (`concierge-rag.js`)
+ *    -> renders calibrated badge: `OFFLINE TOOL MATCH`, `CLARIFY`, or `POLICY GUARD`.
  */
 
-import { loadKnowledgeIndex, answerLocally, getSectionSuggestions, sanitizeLink } from './concierge-rag.js';
+import {
+  loadKnowledgeIndex,
+  answerLocally,
+  getSectionSuggestions,
+  sanitizeLink,
+  badgeForMode,
+} from './concierge-rag.js';
 
 export const CLOUDFLARE_CONCIERGE_CONTRACT = Object.freeze({
-  apiSchemaVersion: '2.0',
+  apiSchemaVersion: '2.1',
   projectId: 'mineralatlas',
+  endpointPath: '/api/chat',
+  model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
   enabledByDefault: false,
   endpoint: '',
   turnstileSiteKey: '',
@@ -49,7 +56,9 @@ export function readConciergeConfig(globalObj = globalThis) {
   const custom = globalObj?.MINERALATLAS_CONCIERGE_CONFIG;
   if (!custom || typeof custom !== 'object') return { ...CLOUDFLARE_CONCIERGE_CONTRACT };
   const rawEndpoint = String(custom.endpoint || custom.workerEndpoint || '').trim();
-  const validEndpoint = /^https:\/\/[^\s]+$/.test(rawEndpoint) ? rawEndpoint : '';
+  const validEndpoint = /^https?:\/\/[^\s]+$/.test(rawEndpoint) && (rawEndpoint.startsWith('https://') || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(rawEndpoint))
+    ? rawEndpoint
+    : '';
   const enabled = Boolean(validEndpoint && custom.enabled !== false);
   return {
     apiSchemaVersion: CLOUDFLARE_CONCIERGE_CONTRACT.apiSchemaVersion,
@@ -68,31 +77,64 @@ export function readConciergeConfig(globalObj = globalThis) {
   };
 }
 
-export function sanitizeHostedResponse(raw, fallbackLinks = []) {
-  if (!raw || typeof raw.answer !== 'string' || !raw.answer.trim()) return null;
+export function sanitizeHostedResponse(raw, fallbackLinks = [], fallbackTools = [], toolCatalog = null) {
+  if (!raw || typeof raw !== 'object') return null;
   const stripHtml = s => String(s ?? '').replace(/<[^>]*>/g, '').trim();
+  const reply = stripHtml(raw.reply || raw.answer || '').slice(0, 2000);
+  if (!reply) return null;
+
+  const catalogById = new Map((toolCatalog || []).map(t => [t.id, t]));
+  const catalogByRoute = new Map((toolCatalog || []).map(t => [t.route, t]));
+  const safeTools = [];
+  const seenRoutes = new Set();
+  for (const t of Array.isArray(raw.recommendedTools) ? raw.recommendedTools : []) {
+    if (!t || typeof t !== 'object') continue;
+    const route = String(t.route || '').trim();
+    const matched = catalogById.get(String(t.id || '')) || catalogByRoute.get(route);
+    const validRoute = matched?.route || (/^(?:#[a-z0-9_-]+|\.\/web\/(?:#[a-z0-9_-]+)?|privacy\.html)$/i.test(route) ? route : '');
+    if (!validRoute || seenRoutes.has(validRoute)) continue;
+    if (toolCatalog && !matched) continue;
+    seenRoutes.add(validRoute);
+    safeTools.push({
+      id: matched?.id || String(t.id || validRoute),
+      label: stripHtml(t.label || matched?.shortName || matched?.title || 'Open Tool').slice(0, 64),
+      route: validRoute,
+      reason: stripHtml(t.reason || matched?.purpose || '').slice(0, 140),
+    });
+    if (safeTools.length >= 3) break;
+  }
+
+  const finalTools = safeTools.length ? safeTools : (fallbackTools || []).slice(0, 3);
   const safeLinks = Array.isArray(raw.links)
     ? raw.links.map(sanitizeLink).filter(Boolean).slice(0, 3)
     : fallbackLinks;
-  const safeFollowUps = Array.isArray(raw.followUps)
-    ? raw.followUps.map(stripHtml).filter(Boolean).slice(0, 4)
-    : [];
+  const rawFollows = Array.isArray(raw.followUpQuestions)
+    ? raw.followUpQuestions
+    : (Array.isArray(raw.followUps) ? raw.followUps : []);
+  const safeFollowUps = rawFollows.map(stripHtml).filter(Boolean).slice(0, 3);
+
+  const mode = raw.mode === 'clarify' ? 'clarify' : 'ai_guided';
   return {
-    answer: stripHtml(raw.answer).slice(0, 2000),
+    reply,
+    answer: reply,
     details: stripHtml(raw.details || '').slice(0, 1500),
-    confidence: ['HIGH', 'MEDIUM', 'LOW'].includes(raw.confidence) ? raw.confidence : 'MEDIUM',
-    sourceLabel: stripHtml(raw.sourceLabel || 'MineralAtlas Hosted Concierge'),
+    mode,
+    badge: badgeForMode(mode),
+    confidence: mode === 'clarify' ? 'LOW' : 'HIGH',
+    sourceLabel: stripHtml(raw.sourceLabel || 'Cloudflare Workers AI · Llama 3.3 70B'),
+    recommendedTools: finalTools,
     links: safeLinks,
+    followUpQuestions: safeFollowUps,
     followUps: safeFollowUps,
     isRefusal: Boolean(raw.isRefusal),
-    provider: 'cloudflare-worker',
-    transport: 'cloudflare-worker',
+    provider: 'cloudflare-workers-ai',
+    transport: 'cloudflare-workers-ai',
   };
 }
 
 export class LocalWebsiteConciergeProvider {
   constructor() {
-    this.id = 'local-deterministic-v2';
+    this.id = 'local-intent-router-v2.1';
     this.offlineCapable = true;
     this.loadMs = 0;
   }
@@ -140,9 +182,11 @@ export class CloudflareWorkerConciergeAdapter {
     isOnline = () => (typeof navigator === 'undefined' ? true : navigator.onLine !== false),
     localFallback = new LocalWebsiteConciergeProvider(),
   } = {}) {
-    this.id = 'cloudflare-worker-v2';
+    this.id = 'cloudflare-workers-ai-v2.1';
     const rawEp = String(endpoint || workerEndpoint || '').trim();
-    const validEp = /^https:\/\/[^\s]+$/.test(rawEp) ? rawEp : '';
+    const validEp = /^https?:\/\/[^\s]+$/.test(rawEp) && (rawEp.startsWith('https://') || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(rawEp))
+      ? rawEp
+      : '';
     this.enabled = Boolean(enabled && validEp);
     this.workerEndpoint = this.enabled ? validEp : null;
     this.turnstileSiteKey = String(turnstileSiteKey || '').trim();
@@ -158,23 +202,29 @@ export class CloudflareWorkerConciergeAdapter {
     return this.localFallback.intro(pageCtx);
   }
 
-  buildRequestPayload(question, pageCtx = {}, turnstileToken = null, localRes = null) {
+  buildRequestPayload(question, pageCtx = {}, turnstileToken = null, localRes = null, bundle = null) {
     const cleanQ = String(question ?? '').trim().slice(0, 600);
+    const fullCatalog = Array.isArray(bundle?.toolCatalog) ? bundle.toolCatalog : [];
+    const docSnippets = (localRes?.groundedChunks || []).slice(0, 4);
     const payload = {
       apiSchemaVersion: CLOUDFLARE_CONCIERGE_CONTRACT.apiSchemaVersion,
       projectId: CLOUDFLARE_CONCIERGE_CONTRACT.projectId,
+      message: cleanQ,
       question: cleanQ,
       query: cleanQ,
       language: 'en',
       publicContext: {
         sectionId: String(pageCtx.sectionId || 'home').slice(0, 48),
       },
+      toolCatalog: fullCatalog.slice(0, 24),
+      docSnippets,
       groundedContext: localRes
         ? {
+            mode: localRes.mode,
             confidence: localRes.confidence,
             sourceLabel: localRes.sourceLabel,
-            summary: String(localRes.answer || '').slice(0, 800),
-            chunks: (localRes.groundedChunks || []).slice(0, 3),
+            summary: String(localRes.reply || localRes.answer || '').slice(0, 800),
+            chunks: docSnippets,
             links: (localRes.links || []).slice(0, 3),
           }
         : undefined,
@@ -187,6 +237,7 @@ export class CloudflareWorkerConciergeAdapter {
   }
 
   async ask(question, pageCtx = {}, memory = {}) {
+    const bundle = await this.localFallback.ready();
     const localRes = await this.localFallback.ask(question, pageCtx, memory);
     if (!this.enabled || !this.workerEndpoint || localRes.isRefusal) {
       return localRes;
@@ -211,7 +262,7 @@ export class CloudflareWorkerConciergeAdapter {
       const resp = await this.fetchImpl(this.workerEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(this.buildRequestPayload(question, pageCtx, token, localRes)),
+        body: JSON.stringify(this.buildRequestPayload(question, pageCtx, token, localRes, bundle)),
         signal: ctrl?.signal,
       });
       if (resp.status === 429) {
@@ -223,7 +274,7 @@ export class CloudflareWorkerConciergeAdapter {
       }
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
-      const clean = sanitizeHostedResponse(json, localRes.links);
+      const clean = sanitizeHostedResponse(json, localRes.links, localRes.recommendedTools, bundle?.toolCatalog);
       return clean
         ? { ...clean, updatedMemory: localRes.updatedMemory }
         : { ...localRes, transport: 'offline-fallback' };

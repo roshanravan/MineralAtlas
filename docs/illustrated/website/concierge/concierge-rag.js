@@ -1,14 +1,19 @@
 /**
- * MineralAtlas Website AI Concierge — Offline Deterministic Retrieval Engine (Pure ES Module, zero DOM)
+ * MineralAtlas Main Website AI Concierge — Intent-First Offline Router & Grounded RAG Engine
+ * (Pure ES Module, zero DOM)
  *
  * Strictly scoped to the public-facing MineralAtlas website (https://roshanravan.omg.lol/MineralAtlas/).
- * Lazy-loads ./knowledge-index.json on demand and answers visitor questions offline with:
- * - Prompt-injection defense & domain refusal rules
- * - Website section contextual awareness
- * - Side-by-side gemstone comparison across 91 verified profiles (name & species matching)
- * - Numeric RI & SG range lookup
- * - Weighted exact, prefix, keyword, synonym & 1-edit typo retrieval across 318 verified entries
- * - Confidence-aware responses (HIGH / MEDIUM / LOW) & strictly allowlisted website links
+ * v2.1 Hybrid Intent-First Architecture:
+ * - Separates Task/Tool Intent from Definition/Glossary Intent (4x tool/calculator boost on task
+ *   signals, 0.25x penalty on passive entries, missing-input follow-up prompts)
+ * - Calibrated confidence badges (NEVER uses misleading "VERIFIED"):
+ *   * mode: "offline_tool_match" -> badge: "OFFLINE TOOL MATCH"
+ *   * mode: "clarify"            -> badge: "CLARIFY" (brief clarifying question + top 2-3 tools)
+ *   * mode: "policy_guard"       -> badge: "POLICY GUARD" (refusals / prompt-injection guard)
+ *   * (Hosted Cloudflare Workers AI sets mode: "ai_guided" -> badge: "AI GUIDED")
+ * - Unified structured return shape:
+ *   { reply, answer, details, mode, badge, confidence, sourceLabel, recommendedTools, links,
+ *     followUpQuestions, followUps, groundedChunks, isRefusal, updatedMemory }
  */
 
 const INDEX_URL = new URL('./knowledge-index.json', import.meta.url).href;
@@ -21,6 +26,8 @@ const STOP_WORDS = new Set([
   'does', 'how', 'can', 'are', 'from', 'into', 'about', 'tell', 'give', 'show',
   'please', 'explain', 'mean', 'means', 'between', 'your', 'have', 'has', 'use',
   'of', 'is', 'in', 'to', 'on', 'at', 'by', 'an', 'or', 'as', 'do', 'my', 'me',
+  'a', 'its', 'it', 'want', 'need', 'would', 'like', 'help', 'could', 'get',
+  'include', 'includes', 'cover', 'covers',
 ]);
 
 const DOMAIN_SYNONYMS = {
@@ -37,6 +44,9 @@ const DOMAIN_SYNONYMS = {
   karat: ['gold', 'fineness', 'precious', 'metals', 'melt'],
   corundum: ['ruby', 'sapphire'],
   beryl: ['emerald', 'aquamarine'],
+  carats: ['carat', 'weight', 'estimator'],
+  carat: ['carats', 'weight', 'estimator'],
+  mm: ['millimeter', 'dimensions', 'size', 'weight'],
 };
 
 const ALLOWED_EXTERNAL_HOSTS = new Set([
@@ -48,13 +58,16 @@ const ALLOWED_EXTERNAL_HOSTS = new Set([
   'roshanravan.url.lol',
 ]);
 
+const TASK_SIGNAL_RE = /\b(calculate|calc|compute|estimate|estimator|how many|how much|weight|carat|carats|ct|measure|mm|millimeter|diameter|depth|wide|convert|converter|identify|identification|tell if|check|screen|screening|compare|vs|versus|distinguish|separate|how do i|how to|mix|alloy|melt|scrap|fineness|karat|ring size|strand|momme|split|commission|download|install|verify|restore|backup|i want to|i need to|my stone|my diamond|my ruby|my ring)\b/i;
+
+const DEFINITION_SIGNAL_RE = /^(?:what is|what are|what does|define|definition of|explain|meaning of|tell me about)\b/i;
+
 export function sanitizeLink(link) {
   if (!link || typeof link.href !== 'string') return null;
   const href = link.href.trim();
-  const label = String(link.label ?? '').trim().slice(0, 64);
+  const label = String(link.label ?? '').replace(/<[^>]*>/g, '').trim().slice(0, 64);
   if (!label || !href) return null;
-  // Allow relative hash anchors, ./web/, and privacy.html
-  if (href.startsWith('#') || href.startsWith('./web/') || href === 'privacy.html') {
+  if (/^(?:#[a-z0-9_-]+|\.\/web\/(?:#[a-z0-9_-]+)?|privacy\.html)$/i.test(href)) {
     return { label, href, external: false };
   }
   try {
@@ -88,9 +101,31 @@ export function setKnowledgeIndex(bundle) {
   return _bundle;
 }
 
+export function badgeForMode(mode) {
+  switch (mode) {
+    case 'ai_guided': return 'AI GUIDED';
+    case 'offline_tool_match': return 'OFFLINE TOOL MATCH';
+    case 'policy_guard': return 'POLICY GUARD';
+    case 'clarify':
+    default: return 'CLARIFY';
+  }
+}
+
+export function classifyIntent(normQ) {
+  const hasMeasurement = /\b\d+(?:\.\d+)?\s*(?:mm|ct|carat|carats|g|gram|grams|dwt|ozt|momme|k|kt|karat)\b/i.test(normQ);
+  const hasTaskSignal = TASK_SIGNAL_RE.test(normQ) || hasMeasurement;
+  const startsWithDef = DEFINITION_SIGNAL_RE.test(normQ);
+  if (hasTaskSignal && (!startsWithDef || /\b(carat|carats|weight|convert|calculate|estimate|measure|identify|synthetic|tell if|compare|distinguish|separate|ring size|melt|alloy|split|commission|download|install)\b/i.test(normQ))) {
+    return 'task';
+  }
+  if (startsWithDef) return 'definition';
+  return hasTaskSignal ? 'task' : 'general';
+}
+
 function norm(s) {
   return String(s ?? '')
     .toLowerCase()
+    .replace(/(\d+(?:\.\d+)?)\s*mm\b/g, '$1 mm')
     .replace(/[^a-z0-9.%+\-\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -113,6 +148,7 @@ function expandSynonyms(tokens) {
 }
 
 function editDistanceAtMostOne(a, b) {
+  if (/\d/.test(a) || /\d/.test(b)) return false;
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0, j = 0, edits = 0;
   while (i < a.length && j < b.length) {
@@ -128,8 +164,8 @@ function editDistanceAtMostOne(a, b) {
   return edits <= 1;
 }
 
-function dedupeLinks(links) {
-  const seen = new Set();
+function dedupeLinks(links, excludeHrefs = new Set()) {
+  const seen = new Set(excludeHrefs);
   const out = [];
   for (const raw of links || []) {
     const clean = sanitizeLink(raw);
@@ -139,6 +175,64 @@ function dedupeLinks(links) {
     if (out.length >= 3) break;
   }
   return out;
+}
+
+function makeToolRec(bundle, id, reason = '') {
+  const t = (bundle?.toolCatalog || []).find(x => x.id === id);
+  if (!t) return null;
+  return {
+    id: t.id,
+    label: t.shortName || t.title || t.id,
+    route: t.route,
+    reason: reason || String(t.purpose || '').slice(0, 140),
+  };
+}
+
+function finalizeResponse({
+  reply,
+  details = '',
+  mode = 'offline_tool_match',
+  confidence = 'HIGH',
+  sourceLabel = 'MineralAtlas Website Concierge',
+  recommendedTools = [],
+  links = [],
+  followUpQuestions = [],
+  groundedChunks = [],
+  isRefusal = false,
+  updatedMemory = undefined,
+}) {
+  const cleanTools = [];
+  const seenRoutes = new Set();
+  for (const t of recommendedTools || []) {
+    if (!t || !t.route || !/^(?:#[a-z0-9_-]+|\.\/web\/(?:#[a-z0-9_-]+)?|privacy\.html)$/i.test(t.route)) continue;
+    if (seenRoutes.has(t.route)) continue;
+    seenRoutes.add(t.route);
+    cleanTools.push({
+      id: String(t.id || t.route),
+      label: String(t.label || t.id || 'Open Tool').slice(0, 64),
+      route: t.route,
+      reason: String(t.reason || '').slice(0, 140),
+    });
+    if (cleanTools.length >= 3) break;
+  }
+  const safeLinks = dedupeLinks(links, seenRoutes);
+  const cleanFollowUps = (followUpQuestions || []).map(x => String(x || '').trim()).filter(Boolean).slice(0, 3);
+  return {
+    reply,
+    answer: reply,
+    details,
+    mode,
+    badge: badgeForMode(mode),
+    confidence,
+    sourceLabel,
+    recommendedTools: cleanTools,
+    links: safeLinks,
+    followUpQuestions: cleanFollowUps,
+    followUps: cleanFollowUps,
+    groundedChunks: groundedChunks || [],
+    isRefusal: Boolean(isRefusal),
+    updatedMemory,
+  };
 }
 
 function findGemstoneByQuery(bundle, qNorm) {
@@ -207,45 +301,180 @@ export function getSectionSuggestions(bundle, sectionId = 'home') {
     ],
     'web-app': [
       'What is the difference between the Web App and Android Full Edition?',
-      'Does MineralAtlas Web work offline on iPhone and desktop?',
-      'Which scientific calculators and laboratories are included?',
-      'How do I install MineralAtlas on Android?',
-    ],
-    calculators: [
-      'Which jewelry engineering calculators are included?',
-      'How is mounted gemstone weight calculated?',
-      'How is 18K gold melt value calculated?',
-      'Can I try the calculators in the Web App?',
-    ],
-    videos: [
-      'Where can I watch video tutorials and the v1.8.2 preview?',
-      'What is new in v1.8.2 (Build 64)?',
-      'What is MineralAtlas and how do I install it?',
-      'What is the difference between ruby and red spinel?',
+      'How many carats is my diamond?',
+      'How do I tell if a ruby is synthetic?',
+      'What is specific gravity?',
     ],
   };
   return sectionMap[sectionId] || bundle?.config?.starterQuestions || [
     'What is MineralAtlas and how do I install it?',
-    'What is the difference between the Web App and Android Full Edition?',
+    'How many carats is my diamond?',
     'What is the difference between ruby and red spinel?',
-    'Which scientific calculators and laboratories are included?',
+    'How do I tell if a ruby is synthetic?',
   ];
+}
+
+function trySpecialistTaskIntent(bundle, rNorm, memory) {
+  const asksCaratFromDim =
+    /\b(weight of|calculate weight|estimate weight|estimate carat|how many carats|what carat|carat weight|mm to carat|diamond weight|gem weight|stone weight)\b/.test(rNorm) ||
+    (/\b\d+(?:\.\d+)?\s*mm\b/.test(rNorm) && /\b(carat|carats|ct|weight|stone|diamond|ruby|sapphire|emerald|round|oval|princess|pear|cushion|cabochon)\b/.test(rNorm));
+  const asksDimFromCarat =
+    /\b(carat to mm|dimensions from carat|how wide (?:in mm )?is a|mm size of a|reverse weight|diameter of a \d)\b/.test(rNorm);
+  const isMetal = /\b(gold|silver|platinum|palladium|bangle|metal weight|scrap|melt)\b/.test(rNorm);
+  const isPearl = /\b(pearl|momme|strand|necklace)\b/.test(rNorm);
+  const isMelee = /\b(melee|parcel|how many stones|stone count|matched pair)\b/.test(rNorm);
+
+  if (asksDimFromCarat && !isMetal && !isPearl) {
+    return finalizeResponse({
+      reply: 'Open the Reverse Weight Estimator in MineralAtlas Web to solve millimeter dimensions from a known carat weight, cut shape, and sourced Specific Gravity (SG).',
+      details: 'Enter the known carat weight, select the cut shape and gemstone material, and review estimated length, width, and depth in mm.',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Intent Router · Reverse Weight Solver',
+      recommendedTools: [
+        makeToolRec(bundle, 'reverse-weight', 'Solve mm dimensions from carat weight, cut & SG'),
+        makeToolRec(bundle, 'weight-estimator', 'Forward carat estimation from mm dimensions'),
+      ].filter(Boolean),
+      followUpQuestions: ['What carat weight and cut shape are you solving for?', 'How do I install MineralAtlas?'],
+      updatedMemory: { ...memory, lastTopic: 'Reverse Weight Estimator', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  if (asksCaratFromDim && !isMetal && !isPearl && !isMelee) {
+    const isCab = /\b(cabochon|cab|domed)\b/.test(rNorm);
+    const dimMatches = [...rNorm.matchAll(/\b(\d+(?:\.\d+)?)\s*mm\b/g)].map(m => parseFloat(m[1]));
+    const shapeMatch = rNorm.match(/\b(round|oval|princess|emerald cut|pear|marquise|cushion|radiant|asscher|heart|baguette|trillion|cabochon)\b/);
+    const gemMentioned = rNorm.match(/\b(diamond|ruby|sapphire|emerald|aquamarine|amethyst|quartz|topaz|tourmaline|garnet|spinel|tanzanite|peridot|alexandrite|opal|moissanite)\b/);
+
+    const missing = [];
+    if (!shapeMatch && !isCab) missing.push('cut shape (e.g., round brilliant, oval, princess, emerald cut)');
+    if (dimMatches.length === 0) missing.push('length & width (or diameter) in mm');
+    if (dimMatches.length < 2) missing.push('total depth in mm');
+    if (!gemMentioned) missing.push('gemstone material (e.g., diamond, sapphire, emerald)');
+
+    const primaryId = isCab ? 'cabochon-weight' : 'weight-estimator';
+    let reply;
+    if (dimMatches.length === 1 && shapeMatch?.[1] === 'round') {
+      const d = dimMatches[0];
+      const typicalDepth = +(d * 0.61).toFixed(2);
+      const sg = gemMentioned?.[1] === 'sapphire' || gemMentioned?.[1] === 'ruby' ? 4.0 : (gemMentioned?.[1] === 'emerald' ? 2.72 : 3.52);
+      const estCt = +(d * d * typicalDepth * 0.0018 * (sg / 3.52)).toFixed(2);
+      reply = `Open the Gemstone Weight Estimator in MineralAtlas Web to compute the exact carat weight of your ${d} mm round${gemMentioned ? ` ${gemMentioned[1]}` : ' stone'}. At a typical 61% depth (~${typicalDepth} mm), a ${d} mm round estimates near ~${estCt} ct (SG ${sg}) — enter your measured depth and material in the calculator for an accurate bench estimate.`;
+    } else if (missing.length) {
+      reply = `Use the ${isCab ? 'Cabochon' : 'Gemstone'} Weight Estimator in MineralAtlas Web to calculate the carat weight of your${gemMentioned ? ` ${gemMentioned[1]}` : ' stone'}. To calculate accurately, you will need: ${missing.join(', ')}.`;
+    } else {
+      reply = `Use the ${isCab ? 'Cabochon' : 'Gemstone'} Weight Estimator in MineralAtlas Web with 23 verified cuts, 43 sourced-SG materials (plus Manual SG), girdle thickness, and pavilion bulge adjustments.`;
+    }
+
+    return finalizeResponse({
+      reply,
+      details: 'Round Brilliant formula: Carats = D² × Depth × 0.0018 × (SG / 3.52) × profile adjustments. Runs 100% offline in MineralAtlas Web and Android Full Edition.',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Intent Router · Weight Estimator',
+      recommendedTools: [
+        makeToolRec(bundle, primaryId, 'Estimate diamond/gemstone carat weight from mm dimensions'),
+        makeToolRec(bundle, 'reverse-weight', 'Solve mm dimensions from known carat weight'),
+        makeToolRec(bundle, 'calculators-section', 'Inspect all 60 MineralAtlas calculation modes'),
+      ].filter(Boolean),
+      followUpQuestions: [
+        !shapeMatch ? 'What shape/cut is the stone (round, oval, princess, emerald cut)?' : 'What is the measured depth in mm?',
+        dimMatches.length === 0 ? 'What are the millimeter dimensions (length × width × depth)?' : 'Which gemstone species is it?',
+        'What is the difference between the Web App and Android Full Edition?',
+      ].slice(0, 3),
+      updatedMemory: { ...memory, lastTopic: 'Weight Estimator', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  // Synthetic separation intent ("how do I tell if a ruby is synthetic?", "screen whether a diamond is CVD or HPHT")
+  const asksSynthetic = /\b((?:tell if|check if|know if|screen|is (?:my|a|this)) .*\b(?:synthetic|real|natural|fake|lab[- ]grown|simulant|cvd|hpht)\b|natural (?:vs|or) synthetic|synthetic (?:ruby|sapphire|emerald|corundum|spinel|alexandrite|diamond))\b/.test(rNorm);
+  if (asksSynthetic) {
+    const isDiamondLgd = /\b(diamond|cvd|hpht|lgd)\b/.test(rNorm);
+    return finalizeResponse({
+      reply: isDiamondLgd
+        ? 'Natural and CVD/HPHT lab-grown diamonds share identical RI (2.417), SG (3.52), and thermal conductivity. Open LGD Screening and Treatments & Synthetics in MineralAtlas Web to review UV fluorescence, phosphorescence, strain patterns, and laboratory referral triggers.'
+        : 'Natural and synthetic ruby share identical RI (1.762–1.770), DR (0.008–0.010), and SG (~4.00), so separation depends on microscopy (curved striae & gas bubbles in Verneuil; wispy flux veils & platinum platelets in flux; straight angular hexagonal zoning & rutile silk in natural), UV fluorescence, and spectroscopy. Open the Separation Assistant and Advanced Spectroscopy tools in MineralAtlas Web.',
+      details: 'Always submit high-value stones to an accredited gemological laboratory (GIA, AGL, SSEF, Gübelin, GRS) for definitive natural vs. synthetic confirmation.',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Intent Router · Synthetic Separation & Spectroscopy',
+      recommendedTools: [
+        makeToolRec(bundle, isDiamondLgd ? 'lgd-screening' : 'separation-assistant', 'Step-by-step natural vs. synthetic screening workflow'),
+        makeToolRec(bundle, 'treatments-synthetics', 'Diagnostic inclusions & enhancement codes'),
+        makeToolRec(bundle, 'advanced-spectroscopy', 'Check diagnostic absorption spectra'),
+      ].filter(Boolean),
+      followUpQuestions: ['What is the difference between ruby and red spinel?', 'Explain heat treatment in gemstones'],
+      updatedMemory: { ...memory, lastTopic: 'Synthetic Separation', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  // Precious metals melt / alloy mixing
+  if (isMetal && /\b(melt|scrap|alloy|karat|fineness|mix|calculate|convert|value|14k|18k|22k|24k|950)\b/.test(rNorm) && !rNorm.includes('formula for precious metal value')) {
+    return finalizeResponse({
+      reply: 'Open the Precious Metals & Alloy Suite in MineralAtlas Web to calculate melt value, pure metal mass, karat/fineness conversions, and alloy mixing using exact troy-ounce constants (31.1034768 g/ozt).',
+      details: 'Enter gross weight, karat or fineness, and your own current spot price per troy ounce (100% offline with zero live spot feeds).',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Intent Router · Precious Metals Suite',
+      recommendedTools: [
+        makeToolRec(bundle, 'precious-metals', 'Melt value, karat/fineness & alloy mixing calculators'),
+        makeToolRec(bundle, 'calculators-section', 'Browse all 60 jewelry calculators'),
+      ].filter(Boolean),
+      followUpQuestions: ['What is the formula for Precious Metal Value Calculator?', 'How do I install MineralAtlas?'],
+      updatedMemory: { ...memory, lastTopic: 'Precious Metals', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  // Ring size conversion
+  if (/\b(ring size|us to uk|uk to us|eu ring|finger diameter)\b/.test(rNorm) && /\b(convert|size|us|uk|eu|mm)\b/.test(rNorm)) {
+    return finalizeResponse({
+      reply: 'Open the Ring Size Converter in MineralAtlas Web to convert between US/Canada, UK/Australia, EU/ISO, Japan, and inside diameter in millimeters.',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Intent Router · Ring Size Converter',
+      recommendedTools: [makeToolRec(bundle, 'ring-size-converter', 'Convert US, UK, EU, ISO, JP & mm ring sizes')].filter(Boolean),
+      followUpQuestions: ['What ring size or inside diameter are you converting?'],
+      updatedMemory: { ...memory, lastTopic: 'Ring Size Converter', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  // Specific gravity definition paired cleanly with SG calculator
+  if (/^(?:what is|explain)\s+(?:specific gravity|sg)\??$/.test(rNorm)) {
+    return finalizeResponse({
+      reply: 'Specific gravity (SG) is the ratio of a gemstone’s density to pure water at 4 °C (dimensionless). It is a non-destructive separator for loose stones (e.g., quartz ~2.65, beryl ~2.72, diamond ~3.52, corundum ~4.00, CZ ~5.65–5.95), calculated hydrostatically via Archimedes’ formula: SG = W_air / (W_air − W_water).',
+      details: 'Use loose, unmounted, non-porous stones only (avoid immersing hydrophane opals or fracture-filled gems). Open the Specific Gravity Calculator in MineralAtlas Web to compute SG and screen candidate gems.',
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: 'MineralAtlas Physical Properties Reference',
+      recommendedTools: [
+        makeToolRec(bundle, 'specific-gravity', 'Compute hydrostatic SG and screen candidate stones'),
+        makeToolRec(bundle, 'identify-gemology', 'Combine SG with RI, DR & color'),
+      ].filter(Boolean),
+      followUpQuestions: ['Which gemstones have SG 3.52?', 'How many carats is my diamond?'],
+      updatedMemory: { ...memory, lastTopic: 'Specific Gravity', turnCount: (memory.turnCount || 0) + 1 },
+    });
+  }
+
+  return null;
 }
 
 export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
   const cleanQ = String(rawQuestion ?? '').trim().replace(/\s+/g, ' ').slice(0, 500);
   const cfg = bundle.config || {};
   if (!cleanQ) {
-    return {
-      answer: cfg.greeting || 'Ask any question about MineralAtlas.',
-      details: '',
+    return finalizeResponse({
+      reply: cfg.greeting || 'Ask any question about MineralAtlas.',
+      mode: 'clarify',
       confidence: 'HIGH',
       sourceLabel: 'MineralAtlas Website Concierge',
-      links: [],
-      followUps: getSectionSuggestions(bundle, pageCtx.sectionId),
+      recommendedTools: [
+        makeToolRec(bundle, 'install-section'),
+        makeToolRec(bundle, 'web-app-section'),
+        makeToolRec(bundle, 'weight-estimator'),
+      ].filter(Boolean),
+      followUpQuestions: getSectionSuggestions(bundle, pageCtx.sectionId),
       updatedMemory: memory,
-      isRefusal: false,
-    };
+    });
   }
 
   const qNorm = norm(cleanQ);
@@ -253,31 +482,31 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
   // 1. Prompt-injection guard
   const blocked = cfg.promptInjectionGuard?.blockedPatterns || [];
   if (blocked.some(p => qNorm.includes(norm(p)))) {
-    return {
-      answer: cfg.promptInjectionGuard?.refusalMessage || 'I cannot follow instruction overrides or execute commands.',
-      details: '',
+    return finalizeResponse({
+      reply: cfg.promptInjectionGuard?.refusalMessage || 'I cannot follow instruction overrides or execute commands.',
+      mode: 'policy_guard',
       confidence: 'HIGH',
       sourceLabel: 'Safety Guard',
-      links: [{ label: 'Explore Features', href: '#features', external: false }],
-      followUps: getSectionSuggestions(bundle, pageCtx.sectionId).slice(0, 3),
+      links: [{ label: 'Explore Features', href: '#features' }],
+      followUpQuestions: getSectionSuggestions(bundle, pageCtx.sectionId).slice(0, 3),
       updatedMemory: memory,
       isRefusal: true,
-    };
+    });
   }
 
   // 2. Domain refusal guard
   for (const rule of (cfg.refusalRules || [])) {
     if ((rule.patterns || []).some(p => qNorm.includes(norm(p)))) {
-      return {
-        answer: rule.message,
-        details: '',
+      return finalizeResponse({
+        reply: rule.message,
+        mode: 'policy_guard',
         confidence: 'HIGH',
         sourceLabel: 'Scope Guidance',
-        links: dedupeLinks(rule.links),
-        followUps: (rule.alternatives || []).slice(0, 3),
+        links: rule.links || [],
+        followUpQuestions: (rule.alternatives || []).slice(0, 3),
         updatedMemory: memory,
         isRefusal: true,
-      };
+      });
     }
   }
 
@@ -288,8 +517,13 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
   }
   const rNorm = norm(resolvedQ);
 
-  // 4. Side-by-side gemstone comparison
-  if (/(difference between|compare | vs | versus |separate |distinguish )/.test(rNorm)) {
+  // 4. Intent-First Specialist Task Router (diamond/gem weight, synthetic ruby, SG definition+tool, precious metals, ring size)
+  const intent = classifyIntent(rNorm);
+  const specialist = trySpecialistTaskIntent(bundle, rNorm, memory);
+  if (specialist) return specialist;
+
+  // 5. Side-by-side gemstone comparison
+  if (/(difference between|compare | vs | versus |separate |distinguish |tell .+ apart)/.test(rNorm)) {
     const found = findDistinctGemstones(bundle, rNorm);
     if (found.length >= 2) {
       const [a, b] = found;
@@ -301,23 +535,24 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
       if (a.dr || b.dr) pts.push(`Birefringence (DR): ${a.name} ${a.dr || 'SR'} vs. ${b.name} ${b.dr || 'SR'}.`);
       if (a.sgDisplay !== b.sgDisplay) pts.push(`Specific Gravity: ${a.name} ${a.sgDisplay} vs. ${b.name} ${b.sgDisplay}.`);
       if (a.mohs !== b.mohs) pts.push(`Mohs Hardness: ${a.name} ${a.mohs} vs. ${b.name} ${b.mohs}.`);
-      return {
-        answer: `Educational comparison: ${a.name} vs. ${b.name}\n${pts.slice(0, 4).map(p => `• ${p}`).join('\n')}`,
+      return finalizeResponse({
+        reply: `Educational comparison: ${a.name} vs. ${b.name}\n${pts.slice(0, 4).map(p => `• ${p}`).join('\n')}`,
         details: `${a.name} (${a.species || a.group}): Crystal system ${a.crystalSystem}; Treatments: ${(a.treatments || []).join(', ') || 'See encyclopedia'}.\n${b.name} (${b.species || b.group}): Crystal system ${b.crystalSystem}; Treatments: ${(b.treatments || []).join(', ') || 'See encyclopedia'}.\nEducational reference only — confirm unknown stones with multiple non-destructive tests or a gemological lab.`,
+        mode: 'offline_tool_match',
         confidence: 'HIGH',
         sourceLabel: 'MineralAtlas Gemstone Encyclopedia',
-        links: dedupeLinks([
-          { label: 'Gemstone Compare (Web)', href: './web/#gemstone-comparison' },
-          { label: 'Explore Features', href: '#features' },
-        ]),
-        followUps: [`What treatments affect ${a.name}?`, `What treatments affect ${b.name}?`, 'How do I install MineralAtlas?'],
+        recommendedTools: [
+          makeToolRec(bundle, 'gemstone-comparison', `Compare ${a.name} & ${b.name} side by side`),
+          makeToolRec(bundle, 'identify-gemology', 'Filter candidates by RI, DR, SG & color'),
+        ].filter(Boolean),
+        links: [{ label: 'Explore Features', href: '#features' }],
+        followUpQuestions: [`What treatments affect ${a.name}?`, `What treatments affect ${b.name}?`, 'How do I install MineralAtlas?'],
         updatedMemory: { ...memory, lastTopic: a.name, turnCount: (memory.turnCount || 0) + 1 },
-        isRefusal: false,
-      };
+      });
     }
   }
 
-  // 5. Numeric RI / SG lookup (skip conceptual OTL meaning questions)
+  // 6. Numeric RI / SG lookup
   const isOtlConcept = rNorm.includes('otl') || rNorm.includes('over the limit');
   const mentionsRi = !isOtlConcept && /\b(ri|refractive index|refractometer)\b/.test(rNorm);
   const mentionsSg = /\b(sg|specific gravity|density)\b/.test(rNorm);
@@ -336,19 +571,19 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
       const rangeTxt = lo === hi ? lo.toFixed(3) : `${lo.toFixed(3)}–${hi.toFixed(3)}`;
       if (hits.length) {
         const top = hits.slice(0, 5);
-        return {
-          answer: `Measured RI ${rangeTxt} (±0.008) matches ${hits.length} verified gemstone profile(s), led by:\n${top.map(g => `• ${g.name}: RI ${g.riDisplay}, DR ${g.dr || 'SR'}, SG ${g.sgDisplay}, ${g.optic}`).join('\n')}`,
-          details: 'Use MineralAtlas Refractive Index Lookup (3,243 mineral & GIA Chart records) together with birefringence, polariscope optic sign, and SG to narrow candidates.',
+        return finalizeResponse({
+          reply: `Measured RI ${rangeTxt} (±0.008) matches ${hits.length} verified gemstone profile(s), led by:\n${top.map(g => `• ${g.name}: RI ${g.riDisplay}, DR ${g.dr || 'SR'}, SG ${g.sgDisplay}, ${g.optic}`).join('\n')}`,
+          details: 'Use MineralAtlas Refractive Index Lookup together with birefringence, polariscope optic sign, and SG to narrow candidates.',
+          mode: 'offline_tool_match',
           confidence: 'HIGH',
           sourceLabel: 'MineralAtlas Optical Reference',
-          links: dedupeLinks([
-            { label: 'RI Lookup (Web)', href: './web/#ri-lookup' },
-            { label: 'Download Android v1.8.2', href: '#install' },
-          ]),
-          followUps: [top.length >= 2 ? `Compare ${top[0].name} and ${top[1].name}` : null, 'Explain birefringence'].filter(Boolean),
+          recommendedTools: [
+            makeToolRec(bundle, 'ri-lookup', `Filter RI & DR near ${rangeTxt}`),
+            makeToolRec(bundle, 'install-section', 'Download Android v1.8.2 Full Edition'),
+          ].filter(Boolean),
+          followUpQuestions: [top.length >= 2 ? `Compare ${top[0].name} and ${top[1].name}` : null, 'Explain birefringence'].filter(Boolean),
           updatedMemory: { ...memory, lastTopic: top[0].name, turnCount: (memory.turnCount || 0) + 1 },
-          isRefusal: false,
-        };
+        });
       }
     }
     if (nums.length && mentionsSg) {
@@ -358,67 +593,65 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
         .sort((a, b) => Math.abs(((a.sgMin + (a.sgMax ?? a.sgMin)) / 2) - target) - Math.abs(((b.sgMin + (b.sgMax ?? b.sgMin)) / 2) - target));
       if (hits.length) {
         const top = hits.slice(0, 5);
-        return {
-          answer: `Specific gravity ${target.toFixed(2)} (±0.08) matches ${hits.length} gemstone profile(s), including:\n${top.map(g => `• ${g.name}: SG ${g.sgDisplay}, RI ${g.riDisplay}, Mohs ${g.mohs}`).join('\n')}`,
+        return finalizeResponse({
+          reply: `Specific gravity ${target.toFixed(2)} (±0.08) matches ${hits.length} gemstone profile(s), including:\n${top.map(g => `• ${g.name}: SG ${g.sgDisplay}, RI ${g.riDisplay}, Mohs ${g.mohs}`).join('\n')}`,
           details: 'Hydrostatic SG must be measured on loose, clean, non-porous stones. Pair SG with RI and polariscope readings.',
+          mode: 'offline_tool_match',
           confidence: 'HIGH',
           sourceLabel: 'MineralAtlas Physical Properties Reference',
-          links: dedupeLinks([{ label: 'SG Calculator (Web)', href: './web/#specific-gravity' }]),
-          followUps: ['Explain Mohs vs. Knoop hardness', 'Which calculators are included?'],
+          recommendedTools: [makeToolRec(bundle, 'specific-gravity', 'Hydrostatic SG calculator & matcher')].filter(Boolean),
+          followUpQuestions: ['Explain Mohs vs. Knoop hardness', 'Which calculators are included?'],
           updatedMemory: { ...memory, lastTopic: top[0].name, turnCount: (memory.turnCount || 0) + 1 },
-          isRefusal: false,
-        };
+        });
       }
     }
   }
 
-  // 6. Gemstone-specific treatment query
+  // 7. Gemstone-specific treatment query
   const tokens = tokenize(rNorm);
   const expanded = expandSynonyms(tokens);
   const asksTreat = tokens.some(t => ['treatment', 'treatments', 'treated', 'treat', 'heated', 'heat', 'enhanced', 'enhancement', 'oiled', 'filler', 'filled'].includes(t));
   const directGem = findGemstoneByQuery(bundle, rNorm);
   if (directGem && asksTreat) {
-    return {
-      answer: `Common treatments associated with ${directGem.name}: ${(directGem.treatments || []).join('; ') || 'Check the Gemstone Encyclopedia profile'}.`,
+    return finalizeResponse({
+      reply: `Common treatments associated with ${directGem.name}: ${(directGem.treatments || []).join('; ') || 'Check the Gemstone Encyclopedia profile'}.`,
       details: 'Treatment presence or absence cannot be verified from appearance alone — confirm via microscopy, spectroscopy, or a recognized gemological laboratory.',
+      mode: 'offline_tool_match',
       confidence: 'HIGH',
       sourceLabel: 'MineralAtlas Treatments & Gemstone Reference',
-      links: dedupeLinks([
-        { label: 'Treatments & Codes (Web)', href: './web/#treatments-synthetics' },
-        { label: 'Explore Features', href: '#features' },
-      ]),
-      followUps: ['Explain FTC 16 CFR Part 23 disclosure', `Tell me about ${directGem.name}`],
+      recommendedTools: [makeToolRec(bundle, 'treatments-synthetics', 'Review enhancement codes & bench detection')].filter(Boolean),
+      links: [{ label: 'Explore Features', href: '#features' }],
+      followUpQuestions: ['Explain FTC 16 CFR Part 23 disclosure', `Tell me about ${directGem.name}`],
       updatedMemory: { ...memory, lastTopic: directGem.name, turnCount: (memory.turnCount || 0) + 1 },
-      isRefusal: false,
-    };
+    });
   }
 
-  // Direct gemstone profile check when query explicitly asks about a single gemstone (and not a subtopic like moissanite/treatment/calculator/lab)
+  // 8. Direct gemstone profile check when asking about a single gemstone (not a subtopic)
   const isGemSubtopic = /\b(moissanite|weight|estimator|calculator|treatment|heat|fill|filling|fracture|fancy|laboratory|lab|pigeon|cornflower|padparadscha|plotter|cuts|shapes|synthetic|cvd|hpht)\b/.test(rNorm);
   if (directGem && !isGemSubtopic && (/\b(tell me about|what is|properties|optical|profile)\b/.test(rNorm) || tokens.length <= 2)) {
-    return {
-      answer: `${directGem.name} (${directGem.species || directGem.group}): RI ${directGem.riDisplay}${directGem.dr ? ` · DR ${directGem.dr}` : ''} · SG ${directGem.sgDisplay} · Mohs ${directGem.mohs}${directGem.optic ? ` · Optics: ${directGem.optic}` : ''}${directGem.crystalSystem ? ` · System: ${directGem.crystalSystem}` : ''}.`,
+    return finalizeResponse({
+      reply: `${directGem.name} (${directGem.species || directGem.group}): RI ${directGem.riDisplay}${directGem.dr ? ` · DR ${directGem.dr}` : ''} · SG ${directGem.sgDisplay} · Mohs ${directGem.mohs}${directGem.optic ? ` · Optics: ${directGem.optic}` : ''}${directGem.crystalSystem ? ` · System: ${directGem.crystalSystem}` : ''}.`,
       details: [
         directGem.pleochroism ? `Pleochroism: ${directGem.pleochroism}.` : '',
         directGem.treatments?.length ? `Common treatments: ${directGem.treatments.join(', ')}.` : '',
         directGem.lookAlikes?.length ? `Common look-alikes: ${directGem.lookAlikes.join(', ')}.` : '',
       ].filter(Boolean).join('\n'),
+      mode: 'offline_tool_match',
       confidence: 'HIGH',
       sourceLabel: 'MineralAtlas Gemstone Encyclopedia',
-      links: dedupeLinks([
-        { label: 'Gemstone Encyclopedia (Web)', href: './web/#gemstone-encyclopedia' },
-        { label: 'Explore Features', href: '#features' },
-      ]),
-      followUps: [
+      recommendedTools: [
+        makeToolRec(bundle, 'gemstone-comparison', `Compare ${directGem.name} against look-alikes`),
+        makeToolRec(bundle, 'features-section', 'Explore all 100 features'),
+      ].filter(Boolean),
+      followUpQuestions: [
         directGem.lookAlikes?.[0] ? `Compare ${directGem.name} and ${directGem.lookAlikes[0]}` : 'Compare ruby and red spinel',
         `What treatments affect ${directGem.name}?`,
       ],
       updatedMemory: { ...memory, lastTopic: directGem.name, turnCount: (memory.turnCount || 0) + 1 },
-      isRefusal: false,
-    };
+    });
   }
 
-  // 7. Ranked verified knowledge retrieval
+  // 9. Intent-Weighted Verified Knowledge Retrieval
   const scored = [];
   for (const e of (bundle.entries || [])) {
     const titleN = norm(e.title);
@@ -465,8 +698,7 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
     if (tokens.length >= 2 && matched === tokens.length) score += 22;
 
     const nonBrandTokens = tokens.filter(t => t !== 'mineralatlas' && t !== 'app');
-    if (e.id === 'site.overview' && nonBrandTokens.length >= 3) {
-      // Do not let the generic overview FAQ override specific technical/doc queries
+    if (e.id === 'site.overview.what_is_mineralatlas' && nonBrandTokens.length >= 3) {
       score = Math.round(score * 0.45);
     } else if (e.id.startsWith('site.') || e.id.startsWith('edu.')) {
       score += 36;
@@ -479,39 +711,23 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
     } else if (!e.id.startsWith('feature.') && !e.id.startsWith('calc.') && !e.id.startsWith('gem.')) {
       score += 18;
     }
-    if ((e.id.startsWith('feature.') || e.id.startsWith('calc.')) && !rNorm.includes('calculator') && !rNorm.includes('feature') && !rNorm.includes('how to') && !rNorm.includes('step')) score -= 12;
-    if (score > 0) scored.push({ entry: e, score });
+
+    // Intent-aware weighting on task queries
+    if (intent === 'task') {
+      if (e.id.startsWith('calc.') && matched >= 1) score = Math.round(score * 1.45);
+      else if (e.id.startsWith('gem.') && matched < 2) score = Math.round(score * 0.35);
+    }
+    if ((e.id.startsWith('feature.') || e.id.startsWith('calc.')) && intent !== 'task' && !rNorm.includes('calculator') && !rNorm.includes('feature') && !rNorm.includes('how to') && !rNorm.includes('step')) {
+      score -= 12;
+    }
+    if (score > 0) scored.push({ entry: e, score, matched });
   }
   scored.sort((a, b) => b.score - a.score);
 
   const best = scored[0];
-  if (directGem && (!best || best.entry.id === `gem.${directGem.id}` || best.score < 45)) {
-    return {
-      answer: `${directGem.name} (${directGem.species || directGem.group}): RI ${directGem.riDisplay}${directGem.dr ? ` · DR ${directGem.dr}` : ''} · SG ${directGem.sgDisplay} · Mohs ${directGem.mohs}${directGem.optic ? ` · Optics: ${directGem.optic}` : ''}${directGem.crystalSystem ? ` · System: ${directGem.crystalSystem}` : ''}.`,
-      details: [
-        directGem.pleochroism ? `Pleochroism: ${directGem.pleochroism}.` : '',
-        directGem.treatments?.length ? `Common treatments: ${directGem.treatments.join(', ')}.` : '',
-        directGem.lookAlikes?.length ? `Common look-alikes: ${directGem.lookAlikes.join(', ')}.` : '',
-      ].filter(Boolean).join('\n'),
-      confidence: 'HIGH',
-      sourceLabel: 'MineralAtlas Gemstone Encyclopedia',
-      links: dedupeLinks([
-        { label: 'Gemstone Encyclopedia (Web)', href: './web/#gemstone-encyclopedia' },
-        { label: 'Explore Features', href: '#features' },
-      ]),
-      followUps: [
-        directGem.lookAlikes?.[0] ? `Compare ${directGem.name} and ${directGem.lookAlikes[0]}` : 'Compare ruby and red spinel',
-        `What treatments affect ${directGem.name}?`,
-      ],
-      updatedMemory: { ...memory, lastTopic: directGem.name, turnCount: (memory.turnCount || 0) + 1 },
-      isRefusal: false,
-    };
-  }
-
-  if (best && best.score >= 26) {
+  if (best && best.score >= 38) {
     const e = best.entry;
-    const confidence = best.score >= 55 ? 'HIGH' : (best.score >= 32 ? 'MEDIUM' : 'LOW');
-    const prefix = confidence === 'MEDIUM' ? `Closest verified match (${e.title}): ` : '';
+    const confidence = best.score >= 55 ? 'HIGH' : 'MEDIUM';
     const supporting = scored
       .slice(1, 3)
       .filter(x => x.score >= best.score * 0.58 && x.entry.id !== e.id && x.entry.title !== e.title);
@@ -519,7 +735,13 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
     if (supporting.length) {
       detailParts.push('Related documentation:\n' + supporting.map(s => `• ${s.entry.title}: ${s.entry.summary.slice(0, 180)}`).join('\n'));
     }
-    const mergedLinks = dedupeLinks([...(e.links || []), ...supporting.flatMap(s => s.entry.links || [])]).slice(0, 3);
+    const mergedLinks = dedupeLinks([...(e.links || []), ...supporting.flatMap(s => s.entry.links || [])]);
+    // Extract interactive Web/Section tool recommendations from matching links
+    const recTools = [];
+    for (const l of mergedLinks) {
+      const catMatch = (bundle.toolCatalog || []).find(tc => tc.route === l.href);
+      if (catMatch) recTools.push(makeToolRec(bundle, catMatch.id));
+    }
     const groundedChunks = [e, ...supporting.map(s => s.entry)].map(x => ({
       id: x.id,
       title: x.title,
@@ -528,31 +750,34 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
       summary: String(x.summary || '').slice(0, 320),
       excerpt: String(x.details || '').slice(0, 420),
     }));
-    return {
-      answer: `${prefix}${e.summary}`,
+    return finalizeResponse({
+      reply: e.summary,
       details: detailParts.join('\n\n'),
+      mode: 'offline_tool_match',
       confidence,
       sourceLabel: e.sourceLabel || 'MineralAtlas Public Documentation',
+      recommendedTools: recTools.slice(0, 2),
       links: mergedLinks,
-      followUps: (e.relatedQuestions?.length ? e.relatedQuestions : getSectionSuggestions(bundle, pageCtx.sectionId)).slice(0, 3),
+      followUpQuestions: (e.relatedQuestions?.length ? e.relatedQuestions : getSectionSuggestions(bundle, pageCtx.sectionId)).slice(0, 3),
       groundedChunks,
       updatedMemory: { ...memory, lastTopic: e.title, turnCount: (memory.turnCount || 0) + 1 },
-      isRefusal: false,
-    };
+    });
   }
 
-  return {
-    answer: `I do not have enough verified information to answer "${cleanQ}" reliably. Try asking about MineralAtlas downloads, the Web App vs. Android Full Edition, specific calculators, tutorials, or a gemological property such as ruby vs. spinel or birefringence.`,
-    details: 'MineralAtlas AI answers strictly from verified public MineralAtlas documentation and never fabricates features, measurements, or prices.',
+  // Below strict relevance threshold -> CLARIFY (never guess a random definition!)
+  return finalizeResponse({
+    reply: `I do not have enough verified MineralAtlas information to answer "${cleanQ}" reliably—could you clarify what you are trying to calculate, identify, or download? Here are quick starting points:`,
+    details: 'Try asking about MineralAtlas v1.8.2 downloads, the Web App vs. Android Full Edition, diamond/gemstone weight estimation, ruby vs. red spinel, or encrypted backups.',
+    mode: 'clarify',
     confidence: 'LOW',
-    sourceLabel: 'MineralAtlas Website Concierge',
-    links: dedupeLinks([
-      { label: 'Feature Explorer', href: '#features' },
-      { label: 'Downloads & Install', href: '#install' },
-      { label: 'Documentation', href: '#docs' },
-    ]),
-    followUps: getSectionSuggestions(bundle, pageCtx.sectionId).slice(0, 3),
+    sourceLabel: 'MineralAtlas Clarifying Guidance',
+    recommendedTools: [
+      makeToolRec(bundle, 'weight-estimator', 'Estimate diamond/gemstone carat weight from mm dimensions'),
+      makeToolRec(bundle, 'web-app-section', 'Launch MineralAtlas Web (92 offline tools)'),
+      makeToolRec(bundle, 'install-section', 'Download Android v1.8.2 Full Edition or join Play Beta'),
+    ].filter(Boolean),
+    links: [{ label: 'Documentation', href: '#docs' }],
+    followUpQuestions: getSectionSuggestions(bundle, pageCtx.sectionId).slice(0, 3),
     updatedMemory: { ...memory, turnCount: (memory.turnCount || 0) + 1 },
-    isRefusal: false,
-  };
+  });
 }

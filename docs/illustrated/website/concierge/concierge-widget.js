@@ -127,7 +127,7 @@ function initWebsiteConcierge() {
           <div>
             <div class="ma-concierge-title-row">
               <h2 id="ma-concierge-title">MineralAtlas AI</h2>
-              <span class="ma-concierge-badge">Offline Ready</span>
+              <span class="ma-concierge-badge">${adapter.enabled ? 'Hybrid AI' : 'Offline Ready'}</span>
             </div>
             <span class="ma-concierge-sub">Mineralogy, Gemology &amp; Product Concierge</span>
           </div>
@@ -156,15 +156,28 @@ function initWebsiteConcierge() {
               return `<div class="ma-c-row is-user"><div class="ma-c-bubble-user">${esc(t.text)}</div></div>`;
             }
             const r = t.response;
-            const confLabel = r.confidence === 'HIGH' ? 'Verified' : (r.confidence === 'MEDIUM' ? 'Closest match' : 'Limited match');
+            const modeClass = String(r.mode || 'offline_tool_match').replace(/[^a-z0-9_-]/gi, '');
+            const badgeText = r.badge || (r.mode === 'ai_guided' ? 'AI GUIDED' : (r.mode === 'clarify' ? 'CLARIFY' : (r.mode === 'policy_guard' ? 'POLICY GUARD' : 'OFFLINE TOOL MATCH')));
+            const recTools = Array.isArray(r.recommendedTools) ? r.recommendedTools : [];
+            const followList = Array.isArray(r.followUpQuestions) && r.followUpQuestions.length ? r.followUpQuestions : (r.followUps || []);
             return `
               <article class="ma-c-row is-bot">
                 <div class="ma-c-bubble-bot">
                   <div class="ma-c-meta">
-                    <span class="ma-c-pill is-${r.confidence.toLowerCase()}">${esc(confLabel)}</span>
+                    <span class="ma-c-pill is-${esc(modeClass)}">${esc(badgeText)}</span>
                     <button type="button" class="ma-c-copy" data-copy="${i}">${copiedIdx === i ? 'Copied' : 'Copy'}</button>
                   </div>
-                  <div class="ma-c-text">${formatBody(r.answer)}</div>
+                  <div class="ma-c-text">${formatBody(r.reply || r.answer)}</div>
+                  ${recTools.length ? `
+                    <div class="ma-c-tool-cards" aria-label="Recommended tools">
+                      ${recTools.map(tl => `
+                        <a class="ma-c-tool-btn" href="${esc(tl.route)}" data-inpage="1">
+                          <span class="ma-c-tool-btn-top">Open ${esc(tl.label)} →</span>
+                          ${tl.reason ? `<span class="ma-c-tool-btn-reason">${esc(tl.reason)}</span>` : ''}
+                        </a>
+                      `).join('')}
+                    </div>
+                  ` : ''}
                   ${r.details ? `
                     <details class="ma-c-details">
                       <summary>More details</summary>
@@ -177,9 +190,9 @@ function initWebsiteConcierge() {
                     </div>
                   ` : ''}
                   ${r.sourceLabel ? `<div class="ma-c-source">Source: ${esc(r.sourceLabel)}</div>` : ''}
-                  ${r.followUps?.length ? `
+                  ${followList.length ? `
                     <div class="ma-c-followups">
-                      ${r.followUps.map(q => `<button type="button" class="ma-c-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
+                      ${followList.map(q => `<button type="button" class="ma-c-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
                     </div>
                   ` : ''}
                 </div>

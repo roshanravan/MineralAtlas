@@ -560,9 +560,12 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
             p2.write_bytes(base64.b64decode(shot2["data"]))
             results["screenshots"].append(str(p2))
 
-        # Click first starter question
+        # Click first starter question & wait for response (handles live AI or offline fallback cleanly)
         cdp.eval_js("document.querySelector('.ma-c-starter').click(); true;")
-        time.sleep(0.4)
+        for _ in range(120):
+            if cdp.eval_js("document.querySelectorAll('.ma-c-bubble-bot').length >= 1 && !document.querySelector('.ma-c-loading')"):
+                break
+            time.sleep(0.15)
         # Ask a second comparison question via composer
         cdp.eval_js(
             """(() => {
@@ -572,20 +575,26 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
               return true;
             })()"""
         )
-        time.sleep(0.4)
+        for _ in range(120):
+            if cdp.eval_js("document.querySelectorAll('.ma-c-bubble-bot').length >= 2 && !document.querySelector('.ma-c-loading')"):
+                break
+            time.sleep(0.15)
         convo_state = cdp.eval_js(
             """(() => {
               const users = document.querySelectorAll('.ma-c-bubble-user').length;
               const bots = document.querySelectorAll('.ma-c-bubble-bot');
               const lastText = bots.length ? bots[bots.length - 1].innerText : '';
+              const badges = [...document.querySelectorAll('.ma-c-pill')].map(el => el.textContent.trim());
               const hasCopy = Boolean(document.querySelector('.ma-c-copy'));
               const hasClear = Boolean(document.getElementById('ma-c-clear'));
-              const hasLinks = document.querySelectorAll('.ma-c-link').length > 0;
-              return { users, botCount: bots.length, lastText, hasCopy, hasClear, hasLinks };
+              const hasLinks = document.querySelectorAll('.ma-c-link, .ma-c-tool-btn').length > 0;
+              return { users, botCount: bots.length, lastText, badges, hasCopy, hasClear, hasLinks };
             })()"""
         )
         assert convo_state["users"] == 2 and convo_state["botCount"] == 2, f"Conversation turns bad: {convo_state}"
-        assert "1.762" in convo_state["lastText"] and "Spinel" in convo_state["lastText"], f"Bad comparison: {convo_state['lastText']}"
+        assert "spinel" in convo_state["lastText"].lower() and "ruby" in convo_state["lastText"].lower(), f"Bad comparison: {convo_state['lastText']}"
+        assert all(b.upper() != "VERIFIED" for b in convo_state["badges"]), f"Misleading VERIFIED badge rendered: {convo_state['badges']}"
+        assert any(b in ("AI GUIDED", "OFFLINE TOOL MATCH") for b in convo_state["badges"]), f"Unexpected badges: {convo_state['badges']}"
         assert convo_state["hasCopy"] and convo_state["hasClear"] and convo_state["hasLinks"]
 
         # Screenshot 3: Example project-specific conversation (desktop Dark)
@@ -740,12 +749,14 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
               const multiTurnOk = t2.answer.toLowerCase().includes('heat') || (t2.details || '').toLowerCase().includes('heat');
 
               // Cloudflare adapter contract & groundedChunks tests
-              const defaultAdapter = adp.createConciergeAdapter();
+              const defaultAdapter = new adp.CloudflareWorkerConciergeAdapter();
               const cfContract = adp.CLOUDFLARE_CONCIERGE_CONTRACT;
-              const cfDisabled = defaultAdapter.enabled === false;
+              const cfDisabled = defaultAdapter.enabled === false && cfContract.enabledByDefault === false;
+              const liveAdapter = adp.createConciergeAdapter();
+              const cfLiveEnabled = liveAdapter.enabled === true && liveAdapter.workerEndpoint.includes('/api/chat');
               const sampleRes = rag.answerLocally(bundle, 'How do I create and restore an encrypted backup in MineralAtlas?', {{ sectionId: 'docs' }}, {{}});
-              const cfPayload = defaultAdapter.buildRequestPayload('How do I create an encrypted backup?', {{ sectionId: 'docs' }}, 'tok_123', sampleRes);
-              const cfPayloadOk = cfPayload.projectId === 'mineralatlas' && cfPayload.apiSchemaVersion === '2.0' && cfPayload.turnstileToken === 'tok_123' && Array.isArray(cfPayload.groundedContext?.chunks) && cfPayload.groundedContext.chunks.length >= 1;
+              const cfPayload = defaultAdapter.buildRequestPayload('How do I create an encrypted backup?', {{ sectionId: 'docs' }}, 'tok_123', sampleRes, bundle);
+              const cfPayloadOk = cfPayload.projectId === 'mineralatlas' && cfPayload.apiSchemaVersion === '2.1' && cfPayload.turnstileToken === 'tok_123' && cfLiveEnabled && Array.isArray(cfPayload.groundedContext?.chunks) && cfPayload.groundedContext.chunks.length >= 1;
 
               // Link sanitizer safety test
               const badJsLink = rag.sanitizeLink({{ label: 'XSS', href: 'javascript:alert(1)' }});

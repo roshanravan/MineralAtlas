@@ -506,7 +506,10 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
 
         # Click first contextual starter ("How do I use this calculator?") + ask a comparison
         cdp.eval_js("document.querySelector('.maw-c-starter').click(); true;")
-        time.sleep(0.35)
+        for _ in range(120):
+            if cdp.eval_js("document.querySelectorAll('.maw-c-bubble-bot').length >= 1 && !document.querySelector('.maw-c-loading')"):
+                break
+            time.sleep(0.15)
         cdp.eval_js(
             """(() => {
               const inp = document.getElementById('maw-c-input');
@@ -515,15 +518,23 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
               return true;
             })()"""
         )
-        time.sleep(0.35)
+        for _ in range(120):
+            if cdp.eval_js("document.querySelectorAll('.maw-c-bubble-bot').length >= 2 && !document.querySelector('.maw-c-loading')"):
+                break
+            time.sleep(0.15)
         convo = cdp.eval_js(
             """(() => {
               const bots = [...document.querySelectorAll('.maw-c-bubble-bot')].map(el => el.innerText);
-              return { count: bots.length, first: bots[0] || '', second: bots[1] || '' };
+              const badges = [...document.querySelectorAll('.maw-c-pill')].map(el => el.textContent.trim());
+              const toolBtns = [...document.querySelectorAll('.maw-c-tool-btn')].map(el => ({ text: el.innerText.trim(), href: el.getAttribute('href') }));
+              return { count: bots.length, first: bots[0] || '', second: bots[1] || '', badges, toolBtns };
             })()"""
         )
         assert convo["count"] == 2, f"Expected 2 turns: {convo}"
-        assert "Weight Estimator" in convo["first"] and "1.762" in convo["second"] and "Spinel" in convo["second"], f"Unexpected convo: {convo}"
+        assert "weight" in convo["first"].lower() and "spinel" in convo["second"].lower() and "ruby" in convo["second"].lower(), f"Unexpected convo: {convo}"
+        assert all(b.upper() != "VERIFIED" for b in convo["badges"]), f"Misleading VERIFIED badge still present: {convo['badges']}"
+        assert any(b in ("AI GUIDED", "OFFLINE TOOL MATCH") for b in convo["badges"]), f"Expected calibrated badge: {convo['badges']}"
+        assert len(convo["toolBtns"]) >= 1, f"Expected Open Tool buttons rendered: {convo['toolBtns']}"
 
         # Screenshot 3: Example scientific conversation (desktop Dark)
         if screenshots_dir:
@@ -643,16 +654,17 @@ def run_browser_tests(dist_dir: Path, screenshots_dir: Path | None) -> dict:
               const multiTurnOk = t2.answer.toLowerCase().includes('oil') || t2.answer.toLowerCase().includes('fill') || t2.answer.toLowerCase().includes('clarity');
 
               // Cloudflare adapter, groundedChunks, RateLimiter & HTML sanitizer
-              const defAdapter = adp.createWebConciergeAdapter();
-              const cfDisabled = defAdapter.enabled === false;
-              const cfProjectOk = adp.CLOUDFLARE_WEB_CONCIERGE_CONTRACT.projectId === 'mineralatlas-web';
+              const defAdapter = new adp.CloudflareWorkerScientificAdapter();
+              const cfDisabled = defAdapter.enabled === false && adp.CLOUDFLARE_WEB_CONCIERGE_CONTRACT.enabledByDefault === false;
+              const liveAdapter = adp.createWebConciergeAdapter();
+              const cfProjectOk = adp.CLOUDFLARE_WEB_CONCIERGE_CONTRACT.projectId === 'mineralatlas-web' && liveAdapter.enabled === true && liveAdapter.workerEndpoint.includes('/api/chat');
               const sampleRes = rag.answerLocally(bundle, 'Explain birefringence', {{ route: 'birefringence' }}, {{}});
               const cfPayload = defAdapter.buildRequestPayload('Explain birefringence', {{ route: 'birefringence', toolName: 'Birefringence' }}, 'tok_abc', sampleRes);
               const cfPayloadOk = cfPayload.projectId === 'mineralatlas-web' && cfPayload.publicContext.route === 'birefringence' && cfPayload.cf_turnstile_token === 'tok_abc' && Array.isArray(cfPayload.groundedContext?.chunks) && cfPayload.groundedContext.chunks.length >= 1;
               const rl = new adp.RateLimiter(2, () => 1000);
               const rlOk = rl.allow() === true && rl.allow() === true && rl.allow() === false;
-              const sanitized = adp.sanitizeHostedResponse({{ answer: '<b>Safe</b><script>evil()</script> text', links: [{{ label: 'Bad', href: 'javascript:alert(1)' }}, {{ label: 'Good', href: '#colorlab' }}] }});
-              const sanitizeOk = sanitized && !sanitized.answer.includes('<script>') && sanitized.links.length === 1 && sanitized.links[0].href === '#colorlab';
+              const sanitized = adp.sanitizeHostedResponse({{ reply: '<b>Safe</b><script>evil()</script> text', recommendedTools: [{{ id: 'colorlab', route: '#colorlab' }}], links: [{{ label: 'Bad', href: 'javascript:alert(1)' }}, {{ label: 'Good', href: '#colorlab' }}] }});
+              const sanitizeOk = sanitized && !sanitized.reply.includes('<script>') && sanitized.badge === 'AI GUIDED' && sanitized.links.length === 1 && sanitized.links[0].href === '#colorlab';
 
               return {{ passed, total: cases.length, failures, examples, multiTurnOk, cfDisabled, cfProjectOk, cfPayloadOk, rlOk, sanitizeOk }};
             }})()"""

@@ -1,0 +1,14 @@
+name = "mineralatlas-assistant-worker"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# Cloudflare Workers AI binding (zero external API keys required)
+[ai]
+binding = "AI"
+
+[vars]
+MODEL_ID = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ALLOWED_ORIGINS = "https://roshanravan.omg.lol"
+ALLOW_LOCALHOST = "true"
+RATE_LIMIT_MAX = "25"
+RATE_LIMIT_WINDOW_MS = "600000"

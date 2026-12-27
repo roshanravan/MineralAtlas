@@ -519,12 +519,209 @@ def build() -> dict:
     entries.sort(key=lambda x: str(x.get("id", "")))
     gemstones.sort(key=lambda x: str(x.get("name", "")).lower())
 
+    # 10. Structured Tool Catalog JSON for Intent-First Routing & Cloudflare Workers AI Grounding
+    TOOL_INTENT_SPECS = {
+        "weight-estimator": {
+            "requiredInputs": ["gemstone/diamond cut shape (e.g., round brilliant, oval, princess, emerald cut)", "length & width in mm", "total depth in mm", "gemstone species or Specific Gravity (SG)"],
+            "exampleGoals": ["calculate weight of a diamond", "how many carats is my diamond", "convert mm dimensions to carat weight", "estimate mounted gemstone weight"],
+            "taskPhrases": ["weight of a diamond", "diamond weight", "how many carats", "what carat", "mm to carat", "mm wide", "calculate weight", "estimate carat", "carat weight", "mounted stone weight", "stone weight"],
+        },
+        "cabochon-weight": {
+            "requiredInputs": ["cabochon cut profile", "length & width in mm", "dome height/depth in mm", "gemstone species / SG"],
+            "exampleGoals": ["estimate cabochon carat weight", "calculate weight of an oval cabochon"],
+            "taskPhrases": ["cabochon weight", "domed stone weight", "cab weight"],
+        },
+        "reverse-weight": {
+            "requiredInputs": ["known carat weight", "cut shape", "gemstone species / SG"],
+            "exampleGoals": ["find mm dimensions from carat weight", "how wide is a 1 carat round diamond", "carat to mm"],
+            "taskPhrases": ["carat to mm", "how wide is a", "dimensions from carat", "reverse weight", "mm size of a"],
+        },
+        "parcel-calculator": {
+            "requiredInputs": ["stone diameter or average weight per stone", "stone count or total parcel carat weight"],
+            "exampleGoals": ["calculate total carat weight of melee parcel", "how many 2mm melee diamonds in 1 carat", "melee parcel count"],
+            "taskPhrases": ["melee", "parcel weight", "stone count", "matched pair", "how many stones"],
+        },
+        "specific-gravity": {
+            "requiredInputs": ["dry weight in air (g or ct)", "submerged weight in distilled water (g or ct)"],
+            "exampleGoals": ["calculate specific gravity hydrostatically", "measure gemstone density with water", "identify stone by specific gravity"],
+            "taskPhrases": ["calculate specific gravity", "measure specific gravity", "hydrostatic", "weight in water", "density test"],
+        },
+        "precious-metals": {
+            "requiredInputs": ["gross metal weight (g, dwt, or ozt)", "karat or millesimal fineness (e.g., 14K / 585, 18K / 750, 950 Pt)", "your current spot price per troy oz"],
+            "exampleGoals": ["calculate gold melt value", "convert 14k or 18k karat to fineness", "mix gold alloy to change karat", "calculate scrap gold payout"],
+            "taskPhrases": ["melt value", "scrap gold", "gold weight", "karat to fineness", "alloy mixing", "pure gold content", "how much gold", "precious metal value", "platinum value", "silver melt"],
+        },
+        "ring-size-converter": {
+            "requiredInputs": ["known ring size (US, UK, EU, ISO, JP) or inside diameter/circumference in mm"],
+            "exampleGoals": ["convert US ring size to UK or EU", "find ring size from mm diameter"],
+            "taskPhrases": ["ring size", "convert ring", "us to uk ring", "finger diameter", "ring circumference"],
+        },
+        "calibrated-size": {
+            "requiredInputs": ["cut shape", "standard calibrated mm dimensions"],
+            "exampleGoals": ["check standard calibrated gemstone sizes", "look up calibrated mm weight chart"],
+            "taskPhrases": ["calibrated size", "calibrated stone", "standard mm size"],
+        },
+        "pearl-weight": {
+            "requiredInputs": ["pearl diameter in mm or weight in momme / grains / carats"],
+            "exampleGoals": ["convert momme to grams or carats", "estimate pearl weight from mm diameter"],
+            "taskPhrases": ["pearl weight", "momme", "pearl grain"],
+        },
+        "pearl-strand": {
+            "requiredInputs": ["pearl diameter in mm", "strand length in inches or cm"],
+            "exampleGoals": ["how many pearls in an 18 inch necklace", "calculate pearl strand weight and count"],
+            "taskPhrases": ["pearl strand", "pearls in a necklace", "necklace length", "pearl count"],
+        },
+        "molar-mass": {
+            "requiredInputs": ["chemical formula (e.g., Be3Al2Si6O18, Al2O3, SiO2)"],
+            "exampleGoals": ["calculate molar mass of a mineral formula", "compute elemental percentage by weight"],
+            "taskPhrases": ["molar mass", "molecular weight", "formula weight", "elemental percentage"],
+        },
+        "unit-converter": {
+            "requiredInputs": ["value", "source unit and target unit (ct, g, mg, dwt, ozt, gr, momme)"],
+            "exampleGoals": ["convert grams to carats", "convert pennyweights to grams", "convert troy ounces to grams"],
+            "taskPhrases": ["grams to carats", "carats to grams", "dwt to grams", "pennyweight", "troy ounce", "convert units"],
+        },
+        "identify-gemology": {
+            "requiredInputs": ["color", "optical character (SR/DR)", "measured RI / SG / Mohs if available"],
+            "exampleGoals": ["identify an unknown faceted gemstone", "narrow down gem candidates by properties"],
+            "taskPhrases": ["identify gemstone", "identify this gem", "what gemstone is", "unknown stone", "gem identification"],
+        },
+        "identify-mineralogy": {
+            "requiredInputs": ["Mohs hardness", "streak", "luster", "cleavage", "crystal system or habit"],
+            "exampleGoals": ["identify an unknown mineral specimen", "screen 4,141 mineral species by physical tests"],
+            "taskPhrases": ["identify mineral", "unknown mineral", "streak and luster", "mineral identification"],
+        },
+        "ri-lookup": {
+            "requiredInputs": ["measured refractive index (e.g., 1.762) and optional birefringence"],
+            "exampleGoals": ["find gemstones matching a refractometer RI reading", "look up RI 1.544"],
+            "taskPhrases": ["ri lookup", "refractometer reading", "which stone has ri", "refractive index of"],
+        },
+        "gemstone-comparison": {
+            "requiredInputs": ["two or more gemstone names to compare"],
+            "exampleGoals": ["compare ruby vs red spinel", "separate diamond and moissanite", "compare emerald and tourmaline"],
+            "taskPhrases": ["compare gemstone", "difference between", "distinguish", "separate"],
+        },
+        "treatments-synthetics": {
+            "requiredInputs": ["gemstone species or observed inclusions / enhancement clues"],
+            "exampleGoals": ["tell if a ruby is synthetic or natural", "check emerald fracture filling", "look up AGTA enhancement codes"],
+            "taskPhrases": ["is synthetic", "synthetic ruby", "natural vs synthetic", "lab grown", "enhancement code", "fracture fill", "heated ruby", "tell if a ruby", "check if synthetic"],
+        },
+        "separation-assistant": {
+            "requiredInputs": ["candidate gemstone pair or natural vs. synthetic question"],
+            "exampleGoals": ["step-by-step bench separation between natural, synthetic, and simulant gems"],
+            "taskPhrases": ["separate natural", "natural or synthetic", "simulant separation", "tell if real", "synthetic separation"],
+        },
+        "lgd-screening": {
+            "requiredInputs": ["diamond UV fluorescence, phosphorescence, strain/birefringence, or growth observations"],
+            "exampleGoals": ["screen CVD and HPHT lab-grown diamonds", "check lab-grown diamond screening workflow"],
+            "taskPhrases": ["lgd", "lab-grown diamond", "cvd", "hpht", "screen diamond", "synthetic diamond"],
+        },
+        "advanced-spectroscopy": {
+            "requiredInputs": ["absorption line wavelengths in nm or gemstone species"],
+            "exampleGoals": ["check ruby vs red spinel absorption spectrum", "identify chromium or iron absorption bands"],
+            "taskPhrases": ["spectroscopy", "absorption spectrum", "spectroscope", "absorption lines", "nm band"],
+        },
+        "refractometer": {
+            "requiredInputs": ["shadow edge readings (n_min, n_max)"],
+            "exampleGoals": ["compute birefringence and optic sign from refractometer readings"],
+            "taskPhrases": ["refractometer", "shadow edge", "optic sign"],
+        },
+        "birefringence": {
+            "requiredInputs": ["highest RI (n_max) and lowest RI (n_min)"],
+            "exampleGoals": ["calculate birefringence (DR = n_max - n_min)"],
+            "taskPhrases": ["calculate birefringence", "compute dr", "double refraction value"],
+        },
+        "critical-angle": {
+            "requiredInputs": ["refractive index (n)"],
+            "exampleGoals": ["calculate critical angle for total internal reflection"],
+            "taskPhrases": ["critical angle", "snell", "total internal reflection", "tir"],
+        },
+        "colorlab": {
+            "requiredInputs": ["target gemstone hue, tone, saturation or CIE Lab/OKLCH values"],
+            "exampleGoals": ["grade gemstone color hue/tone/saturation", "compare D65 vs incandescent color change", "compute CIEDE2000 delta E"],
+            "taskPhrases": ["grade color", "color wheel", "delta e", "ciede2000", "oklch", "color change"],
+        },
+        "fancy-diamond": {
+            "requiredInputs": ["fancy color hue, tone, saturation grade"],
+            "exampleGoals": ["evaluate fancy colored diamond hue and intensity grade"],
+            "taskPhrases": ["fancy diamond", "fancy color", "gia 27 hue"],
+        },
+        "diamond-grading": {
+            "requiredInputs": ["4Cs parameters, cut proportions, or clarity observations"],
+            "exampleGoals": ["evaluate diamond 4Cs grading and proportions"],
+            "taskPhrases": ["diamond grading", "4cs", "clarity grade", "cut proportions"],
+        },
+        "diamond-recut-planner": {
+            "requiredInputs": ["current diamond dimensions, carat weight, and target recut shape"],
+            "exampleGoals": ["estimate recut weight retention and yield for a chipped or old-cut diamond"],
+            "taskPhrases": ["recut", "yield planner", "weight loss recut", "repolish"],
+        },
+        "opal-lab": {
+            "requiredInputs": ["opal body tone (N1-N9), play-of-color pattern, hydrophane water test observations"],
+            "exampleGoals": ["classify opal body tone and play-of-color", "evaluate hydrophane Ethiopian opal"],
+            "taskPhrases": ["opal", "hydrophane", "play of color", "body tone"],
+        },
+        "pearl-lab": {
+            "requiredInputs": ["pearl type, luster, surface, overtone, shape, and nacre observations"],
+            "exampleGoals": ["evaluate pearl quality across the 7 value factors"],
+            "taskPhrases": ["pearl quality", "pearl grading", "akoya", "south sea pearl", "tahitian pearl"],
+        },
+        "trade-disclosure": {
+            "requiredInputs": ["gemstone/jewelry trade listing description or term"],
+            "exampleGoals": ["check jewelry descriptions for FTC misnomers and required treatment disclosures"],
+            "taskPhrases": ["misnomer", "ftc disclosure", "check description", "trade disclosure", "cibjo"],
+        },
+        "lab-brokerage-contract": {
+            "requiredInputs": ["deal amount, commission rate/tier, and broker split percentages"],
+            "exampleGoals": ["calculate multi-broker commission splits with exact penny reconciliation"],
+            "taskPhrases": ["brokerage", "commission split", "broker payout"],
+        },
+        "lab-multi-lab-comparator": {
+            "requiredInputs": ["two or more lab report grades (GIA, AGL, GRS, SSEF, Gübelin, IGI)"],
+            "exampleGoals": ["compare conflicting gemstone or diamond lab reports side by side"],
+            "taskPhrases": ["compare lab reports", "multi-lab", "gia vs igi", "conflicting report"],
+        },
+        "lab-trade-credit": {
+            "requiredInputs": ["credit limit, open invoices/memos, payment terms"],
+            "exampleGoals": ["check counterparty credit utilization and aging buckets"],
+            "taskPhrases": ["trade credit", "credit limit", "aging bucket", "memo exposure"],
+        },
+        "lab-aml-kyc-companion": {
+            "requiredInputs": ["user-defined threshold, rolling window days, non-PII transaction amounts"],
+            "exampleGoals": ["check split-tender rolling thresholds without storing PII"],
+            "taskPhrases": ["aml", "kyc", "split tender", "compliance checklist"],
+        },
+        "mohs-scale": {
+            "requiredInputs": ["mineral/gemstone name or Mohs/Knoop hardness number"],
+            "exampleGoals": ["compare Mohs scratch hardness and Knoop indentation hardness"],
+            "taskPhrases": ["mohs hardness", "knoop hardness", "scratch hardness"],
+        },
+    }
+
+    tool_catalog = []
+    for t in registry_tools:
+        tid = t["id"]
+        spec = TOOL_INTENT_SPECS.get(tid, {})
+        tool_catalog.append({
+            "id": tid,
+            "title": t["name"],
+            "shortName": t["shortName"],
+            "route": f"#{tid}",
+            "category": t["category"],
+            "androidOnly": t["androidOnly"],
+            "purpose": t["summary"],
+            "requiredInputs": spec.get("requiredInputs", []),
+            "exampleGoals": spec.get("exampleGoals", []),
+            "taskPhrases": spec.get("taskPhrases", []),
+        })
+
     bundle = {
-        "schemaVersion": "2.0",
+        "schemaVersion": "2.1",
         "projectId": "mineralatlas-web",
         "siteVersion": "1.8.2",
         "config": config,
         "toolsMap": tools_map,
+        "toolCatalog": tool_catalog,
         "entries": entries,
         "gemstones": gemstones,
     }

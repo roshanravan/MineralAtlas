@@ -140,7 +140,7 @@ function initScientificAssistant() {
           <div>
             <div class="maw-concierge-title-row">
               <h2 id="maw-concierge-title">Scientific Assistant</h2>
-              <span class="maw-concierge-badge">Offline RAG</span>
+              <span class="maw-concierge-badge">${adapter.enabled ? 'Hybrid AI' : 'Offline RAG'}</span>
             </div>
             <span class="maw-concierge-sub">Mineralogy · Gemology · Workstation Guide</span>
           </div>
@@ -173,18 +173,31 @@ function initScientificAssistant() {
               return `<div class="maw-c-row is-user"><div class="maw-c-bubble-user">${esc(t.text)}</div></div>`;
             }
             const r = t.response;
-            const confLabel = r.confidence === 'HIGH' ? 'Verified' : (r.confidence === 'MEDIUM' ? 'Closest match' : 'Limited match');
+            const modeClass = String(r.mode || 'offline_tool_match').replace(/[^a-z0-9_-]/gi, '');
+            const badgeText = r.badge || (r.mode === 'ai_guided' ? 'AI GUIDED' : (r.mode === 'clarify' ? 'CLARIFY' : (r.mode === 'policy_guard' ? 'POLICY GUARD' : 'OFFLINE TOOL MATCH')));
+            const recTools = Array.isArray(r.recommendedTools) ? r.recommendedTools : [];
+            const followList = Array.isArray(r.followUpQuestions) && r.followUpQuestions.length ? r.followUpQuestions : (r.followUps || []);
             return `
               <article class="maw-c-row is-bot">
                 <div class="maw-c-bubble-bot">
                   <div class="maw-c-meta">
-                    <span class="maw-c-pill is-${r.confidence.toLowerCase()}">${esc(confLabel)}</span>
+                    <span class="maw-c-pill is-${esc(modeClass)}">${esc(badgeText)}</span>
                     <button type="button" class="maw-c-copy" data-copy="${i}">${copiedIdx === i ? 'Copied' : 'Copy'}</button>
                   </div>
-                  <div class="maw-c-text">${formatBody(r.answer)}</div>
+                  <div class="maw-c-text">${formatBody(r.reply || r.answer)}</div>
+                  ${recTools.length ? `
+                    <div class="maw-c-tool-cards" aria-label="Recommended tools">
+                      ${recTools.map(tl => `
+                        <a class="maw-c-tool-btn" href="${esc(tl.route)}" data-tool-nav="1">
+                          <span class="maw-c-tool-btn-top">Open ${esc(tl.label)} →</span>
+                          ${tl.reason ? `<span class="maw-c-tool-btn-reason">${esc(tl.reason)}</span>` : ''}
+                        </a>
+                      `).join('')}
+                    </div>
+                  ` : ''}
                   ${r.details ? `
                     <details class="maw-c-details">
-                      <summary>Scientific details &amp; diagnostics</summary>
+                      <summary>Scientific details &amp; formula notes</summary>
                       <div class="maw-c-details-body">${formatBody(r.details)}</div>
                     </details>
                   ` : ''}
@@ -194,9 +207,9 @@ function initScientificAssistant() {
                     </div>
                   ` : ''}
                   ${r.sourceLabel ? `<div class="maw-c-source">Source: ${esc(r.sourceLabel)}</div>` : ''}
-                  ${r.followUps?.length ? `
+                  ${followList.length ? `
                     <div class="maw-c-followups">
-                      ${r.followUps.map(q => `<button type="button" class="maw-c-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
+                      ${followList.map(q => `<button type="button" class="maw-c-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
                     </div>
                   ` : ''}
                 </div>
