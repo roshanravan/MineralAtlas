@@ -1367,7 +1367,9 @@
       "change_since_build45": "added",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-dealer-workbench",
       "current_documentation": "../tutorials/06_dealer_inventory_memo_consignment.md",
-      "tutorial_ids": [],
+      "tutorial_ids": [
+        "b64-dealer-workbench"
+      ],
       "screenshot_ids": [
         "v150-06-dealer-workbench"
       ],
@@ -1471,7 +1473,9 @@
       "change_since_build45": "added",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-advanced-spectroscopy",
       "current_documentation": "../tutorials/03_advanced_spectroscopy.md",
-      "tutorial_ids": [],
+      "tutorial_ids": [
+        "b64-advanced-spectroscopy"
+      ],
       "screenshot_ids": [
         "v150-03-advanced-spectroscopy"
       ],
@@ -2110,7 +2114,9 @@
       "change_since_build45": "added",
       "documentation": "REGISTERED_FEATURE_INDEX.md#lab-diamond-recut-planner",
       "current_documentation": "../FEATURE_CATALOG.md",
-      "tutorial_ids": [],
+      "tutorial_ids": [
+        "b64-diamond-recut-planner"
+      ],
       "screenshot_ids": [],
       "documentation_status": "catalog synchronized; runtime review pending",
       "pending_update": "capture Build 59 evidence"
@@ -4190,6 +4196,48 @@
       "recording_version": "1.8.2",
       "recording_build": 64,
       "youtube_id": "BA7krvznsk8",
+      "compatibility": "verified-current",
+      "production_status": "Published Standard tutorial",
+      "pending_update": "none"
+    },
+    {
+      "id": "b64-diamond-recut-planner",
+      "title": "Diamond Recut & Yield Planner",
+      "feature_ids": [
+        "lab.diamond_recut_planner"
+      ],
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "vvp2RZ2K8Gk",
+      "publication_status": "Public",
+      "compatibility": "verified-current",
+      "production_status": "Published Standard tutorial",
+      "pending_update": "none"
+    },
+    {
+      "id": "b64-dealer-workbench",
+      "title": "Dealer Inventory, Memo & Consignment Workbench",
+      "feature_ids": [
+        "lab.dealer_workbench"
+      ],
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "QGcJyEQbsmk",
+      "publication_status": "Public",
+      "compatibility": "verified-current",
+      "production_status": "Published Standard tutorial",
+      "pending_update": "none"
+    },
+    {
+      "id": "b64-advanced-spectroscopy",
+      "title": "Advanced Spectroscopy Companion (7 Modalities)",
+      "feature_ids": [
+        "lab.advanced_spectroscopy"
+      ],
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "u_HfbhIWGEI",
+      "publication_status": "Public",
       "compatibility": "verified-current",
       "production_status": "Published Standard tutorial",
       "pending_update": "none"

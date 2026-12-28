@@ -2348,5 +2348,71 @@
     "tutorial_kind": "comprehensive",
     "compatibility_status": "verified-current",
     "file_size": 7043139
+  },
+  {
+    "id": "b64-diamond-recut-planner",
+    "title": "Diamond Recut & Yield Planner",
+    "category": "Diamond science",
+    "feature_ids": [
+      "lab.diamond_recut_planner"
+    ],
+    "documentation": "FIELD_GUIDE.md#lab-diamond-recut-planner",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Standard",
+    "status": "Published Standard tutorial",
+    "youtube_id": "vvp2RZ2K8Gk",
+    "publication": "Public",
+    "duration": 266,
+    "resolution": "1920x1080",
+    "scientific_verification": "Compare calibrated yield, cutting costs and break-even prices across three modeled recut scenarios.",
+    "thumbnail": "thumbnails/video-b64-diamond-recut-planner.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "verified-current",
+    "file_size": 13359787
+  },
+  {
+    "id": "b64-dealer-workbench",
+    "title": "Dealer Inventory, Memo & Consignment Workbench",
+    "category": "Examination workbench",
+    "feature_ids": [
+      "lab.dealer_workbench"
+    ],
+    "documentation": "FIELD_GUIDE.md#lab-dealer-workbench",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Standard",
+    "status": "Published Standard tutorial",
+    "youtube_id": "QGcJyEQbsmk",
+    "publication": "Public",
+    "duration": 193,
+    "resolution": "1920x1080",
+    "scientific_verification": "Follow a sample incoming memo through partial sale, return, payment, settlement and audit.",
+    "thumbnail": "thumbnails/video-b64-dealer-workbench.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "verified-current",
+    "file_size": 7289120
+  },
+  {
+    "id": "b64-advanced-spectroscopy",
+    "title": "Advanced Spectroscopy Companion (7 Modalities)",
+    "category": "Identification",
+    "feature_ids": [
+      "lab.advanced_spectroscopy"
+    ],
+    "documentation": "FIELD_GUIDE.md#lab-advanced-spectroscopy",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Standard",
+    "status": "Published Standard tutorial",
+    "youtube_id": "u_HfbhIWGEI",
+    "publication": "Public",
+    "duration": 226,
+    "resolution": "1920x1080",
+    "scientific_verification": "Compare synthetic Raman and photoluminescence traces, filter reference bands and import a practice CSV.",
+    "thumbnail": "thumbnails/video-b64-advanced-spectroscopy.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "verified-current",
+    "file_size": 9563787
   }
 ]
