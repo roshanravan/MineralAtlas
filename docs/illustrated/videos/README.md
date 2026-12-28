@@ -77,7 +77,7 @@ Video 42 incorporates the previous Workbench backup and restore companion. It ad
 | 09 | [Identifying an Unknown Ruby](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 10 | [Separating Sapphire, Spinel & Topaz](../REGISTERED_FEATURE_INDEX.md#identify-gemology) | Identification | Private data or artwork needed for full workflow |
 | 11 | [Gem Property Atlas](../REGISTERED_FEATURE_INDEX.md#ref-gem-atlas) | Identification | Private data or artwork needed for full workflow |
-| 12 | [Gemstone Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=bmF28wKm96M) |
+| 12 | [Gemstone Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-weight-estimator) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=oiRjgmMEUA8) |
 | 13 | [Reverse Weight & Dimension Calculator](../REGISTERED_FEATURE_INDEX.md#calc-reverse-weight) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=gRJQkZlB_oM) |
 | 14 | [Cabochon Weight Estimator](../REGISTERED_FEATURE_INDEX.md#calc-cabochon) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=uBOVpBdPrZg) |
 | 15 | [Calibrated Gemstone Sizes & Weights](../REGISTERED_FEATURE_INDEX.md#calc-calibrated) | Gemological calculators | Completed primary tutorial · local owner copy · [Watch](https://www.youtube.com/watch?v=ce4ICfZ8NMc) |

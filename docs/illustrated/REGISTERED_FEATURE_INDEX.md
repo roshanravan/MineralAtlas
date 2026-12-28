@@ -221,7 +221,7 @@ Compare two pearls across all 7 GIA Value Factors side by side without invented 
 ### Gemstone Weight Estimator
 <!-- verified-youtube-inline -->
 
-- [Gemstone Weight Estimator](https://www.youtube.com/watch?v=bmF28wKm96M)
+- [Gemstone Weight Estimator](https://www.youtube.com/watch?v=oiRjgmMEUA8)
 
 <!-- /verified-youtube-inline -->
 

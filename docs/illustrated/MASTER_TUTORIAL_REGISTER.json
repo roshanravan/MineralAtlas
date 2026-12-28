@@ -2087,7 +2087,9 @@
       "change_since_build45": "added",
       "documentation": "REGISTERED_FEATURE_INDEX.md#calc-diamond-price-calculator",
       "current_documentation": "../FEATURE_CATALOG.md",
-      "tutorial_ids": [],
+      "tutorial_ids": [
+        "b64-diamond-price-calculator"
+      ],
       "screenshot_ids": [
         "v150-hero-diamond-price"
       ],
@@ -2898,13 +2900,13 @@
       "feature_ids": [
         "calc.weight_estimator"
       ],
-      "recording_version": "1.0.0-rc4",
-      "recording_build": 45,
-      "youtube_id": "bmF28wKm96M",
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "oiRjgmMEUA8",
       "publication_status": "Public",
-      "compatibility": "MINOR UPDATE",
-      "production_status": "Completed primary tutorial · local owner copy",
-      "pending_update": "per compatibility assessment"
+      "compatibility": "verified-current",
+      "production_status": "Published Standard tutorial",
+      "pending_update": "none"
     },
     {
       "id": "13",
@@ -4177,6 +4179,20 @@
       "compatibility": "CURRENT (provisional source comparison)",
       "production_status": "Completed calculator demonstration · local owner copy",
       "pending_update": "per compatibility assessment"
+    },
+    {
+      "id": "b64-diamond-price-calculator",
+      "title": "Diamond Price Calculator",
+      "feature_ids": [
+        "calc.diamond_price_calculator"
+      ],
+      "publication_status": "Public",
+      "recording_version": "1.8.2",
+      "recording_build": 64,
+      "youtube_id": "BA7krvznsk8",
+      "compatibility": "verified-current",
+      "production_status": "Published Standard tutorial",
+      "pending_update": "none"
     }
   ],
   "screenshots": [

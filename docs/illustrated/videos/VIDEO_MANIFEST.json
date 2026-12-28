@@ -225,24 +225,19 @@
       "calc.weight_estimator"
     ],
     "documentation": "REGISTERED_FEATURE_INDEX.md#calc-weight-estimator",
-    "version": "1.0.0-rc4",
-    "build": 45,
+    "version": "1.8.2",
+    "build": 64,
     "edition": "Standard",
-    "status": "Completed primary tutorial · local owner copy",
-    "youtube_id": "bmF28wKm96M",
+    "status": "Published Standard tutorial",
+    "youtube_id": "oiRjgmMEUA8",
     "publication": "Public",
     "thumbnail": "thumbnails/video-12.webp",
-    "preview": "previews/video-12.gif",
-    "duration": 74.3,
+    "duration": 620,
     "resolution": "1920x1080",
-    "recording_date": "2026-12-10T23:09:11.770168-05:00",
-    "recording_environment": "Pixel 6 Android API 36 disposable emulator",
-    "scientific_verification": "Independently calculated 3.36 ct and 3.528 ct at +5 percent using the oval model. Verified Build 45 displayed 3.36 ct and 3.53 ct, with the correct gram equivalents.",
-    "file_size": 700639,
-    "youtube_playlist": "PLbfLDe3-V5gU",
-    "playlist_title": "MineralAtlas — Gemological Calculators",
+    "scientific_verification": "Select Ruby for automatic SG, compare advanced profiles and verify the 1.61 ct estimate against calibrated sizes.",
+    "file_size": 32963946,
     "tutorial_kind": "comprehensive",
-    "compatibility_status": "historical-unverified"
+    "compatibility_status": "verified-current"
   },
   {
     "id": "13",
@@ -2331,5 +2326,27 @@
     "thumbnail": "thumbnails/video-pl_deposition_time.webp",
     "tutorial_kind": "calculator",
     "compatibility_status": "historical-unverified"
+  },
+  {
+    "id": "b64-diamond-price-calculator",
+    "title": "Diamond Price Calculator",
+    "category": "Diamond science",
+    "feature_ids": [
+      "calc.diamond_price_calculator"
+    ],
+    "documentation": "videos/README.md",
+    "version": "1.8.2",
+    "build": 64,
+    "edition": "Standard",
+    "status": "Published Standard tutorial",
+    "youtube_id": "BA7krvznsk8",
+    "publication": "Public",
+    "duration": 206,
+    "resolution": "1920x1080",
+    "scientific_verification": "Compare a fictional $5,400 quote with a $5,100 counteroffer using the price matrix and memory.",
+    "thumbnail": "thumbnails/video-b64-diamond-price-calculator.webp",
+    "tutorial_kind": "comprehensive",
+    "compatibility_status": "verified-current",
+    "file_size": 7043139
   }
 ]
