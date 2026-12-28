@@ -314,5 +314,23 @@
       "How do I use the Precious Metals calculator?",
       "Explain fracture filling in emerald"
     ]
+  },
+  {
+    "id": "sci-video-tutorials",
+    "category": "Video Tutorials",
+    "title": "MineralAtlas Video Tutorials, App Preview & Build 64 Walkthroughs",
+    "keywords": ["video", "videos", "tutorial", "tutorials", "walkthrough", "demo", "youtube", "watch", "preview", "how it works"],
+    "summary": "MineralAtlas publishes 99 verified public YouTube tutorials, including the 48-second v1.8.2 App Preview and Build 64 walkthroughs for Gemstone Weight Estimator (10:20), Diamond Price Calculator (3:26), Diamond Recut & Yield Planner (4:26), Dealer Workbench (3:13), and Advanced Spectroscopy Companion (3:46).",
+    "details": "Featured v1.8.2 (Build 64) tutorials:\n• Official v1.8.2 App Preview (48s): https://www.youtube.com/watch?v=qoy-iZByBxg\n• Gemstone Weight Estimator (10:20): https://www.youtube.com/watch?v=oiRjgmMEUA8\n• Diamond Price Calculator (3:26): https://www.youtube.com/watch?v=BA7krvznsk8\n• Diamond Recut & Yield Planner (4:26): https://www.youtube.com/watch?v=vvp2RZ2K8Gk\n• Dealer Inventory, Memo & Consignment Workbench (3:13): https://www.youtube.com/watch?v=QGcJyEQbsmk\n• Advanced Spectroscopy Companion — 7 Modalities (3:46): https://www.youtube.com/watch?v=u_HfbhIWGEI\n\nBrowse all 99 public tutorials and 11 playlists in the Video Tutorial Library (../#videos).",
+    "links": [
+      { "label": "Watch 48s App Preview", "href": "https://www.youtube.com/watch?v=qoy-iZByBxg" },
+      { "label": "Watch Weight Estimator (10:20)", "href": "https://www.youtube.com/watch?v=oiRjgmMEUA8" },
+      { "label": "Video Tutorial Library", "href": "../#videos" }
+    ],
+    "followUps": [
+      "Show me a video tutorial for Diamond Recut & Yield Planner",
+      "Is there a video walkthrough for Advanced Spectroscopy?",
+      "How do I use the Gemstone Weight Estimator?"
+    ]
   }
 ]

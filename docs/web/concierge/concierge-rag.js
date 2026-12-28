@@ -435,6 +435,171 @@ function findDistinctGemstones(bundle, normQ) {
  * "my round stone is 6.5mm wide, what carat is it?", "how do I tell if a ruby is synthetic?")
  * route with 100% precision to the right interactive tools + ask for missing inputs.
  */
+const VIDEO_INTENT_RE = /\b(video|videos|youtube|walkthrough|walkthroughs|demo|demos|demonstration|watch|screencast|playlist|playlists|app preview|preview video|video preview)\b/i;
+
+const VIDEO_GENERIC_TOKENS = new Set([
+  'video', 'videos', 'youtube', 'walkthrough', 'walkthroughs', 'demo', 'demos',
+  'demonstration', 'watch', 'screencast', 'playlist', 'playlists', 'tutorial',
+  'tutorials', 'preview', 'guide', 'guides', 'mineralatlas', 'app', 'tool',
+  'tools', 'work', 'works', 'working', 'show', 'see', 'any', 'there', 'where',
+  'please', 'help', 'using', 'learn', 'overview', 'tour', 'quick',
+  'you', 'your', 'some', 'good', 'best', 'new', 'latest', 'full', 'short', 'long',
+]);
+
+function tryVideoTutorialIntent(bundle, normQ, pageCtx = {}) {
+  if (!VIDEO_INTENT_RE.test(normQ)) return null;
+  const videos = Array.isArray(bundle?.videos) ? bundle.videos : [];
+  if (!videos.length) return null;
+
+  const route = String(pageCtx.route || 'home').replace(/^#/, '');
+  const activeTool = route && route !== 'home' ? bundle?.toolsMap?.[route] : null;
+  const topicTokens = tokenize(normQ).filter(t => t.length >= 3 && !VIDEO_GENERIC_TOKENS.has(t));
+  const currentVideos = videos.filter(v => v.build === 64 || v.compatibilityStatus === 'verified-current');
+  const previewVideo = videos.find(v => v.id === '01') || currentVideos[0] || videos[0];
+  const weightVideo = videos.find(v => v.id === '12') || currentVideos[1] || videos[1];
+
+  const featuredLines = (currentVideos.length ? currentVideos : videos.slice(0, 6))
+    .slice(0, 6)
+    .map(v => `• ${v.title}${v.durationDisplay ? ` (${v.durationDisplay})` : ''} — ${v.url}`)
+    .join('\n');
+
+  // 1. Topic-specific video query (e.g., "video tutorial for diamond recut", "advanced spectroscopy demo")
+  if (topicTokens.length) {
+    const scored = [];
+    for (const v of videos) {
+      const titleN = normalize(v.title);
+      const catN = normalize(`${v.category} ${v.playlistTitle || ''}`);
+      const featN = normalize(`${(v.featureIds || []).join(' ')} ${v.webToolId || ''}`);
+      const sumN = normalize(v.summary || '');
+      let score = 0;
+      let hits = 0;
+      for (const tok of topicTokens) {
+        if (titleN.includes(tok)) { score += 16; hits++; }
+        else if (featN.includes(tok)) { score += 10; hits++; }
+        else if (catN.includes(tok)) { score += 7; hits++; }
+        else if (sumN.includes(tok)) { score += 4; hits++; }
+      }
+      if (hits > 0) {
+        if (v.build === 64 || v.compatibilityStatus === 'verified-current') score += 10;
+        if (v.tutorialKind !== 'calculator') score += 5;
+        scored.push({ v, score, hits });
+      }
+    }
+    scored.sort((a, b) => b.score - a.score || b.hits - a.hits);
+    if (scored.length && scored[0].score >= 16) {
+      const top = scored[0].v;
+      const second = scored.length > 1 && scored[1].score >= 18 ? scored[1].v : null;
+      const durTag = top.durationDisplay ? ` (${top.durationDisplay})` : '';
+      const shortLabel = top.title.length > 34 ? `${top.title.slice(0, 33).trim()}…` : top.title;
+      const links = [{ label: `Watch Video · ${shortLabel}`, href: top.url }];
+      if (second) {
+        const sLabel = second.title.length > 32 ? `${second.title.slice(0, 31).trim()}…` : second.title;
+        links.push({ label: `Watch · ${sLabel}`, href: second.url });
+      }
+      links.push({ label: 'Video Tutorial Library', href: '../#videos' });
+
+      const recTools = [];
+      if (top.webToolId) {
+        const rec = makeToolRec(bundle, top.webToolId, `Try ${top.title} directly in MineralAtlas Web`);
+        if (rec) recTools.push(rec);
+      }
+      if (second?.webToolId && second.webToolId !== top.webToolId) {
+        const rec2 = makeToolRec(bundle, second.webToolId);
+        if (rec2) recTools.push(rec2);
+      }
+
+      return finalizeResponse({
+        reply: `Yes — watch "${top.title}"${durTag} (${top.category}) on YouTube.${top.summary ? ` ${top.summary}` : ''}${second ? ` Related video: "${second.title}"${second.durationDisplay ? ` (${second.durationDisplay})` : ''}.` : ''}`,
+        details: `Direct link: ${top.url}${second ? `\nRelated link: ${second.url}` : ''}\nBrowse all ${videos.length} public tutorials in the main site Video Library (../#videos).`,
+        mode: 'offline_tool_match',
+        confidence: 'HIGH',
+        sourceLabel: 'MineralAtlas Video Tutorial Library',
+        recommendedTools: recTools,
+        links,
+        groundedChunks: [top, ...(second ? [second] : [])].map(x => ({
+          id: `video-${x.id}`,
+          title: x.title,
+          category: 'Video Tutorials',
+          sourceLabel: 'MineralAtlas Video Tutorial Library',
+          summary: `${x.title}${x.durationDisplay ? ` (${x.durationDisplay})` : ''} — ${x.url}`,
+          excerpt: `${x.summary || x.category} | URL: ${x.url} | Library: https://roshanravan.omg.lol/MineralAtlas/#videos`,
+        })),
+        followUpQuestions: [
+          'Do you have a general demo video of MineralAtlas?',
+          top.webToolId ? `How do I use ${bundle.toolsMap?.[top.webToolId]?.shortName || top.title}?` : 'Which identification tool should I use?',
+        ],
+      });
+    }
+  }
+
+  // 2. Active tool video walkthrough (e.g., user is on #weight-estimator and asks "show me a demo of how this works")
+  if (activeTool?.videoUrl) {
+    const durTag = activeTool.videoDuration ? ` (${activeTool.videoDuration})` : '';
+    const vTitle = activeTool.videoTitle || activeTool.name;
+    const links = [{ label: `Watch Video${durTag}`, href: activeTool.videoUrl }];
+    if (previewVideo && previewVideo.url !== activeTool.videoUrl) {
+      links.push({ label: 'Watch 48s App Preview', href: previewVideo.url });
+    }
+    links.push({ label: 'Video Tutorial Library', href: '../#videos' });
+    return finalizeResponse({
+      reply: `Yes — for ${activeTool.name}, watch the walkthrough video "${vTitle}"${durTag} on YouTube, or browse all ${videos.length} public MineralAtlas video tutorials.`,
+      details: `Active tool video: ${activeTool.videoUrl}\nFull Video Library: https://roshanravan.omg.lol/MineralAtlas/#videos\n\nFeatured v1.8.2 (Build 64) videos:\n${featuredLines}`,
+      mode: 'offline_tool_match',
+      confidence: 'HIGH',
+      sourceLabel: `MineralAtlas Video Tutorial (${activeTool.shortName})`,
+      recommendedTools: [makeToolRec(bundle, route, `Currently open: ${activeTool.shortName}`)].filter(Boolean),
+      links,
+      groundedChunks: [{
+        id: `video-active-${route}`,
+        title: vTitle,
+        category: 'Video Tutorials',
+        sourceLabel: 'MineralAtlas Video Tutorial Library',
+        summary: `${vTitle}${durTag} — ${activeTool.videoUrl}`,
+        excerpt: `Active tool #${route} video tutorial: ${activeTool.videoUrl} | Full library: https://roshanravan.omg.lol/MineralAtlas/#videos`,
+      }],
+      followUpQuestions: [
+        'How do I use this tool?',
+        'Explain this formula',
+      ],
+    });
+  }
+
+  // 3. General video tutorial / demo overview
+  const links = [];
+  if (previewVideo) links.push({ label: 'Watch Video · 48s App Preview', href: previewVideo.url });
+  if (weightVideo && weightVideo.id !== previewVideo?.id) {
+    links.push({ label: `Watch · Weight Estimator (${weightVideo.durationDisplay || '10:20'})`, href: weightVideo.url });
+  }
+  links.push({ label: 'Video Tutorial Library', href: '../#videos' });
+
+  return finalizeResponse({
+    reply: `Yes — MineralAtlas has ${videos.length} publicly available YouTube video tutorials, including the 48-second v1.8.2 App Preview and ${currentVideos.length} Build 64 walkthroughs (Gemstone Weight Estimator, Diamond Price Calculator, Diamond Recut & Yield Planner, Dealer Workbench, and Advanced Spectroscopy Companion).`,
+    details: `Featured v1.8.2 (Build 64) videos:\n${featuredLines}\n\nOpen the Video Tutorial Library (../#videos) to browse all ${videos.length} public videos across 11 playlists.`,
+    mode: 'offline_tool_match',
+    confidence: 'HIGH',
+    sourceLabel: 'MineralAtlas Video Tutorial Library',
+    recommendedTools: [
+      makeToolRec(bundle, 'weight-estimator', 'Try Gemstone Weight Estimator (10:20 Build 64 video available)'),
+      makeToolRec(bundle, 'advanced-spectroscopy', 'Try Advanced Spectroscopy (3:46 Build 64 video available)'),
+      makeToolRec(bundle, 'diamond-recut-planner', 'Try Diamond Recut & Yield Planner (4:26 Build 64 video available)'),
+    ].filter(Boolean),
+    links,
+    groundedChunks: (currentVideos.length ? currentVideos : videos.slice(0, 4)).slice(0, 4).map(x => ({
+      id: `video-${x.id}`,
+      title: x.title,
+      category: 'Video Tutorials',
+      sourceLabel: 'MineralAtlas Video Tutorial Library',
+      summary: `${x.title}${x.durationDisplay ? ` (${x.durationDisplay})` : ''} — ${x.url}`,
+      excerpt: `${x.summary || x.category} | URL: ${x.url} | Library: https://roshanravan.omg.lol/MineralAtlas/#videos`,
+    })),
+    followUpQuestions: [
+      'Show me the Gemstone Weight Estimator video tutorial',
+      'Is there a video walkthrough for Advanced Spectroscopy?',
+      'Show me the Diamond Recut & Yield Planner demo video',
+    ],
+  });
+}
+
 function trySpecialistTaskIntent(bundle, normQ, rawQ) {
   // A. Weight / Carat estimation & Reverse Dimension Solver
   const asksCaratFromDim =
@@ -846,6 +1011,10 @@ function tryActiveToolContext(bundle, normQ, pageCtx) {
   if (faqId) {
     const faq = (bundle.entries || []).find(e => e.id === faqId);
     if (faq) {
+      const ctxLinks = [...(faq.links || [])];
+      if (tool.videoUrl) {
+        ctxLinks.unshift({ label: `Watch Video${tool.videoDuration ? ` (${tool.videoDuration})` : ''}`, href: tool.videoUrl });
+      }
       return finalizeResponse({
         reply: `[Active Tool: ${tool.name}] ${faq.summary}`,
         details: faq.details || '',
@@ -853,7 +1022,7 @@ function tryActiveToolContext(bundle, normQ, pageCtx) {
         confidence: 'HIGH',
         sourceLabel: `MineralAtlas Web Active Tool Context (#${route})`,
         recommendedTools: [makeToolRec(bundle, route, `Currently open: ${tool.shortName}`)].filter(Boolean),
-        links: faq.links || [],
+        links: ctxLinks,
         followUpQuestions: faq.followUps || ['Which identification tool should I use?'],
       });
     }
@@ -864,6 +1033,12 @@ function tryActiveToolContext(bundle, normQ, pageCtx) {
     .filter(e => e.kind === 'formula' && toolTokens.some(t => normalize(e.title).includes(t)))
     .slice(0, 3);
   const formulaNotes = matchingFormulas.map(f => `• ${f.summary}`).join('\n');
+  const genericLinks = [];
+  if (tool.videoUrl) {
+    genericLinks.push({ label: `Watch Video${tool.videoDuration ? ` (${tool.videoDuration})` : ''}`, href: tool.videoUrl });
+  }
+  genericLinks.push({ label: 'Video Tutorial Library', href: '../#videos' });
+  genericLinks.push({ label: 'Tool Hub', href: '#home' });
   return finalizeResponse({
     reply: `You are viewing ${tool.name} (#${route}, ${tool.category}): ${tool.summary}`,
     details: (tool.androidOnly
@@ -875,7 +1050,7 @@ function tryActiveToolContext(bundle, normQ, pageCtx) {
     confidence: 'HIGH',
     sourceLabel: `MineralAtlas Web Active Tool Context (#${route})`,
     recommendedTools: [makeToolRec(bundle, route, tool.summary)].filter(Boolean),
-    links: [{ label: 'Tool Hub', href: '#home' }],
+    links: genericLinks,
     followUpQuestions: ['Which identification tool should I use?', 'How do I compare two gemstones?'],
   });
 }
@@ -965,6 +1140,10 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
   // 1. Prompt-injection & refusal guardrails
   const blocked = checkGuards(bundle, normQ);
   if (blocked) return blocked;
+
+  // 1b. Direct video tutorial / walkthrough / demo intent (surfaces direct YouTube links + ../#videos)
+  const videoAns = tryVideoTutorialIntent(bundle, normQ, pageCtx);
+  if (videoAns) return videoAns;
 
   // 2. Active workstation tool context ("How do I use this calculator?", "Explain this formula")
   const ctxAns = tryActiveToolContext(bundle, normQ, pageCtx);
@@ -1060,6 +1239,7 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
       else if (e.kind === 'faq' && exactHits >= 1 && baseTokens.length <= 2) score += 50;
     }
 
+    if (e.kind === 'video') score = Math.round(score * 0.35);
     if (e.kind === 'doc_section' && /\b(tutorial|step|steps|workflow|example|how to|guide|troubleshoot|walkthrough|procedure|protocol)\b/.test(normQ) && tokenHits >= 2) score += 32;
     if (e.kind === 'treatment' && /\b(cvd|hpht|lab-grown|synthetic|simulant|heat|fracture|fill)\b/.test(normQ) && tokenHits >= 1) score += 40;
     if (e.kind === 'trade_color' && tokenHits >= 2) score += 32;

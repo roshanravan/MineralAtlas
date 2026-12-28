@@ -1,22 +1,23 @@
 {
+  "currentBuildVideoCount": 6,
   "docFilesIndexed": 28,
   "docSectionCount": 95,
-  "entryCount": 694,
+  "entryCount": 734,
   "gemstoneCount": 91,
-  "indexBytes": 898388,
-  "indexSha256": "ef6fe917b03a884f40d0aa401433968f30190c7449d5f0919238ada0b5628f1b",
+  "indexBytes": 971030,
+  "indexSha256": "77fa38958829fb5c1f2790dd5bbd940d314412c469b82bdcabd49028fc388995",
   "projectId": "mineralatlas-web",
   "schemaVersion": "2.0",
   "siteVersion": "1.8.2",
   "sourceInventory": [
     {
-      "bytes": 6585,
-      "sha256": "86380a88e5d35cdade1506fefee36cb45a12dd68ba3bf54edc17931c6edff504",
+      "bytes": 6716,
+      "sha256": "219625092249de9bfeb34f1a5a78e361001e38d1dbb3a61fe368cabeac61db27",
       "source": "docs/web/concierge/assistant-config.json"
     },
     {
-      "bytes": 29137,
-      "sha256": "30095ee93e29610b300ce7f4bea3cd44cd2925f8095369978219a7508e44b18e",
+      "bytes": 31294,
+      "sha256": "083e0014f733f34c8ef940bd45a05bd31164887a256e34f637c25fa17c8195ef",
       "source": "docs/web/concierge/curated-faq.json"
     },
     {
@@ -55,14 +56,9 @@
       "source": "app/src/main/assets/knowledge/origins_phenomena.json"
     },
     {
-      "bytes": 243396,
-      "sha256": "a72f87eaf0dff65a82f730374fa7d6689c163c7fa85538d1986bb833b226e29d",
+      "bytes": 233856,
+      "sha256": "75b4e4a84b7c03cb318efb808b35bcb0f5e881d59c914b675aab091f541dc66c",
       "source": "docs/illustrated/MASTER_TUTORIAL_REGISTER.json"
-    },
-    {
-      "bytes": 56312,
-      "sha256": "62cfaf598e1b85f63c3c6113d39bf318c0cbb9f585d31bbcfbaf90f9ee7ded96",
-      "source": "docs/illustrated/FIELD_GUIDE.md"
     },
     {
       "bytes": 144401,
@@ -70,8 +66,8 @@
       "source": "docs/illustrated/OPERATING_INSTRUCTIONS.md"
     },
     {
-      "bytes": 73679,
-      "sha256": "c0f306360308865f2125b4eaa3746967ad9807d8635d722681a8e3c85cf2304f",
+      "bytes": 79766,
+      "sha256": "c3cec0a6f384aa817860253131e8cba6f91c9a256429516f36b3cbc2d8284910",
       "source": "docs/illustrated/JEWELRY_CALCULATORS.md"
     },
     {
@@ -80,13 +76,13 @@
       "source": "docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md"
     },
     {
-      "bytes": 58702,
-      "sha256": "f2a738b5572cb484a04fa4a5e20d24e84ff1a73e7bd9459bd6215e6d7f4911c3",
+      "bytes": 61066,
+      "sha256": "b529886e5bf6bdd93f5f1276f4c5fff3af7d1ad75e0588252f2a3e79de5dfb67",
       "source": "docs/illustrated/REGISTERED_FEATURE_INDEX.md"
     },
     {
-      "bytes": 110609,
-      "sha256": "9ee25f25e3af58e8aa847ea6687225fd072ea4b4a1d3b8930ee890433350cbc7",
+      "bytes": 96044,
+      "sha256": "8a0934e1cb2bd7424b6a8dcea20f1fb263551923a8062a341c091ea14f98054e",
       "source": "docs/illustrated/videos/VIDEO_MANIFEST.json"
     },
     {
@@ -95,8 +91,8 @@
       "source": "PRIVACY.md"
     },
     {
-      "bytes": 6834,
-      "sha256": "df5f78abe2799cc54c4fa86550ed2545255c50f7b4a103be69cd7e47e6daed0e",
+      "bytes": 6901,
+      "sha256": "2ceabe4b83734a1fe244234f0fd9eb2889dc776dc5bbfe4158f88f6d9964dd0e",
       "source": "docs/CROSS_TOOL_WORKFLOWS.md"
     },
     {
@@ -175,13 +171,13 @@
       "source": "docs/tutorials/11_multi_lab_report_comparator.md"
     },
     {
-      "bytes": 6053,
-      "sha256": "54ea8c9cf175d55bebd0361e3d41549fd1999913dbaf3c9e74e55bb56408b58b",
+      "bytes": 6118,
+      "sha256": "bdf0eefbdc9193c41a23aad860b0c9065ba3cdee29377dba29819183ace92697",
       "source": "docs/tutorials/12_workspace_roles_and_clipboard.md"
     },
     {
-      "bytes": 4028,
-      "sha256": "e4e8a336c39f1a1d20fa288baaf1babac9457e6f461c282b5ffdefd00ef03ead",
+      "bytes": 4066,
+      "sha256": "655813d609b794ef7cb3aa4160280969bc40d1c2e1af4a6069d04857bd8733f3",
       "source": "docs/tutorials/README.md"
     },
     {
@@ -195,5 +191,6 @@
     "errorCount": 0,
     "passed": true,
     "privateSourcesIncluded": false
-  }
+  },
+  "videoCount": 99
 }

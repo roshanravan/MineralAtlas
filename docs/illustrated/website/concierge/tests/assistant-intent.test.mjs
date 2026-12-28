@@ -342,3 +342,40 @@ test('Main site Hybrid Adapter + Shared Worker POST /api/chat (projectId: minera
   assert.equal(fbRes.badge, 'OFFLINE TOOL MATCH');
   assert.equal(sanitizeHostedResponse({ reply: '<b>Clean</b>', recommendedTools: [{ id: 'weight-estimator', route: './web/#weight-estimator' }] }, [], [], bundle.toolCatalog)?.badge, 'AI GUIDED');
 });
+
+test('Main site video tutorial sync: "do you have a video tutorial?" surfaces Watch Video + #videos links', () => {
+  assert.ok(Array.isArray(bundle.videos) && bundle.videos.length >= 99, `Expected >= 99 synced public videos, got ${bundle.videos?.length}`);
+  const res = answerLocally(bundle, 'do you have a video tutorial?', { sectionId: 'home' }, {});
+  assert.equal(res.mode, 'offline_tool_match');
+  assert.equal(res.badge, 'OFFLINE TOOL MATCH');
+  const hrefs = (res.links || []).map(l => l.href);
+  const recRoutes = (res.recommendedTools || []).map(t => t.route);
+  assert.ok(hrefs.some(h => h.includes('youtube.com/watch?v=qoy-iZByBxg')), `Expected 48s preview YouTube URL in ${JSON.stringify(hrefs)}`);
+  assert.ok(hrefs.some(h => h.includes('youtube.com/watch?v=oiRjgmMEUA8')), `Expected updated Weight Estimator YouTube URL in ${JSON.stringify(hrefs)}`);
+  assert.ok(hrefs.includes('#videos') || recRoutes.includes('#videos'), `Expected #videos section link in links/tools`);
+});
+
+test('Main site video tutorial sync: "show me a demo of how this works" surfaces Build 64 demos & clickable links', () => {
+  const res = answerLocally(bundle, 'show me a demo of how this works', { sectionId: 'home' }, {});
+  assert.equal(res.mode, 'offline_tool_match');
+  const text = `${res.reply} ${res.details || ''}`;
+  assert.match(text, /App Preview/i);
+  assert.match(text, /Weight Estimator/i);
+  assert.match(text, /Advanced Spectroscopy/i);
+  assert.ok((res.links || []).some(l => l.href.startsWith('https://www.youtube.com/watch?v=') && /watch/i.test(l.label)));
+});
+
+test('Main site video tutorial sync: topic-specific Build 64 video queries return exact YouTube links', () => {
+  const cases = [
+    ['show me the video walkthrough for advanced spectroscopy', 'u_HfbhIWGEI'],
+    ['is there a video tutorial for diamond recut and yield planner?', 'vvp2RZ2K8Gk'],
+    ['watch a demo of the dealer workbench', 'QGcJyEQbsmk'],
+    ['do you have a diamond price calculator video?', 'BA7krvznsk8'],
+  ];
+  for (const [q, ytId] of cases) {
+    const res = answerLocally(bundle, q, { sectionId: 'home' }, {});
+    assert.equal(res.mode, 'offline_tool_match', `Expected offline_tool_match for "${q}"`);
+    const hrefs = (res.links || []).map(l => l.href);
+    assert.ok(hrefs.some(h => h.includes(`youtube.com/watch?v=${ytId}`)), `Expected YouTube ID ${ytId} for "${q}", got ${JSON.stringify(hrefs)}`);
+  }
+});

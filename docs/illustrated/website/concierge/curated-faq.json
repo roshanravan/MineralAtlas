@@ -123,20 +123,20 @@
       "id": "site.tutorials.videos_docs",
       "category": "Tutorials & Documentation",
       "title": "Video Tutorials, Screenshot Gallery & Documentation",
-      "summary": "The website includes the official 48-second v1.8.2 App Preview, 94+ tutorial videos organized across 11 YouTube playlists, a searchable 250+ screenshot gallery, 12-track written tutorials, and scientific formula references.",
-      "details": "Every card in the Feature Explorer also includes a practical bench exercise ('Try a practical example') linked directly to verified documentation and tutorials.",
-      "keywords": ["tutorials", "videos", "youtube", "playlists", "documentation", "manual", "screenshots", "gallery", "user guide", "examples", "preview"],
-      "synonyms": ["how to use mineralatlas", "learning resources", "demo video", "guides"],
+      "summary": "MineralAtlas includes 99 publicly available YouTube videos: the 48-second v1.8.2 App Preview, updated Build 64 walkthroughs (Gemstone Weight Estimator 10:20, Diamond Price Calculator 3:26, Diamond Recut & Yield Planner 4:26, Dealer Workbench 3:13, and Advanced Spectroscopy 3:46), plus 93 feature & calculator tutorials across 11 playlists.",
+      "details": "Browse every public tutorial in the Video Tutorial Library (#videos), or open 'Try a practical example' on any Feature Explorer card for bench exercises paired with verified video links and written guides.",
+      "keywords": ["tutorials", "videos", "youtube", "playlists", "documentation", "manual", "screenshots", "gallery", "user guide", "examples", "preview", "demo", "walkthrough"],
+      "synonyms": ["how to use mineralatlas", "learning resources", "demo video", "guides", "video tutorial"],
       "relatedQuestions": [
-        "What is MineralAtlas?",
+        "Show me a demo of how MineralAtlas works",
         "Which calculators are included?",
         "What is new in v1.8.2?"
       ],
       "sourceLabel": "Video Library & Documentation",
       "links": [
-        { "label": "Video Tutorial Library", "href": "#videos" },
-        { "label": "Screenshot Gallery", "href": "#gallery" },
-        { "label": "Documentation Links", "href": "#docs" }
+        { "label": "Watch 48s App Preview", "href": "https://www.youtube.com/watch?v=qoy-iZByBxg", "external": true },
+        { "label": "Watch Weight Estimator (10:20)", "href": "https://www.youtube.com/watch?v=oiRjgmMEUA8", "external": true },
+        { "label": "Video Tutorial Library", "href": "#videos" }
       ]
     },
     {

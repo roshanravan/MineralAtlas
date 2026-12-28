@@ -314,6 +314,148 @@ export function getSectionSuggestions(bundle, sectionId = 'home') {
   ];
 }
 
+const VIDEO_INTENT_RE = /\b(video|videos|youtube|walkthrough|walkthroughs|demo|demos|demonstration|watch|screencast|playlist|playlists|app preview|preview video|video preview)\b/i;
+
+const VIDEO_GENERIC_TOKENS = new Set([
+  'video', 'videos', 'youtube', 'walkthrough', 'walkthroughs', 'demo', 'demos',
+  'demonstration', 'watch', 'screencast', 'playlist', 'playlists', 'tutorial',
+  'tutorials', 'preview', 'guide', 'guides', 'mineralatlas', 'app', 'tool',
+  'tools', 'work', 'works', 'working', 'show', 'see', 'any', 'there', 'where',
+  'please', 'help', 'using', 'learn', 'overview', 'tour', 'quick',
+  'you', 'your', 'some', 'good', 'best', 'new', 'latest', 'full', 'short', 'long',
+]);
+
+function tryVideoTutorialIntent(bundle, rNorm, memory) {
+  if (!VIDEO_INTENT_RE.test(rNorm)) return null;
+  const videos = Array.isArray(bundle?.videos) ? bundle.videos : [];
+  if (!videos.length) return null;
+
+  const topicTokens = tokenize(rNorm).filter(t => t.length >= 3 && !VIDEO_GENERIC_TOKENS.has(t));
+  const currentVideos = videos.filter(v => v.build === 64 || v.compatibilityStatus === 'verified-current');
+  const previewVideo = videos.find(v => v.id === '01') || currentVideos[0] || videos[0];
+  const weightVideo = videos.find(v => v.id === '12') || currentVideos[1] || videos[1];
+
+  const featuredLines = (currentVideos.length ? currentVideos : videos.slice(0, 6))
+    .slice(0, 6)
+    .map(v => `• ${v.title}${v.durationDisplay ? ` (${v.durationDisplay})` : ''} — ${v.url}`)
+    .join('\n');
+
+  if (topicTokens.length) {
+    const scored = [];
+    for (const v of videos) {
+      const titleN = norm(v.title);
+      const catN = norm(`${v.category} ${v.playlistTitle || ''}`);
+      const featN = norm((v.featureIds || []).join(' '));
+      const sumN = norm(v.summary || '');
+      let score = 0;
+      let hits = 0;
+      for (const tok of topicTokens) {
+        if (titleN.includes(tok)) { score += 16; hits++; }
+        else if (featN.includes(tok)) { score += 10; hits++; }
+        else if (catN.includes(tok)) { score += 7; hits++; }
+        else if (sumN.includes(tok)) { score += 4; hits++; }
+      }
+      if (hits > 0) {
+        if (v.build === 64 || v.compatibilityStatus === 'verified-current') score += 10;
+        if (v.tutorialKind !== 'calculator') score += 5;
+        scored.push({ v, score, hits });
+      }
+    }
+    scored.sort((a, b) => b.score - a.score || b.hits - a.hits);
+    if (scored.length && scored[0].score >= 16) {
+      const top = scored[0].v;
+      const second = scored.length > 1 && scored[1].score >= 18 ? scored[1].v : null;
+      const durTag = top.durationDisplay ? ` (${top.durationDisplay})` : '';
+      const shortLabel = top.title.length > 34 ? `${top.title.slice(0, 33).trim()}…` : top.title;
+      const links = [{ label: `Watch Video · ${shortLabel}`, href: top.url }];
+      if (second) {
+        const sLabel = second.title.length > 32 ? `${second.title.slice(0, 31).trim()}…` : second.title;
+        links.push({ label: `Watch · ${sLabel}`, href: second.url });
+      }
+      links.push({ label: 'Video Tutorial Library', href: '#videos' });
+
+      const recTools = [makeToolRec(bundle, 'videos-section', `Browse all ${videos.length} public video tutorials on this page`)].filter(Boolean);
+      const featToTool = {
+        'calc.weight_estimator': 'weight-estimator',
+        'calc.cabochon': 'cabochon-weight',
+        'calc.reverse_weight': 'reverse-weight',
+        'calc.specific_gravity': 'specific-gravity',
+        'lab.precious_metals': 'precious-metals',
+        'lab.advanced_spectroscopy': 'advanced-spectroscopy',
+        'lab.opal_lab': 'opal-lab',
+        'lab.trade_disclosure': 'trade-disclosure',
+        'ref.color_lab': 'colorlab',
+        'calc.ring_size': 'ring-size-converter',
+      };
+      for (const fid of top.featureIds || []) {
+        const mapped = featToTool[fid];
+        if (mapped) {
+          const rec = makeToolRec(bundle, mapped);
+          if (rec) recTools.push(rec);
+        }
+      }
+
+      return finalizeResponse({
+        reply: `Yes — watch "${top.title}"${durTag} (${top.category}) on YouTube.${top.summary ? ` ${top.summary}` : ''}${second ? ` Related video: "${second.title}"${second.durationDisplay ? ` (${second.durationDisplay})` : ''}.` : ''}`,
+        details: `Direct link: ${top.url}${second ? `\nRelated link: ${second.url}` : ''}\nBrowse all ${videos.length} public tutorials in the Video Tutorial Library (#videos).`,
+        mode: 'offline_tool_match',
+        confidence: 'HIGH',
+        sourceLabel: 'MineralAtlas Video Tutorial Library',
+        recommendedTools: recTools,
+        links,
+        groundedChunks: [top, ...(second ? [second] : [])].map(x => ({
+          id: `video.${x.id}`,
+          title: x.title,
+          category: 'Video Tutorials',
+          sourceLabel: 'MineralAtlas Video Tutorial Library',
+          summary: `${x.title}${x.durationDisplay ? ` (${x.durationDisplay})` : ''} — ${x.url}`,
+          excerpt: `${x.summary || x.category} | URL: ${x.url} | Section: #videos`,
+        })),
+        followUpQuestions: [
+          'Show me a demo of how MineralAtlas works',
+          'Which scientific calculators and laboratories are included?',
+          'How do I install MineralAtlas?',
+        ],
+        updatedMemory: { ...memory, lastTopic: top.title, turnCount: (memory.turnCount || 0) + 1 },
+      });
+    }
+  }
+
+  const links = [];
+  if (previewVideo) links.push({ label: `Watch Video · 48s App Preview`, href: previewVideo.url });
+  if (weightVideo && weightVideo.id !== previewVideo?.id) {
+    links.push({ label: `Watch · Weight Estimator (${weightVideo.durationDisplay || '10:20'})`, href: weightVideo.url });
+  }
+  links.push({ label: 'Video Tutorial Library', href: '#videos' });
+
+  return finalizeResponse({
+    reply: `Yes — MineralAtlas has ${videos.length} publicly available YouTube video tutorials, including the official 48-second v1.8.2 App Preview and ${currentVideos.length} Build 64 walkthroughs (Gemstone Weight Estimator, Diamond Price Calculator, Diamond Recut & Yield Planner, Dealer Workbench, and Advanced Spectroscopy Companion).`,
+    details: `Featured v1.8.2 (Build 64) videos:\n${featuredLines}\n\nOpen the Video Tutorial Library (#videos) to filter all ${videos.length} public videos by category, workspace, or YouTube playlist.`,
+    mode: 'offline_tool_match',
+    confidence: 'HIGH',
+    sourceLabel: 'MineralAtlas Video Tutorial Library',
+    recommendedTools: [
+      makeToolRec(bundle, 'videos-section', `Watch ${videos.length} verified YouTube tutorials & walkthroughs`),
+      makeToolRec(bundle, 'web-app-section', 'Try 92 tools live in the browser while following along'),
+    ].filter(Boolean),
+    links,
+    groundedChunks: (currentVideos.length ? currentVideos : videos.slice(0, 4)).slice(0, 4).map(x => ({
+      id: `video.${x.id}`,
+      title: x.title,
+      category: 'Video Tutorials',
+      sourceLabel: 'MineralAtlas Video Tutorial Library',
+      summary: `${x.title}${x.durationDisplay ? ` (${x.durationDisplay})` : ''} — ${x.url}`,
+      excerpt: `${x.summary || x.category} | URL: ${x.url} | Section: #videos`,
+    })),
+    followUpQuestions: [
+      'Show me the Gemstone Weight Estimator video tutorial',
+      'Is there a video walkthrough for Advanced Spectroscopy?',
+      'Show me the Diamond Recut & Yield Planner demo video',
+    ],
+    updatedMemory: { ...memory, lastTopic: 'Video Tutorials', turnCount: (memory.turnCount || 0) + 1 },
+  });
+}
+
 function trySpecialistTaskIntent(bundle, rNorm, memory) {
   const asksCaratFromDim =
     /\b(weight of|calculate weight|estimate weight|estimate carat|how many carats|what carat|carat weight|mm to carat|diamond weight|gem weight|stone weight)\b/.test(rNorm) ||
@@ -517,8 +659,10 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
   }
   const rNorm = norm(resolvedQ);
 
-  // 4. Intent-First Specialist Task Router (diamond/gem weight, synthetic ruby, SG definition+tool, precious metals, ring size)
+  // 4. Intent-First Specialist Task Router (video tutorials, diamond/gem weight, synthetic ruby, SG definition+tool, precious metals, ring size)
   const intent = classifyIntent(rNorm);
+  const videoAns = tryVideoTutorialIntent(bundle, rNorm, memory);
+  if (videoAns) return videoAns;
   const specialist = trySpecialistTaskIntent(bundle, rNorm, memory);
   if (specialist) return specialist;
 
@@ -708,6 +852,8 @@ export function answerLocally(bundle, rawQuestion, pageCtx = {}, memory = {}) {
         if (/\b(roadmap|planned|future|backup|restore|sqlite|migration|tutorial|workflow|example|troubleshoot)\b/.test(rNorm)) score += 20;
         if (/\b(roadmap|planned)\b/.test(rNorm) && e.id.includes('roadmap')) score += 45;
       }
+    } else if (e.id.startsWith('video.')) {
+      score = Math.round(score * 0.35);
     } else if (!e.id.startsWith('feature.') && !e.id.startsWith('calc.') && !e.id.startsWith('gem.')) {
       score += 18;
     }

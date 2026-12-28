@@ -219,37 +219,124 @@ def extract_calculator_manual(repo: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
-def extract_master_tutorials(repo: Path) -> dict[str, Any]:
-    mtr_path = repo / "docs/illustrated/MASTER_TUTORIAL_REGISTER.json"
-    if not mtr_path.exists():
-        return {"by_feature": {}, "by_mode": {}, "public_videos": [], "related_by_feature": {}}
-    mtr = json.loads(mtr_path.read_text(encoding="utf-8"))
-    by_feature: dict[str, list[dict[str, str]]] = {}
-    by_mode: dict[str, dict[str, str]] = {}
-    public_videos: list[dict[str, Any]] = []
-    for t in mtr.get("tutorials", []):
-        if t.get("publication_status") != "Public":
+def format_duration(seconds: Any) -> str:
+    if not isinstance(seconds, (int, float)) or seconds <= 0:
+        return ""
+    total = int(round(float(seconds)))
+    if total < 60:
+        return f"{total}s"
+    mins, secs = divmod(total, 60)
+    return f"{mins}:{secs:02d}"
+
+
+def extract_public_videos(repo: Path, section_anchor: str = "#videos") -> list[dict[str, Any]]:
+    """Extract every verified public YouTube video from docs/illustrated/videos/VIDEO_MANIFEST.json."""
+    vm_path = repo / "docs/illustrated/videos/VIDEO_MANIFEST.json"
+    if not vm_path.exists():
+        return []
+    raw_videos = json.loads(vm_path.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for v in raw_videos:
+        if v.get("publication") != "Public":
             continue
-        yt = str(t.get("youtube_id") or "").strip()
+        yt = str(v.get("youtube_id") or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", yt):
             continue
-        rec = {
-            "id": str(t.get("id", "")),
-            "title": str(t.get("title", "")).strip(),
-            "youtube_id": yt,
+        vid = str(v.get("id") or "").strip()
+        if not vid or vid in seen_ids:
+            continue
+        seen_ids.add(vid)
+        dur = v.get("duration")
+        dur_sec = round(float(dur), 1) if isinstance(dur, (int, float)) and dur > 0 else None
+        status_str = str(v.get("status") or "")
+        kind = str(v.get("tutorial_kind") or ("calculator" if status_str.startswith("Completed calculator demonstration") else "comprehensive")).strip()
+        build_num = v.get("build") if isinstance(v.get("build"), int) else None
+        compat = str(v.get("compatibility_status") or ("verified-current" if build_num == 64 else "")).strip()
+        out.append({
+            "id": vid,
+            "title": clean_md(str(v.get("title") or "")),
+            "category": clean_md(str(v.get("category") or "Tutorials")),
+            "durationSec": dur_sec,
+            "durationDisplay": format_duration(dur_sec),
+            "youtubeId": yt,
             "url": f"https://www.youtube.com/watch?v={yt}",
+            "shortUrl": f"https://youtu.be/{yt}",
+            "sectionAnchor": section_anchor,
+            "pageUrl": "https://roshanravan.omg.lol/MineralAtlas/#videos",
+            "version": str(v.get("version") or "").strip(),
+            "build": build_num,
+            "tutorialKind": kind,
+            "compatibilityStatus": compat,
+            "featureIds": [str(x).strip() for x in (v.get("feature_ids") or []) if str(x).strip()],
+            "playlistTitle": clean_md(str(v.get("playlist_title") or "")),
+            "summary": clean_md(str(v.get("scientific_verification") or ""))[:320],
+        })
+
+    def sort_key(item: dict[str, Any]) -> tuple[int, int, str]:
+        is_preview = 0 if item["id"] == "01" else 1
+        is_current = 0 if (item["build"] == 64 or item["compatibilityStatus"] == "verified-current") else 1
+        kind_rank = 0 if item["tutorialKind"] == "comprehensive" else (1 if item["tutorialKind"] == "walkthrough" else 2)
+        return (is_preview, is_current, f"{kind_rank}-{item['id']}")
+
+    out.sort(key=sort_key)
+    return out
+
+
+def extract_master_tutorials(repo: Path) -> dict[str, Any]:
+    mtr_path = repo / "docs/illustrated/MASTER_TUTORIAL_REGISTER.json"
+    by_feature: dict[str, list[dict[str, Any]]] = {}
+    by_mode: dict[str, dict[str, Any]] = {}
+    public_videos = extract_public_videos(repo)
+    seen_feature_url: dict[str, set[str]] = {}
+
+    # Seed from VIDEO_MANIFEST.json first so verified-current Build 64 videos always win priority
+    for v in public_videos:
+        rec = {
+            "id": v["id"],
+            "title": v["title"],
+            "youtube_id": v["youtubeId"],
+            "url": v["url"],
+            "durationDisplay": v["durationDisplay"],
+            "build": v["build"],
         }
-        public_videos.append(rec)
-        for fid in t.get("feature_ids") or []:
-            by_feature.setdefault(fid, []).append(rec)
-        tid = str(t.get("id") or "")
-        if tid:
-            by_mode[tid] = rec
-    related_by_feature = {
-        f["id"]: list(f.get("related_ids") or [])
-        for f in mtr.get("features", [])
-        if f.get("id")
-    }
+        for fid in v["featureIds"]:
+            seen = seen_feature_url.setdefault(fid, set())
+            if v["url"] not in seen:
+                seen.add(v["url"])
+                by_feature.setdefault(fid, []).append(rec)
+        if v["id"] and v["id"] not in by_mode:
+            by_mode[v["id"]] = rec
+
+    related_by_feature: dict[str, list[str]] = {}
+    if mtr_path.exists():
+        mtr = json.loads(mtr_path.read_text(encoding="utf-8"))
+        for t in mtr.get("tutorials", []):
+            if t.get("publication_status") != "Public":
+                continue
+            yt = str(t.get("youtube_id") or "").strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", yt):
+                continue
+            url = f"https://www.youtube.com/watch?v={yt}"
+            rec = {
+                "id": str(t.get("id", "")),
+                "title": str(t.get("title", "")).strip(),
+                "youtube_id": yt,
+                "url": url,
+            }
+            for fid in t.get("feature_ids") or []:
+                seen = seen_feature_url.setdefault(fid, set())
+                if url not in seen:
+                    seen.add(url)
+                    by_feature.setdefault(fid, []).append(rec)
+            tid = str(t.get("id") or "")
+            if tid and tid not in by_mode:
+                by_mode[tid] = rec
+        related_by_feature = {
+            f["id"]: list(f.get("related_ids") or [])
+            for f in mtr.get("features", [])
+            if f.get("id")
+        }
     return {
         "by_feature": by_feature,
         "by_mode": by_mode,

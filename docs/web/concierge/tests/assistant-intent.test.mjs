@@ -464,3 +464,46 @@ test('Hybrid Adapter: AI GUIDED online mode + graceful fallback to Tier 2 OFFLIN
   assert.equal(san.badge, 'AI GUIDED');
   assert.equal(extractAndValidateAiJson({ response: 'not json' }, []), null);
 });
+
+test('Web Assistant video sync: "do you have a video tutorial?" surfaces mirrored YouTube links & ../#videos', () => {
+  assert.ok(Array.isArray(bundle.videos) && bundle.videos.length >= 99, `Expected >= 99 mirrored public videos, got ${bundle.videos?.length}`);
+  const res = answerLocally(bundle, 'do you have a video tutorial?', { route: 'home' }, {});
+  assert.equal(res.mode, 'offline_tool_match');
+  assert.equal(res.badge, 'OFFLINE TOOL MATCH');
+  const hrefs = (res.links || []).map(l => l.href);
+  assert.ok(hrefs.some(h => h.includes('youtube.com/watch?v=qoy-iZByBxg')), `Expected 48s preview link in ${JSON.stringify(hrefs)}`);
+  assert.ok(hrefs.some(h => h.includes('youtube.com/watch?v=oiRjgmMEUA8')), `Expected updated Weight Estimator link in ${JSON.stringify(hrefs)}`);
+  assert.ok(hrefs.includes('../#videos'), `Expected ../#videos link in ${JSON.stringify(hrefs)}`);
+});
+
+test('Web Assistant video sync: "show me a demo of how this works" adapts to active tool & home routes', () => {
+  const activeRes = answerLocally(bundle, 'show me a demo of how this works', { route: 'weight-estimator' }, {});
+  assert.equal(activeRes.mode, 'offline_tool_match');
+  const activeHrefs = (activeRes.links || []).map(l => l.href);
+  assert.ok(activeHrefs.some(h => h.includes('youtube.com/watch?v=oiRjgmMEUA8')), `Expected active #weight-estimator video oiRjgmMEUA8, got ${JSON.stringify(activeHrefs)}`);
+  assert.ok(activeHrefs.includes('../#videos'), `Expected ../#videos link in ${JSON.stringify(activeHrefs)}`);
+
+  const homeRes = answerLocally(bundle, 'show me a demo of how this works', { route: 'home' }, {});
+  assert.equal(homeRes.mode, 'offline_tool_match');
+  assert.ok((homeRes.links || []).some(l => l.href.startsWith('https://www.youtube.com/watch?v=')));
+});
+
+test('Web Assistant video sync: topic-specific Build 64 walkthroughs return exact YouTube links & matching Web routes', () => {
+  const cases = [
+    ['show me a video tutorial for diamond recut and yield planner', 'vvp2RZ2K8Gk', 'diamond-recut-planner'],
+    ['is there a demo video for advanced spectroscopy?', 'u_HfbhIWGEI', 'advanced-spectroscopy'],
+    ['watch the dealer workbench walkthrough video', 'QGcJyEQbsmk', 'lab-dealer-workbench'],
+    ['video tutorial for diamond price calculator', 'BA7krvznsk8', null],
+  ];
+  for (const [q, ytId, expectedToolId] of cases) {
+    const res = answerLocally(bundle, q, { route: 'home' }, {});
+    assert.equal(res.mode, 'offline_tool_match', `Expected offline_tool_match for "${q}"`);
+    const hrefs = (res.links || []).map(l => l.href);
+    assert.ok(hrefs.some(h => h.includes(`youtube.com/watch?v=${ytId}`)), `Expected YouTube ID ${ytId} for "${q}", got ${JSON.stringify(hrefs)}`);
+    assert.ok(hrefs.includes('../#videos'), `Expected ../#videos link for "${q}"`);
+    if (expectedToolId) {
+      const recIds = (res.recommendedTools || []).map(t => t.id);
+      assert.ok(recIds.includes(expectedToolId), `Expected recommended tool ${expectedToolId} for "${q}", got ${JSON.stringify(recIds)}`);
+    }
+  }
+});

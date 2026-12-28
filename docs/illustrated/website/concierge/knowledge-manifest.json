@@ -1,22 +1,23 @@
 {
+  "currentBuildVideoCount": 6,
   "docFilesIndexed": 44,
   "docSectionCount": 176,
-  "entryCount": 499,
+  "entryCount": 538,
   "gemstoneCount": 91,
-  "indexBytes": 833584,
-  "indexSha256": "b5da76d44f79b5ee035369cf61641142460b1cccd1c74acb80dc50e942f5a267",
+  "indexBytes": 922025,
+  "indexSha256": "48b0c345d52dd82eea64d53fde5311b970c26218dcf5cbd6508ec263326cf342",
   "projectId": "mineralatlas",
   "schemaVersion": "2.0",
   "siteVersion": "1.8.2",
   "sourceInventory": [
     {
-      "bytes": 6445,
-      "sha256": "4c13ce009b5c03118c3abfc384606e9d4ad26f4c72c74960b3bdcefa5620e8f5",
+      "bytes": 6573,
+      "sha256": "5f65dab0ba421580057de30169a6a2dda060e5a5ae2503eaf1cad2651d2cb638",
       "source": "docs/illustrated/website/concierge/assistant-config.json"
     },
     {
-      "bytes": 34026,
-      "sha256": "d2518db0a1d6098564a2f58ee25f42ba3eec759bd80f055f908dfb7b3c90e45e",
+      "bytes": 34828,
+      "sha256": "d812db26ac1d1381ab670b85b6a51a4439dad19e1da017a5714c5bcd924008d2",
       "source": "docs/illustrated/website/concierge/curated-faq.json"
     },
     {
@@ -45,14 +46,9 @@
       "source": "app/src/main/assets/knowledge/origins_phenomena.json"
     },
     {
-      "bytes": 243396,
-      "sha256": "a72f87eaf0dff65a82f730374fa7d6689c163c7fa85538d1986bb833b226e29d",
+      "bytes": 233856,
+      "sha256": "75b4e4a84b7c03cb318efb808b35bcb0f5e881d59c914b675aab091f541dc66c",
       "source": "docs/illustrated/MASTER_TUTORIAL_REGISTER.json"
-    },
-    {
-      "bytes": 56312,
-      "sha256": "62cfaf598e1b85f63c3c6113d39bf318c0cbb9f585d31bbcfbaf90f9ee7ded96",
-      "source": "docs/illustrated/FIELD_GUIDE.md"
     },
     {
       "bytes": 144401,
@@ -60,8 +56,8 @@
       "source": "docs/illustrated/OPERATING_INSTRUCTIONS.md"
     },
     {
-      "bytes": 73679,
-      "sha256": "c0f306360308865f2125b4eaa3746967ad9807d8635d722681a8e3c85cf2304f",
+      "bytes": 79766,
+      "sha256": "c3cec0a6f384aa817860253131e8cba6f91c9a256429516f36b3cbc2d8284910",
       "source": "docs/illustrated/JEWELRY_CALCULATORS.md"
     },
     {
@@ -70,13 +66,13 @@
       "source": "docs/illustrated/SCIENTIFIC_FORMULA_REFERENCE.md"
     },
     {
-      "bytes": 58702,
-      "sha256": "f2a738b5572cb484a04fa4a5e20d24e84ff1a73e7bd9459bd6215e6d7f4911c3",
+      "bytes": 61066,
+      "sha256": "b529886e5bf6bdd93f5f1276f4c5fff3af7d1ad75e0588252f2a3e79de5dfb67",
       "source": "docs/illustrated/REGISTERED_FEATURE_INDEX.md"
     },
     {
-      "bytes": 110609,
-      "sha256": "9ee25f25e3af58e8aa847ea6687225fd072ea4b4a1d3b8930ee890433350cbc7",
+      "bytes": 96044,
+      "sha256": "8a0934e1cb2bd7424b6a8dcea20f1fb263551923a8062a341c091ea14f98054e",
       "source": "docs/illustrated/videos/VIDEO_MANIFEST.json"
     },
     {
@@ -95,13 +91,13 @@
       "source": "ROADMAP.md"
     },
     {
-      "bytes": 6118,
-      "sha256": "4c9c6562015dfcd1fa6fcfc74016c6f0828cc8b6811bb9c007771b729532fb49",
+      "bytes": 6172,
+      "sha256": "ed3c5aa31aa9f4d97023b07bafc6e8fe4e51fc864430e30cd1d470d7602cf47f",
       "source": "docs/BACKUP_MIGRATION_PRIVACY_SECURITY.md"
     },
     {
-      "bytes": 6834,
-      "sha256": "df5f78abe2799cc54c4fa86550ed2545255c50f7b4a103be69cd7e47e6daed0e",
+      "bytes": 6901,
+      "sha256": "2ceabe4b83734a1fe244234f0fd9eb2889dc776dc5bbfe4158f88f6d9964dd0e",
       "source": "docs/CROSS_TOOL_WORKFLOWS.md"
     },
     {
@@ -130,8 +126,8 @@
       "source": "docs/PRACTICAL_EXAMPLES.md"
     },
     {
-      "bytes": 7263,
-      "sha256": "0871eb70cfb3c6bcc60af3d0a93d4397f0db48d3f9021a1308cb853f20c6449a",
+      "bytes": 7320,
+      "sha256": "1de29279e684ecbb74128bcdcbd3530dec23d0c8af70d25b0a062da81fdd97da",
       "source": "docs/RELEASE_1.5.0.md"
     },
     {
@@ -175,18 +171,18 @@
       "source": "docs/WEIGHT_ESTIMATOR.md"
     },
     {
-      "bytes": 8796,
-      "sha256": "9bd54f96db1af3059078c75fe2fd6d4e4b1a940be80ecd5fa5cf71d8f05540a3",
+      "bytes": 8769,
+      "sha256": "249ff3808f0f79accfddf292e9b50bd3b46323d871bc56dca36b938fe02e57f2",
       "source": "docs/illustrated/PROJECT_OVERVIEW.md"
     },
     {
-      "bytes": 3506,
-      "sha256": "ffbce59c751c2d19893b026c273f6700f1a5776b5d71d1350be9621ec8958d0b",
+      "bytes": 3341,
+      "sha256": "4fc4379fc49e4ca439158a2ca9751ec0e48496b8505230094f44b28205a67dc4",
       "source": "docs/illustrated/README.md"
     },
     {
-      "bytes": 24366,
-      "sha256": "1f2d65d46a2b967c8bd7993164e4e42231fa1cea35661b873af5648c1b6ed147",
+      "bytes": 222,
+      "sha256": "8bcf1cf674e8d5104c59a61c66611f1fcdc0db836d5580542203722b1ef876ab",
       "source": "docs/illustrated/YOUTUBE_TUTORIAL_INDEX.md"
     },
     {
@@ -245,13 +241,13 @@
       "source": "docs/tutorials/11_multi_lab_report_comparator.md"
     },
     {
-      "bytes": 6053,
-      "sha256": "54ea8c9cf175d55bebd0361e3d41549fd1999913dbaf3c9e74e55bb56408b58b",
+      "bytes": 6118,
+      "sha256": "bdf0eefbdc9193c41a23aad860b0c9065ba3cdee29377dba29819183ace92697",
       "source": "docs/tutorials/12_workspace_roles_and_clipboard.md"
     },
     {
-      "bytes": 4028,
-      "sha256": "e4e8a336c39f1a1d20fa288baaf1babac9457e6f461c282b5ffdefd00ef03ead",
+      "bytes": 4066,
+      "sha256": "655813d609b794ef7cb3aa4160280969bc40d1c2e1af4a6069d04857bd8733f3",
       "source": "docs/tutorials/README.md"
     },
     {
@@ -264,5 +260,6 @@
     "errorCount": 0,
     "passed": true,
     "privateSourcesIncluded": false
-  }
+  },
+  "videoCount": 99
 }

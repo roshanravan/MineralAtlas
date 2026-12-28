@@ -196,6 +196,8 @@ def build() -> dict:
             "exercise": fg.get("exercise", "")[:360],
             "instructions": oi.get("instructions", "")[:480],
             "videoUrl": vids[0]["url"] if vids else "",
+            "videoTitle": vids[0]["title"] if vids else "",
+            "videoDuration": vids[0].get("durationDisplay", "") if vids else "",
         }
         entries.append(
             {
@@ -513,6 +515,42 @@ def build() -> dict:
             }
         )
 
+    # 8b. Mirror all verified public YouTube tutorial & demo videos from VIDEO_MANIFEST.json
+    public_videos = dx.extract_public_videos(REPO_ROOT, section_anchor="../#videos")
+    android_to_web_id = {t["androidId"]: t["id"] for t in registry_tools if t.get("androidId")}
+    for v in public_videos:
+        matched_web_id = next((android_to_web_id[fid] for fid in v["featureIds"] if fid in android_to_web_id), "")
+        v["webToolId"] = matched_web_id
+        if v["tutorialKind"] == "calculator":
+            continue
+        dur_tag = f" ({v['durationDisplay']})" if v["durationDisplay"] else ""
+        ver_tag = f"v{v['version']} Build {v['build']}" if v["version"] and v["build"] else (f"v{v['version']}" if v["version"] else "")
+        vlinks = [{"label": f"Watch Video{dur_tag}", "href": v["url"]}]
+        if matched_web_id:
+            vlinks.append({"label": f"Open {tools_map[matched_web_id]['shortName']}", "href": f"#{matched_web_id}"})
+        vlinks.append({"label": "Video Tutorial Library", "href": "../#videos"})
+        entries.append(
+            {
+                "id": f"video-{v['id']}",
+                "kind": "video",
+                "category": "Video Tutorials",
+                "title": f"Video Tutorial: {v['title']}{dur_tag}",
+                "keywords": ["video", "tutorial", "walkthrough", "demo", "youtube", "watch", v["category"], v["title"], *v["featureIds"][:4]],
+                "summary": f"Video tutorial — {v['title']}{dur_tag} [{v['category']}]: {v['summary'] or 'Verified public MineralAtlas video walkthrough on YouTube.'}",
+                "details": " ".join(filter(None, [
+                    f"Recorded on {ver_tag}." if ver_tag else "",
+                    f"Playlist: {v['playlistTitle']}." if v["playlistTitle"] else "",
+                    f"Watch directly on YouTube ({v['url']}) or browse all public tutorials at ../#videos.",
+                ])),
+                "links": vlinks[:3],
+                "followUps": [
+                    "Do you have a video tutorial?",
+                    "Show me a demo of how this works",
+                    "Which identification tool should I use?",
+                ],
+            }
+        )
+
     # 9. Section-Level Public Scientific Documentation, Tutorials, Practical Examples & Workflows
     doc_entries, doc_section_counts = dx.extract_markdown_sections(REPO_ROOT, "web")
     entries.extend(doc_entries)
@@ -722,6 +760,7 @@ def build() -> dict:
         "config": config,
         "toolsMap": tools_map,
         "toolCatalog": tool_catalog,
+        "videos": public_videos,
         "entries": entries,
         "gemstones": gemstones,
     }
@@ -760,6 +799,8 @@ def build() -> dict:
         "entryCount": len(entries),
         "toolCount": len(tools_map),
         "gemstoneCount": len(gemstones),
+        "videoCount": len(public_videos),
+        "currentBuildVideoCount": sum(1 for v in public_videos if v.get("build") == 64),
         "docSectionCount": sum(doc_section_counts.values()),
         "docFilesIndexed": len(doc_section_counts) + len(dx.STRUCTURED_MANUAL_FILES),
         "indexBytes": len(encoded),

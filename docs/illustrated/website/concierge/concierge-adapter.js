@@ -216,7 +216,7 @@ export class CloudflareWorkerConciergeAdapter {
       publicContext: {
         sectionId: String(pageCtx.sectionId || 'home').slice(0, 48),
       },
-      toolCatalog: fullCatalog.slice(0, 24),
+      toolCatalog: fullCatalog.slice(0, 28),
       docSnippets,
       groundedContext: localRes
         ? {

@@ -401,6 +401,39 @@ def build() -> dict[str, Any]:
     entries.extend(extract_features_and_calcs())
     entries.extend(extract_treatments_trade_phenomena())
 
+    # Sync all verified public YouTube tutorial & demo videos from VIDEO_MANIFEST.json
+    public_videos = dx.extract_public_videos(REPO_ROOT, section_anchor="#videos")
+    for v in public_videos:
+        if v["tutorialKind"] == "calculator":
+            continue
+        dur_tag = f" ({v['durationDisplay']})" if v["durationDisplay"] else ""
+        ver_tag = f"v{v['version']} Build {v['build']}" if v["version"] and v["build"] else (f"v{v['version']}" if v["version"] else "")
+        summary = f"Video tutorial — {v['title']}{dur_tag} [{v['category']}]: {v['summary'] or 'Verified public MineralAtlas video walkthrough on YouTube.'}"
+        details = " ".join(filter(None, [
+            f"Recorded on {ver_tag}." if ver_tag else "",
+            f"Playlist: {v['playlistTitle']}." if v["playlistTitle"] else "",
+            f"Watch directly on YouTube ({v['url']}) or browse the full Video Tutorial Library (#videos).",
+        ]))
+        entries.append(make_entry(
+            entry_id=f"video.{v['id']}",
+            category="Video Tutorials",
+            title=f"Video Tutorial: {v['title']}{dur_tag}",
+            summary=summary,
+            details=details,
+            keywords=[v["title"], v["category"], "video", "tutorial", "walkthrough", "demo", "youtube", "watch"] + v["featureIds"][:4] + [w for w in re.split(r"[^A-Za-z0-9]+", v["title"]) if len(w) > 2][:8],
+            synonyms=["demo video", "video walkthrough", "how it works"],
+            related_questions=[
+                "Do you have a video tutorial?",
+                "Show me a demo of how MineralAtlas works",
+                "How do I install MineralAtlas?",
+            ],
+            source_label="MineralAtlas Video Tutorial Library",
+            links=[
+                {"label": f"Watch Video{dur_tag}", "href": v["url"]},
+                {"label": "Video Tutorial Library", "href": "#videos"},
+            ],
+        ))
+
     # Comprehensive section-level public documentation, tutorials, practical examples, workflows, releases & roadmap
     doc_entries, doc_section_counts = dx.extract_markdown_sections(REPO_ROOT, "main")
     for de in doc_entries:
@@ -463,6 +496,7 @@ def build() -> dict[str, Any]:
         {"id": "web-app-section", "title": "MineralAtlas Web PWA (92 Tools)", "shortName": "Launch Web App", "route": "./web/", "purpose": "Open the standalone offline MineralAtlas Web workstation in any browser", "requiredInputs": [], "exampleGoals": ["use MineralAtlas on iPhone or desktop", "web vs android"]},
         {"id": "features-section", "title": "Interactive Feature Explorer (100 Features)", "shortName": "Feature Explorer", "route": "#features", "purpose": "Explore all 100 documented MineralAtlas features and bench exercises", "requiredInputs": [], "exampleGoals": ["browse features"]},
         {"id": "calculators-section", "title": "60 Jewelry Engineering Calculators", "shortName": "60 Calculators", "route": "#calculators", "purpose": "Inspect all 60 calculation modes, formulas and worked examples", "requiredInputs": [], "exampleGoals": ["browse calculators"]},
+        {"id": "videos-section", "title": "Video Tutorial Library", "shortName": "Video Library", "route": "#videos", "purpose": f"Watch {len(public_videos)} verified YouTube tutorials, the 48s v1.8.2 App Preview, and Build 64 walkthroughs (Weight Estimator, Diamond Price, Recut Yield, Dealer Workbench, Spectroscopy)", "requiredInputs": [], "exampleGoals": ["do you have a video tutorial", "show me a demo of how this works", "watch a walkthrough"]},
     ]
 
     payload = {
@@ -471,6 +505,7 @@ def build() -> dict[str, Any]:
         "siteVersion": SITE_VERSION,
         "config": config,
         "toolCatalog": main_tool_catalog,
+        "videos": public_videos,
         "gemstones": compact_gems,
         "entries": entries,
     }
@@ -485,6 +520,8 @@ def build() -> dict[str, Any]:
         "siteVersion": SITE_VERSION,
         "entryCount": len(entries),
         "gemstoneCount": len(compact_gems),
+        "videoCount": len(public_videos),
+        "currentBuildVideoCount": sum(1 for v in public_videos if v.get("build") == 64),
         "docSectionCount": sum(doc_section_counts.values()),
         "docFilesIndexed": len(doc_section_counts) + len(dx.STRUCTURED_MANUAL_FILES),
         "indexBytes": len(out_bytes),
