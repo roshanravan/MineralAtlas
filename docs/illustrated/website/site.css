@@ -419,6 +419,14 @@ button[disabled]{opacity:.55;cursor:default}
   display:grid;
   place-items:center;
 }
+.install-step-hint{
+  display:block;
+  margin-top:.4rem;
+  font-size:.88rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+.install-step-hint strong{color:var(--text)}
 .preview-video-box{
   position:relative;
   width:100%;
