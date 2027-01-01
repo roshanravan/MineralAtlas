@@ -491,7 +491,11 @@ dialog{max-width:95vw;max-height:95vh;border:1px solid var(--line);border-radius
 dialog::backdrop{background:rgba(0,0,0,.76)}
 dialog img{max-width:100%;height:auto;display:block;margin:auto}
 details{padding:.7rem 0;border-bottom:1px solid var(--line)}
-footer{padding:2rem 1.2rem;color:var(--muted)}
+footer{padding:2rem 1.2rem 4.75rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
+.footer-meta{margin:0;flex:1 1 20rem;line-height:1.6}
+.footer-badges{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;flex-shrink:0}
+.footer-badges a{display:inline-flex;align-items:center;border-radius:10px;line-height:0}
+.footer-badges img{display:block;max-width:100%;height:auto}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:1rem;top:1rem;z-index:30;background:var(--surface);padding:.6rem;border:1px solid var(--accent)}
 iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
